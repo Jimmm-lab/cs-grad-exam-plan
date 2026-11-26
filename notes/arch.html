@@ -389,6 +389,60 @@ aside.toc .toc > ul > li.has-sub > a.cur { cursor: pointer; }
 .pager .pg-next { justify-content: flex-end; text-align: right; }
 .pager .ico { width: 20px; height: 20px; color: var(--accent); }
 
+/* 我的問答（qa.js）：問其他 AI 的問與答，插在段落下面；收起來只看問題，點開看回答 */
+details.qa { padding: 0; margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+details.qa > summary { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 11px 12px 11px 12px; cursor: pointer; list-style: none; font-weight: 600; line-height: 1.55; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary:hover .qa-q { color: var(--ex); }
+.qa-ico { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: var(--ex); color: var(--card); }
+.qa-ico .ico { width: 15px; height: 15px; stroke-width: 2.8; }
+.qa-q { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+details.qa:not([open]) .qa-q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.qa-chev { flex: none; display: grid; place-items: center; width: 22px; height: 24px; color: var(--muted); transition: transform .2s ease; }
+.qa-chev .ico { width: 18px; height: 18px; }
+details.qa[open] .qa-chev { transform: rotate(180deg); }
+.qa-body { padding: 2px 16px 10px; border-top: 1px solid var(--line); }
+.qa-md { padding-top: 12px; overflow-wrap: anywhere; }
+.qa-md > :first-child { margin-top: 0; }
+.qa-md .qa-h { margin: 1.1em 0 .45em; font-weight: 700; line-height: 1.45; }
+.qa-md .qa-h1, .qa-md .qa-h2 { font-size: 1.12em; }
+.qa-md .qa-h3 { font-size: 1.04em; }
+.qa-md .md-a { color: var(--ex); text-decoration: underline; text-underline-offset: .15em; }
+.qa-md .md-img, .qa-empty { color: var(--muted); }
+.qa-md li.md-task { list-style: none; margin-left: -1.2em; }
+.qa-md .md-cb { display: inline-block; width: .85em; height: .85em; margin: 0 .4em -.08em 0; border: 2px solid var(--muted); border-radius: 3px; }
+.qa-md .md-cb.on { background: var(--muted); }
+.qa-md pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.qa-md blockquote { margin: 0 0 1em; padding: 2px 0 2px 12px; border-left: 4px solid var(--line); color: var(--muted); }
+.qa-md blockquote > :last-child, .qa-md li > :last-child { margin-bottom: 0; }
+.qa-md hr { border: 0; border-top: 1px solid var(--line); margin: 1.2em 0; }
+.qa-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 14px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+.qa-src { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.qa-acts { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }
+.qa-acts button { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 500 13px/1.2 var(--font-body); cursor: pointer; }
+.qa-acts button:hover { background: var(--code); color: var(--ink); }
+.qa-acts .ico { width: 15px; height: 15px; }
+.qa-acts [data-qa="fold"] .ico { transform: rotate(180deg); }
+.qa-acts button.arm { color: var(--accent); background: var(--accent-soft); }
+.qa-edit { display: flex; gap: 6px; margin-top: 12px; }
+.qa-edit input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: 15px/1.4 var(--font-body); }
+.qa-edit button { flex: none; padding: 0 12px; min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: 500 14px var(--font-body); cursor: pointer; }
+.qa-edit button[type="submit"] { background: var(--ex); border-color: var(--ex); color: var(--card); }
+details.qa.qa-new { animation: qa-new 1.6s ease; }
+@keyframes qa-new { 0%, 45% { border-color: var(--ex); box-shadow: 0 0 0 3px var(--ex-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+/* 選位置：點一下段落（段落有虛線框提示），下面一條說明列可以取消 */
+body.qa-placing article .unit > :not(.ink):not(.pager):hover, body.qa-placing article > :not(.unit):not(.ink):hover, .qa-hot { outline: 2px dashed var(--ex); outline-offset: 4px; border-radius: 4px; cursor: copy; }
+body.qa-placing .ink-panel { pointer-events: none; }
+.qa-bar { position: fixed; z-index: 20; left: max(12px, env(safe-area-inset-left, 0px)); right: 74px; bottom: max(16px, env(safe-area-inset-bottom, 0px)); max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 12px; background: var(--ink); color: var(--card); box-shadow: 0 6px 20px rgba(5, 8, 15, .28); }
+.qa-bar[hidden] { display: none; }
+.qa-bar-t { flex: 1; min-width: 0; }
+.qa-bar b { display: block; font-size: 14.5px; line-height: 1.4; }
+.qa-bar small { display: block; overflow: hidden; font-size: 12.5px; line-height: 1.45; opacity: .82; text-overflow: ellipsis; white-space: nowrap; }
+.qa-bar button { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: 600 14px var(--font-body); cursor: pointer; }
+.fab .fab-qa { color: var(--ex); }
+body.qa-placing .fab .fab-qa { background: var(--ex); border-color: var(--ex); color: var(--card); }
+@media (prefers-reduced-motion: reduce) { details.qa.qa-new { animation: none; } .qa-chev { transition: none; } }
+
 /* 右下角按鈕 */
 .fab { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; z-index: 18; transition: opacity .2s; }
 .fab button { box-sizing: border-box; width: 46px; height: 46px; margin-top: 10px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px rgba(10, 15, 30, .16); }
@@ -9699,13 +9753,14 @@ Exit:</code></pre></li>
   paint();
 })();
 </script>
-<script src="assets/icons.js?v=7fa507fa"></script>
-<script src="assets/inkdb.js?v=92b336ca"></script>
-<script src="assets/inkx.js?v=ed8b97a0"></script>
-<script src="assets/ink.js?v=6dc8aeb2"></script>
+<script src="assets/icons.js?v=3b70b64d"></script>
+<script src="assets/inkdb.js?v=09c43a0b"></script>
+<script src="assets/inkx.js?v=68fae3f2"></script>
+<script src="assets/qa.js?v=e2cf390a"></script>
+<script src="assets/ink.js?v=0557aee5"></script>
 <script src="assets/viz.js?v=1e5c289a"></script>
 <script src="assets/glide.js?v=93f8e086"></script>
-<script src="assets/nav.js?v=b9cd7533"></script>
+<script src="assets/nav.js?v=d2fdf3b7"></script>
 <script src="assets/avatars.js?v=9ec06a79"></script>
 <script src="assets/supabase-config.js?v=c59adce0"></script>
 <script src="assets/sync.js?v=ec20ed5f"></script>

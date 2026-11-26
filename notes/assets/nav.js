@@ -203,6 +203,8 @@
     return mj.typesetPromise([el]).then(function () { return true; }, function () { return true; });
   }
   function prepare(el) { return typeset(el).then(function (ok) { if (ok) { keepShortMath(el); fitTables(el); } return ok; }); }
+  // 之後才排版的內容（例如 qa.js 展開的問答）也用同一套：短公式不拆行、手機上放不下的表格改排法
+  window.CGEP_LAYOUT = function (el) { keepShortMath(el); fitTables(el); };
   // MathJax 會在行內公式的運算符號後面留換行點，短短的「1 − x」也可能被拆成行尾「1 −」、下一行「x」。
   // 短的公式（不到一行寬度的六成）就不讓它在中間換行，整個公式一起移到下一行；
   // 長的公式和表格格子裡的公式照舊可以換行，不然會超出畫面或把表格撐開。

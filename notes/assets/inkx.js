@@ -1,5 +1,6 @@
 /* 手寫板的附加功能，給 ink.js 用：
  * - fitShape、shapePoints：筆停住時認出畫的是直線、圓、橢圓、三角形、矩形還是多邊形，換成標準的圖形
+ * - scribble、inHull：認出「在字上畫圈圈、來回亂畫」（畫圈塗掉），和它蓋住的範圍
  * - mdToHtml：把 .md 筆記轉成 HTML（標題、清單、表格、程式碼、引用、數學式）；原文裡的 HTML 一律當成文字顯示
  * - renderCard：把 .md 排版成一張卡片圖（數學式用網頁上的 MathJax 排），手寫板把它畫在紙上
  * - prepImage：插入的圖片縮到最長邊 1600 px、壓成 JPEG 或 PNG，再用內容算出 id（同一張圖只存一份）
@@ -221,6 +222,76 @@ window.CGEP_INKX = (function () {
     return out;
   }
   var SHAPE_NAME = { circle: "圓形", ellipse: "橢圓", triangle: "三角形", rectangle: "長方形", square: "正方形", quad: "四邊形", pentagon: "五邊形", hexagon: "六邊形" };
+
+  /* ====================== 畫圈塗掉 ====================== */
+  // 沿著一個方向來回幾次：往回走超過 h 才算一次（停頓、手抖不算）
+  function swings(v, h) {
+    var n = 0, d = 0, e = v[0];
+    for (var i = 1; i < v.length; i++) {
+      var x = v[i];
+      if (d === 0) { if (Math.abs(x - e) > h) { d = x > e ? 1 : -1; e = x; } }
+      else if (d > 0) { if (x > e) e = x; else if (e - x > h) { n++; d = -1; e = x; } }
+      else if (x < e) e = x;
+      else if (x - e > h) { n++; d = 1; e = x; }
+    }
+    return n;
+  }
+  // 凸包（Andrew 單調鏈），回傳頂點 [[x, y], ...]
+  function hullOf(xs, ys) {
+    var P = xs.map(function (x, i) { return [x, ys[i]]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    if (P.length < 3) return P;
+    function cr(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    var lo = [], up = [], i;
+    for (i = 0; i < P.length; i++) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], P[i]) <= 0) lo.pop(); lo.push(P[i]); }
+    for (i = P.length - 1; i >= 0; i--) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], P[i]) <= 0) up.pop(); up.push(P[i]); }
+    lo.pop(); up.pop();
+    return lo.concat(up);
+  }
+  // (x, y) 在凸包裡，或離凸包不到 m
+  function inHull(H, x, y, m) {
+    var n = H.length;
+    if (!n) return false;
+    if (n < 3) return distSeg(x, y, H[0][0], H[0][1], H[n - 1][0], H[n - 1][1]) <= m;
+    for (var i = 0; i < n; i++) {
+      var a = H[i], b = H[(i + 1) % n], ex = b[0] - a[0], ey = b[1] - a[1], L = hyp(ex, ey) || 1;
+      if ((ex * (y - a[1]) - ey * (x - a[0])) / L < -m) return false;
+    }
+    return true;
+  }
+  /* scribble(p, k)：這一筆像不像「寫錯字時在上面亂畫塗掉」。p＝[x, y, 壓力, ...]，k＝紙上 1 單位是幾個螢幕像素。
+   * 兩種畫法：在同一個地方繞圈圈（同一個方向轉了快兩圈以上），或來回亂畫（往返 6 次以上）；
+   * 兩種都要畫得夠密（路徑長度比範圍大很多），一般寫字（m、w、8、∞、@ 以外的字）不會符合。
+   * 像的話回傳 { hull: 凸包, box: 範圍 }，ink.js 再看它有沒有蓋住寫好的字 */
+  function scribble(p, k) {
+    var n = p.length / 3, xs = [], ys = [], i;
+    if (n < 10) return null;
+    for (i = 0; i < n; i++) { xs.push(p[3 * i]); ys.push(p[3 * i + 1]); }
+    var L = 0;
+    for (i = 1; i < n; i++) L += hyp(xs[i] - xs[i - 1], ys[i] - ys[i - 1]);
+    // 主軸方向（共變異數）上的範圍；只沿一條線來回時，寬度至少算長度的 15%
+    var cx = mean(xs), cy = mean(ys), sxx = 0, syy = 0, sxy = 0;
+    for (i = 0; i < n; i++) { var dx = xs[i] - cx, dy = ys[i] - cy; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }
+    var th = 0.5 * Math.atan2(2 * sxy, sxx - syy), c = Math.cos(th), s = Math.sin(th), us = [], vs = [];
+    var u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+    for (i = 0; i < n; i++) {
+      var u = xs[i] * c + ys[i] * s, v = -xs[i] * s + ys[i] * c;
+      us.push(u); vs.push(v);
+      if (u < u0) u0 = u; if (u > u1) u1 = u; if (v < v0) v0 = v; if (v > v1) v1 = v;
+    }
+    var eu = u1 - u0, ev = v1 - v0;
+    if (Math.max(eu, ev) * k < 14) return null;                       // 太小：一個點、一小撇
+    var dens = L / Math.sqrt(Math.max(eu, 1e-6) * Math.max(ev, 0.15 * eu, 1e-6));
+    if (dens < 4.5) return null;
+    // 繞圈：沿路轉過的角度（有正負，手抖會互相抵消）加起來超過 1.75 圈
+    var R = resample(xs, ys, Math.max(12, Math.min(300, Math.round(L * k / 4))), false), tot = 0;
+    for (i = 1; i < R.x.length - 1; i++) tot += turn([R.x[i - 1], R.y[i - 1]], [R.x[i], R.y[i]], [R.x[i + 1], R.y[i + 1]]);
+    var loops = Math.abs(tot) / (2 * Math.PI);
+    // 來回：沿主軸或垂直主軸的方向，往回走超過範圍的 30% 才算一次
+    var back = Math.max(swings(us, Math.max(0.3 * eu, 3 / k)), swings(vs, Math.max(0.3 * ev, 3 / k)));
+    if (loops < 1.75 && back < 6) return null;
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    return { hull: hullOf(xs, ys), box: { x0: x0, y0: y0, x1: x1, y1: y1 }, loops: loops, back: back, dens: dens };
+  }
 
   /* ====================== .md 轉 HTML ====================== */
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -520,9 +591,16 @@ window.CGEP_INKX = (function () {
     });
   }
   // 還沒排版前，用字數粗估卡片的高度（插入時先佔好位置）
+  // 一行大約 25 個中文字（英數字算半個多一點）；空行只是段落間距，表格分隔線、公式的 $$ 行不佔一行
   function guessCardH(md) {
-    var lines = String(md).split("\n"), h = 110;
-    lines.forEach(function (l) { h += Math.max(1, Math.ceil(l.length / 26)) * MD_FONT * 1.62; });
+    var lines = String(md).replace(/\r\n?/g, "\n").split("\n"), h = 110, LH = MD_FONT * 1.62;
+    lines.forEach(function (l) {
+      if (/^\s*$/.test(l)) { h += LH * 0.35; return; }
+      if (/^\s*(\|?\s*:?-{2,}:?\s*)+\|?\s*$/.test(l) || /^\s*(\$\$|\\\[|\\\]|```|~~~)\s*$/.test(l)) { h += LH * 0.3; return; }
+      var w = 0;
+      for (var i = 0; i < l.length; i++) w += l.charCodeAt(i) > 0x2e7f ? 1 : 0.55;
+      h += Math.max(1, Math.ceil(w / 25)) * LH * (/^\s*#/.test(l) ? 1.6 : 1);
+    });
     return Math.round(h);
   }
 
@@ -564,6 +642,6 @@ window.CGEP_INKX = (function () {
     }).then(function (r) { URL.revokeObjectURL(url); return r; }, function (e) { URL.revokeObjectURL(url); throw e; });
   }
 
-  return { fitShape: fitShape, shapePoints: shapePoints, SHAPE_NAME: SHAPE_NAME, mdToHtml: mdToHtml, renderCard: renderCard,
+  return { fitShape: fitShape, shapePoints: shapePoints, SHAPE_NAME: SHAPE_NAME, scribble: scribble, inHull: inHull, mdToHtml: mdToHtml, renderCard: renderCard,
     layoutCard: layoutCard, drawCard: drawCard, guessCardH: guessCardH, MD_W: MD_W, prepImage: prepImage };
 })();

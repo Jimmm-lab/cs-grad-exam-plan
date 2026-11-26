@@ -46,6 +46,7 @@
   var COLOR_VARS = ["--pen-ink", "--pen-red", "--pen-blue", "--pen-green"];
   var LIGHT = ["#1a2130", "#d0343f", "#2d5fd3", "#2f7d3b"];   // 存成圖片時用白底配色
   var PREF_KEY = "cgep:ink:pref";
+  var FADE_MS = 260;                   // 畫圈塗掉後，擦掉的筆畫淡出多久（毫秒）
   var HOLD_MS = 500;                  // 筆停住多久變成直線或標準圖形（毫秒）
   var X = window.CGEP_INKX;           // inkx.js：圖形辨識、.md 卡片、圖片處理
   var IMG_KEY = "img:";               // 圖片在資料庫裡的 key 開頭
@@ -151,6 +152,7 @@
   }
   // 深色模式：很暗的自訂顏色（例如黑色）在深色紙上看不到，畫的時候改用亮的墨水色
   var darkNow = false;
+  var fadeMul = 1;                     // 淡出中的筆畫：整體透明度再乘上這個（drawFade）
   function lum(hex) {
     var m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
     if (!m) return 1;
@@ -197,7 +199,7 @@
   // 鉛筆半透明一點（線段重疊的地方比較深，像石墨的筆觸）；螢光筆更透明
   function setColor(ctx, s, pal) {
     ctx.strokeStyle = ctx.fillStyle = colorOf(s, pal);
-    ctx.globalAlpha = s.t === "hl" ? (darkNow && pal !== LIGHT ? 0.42 : 0.34) : s.t === "pencil" ? 0.82 : 1;
+    ctx.globalAlpha = (s.t === "hl" ? (darkNow && pal !== LIGHT ? 0.42 : 0.34) : s.t === "pencil" ? 0.82 : 1) * fadeMul;
     ctx.lineCap = "round"; ctx.lineJoin = "round";
   }
   // 螢光筆整筆一次畫成一條路徑（分段畫的話，半透明的接縫會一節一節變深）
@@ -260,6 +262,7 @@
   function cardKey(o, dark) { return (dark ? "d" : "l") + "\u0001" + (o.name || "") + "\u0001" + o.md; }
   // 清晰度：每個卡片單位幾個像素，取 2 的次方（0.25–4），縮放時才不會一直重畫
   function cardF(x) { return Math.min(4, Math.max(0.25, Math.pow(2, Math.ceil(Math.log(Math.max(0.25, x)) / Math.LN2)))); }
+  function cardLay(o) { var e = lays[cardKey(o, darkNow)]; return e && e.lay; }   // 已經排好的（沒有就 null，不會開始排）
   function layOf(o, dark) {
     var key = cardKey(o, dark), e = lays[key];
     if (e) { e.t = Date.now(); return e; }
@@ -319,10 +322,21 @@
     tiles.forEach(function (t) { if (used + t.px <= TILE_BUDGET || keep.length < 3) { keep.push(t); used += t.px; } });
     tiles = keep;
   }
+  // 卡片的高度一定要跟排出來的一樣（o.h 是外框、紙長用的）。同一份 .md 已經排過（快取裡有），
+  // 就不會再通知 cardReady：例如刪掉再插入、插到同一頁的另一題、關掉再打開。所以畫的時候對一次，
+  // 不一樣就修正（每份排版結果只對一次，不會一直改）
+  var fitted = typeof WeakMap === "function" ? new WeakMap() : null;
+  function fitCard(o, key, lay) {
+    if (!fitted || fitted.get(o) === lay) return;
+    fitted.set(o, lay);
+    if (Math.abs(o.h - o.w * lay.lh / MD_W) <= 1) return;
+    setTimeout(function () { openPads.forEach(function (p) { p.cardReady(key, lay.lh); }); }, 0);
+  }
   // 畫一張 .md 卡片看得到的部分；f＝每個紙單位幾個螢幕像素，vis＝要畫的紙上範圍（沒給就整張）
   function drawMd(ctx, o, f, light, vis) {
     var dark = !light && darkNow, e = layOf(o, dark), key = cardKey(o, dark);
     if (!e.lay) { placeholder(ctx, o, e.fail ? "這份 .md 排版失敗" : "正在排版 " + (o.name || ".md") + "…", light); return; }
+    fitCard(o, key, e.lay);
     var lay = e.lay, u = o.w / MD_W, hh = lay.lh * u;
     var y0 = vis ? Math.max(o.y, vis.y0) : o.y, y1 = vis ? Math.min(o.y + hh, vis.y1) : o.y + hh;
     if (y1 <= y0) return;
@@ -632,6 +646,7 @@
         '<div class="ink-opts">' +
           '<label class="ink-opt"><span><b>觸控筆模式</b><small>只有筆會寫字，一指拖曳是捲動頁面</small></span><input type="checkbox" role="switch" data-opt="pen"></label>' +
           '<label class="ink-opt"><span><b>筆停住變標準圖形</b><small>畫完筆尖停住半秒：直線拉直，圓、三角形、矩形變工整</small></span><input type="checkbox" role="switch" data-opt="snap"></label>' +
+          '<label class="ink-opt"><span><b>畫圈塗掉</b><small>寫錯時在字上畫幾個圈（或來回亂畫），蓋住的字就擦掉</small></span><input type="checkbox" role="switch" data-opt="scrib"></label>' +
         "</div>" +
       "</div>" +
 
@@ -658,6 +673,7 @@
     this.canvas = panel.querySelector("canvas");
     this.penBox = panel.querySelector('[data-opt="pen"]');
     this.snapBox = panel.querySelector('[data-opt="snap"]');
+    this.scribBox = panel.querySelector('[data-opt="scrib"]');
     this.zLabel = panel.querySelector(".ink-zl");
     this.swBox = panel.querySelector(".ink-colors");
     this.cfgBox = panel.querySelector(".ink-cfg");
@@ -853,6 +869,7 @@
       else drawObjSel(ctx, hotO, color, u, edge);
       if (hotS.length) drawOutline(ctx, hotS, color, u, edge);
       drawAll(ctx, this.strokes, pal);
+      if (this.fade) this.drawFade(ctx, pal);
     }
     this.drawOverlay(ctx);
     if (this.sel.length) this.placeSelBar();
@@ -1317,7 +1334,7 @@
     var h = { t: "addO", o: o, from: H0, to: this.H };
     this.push(h);
     // .md 的高度是先估的（通常估太高）：排版好之後，cardReady 把多加長的紙收回來
-    if (o.kind === "md" && this.H > H0) this.insGuess = { o: o, h: h, from: H0 };
+    if (o.kind === "md" && this.H > H0 && !cardLay(o)) this.insGuess = { o: o, h: h, from: H0 };
     this.tool = "select";
     this.openPop(null);
     this.setSel([o]);
@@ -1328,10 +1345,12 @@
   // .md 排好之後才知道真正的高度：更新卡片的高度，超出紙的話把紙加長。
   // 紙最長 MAX_H（大約 25 個手機畫面）；連這樣都放不下才把整張卡片縮小放進去，絕不切掉
   Pad.prototype.cardReady = function (key, lh) {
-    var self = this, grew = false, shrunk = false;
+    var self = this, grew = false, shrunk = false, tail = false;
     this.objs.forEach(function (o) {
       if (o.kind !== "md" || (cardKey(o, false) !== key && cardKey(o, true) !== key)) return;
       var h = Math.round(o.w * lh / MD_W * 10) / 10;
+      // 以前存的高度太高、紙的最後面就是這張卡片：紙等一下也收回來（使用者自己加長的那段不動）
+      if (h < o.h - 0.5 && self.H <= Math.ceil((o.y + o.h + 40) / GRID) * GRID) tail = true;
       if (o.y + h > MAX_H - 10) {
         if (h > MAX_H - 30) o.y = 20;
         else o.y = Math.min(o.y, MAX_H - 10 - h);
@@ -1352,7 +1371,7 @@
       // 插入時估的高度太高、紙加長太多：收回到剛好放得下（不比插入前短，也不切到筆跡）
       var fit = Math.max(need, g.from, this.minH());
       if (fit < this.H) { this.setH(fit); g.h.to = fit; grew = true; }
-    }
+    } else if (tail && this.minH() < this.H) { this.setH(this.minH()); grew = true; }
     if (g && (cardKey(g.o, false) === key || cardKey(g.o, true) === key)) this.insGuess = null;
     if (grew && this.loaded) this.changed();
     this.requestDraw();
@@ -1380,8 +1399,11 @@
     if (file.size > 300000) { this.status("這個檔案太大（超過 300 KB），請分成幾個小一點的 .md"); return Promise.resolve(); }
     return file.text().then(function (txt) {
       if (/\u0000/.test(txt)) throw new Error("binary");
-      var name = file.name || "筆記.md", h = Math.min(MAX_H - 60, X.guessCardH(txt));
-      self.addObj({ kind: "md", md: txt, name: name, x: Math.round((W - MD_W) / 2), y: Math.round(self.visibleTop() + 20), w: MD_W, h: h },
+      // 高度：同一份已經排過就直接用排好的（不用估），不然先用字數估，排好再修正
+      var name = file.name || "筆記.md", o = { kind: "md", md: txt, name: name, x: Math.round((W - MD_W) / 2), y: Math.round(self.visibleTop() + 20), w: MD_W };
+      var lay = cardLay(o);
+      o.h = Math.min(MAX_H - 60, lay ? lay.lh : X.guessCardH(txt));
+      self.addObj(o,
         "insMd", "已插入 " + name + "：可以直接在上面寫字、劃重點；用「選取」點一下就能移動、縮放、刪除");
     }).catch(function () { self.status("讀不出這個檔案：請選 .md 或 .txt 的文字檔"); });
   };
@@ -1511,7 +1533,7 @@
   };
   Pad.prototype.syncPenOnly = function () { this.penBox.checked = pref.penOnly === true; };
   // 筆停住變直線、標準圖形的開關：pref.snapOff＝關掉（停多久是固定的 HOLD_MS）
-  Pad.prototype.syncSnap = function () { this.snapBox.checked = pref.snapOff !== true; };
+  Pad.prototype.syncSnap = function () { this.snapBox.checked = pref.snapOff !== true; this.scribBox.checked = pref.scribOff !== true; };
 
   Pad.prototype.bindTools = function () {
     var self = this;
@@ -1595,6 +1617,10 @@
     });
     this.snapBox.addEventListener("change", function () {
       pref.snapOff = !self.snapBox.checked; savePref();
+      openPads.forEach(function (p) { p.syncSnap(); });
+    });
+    this.scribBox.addEventListener("change", function () {
+      pref.scribOff = !self.scribBox.checked; savePref();
       openPads.forEach(function (p) { p.syncSnap(); });
     });
     // 插入：三個按鈕（圖片、貼上、.md）；選好檔案就放到紙上
@@ -1835,6 +1861,8 @@
       self.busy = false;
       if (a.mode === "draw") {
         clearTimeout(a.timer);
+        // 在寫好的字上畫圈圈、來回亂畫：把蓋住的字擦掉（這一筆也不留）
+        if (e.type === "pointerup" && !a.straight && !a.shaped && a.s.t !== "hl" && pref.scribOff !== true && self.scribbleErase(a.s)) return;
         if (a.straight || a.shaped || a.s.t === "hl") self.requestDraw();
         else if (a.s.p.length === 3) drawStroke(self.ctx, a.s, a.pal);
         else { setColor(self.ctx, a.s, a.pal); tail(self.ctx, a.s); self.ctx.globalAlpha = 1; }
@@ -1888,6 +1916,51 @@
       if (near(s, x, y, R + baseW(s))) { a.removed.push([i, s]); this.strokes.splice(i, 1); hit = true; }
     }
     if (hit) this.redraw();
+  };
+
+  /* 畫圈塗掉：這一筆像在字上亂畫（X.scribble：繞了快兩圈以上，或來回 6 次以上，而且畫得很密），
+     而且蓋住了寫好的筆畫（一筆有 55% 以上的點在它的範圍裡）→ 那些筆畫和這一筆一起擦掉，淡出。
+     蓋住的東西要佔亂畫範圍的一大部分：大片塗色裡剛好有一個小點，不算。
+     記成兩步：先「加了這一筆」再「刪掉這些」。按一次復原＝字回來、亂畫的那筆照畫的樣子留著
+     （跟沒有這個功能時一樣）；再按一次才拿掉那一筆 */
+  Pad.prototype.scribbleErase = function (s) {
+    var k = this.scale * this.z, sc = X.scribble(s.p, k);
+    if (!sc) return false;
+    var b = sc.box, m = baseW(s) / 2 + 3 / k, hits = [], i, j;
+    var u = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    for (i = 0; i < this.strokes.length; i++) {
+      var t = this.strokes[i], p = t.p, n = p.length / 3, r = m + baseW(t) / 2, near0 = false, inside = 0;
+      if (t === s) continue;
+      for (j = 0; j < n && !near0; j++) near0 = p[3 * j] > b.x0 - r && p[3 * j] < b.x1 + r && p[3 * j + 1] > b.y0 - r && p[3 * j + 1] < b.y1 + r;
+      if (!near0) continue;
+      for (j = 0; j < n; j++) if (X.inHull(sc.hull, p[3 * j], p[3 * j + 1], r)) inside++;
+      if (inside < 0.55 * n) continue;
+      hits.push(i);
+      for (j = 0; j < n; j++) {
+        u.x0 = Math.min(u.x0, p[3 * j]); u.x1 = Math.max(u.x1, p[3 * j]);
+        u.y0 = Math.min(u.y0, p[3 * j + 1]); u.y1 = Math.max(u.y1, p[3 * j + 1]);
+      }
+    }
+    if (!hits.length) return false;
+    if (Math.max((u.x1 - u.x0) / Math.max(1e-6, b.x1 - b.x0), (u.y1 - u.y0) / Math.max(1e-6, b.y1 - b.y0)) < 0.35) return false;
+    var at = this.strokes.lastIndexOf(s), items = [[at, s]];
+    this.push({ t: "add", s: s });
+    this.strokes.splice(at, 1);
+    for (i = hits.length - 1; i >= 0; i--) { items.push([hits[i], this.strokes[hits[i]]]); this.strokes.splice(hits[i], 1); }
+    this.push({ t: "del", items: items });
+    this.fade = { items: items.map(function (it) { return it[1]; }), t0: Date.now() };
+    this.requestDraw();
+    this.hint("scrib", "畫圈塗掉了蓋住的字（按「復原」拿回來；不想要這個功能可以在「更多」裡關掉）");
+    return true;
+  };
+  // 剛擦掉的筆畫淡出（FADE_MS 毫秒）
+  Pad.prototype.drawFade = function (ctx, pal) {
+    var f = this.fade, t = (Date.now() - f.t0) / FADE_MS;
+    if (t >= 1) { this.fade = null; return; }
+    fadeMul = 1 - t;
+    drawAll(ctx, f.items, pal);
+    fadeMul = 1;
+    this.requestDraw();
   };
 
   Pad.prototype.push = function (h) { this.hist.push(h); this.fut = []; this.changed(); };
