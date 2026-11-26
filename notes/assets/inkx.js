@@ -298,6 +298,25 @@ window.CGEP_INKX = (function () {
   function mathSpan(tex, display) {
     return display ? '<div class="arithmatex">\\[' + esc(tex) + "\\]</div>" : '<span class="arithmatex">\\(' + esc(tex) + "\\)</span>";
   }
+  // 粗體、斜體、刪除線、螢光標記
+  function emph(s) {
+    s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, "<strong>$1</strong>").replace(/__(?=\S)([\s\S]*?\S)__/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*(?=[^\s*])([^*]*?[^\s*])\*(?!\*)/g, "$1<em>$2</em>");
+    s = s.replace(/(^|[^\w])_(?=[^\s_])([^_]*?[^\s_])_(?![\w])/g, "$1<em>$2</em>");
+    s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, "<del>$1</del>");
+    return s.replace(/==(?=\S)([\s\S]*?\S)==/g, "<mark>$1</mark>");
+  }
+  // 網址最後面的標點（句點、逗號、右括號…）通常不是網址的一部分；右括號要成對才留著（例如維基百科的網址）
+  function trimUrl(u) {
+    var rest = "";
+    for (;;) {
+      var c = u.charAt(u.length - 1);
+      if (/[.,;:!?'\]}*_~]/.test(c) || (c === ")" && (u.match(/\(/g) || []).length < (u.match(/\)/g) || []).length)) { rest = c + rest; u = u.slice(0, -1); }
+      else return [u, rest];
+    }
+  }
+  var LINKS = false;                     // mdToHtml(src, { links: true })：http(s) 連結可以點（文章裡的問答用）
+  function anchor(href, html) { return '<a class="md-a" href="' + href + '" target="_blank" rel="noopener noreferrer">' + html + "</a>"; }
   // 行內：程式碼、數學式先收起來（裡面的 * _ 不能被當成粗體），其他文字跳脫後再處理粗體、斜體、連結
   function inline(s) {
     var kept = [];
@@ -308,13 +327,23 @@ window.CGEP_INKX = (function () {
     s = s.replace(/(^|[^\\$])\$(?=\S)([^$\n]*?\S)\$(?!\d)/g, function (m, pre, c) { return pre + keep(mathSpan(c, false)); });
     s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|~$>])/g, function (m, c) { return keep(esc(c)); });
     s = esc(s);
-    s = s.replace(/!\[([^\]]*)\]\([^)\s]*(?:\s+&quot;[^&]*&quot;)?\)/g, function (m, alt) { return '<span class="md-img">［圖片' + (alt ? "：" + alt : "") + "］</span>"; });
-    s = s.replace(/\[([^\]]+)\]\([^)\s]*(?:\s+&quot;[^&]*&quot;)?\)/g, '<span class="md-a">$1</span>');
-    s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, "<strong>$1</strong>").replace(/__(?=\S)([\s\S]*?\S)__/g, "<strong>$1</strong>");
-    s = s.replace(/(^|[^*])\*(?=[^\s*])([^*]*?[^\s*])\*(?!\*)/g, "$1<em>$2</em>");
-    s = s.replace(/(^|[^\w])_(?=[^\s_])([^_]*?[^\s_])_(?![\w])/g, "$1<em>$2</em>");
-    s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, "<del>$1</del>");
-    s = s.replace(/==(?=\S)([\s\S]*?\S)==/g, "<mark>$1</mark>");
+    // 網址裡可以有一層成對的括號（例如維基百科的網址）
+    s = s.replace(/!\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+&quot;[^&]*&quot;)?\)/g, function (m, alt) { return '<span class="md-img">［圖片' + (alt ? "：" + alt : "") + "］</span>"; });
+    // 連結：[文字](網址)。網址只接受 http(s)（javascript: 之類的一律當成文字）；整個連結先收起來，
+    // 後面找「直接寫出來的網址」時才不會在裡面再包一層
+    s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))*)(?:\s+&quot;[^&]*&quot;)?\)/g, function (m, text, url) {
+      return LINKS && /^https?:\/\/[^\/]/i.test(url) ? keep(anchor(url, emph(text))) : '<span class="md-a">' + text + "</span>";
+    });
+    if (LINKS) {
+      // <https://…> 和直接寫在文字裡的網址（只認英數字和網址符號，後面緊接的中文不算）
+      s = s.replace(/&lt;(https?:\/\/[^\s]+?)&gt;/gi, function (m, url) { return keep(anchor(url, url)); });
+      s = s.replace(/https?:\/\/[A-Za-z0-9\-._~:\/?#\[\]@!$&'()*+,;=%]+/g, function (m) {
+        var cut = m.search(/&(quot|lt|gt);/), tail = cut >= 0 ? m.slice(cut) : "", t = trimUrl(cut >= 0 ? m.slice(0, cut) : m);
+        if (!/^https?:\/\/[^\/]/i.test(t[0])) return m;
+        return keep(anchor(t[0], t[0])) + t[1] + tail;
+      });
+    }
+    s = emph(s);
     for (var g = 0; g < 3 && /\u0001\d+\u0002/.test(s); g++) s = s.replace(/\u0001(\d+)\u0002/g, function (m, i) { return kept[+i]; });
     return s;
   }
@@ -422,7 +451,11 @@ window.CGEP_INKX = (function () {
     }).join("") + "</" + tag + ">");
     return i;
   }
-  function mdToHtml(src) {
+  function mdToHtml(src, opt) {
+    LINKS = !!(opt && opt.links);
+    try { return mdBlocks(src); } finally { LINKS = false; }
+  }
+  function mdBlocks(src) {
     var lines = String(src).replace(/^﻿/, "").replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n");
     // 開頭的 YAML 設定（--- 包起來、裡面都是「名稱: 值」）不顯示。
     // 只是拿 --- 當分隔線的話（裡面有一般文字），照常顯示，不能把第一節吃掉
@@ -470,10 +503,17 @@ window.CGEP_INKX = (function () {
       '.mdc mjx-container[display="true"]{display:block;text-align:center;margin:.5em 0;max-width:100%}' +
       '.mdc mjx-container[display="true"] svg{max-width:100%}';
   }
+  // MathJax 是延後載入的：頁面剛打開就插入有數學式的筆記時，等它載好（最多 30 秒），不要直接算排版失敗
   function mathJaxReady() {
-    var MJ = window.MathJax;
-    if (MJ && MJ.typesetPromise && MJ.startup && MJ.startup.promise) return MJ.startup.promise;
-    return Promise.reject(new Error("MathJax 還沒載入"));
+    var t0 = Date.now();
+    return new Promise(function (res, rej) {
+      (function poll() {
+        var MJ = window.MathJax;
+        if (MJ && MJ.typesetPromise && MJ.startup && MJ.startup.promise) return MJ.startup.promise.then(res, rej);
+        if (Date.now() - t0 > 30000) return rej(new Error("MathJax 還沒載入"));
+        setTimeout(poll, 150);
+      })();
+    });
   }
   // 量高度用的獨立小頁面：網站自己的樣式（例如程式碼區塊比較小的字）不會套進去，
   // 跟卡片畫成圖時的環境一樣，量出來的高度才不會比圖短（以前就是這樣把卡片下面切掉的）
@@ -502,7 +542,8 @@ window.CGEP_INKX = (function () {
   }
   // 排版：數學式先在網頁裡排好（MathJax 在這裡），整張卡片複製一份（連同用到的公式字形），
   // 在獨立小頁面量高度，再轉成 XHTML 字串。之後要畫哪一段都用這份（drawCard）
-  function layoutCard(md, name, dark) {
+  // fv：檢查高度用的清晰度（每單位幾個像素，跟紙上畫的一樣）；沒給就只用 1/8 小圖量
+  function layoutCard(md, name, dark, fv) {
     var box = document.createElement("div");
     box.className = "mdc";
     box.innerHTML = '<style>' + cardCss(dark) + "</style>" + (name ? '<div class="mdc-name">' + esc(name) + "</div>" : "") + mdToHtml(md);
@@ -532,7 +573,7 @@ window.CGEP_INKX = (function () {
         var lh = Math.ceil(el.getBoundingClientRect().height) + 2;
         el.remove();
         var xhtml = new XMLSerializer().serializeToString(copy);
-        return imgHeight({ lh: lh, enc: encodeURIComponent(xhtml) });
+        return imgHeight({ lh: lh, enc: encodeURIComponent(xhtml) }).then(function (lay) { return fv ? fitBottom(lay, fv) : lay; });
       });
     }).then(function (r) { box.remove(); return r; }, function (e) { box.remove(); throw e; });
   }
@@ -581,6 +622,24 @@ window.CGEP_INKX = (function () {
       lay.lh = Math.ceil((last + 2) / f);
       // 量的範圍最底下還是卡片：圖比預估高很多，放大範圍再量一次
       if (last >= cv.height - 2 && (tries || 0) < 3) return imgHeight(lay, (tries || 0) + 1);
+      return lay;
+    }, function () { return lay; });
+  }
+  // 最後再用紙上實際的清晰度把卡片最後一段畫出來，找卡片真正的底：有些手機上，小圖和紙上的排版會差一點點，
+  // 這樣量出來的高度就跟看到的一模一樣，下面不會多出空白，也不會切到邊框。
+  // 這一段全空＝卡片在更上面就結束了，往上找；畫到最下面還是卡片＝往下找（各最多 4 次）
+  function fitBottom(lay, f, n) {
+    n = n || 0;
+    var y0 = Math.max(0, lay.lh - 400), h = lay.lh - y0 + 300;
+    return drawCard(lay, f, y0, h).then(function (cv) {
+      var g = cv.getContext("2d"), H2 = cv.height, last = -1;
+      [0.25, 0.5, 0.75].forEach(function (c) {
+        var d = g.getImageData(Math.floor(cv.width * c), 0, 1, H2).data;
+        for (var y = H2 - 1; y > last; y--) if (d[y * 4 + 3] > 0) { last = y; break; }
+      });
+      if (last < 0 && y0 > 0 && n < 4) { lay.lh = y0; return fitBottom(lay, f, n + 1); }
+      if (last >= H2 - 1 && n < 4) { lay.lh = Math.ceil(y0 + h); return fitBottom(lay, f, n + 1); }
+      if (last >= 0) lay.lh = Math.ceil(y0 + (last + 1) / f);
       return lay;
     }, function () { return lay; });
   }

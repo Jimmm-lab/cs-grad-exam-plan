@@ -263,8 +263,15 @@
   // 清晰度：每個卡片單位幾個像素，取 2 的次方（0.25–4），縮放時才不會一直重畫
   function cardF(x) { return Math.min(4, Math.max(0.25, Math.pow(2, Math.ceil(Math.log(Math.max(0.25, x)) / Math.LN2)))); }
   function cardLay(o) { var e = lays[cardKey(o, darkNow)]; return e && e.lay; }   // 已經排好的（沒有就 null，不會開始排）
+  // 量卡片高度用的清晰度：跟紙在 100% 時畫卡片的一樣（最多 2，免得檢查用的圖太大張）
+  function dispF() {
+    var p = activePad || openPads[0];
+    return Math.min(2, cardF(p ? p.ratio * p.scale : 1));
+  }
+  // e.p：排好的 Promise（插入時等它排好才放上紙）。排版失敗過的，過 8 秒再要就重排一次
   function layOf(o, dark) {
     var key = cardKey(o, dark), e = lays[key];
+    if (e && e.fail && Date.now() - e.failAt > 8000) { delete lays[key]; layKeys.splice(layKeys.indexOf(key), 1); e = null; }
     if (e) { e.t = Date.now(); return e; }
     e = lays[key] = { t: Date.now(), lay: null, fail: false };
     layKeys.push(key);
@@ -272,13 +279,17 @@
       layKeys.sort(function (a, b) { return lays[a].t - lays[b].t; });
       delete lays[layKeys.shift()];
     }
-    X.layoutCard(o.md, o.name, dark).then(function (lay) {
+    e.p = X.layoutCard(o.md, o.name, dark, dispF()).then(function (lay) {
       e.lay = lay;
       openPads.forEach(function (p) { p.cardReady(key, lay.lh); });
-    }, function () {
+      return lay;
+    }, function (err) {
       e.fail = true;
+      e.failAt = Date.now();
       openPads.forEach(function (p) { p.requestDraw(); });
+      throw err;
     });
+    e.p.catch(function () {});
     return e;
   }
   X.debugTiles = function (i) { return tiles.filter(function (t) { return i == null || t.i === i; }).map(function (t) { return i == null ? [t.f, t.i, t.cv.width, t.cv.height] : t.cv; }); };   // 測試用
@@ -326,6 +337,8 @@
   // 就不會再通知 cardReady：例如刪掉再插入、插到同一頁的另一題、關掉再打開。所以畫的時候對一次，
   // 不一樣就修正（每份排版結果只對一次，不會一直改）
   var fitted = typeof WeakMap === "function" ? new WeakMap() : null;
+  // 插入時紙自動加長了多少：o → { from, to }（只記在這次打開的頁面裡）。刪掉它時，紙長還是 to 就收回到 from
+  var grown = typeof WeakMap === "function" ? new WeakMap() : { get: function () {}, set: function () {} };
   function fitCard(o, key, lay) {
     if (!fitted || fitted.get(o) === lay) return;
     fitted.set(o, lay);
@@ -1298,7 +1311,14 @@
       if (this.sel.indexOf(this.objs[i]) >= 0) { gone.push([i, this.objs[i]]); this.objs.splice(i, 1); }
     }
     this.setSel([]);
-    this.push({ t: "del", items: removed, objs: gone });
+    // 刪掉的插入物當初讓紙自動加長了、之後紙長也沒動過：那一段紙一起收回（不會切到別的東西，可以復原）
+    var h0 = this.H, back = h0, more = true;
+    while (more) {
+      more = false;
+      gone.forEach(function (it) { var r = grown.get(it[1]); if (r && r.to === back && r.from < back) { back = r.from; more = true; } });
+    }
+    if (back < h0) { var fit = Math.max(back, this.minH()); if (fit < h0) this.setH(fit); }
+    this.push({ t: "del", items: removed, objs: gone, h0: h0, h1: this.H });
     this.redraw();
     this.status("已刪除選取的東西（可以按「復原」救回來）");
   };
@@ -1331,6 +1351,7 @@
     var need = Math.ceil((o.y + o.h + 40) / GRID) * GRID;
     if (need > this.H) this.setH(Math.min(MAX_H, need));
     this.objs.push(o);
+    if (this.H > H0) grown.set(o, { from: H0, to: this.H });
     var h = { t: "addO", o: o, from: H0, to: this.H };
     this.push(h);
     // .md 的高度是先估的（通常估太高）：排版好之後，cardReady 把多加長的紙收回來
@@ -1345,7 +1366,7 @@
   // .md 排好之後才知道真正的高度：更新卡片的高度，超出紙的話把紙加長。
   // 紙最長 MAX_H（大約 25 個手機畫面）；連這樣都放不下才把整張卡片縮小放進去，絕不切掉
   Pad.prototype.cardReady = function (key, lh) {
-    var self = this, grew = false, shrunk = false, tail = false;
+    var self = this, grew = false, shrunk = false, tail = false, H1 = this.H;
     this.objs.forEach(function (o) {
       if (o.kind !== "md" || (cardKey(o, false) !== key && cardKey(o, true) !== key)) return;
       var h = Math.round(o.w * lh / MD_W * 10) / 10;
@@ -1373,6 +1394,8 @@
       if (fit < this.H) { this.setH(fit); g.h.to = fit; grew = true; }
     } else if (tail && this.minH() < this.H) { this.setH(this.minH()); grew = true; }
     if (g && (cardKey(g.o, false) === key || cardKey(g.o, true) === key)) this.insGuess = null;
+    // 紙長因為卡片改了：自動加長的紀錄跟著改（之後刪掉卡片才收得回正確的長度）
+    if (this.H !== H1) this.objs.forEach(function (o) { var r = grown.get(o); if (r && r.to === H1) r.to = self.H; });
     if (grew && this.loaded) this.changed();
     this.requestDraw();
     if (this.sel.length) this.placeSelBar();
@@ -1399,12 +1422,17 @@
     if (file.size > 300000) { this.status("這個檔案太大（超過 300 KB），請分成幾個小一點的 .md"); return Promise.resolve(); }
     return file.text().then(function (txt) {
       if (/\u0000/.test(txt)) throw new Error("binary");
-      // 高度：同一份已經排過就直接用排好的（不用估），不然先用字數估，排好再修正
-      var name = file.name || "筆記.md", o = { kind: "md", md: txt, name: name, x: Math.round((W - MD_W) / 2), y: Math.round(self.visibleTop() + 20), w: MD_W };
-      var lay = cardLay(o);
-      o.h = Math.min(MAX_H - 60, lay ? lay.lh : X.guessCardH(txt));
-      self.addObj(o,
-        "insMd", "已插入 " + name + "：可以直接在上面寫字、劃重點；用「選取」點一下就能移動、縮放、刪除");
+      // 先排好版、量好真正的高度，才放到紙上：卡片一出現就是正確的大小，紙也剛好加長到放得下，
+      // 不會先用估的高度撐出一大塊空白再縮回來。排版失敗才用字數估（之後重排成功會再修正）
+      var name = file.name || "筆記.md", o = { kind: "md", md: txt, name: name, w: MD_W }, e = layOf(o, darkNow), wait = !e.lay;
+      if (wait) self.status("正在排版 " + name + "…", 60000);
+      return e.p.then(function (lay) { return lay.lh; }, function () { return X.guessCardH(txt); }).then(function (lh) {
+        if (wait) self.status("");
+        o.x = Math.round((W - MD_W) / 2);
+        o.y = Math.round(self.visibleTop() + 20);
+        o.h = Math.min(MAX_H - 60, lh);
+        self.addObj(o, "insMd", "已插入 " + name + "：可以直接在上面寫字、劃重點；用「選取」點一下就能移動、縮放、刪除");
+      });
     }).catch(function () { self.status("讀不出這個檔案：請選 .md 或 .txt 的文字檔"); });
   };
   Pad.prototype.insertFiles = function (files) {
@@ -1975,6 +2003,7 @@
     else if (h.t === "del") {
       for (i = h.items.length - 1; i >= 0; i--) st.splice(h.items[i][0], 0, h.items[i][1]);
       for (i = (h.objs || []).length - 1; i >= 0; i--) ob.splice(h.objs[i][0], 0, h.objs[i][1]);
+      if (h.h0 != null && h.h0 !== h.h1) this.setH(h.h0);
     }
     else if (h.t === "clear") { this.strokes = h.items.slice(); this.objs = (h.objs || []).slice(); }
     else if (h.t === "h") this.setH(h.from);
@@ -1996,6 +2025,7 @@
     else if (h.t === "del") {
       for (i = 0; i < h.items.length; i++) st.splice(h.items[i][0], 1);
       for (i = 0; i < (h.objs || []).length; i++) ob.splice(h.objs[i][0], 1);
+      if (h.h0 != null && h.h0 !== h.h1) this.setH(h.h1);
     }
     else if (h.t === "clear") { this.strokes = []; this.objs = []; }
     else if (h.t === "h") this.setH(h.to);
@@ -2074,7 +2104,7 @@
     // .md 卡片用淺色重新排版，一段一段畫好再拼起來
     var jobs = this.objs.filter(function (o) { return o.kind === "md"; }).map(function (o) {
       var f = k * o.w / MD_W;
-      return X.layoutCard(o.md, o.name, false).then(function (lay) {
+      return X.layoutCard(o.md, o.name, false, Math.min(2, Math.max(0.25, f))).then(function (lay) {
         var th = TILE_PX / f, parts = [], chain = Promise.resolve();
         for (var y0 = 0; y0 < lay.lh; y0 += th) {
           (function (y0) {

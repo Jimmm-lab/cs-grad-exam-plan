@@ -1,7 +1,8 @@
 /* 文章裡的「我的問答」：把問其他 AI 的問與答（.md 檔）插在教材的段落下面。
  *
  * - 右下角的問號按鈕：選 .md 檔 → 點一下要放的段落 → 問答放在那一段的下面（可以一次選好幾個檔）。
- * - 平常收起來，只顯示問號和問題；點一下展開看回答（標題、清單、表格、程式碼、數學式都照常排版）。
+ * - 平常收起來，只顯示問號和問題；點一下展開看回答（標題、清單、表格、程式碼、數學式都照常排版，
+ *   回答裡的 http(s) 連結可以點，在新分頁打開）。
  *   回答下面可以改問題、移動到別的段落、刪除（按兩次才刪）、收起。
  * - 問題怎麼抓：檔案開頭設定的 title／question → 第一個標題（「問題」「You」這種只是標籤的，拿它下面那一段）→
  *   「問：」「Q:」「You said:」開頭的那一段 → 都沒有就拿第一段（這時回答保留全文）。抓錯了按「改問題」。
@@ -137,9 +138,10 @@ window.CGEP_QA = (function () {
     var t = String(q || "").replace(/\s*\n\s*/g, " ").replace(/^\s*(#{1,6}\s+|>\s*|[-*+]\s+|\d+[.)]\s+)/, "");
     return X.mdToHtml(t).replace(/^<p>([\s\S]*)<\/p>$/, "$1") || esc(t);
   }
-  // 回答裡的標題換成一般的粗體段落：不會比教材的標題大，目錄也不會把它當成小節
+  // 回答裡的標題換成一般的粗體段落：不會比教材的標題大，目錄也不會把它當成小節。
+  // 連結（[文字](網址)、<網址>、直接寫的 http(s) 網址）可以點，在新分頁打開
   function bodyHtml(md) {
-    return X.mdToHtml(md || "").replace(/<(\/?)h([1-6])>/g, function (s, close, n) { return close ? "</div>" : '<div class="qa-h qa-h' + n + '">'; });
+    return X.mdToHtml(md || "", { links: true }).replace(/<(\/?)h([1-6])>/g, function (s, close, n) { return close ? "</div>" : '<div class="qa-h qa-h' + n + '">'; });
   }
   function dateOf(t) { var d = new Date(t); return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); }
   // 數學式用網頁的 MathJax 排（還沒載入好就等它）；排好再交給 nav.js 調整短公式和手機上的表格
