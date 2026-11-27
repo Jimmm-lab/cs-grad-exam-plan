@@ -1,7 +1,8 @@
 /* 手寫板的附加功能，給 ink.js 用：
  * - fitShape、shapePoints：筆停住時認出畫的是直線、圓、橢圓、三角形、矩形還是多邊形，換成標準的圖形
  * - scribble、inHull：認出「在字上畫圈圈、來回亂畫」（畫圈塗掉），和它蓋住的範圍
- * - mdToHtml：把 .md 筆記轉成 HTML（標題、清單、表格、程式碼、引用、數學式）；原文裡的 HTML 一律當成文字顯示
+ * - mdToHtml：把 .md 筆記轉成 HTML（標題、清單、表格、程式碼、引用、數學式）；原文裡的 HTML 除了 <br>、
+ *   幾個不帶屬性的格式標籤（上下標、粗體…）和字元寫法（&nbsp; 這種），一律當成文字顯示
  * - renderCard：把 .md 排版成一張卡片圖（數學式用網頁上的 MathJax 排），手寫板把它畫在紙上
  * - prepImage：插入的圖片縮到最長邊 1600 px、壓成 JPEG 或 PNG，再用內容算出 id（同一張圖只存一份）
  */
@@ -326,6 +327,11 @@ window.CGEP_INKX = (function () {
     s = s.replace(/\$\$([\s\S]+?)\$\$/g, function (m, c) { return keep(mathSpan(c, false)); });
     s = s.replace(/(^|[^\\$])\$(?=\S)([^$\n]*?\S)\$(?!\d)/g, function (m, pre, c) { return pre + keep(mathSpan(c, false)); });
     s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|~$>])/g, function (m, c) { return keep(esc(c)); });
+    // 原文裡的 HTML 大多當成文字顯示，只有這幾種安全又常用的照常排：<br>（AI 在表格格子裡換行都用它）、
+    // 不帶屬性的格式標籤（上下標、粗體、斜體、底線、螢光、刪除線、按鍵）、常見的字元寫法（&nbsp; &lt; &#169; 這種）
+    s = s.replace(/<br\s*\/?>/gi, function () { return keep("<br>"); });
+    s = s.replace(/<(\/?)(sup|sub|b|strong|i|em|u|mark|s|del|ins|kbd|small)>/gi, function (m, c, t) { return keep("<" + c + t.toLowerCase() + ">"); });
+    s = s.replace(/&(nbsp|lt|gt|amp|quot|apos|#\d{1,7}|#x[0-9a-f]{1,6});/gi, function (m) { return keep(m); });
     s = esc(s);
     // 網址裡可以有一層成對的括號（例如維基百科的網址）
     s = s.replace(/!\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+&quot;[^&]*&quot;)?\)/g, function (m, alt) { return '<span class="md-img">［圖片' + (alt ? "：" + alt : "") + "］</span>"; });
