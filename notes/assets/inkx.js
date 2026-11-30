@@ -457,12 +457,71 @@ window.CGEP_INKX = (function () {
     }).join("") + "</" + tag + ">");
     return i;
   }
+  /* AI 用程式寫 .md 檔時，常把 LaTeX 的反斜線當成跳脫字元：\rightarrow 的 \r 變成換行、\times 的 \t 變成 Tab、
+   * \neq 的 \n 變成換行，\frac \beta \vec \alpha 的 \f \b \v \a 變成看不見的控制字元，公式就壞掉了。
+   * texFix 把它們換回「反斜線＋字母」：
+   * - 控制字元（一般文字裡不會出現）：一律換回來。
+   * - 換行、Tab：只有後面接的字母剛好湊成一個 LaTeX 指令（例如 ightarrow → \rightarrow、imes → \times），
+   *   而且是在數學式裡（上一行停在還沒結束的 $…、在 $$ 區塊裡），或指令夠長、不可能是一般文字時才換。
+   *   程式碼區塊裡的 Tab 不動。 */
+  function cmdSet(str) { var o = {}; str.split(" ").forEach(function (w) { o[w] = 1; }); return o; }
+  var TEXCMD = {
+    r: cmdSet("right rightarrow rightharpoonup rightharpoondown rightleftharpoons rightrightarrows rho rangle rfloor rceil rbrace rbrack rm rvert rVert restriction"),
+    n: cmdSet("neq ne nabla nu neg not notin nmid newline nexists nleq ngeq nless ngtr natural nearrow nwarrow nsubseteq nsupseteq nparallel ni nolimits"),
+    t: cmdSet("times theta tau text textbf textit textrm texttt textsf textstyle textnormal tan tanh to top triangle triangleq triangleleft triangleright tilde therefore tfrac tbinom tiny twoheadrightarrow")
+  };
+  // 這一行最後是不是停在還沒結束的行內公式裡（單獨的 $ 有單數個，或 \( 比 \) 多）
+  function openInline(L) {
+    var t = L.replace(/\\\\/g, "").replace(/\\\$/g, "").replace(/\$\$/g, "");
+    return (t.match(/\$/g) || []).length % 2 === 1 || (t.match(/\\\(/g) || []).length > (t.match(/\\\)/g) || []).length;
+  }
+  function texFix(src) {
+    var s = String(src);
+    if (!/[\x07\x08\x09\x0b\x0c\r]/.test(s) && !/\$|\\\(|\\\[/.test(s)) return s;
+    s = s.replace(/\x07/g, "\\a").replace(/\x08/g, "\\b").replace(/\x0b/g, "\\v").replace(/\x0c/g, "\\f");
+    // 單獨的 \r（後面不是 \n）：檔案本身用 \n 換行時，它不會是真的換行
+    if (s.indexOf("\n") >= 0) s = s.replace(/\r(?!\n)([A-Za-z]+)/g, function (m, w) { return TEXCMD.r["r" + w] ? "\\r" + w : m; });
+    var lines = s.replace(/\r\n?/g, "\n").split("\n"), out = [], fence = null, disp = false, m;
+    for (var i = 0; i < lines.length; i++) {
+      var L = lines[i], f = /^ {0,3}(`{3,}|~{3,})/.exec(L), merged = false;
+      if (fence) { out.push(L); if (f && f[1][0] === fence[0] && f[1].length >= fence.length) fence = null; continue; }
+      if (f) { fence = f[1]; out.push(L); continue; }
+      // 上一行停在行內公式裡（或在顯示公式的區塊裡），這一行開頭的字母湊成 \r… 或 \n… 指令：
+      // 本來是同一行，接回去
+      var prev = out.length ? out[out.length - 1] : null;
+      if (prev != null && (m = /^([A-Za-z]+)/.exec(L))) {
+        var inl = openInline(prev);
+        if (inl || disp) {
+          var c = TEXCMD.r["r" + m[1]] ? "r" : TEXCMD.n["n" + m[1]] ? "n" : "";
+          // 行內公式要在這一行收尾（有 $ 或 \)）才接：「花了 $5」下一行剛好是 ho… 這種一般文字不會被接起來
+          // 區塊裡一個字母的（\nu、\ne、\rm）要上一行是空白結尾（原本反斜線前面的空格）才接
+          if (c && (inl ? /\$|\\\)/.test(L) : m[1].length >= 2 || (/\S[ \t]$/.test(prev) && !/^\s*(\$\$|\\\[)\s*$/.test(prev)))) { L = fixTabs(L, true); out[out.length - 1] = prev + "\\" + c + L; merged = true; }
+        }
+      }
+      if (!merged) L = fixTabs(L, disp);
+      // 進出顯示公式的區塊：$$ 有單數個，或一行開頭是 \[、結尾是 \]
+      if ((L.replace(/\\\$/g, "").match(/\$\$/g) || []).length % 2 === 1) disp = !disp;
+      else if (/^\s*\\\[/.test(L) && !/\\\]/.test(L)) disp = true;
+      else if (/\\\]\s*$/.test(L) && !/\\\[/.test(L)) disp = false;
+      if (!merged) out.push(L);
+    }
+    return out.join("\n");
+  }
+  // Tab 後面的字母湊成 \t… 指令：在數學式裡，或指令有 4 個字母以上（\text、\times、\theta…）才換回 \t
+  function fixTabs(L, disp) {
+    if (L.indexOf("\t") < 0) return L;
+    return L.replace(/\t([A-Za-z]+)/g, function (m, w, at) {
+      var cmd = "t" + w;
+      if (!TEXCMD.t[cmd]) return m;
+      return disp || cmd.length >= 4 || openInline(L.slice(0, at)) ? "\\t" + w : m;
+    });
+  }
   function mdToHtml(src, opt) {
     LINKS = !!(opt && opt.links);
     try { return mdBlocks(src); } finally { LINKS = false; }
   }
   function mdBlocks(src) {
-    var lines = String(src).replace(/^﻿/, "").replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n");
+    var lines = texFix(src).replace(/^﻿/, "").replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n");
     // 開頭的 YAML 設定（--- 包起來、裡面都是「名稱: 值」）不顯示。
     // 只是拿 --- 當分隔線的話（裡面有一般文字），照常顯示，不能把第一節吃掉
     if (/^---\s*$/.test(lines[0])) {
@@ -707,6 +766,6 @@ window.CGEP_INKX = (function () {
     }).then(function (r) { URL.revokeObjectURL(url); return r; }, function (e) { URL.revokeObjectURL(url); throw e; });
   }
 
-  return { fitShape: fitShape, shapePoints: shapePoints, SHAPE_NAME: SHAPE_NAME, scribble: scribble, inHull: inHull, mdToHtml: mdToHtml, renderCard: renderCard,
+  return { fitShape: fitShape, shapePoints: shapePoints, SHAPE_NAME: SHAPE_NAME, scribble: scribble, inHull: inHull, mdToHtml: mdToHtml, texFix: texFix, renderCard: renderCard,
     layoutCard: layoutCard, drawCard: drawCard, guessCardH: guessCardH, MD_W: MD_W, prepImage: prepImage };
 })();

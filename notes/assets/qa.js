@@ -85,6 +85,8 @@ window.CGEP_QA = (function () {
   function plain(s) { return String(s).replace(/[*_`~]+/g, "").replace(/\s+/g, " ").trim(); }
   function base(name) { return String(name || "問答").replace(/\.(md|markdown|txt)$/i, ""); }
   function splitQA(src, name) {
+    // 先把被當成跳脫字元弄壞的 LaTeX（\rightarrow 變成換行＋ightarrow 這種）修好，問題和回答都用修好的
+    if (X.texFix) src = X.texFix(src);
     var lines = String(src).replace(/^﻿/, "").replace(/\r\n?/g, "\n").split("\n"), q = "", i, j, m;
     // 開頭的 YAML 設定（--- 包起來、裡面都是「名稱: 值」）：有 title／question 就當問題，整段不放進回答
     if (/^---\s*$/.test(lines[0])) {
