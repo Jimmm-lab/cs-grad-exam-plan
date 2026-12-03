@@ -4209,250 +4209,696 @@ window.MathJax = {
 <h2 id="u6">單元 6：內積、正交、投影、最小平方</h2>
 <div class="admonition key">
 <p class="admonition-title">一句話重點</p>
-<p>內積算長度和角度；<strong>投影</strong>是這個單元的核心：投影公式、Gram–Schmidt、最小平方，全部都是「扣掉在某個方向上的分量」。中正幾乎每年考。</p>
+<p>內積算長度和角度；<strong>投影</strong>是這個單元的核心：投影公式、Gram–Schmidt、最小平方，全部都是「扣掉在某個方向上的分量，剩下的就垂直」。中正幾乎每年考；中山考過夾角、平面、QR 分解、最小平方。</p>
 </div>
+<h4 id="_62">考卷上的英文</h4>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>意思</th>
+<th>考卷上的句子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inner product／dot product</td>
+<td>內積</td>
+<td>find the <em>Inner Product</em> and <em>norms</em> of <span class="arithmatex">\(f(x)\)</span> and <span class="arithmatex">\(g(x)\)</span>（中山 100）</td>
+</tr>
+<tr>
+<td>norm</td>
+<td>長度（範數）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>orthogonal</td>
+<td>垂直（正交）</td>
+<td>Find a vector that is orthogonal to both <span class="arithmatex">\(\mathbf u\)</span> and <span class="arithmatex">\(\mathbf v\)</span>.（中正 111）</td>
+</tr>
+<tr>
+<td>orthonormal basis</td>
+<td>單位正交基底：兩兩垂直、長度都是 1</td>
+<td>Find an orthonormal basis of <span class="arithmatex">\(P\)</span>.（中正 110）</td>
+</tr>
+<tr>
+<td>orthogonal complement</td>
+<td>正交補空間 <span class="arithmatex">\(W^\perp\)</span></td>
+<td>Let <span class="arithmatex">\(W^\perp\)</span> be the orthogonal complement of <span class="arithmatex">\(W\)</span>.（中正 108）</td>
+</tr>
+<tr>
+<td>vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span></td>
+<td><span class="arithmatex">\(\mathbf u\)</span> 沿著 <span class="arithmatex">\(\mathbf a\)</span> 的分量，就是投影</td>
+<td>Find the vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span>.（中正 108）</td>
+</tr>
+<tr>
+<td>projection</td>
+<td>投影</td>
+<td>Find the projection of <span class="arithmatex">\(\mathbf v\)</span> to <span class="arithmatex">\(W^\perp\)</span>.（中正 108）</td>
+</tr>
+<tr>
+<td>cross product</td>
+<td>外積</td>
+<td>the cross product of two vectors ... is another vector that is orthogonal to the two vectors（中山 103）</td>
+</tr>
+<tr>
+<td>Gram-Schmidt process</td>
+<td>Gram–Schmidt 正交化</td>
+<td>Apply the Gram-Schmidt process to transform the standard basis ...（中正 111）</td>
+</tr>
+<tr>
+<td>least square solution／line</td>
+<td>最小平方解／最小平方直線</td>
+<td>Find a least square solution to <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span>（中山 112）</td>
+</tr>
+<tr>
+<td>normal system／consistent</td>
+<td>正規方程式／有解</td>
+<td>The normal system <span class="arithmatex">\(A^TA\mathbf x=A^T\mathbf b\)</span> is always consistent.（中正 112）</td>
+</tr>
+<tr>
+<td>prove or disprove</td>
+<td>是就證明，不是就舉反例</td>
+<td>provide or disprove that it is an inner product（中正 115，provide 是 prove 的筆誤）</td>
+</tr>
+</tbody>
+</table>
 <h3 id="u6-0">6.0 觀念課：長度、角度、垂直</h3>
-<h4 id="_62">內積</h4>
+<h4 id="_63">內積：對應相乘再相加</h4>
 <div class="arithmatex">\[\mathbf u\cdot\mathbf v=u_1v_1+u_2v_2+\cdots+u_nv_n\]</div>
+<p>例：<span class="arithmatex">\({(1,2,2)}\cdot{(2,0,-1)}=2+0-2=0\)</span>。結果是<strong>一個數</strong>，不是向量。</p>
+<p>內積有幾何意義：<span class="arithmatex">\(\mathbf u\cdot\mathbf v=\|\mathbf u\|\,\|\mathbf v\|\cos\theta\)</span>（<span class="arithmatex">\(\theta\)</span> 是兩個向量的夾角）。所以看內積的正負號，就知道夾角：</p>
 <ul>
-<li><strong>長度</strong>：<span class="arithmatex">\(\|\mathbf v\|=\sqrt{\mathbf v\cdot\mathbf v}\)</span>。例如 <span class="arithmatex">\(\|(1,2,2)\|=\sqrt{1+4+4}=3\)</span>。</li>
-<li><strong>角度</strong>：<span class="arithmatex">\(\cos\theta=\dfrac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|}\)</span>。</li>
-<li><strong>垂直（正交）</strong>：<span class="arithmatex">\(\mathbf u\cdot\mathbf v=0\)</span>。</li>
-<li><strong>單位向量</strong>：長度 1。把 <span class="arithmatex">\(\mathbf v\)</span> 除以自己的長度叫<strong>正規化</strong>。</li>
+<li>正：夾角小於 90°，大致同方向。</li>
+<li>0：剛好 90°，<strong>垂直</strong>（也叫<strong>正交</strong>，orthogonal）。</li>
+<li>負：夾角大於 90°，大致反方向。</li>
 </ul>
-<h4 id="_63">投影：一個向量在另一個方向上的影子</h4>
+<p>這個單元會一直用到的三個公式都從這裡來：</p>
+<ul>
+<li><strong>長度</strong>：<span class="arithmatex">\(\|\mathbf v\|=\sqrt{\mathbf v\cdot\mathbf v}\)</span>（自己和自己的夾角是 0，<span class="arithmatex">\(\cos0=1\)</span>）。例如 <span class="arithmatex">\(\|{(1,2,2)}\|=\sqrt{1+4+4}=3\)</span>。</li>
+<li><strong>角度</strong>：<span class="arithmatex">\(\cos\theta=\dfrac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|}\)</span>。因為 <span class="arithmatex">\(|\cos\theta|\le1\)</span>，一定有 <span class="arithmatex">\(|\mathbf u\cdot\mathbf v|\le\|\mathbf u\|\,\|\mathbf v\|\)</span>（Cauchy–Schwarz 不等式），可以拿來檢查算出來的 <span class="arithmatex">\(\cos\theta\)</span> 有沒有超過 1。</li>
+<li><strong>單位向量</strong>：長度 1 的向量。把 <span class="arithmatex">\(\mathbf v\)</span> 除以自己的長度叫<strong>正規化</strong>（normalize），例如 <span class="arithmatex">\(\frac13{(1,2,2)}\)</span> 的長度是 1。</li>
+</ul>
+<h4 id="_64">投影：一個向量在另一個方向上的影子</h4>
+<p>想像光線垂直照向 <span class="arithmatex">\(\mathbf a\)</span> 所在的直線，<span class="arithmatex">\(\mathbf u\)</span> 落在這條直線上的影子，就是 <span class="arithmatex">\(\mathbf u\)</span> 在 <span class="arithmatex">\(\mathbf a\)</span> 上的<strong>投影</strong>。</p>
+<figure class="fig">
+<svg viewBox="0 0 300 230" style="max-width:360px" role="img" aria-label="u=(2,4) 拆成沿著 a=(6,2) 的投影 (3,1) 和垂直 a 的分量 (-1,3)。垂直分量從投影的終點畫到 u 的終點，和 a 成直角。">
+<path class="ax" d="M8,196 H292 M40,226 V8"/>
+<path class="dash" d="M13,205 L283,115"/>
+<path class="arw-b" d="M40,196 L212.4,138.5"/>
+<path class="ah-b" d="M220,136 L212.1,143.9 L208.9,134.4 Z"/>
+<path class="arw-a" d="M40,196 L122.4,168.5"/>
+<path class="ah-a" d="M130,166 L122.1,173.9 L118.9,164.4 Z"/>
+<path class="arw" d="M40,196 L96.4,83.2"/>
+<path class="ah" d="M100,76 L100,87.2 L91.1,82.7 Z"/>
+<path class="arw-c" d="M130,166 L102.5,83.6"/>
+<path class="ah-c" d="M100,76 L107.9,83.9 L98.4,87.1 Z"/>
+<path class="ax" d="M138.5,163.2 L135.7,154.6 L127.2,157.5"/>
+<text x="222" y="160" class="tb" text-anchor="middle">a = (6, 2)</text>
+<text x="92" y="74" text-anchor="end">u = (2, 4)</text>
+<text x="136" y="190" class="ta">投影 (3, 1)</text>
+<text x="127" y="123" class="tc">垂直分量 (−1, 3)</text>
+</svg>
+<figcaption>把 u = (2, 4) 拆成兩塊：紅色是沿著 a（藍色）方向的分量，也就是投影 (3, 1)；綠色是垂直 a 的分量 (−1, 3)。紅色接著綠色剛好走到 u，綠色和 a 成直角。</figcaption>
+</figure>
+
+<p><strong>公式怎麼來</strong>：投影在 <span class="arithmatex">\(\mathbf a\)</span> 的直線上，所以是 <span class="arithmatex">\(c\,\mathbf a\)</span>（<span class="arithmatex">\(c\)</span> 是一個數）。剩下的部分 <span class="arithmatex">\(\mathbf u-c\,\mathbf a\)</span> 要和 <span class="arithmatex">\(\mathbf a\)</span> 垂直：</p>
+<div class="arithmatex">\[(\mathbf u-c\,\mathbf a)\cdot\mathbf a=0\]</div>
+<div class="arithmatex">\[\mathbf u\cdot\mathbf a-c\,(\mathbf a\cdot\mathbf a)=0,\quad c=\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\]</div>
+<p>所以</p>
 <div class="arithmatex">\[\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\,\mathbf a\]</div>
-<p><span class="arithmatex">\(\mathbf u\)</span> 拆成兩塊：<strong>沿著 <span class="arithmatex">\(\mathbf a\)</span> 的分量</strong> <span class="arithmatex">\(\operatorname{proj}_{\mathbf a}\mathbf u\)</span>，加上<strong>垂直 <span class="arithmatex">\(\mathbf a\)</span> 的分量</strong> <span class="arithmatex">\(\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u\)</span>。驗算：第二塊和 <span class="arithmatex">\(\mathbf a\)</span> 的內積一定是 0。</p>
-<p>例：<span class="arithmatex">\(\mathbf u=(3,4)\)</span>、<span class="arithmatex">\(\mathbf a=(1,0)\)</span>，投影是 <span class="arithmatex">\(\frac31(1,0)=(3,0)\)</span>，垂直分量 <span class="arithmatex">\((0,4)\)</span>。就是把 <span class="arithmatex">\(\mathbf u\)</span> 拆成 <span class="arithmatex">\(x\)</span> 方向和 <span class="arithmatex">\(y\)</span> 方向。</p>
-<h4 id="mathbb-r3">外積（只有 <span class="arithmatex">\(\mathbb R^3\)</span>）</h4>
-<div class="arithmatex">\[\mathbf u\times\mathbf v=\begin{vmatrix}\mathbf i&amp;\mathbf j&amp;\mathbf k\\u_1&amp;u_2&amp;u_3\\v_1&amp;v_2&amp;v_3\end{vmatrix}=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)\]</div>
+<p><span class="arithmatex">\(\mathbf u\)</span> 拆成兩塊：<strong>沿著 <span class="arithmatex">\(\mathbf a\)</span> 的分量</strong> <span class="arithmatex">\(\operatorname{proj}_{\mathbf a}\mathbf u\)</span>，加上<strong>垂直 <span class="arithmatex">\(\mathbf a\)</span> 的分量</strong> <span class="arithmatex">\(\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u\)</span>。</p>
+<p><strong>圖上的例子</strong>：<span class="arithmatex">\(\mathbf u={(2,4)}\)</span>、<span class="arithmatex">\(\mathbf a={(6,2)}\)</span>。<span class="arithmatex">\(\mathbf u\cdot\mathbf a=12+8=20\)</span>，<span class="arithmatex">\(\mathbf a\cdot\mathbf a=36+4=40\)</span>，<span class="arithmatex">\(c=\frac{20}{40}=\frac12\)</span>。</p>
 <ul>
-<li>結果<strong>同時垂直</strong> <span class="arithmatex">\(\mathbf u\)</span> 和 <span class="arithmatex">\(\mathbf v\)</span>。拿來找平面的法向量、補正交基底、找 3×3 的特徵向量（<a href="#u5-1">5.1</a>）。</li>
-<li>長度 ＝ <span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 圍成的平行四邊形面積。</li>
-<li><span class="arithmatex">\(\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v\)</span>（順序換了變號）。</li>
-<li><strong>三重積</strong> <span class="arithmatex">\(\mathbf u\cdot(\mathbf v\times\mathbf w)=\det[\mathbf u\ \mathbf v\ \mathbf w]\)</span>，是平行六面體的體積。交換任兩個向量變號。</li>
+<li>投影：<span class="arithmatex">\(\frac12{(6,2)}={(3,1)}\)</span></li>
+<li>垂直分量：<span class="arithmatex">\({(2,4)}-{(3,1)}={(-1,3)}\)</span></li>
+<li><strong>驗算</strong>：<span class="arithmatex">\({(-1,3)}\cdot{(6,2)}=-6+6=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。垂直分量和 <span class="arithmatex">\(\mathbf a\)</span> 的內積一定要是 0，每次都驗。</li>
 </ul>
-<h4 id="_64">平面方程式</h4>
-<p>法向量 <span class="arithmatex">\(\mathbf n=(a,b,c)\)</span>、通過點 <span class="arithmatex">\(P_0\)</span> 的平面：<span class="arithmatex">\(ax+by+cz=\mathbf n\cdot P_0\)</span>。</p>
-<h4 id="_65">正交補空間</h4>
-<p><span class="arithmatex">\(W^\perp\)</span> ＝ 和 <span class="arithmatex">\(W\)</span> 裡每個向量都垂直的所有向量。<span class="arithmatex">\(\dim W+\dim W^\perp=n\)</span>。例：<span class="arithmatex">\(W\)</span> 是 <span class="arithmatex">\(\mathbb R^3\)</span> 裡的一條直線，<span class="arithmatex">\(W^\perp\)</span> 是垂直它的平面。</p>
-<p><strong><span class="arithmatex">\(W^\perp\)</span> 的算法</strong>：<span class="arithmatex">\(W=\operatorname{span}\{\mathbf w_1,\dots\}\)</span>，把 <span class="arithmatex">\(\mathbf w_i\)</span> 當成矩陣的<strong>列</strong>，<span class="arithmatex">\(W^\perp\)</span> 就是這個矩陣的 null space。</p>
+<p>分母是 <span class="arithmatex">\(\mathbf a\cdot\mathbf a\)</span>（長度的平方），不是 <span class="arithmatex">\(\|\mathbf a\|\)</span>。這樣寫不會出現根號。</p>
+<h4 id="mathbb-r3">外積（只有 <span class="arithmatex">\(\mathbb R^3\)</span>）</h4>
+<p><span class="arithmatex">\(\mathbf u\times\mathbf v\)</span> 是一個<strong>向量</strong>，而且<strong>同時垂直</strong> <span class="arithmatex">\(\mathbf u\)</span> 和 <span class="arithmatex">\(\mathbf v\)</span>。</p>
+<p><strong>怎麼算</strong>：把 <span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 上下排成兩列：</p>
+<div class="arithmatex">\[\begin{bmatrix}u_1&amp;u_2&amp;u_3\\v_1&amp;v_2&amp;v_3\end{bmatrix}\]</div>
+<ul>
+<li>第 1 個分量：遮住第 1 欄，算剩下的 2×2 行列式 <span class="arithmatex">\(u_2v_3-u_3v_2\)</span>。</li>
+<li>第 2 個分量：遮住第 2 欄，算 <span class="arithmatex">\(u_1v_3-u_3v_1\)</span>，<strong>再變號</strong>。</li>
+<li>第 3 個分量：遮住第 3 欄，算 <span class="arithmatex">\(u_1v_2-u_2v_1\)</span>。</li>
+</ul>
+<p>這就是把 <span class="arithmatex">\(\begin{vmatrix}\mathbf i&amp;\mathbf j&amp;\mathbf k\\u_1&amp;u_2&amp;u_3\\v_1&amp;v_2&amp;v_3\end{vmatrix}\)</span> 沿第 1 列展開，第 2 項的正負號是負的（<a href="#u2-3">2.3</a> 的棋盤正負號）。</p>
+<p>例：<span class="arithmatex">\({(1,2,3)}\times{(4,5,6)}\)</span>。遮第 1 欄 <span class="arithmatex">\(2\cdot6-3\cdot5=-3\)</span>；遮第 2 欄 <span class="arithmatex">\(1\cdot6-3\cdot4=-6\)</span>，變號得 <span class="arithmatex">\(6\)</span>；遮第 3 欄 <span class="arithmatex">\(1\cdot5-2\cdot4=-3\)</span>。答案 <span class="arithmatex">\({(-3,6,-3)}\)</span>。驗算：<span class="arithmatex">\({(-3,6,-3)}\cdot{(1,2,3)}=-3+12-9=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><strong>性質</strong></p>
+<ul>
+<li>同時垂直 <span class="arithmatex">\(\mathbf u\)</span> 和 <span class="arithmatex">\(\mathbf v\)</span>：拿來找平面的法向量、找垂直兩個向量的向量、找 3×3 的特徵向量（<a href="#u5-1">5.1</a>）。</li>
+<li>長度 ＝ <span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 圍成的平行四邊形面積。</li>
+<li><span class="arithmatex">\(\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v\)</span>（順序換了變號），<span class="arithmatex">\(\mathbf u\times\mathbf u=\mathbf 0\)</span>。</li>
+<li><strong>三重積</strong> <span class="arithmatex">\(\mathbf u\cdot(\mathbf v\times\mathbf w)=\det[\mathbf u\ \mathbf v\ \mathbf w]\)</span>（三個向量排成 3×3 行列式），絕對值是平行六面體的體積。交換任兩個向量會變號，因為行列式交換兩列變號。</li>
+</ul>
+<h4 id="_65">平面方程式</h4>
+<p>平面由一個點 <span class="arithmatex">\(P_0\)</span> 和一個<strong>法向量</strong> <span class="arithmatex">\(\mathbf n={(a,b,c)}\)</span>（垂直平面的方向）決定。平面上任何一點 <span class="arithmatex">\(X={(x,y,z)}\)</span>，<span class="arithmatex">\(X-P_0\)</span> 都躺在平面上，所以和 <span class="arithmatex">\(\mathbf n\)</span> 垂直：</p>
+<div class="arithmatex">\[\mathbf n\cdot(X-P_0)=0\]</div>
+<p>展開就是</p>
+<div class="arithmatex">\[ax+by+cz=\mathbf n\cdot P_0\]</div>
+<p>給三個點時：兩個邊向量做外積得到 <span class="arithmatex">\(\mathbf n\)</span>，再代一個點（6.1 的中山 103 Q3）。</p>
+<h4 id="_66">正交補空間</h4>
+<p><span class="arithmatex">\(W^\perp\)</span>（讀作 W perp）＝ 和 <span class="arithmatex">\(W\)</span> 裡<strong>每個</strong>向量都垂直的所有向量。例：<span class="arithmatex">\(W\)</span> 是 <span class="arithmatex">\(\mathbb R^3\)</span> 裡的一條直線，<span class="arithmatex">\(W^\perp\)</span> 是垂直它、通過原點的平面。</p>
+<ul>
+<li><strong>維度</strong>：<span class="arithmatex">\(\dim W+\dim W^\perp=n\)</span>。</li>
+<li><strong>算法</strong>：<span class="arithmatex">\(W=\operatorname{span}\{\mathbf w_1,\dots,\mathbf w_k\}\)</span>，把 <span class="arithmatex">\(\mathbf w_i\)</span> 當成矩陣 <span class="arithmatex">\(M\)</span> 的<strong>列</strong>。<span class="arithmatex">\(\mathbf x\in W^\perp\)</span> ⟺ <span class="arithmatex">\(\mathbf x\)</span> 和每個 <span class="arithmatex">\(\mathbf w_i\)</span> 的內積是 0 ⟺ <span class="arithmatex">\(M\mathbf x=\mathbf 0\)</span>。所以 <span class="arithmatex">\(W^\perp\)</span> 就是 <span class="arithmatex">\(M\)</span> 的 null space（<a href="#u3-4">3.4</a>）。</li>
+<li>例：<span class="arithmatex">\(W=\operatorname{span}\{(1,1,1)\}\)</span>，<span class="arithmatex">\(W^\perp\)</span> 是 <span class="arithmatex">\(x+y+z=0\)</span> 這個平面（6.2 的中正 108 Q5）。</li>
+</ul>
 <div class="admonition read">
 <p class="admonition-title">還不懂？看別人怎麼講</p>
 <ul>
-<li><strong>影片</strong>：3Blue1Brown〈<a href="https://www.bilibili.com/video/av6731067/">線性代數的本質</a>〉第 9 集「內積與對偶性」、第 10–11 集「外積」。</li>
+<li><strong>影片</strong>：3Blue1Brown〈<a href="https://www.bilibili.com/video/av6731067/">線性代數的本質</a>〉第 9 集「內積與對偶性」講內積為什麼等於「投影的長度 × 長度」；第 10、11 集講外積為什麼垂直兩個向量、長度為什麼是面積。英文原版在 <a href="https://3blue1brown.com/topics/linear-algebra">3Blue1Brown 網站</a>。</li>
+<li><strong>互動教科書（英文）</strong>：〈Interactive Linear Algebra〉的 <a href="https://textbooks.math.gatech.edu/ila/1553/projections.html">Orthogonal Projection</a> 有投影到直線、平面的互動圖。</li>
+<li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/">第 15 講 Projections onto Subspaces</a> 從投影到一條直線講起，推法和上面一樣，再推廣到投影到平面。</li>
 </ul>
 </div>
-<h4 id="_66">換你試試（答案就在下面，先遮住）</h4>
-<p><strong>T-1.</strong> <span class="arithmatex">\(\mathbf u=(1,2,2)\)</span>、<span class="arithmatex">\(\mathbf v=(2,0,-1)\)</span>，求 <span class="arithmatex">\(\|\mathbf u\|\)</span>、<span class="arithmatex">\(\mathbf u\cdot\mathbf v\)</span>，兩者垂直嗎？</p>
+<h4 id="_67">換你試試（答案就在下面，先遮住）</h4>
+<p><strong>T-1.</strong> <span class="arithmatex">\(\mathbf u={(1,2,2)}\)</span>、<span class="arithmatex">\(\mathbf v={(2,0,-1)}\)</span>，求 <span class="arithmatex">\(\|\mathbf u\|\)</span>、<span class="arithmatex">\(\mathbf u\cdot\mathbf v\)</span>，兩者垂直嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(\|\mathbf u\|=3\)</span>，<span class="arithmatex">\(\mathbf u\cdot\mathbf v=2+0-2=0\)</span>，<strong>垂直</strong>。</p>
+<p><span class="arithmatex">\(\|\mathbf u\|=\sqrt{1+4+4}=3\)</span>，<span class="arithmatex">\(\mathbf u\cdot\mathbf v=2+0-2=0\)</span>。內積是 0，所以<strong>垂直</strong>。</p>
 </details>
-<p><strong>T-2.</strong> 求 <span class="arithmatex">\((1,0,0)\times(0,1,0)\)</span>。</p>
+<p><strong>T-2.</strong> 求 <span class="arithmatex">\({(1,0,0)}\times{(0,1,0)}\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\((0\cdot0-0\cdot1,\ 0\cdot0-1\cdot0,\ 1\cdot1-0\cdot0)=(0,0,1)\)</span>。<span class="arithmatex">\(x\)</span> 軸叉 <span class="arithmatex">\(y\)</span> 軸得到 <span class="arithmatex">\(z\)</span> 軸（右手定則）。</p>
+<p>遮第 1 欄 <span class="arithmatex">\(0\cdot0-0\cdot1=0\)</span>；遮第 2 欄 <span class="arithmatex">\(1\cdot0-0\cdot0=0\)</span>，變號還是 0；遮第 3 欄 <span class="arithmatex">\(1\cdot1-0\cdot0=1\)</span>。答案 <span class="arithmatex">\({(0,0,1)}\)</span>：<span class="arithmatex">\(x\)</span> 軸叉 <span class="arithmatex">\(y\)</span> 軸得到 <span class="arithmatex">\(z\)</span> 軸（右手定則）。</p>
 </details>
 <h3 id="u6-1">6.1 向量幾何：角度、平面、外積</h3>
+<p>三種題型：求夾角（用內積）、求通過三點的平面（用外積找法向量）、求同時垂直兩個向量的向量（用外積）。</p>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 103 Q2（10%）：<span class="arithmatex">\(A(1,-2,1)\)</span>、<span class="arithmatex">\(B(0,1,6)\)</span>、<span class="arithmatex">\(C(-3,4,-2)\)</span>。求線段 <span class="arithmatex">\(AB\)</span> 和 <span class="arithmatex">\(A\)</span> 到 <span class="arithmatex">\(BC\)</span> 中點 <span class="arithmatex">\(P\)</span> 的夾角（寫出 <span class="arithmatex">\(\cos\)</span> 值即可）</p>
-<p><span class="arithmatex">\(P=\big(\frac{0-3}2,\frac{1+4}2,\frac{6-2}2\big)=(-\frac32,\frac52,2)\)</span>。</p>
-<p><span class="arithmatex">\(\overrightarrow{AB}=(-1,3,5)\)</span>，<span class="arithmatex">\(\overrightarrow{AP}=(-\frac52,\frac92,1)\)</span>。</p>
-<p><span class="arithmatex">\(\overrightarrow{AB}\cdot\overrightarrow{AP}=\frac52+\frac{27}2+5=21\)</span>；<span class="arithmatex">\(\|\overrightarrow{AB}\|=\sqrt{35}\)</span>；<span class="arithmatex">\(\|\overrightarrow{AP}\|=\sqrt{\frac{25}4+\frac{81}4+1}=\frac{\sqrt{110}}2\)</span>。</p>
-<div class="arithmatex">\[\cos\theta=\frac{21}{\sqrt{35}\cdot\frac{\sqrt{110}}2}=\frac{42}{\sqrt{3850}}=\frac{42}{5\sqrt{154}}=\frac{3\sqrt{154}}{55},\qquad\theta=\cos^{-1}\frac{3\sqrt{154}}{55}\]</div>
-<p>（<span class="arithmatex">\(3850=25\times154\)</span>。題目說用反三角函數表示角度就好。）</p>
+<p class="admonition-title">中山乙組 103 Q2（10%）</p>
+<div class="en-q" markdown="1">
+<p>2. (10%) The points <span class="arithmatex">\(A{(1,-2,1)}\)</span>, <span class="arithmatex">\(B{(0,1,6)}\)</span> and <span class="arithmatex">\(C{(-3,4,-2)}\)</span> form the vertices of a triangle. Calculate the angle between the line <span class="arithmatex">\(\overline{AB}\)</span> and the line from <span class="arithmatex">\(A\)</span> to the midpoint <span class="arithmatex">\(P\)</span> of <span class="arithmatex">\(\overline{BC}\)</span>. You do not need to give the explicit value of the angle. Just express the angle using inverse trigonometric functions. Hint: use dot product for two vectors <span class="arithmatex">\(\overrightarrow{AB}\)</span> and <span class="arithmatex">\(\overrightarrow{AP}\)</span> which is a scalar equal to the multiplication of the lengths of the two vectors and the cosine of the angle between the two vectors.</p>
+</div>
+<p><strong>這題在問什麼</strong>　三角形 <span class="arithmatex">\(ABC\)</span>，<span class="arithmatex">\(P\)</span> 是 <span class="arithmatex">\(BC\)</span> 的中點。求線段 <span class="arithmatex">\(AB\)</span> 和線段 <span class="arithmatex">\(AP\)</span> 的夾角，寫成 <span class="arithmatex">\(\cos^{-1}(\cdots)\)</span> 就好，不用算出幾度。提示就是內積的幾何意義 <span class="arithmatex">\(\overrightarrow{AB}\cdot\overrightarrow{AP}=\|\overrightarrow{AB}\|\,\|\overrightarrow{AP}\|\cos\theta\)</span>。</p>
+<p><strong>怎麼解</strong>　(1) 中點 ＝ 兩點座標平均。(2) 兩個向量都從 <span class="arithmatex">\(A\)</span> 出發，終點減起點。(3) 代 <span class="arithmatex">\(\cos\theta=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|}\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(P={(\frac{0-3}2,\frac{1+4}2,\frac{6-2}2)}={(-\frac32,\frac52,2)}\)</span>。</p>
+<p><span class="arithmatex">\(\overrightarrow{AB}=B-A={(-1,3,5)}\)</span>，<span class="arithmatex">\(\overrightarrow{AP}=P-A={(-\frac52,\frac92,1)}\)</span>。</p>
+<ul>
+<li><span class="arithmatex">\(\overrightarrow{AB}\cdot\overrightarrow{AP}=\frac52+\frac{27}2+5=21\)</span></li>
+<li><span class="arithmatex">\(\|\overrightarrow{AB}\|=\sqrt{1+9+25}=\sqrt{35}\)</span></li>
+<li><span class="arithmatex">\(\|\overrightarrow{AP}\|=\sqrt{\frac{25}4+\frac{81}4+1}=\sqrt{\frac{110}4}=\frac{\sqrt{110}}2\)</span></li>
+</ul>
+<div class="arithmatex">\[\cos\theta=\frac{21}{\sqrt{35}\cdot\frac{\sqrt{110}}2}=\frac{42}{\sqrt{3850}}=\frac{3\sqrt{154}}{55}\]</div>
+<p>（<span class="arithmatex">\(3850=25\times154\)</span>，所以 <span class="arithmatex">\(\frac{42}{\sqrt{3850}}=\frac{42}{5\sqrt{154}}=\frac{42\sqrt{154}}{770}=\frac{3\sqrt{154}}{55}\)</span>。）</p>
+<div class="arithmatex">\[\theta=\cos^{-1}\frac{3\sqrt{154}}{55}\approx47.4^\circ\]</div>
+<p>答案卷可以寫：<span class="arithmatex">\(\theta=\cos^{-1}\frac{42}{\sqrt{3850}}=\cos^{-1}\frac{3\sqrt{154}}{55}\)</span>.</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(\cos\theta\approx0.677\)</span>，在 <span class="arithmatex">\(-1\)</span> 和 1 之間 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；是正的，和內積 21 是正的（夾角小於 90°）一致 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 103 Q3（10%）：求通過 <span class="arithmatex">\(A(1,2,1)\)</span>、<span class="arithmatex">\(B(-1,1,3)\)</span>、<span class="arithmatex">\(C(-2,-2,-2)\)</span> 的平面</p>
-<p><span class="arithmatex">\(\overrightarrow{AB}=(-2,-1,2)\)</span>、<span class="arithmatex">\(\overrightarrow{AC}=(-3,-4,-3)\)</span>。</p>
-<div class="arithmatex">\[\mathbf n=\overrightarrow{AB}\times\overrightarrow{AC}=\big((-1)(-3)-2(-4),\ 2(-3)-(-2)(-3),\ (-2)(-4)-(-1)(-3)\big)=(11,-12,5)\]</div>
-<p>平面 <span class="arithmatex">\(11x-12y+5z=\mathbf n\cdot A=11-24+5=-8\)</span>。</p>
-<p><strong>驗算</strong>另外兩點：<span class="arithmatex">\(B\)</span>：<span class="arithmatex">\(-11-12+15=-8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(C\)</span>：<span class="arithmatex">\(-22+24-10=-8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p class="admonition-title">中山乙組 103 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. (10%) Find the plane containing the points <span class="arithmatex">\(A{(1,2,1)}\)</span>, <span class="arithmatex">\(B{(-1,1,3)}\)</span> and <span class="arithmatex">\(C{(-2,-2,-2)}\)</span> . Hint: the cross product of two vectors <span class="arithmatex">\(\overrightarrow{AB}\)</span> and <span class="arithmatex">\(\overrightarrow{AC}\)</span> is another vector that is orthogonal to the two vectors.</p>
+</div>
+<p><strong>這題在問什麼</strong>　求通過三個點的平面方程式。提示：<span class="arithmatex">\(\overrightarrow{AB}\times\overrightarrow{AC}\)</span> 同時垂直這兩個向量，也就是垂直整個平面，可以當法向量。</p>
+<p><strong>怎麼解</strong>　(1) 兩個邊向量。(2) 外積得法向量 <span class="arithmatex">\(\mathbf n={(a,b,c)}\)</span>。(3) 平面 <span class="arithmatex">\(ax+by+cz=\mathbf n\cdot A\)</span>。(4) 代另外兩點驗算。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(\overrightarrow{AB}={(-2,-1,2)}\)</span>、<span class="arithmatex">\(\overrightarrow{AC}={(-3,-4,-3)}\)</span>。排成兩列：</p>
+<div class="arithmatex">\[\begin{bmatrix}-2&amp;-1&amp;2\\-3&amp;-4&amp;-3\end{bmatrix}\]</div>
+<ul>
+<li>遮第 1 欄：<span class="arithmatex">\({(-1)(-3)-2(-4)=3+8=11}\)</span></li>
+<li>遮第 2 欄：<span class="arithmatex">\({(-2)(-3)-2(-3)=6+6=12}\)</span>，變號得 <span class="arithmatex">\(-12\)</span></li>
+<li>遮第 3 欄：<span class="arithmatex">\({(-2)(-4)-(-1)(-3)=8-3=5}\)</span></li>
+</ul>
+<p><span class="arithmatex">\(\mathbf n={(11,-12,5)}\)</span>，<span class="arithmatex">\(\mathbf n\cdot A=11-24+5=-8\)</span>。平面是</p>
+<div class="arithmatex">\[11x-12y+5z=-8\]</div>
+<p><strong>驗算</strong>　<span class="arithmatex">\(B\)</span>：<span class="arithmatex">\(-11-12+15=-8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(C\)</span>：<span class="arithmatex">\(-22+24-10=-8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 111 Q2（10%）：求同時垂直 <span class="arithmatex">\(\mathbf u=(0,2,-2)\)</span> 和 <span class="arithmatex">\(\mathbf v=(1,3,0)\)</span> 的向量</p>
-<p><span class="arithmatex">\(\mathbf u\times\mathbf v=(2\cdot0-(-2)\cdot3,\ (-2)\cdot1-0\cdot0,\ 0\cdot3-2\cdot1)=(6,-2,-2)\)</span>。</p>
-<p>驗算：<span class="arithmatex">\((6,-2,-2)\cdot(0,2,-2)=0-4+4=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(\cdot(1,3,0)=6-6=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。它的任何非零倍數都對。</p>
+<p class="admonition-title">中正 111 Q2（10%）</p>
+<div class="en-q" markdown="1">
+<p>2. (10%) Find a vector that is orthogonal to both <span class="arithmatex">\(\mathbf u={(0,2,-2)}\)</span> and <span class="arithmatex">\(\mathbf v={(1,3,0)}\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　找一個同時垂直 <span class="arithmatex">\(\mathbf u\)</span> 和 <span class="arithmatex">\(\mathbf v\)</span> 的向量。題目說 a vector，答案不唯一，給一個就好。</p>
+<p><strong>怎麼解</strong>　外積。</p>
+<p><strong>詳解</strong>　排成 <span class="arithmatex">\(\begin{bmatrix}0&amp;2&amp;-2\\1&amp;3&amp;0\end{bmatrix}\)</span>：遮第 1 欄 <span class="arithmatex">\(2\cdot0-(-2)\cdot3=6\)</span>；遮第 2 欄 <span class="arithmatex">\(0\cdot0-(-2)\cdot1=2\)</span>，變號得 <span class="arithmatex">\(-2\)</span>；遮第 3 欄 <span class="arithmatex">\(0\cdot3-2\cdot1=-2\)</span>。</p>
+<div class="arithmatex">\[\mathbf u\times\mathbf v=(6,-2,-2)\]</div>
+<p>答案卷可以寫：<span class="arithmatex">\(\mathbf u\times\mathbf v={(6,-2,-2)}\)</span> is orthogonal to both <span class="arithmatex">\(\mathbf u\)</span> and <span class="arithmatex">\(\mathbf v\)</span>. Any nonzero multiple of it, e.g. <span class="arithmatex">\({(3,-1,-1)}\)</span>, also works.</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\({(6,-2,-2)}\cdot{(0,2,-2)}=0-4+4=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\({(6,-2,-2)}\cdot{(1,3,0)}=6-6=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 113 Q1（10 分，可能多選）：<span class="arithmatex">\(\mathbf u\cdot(\mathbf v\times\mathbf w)=-4\)</span>，哪些對？</p>
-<p>(a) <span class="arithmatex">\(\mathbf v\cdot(\mathbf u\times\mathbf w)=-4\)</span>：三重積是行列式，交換 <span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 變號，等於 <span class="arithmatex">\(4\)</span>。<strong>錯</strong>。</p>
-<p>(b) <span class="arithmatex">\(\mathbf v\cdot(\mathbf w\times\mathbf w)=0\)</span>：<span class="arithmatex">\(\mathbf w\times\mathbf w=\mathbf 0\)</span>。<strong>對</strong>。</p>
-<p>(c) <span class="arithmatex">\(\mathbf u\times(\mathbf v\times\mathbf w)\)</span> 在 <span class="arithmatex">\(\mathbf v\)</span>、<span class="arithmatex">\(\mathbf w\)</span> 決定的平面上：公式 <span class="arithmatex">\(\mathbf u\times(\mathbf v\times\mathbf w)=(\mathbf u\cdot\mathbf w)\mathbf v-(\mathbf u\cdot\mathbf v)\mathbf w\)</span>，是 <span class="arithmatex">\(\mathbf v\)</span>、<span class="arithmatex">\(\mathbf w\)</span> 的線性組合。<strong>對</strong>。</p>
-<p>(d) <span class="arithmatex">\((\mathbf u\times\mathbf v)\times\mathbf w\)</span> 在 <span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 的平面上：<span class="arithmatex">\(=-\mathbf w\times(\mathbf u\times\mathbf v)=-(\mathbf w\cdot\mathbf v)\mathbf u+(\mathbf w\cdot\mathbf u)\mathbf v\)</span>。<strong>對</strong>。</p>
-<p>(e) 兩者相同：外積沒有結合律，(c)、(d) 一個在 <span class="arithmatex">\(\mathbf v\mathbf w\)</span> 平面、一個在 <span class="arithmatex">\(\mathbf u\mathbf v\)</span> 平面，一般不相等。<strong>錯</strong>。</p>
+<p class="admonition-title">中正 113 Q1（10 分，可能多選）</p>
+<div class="en-q" markdown="1">
+<p>1. (10 points) Let <span class="arithmatex">\(\mathbf u,\mathbf v,\mathbf w\)</span> be nonzero vectors in <span class="arithmatex">\(\mathbb R^3\)</span> with the same initial point and <span class="arithmatex">\(\mathbf u\cdot(\mathbf v\times\mathbf w)=-4\)</span>. Which of the following statements are correct? Note that there may be <em>multiple</em> answers to this question.</p>
+<p>(a) <span class="arithmatex">\(\mathbf v\cdot(\mathbf u\times\mathbf w)=-4\)</span></p>
+<p>(b) <span class="arithmatex">\(\mathbf v\cdot(\mathbf w\times\mathbf w)=0\)</span></p>
+<p>(c) <span class="arithmatex">\(\mathbf u\times(\mathbf v\times\mathbf w)\)</span> lies in the plane determined by <span class="arithmatex">\(\mathbf v\)</span> and <span class="arithmatex">\(\mathbf w\)</span>.</p>
+<p>(d) <span class="arithmatex">\((\mathbf u\times\mathbf v)\times\mathbf w\)</span> lies in the plane determined by <span class="arithmatex">\(\mathbf u\)</span> and <span class="arithmatex">\(\mathbf v\)</span>.</p>
+<p>(e) The vectors <span class="arithmatex">\((\mathbf u\times\mathbf v)\times\mathbf w\)</span> and <span class="arithmatex">\(\mathbf u\times(\mathbf v\times\mathbf w)\)</span> are the same.</p>
+</div>
+<p><strong>這題在問什麼</strong>　已知三重積 <span class="arithmatex">\(\mathbf u\cdot(\mathbf v\times\mathbf w)=-4\)</span>，複選出正確的敘述。(c)(d) 問「外積再外積」的結果落在哪個平面上；(e) 問外積有沒有結合律。</p>
+<p><strong>怎麼解</strong>　(a)(b) 用「三重積 ＝ 行列式」。(c)(d) 用這個公式：</p>
+<div class="arithmatex">\[\mathbf u\times(\mathbf v\times\mathbf w)=(\mathbf u\cdot\mathbf w)\mathbf v-(\mathbf u\cdot\mathbf v)\mathbf w\]</div>
+<p>右邊是 <span class="arithmatex">\(\mathbf v\)</span>、<span class="arithmatex">\(\mathbf w\)</span> 的線性組合。不背公式也想得通：<span class="arithmatex">\(\mathbf v\times\mathbf w\)</span> 垂直 <span class="arithmatex">\(\mathbf v\mathbf w\)</span> 平面；再和別的向量做外積，結果要垂直 <span class="arithmatex">\(\mathbf v\times\mathbf w\)</span>，就回到 <span class="arithmatex">\(\mathbf v\mathbf w\)</span> 平面上了。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>(a) <strong>錯</strong>：<span class="arithmatex">\(\mathbf v\cdot(\mathbf u\times\mathbf w)=\det[\mathbf v\ \mathbf u\ \mathbf w]\)</span>，和 <span class="arithmatex">\(\det[\mathbf u\ \mathbf v\ \mathbf w]\)</span> 比是交換了 <span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span>，變號，等於 4。</li>
+<li>(b) <strong>對</strong>：<span class="arithmatex">\(\mathbf w\times\mathbf w=\mathbf 0\)</span>，內積是 0。</li>
+<li>(c) <strong>對</strong>：公式右邊是 <span class="arithmatex">\(\mathbf v\)</span>、<span class="arithmatex">\(\mathbf w\)</span> 的組合。</li>
+<li>(d) <strong>對</strong>：<span class="arithmatex">\((\mathbf u\times\mathbf v)\times\mathbf w=-\mathbf w\times(\mathbf u\times\mathbf v)\)</span>，套公式得 <span class="arithmatex">\(-(\mathbf w\cdot\mathbf v)\mathbf u+(\mathbf w\cdot\mathbf u)\mathbf v\)</span>，是 <span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 的組合。</li>
+<li>(e) <strong>錯</strong>：(c) 在 <span class="arithmatex">\(\mathbf v\mathbf w\)</span> 平面、(d) 在 <span class="arithmatex">\(\mathbf u\mathbf v\)</span> 平面，一般不相等。外積沒有結合律。</li>
+</ul>
 <p>答案 <strong>(b)(c)(d)</strong>。</p>
+<p><strong>驗算</strong>　拿 <span class="arithmatex">\(\mathbf u={(1,0,0)}\)</span>、<span class="arithmatex">\(\mathbf v={(1,1,0)}\)</span>、<span class="arithmatex">\(\mathbf w={(0,0,-4)}\)</span> 試。<span class="arithmatex">\(\mathbf v\times\mathbf w={(-4,4,0)}\)</span>，三重積 <span class="arithmatex">\(\mathbf u\cdot{(-4,4,0)}=-4\)</span>，符合題目 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<ul>
+<li>(a)：<span class="arithmatex">\(\mathbf u\times\mathbf w={(0,4,0)}\)</span>，<span class="arithmatex">\(\mathbf v\cdot{(0,4,0)}=4\ne-4\)</span>，確實錯 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
+<li>(c)：<span class="arithmatex">\(\mathbf u\times(\mathbf v\times\mathbf w)={(0,0,4)}=-\mathbf w\)</span>，在 <span class="arithmatex">\(\mathbf v\mathbf w\)</span> 平面上 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
+<li>(e)：<span class="arithmatex">\((\mathbf u\times\mathbf v)\times\mathbf w={(0,0,1)}\times{(0,0,-4)}=\mathbf 0\)</span>，和 <span class="arithmatex">\({(0,0,4)}\)</span> 不同，確實錯 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
+</ul>
 </div>
-<h4 id="_67">換你試試</h4>
-<p><strong>T-1.</strong> 求通過 <span class="arithmatex">\((1,0,0)\)</span>、<span class="arithmatex">\((0,2,0)\)</span>、<span class="arithmatex">\((0,0,3)\)</span> 的平面。</p>
+<h4 id="_68">換你試試</h4>
+<p><strong>T-1.</strong> 求通過 <span class="arithmatex">\({(1,0,0)}\)</span>、<span class="arithmatex">\({(0,2,0)}\)</span>、<span class="arithmatex">\({(0,0,3)}\)</span> 的平面。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(\overrightarrow{AB}=(-1,2,0)\)</span>、<span class="arithmatex">\(\overrightarrow{AC}=(-1,0,3)\)</span>，外積 <span class="arithmatex">\((6,3,2)\)</span>。平面 <span class="arithmatex">\(6x+3y+2z=6\)</span>。三點代入都成立 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>邊向量 <span class="arithmatex">\({(-1,2,0)}\)</span>、<span class="arithmatex">\({(-1,0,3)}\)</span>。外積：遮第 1 欄 <span class="arithmatex">\(2\cdot3-0\cdot0=6\)</span>；遮第 2 欄 <span class="arithmatex">\((-1)\cdot3-0\cdot(-1)=-3\)</span>，變號得 3；遮第 3 欄 <span class="arithmatex">\((-1)\cdot0-2\cdot(-1)=2\)</span>。<span class="arithmatex">\(\mathbf n={(6,3,2)}\)</span>，<span class="arithmatex">\(\mathbf n\cdot{(1,0,0)}=6\)</span>，平面 <span class="arithmatex">\(6x+3y+2z=6\)</span>。</p>
+<p><strong>驗算</strong>：三點代入都等於 6 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。兩邊除以 6 得 <span class="arithmatex">\(x+\frac y2+\frac z3=1\)</span>，三個截距正好是 1、2、3 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <h3 id="u6-2">6.2 投影與正交補空間</h3>
-<div class="admonition example">
-<p class="admonition-title">中正 108 Q2（10%）：<span class="arithmatex">\(\mathbf u=(1,1,1)\)</span>、<span class="arithmatex">\(\mathbf a=(0,2,-1)\)</span>。求 <span class="arithmatex">\(\mathbf u\)</span> 沿著 <span class="arithmatex">\(\mathbf a\)</span> 的分量和垂直 <span class="arithmatex">\(\mathbf a\)</span> 的分量</p>
-<p><span class="arithmatex">\(\mathbf u\cdot\mathbf a=0+2-1=1\)</span>，<span class="arithmatex">\(\mathbf a\cdot\mathbf a=5\)</span>。</p>
+<h4 id="_69">投影到平面（子空間）</h4>
+<p>投影到一個方向會了（6.0），投影到一個平面 <span class="arithmatex">\(W\)</span> 呢？<strong>如果 <span class="arithmatex">\(W\)</span> 的基底 <span class="arithmatex">\(\mathbf w_1,\mathbf w_2\)</span> 互相垂直</strong>，就是「分別投影到每個方向，再加起來」：</p>
+<div class="arithmatex">\[\operatorname{proj}_W\mathbf v=c_1\mathbf w_1+c_2\mathbf w_2\]</div>
+<div class="arithmatex">\[c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\frac{\mathbf v\cdot\mathbf w_2}{\mathbf w_2\cdot\mathbf w_2}\]</div>
+<p>三件事要記得：</p>
 <ul>
-<li>沿著 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\(\frac15(0,2,-1)=(0,\frac25,-\frac15)\)</span>。</li>
-<li>垂直 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\((1,1,1)-(0,\frac25,-\frac15)=(1,\frac35,\frac65)\)</span>。</li>
+<li><span class="arithmatex">\(\mathbf v-\operatorname{proj}_W\mathbf v\)</span> 垂直整個 <span class="arithmatex">\(W\)</span>，也就是在 <span class="arithmatex">\(W^\perp\)</span> 裡。所以 <span class="arithmatex">\(\mathbf v\)</span> 拆成「<span class="arithmatex">\(W\)</span> 裡的一塊」加「<span class="arithmatex">\(W^\perp\)</span> 裡的一塊」：<strong>投影到 <span class="arithmatex">\(W^\perp\)</span> ＝ <span class="arithmatex">\(\mathbf v\)</span> 減掉投影到 <span class="arithmatex">\(W\)</span></strong>。</li>
+<li><span class="arithmatex">\(W\)</span> 上<strong>離 <span class="arithmatex">\(\mathbf v\)</span> 最近的點</strong>就是 <span class="arithmatex">\(\operatorname{proj}_W\mathbf v\)</span>（直角三角形裡斜邊最長，其他點都比較遠）。</li>
+<li>基底不垂直時這個公式<strong>不能用</strong>（見下面的陷阱框），要先 Gram–Schmidt（<a href="#u6-3">6.3</a>）或用正規方程式（<a href="#u6-4">6.4</a>）。</li>
 </ul>
-<p>驗算：<span class="arithmatex">\((1,\frac35,\frac65)\cdot(0,2,-1)=\frac65-\frac65=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<p>中正 111 Q1 是同一題型：<span class="arithmatex">\(\mathbf u=(2,0,1)\)</span>、<span class="arithmatex">\(\mathbf a=(1,2,3)\)</span>，答案 <span class="arithmatex">\(\frac5{14}(1,2,3)\)</span> 和 <span class="arithmatex">\((\frac{23}{14},-\frac57,-\frac1{14})\)</span>。</p>
+<div class="admonition example">
+<p class="admonition-title">中正 108 Q2（10%）＋ 中正 111 Q1（10%），同一題型</p>
+<div class="en-q" markdown="1">
+<p>2. Let <span class="arithmatex">\(\mathbf u={(1,1,1)}\)</span> and <span class="arithmatex">\(\mathbf a={(0,2,-1)}\)</span>.</p>
+<p>a) (5%) Find the vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span>.</p>
+<p>b) (5%) Find the vector component of <span class="arithmatex">\(\mathbf u\)</span> orthogonal to <span class="arithmatex">\(\mathbf a\)</span>.</p>
+</div>
+<div class="en-q" markdown="1">
+<p>1. (10%) Let <span class="arithmatex">\(\mathbf u={(2,0,1)}\)</span> and <span class="arithmatex">\(\mathbf a={(1,2,3)}\)</span>. Find the vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span> and the vector component of <span class="arithmatex">\(\mathbf u\)</span> orthogonal to <span class="arithmatex">\(\mathbf a\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　兩題問法一樣（這是 Anton 課本的用語）：vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span> 是 <span class="arithmatex">\(\mathbf u\)</span> 在 <span class="arithmatex">\(\mathbf a\)</span> 方向的投影；vector component of <span class="arithmatex">\(\mathbf u\)</span> orthogonal to <span class="arithmatex">\(\mathbf a\)</span> 是 <span class="arithmatex">\(\mathbf u\)</span> 減掉投影，剩下垂直 <span class="arithmatex">\(\mathbf a\)</span> 的部分。兩個答案都是<strong>向量</strong>。</p>
+<p><strong>怎麼解</strong>　用 6.0 的公式：先算 <span class="arithmatex">\(\mathbf u\cdot\mathbf a\)</span> 和 <span class="arithmatex">\(\mathbf a\cdot\mathbf a\)</span>，投影是 <span class="arithmatex">\(\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\mathbf a\)</span>；垂直分量是 <span class="arithmatex">\(\mathbf u\)</span> 減掉投影；最後驗算垂直分量和 <span class="arithmatex">\(\mathbf a\)</span> 的內積是 0。</p>
+<p><strong>詳解（中正 108）</strong>　<span class="arithmatex">\(\mathbf u\cdot\mathbf a=0+2-1=1\)</span>，<span class="arithmatex">\(\mathbf a\cdot\mathbf a=0+4+1=5\)</span>。</p>
+<ul>
+<li>a) 沿著 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\(\frac15{(0,2,-1)}={(0,\frac25,-\frac15)}\)</span></li>
+<li>b) 垂直 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\({(1,1,1)}-{(0,\frac25,-\frac15)}={(1,\frac35,\frac65)}\)</span></li>
+</ul>
+<p>驗算：<span class="arithmatex">\({(1,\frac35,\frac65)}\cdot{(0,2,-1)}=\frac65-\frac65=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></p>
+<p><strong>詳解（中正 111）</strong>　<span class="arithmatex">\(\mathbf u\cdot\mathbf a=2+0+3=5\)</span>，<span class="arithmatex">\(\mathbf a\cdot\mathbf a=1+4+9=14\)</span>。</p>
+<ul>
+<li>沿著 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\(\frac5{14}{(1,2,3)}={(\frac5{14},\frac57,\frac{15}{14})}\)</span></li>
+<li>垂直 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\({(2,0,1)}-{(\frac5{14},\frac{10}{14},\frac{15}{14})}={(\frac{23}{14},-\frac57,-\frac1{14})}\)</span></li>
+</ul>
+<p>答案卷可以寫：The vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span> is <span class="arithmatex">\(\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\|\mathbf a\|^2}\mathbf a=\frac5{14}{(1,2,3)}\)</span>, and the vector component of <span class="arithmatex">\(\mathbf u\)</span> orthogonal to <span class="arithmatex">\(\mathbf a\)</span> is <span class="arithmatex">\(\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u={(\frac{23}{14},-\frac57,-\frac1{14})}\)</span>.</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\({(\frac{23}{14},-\frac57,-\frac1{14})}\cdot{(1,2,3)}=\frac{23-20-3}{14}=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；兩塊加起來是 <span class="arithmatex">\({(2,0,1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 108 Q5（10%）：<span class="arithmatex">\(W=\operatorname{span}\{(1,1,1)\}\)</span>，<span class="arithmatex">\(\mathbf v=(1,0,1)\)</span>。(a) 求 <span class="arithmatex">\(W^\perp\)</span> 的單位正交基底；(b) 求 <span class="arithmatex">\(\mathbf v\)</span> 在 <span class="arithmatex">\(W^\perp\)</span> 上的投影</p>
-<p><strong>(a)</strong> <span class="arithmatex">\(W^\perp\)</span> 是 <span class="arithmatex">\(x+y+z=0\)</span> 這個平面。先找一組基底 <span class="arithmatex">\((1,-1,0)\)</span>、<span class="arithmatex">\((1,0,-1)\)</span>，再用 Gram–Schmidt（<a href="#u6-3">6.3</a>）變成正交：</p>
-<div class="arithmatex">\[(1,0,-1)-\frac{(1,0,-1)\cdot(1,-1,0)}{2}(1,-1,0)=(1,0,-1)-\frac12(1,-1,0)=\Big(\frac12,\frac12,-1\Big)\]</div>
-<p>正規化：<span class="arithmatex">\(\Big\{\frac1{\sqrt2}(1,-1,0),\ \frac1{\sqrt6}(1,1,-2)\Big\}\)</span>。</p>
-<p><strong>(b)</strong> 投影到 <span class="arithmatex">\(W^\perp\)</span> ＝ 扣掉投影到 <span class="arithmatex">\(W\)</span> 的部分（比投影到兩個基底向量再相加快）：</p>
-<div class="arithmatex">\[\mathbf v-\operatorname{proj}_W\mathbf v=(1,0,1)-\frac23(1,1,1)=\Big(\frac13,-\frac23,\frac13\Big)\]</div>
-<p>驗算：結果和 <span class="arithmatex">\((1,1,1)\)</span> 垂直：<span class="arithmatex">\(\frac13-\frac23+\frac13=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p class="admonition-title">中正 108 Q5（10%）</p>
+<div class="en-q" markdown="1">
+<p>5. Let <span class="arithmatex">\(W\subset\mathbb R^3\)</span> be the subspace spanned by <span class="arithmatex">\(\mathbf w={(1,1,1)}^T\)</span>. Let <span class="arithmatex">\(W^\perp\)</span> be the orthogonal complement of <span class="arithmatex">\(W\)</span> . Let <span class="arithmatex">\(\mathbf v={(1,0,1)}^T\)</span>.</p>
+<p>a) (6%) Find an orthonormal basis of <span class="arithmatex">\(W^\perp\)</span>.</p>
+<p>b) (4%) Find the projection of <span class="arithmatex">\(\mathbf v\)</span> to <span class="arithmatex">\(W^\perp\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(W\)</span> 是 <span class="arithmatex">\({(1,1,1)}\)</span> 方向的直線，<span class="arithmatex">\(W^\perp\)</span> 是垂直它的平面。(a) 找 <span class="arithmatex">\(W^\perp\)</span> 的單位正交基底（兩個互相垂直、長度 1 的向量）；(b) 把 <span class="arithmatex">\(\mathbf v\)</span> 投影到這個平面上。</p>
+<p><strong>怎麼解</strong>　(a) <span class="arithmatex">\(W^\perp\)</span> 是「<span class="arithmatex">\({(1,1,1)}\cdot\mathbf x=0\)</span> 的解」：先找一組基底，再用 Gram–Schmidt 變垂直、正規化。(b) 用「投影到 <span class="arithmatex">\(W^\perp\)</span> ＝ <span class="arithmatex">\(\mathbf v\)</span> 減掉投影到 <span class="arithmatex">\(W\)</span>」，只要投影到一個方向，最快。</p>
+<p><strong>詳解 (a)</strong>　<span class="arithmatex">\(W^\perp\)</span> 是 <span class="arithmatex">\(x+y+z=0\)</span> 這個平面（2 維）。找兩個不平行的解當基底，例如 <span class="arithmatex">\({(1,-1,0)}\)</span>、<span class="arithmatex">\({(1,0,-1)}\)</span>（代入都是 0）。這兩個的內積是 1，不垂直。用 Gram–Schmidt（<a href="#u6-3">6.3</a>），把第二個扣掉它在第一個方向上的投影：</p>
+<div class="arithmatex">\[(1,0,-1)-\frac12(1,-1,0)=\Big(\frac12,\frac12,-1\Big)\]</div>
+<p>乘 2 得 <span class="arithmatex">\({(1,1,-2)}\)</span>。正規化：</p>
+<div class="arithmatex">\[\Big\{\tfrac1{\sqrt2}(1,-1,0),\ \tfrac1{\sqrt6}(1,1,-2)\Big\}\]</div>
+<p><strong>詳解 (b)</strong>　<span class="arithmatex">\(\mathbf v\)</span> 投影到 <span class="arithmatex">\(W\)</span>：<span class="arithmatex">\(\frac{\mathbf v\cdot\mathbf w}{\mathbf w\cdot\mathbf w}\mathbf w=\frac23{(1,1,1)}\)</span>。所以投影到 <span class="arithmatex">\(W^\perp\)</span> 是</p>
+<div class="arithmatex">\[\mathbf v-\tfrac23(1,1,1)=\Big(\frac13,-\frac23,\frac13\Big)\]</div>
+<p><strong>驗算</strong>　(a) <span class="arithmatex">\({(1,-1,0)}\cdot{(1,1,-2)}=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，兩個都和 <span class="arithmatex">\({(1,1,1)}\)</span> 垂直 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。(b) 結果和 <span class="arithmatex">\({(1,1,1)}\)</span> 垂直：<span class="arithmatex">\(\frac13-\frac23+\frac13=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。換個方法算，用 (a) 的兩個方向分別投影再相加：<span class="arithmatex">\(\frac12{(1,-1,0)}-\frac16{(1,1,-2)}={(\frac13,-\frac23,\frac13)}\)</span>，一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 110 Q3（10 分）：<span class="arithmatex">\(\mathbf v_1=(1,2,1)\)</span>、<span class="arithmatex">\(\mathbf v_2=(3,0,-3)\)</span> 生成平面 <span class="arithmatex">\(P\)</span>。(a) <span class="arithmatex">\(P\)</span> 的單位正交基底；(b) <span class="arithmatex">\(P\)</span> 上離 <span class="arithmatex">\((1,0,0)\)</span> 最近的點</p>
-<p><strong>(a)</strong> <span class="arithmatex">\(\mathbf v_1\cdot\mathbf v_2=3+0-3=0\)</span>，已經垂直，只要正規化：<span class="arithmatex">\(\mathbf e_1=\frac1{\sqrt6}(1,2,1)\)</span>、<span class="arithmatex">\(\mathbf e_2=\frac1{\sqrt2}(1,0,-1)\)</span>。</p>
-<p><strong>(b)</strong> 最近的點就是投影。有單位正交基底時，投影 ＝ 各方向的投影相加：</p>
-<div class="arithmatex">\[(\mathbf q\cdot\mathbf e_1)\mathbf e_1+(\mathbf q\cdot\mathbf e_2)\mathbf e_2=\frac16(1,2,1)+\frac12(1,0,-1)=\Big(\frac23,\frac13,-\frac13\Big)\]</div>
-<p>驗算：<span class="arithmatex">\(\mathbf q-\)</span> 投影 <span class="arithmatex">\(=(\frac13,-\frac13,\frac13)\)</span>，和 <span class="arithmatex">\(\mathbf v_1\)</span>、<span class="arithmatex">\(\mathbf v_2\)</span> 都垂直 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p class="admonition-title">中正 110 Q3（10 分）</p>
+<div class="en-q" markdown="1">
+<p>3. (10 points)Let <span class="arithmatex">\(\vec v_1=\begin{bmatrix}1\\2\\1\end{bmatrix}\)</span> and <span class="arithmatex">\(\vec v_2=\begin{bmatrix}3\\0\\-3\end{bmatrix}\)</span> and let <span class="arithmatex">\(P\)</span> be the plane through the origin spanned by <span class="arithmatex">\(\vec v_1\)</span> and <span class="arithmatex">\(\vec v_2\)</span>.</p>
+<p>(a) (5 points) Find an orthonormal basis of <span class="arithmatex">\(P\)</span> .</p>
+<p>(b) (5 points) Find the point on <span class="arithmatex">\(P\)</span> which is closest to the point <span class="arithmatex">\({(1,0,0)}\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(P\)</span> 是 <span class="arithmatex">\(\vec v_1\)</span>、<span class="arithmatex">\(\vec v_2\)</span> 張成、通過原點的平面。(a) 求 <span class="arithmatex">\(P\)</span> 的單位正交基底；(b) 求 <span class="arithmatex">\(P\)</span> 上離 <span class="arithmatex">\({(1,0,0)}\)</span> 最近的點，也就是 <span class="arithmatex">\({(1,0,0)}\)</span> 在 <span class="arithmatex">\(P\)</span> 上的投影。</p>
+<p><strong>怎麼解</strong>　(a) 先檢查 <span class="arithmatex">\(\vec v_1\cdot\vec v_2\)</span>：是 0 就只要正規化，不是 0 要 Gram–Schmidt。(b) 有互相垂直的基底，投影 ＝ 分別投影再相加。</p>
+<p><strong>詳解 (a)</strong>　<span class="arithmatex">\(\vec v_1\cdot\vec v_2=3+0-3=0\)</span>，已經垂直。正規化（<span class="arithmatex">\(\vec v_2\)</span> 先除以 3 變成 <span class="arithmatex">\({(1,0,-1)}\)</span>）：</p>
+<div class="arithmatex">\[\mathbf e_1=\tfrac1{\sqrt6}(1,2,1),\quad\mathbf e_2=\tfrac1{\sqrt2}(1,0,-1)\]</div>
+<p><strong>詳解 (b)</strong>　<span class="arithmatex">\(\mathbf q={(1,0,0)}\)</span>。用還沒正規化的 <span class="arithmatex">\({(1,2,1)}\)</span>、<span class="arithmatex">\({(1,0,-1)}\)</span> 算，不會有根號：</p>
+<ul>
+<li>投影到 <span class="arithmatex">\({(1,2,1)}\)</span>：<span class="arithmatex">\(\frac{1}{6}{(1,2,1)}\)</span></li>
+<li>投影到 <span class="arithmatex">\({(1,0,-1)}\)</span>：<span class="arithmatex">\(\frac12{(1,0,-1)}\)</span></li>
+</ul>
+<p>相加：</p>
+<div class="arithmatex">\[\frac16(1,2,1)+\frac12(1,0,-1)=\Big(\frac23,\frac13,-\frac13\Big)\]</div>
+<p><strong>驗算</strong>　<span class="arithmatex">\(\mathbf q\)</span> 減掉投影是 <span class="arithmatex">\({(\frac13,-\frac13,\frac13)}\)</span>，和 <span class="arithmatex">\({(1,2,1)}\)</span>、<span class="arithmatex">\({(1,0,-1)}\)</span> 的內積都是 0 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。從 <span class="arithmatex">\(\mathbf q\)</span> 到這個點的連線垂直平面，所以它確實是最近的點。</p>
 </div>
 <div class="admonition trap">
 <p class="admonition-title">投影到平面：基底要先正交</p>
-<p>「投影 ＝ 各方向的投影相加」只有在基底<strong>互相垂直</strong>時才對。基底不垂直時，先用 Gram–Schmidt 變垂直，或改用最小平方的正規方程式（<a href="#u6-4">6.4</a>）。</p>
+<p>「投影 ＝ 各方向的投影相加」只有在基底<strong>互相垂直</strong>時才對。例如中正 108 Q5 的 <span class="arithmatex">\({(1,-1,0)}\)</span>、<span class="arithmatex">\({(1,0,-1)}\)</span> 不垂直，直接相加會得到 <span class="arithmatex">\({(\frac12,-\frac12,0)}\)</span>，是錯的。基底不垂直時，先用 Gram–Schmidt 變垂直，或改用最小平方的正規方程式（<a href="#u6-4">6.4</a>）。</p>
 </div>
-<h4 id="_68">換你試試</h4>
-<p><strong>T-1.</strong> 求 <span class="arithmatex">\((3,4)\)</span> 投影到 <span class="arithmatex">\((1,2)\)</span> 方向的向量，以及垂直的分量。</p>
+<h4 id="_70">換你試試</h4>
+<p><strong>T-1.</strong> 求 <span class="arithmatex">\({(3,4)}\)</span> 投影到 <span class="arithmatex">\({(1,2)}\)</span> 方向的向量，以及垂直的分量。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(\frac{3+8}{5}(1,2)=(\frac{11}5,\frac{22}5)\)</span>；垂直分量 <span class="arithmatex">\((3,4)-(\frac{11}5,\frac{22}5)=(\frac45,-\frac25)\)</span>。驗算 <span class="arithmatex">\((\frac45,-\frac25)\cdot(1,2)=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(\mathbf u\cdot\mathbf a=3+8=11\)</span>，<span class="arithmatex">\(\mathbf a\cdot\mathbf a=5\)</span>。投影 <span class="arithmatex">\(\frac{11}5{(1,2)}={(\frac{11}5,\frac{22}5)}\)</span>；垂直分量 <span class="arithmatex">\({(3,4)}-{(\frac{11}5,\frac{22}5)}={(\frac45,-\frac25)}\)</span>。</p>
+<p><strong>驗算</strong>：<span class="arithmatex">\({(\frac45,-\frac25)}\cdot{(1,2)}=\frac45-\frac45=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <h3 id="u6-3">6.3 Gram–Schmidt 與 QR 分解</h3>
-<p><strong>Gram–Schmidt</strong>：把一組獨立向量 <span class="arithmatex">\(\mathbf a_1,\mathbf a_2,\dots\)</span> 變成單位正交的 <span class="arithmatex">\(\mathbf q_1,\mathbf q_2,\dots\)</span>，而且前 <span class="arithmatex">\(k\)</span> 個的 span 不變。</p>
+<p><strong>目的</strong>：手上有一組獨立的向量 <span class="arithmatex">\(\mathbf a_1,\mathbf a_2,\dots\)</span>（例如一個平面的基底），想換成一組<strong>兩兩垂直、長度 1</strong> 的向量 <span class="arithmatex">\(\mathbf q_1,\mathbf q_2,\dots\)</span>，而且張成的空間不變。</p>
+<p><strong>做法</strong>：一個一個處理，每個新向量都<strong>扣掉它在前面每個方向上的投影</strong>，剩下的就和前面全部垂直（就是 6.0 圖裡的綠色向量）。</p>
 <ol>
-<li><span class="arithmatex">\(\mathbf q_1=\dfrac{\mathbf a_1}{\|\mathbf a_1\|}\)</span></li>
-<li><span class="arithmatex">\(\mathbf v_2=\mathbf a_2-(\mathbf a_2\cdot\mathbf q_1)\mathbf q_1\)</span>，<span class="arithmatex">\(\mathbf q_2=\dfrac{\mathbf v_2}{\|\mathbf v_2\|}\)</span></li>
-<li><span class="arithmatex">\(\mathbf v_3=\mathbf a_3-(\mathbf a_3\cdot\mathbf q_1)\mathbf q_1-(\mathbf a_3\cdot\mathbf q_2)\mathbf q_2\)</span>，<span class="arithmatex">\(\mathbf q_3=\dfrac{\mathbf v_3}{\|\mathbf v_3\|}\)</span></li>
+<li><span class="arithmatex">\(\mathbf v_1=\mathbf a_1\)</span></li>
+<li><span class="arithmatex">\(\mathbf v_2=\mathbf a_2-\dfrac{\mathbf a_2\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1\)</span></li>
+<li><span class="arithmatex">\(\mathbf v_3=\mathbf a_3-\dfrac{\mathbf a_3\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1-\dfrac{\mathbf a_3\cdot\mathbf v_2}{\mathbf v_2\cdot\mathbf v_2}\mathbf v_2\)</span></li>
+<li>最後各自除以長度：<span class="arithmatex">\(\mathbf q_i=\dfrac{\mathbf v_i}{\|\mathbf v_i\|}\)</span></li>
 </ol>
-<p>每一步都是「<strong>扣掉在前面每個方向上的投影</strong>，剩下的就垂直了」。</p>
-<p><strong>QR 分解</strong>：<span class="arithmatex">\(A=[\mathbf a_1\ \cdots\ \mathbf a_n]\)</span> 的欄獨立，<span class="arithmatex">\(Q=[\mathbf q_1\ \cdots\ \mathbf q_n]\)</span>，<span class="arithmatex">\(R=Q^TA\)</span> 是上三角，<span class="arithmatex">\(r_{ij}=\mathbf q_i\cdot\mathbf a_j\)</span>。</p>
-<div class="admonition example">
-<p class="admonition-title">中山乙組 103 Q5（20%）：求 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0&amp;0\\1&amp;1&amp;0\\1&amp;1&amp;1\end{bmatrix}\)</span> 的 QR 分解</p>
-<p>欄向量 <span class="arithmatex">\(\mathbf a_1=(1,1,1)\)</span>、<span class="arithmatex">\(\mathbf a_2=(0,1,1)\)</span>、<span class="arithmatex">\(\mathbf a_3=(0,0,1)\)</span>。</p>
-<ol>
-<li><span class="arithmatex">\(\mathbf q_1=\frac1{\sqrt3}(1,1,1)\)</span>。</li>
-<li><span class="arithmatex">\(\mathbf a_2\cdot\mathbf q_1=\frac2{\sqrt3}\)</span>，<span class="arithmatex">\(\mathbf v_2=(0,1,1)-\frac23(1,1,1)=(-\frac23,\frac13,\frac13)\)</span>，長度 <span class="arithmatex">\(\frac{\sqrt6}3\)</span>，<span class="arithmatex">\(\mathbf q_2=\frac1{\sqrt6}(-2,1,1)\)</span>。</li>
-<li><span class="arithmatex">\(\mathbf a_3\cdot\mathbf q_1=\frac1{\sqrt3}\)</span>、<span class="arithmatex">\(\mathbf a_3\cdot\mathbf q_2=\frac1{\sqrt6}\)</span>，<span class="arithmatex">\(\mathbf v_3=(0,0,1)-\frac13(1,1,1)-\frac16(-2,1,1)=(0,-\frac12,\frac12)\)</span>，<span class="arithmatex">\(\mathbf q_3=\frac1{\sqrt2}(0,-1,1)\)</span>。</li>
-</ol>
-<div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt3}&amp;-\frac2{\sqrt6}&amp;0\\\frac1{\sqrt3}&amp;\frac1{\sqrt6}&amp;-\frac1{\sqrt2}\\\frac1{\sqrt3}&amp;\frac1{\sqrt6}&amp;\frac1{\sqrt2}\end{bmatrix},\qquad R=\begin{bmatrix}\mathbf q_1\cdot\mathbf a_1&amp;\mathbf q_1\cdot\mathbf a_2&amp;\mathbf q_1\cdot\mathbf a_3\\0&amp;\mathbf q_2\cdot\mathbf a_2&amp;\mathbf q_2\cdot\mathbf a_3\\0&amp;0&amp;\mathbf q_3\cdot\mathbf a_3\end{bmatrix}=\begin{bmatrix}\sqrt3&amp;\frac2{\sqrt3}&amp;\frac1{\sqrt3}\\0&amp;\frac2{\sqrt6}&amp;\frac1{\sqrt6}\\0&amp;0&amp;\frac1{\sqrt2}\end{bmatrix}\]</div>
-<p><strong>驗算</strong>：<span class="arithmatex">\(R\)</span> 的對角線就是 <span class="arithmatex">\(\|\mathbf a_1\|\)</span>、<span class="arithmatex">\(\|\mathbf v_2\|\)</span>、<span class="arithmatex">\(\|\mathbf v_3\|\)</span>（<span class="arithmatex">\(\sqrt3\)</span>、<span class="arithmatex">\(\frac2{\sqrt6}=\frac{\sqrt6}3\)</span>、<span class="arithmatex">\(\frac1{\sqrt2}\)</span>）<svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(QR\)</span> 的第 1 欄 <span class="arithmatex">\(=\sqrt3\mathbf q_1=\mathbf a_1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><strong>小技巧</strong></p>
+<ul>
+<li>先求互相垂直的 <span class="arithmatex">\(\mathbf v_i\)</span>，<strong>最後</strong>才正規化，中間就不會一直出現根號。</li>
+<li><span class="arithmatex">\(\mathbf v_i\)</span> 可以先乘上非零的倍數再往下算（例如 <span class="arithmatex">\({(\frac12,\frac12,-1)}\)</span> 換成 <span class="arithmatex">\({(1,1,-2)}\)</span>），方向不變，計算更乾淨。</li>
+<li>每一步都驗算：新的 <span class="arithmatex">\(\mathbf v_i\)</span> 和前面每個 <span class="arithmatex">\(\mathbf v_j\)</span> 的內積是 0。</li>
+</ul>
+<p><strong>QR 分解</strong>：<span class="arithmatex">\(A=[\mathbf a_1\ \cdots\ \mathbf a_n]\)</span> 的欄獨立。Gram–Schmidt 得到 <span class="arithmatex">\(\mathbf q_1,\dots,\mathbf q_n\)</span>，令 <span class="arithmatex">\(Q=[\mathbf q_1\ \cdots\ \mathbf q_n]\)</span>，則 <span class="arithmatex">\(A=QR\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\(Q\)</span> 的欄單位正交，所以 <span class="arithmatex">\(Q^TQ=I\)</span>，<span class="arithmatex">\(R=Q^TA\)</span>。</li>
+<li><span class="arithmatex">\(R\)</span> 的第 <span class="arithmatex">\({(i,j)}\)</span> 格是 <span class="arithmatex">\(r_{ij}=\mathbf q_i\cdot\mathbf a_j\)</span>。<span class="arithmatex">\(\mathbf a_j\)</span> 只用得到 <span class="arithmatex">\(\mathbf q_1,\dots,\mathbf q_j\)</span>（後面的 <span class="arithmatex">\(\mathbf q\)</span> 都和它垂直），所以 <span class="arithmatex">\(i\gt j\)</span> 的格子是 0，<strong><span class="arithmatex">\(R\)</span> 是上三角</strong>。</li>
+<li><span class="arithmatex">\(R\)</span> 的對角線 <span class="arithmatex">\(r_{jj}=\|\mathbf v_j\|\)</span>，一定是正的。</li>
+</ul>
+<div class="admonition read">
+<p class="admonition-title">還不懂？看別人怎麼講</p>
+<ul>
+<li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/">第 17 講 Orthogonal Matrices and Gram-Schmidt</a> 從「扣掉投影」推出 Gram–Schmidt，最後講 <span class="arithmatex">\(A=QR\)</span> 和為什麼 <span class="arithmatex">\(R\)</span> 是上三角。</li>
+</ul>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 112 Q3（10 分）：<span class="arithmatex">\(A\)</span> 化簡成 <span class="arithmatex">\(R=\begin{bmatrix}1&amp;2&amp;0&amp;2\\0&amp;0&amp;1&amp;9\\0&amp;0&amp;0&amp;0\end{bmatrix}\)</span>，求 row space 的單位正交基底</p>
-<p>row space 的基底是 <span class="arithmatex">\(R\)</span> 的非零列 <span class="arithmatex">\(\mathbf r_1=(1,2,0,2)\)</span>、<span class="arithmatex">\(\mathbf r_2=(0,0,1,9)\)</span>（<a href="#u3-4">3.4</a>），再做 Gram–Schmidt：</p>
+<p class="admonition-title">中山乙組 103 Q5（20%）</p>
+<div class="en-q" markdown="1">
+<p>5. (20%) Let matrix <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0&amp;0\\1&amp;1&amp;0\\1&amp;1&amp;1\end{bmatrix}\)</span> that is composed of three column vectors <span class="arithmatex">\(\mathbf a_1=\begin{bmatrix}1\\1\\1\end{bmatrix}\)</span>, <span class="arithmatex">\(\mathbf a_2=\begin{bmatrix}0\\1\\1\end{bmatrix}\)</span>, <span class="arithmatex">\(\mathbf a_3=\begin{bmatrix}0\\0\\1\end{bmatrix}\)</span>. Find the QR-decomposition of <span class="arithmatex">\(A\)</span>, i.e., <span class="arithmatex">\(A=QR\)</span> where <span class="arithmatex">\(Q\)</span> is a 3x3 matrix with orthonormal column vectors and <span class="arithmatex">\(R\)</span> is a 3x3 invertible upper triangular matrix. Hint: use Gram-Schmidt process to transform the basis vectors of the three column vectors in <span class="arithmatex">\(A\)</span> into an orthogonal basis, and then normalize the orthogonal basis vectors to obtain an orthonormal basis corresponding to the column vectors <span class="arithmatex">\(\mathbf q_1,\mathbf q_2,\mathbf q_3\)</span> in matrix <span class="arithmatex">\(Q\)</span>. The entry <span class="arithmatex">\(r_{ij}\)</span> of matrix <span class="arithmatex">\(R\)</span> is the inner product of vectors <span class="arithmatex">\(\mathbf a_i\)</span> and <span class="arithmatex">\(\mathbf q_j\)</span> .</p>
+</div>
+<p><strong>這題在問什麼</strong>　求 <span class="arithmatex">\(A\)</span> 的 QR 分解：<span class="arithmatex">\(Q\)</span> 的三欄是單位正交向量，<span class="arithmatex">\(R\)</span> 是可逆的上三角矩陣。提示說：用 Gram–Schmidt 把 <span class="arithmatex">\(A\)</span> 的三欄變成互相垂直，再正規化得到 <span class="arithmatex">\(\mathbf q_1,\mathbf q_2,\mathbf q_3\)</span>。</p>
+<p><strong>提示最後一句的下標寫反了</strong>：正確是 <span class="arithmatex">\(r_{ij}=\mathbf q_i\cdot\mathbf a_j\)</span>（第 <span class="arithmatex">\(i\)</span> 個 <span class="arithmatex">\(\mathbf q\)</span> 和第 <span class="arithmatex">\(j\)</span> 個 <span class="arithmatex">\(\mathbf a\)</span>）。照字面用 <span class="arithmatex">\(\mathbf a_i\cdot\mathbf q_j\)</span> 會得到 <span class="arithmatex">\(R^T\)</span>，變成下三角，和題目說的 upper triangular 矛盾，可以靠這點發現。</p>
+<p><strong>怎麼解</strong>　Gram–Schmidt 三步，正規化得到 <span class="arithmatex">\(Q\)</span>；再用 <span class="arithmatex">\(r_{ij}=\mathbf q_i\cdot\mathbf a_j\)</span> 填 <span class="arithmatex">\(R\)</span> 的上三角 6 格。</p>
+<p><strong>詳解（Gram–Schmidt）</strong></p>
+<p><strong>第 1 步</strong>　<span class="arithmatex">\(\mathbf v_1=\mathbf a_1={(1,1,1)}\)</span>，長度 <span class="arithmatex">\(\sqrt3\)</span>。</p>
+<p><strong>第 2 步</strong>　<span class="arithmatex">\(\mathbf a_2\cdot\mathbf v_1=2\)</span>，<span class="arithmatex">\(\mathbf v_1\cdot\mathbf v_1=3\)</span>：<span class="arithmatex">\(\mathbf v_2={(0,1,1)}-\frac23{(1,1,1)}={(-\frac23,\frac13,\frac13)}\)</span>，長度 <span class="arithmatex">\(\frac{\sqrt6}3\)</span>。</p>
+<p><strong>第 3 步</strong>　<span class="arithmatex">\(\mathbf a_3\cdot\mathbf v_1=1\)</span>；<span class="arithmatex">\(\mathbf a_3\cdot\mathbf v_2=\frac13\)</span>、<span class="arithmatex">\(\mathbf v_2\cdot\mathbf v_2=\frac23\)</span>，係數 <span class="arithmatex">\(\frac{1/3}{2/3}=\frac12\)</span>：</p>
+<div class="arithmatex">\[\mathbf v_3=(0,0,1)-\frac13(1,1,1)-\frac12\Big(-\frac23,\frac13,\frac13\Big)\]</div>
+<div class="arithmatex">\[=\Big(0,-\frac12,\frac12\Big)\]</div>
+<p>長度 <span class="arithmatex">\(\frac1{\sqrt2}\)</span>。</p>
+<p>正規化：</p>
 <ul>
-<li><span class="arithmatex">\(\|\mathbf r_1\|=3\)</span>，<span class="arithmatex">\(\mathbf q_1=\frac13(1,2,0,2)\)</span>。</li>
-<li><span class="arithmatex">\(\mathbf r_2-\frac{\mathbf r_2\cdot\mathbf r_1}{\mathbf r_1\cdot\mathbf r_1}\mathbf r_1=(0,0,1,9)-\frac{18}9(1,2,0,2)=(-2,-4,1,5)\)</span>，長度 <span class="arithmatex">\(\sqrt{46}\)</span>。</li>
+<li><span class="arithmatex">\(\mathbf q_1=\frac1{\sqrt3}{(1,1,1)}\)</span></li>
+<li><span class="arithmatex">\(\mathbf q_2=\frac1{\sqrt6}{(-2,1,1)}\)</span>（<span class="arithmatex">\(\mathbf v_2\)</span> 乘 3 再正規化）</li>
+<li><span class="arithmatex">\(\mathbf q_3=\frac1{\sqrt2}{(0,-1,1)}\)</span></li>
 </ul>
-<p>答案 <span class="arithmatex">\(\Big\{\frac13(1,2,0,2),\ \frac1{\sqrt{46}}(-2,-4,1,5)\Big\}\)</span>。驗算：<span class="arithmatex">\((-2,-4,1,5)\cdot(1,2,0,2)=-2-8+0+10=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><strong>詳解（<span class="arithmatex">\(Q\)</span> 和 <span class="arithmatex">\(R\)</span>）</strong></p>
+<div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt3}&amp;-\frac2{\sqrt6}&amp;0\\\frac1{\sqrt3}&amp;\frac1{\sqrt6}&amp;-\frac1{\sqrt2}\\\frac1{\sqrt3}&amp;\frac1{\sqrt6}&amp;\frac1{\sqrt2}\end{bmatrix}\]</div>
+<p><span class="arithmatex">\(R\)</span> 的上三角 6 格：</p>
+<ul>
+<li>第 1 列：<span class="arithmatex">\(\mathbf q_1\cdot\mathbf a_1=\frac3{\sqrt3}=\sqrt3\)</span>，<span class="arithmatex">\(\mathbf q_1\cdot\mathbf a_2=\frac2{\sqrt3}\)</span>，<span class="arithmatex">\(\mathbf q_1\cdot\mathbf a_3=\frac1{\sqrt3}\)</span></li>
+<li>第 2 列：<span class="arithmatex">\(\mathbf q_2\cdot\mathbf a_2=\frac2{\sqrt6}\)</span>，<span class="arithmatex">\(\mathbf q_2\cdot\mathbf a_3=\frac1{\sqrt6}\)</span></li>
+<li>第 3 列：<span class="arithmatex">\(\mathbf q_3\cdot\mathbf a_3=\frac1{\sqrt2}\)</span></li>
+</ul>
+<div class="arithmatex">\[R=\begin{bmatrix}\sqrt3&amp;\frac2{\sqrt3}&amp;\frac1{\sqrt3}\\0&amp;\frac2{\sqrt6}&amp;\frac1{\sqrt6}\\0&amp;0&amp;\frac1{\sqrt2}\end{bmatrix}\]</div>
+<p><strong>驗算</strong>　<span class="arithmatex">\(R\)</span> 的對角線就是 <span class="arithmatex">\(\|\mathbf v_1\|,\|\mathbf v_2\|,\|\mathbf v_3\|\)</span>：<span class="arithmatex">\(\sqrt3\)</span>、<span class="arithmatex">\(\frac2{\sqrt6}=\frac{\sqrt6}3\)</span>、<span class="arithmatex">\(\frac1{\sqrt2}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(QR\)</span> 的第 2 欄是 <span class="arithmatex">\(\frac2{\sqrt3}\mathbf q_1+\frac2{\sqrt6}\mathbf q_2=\frac23{(1,1,1)}+\frac13{(-2,1,1)}={(0,1,1)}=\mathbf a_2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">中正 112 Q3（10 分）</p>
+<div class="en-q" markdown="1">
+<p>3. (10 points) The matrix <span class="arithmatex">\(A=\begin{bmatrix}1&amp;2&amp;1&amp;-7\\2&amp;4&amp;1&amp;-5\\1&amp;2&amp;2&amp;-16\end{bmatrix}\)</span> is converted to row-reduced echelon form by Gaussian elimination, resulting the following matrix <span class="arithmatex">\(R=\begin{bmatrix}1&amp;2&amp;0&amp;2\\0&amp;0&amp;1&amp;9\\0&amp;0&amp;0&amp;0\end{bmatrix}\)</span>. Give an orthonormal basis for the row space of <span class="arithmatex">\(A\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　題目給了 <span class="arithmatex">\(A\)</span> 和它化簡後的 RREF <span class="arithmatex">\(R\)</span>，要 <span class="arithmatex">\(A\)</span> 的 row space 的單位正交基底。</p>
+<p><strong>注意：題目印的 <span class="arithmatex">\(R\)</span> 錯了一個正負號</strong>。自己化簡一次：第 2 列減 2 倍第 1 列得 <span class="arithmatex">\({(0,0,-1,9)}\)</span>，乘 <span class="arithmatex">\(-1\)</span> 得 <span class="arithmatex">\({(0,0,1,-9)}\)</span>；第 3 列減第 1 列也是 <span class="arithmatex">\({(0,0,1,-9)}\)</span>。所以 <span class="arithmatex">\(R\)</span> 的第 2 列應該是 <span class="arithmatex">\({(0,0,1,-9)}\)</span>。印出來的 <span class="arithmatex">\({(0,0,1,9)}\)</span> 根本不在 <span class="arithmatex">\(A\)</span> 的 row space 裡。</p>
+<p><strong>怎麼解</strong>　row space 的基底是 RREF 的非零列（<a href="#u3-4">3.4</a>），再 Gram–Schmidt、正規化。考試時先花半分鐘驗一下題目給的 <span class="arithmatex">\(R\)</span>；發現印錯，就在答案卷上寫出來，用正確的列作答。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(\mathbf r_1={(1,2,0,2)}\)</span>、<span class="arithmatex">\(\mathbf r_2={(0,0,1,-9)}\)</span>。</p>
+<ul>
+<li><span class="arithmatex">\(\mathbf r_1\cdot\mathbf r_1=1+4+0+4=9\)</span>，<span class="arithmatex">\(\mathbf q_1=\frac13{(1,2,0,2)}\)</span>。</li>
+<li><span class="arithmatex">\(\mathbf r_2\cdot\mathbf r_1=-18\)</span>，所以 <span class="arithmatex">\(\mathbf r_2-\frac{-18}9\mathbf r_1=\mathbf r_2+2\mathbf r_1={(2,4,1,-5)}\)</span>，長度 <span class="arithmatex">\(\sqrt{4+16+1+25}=\sqrt{46}\)</span>。</li>
+</ul>
+<p>答案：<span class="arithmatex">\(\{\frac13{(1,2,0,2)},\ \frac1{\sqrt{46}}{(2,4,1,-5)}\}\)</span>。</p>
+<p>答案卷可以寫：Note: the RREF of <span class="arithmatex">\(A\)</span> is actually <span class="arithmatex">\(\begin{bmatrix}1&amp;2&amp;0&amp;2\\0&amp;0&amp;1&amp;-9\\0&amp;0&amp;0&amp;0\end{bmatrix}\)</span> (row 2 of the given <span class="arithmatex">\(R\)</span> has a sign error). An orthonormal basis for the row space of <span class="arithmatex">\(A\)</span> is <span class="arithmatex">\(\{\frac13{(1,2,0,2)},\ \frac1{\sqrt{46}}{(2,4,1,-5)}\}\)</span>.</p>
+<p>照印錯的 <span class="arithmatex">\(R\)</span> 硬算，第二個向量會變成 <span class="arithmatex">\(\frac1{\sqrt{46}}{(-2,-4,1,5)}\)</span>。把更正寫在答案卷上，閱卷的人就知道你會。</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\({(2,4,1,-5)}\cdot{(1,2,0,2)}=2+8+0-10=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。而且 <span class="arithmatex">\({(2,4,1,-5)}\)</span> 剛好就是 <span class="arithmatex">\(A\)</span> 的第 2 列，確定在 row space 裡 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 <p>小技巧：<strong>還沒正規化時用 <span class="arithmatex">\(\frac{\mathbf r_2\cdot\mathbf r_1}{\mathbf r_1\cdot\mathbf r_1}\)</span></strong>，避免一開始就出現根號。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 111 Q5（10%）：<span class="arithmatex">\(P_2\)</span> 的內積 <span class="arithmatex">\(\langle p,q\rangle=\int_{-1}^1p(x)q(x)\,dx\)</span>，對 <span class="arithmatex">\(\{1,x,x^2\}\)</span> 做 Gram–Schmidt 得到正交基底</p>
-<p>把內積換成積分，步驟完全一樣（只要求正交，不用正規化）：</p>
+<p class="admonition-title">中正 111 Q5（10%）</p>
+<div class="en-q" markdown="1">
+<p>5. (10%) Let the vector space <span class="arithmatex">\(P_2\)</span> have the inner product</p>
+<div class="arithmatex">\[\langle\mathbf p,\mathbf q\rangle=\int_{-1}^{1}p(x)q(x)dx\]</div>
+<p>Apply the Gram-Schmidt process to transform the standard basis <span class="arithmatex">\(\{1,x,x^2\}\)</span> for <span class="arithmatex">\(P_2\)</span> into an orthogonal basis <span class="arithmatex">\(\{\varphi_1(x),\varphi_2(x),\varphi_3(x)\}\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(P_2\)</span> 是次數不超過 2 的多項式，內積定義成「相乘再從 <span class="arithmatex">\(-1\)</span> 積到 1」。對 <span class="arithmatex">\(1,x,x^2\)</span> 做 Gram–Schmidt，只要<strong>正交</strong>（orthogonal basis），不用正規化。</p>
+<p><strong>怎麼解</strong>　步驟和向量一模一樣，只是每個內積都換成積分。常用：奇函數在 <span class="arithmatex">\([-1,1]\)</span> 上的積分是 0；<span class="arithmatex">\(\int_{-1}^1x^{2k}\,dx=\frac2{2k+1}\)</span>。</p>
+<p><strong>詳解</strong></p>
 <ul>
 <li><span class="arithmatex">\(\varphi_1=1\)</span>。</li>
 <li><span class="arithmatex">\(\langle x,1\rangle=\int_{-1}^1x\,dx=0\)</span>（奇函數），已經垂直：<span class="arithmatex">\(\varphi_2=x\)</span>。</li>
-<li><span class="arithmatex">\(\langle x^2,1\rangle=\frac23\)</span>、<span class="arithmatex">\(\langle1,1\rangle=2\)</span>、<span class="arithmatex">\(\langle x^2,x\rangle=0\)</span>：</li>
+<li><span class="arithmatex">\(\langle x^2,1\rangle=\int_{-1}^1x^2\,dx=\frac23\)</span>，<span class="arithmatex">\(\langle1,1\rangle=2\)</span>，<span class="arithmatex">\(\langle x^2,x\rangle=\int_{-1}^1x^3\,dx=0\)</span>：</li>
 </ul>
 <div class="arithmatex">\[\varphi_3=x^2-\frac{2/3}{2}\cdot1-0\cdot x=x^2-\frac13\]</div>
-<p>答案 <span class="arithmatex">\(\{1,\ x,\ x^2-\frac13\}\)</span>。驗算：<span class="arithmatex">\(\int_{-1}^1(x^2-\frac13)\,dx=\frac23-\frac23=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>答案 <span class="arithmatex">\(\{1,\ x,\ x^2-\frac13\}\)</span>（這就是 Legendre 多項式，只差倍數）。</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(\langle\varphi_3,1\rangle=\int_{-1}^1(x^2-\frac13)\,dx=\frac23-\frac23=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(\langle\varphi_3,x\rangle=\int_{-1}^1(x^3-\frac x3)\,dx=0\)</span>（奇函數）<svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
-<h4 id="_69">換你試試</h4>
-<p><strong>T-1.</strong> 對 <span class="arithmatex">\(\mathbf a_1=(1,1,0)\)</span>、<span class="arithmatex">\(\mathbf a_2=(1,0,1)\)</span> 做 Gram–Schmidt。</p>
+<h4 id="_71">換你試試</h4>
+<p><strong>T-1.</strong> 對 <span class="arithmatex">\(\mathbf a_1={(1,1,0)}\)</span>、<span class="arithmatex">\(\mathbf a_2={(1,0,1)}\)</span> 做 Gram–Schmidt。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(\mathbf q_1=\frac1{\sqrt2}(1,1,0)\)</span>。<span class="arithmatex">\(\mathbf a_2-\frac12(1,1,0)=(\frac12,-\frac12,1)\)</span>，乘 2 得 <span class="arithmatex">\((1,-1,2)\)</span>，<span class="arithmatex">\(\mathbf q_2=\frac1{\sqrt6}(1,-1,2)\)</span>。驗算：<span class="arithmatex">\((1,-1,2)\cdot(1,1,0)=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(\mathbf v_1={(1,1,0)}\)</span>。<span class="arithmatex">\(\mathbf a_2\cdot\mathbf v_1=1\)</span>，<span class="arithmatex">\(\mathbf v_1\cdot\mathbf v_1=2\)</span>：<span class="arithmatex">\(\mathbf v_2={(1,0,1)}-\frac12{(1,1,0)}={(\frac12,-\frac12,1)}\)</span>，乘 2 得 <span class="arithmatex">\({(1,-1,2)}\)</span>。</p>
+<p>正規化：<span class="arithmatex">\(\mathbf q_1=\frac1{\sqrt2}{(1,1,0)}\)</span>，<span class="arithmatex">\(\mathbf q_2=\frac1{\sqrt6}{(1,-1,2)}\)</span>。</p>
+<p><strong>驗算</strong>：<span class="arithmatex">\({(1,-1,2)}\cdot{(1,1,0)}=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <h3 id="u6-4">6.4 最小平方：沒有解時找最接近的</h3>
-<p><span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> 沒有解（例如 3 條方程式 2 個未知數，資料點不在同一條線上）。改找讓 <span class="arithmatex">\(\|A\mathbf x-\mathbf b\|\)</span> 最小的 <span class="arithmatex">\(\hat{\mathbf x}\)</span>。</p>
-<p><strong>想法</strong>：<span class="arithmatex">\(A\mathbf x\)</span> 只能落在 <span class="arithmatex">\(A\)</span> 的 column space 裡，離 <span class="arithmatex">\(\mathbf b\)</span> 最近的是 <span class="arithmatex">\(\mathbf b\)</span> 的<strong>投影</strong>。誤差 <span class="arithmatex">\(\mathbf b-A\hat{\mathbf x}\)</span> 要垂直 column space，也就是 <span class="arithmatex">\(A^T(\mathbf b-A\hat{\mathbf x})=\mathbf 0\)</span>：</p>
-<div class="arithmatex">\[A^TA\,\hat{\mathbf x}=A^T\mathbf b\qquad(\text{正規方程式})\]</div>
+<p><span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> 沒有解是常態：例如三個資料點不在同一條直線上，硬要找一條通過三點的直線，三條方程式、兩個未知數，沒有解。這時退一步，找讓誤差 <span class="arithmatex">\(\|A\mathbf x-\mathbf b\|\)</span> <strong>最小</strong>的 <span class="arithmatex">\(\hat{\mathbf x}\)</span>，叫<strong>最小平方解</strong>（誤差長度的平方是每條方程式誤差的平方和，所以叫「最小平方」）。</p>
+<figure class="fig">
+<svg viewBox="0 0 300 196" style="max-width:360px" role="img" aria-label="藍色平面是 A 的 column space。b 在平面外，p 是 b 在平面上的投影，誤差 e 等於 b 減 p，垂直平面。">
+<path class="fb" d="M14,180 L196,180 L286,116 L104,116 Z"/>
+<circle class="dot" cx="84" cy="164" r="3"/>
+<path class="arw" d="M84,164 L198.8,32"/>
+<path class="ah" d="M204,26 L201.2,36.8 L193.7,30.3 Z"/>
+<path class="arw-a" d="M84,164 L196.1,147.2"/>
+<path class="ah-a" d="M204,146 L194.9,152.4 L193.4,142.5 Z"/>
+<path class="arw-c" d="M204,146 L204,34"/>
+<path class="ah-c" d="M204,26 L209,36 L199,36 Z"/>
+<path class="ax" d="M194.1,147.5 L194.1,137.5 L204,136"/>
+<text x="270" y="132" class="tb" text-anchor="end">Col(A)</text>
+<text x="214" y="36">b</text>
+<text x="214" y="166" class="ta">p</text>
+<text x="214" y="92" class="tc">e = b − p</text>
+<text x="76" y="180" class="sm" text-anchor="end">0</text>
+</svg>
+<figcaption>不管 x 是什麼，Ax 都是 A 的欄的線性組合，只能落在 column space（藍色平面）裡。b 不在平面上；平面上離 b 最近的點是 b 的投影 p，這時誤差 e = b − p 垂直整個平面。最小平方解就是讓 Ax = p 的那個 x。</figcaption>
+</figure>
+
+<p><strong>推導</strong>：誤差 <span class="arithmatex">\(\mathbf b-A\hat{\mathbf x}\)</span> 要垂直 column space，也就是和 <span class="arithmatex">\(A\)</span> 的<strong>每一欄</strong>內積都是 0。「<span class="arithmatex">\(A\)</span> 的每一欄和它做內積」寫在一起就是 <span class="arithmatex">\(A^T(\mathbf b-A\hat{\mathbf x})=\mathbf 0\)</span>，移項：</p>
+<div class="arithmatex">\[A^TA\,\hat{\mathbf x}=A^T\mathbf b\]</div>
+<p>這叫<strong>正規方程式</strong>（normal equations，中正考卷寫 normal system）。</p>
+<p><strong>步驟模板</strong></p>
+<ol>
+<li>算 <span class="arithmatex">\(A^TA\)</span>（就是 <span class="arithmatex">\(A\)</span> 的各欄互相內積）和 <span class="arithmatex">\(A^T\mathbf b\)</span>（各欄和 <span class="arithmatex">\(\mathbf b\)</span> 內積）。</li>
+<li>解 <span class="arithmatex">\(A^TA\,\hat{\mathbf x}=A^T\mathbf b\)</span>。</li>
+<li>問投影時，答案是 <span class="arithmatex">\(A\hat{\mathbf x}\)</span>，<strong>不是</strong> <span class="arithmatex">\(\hat{\mathbf x}\)</span>。</li>
+<li><strong>驗算</strong>：誤差 <span class="arithmatex">\(\mathbf b-A\hat{\mathbf x}\)</span> 和 <span class="arithmatex">\(A\)</span> 的每一欄內積都是 0。</li>
+</ol>
+<p><strong>要知道的性質</strong></p>
 <ul>
 <li><span class="arithmatex">\(A\)</span> 的欄獨立時，<span class="arithmatex">\(A^TA\)</span> 可逆，<span class="arithmatex">\(\hat{\mathbf x}\)</span> 唯一。</li>
-<li><span class="arithmatex">\(\mathbf b\)</span> 的投影是 <span class="arithmatex">\(A\hat{\mathbf x}\)</span>（注意不是 <span class="arithmatex">\(\hat{\mathbf x}\)</span>）。</li>
-<li><strong>配直線</strong> <span class="arithmatex">\(y=ax+b\)</span>：每個資料點 <span class="arithmatex">\((x_i,y_i)\)</span> 是一條方程式 <span class="arithmatex">\(ax_i+b=y_i\)</span>。</li>
+<li>正規方程式<strong>一定有解</strong>（投影一定存在）。但 <span class="arithmatex">\(A\)</span> 的欄相依時解有無限多個，只有投影 <span class="arithmatex">\(A\hat{\mathbf x}\)</span> 是唯一的。</li>
+<li><span class="arithmatex">\(\mathbf b\)</span> 本來就在 column space 裡時，最小平方解就是真正的解，誤差是 0。</li>
 </ul>
-<div class="admonition example">
-<p class="admonition-title">中山乙組 112 Q2（16%）：<span class="arithmatex">\(A=\begin{bmatrix}2&amp;1\\-2&amp;0\\2&amp;3\end{bmatrix}\)</span>、<span class="arithmatex">\(\mathbf b=\begin{bmatrix}-5\\8\\1\end{bmatrix}\)</span>。2.1 求最小平方解；2.2 求 <span class="arithmatex">\(\mathbf b\)</span> 在 <span class="arithmatex">\(\operatorname{Col}(A)\)</span> 上的投影</p>
-<div class="arithmatex">\[A^TA=\begin{bmatrix}12&amp;8\\8&amp;10\end{bmatrix},\qquad A^T\mathbf b=\begin{bmatrix}-10-16+2\\-5+0+3\end{bmatrix}=\begin{bmatrix}-24\\-2\end{bmatrix}\]</div>
-<p>兩式各除以公因數：<span class="arithmatex">\(3x+2y=-6\)</span>、<span class="arithmatex">\(4x+5y=-1\)</span>。解得 <span class="arithmatex">\(\hat{\mathbf x}=(-4,3)\)</span>。</p>
-<p><strong>2.2</strong>：<span class="arithmatex">\(A\hat{\mathbf x}=(-8+3,\ 8,\ -8+9)=(-5,8,1)=\mathbf b\)</span>。</p>
-<p>投影就是 <span class="arithmatex">\(\mathbf b\)</span> 自己！表示 <span class="arithmatex">\(\mathbf b\)</span> 本來就在 column space 裡，<span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> 其實有解，最小平方解就是真正的解，誤差 0。這是在考你知不知道「<span class="arithmatex">\(\mathbf b\in\operatorname{Col}(A)\)</span> 時最小平方解就是解」（中正 112 Q1(j) 的選項 (1)）。</p>
+<p><strong>配直線</strong> <span class="arithmatex">\(y=ax+b\)</span>：每個資料點 <span class="arithmatex">\({(x_i,y_i)}\)</span> 給一條方程式 <span class="arithmatex">\(ax_i+b=y_i\)</span>，未知數是 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span>：</p>
+<div class="arithmatex">\[A=\begin{bmatrix}x_1&amp;1\\x_2&amp;1\\\vdots&amp;\vdots\\x_n&amp;1\end{bmatrix},\quad\mathbf y=\begin{bmatrix}y_1\\y_2\\\vdots\\y_n\end{bmatrix}\]</div>
+<div class="arithmatex">\[A^TA=\begin{bmatrix}\sum x_i^2&amp;\sum x_i\\\sum x_i&amp;n\end{bmatrix}\]</div>
+<div class="arithmatex">\[A^T\mathbf y=\begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}\]</div>
+<div class="admonition read">
+<p class="admonition-title">還不懂？看別人怎麼講</p>
+<ul>
+<li><strong>互動教科書（英文）</strong>：〈Interactive Linear Algebra〉的 <a href="https://textbooks.math.gatech.edu/ila/least-squares.html">Least-Squares Problems</a> 有上面這張圖的互動版，也有配直線的例子。</li>
+<li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/">第 16 講 Projection Matrices and Least Squares</a> 用三個資料點配一條直線，和中正 108 Q3 同一個題型。</li>
+</ul>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 108 Q3（8%）：求配合 <span class="arithmatex">\((-2,-11)\)</span>、<span class="arithmatex">\((0,-2)\)</span>、<span class="arithmatex">\((4,2)\)</span> 的最小平方直線 <span class="arithmatex">\(y=ax+b\)</span></p>
-<div class="arithmatex">\[A=\begin{bmatrix}-2&amp;1\\0&amp;1\\4&amp;1\end{bmatrix},\ \mathbf y=\begin{bmatrix}-11\\-2\\2\end{bmatrix},\quad A^TA=\begin{bmatrix}20&amp;2\\2&amp;3\end{bmatrix},\ A^T\mathbf y=\begin{bmatrix}22+0+8\\-11-2+2\end{bmatrix}=\begin{bmatrix}30\\-11\end{bmatrix}\]</div>
-<p><span class="arithmatex">\(20a+2b=30\)</span>、<span class="arithmatex">\(2a+3b=-11\)</span>：第一式 <span class="arithmatex">\(b=15-10a\)</span>，代入 <span class="arithmatex">\(2a+45-30a=-11\)</span>，<span class="arithmatex">\(a=2\)</span>，<span class="arithmatex">\(b=-5\)</span>。</p>
+<p class="admonition-title">中山乙組 112 Q2（16%）</p>
+<div class="en-q" markdown="1">
+<p>2. (16%) Let <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\mathbf b\)</span> denote the matrix</p>
+<div class="arithmatex">\[A=\begin{bmatrix}2&amp;1\\-2&amp;0\\2&amp;3\end{bmatrix}\quad\mathbf b=\begin{bmatrix}-5\\8\\1\end{bmatrix}\]</div>
+<p>2.1 (10%) Find a least square solution to <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> i.e., a vector <span class="arithmatex">\(\hat{\mathbf x}\in\mathbb R^2\)</span> minimizing <span class="arithmatex">\(\|A\hat{\mathbf x}-\mathbf b\|\)</span> .</p>
+<p>2.2 (6%) Using answer in 2.1, or otherwise, find the orthogonal projection <span class="arithmatex">\(\hat{\mathbf b}\)</span> of <span class="arithmatex">\(\mathbf b\)</span> onto the column space of <span class="arithmatex">\(A\)</span>, i.e., <span class="arithmatex">\(\hat{\mathbf b}=\operatorname{Proj}_{\operatorname{Col}(A)}(\mathbf b)\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　2.1 求最小平方解 <span class="arithmatex">\(\hat{\mathbf x}\)</span>；2.2 求 <span class="arithmatex">\(\mathbf b\)</span> 在 column space 上的投影 <span class="arithmatex">\(\hat{\mathbf b}\)</span>，也就是 <span class="arithmatex">\(A\hat{\mathbf x}\)</span>。</p>
+<p><strong>怎麼解</strong>　照步驟模板。</p>
+<p><strong>詳解 2.1</strong>　<span class="arithmatex">\(A\)</span> 的兩欄 <span class="arithmatex">\(\mathbf a_1={(2,-2,2)}\)</span>、<span class="arithmatex">\(\mathbf a_2={(1,0,3)}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\(A^TA\)</span>：<span class="arithmatex">\(\mathbf a_1\cdot\mathbf a_1=12\)</span>，<span class="arithmatex">\(\mathbf a_1\cdot\mathbf a_2=2+0+6=8\)</span>，<span class="arithmatex">\(\mathbf a_2\cdot\mathbf a_2=10\)</span></li>
+<li><span class="arithmatex">\(A^T\mathbf b\)</span>：<span class="arithmatex">\(\mathbf a_1\cdot\mathbf b=-10-16+2=-24\)</span>，<span class="arithmatex">\(\mathbf a_2\cdot\mathbf b=-5+0+3=-2\)</span></li>
+</ul>
+<div class="arithmatex">\[\begin{bmatrix}12&amp;8\\8&amp;10\end{bmatrix}\hat{\mathbf x}=\begin{bmatrix}-24\\-2\end{bmatrix}\]</div>
+<p>兩式各除以公因數：<span class="arithmatex">\(3x+2y=-6\)</span>、<span class="arithmatex">\(4x+5y=-1\)</span>。第一式乘 4、第二式乘 3 再相減：<span class="arithmatex">\(-7y=-21\)</span>，<span class="arithmatex">\(y=3\)</span>，<span class="arithmatex">\(x=-4\)</span>。<span class="arithmatex">\(\hat{\mathbf x}={(-4,3)}\)</span>。</p>
+<p><strong>詳解 2.2</strong>　<span class="arithmatex">\(\hat{\mathbf b}=A\hat{\mathbf x}={(-8+3,\ 8+0,\ -8+9)}={(-5,8,1)}\)</span>。</p>
+<p>投影就是 <span class="arithmatex">\(\mathbf b\)</span> 自己！表示 <span class="arithmatex">\(\mathbf b\)</span> 本來就在 column space 裡，<span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> 其實有解，最小平方解就是真正的解，誤差 0。這題在考你知不知道「<span class="arithmatex">\(\mathbf b\)</span> 在 <span class="arithmatex">\(\operatorname{Col}(A)\)</span> 裡時，最小平方解就是解」（中正 112 Q1(j) 的選項 (1)，本節的 C-1）。</p>
+<p><strong>驗算</strong>　誤差 <span class="arithmatex">\(\mathbf b-A\hat{\mathbf x}=\mathbf 0\)</span>，當然和每一欄都垂直 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。代回原方程組：<span class="arithmatex">\(2(-4)+3=-5\)</span>、<span class="arithmatex">\(-2(-4)=8\)</span>、<span class="arithmatex">\(2(-4)+3\cdot3=1\)</span>，三條都成立 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">中正 108 Q3（8%）</p>
+<div class="en-q" markdown="1">
+<p>3. (8%) Find the least square line <span class="arithmatex">\(y=ax+b\)</span> that fits the three data point <span class="arithmatex">\({(-2,-11)}\)</span>, <span class="arithmatex">\({(0,-2)}\)</span>, <span class="arithmatex">\({(4,2)}\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　三個點不在同一條直線上，找最接近它們的直線 <span class="arithmatex">\(y=ax+b\)</span>（least square line）。three data point 少了 s，是筆誤。</p>
+<p><strong>怎麼解</strong>　每個點一條方程式 <span class="arithmatex">\(ax_i+b=y_i\)</span>，寫成矩陣，解正規方程式。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[A=\begin{bmatrix}-2&amp;1\\0&amp;1\\4&amp;1\end{bmatrix},\quad\mathbf y=\begin{bmatrix}-11\\-2\\2\end{bmatrix}\]</div>
+<ul>
+<li><span class="arithmatex">\(A^TA\)</span>：<span class="arithmatex">\(\sum x_i^2=4+0+16=20\)</span>，<span class="arithmatex">\(\sum x_i=2\)</span>，<span class="arithmatex">\(n=3\)</span></li>
+<li><span class="arithmatex">\(A^T\mathbf y\)</span>：<span class="arithmatex">\(\sum x_iy_i=22+0+8=30\)</span>，<span class="arithmatex">\(\sum y_i=-11-2+2=-11\)</span></li>
+</ul>
+<div class="arithmatex">\[\begin{bmatrix}20&amp;2\\2&amp;3\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}30\\-11\end{bmatrix}\]</div>
+<p>第一式除以 2 得 <span class="arithmatex">\(b=15-10a\)</span>，代入第二式：<span class="arithmatex">\(2a+45-30a=-11\)</span>，<span class="arithmatex">\(a=2\)</span>，<span class="arithmatex">\(b=-5\)</span>。</p>
 <div class="arithmatex">\[y=2x-5\]</div>
-<p>檢查：<span class="arithmatex">\(A^TA\)</span> 的右下角一定是資料點個數（3），左上角是 <span class="arithmatex">\(\sum x_i^2\)</span>（<span class="arithmatex">\(4+0+16=20\)</span>）。</p>
+<p><strong>驗算</strong>　殘差（<span class="arithmatex">\(y_i\)</span> 減直線的值）：<span class="arithmatex">\(-11-(-9)=-2\)</span>、<span class="arithmatex">\(-2-(-5)=3\)</span>、<span class="arithmatex">\(2-3=-1\)</span>。殘差加起來 <span class="arithmatex">\(-2+3-1=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；殘差和 <span class="arithmatex">\(x_i\)</span> 的內積 <span class="arithmatex">\({(-2)(-2)+0\cdot3+4(-1)=0}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。誤差和 <span class="arithmatex">\(A\)</span> 的兩欄都垂直，正是正規方程式要的。</p>
 </div>
-<h4 id="_70">換你試試</h4>
-<p><strong>T-1.</strong> 求配合 <span class="arithmatex">\((0,1)\)</span>、<span class="arithmatex">\((1,3)\)</span>、<span class="arithmatex">\((2,4)\)</span> 的最小平方直線。</p>
+<h4 id="_72">換你試試</h4>
+<p><strong>T-1.</strong> 求配合 <span class="arithmatex">\({(0,1)}\)</span>、<span class="arithmatex">\({(1,3)}\)</span>、<span class="arithmatex">\({(2,4)}\)</span> 的最小平方直線。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(A^TA=\begin{bmatrix}5&amp;3\\3&amp;3\end{bmatrix}\)</span>，<span class="arithmatex">\(A^T\mathbf y=(0+3+8,\ 1+3+4)=(11,8)\)</span>。<span class="arithmatex">\(5a+3b=11\)</span>、<span class="arithmatex">\(3a+3b=8\)</span>，相減 <span class="arithmatex">\(2a=3\)</span>，<span class="arithmatex">\(a=\frac32\)</span>，<span class="arithmatex">\(b=\frac76\)</span>。<span class="arithmatex">\(y=\frac32x+\frac76\)</span>。</p>
+<p><span class="arithmatex">\(\sum x_i^2=0+1+4=5\)</span>，<span class="arithmatex">\(\sum x_i=3\)</span>，<span class="arithmatex">\(n=3\)</span>；<span class="arithmatex">\(\sum x_iy_i=0+3+8=11\)</span>，<span class="arithmatex">\(\sum y_i=8\)</span>。</p>
+<div class="arithmatex">\[\begin{bmatrix}5&amp;3\\3&amp;3\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}11\\8\end{bmatrix}\]</div>
+<p>兩式相減得 <span class="arithmatex">\(2a=3\)</span>，<span class="arithmatex">\(a=\frac32\)</span>；<span class="arithmatex">\(3b=8-\frac92=\frac72\)</span>，<span class="arithmatex">\(b=\frac76\)</span>。<span class="arithmatex">\(y=\frac32x+\frac76\)</span>。</p>
+<p><strong>驗算</strong>：殘差 <span class="arithmatex">\(1-\frac76=-\frac16\)</span>、<span class="arithmatex">\(3-\frac83=\frac13\)</span>、<span class="arithmatex">\(4-\frac{25}6=-\frac16\)</span>，加起來是 0 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <div class="mcq" data-ans="3">
-<p><strong>C-1.</strong>（中正 112 Q1(j)）哪一個<strong>錯</strong>？</p>
+<p><strong>C-1.</strong>（中正 112 Q1(j)，2 分）單選題：選出<strong>錯誤</strong>的敘述（incorrect）。</p>
+<div class="en-q">
+<p>1. (20 points) Multiple choices questions, gain two points for each correct answer.</p>
+<p>(j) Which one of the following statements is incorrect?</p>
+</div>
 <ol>
-<li><span class="arithmatex">\(\mathbf b\)</span> 在 <span class="arithmatex">\(A\)</span> 的 column space 裡，則最小平方解也是 <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> 的解</li>
-<li>正規方程式 <span class="arithmatex">\(A^TA\mathbf x=A^T\mathbf b\)</span> 一定有解</li>
-<li>最小平方解一定唯一</li>
-<li>最小平方解對應到 <span class="arithmatex">\(\mathbf b\)</span> 在 column space 上的投影</li>
+<li>If <span class="arithmatex">\(\mathbf b\)</span> is in column space of <span class="arithmatex">\(A\)</span>, then the least square solution to <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> is also a solution to <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span>.</li>
+<li>The normal system <span class="arithmatex">\(A^TA\mathbf x=A^T\mathbf b\)</span> is always consistent.</li>
+<li>The least square solution to a system <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> is always unique.</li>
+<li>The least square solution to <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> is the projection of <span class="arithmatex">\(\mathbf b\)</span> in the column space of <span class="arithmatex">\(A\)</span>.</li>
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>C</strong>。<span class="arithmatex">\(A\)</span> 的欄相依時，<span class="arithmatex">\(A^TA\)</span> 不可逆，最小平方解有無限多個（但投影 <span class="arithmatex">\(A\hat{\mathbf x}\)</span> 唯一）。(B) 一定有解，因為投影一定存在。(D) 嚴格說是 <span class="arithmatex">\(A\hat{\mathbf x}\)</span> 等於投影，選項的寫法比較鬆，出題者要的答案是 (C)。</p>
+<p><strong>C</strong>（原題的 (3)）。<span class="arithmatex">\(A\)</span> 的欄相依時，<span class="arithmatex">\(A^TA\)</span> 不可逆，最小平方解有無限多個（只有投影 <span class="arithmatex">\(A\hat{\mathbf x}\)</span> 唯一）。</p>
+<ul>
+<li>(1) 對：<span class="arithmatex">\(\mathbf b\)</span> 在 column space 裡，誤差可以是 0，最小平方解就是解（中山 112 Q2 就是這種情形）。</li>
+<li>(2) 對：consistent 是「有解」。投影一定存在，所以正規方程式一定有解。</li>
+<li>(4) 嚴格說是 <span class="arithmatex">\(A\hat{\mathbf x}\)</span> 等於投影，不是 <span class="arithmatex">\(\hat{\mathbf x}\)</span>；選項寫得比較鬆，但出題者要的答案是 (3)。</li>
+</ul>
 </details>
 </div>
 <h3 id="u6-5">6.5 一般的內積空間</h3>
-<p>內積不一定是「對應相乘相加」。只要滿足三個條件就是內積：</p>
+<p>內積不一定是「對應相乘相加」。只要滿足下面三個條件，就可以叫內積，記作 <span class="arithmatex">\(\langle\mathbf u,\mathbf v\rangle\)</span>：</p>
 <ol>
 <li><strong>對稱</strong>：<span class="arithmatex">\(\langle\mathbf u,\mathbf v\rangle=\langle\mathbf v,\mathbf u\rangle\)</span>。</li>
 <li><strong>線性</strong>：<span class="arithmatex">\(\langle a\mathbf u+b\mathbf w,\mathbf v\rangle=a\langle\mathbf u,\mathbf v\rangle+b\langle\mathbf w,\mathbf v\rangle\)</span>。</li>
 <li><strong>正定</strong>：<span class="arithmatex">\(\langle\mathbf v,\mathbf v\rangle\ge0\)</span>，而且等於 0 <strong>只有</strong> <span class="arithmatex">\(\mathbf v=\mathbf 0\)</span>。</li>
 </ol>
-<p>函數的內積通常是 <span class="arithmatex">\(\langle f,g\rangle=\int_a^bf(x)g(x)\,dx\)</span>。<strong>判斷不是內積：舉一個違反的例子</strong>，最常違反的是第 3 條。</p>
+<p>有了內積，就能照樣定義長度 <span class="arithmatex">\(\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}\)</span>、垂直（<span class="arithmatex">\(\langle\mathbf u,\mathbf v\rangle=0\)</span>）、投影和 Gram–Schmidt（6.3 的中正 111 Q5）。</p>
+<p><strong>常見的兩種</strong></p>
+<ul>
+<li><strong>函數的內積</strong>：<span class="arithmatex">\(\langle f,g\rangle=\int_a^bf(x)g(x)\,dx\)</span>。在對稱區間 <span class="arithmatex">\([-a,a]\)</span> 上，奇函數的積分是 0，所以奇函數和偶函數一定互相垂直。</li>
+<li><strong>加權內積</strong>：<span class="arithmatex">\(\langle\mathbf u,\mathbf v\rangle=w_1u_1v_1+w_2u_2v_2\)</span>（權重 <span class="arithmatex">\(w_i\gt0\)</span>）。權重不同，長度跟著變，「單位圓」的形狀也會變。</li>
+</ul>
+<p><strong>判斷是不是內積</strong></p>
+<ul>
+<li>要說「是」：三個條件都要驗。</li>
+<li>要說「不是」：<strong>舉一個違反的例子就夠了</strong>。最常違反的是第 3 條，找一個非零的 <span class="arithmatex">\(\mathbf v\)</span> 讓 <span class="arithmatex">\(\langle\mathbf v,\mathbf v\rangle\le0\)</span>。</li>
+</ul>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 100 Q3.1（10%）：<span class="arithmatex">\(f(x)=x\)</span>、<span class="arithmatex">\(g(x)=x^2\)</span>，在 <span class="arithmatex">\(0\le x\le1\)</span> 上求內積和各自的 norm</p>
-<div class="arithmatex">\[\langle f,g\rangle=\int_0^1x^3\,dx=\frac14,\quad\|f\|=\sqrt{\int_0^1x^2\,dx}=\frac1{\sqrt3},\quad\|g\|=\sqrt{\int_0^1x^4\,dx}=\frac1{\sqrt5}\]</div>
+<p class="admonition-title">中山乙組 100 Q3.1（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. (25%)</p>
+<p>3.1 (10%) Given <span class="arithmatex">\(f(x)=x\)</span>, <span class="arithmatex">\(g(x)=x^2\)</span>, find the <em>Inner Product</em> and <em>norms</em> of <span class="arithmatex">\(f(x)\)</span> and <span class="arithmatex">\(g(x)\)</span> on the interval <span class="arithmatex">\(0\le x\le 1\)</span>.</p>
+<div class="dim" markdown="1">
+<p>3.2 (5%) Let <span class="arithmatex">\(B=\begin{bmatrix}2&amp;1&amp;-1\\1&amp;-3&amp;1\\1&amp;3&amp;-3\end{bmatrix}\)</span>, find <span class="arithmatex">\(B^{-1}\)</span>.</p>
+<p>3.3 (5%) Find the rank of matrix <span class="arithmatex">\(B\)</span>, <em>Rank</em><span class="arithmatex">\((B)\)</span>, where <span class="arithmatex">\(B=\begin{bmatrix}3&amp;1&amp;4&amp;0\\1&amp;0&amp;1&amp;-2\\2&amp;1&amp;3&amp;2\end{bmatrix}\)</span>.</p>
+<p>3.4 (5%) An <span class="arithmatex">\(n\times n\)</span> matrix <span class="arithmatex">\(B\)</span> is orthogonal if <span class="arithmatex">\(B^{-1}= B^T\)</span>. Determine whether <span class="arithmatex">\(B=\begin{bmatrix}\frac{\sqrt3}{2}&amp;\frac{1}{-2}\\\frac12&amp;\frac{\sqrt3}{2}\end{bmatrix}\)</span> is orthogonal and find <span class="arithmatex">\(B^{-1}\)</span>.</p>
+</div>
+</div>
+<p><strong>這題在問什麼</strong>　3.1 求 <span class="arithmatex">\(f(x)=x\)</span>、<span class="arithmatex">\(g(x)=x^2\)</span> 在 <span class="arithmatex">\([0,1]\)</span> 上的內積，以及各自的 norm（長度）。題目沒寫內積的定義，函數就用 <span class="arithmatex">\(\langle f,g\rangle=\int_0^1f(x)g(x)\,dx\)</span>。其他小題（淡色）：3.2 在 <a href="#u2-2">2.2</a>，3.3 在 <a href="#u1-1">1.1</a>，3.4 在 <a href="#u7-1">7.1</a>。</p>
+<p><strong>怎麼解</strong>　內積：相乘再積分。norm：自己和自己的內積，再開根號。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li><span class="arithmatex">\(\langle f,g\rangle=\int_0^1x\cdot x^2\,dx=\int_0^1x^3\,dx=\frac14\)</span></li>
+<li><span class="arithmatex">\(\|f\|=\sqrt{\int_0^1x^2\,dx}=\sqrt{\frac13}=\frac1{\sqrt3}\)</span></li>
+<li><span class="arithmatex">\(\|g\|=\sqrt{\int_0^1x^4\,dx}=\sqrt{\frac15}=\frac1{\sqrt5}\)</span></li>
+</ul>
+<p><strong>驗算</strong>　Cauchy–Schwarz：<span class="arithmatex">\(|\langle f,g\rangle|\le\|f\|\,\|g\|\)</span>。<span class="arithmatex">\(\frac14=0.25\)</span>，<span class="arithmatex">\(\frac1{\sqrt{15}}\approx0.258\)</span>，成立 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 115 Q6（10 分）：判斷是不是內積</p>
-<p>(1) <span class="arithmatex">\(\langle(a,b),(c,d)\rangle=ac-bd\)</span>：<span class="arithmatex">\(\langle(0,1),(0,1)\rangle=-1&lt;0\)</span>，違反正定。<strong>不是</strong>。</p>
-<p>(2) <span class="arithmatex">\(\langle A,B\rangle=\operatorname{tr}(A+B)\)</span>：<span class="arithmatex">\(\langle2A,B\rangle=\operatorname{tr}(2A+B)\ne2\operatorname{tr}(A+B)\)</span>，不線性；而且 <span class="arithmatex">\(\langle-I,-I\rangle=-4&lt;0\)</span>。<strong>不是</strong>。</p>
-<p>(3) <span class="arithmatex">\(\langle f,g\rangle=\int_0^1f'g\,dx\)</span>：<span class="arithmatex">\(f=1\)</span> 時 <span class="arithmatex">\(\langle1,1\rangle=\int_0^10\,dx=0\)</span>，但 <span class="arithmatex">\(1\)</span> 不是零多項式，違反正定（也不對稱）。<strong>不是</strong>。</p>
+<p class="admonition-title">中正 115 Q6（10 分）</p>
+<div class="en-q" markdown="1">
+<p>6 For each of the following, provide or disprove that it is an inner product on the given real vector space.</p>
+<p>(1) (3 pt) <span class="arithmatex">\(\langle{(a,b)},{(c,d)}\rangle=ac-bd\)</span> in <span class="arithmatex">\(\mathbb R^2\)</span>.</p>
+<p>(2) (3 pt) <span class="arithmatex">\(\langle A,B\rangle=\operatorname{tr}(A+B)\)</span> on the vector space of <span class="arithmatex">\(2\times2\)</span> real matrices.</p>
+<p>(3) (4 pt) <span class="arithmatex">\(\langle f,g\rangle=\int_0^1f'g\,dx\)</span> on the vector space of polynomials. Note that <span class="arithmatex">\(f'\)</span> is the first derivative of <span class="arithmatex">\(f\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　三個「看起來像內積」的定義，判斷是不是真的內積。provide 是 prove 的筆誤：是內積就證明，不是就舉反例。</p>
+<p><strong>怎麼解</strong>　先猜「不是」，找違反正定（第 3 條）的例子；找不到再檢查對稱、線性。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>(1) <strong>不是</strong>：<span class="arithmatex">\(\langle{(0,1)},{(0,1)}\rangle=0\cdot0-1\cdot1=-1\lt0\)</span>，違反正定。</li>
+<li>(2) <strong>不是</strong>：<span class="arithmatex">\(\langle-I,-I\rangle=\operatorname{tr}(-2I)=-4\lt0\)</span>，違反正定。（也不線性：<span class="arithmatex">\(\langle2A,B\rangle=\operatorname{tr}(2A+B)\)</span>，一般不等於 <span class="arithmatex">\(2\operatorname{tr}(A+B)\)</span>。）</li>
+<li>(3) <strong>不是</strong>：<span class="arithmatex">\(f=1\)</span> 時 <span class="arithmatex">\(f'=0\)</span>，<span class="arithmatex">\(\langle1,1\rangle=\int_0^10\,dx=0\)</span>，但 1 不是零多項式，違反正定。（也不對稱：<span class="arithmatex">\(\langle x,1\rangle=\int_0^11\,dx=1\)</span>，<span class="arithmatex">\(\langle1,x\rangle=\int_0^10\,dx=0\)</span>。）</li>
+</ul>
+<p>答案卷可以寫：(1) Not an inner product: <span class="arithmatex">\(\langle{(0,1)},{(0,1)}\rangle=-1\lt0\)</span> violates positivity. (2) Not an inner product: <span class="arithmatex">\(\langle-I,-I\rangle=\operatorname{tr}(-2I)=-4\lt0\)</span>. (3) Not an inner product: <span class="arithmatex">\(\langle1,1\rangle=\int_0^1 0\,dx=0\)</span> but <span class="arithmatex">\(1\ne0\)</span>.</p>
+<p><strong>驗算</strong>　反例要確認兩件事：用的不是零向量，算出來真的違反條件。<span class="arithmatex">\({(0,1)}\)</span>、<span class="arithmatex">\(-I\)</span>、常數多項式 1 都不是零 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；三個值 <span class="arithmatex">\(-1\)</span>、<span class="arithmatex">\(-4\)</span>、0 都違反「非零向量和自己的內積要大於 0」<svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 113 Q5（10 分）：用內積 <span class="arithmatex">\(\mathbf u\cdot\mathbf v=\frac14u_1v_1+\frac1{16}u_2v_2\)</span> 畫出 <span class="arithmatex">\(\mathbb R^2\)</span> 的單位圓</p>
-<p>單位圓 ＝ 長度 1 的向量：<span class="arithmatex">\(\frac14x^2+\frac1{16}y^2=1\)</span>，也就是 <span class="arithmatex">\(\dfrac{x^2}{4}+\dfrac{y^2}{16}=1\)</span>。</p>
-<p>這是<strong>橢圓</strong>：和 <span class="arithmatex">\(x\)</span> 軸交在 <span class="arithmatex">\((\pm2,0)\)</span>、和 <span class="arithmatex">\(y\)</span> 軸交在 <span class="arithmatex">\((0,\pm4)\)</span>。換了內積，「圓」的形狀就變了。</p>
+<p class="admonition-title">中正 113 Q5（10 分）</p>
+<div class="en-q" markdown="1">
+<p>5. (10 points) Sketch the unit circle in <span class="arithmatex">\(\mathbb R^2\)</span> using the following inner product.</p>
+<div class="arithmatex">\[\mathbf u\cdot\mathbf v=\frac14u_1v_1+\frac1{16}u_2v_2\]</div>
 </div>
+<p><strong>這題在問什麼</strong>　「單位圓」是所有長度 1 的向量。但長度要用題目給的內積量，不是平常的 <span class="arithmatex">\(\sqrt{x^2+y^2}\)</span>。畫出這些點組成的圖形。</p>
+<p><strong>怎麼解</strong>　設 <span class="arithmatex">\(\mathbf u={(x,y)}\)</span>。長度 1 就是 <span class="arithmatex">\(\mathbf u\cdot\mathbf u=1\)</span>，代進內積的定義得到一條方程式，看它是什麼圖形。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(\mathbf u\cdot\mathbf u=\frac14x^2+\frac1{16}y^2=1\)</span>，也就是</p>
+<div class="arithmatex">\[\frac{x^2}{4}+\frac{y^2}{16}=1\]</div>
+<p>這是<strong>橢圓</strong>：和 <span class="arithmatex">\(x\)</span> 軸交在 <span class="arithmatex">\({(\pm2,0)}\)</span>，和 <span class="arithmatex">\(y\)</span> 軸交在 <span class="arithmatex">\({(0,\pm4)}\)</span>，圖在下面。換了內積，「圓」的形狀就變了。</p>
+<p>答案卷可以寫：The unit circle is <span class="arithmatex">\(\{(x,y):\frac{x^2}{4}+\frac{y^2}{16}=1\}\)</span>, an ellipse with <span class="arithmatex">\(x\)</span>-intercepts <span class="arithmatex">\(\pm2\)</span> and <span class="arithmatex">\(y\)</span>-intercepts <span class="arithmatex">\(\pm4\)</span>. 再附上圖。</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\({(2,0)}\)</span>：<span class="arithmatex">\(\frac14\cdot4+0=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\({(0,4)}\)</span>：<span class="arithmatex">\(0+\frac1{16}\cdot16=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<p>中正 113 Q5 要畫的圖：</p>
+<figure class="fig">
+<svg viewBox="0 0 300 240" style="max-width:340px" role="img" aria-label="在新的內積下長度為 1 的點組成橢圓，和 x 軸交在正負 2、和 y 軸交在正負 4。虛線是平常的單位圓。">
+<path class="ax" d="M20,118 H280 M150,232 V8"/>
+<circle class="dash" cx="150" cy="118" r="24"/>
+<ellipse class="la" cx="150" cy="118" rx="48" ry="96"/>
+<circle class="dot" cx="198" cy="118" r="3"/>
+<circle class="dot" cx="102" cy="118" r="3"/>
+<circle class="dot" cx="150" cy="22" r="3"/>
+<circle class="dot" cx="150" cy="214" r="3"/>
+<text x="207" y="138" text-anchor="middle">2</text>
+<text x="91" y="138" text-anchor="middle">−2</text>
+<text x="157" y="14">4</text>
+<text x="157" y="232">−4</text>
+<text x="284" y="112" text-anchor="end" class="sm">x</text>
+<text x="142" y="16" class="sm" text-anchor="end">y</text>
+<text x="205" y="70" class="ta">長度 1</text>
+</svg>
+<figcaption>用題目的內積量長度，長度 1 的點組成 x²/4 + y²/16 = 1 的橢圓（紅色），和 x 軸交在 ±2、和 y 軸交在 ±4。虛線是平常的單位圓。</figcaption>
+</figure>
+
 <div class="mcq" data-ans="4">
-<p><strong>C-2.</strong>（中正 112 Q1(i)）<span class="arithmatex">\(\langle f,g\rangle=\int_{-1}^1f(x)g(x)\,dx\)</span>，哪一對正交？</p>
+<p><strong>C-2.</strong>（中正 112 Q1(i)，2 分）單選題：選出<strong>正確</strong>的敘述（correct）。</p>
+<div class="en-q">
+<p>1. (20 points) Multiple choices questions, gain two points for each correct answer.</p>
+<p>(i) Let <span class="arithmatex">\(V\)</span> be the real vector space of continuous function over <span class="arithmatex">\([-1,1]\)</span> with the inner product <span class="arithmatex">\(\lt f,g\gt=\int_{-1}^{1}f(x)g(x)dx\)</span>. Which one of the following statements is correct?</p>
+</div>
 <ol>
-<li><span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(e^x\)</span></li>
-<li><span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(x^2\)</span></li>
-<li><span class="arithmatex">\(e^x\)</span> 和 <span class="arithmatex">\(e^{-x}\)</span></li>
-<li><span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(x^2\)</span></li>
+<li><span class="arithmatex">\(1,e^x\)</span> is orthogonal.</li>
+<li><span class="arithmatex">\(1,x^2\)</span> is orthogonal.</li>
+<li><span class="arithmatex">\(e^x,e^{-x}\)</span> is orthogonal.</li>
+<li><span class="arithmatex">\(x,x^2\)</span> is orthogonal.</li>
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>D</strong>。<span class="arithmatex">\(\int_{-1}^1x^3\,dx=0\)</span>（奇函數在對稱區間積分為 0）。其他：<span class="arithmatex">\(e-e^{-1}\)</span>、<span class="arithmatex">\(\frac23\)</span>、<span class="arithmatex">\(\int_{-1}^11\,dx=2\)</span>，都不是 0。</p>
+<p><strong>D</strong>（原題的 (4)）。<span class="arithmatex">\(\langle x,x^2\rangle=\int_{-1}^1x^3\,dx=0\)</span>（奇函數在對稱區間的積分是 0）。其他三個都不是 0：</p>
+<ul>
+<li><span class="arithmatex">\(\int_{-1}^1e^x\,dx=e-e^{-1}\)</span></li>
+<li><span class="arithmatex">\(\int_{-1}^1x^2\,dx=\frac23\)</span></li>
+<li><span class="arithmatex">\(\int_{-1}^1e^xe^{-x}\,dx=\int_{-1}^11\,dx=2\)</span></li>
+</ul>
 </details>
 </div>
-<h4 id="_71">觀念小考</h4>
+<h4 id="_73">觀念小考</h4>
 <div class="mcq" data-ans="2">
 <p><strong>C-3.</strong> <span class="arithmatex">\(W\)</span> 是 <span class="arithmatex">\(\mathbb R^5\)</span> 裡的 2 維子空間，<span class="arithmatex">\(W^\perp\)</span> 是幾維？</p>
 <ol>
@@ -4463,7 +4909,7 @@ window.MathJax = {
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>B</strong>。<span class="arithmatex">\(\dim W+\dim W^\perp=5\)</span>。</p>
+<p><strong>B</strong>。<span class="arithmatex">\(\dim W+\dim W^\perp=5\)</span>，所以是 <span class="arithmatex">\(5-2=3\)</span>。</p>
 </details>
 </div>
 <div class="mcq" data-ans="1">
@@ -4476,7 +4922,7 @@ window.MathJax = {
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>A</strong>。和 <span class="arithmatex">\(\mathbf q_i\)</span> 內積就能證明每個係數是 0。(B) 可能含零向量（中山 108 Q3(C) 就考這個）；(C) 差一個負號；(D) 投影通常比較短。</p>
+<p><strong>A</strong>。設 <span class="arithmatex">\(c_1\mathbf q_1+\cdots+c_k\mathbf q_k=\mathbf 0\)</span>，兩邊和 <span class="arithmatex">\(\mathbf q_i\)</span> 做內積，其他項都垂直消失，剩 <span class="arithmatex">\(c_i\|\mathbf q_i\|^2=0\)</span>；<span class="arithmatex">\(\mathbf q_i\)</span> 不是零向量，所以 <span class="arithmatex">\(c_i=0\)</span>。(B) 可能含零向量（中山 108 Q3(C) 就考這個）；(C) 差一個負號；(D) 投影通常比較短。</p>
 </details>
 </div>
 
@@ -4488,7 +4934,7 @@ window.MathJax = {
 <p><strong>對稱矩陣一定能用正交矩陣對角化</strong>：<span class="arithmatex">\(A=QDQ^T\)</span>。<strong>任何矩陣都有 SVD</strong>：<span class="arithmatex">\(A=U\Sigma V^T\)</span>，算法是先對角化 <span class="arithmatex">\(A^TA\)</span>。兩個都是單元 5 加上單元 6 的 Gram–Schmidt。</p>
 </div>
 <h3 id="u7-0">7.0 觀念課：正交矩陣、對稱矩陣、SVD 是什麼</h3>
-<h4 id="_72">正交矩陣：不改變長度和角度</h4>
+<h4 id="_74">正交矩陣：不改變長度和角度</h4>
 <p>方陣 <span class="arithmatex">\(Q\)</span> 的各欄是<strong>單位正交</strong>的（兩兩垂直、長度 1），叫做正交矩陣。等價的說法：</p>
 <div class="arithmatex">\[Q^TQ=I\qquad\Longleftrightarrow\qquad Q^{-1}=Q^T\]</div>
 <ul>
@@ -4497,7 +4943,7 @@ window.MathJax = {
 <li><span class="arithmatex">\(\det Q=\pm1\)</span>。</li>
 <li>正交矩陣<strong>不一定對稱</strong>（旋轉矩陣就不對稱）。</li>
 </ul>
-<h4 id="_73">對稱矩陣的三個好性質（譜定理）</h4>
+<h4 id="_75">對稱矩陣的三個好性質（譜定理）</h4>
 <p><span class="arithmatex">\(A=A^T\)</span> 的實矩陣：</p>
 <ol>
 <li>特徵值<strong>全部是實數</strong>。</li>
@@ -4524,7 +4970,7 @@ window.MathJax = {
 <li>這個單元的課本章節：Anton《Elementary Linear Algebra》的 Orthogonal Diagonalization 和 Singular Value Decomposition 兩節。中山、中正的題目都很接近它的例題。</li>
 </ul>
 </div>
-<h4 id="_74">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_76">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\begin{bmatrix}\frac35&amp;-\frac45\\\frac45&amp;\frac35\end{bmatrix}\)</span> 是正交矩陣嗎？反矩陣是什麼？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4573,7 +5019,7 @@ window.MathJax = {
 <p><strong>沒有</strong>。對稱矩陣不同特徵值的特徵向量一定互相垂直，但 <span class="arithmatex">\((0,1,-1)\cdot(-3,2,-2)=0+2+2=4\ne0\)</span>。</p>
 <p>（這三個向量獨立，所以「非對稱」的矩陣是存在的，用 <span class="arithmatex">\(PDP^{-1}\)</span> 就做得出來，只是不會對稱。）</p>
 </div>
-<h4 id="_75">換你試試</h4>
+<h4 id="_77">換你試試</h4>
 <p><strong>T-1.</strong> 正交對角化 <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4621,7 +5067,7 @@ window.MathJax = {
 <p><span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(C\)</span> 都不是零矩陣，而且只有一欄非零，rank 都是 1。按列拆也可以：<span class="arithmatex">\(\begin{bmatrix}1&amp;-1\\0&amp;0\end{bmatrix}+\begin{bmatrix}0&amp;0\\1&amp;1\end{bmatrix}\)</span>。</p>
 <p><strong>用 SVD 的看法</strong>：<span class="arithmatex">\(M^TM=2I\)</span>，<span class="arithmatex">\(\sigma_1=\sigma_2=\sqrt2\)</span>，<span class="arithmatex">\(M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T\)</span>，兩項各是 rank 1。取 <span class="arithmatex">\(\mathbf v_1=\mathbf e_1\)</span>、<span class="arithmatex">\(\mathbf v_2=\mathbf e_2\)</span> 時，得到的正好就是按欄拆的答案。</p>
 </div>
-<h4 id="_76">換你試試</h4>
+<h4 id="_78">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0\\1&amp;1\\0&amp;1\end{bmatrix}\)</span> 的奇異值和 reduced SVD。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4690,7 +5136,7 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<h4 id="_77">觀念小考</h4>
+<h4 id="_79">觀念小考</h4>
 <div class="mcq" data-ans="2">
 <p><strong>C-1.</strong> <span class="arithmatex">\(Q\)</span> 是正交矩陣。哪一個<strong>不一定</strong>對？</p>
 <ol>
@@ -4787,7 +5233,7 @@ window.MathJax = {
 </tbody>
 </table>
 <p><strong>答題格式</strong>：錯的題目寫「錯，反例：……，因為……」；對的題目寫「對，由某某定理」或兩三行證明。中山的是非題只要選 A/B，但新考卷不確定題型，<strong>練習時一律寫理由</strong>。</p>
-<h4 id="_78">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_80">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> 「若 <span class="arithmatex">\(AB=O\)</span>，則 <span class="arithmatex">\(A=O\)</span> 或 <span class="arithmatex">\(B=O\)</span>」對嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>

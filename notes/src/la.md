@@ -3831,290 +3831,838 @@ $A\mathbf v=\lambda\mathbf v$ 時：
 ## 單元 6：內積、正交、投影、最小平方 {#u6}
 
 !!! key "一句話重點"
-    內積算長度和角度；**投影**是這個單元的核心：投影公式、Gram–Schmidt、最小平方，全部都是「扣掉在某個方向上的分量」。中正幾乎每年考。
+    內積算長度和角度；**投影**是這個單元的核心：投影公式、Gram–Schmidt、最小平方，全部都是「扣掉在某個方向上的分量，剩下的就垂直」。中正幾乎每年考；中山考過夾角、平面、QR 分解、最小平方。
+
+#### 考卷上的英文
+
+| 英文 | 意思 | 考卷上的句子 |
+|---|---|---|
+| inner product／dot product | 內積 | find the *Inner Product* and *norms* of $f(x)$ and $g(x)$（中山 100） |
+| norm | 長度（範數） | 同上 |
+| orthogonal | 垂直（正交） | Find a vector that is orthogonal to both $\mathbf u$ and $\mathbf v$.（中正 111） |
+| orthonormal basis | 單位正交基底：兩兩垂直、長度都是 1 | Find an orthonormal basis of $P$.（中正 110） |
+| orthogonal complement | 正交補空間 $W^\perp$ | Let $W^\perp$ be the orthogonal complement of $W$.（中正 108） |
+| vector component of $\mathbf u$ along $\mathbf a$ | $\mathbf u$ 沿著 $\mathbf a$ 的分量，就是投影 | Find the vector component of $\mathbf u$ along $\mathbf a$.（中正 108） |
+| projection | 投影 | Find the projection of $\mathbf v$ to $W^\perp$.（中正 108） |
+| cross product | 外積 | the cross product of two vectors ... is another vector that is orthogonal to the two vectors（中山 103） |
+| Gram-Schmidt process | Gram–Schmidt 正交化 | Apply the Gram-Schmidt process to transform the standard basis ...（中正 111） |
+| least square solution／line | 最小平方解／最小平方直線 | Find a least square solution to $A\mathbf x=\mathbf b$（中山 112） |
+| normal system／consistent | 正規方程式／有解 | The normal system $A^TA\mathbf x=A^T\mathbf b$ is always consistent.（中正 112） |
+| prove or disprove | 是就證明，不是就舉反例 | provide or disprove that it is an inner product（中正 115，provide 是 prove 的筆誤） |
 
 ### 6.0 觀念課：長度、角度、垂直 {#u6-0}
 
-#### 內積
+#### 內積：對應相乘再相加
 
 $$\mathbf u\cdot\mathbf v=u_1v_1+u_2v_2+\cdots+u_nv_n$$
 
-- **長度**：$\|\mathbf v\|=\sqrt{\mathbf v\cdot\mathbf v}$。例如 $\|(1,2,2)\|=\sqrt{1+4+4}=3$。
-- **角度**：$\cos\theta=\dfrac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|}$。
-- **垂直（正交）**：$\mathbf u\cdot\mathbf v=0$。
-- **單位向量**：長度 1。把 $\mathbf v$ 除以自己的長度叫**正規化**。
+例：${(1,2,2)}\cdot{(2,0,-1)}=2+0-2=0$。結果是**一個數**，不是向量。
+
+內積有幾何意義：$\mathbf u\cdot\mathbf v=\|\mathbf u\|\,\|\mathbf v\|\cos\theta$（$\theta$ 是兩個向量的夾角）。所以看內積的正負號，就知道夾角：
+
+- 正：夾角小於 90°，大致同方向。
+- 0：剛好 90°，**垂直**（也叫**正交**，orthogonal）。
+- 負：夾角大於 90°，大致反方向。
+
+這個單元會一直用到的三個公式都從這裡來：
+
+- **長度**：$\|\mathbf v\|=\sqrt{\mathbf v\cdot\mathbf v}$（自己和自己的夾角是 0，$\cos0=1$）。例如 $\|{(1,2,2)}\|=\sqrt{1+4+4}=3$。
+- **角度**：$\cos\theta=\dfrac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|}$。因為 $|\cos\theta|\le1$，一定有 $|\mathbf u\cdot\mathbf v|\le\|\mathbf u\|\,\|\mathbf v\|$（Cauchy–Schwarz 不等式），可以拿來檢查算出來的 $\cos\theta$ 有沒有超過 1。
+- **單位向量**：長度 1 的向量。把 $\mathbf v$ 除以自己的長度叫**正規化**（normalize），例如 $\frac13{(1,2,2)}$ 的長度是 1。
 
 #### 投影：一個向量在另一個方向上的影子
 
+想像光線垂直照向 $\mathbf a$ 所在的直線，$\mathbf u$ 落在這條直線上的影子，就是 $\mathbf u$ 在 $\mathbf a$ 上的**投影**。
+
+<figure class="fig">
+<svg viewBox="0 0 300 230" style="max-width:360px" role="img" aria-label="u=(2,4) 拆成沿著 a=(6,2) 的投影 (3,1) 和垂直 a 的分量 (-1,3)。垂直分量從投影的終點畫到 u 的終點，和 a 成直角。">
+<path class="ax" d="M8,196 H292 M40,226 V8"/>
+<path class="dash" d="M13,205 L283,115"/>
+<path class="arw-b" d="M40,196 L212.4,138.5"/>
+<path class="ah-b" d="M220,136 L212.1,143.9 L208.9,134.4 Z"/>
+<path class="arw-a" d="M40,196 L122.4,168.5"/>
+<path class="ah-a" d="M130,166 L122.1,173.9 L118.9,164.4 Z"/>
+<path class="arw" d="M40,196 L96.4,83.2"/>
+<path class="ah" d="M100,76 L100,87.2 L91.1,82.7 Z"/>
+<path class="arw-c" d="M130,166 L102.5,83.6"/>
+<path class="ah-c" d="M100,76 L107.9,83.9 L98.4,87.1 Z"/>
+<path class="ax" d="M138.5,163.2 L135.7,154.6 L127.2,157.5"/>
+<text x="222" y="160" class="tb" text-anchor="middle">a = (6, 2)</text>
+<text x="92" y="74" text-anchor="end">u = (2, 4)</text>
+<text x="136" y="190" class="ta">投影 (3, 1)</text>
+<text x="127" y="123" class="tc">垂直分量 (−1, 3)</text>
+</svg>
+<figcaption>把 u = (2, 4) 拆成兩塊：紅色是沿著 a（藍色）方向的分量，也就是投影 (3, 1)；綠色是垂直 a 的分量 (−1, 3)。紅色接著綠色剛好走到 u，綠色和 a 成直角。</figcaption>
+</figure>
+
+**公式怎麼來**：投影在 $\mathbf a$ 的直線上，所以是 $c\,\mathbf a$（$c$ 是一個數）。剩下的部分 $\mathbf u-c\,\mathbf a$ 要和 $\mathbf a$ 垂直：
+
+$$(\mathbf u-c\,\mathbf a)\cdot\mathbf a=0$$
+
+$$\mathbf u\cdot\mathbf a-c\,(\mathbf a\cdot\mathbf a)=0,\quad c=\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}$$
+
+所以
+
 $$\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\,\mathbf a$$
 
-$\mathbf u$ 拆成兩塊：**沿著 $\mathbf a$ 的分量** $\operatorname{proj}_{\mathbf a}\mathbf u$，加上**垂直 $\mathbf a$ 的分量** $\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u$。驗算：第二塊和 $\mathbf a$ 的內積一定是 0。
+$\mathbf u$ 拆成兩塊：**沿著 $\mathbf a$ 的分量** $\operatorname{proj}_{\mathbf a}\mathbf u$，加上**垂直 $\mathbf a$ 的分量** $\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u$。
 
-例：$\mathbf u=(3,4)$、$\mathbf a=(1,0)$，投影是 $\frac31(1,0)=(3,0)$，垂直分量 $(0,4)$。就是把 $\mathbf u$ 拆成 $x$ 方向和 $y$ 方向。
+**圖上的例子**：$\mathbf u={(2,4)}$、$\mathbf a={(6,2)}$。$\mathbf u\cdot\mathbf a=12+8=20$，$\mathbf a\cdot\mathbf a=36+4=40$，$c=\frac{20}{40}=\frac12$。
+
+- 投影：$\frac12{(6,2)}={(3,1)}$
+- 垂直分量：${(2,4)}-{(3,1)}={(-1,3)}$
+- **驗算**：${(-1,3)}\cdot{(6,2)}=-6+6=0$ ✓。垂直分量和 $\mathbf a$ 的內積一定要是 0，每次都驗。
+
+分母是 $\mathbf a\cdot\mathbf a$（長度的平方），不是 $\|\mathbf a\|$。這樣寫不會出現根號。
 
 #### 外積（只有 $\mathbb R^3$）
 
-$$\mathbf u\times\mathbf v=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\u_1&u_2&u_3\\v_1&v_2&v_3\end{vmatrix}=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)$$
+$\mathbf u\times\mathbf v$ 是一個**向量**，而且**同時垂直** $\mathbf u$ 和 $\mathbf v$。
 
-- 結果**同時垂直** $\mathbf u$ 和 $\mathbf v$。拿來找平面的法向量、補正交基底、找 3×3 的特徵向量（[5.1](#u5-1)）。
+**怎麼算**：把 $\mathbf u$、$\mathbf v$ 上下排成兩列：
+
+$$\begin{bmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\end{bmatrix}$$
+
+- 第 1 個分量：遮住第 1 欄，算剩下的 2×2 行列式 $u_2v_3-u_3v_2$。
+- 第 2 個分量：遮住第 2 欄，算 $u_1v_3-u_3v_1$，**再變號**。
+- 第 3 個分量：遮住第 3 欄，算 $u_1v_2-u_2v_1$。
+
+這就是把 $\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\u_1&u_2&u_3\\v_1&v_2&v_3\end{vmatrix}$ 沿第 1 列展開，第 2 項的正負號是負的（[2.3](#u2-3) 的棋盤正負號）。
+
+例：${(1,2,3)}\times{(4,5,6)}$。遮第 1 欄 $2\cdot6-3\cdot5=-3$；遮第 2 欄 $1\cdot6-3\cdot4=-6$，變號得 $6$；遮第 3 欄 $1\cdot5-2\cdot4=-3$。答案 ${(-3,6,-3)}$。驗算：${(-3,6,-3)}\cdot{(1,2,3)}=-3+12-9=0$ ✓。
+
+**性質**
+
+- 同時垂直 $\mathbf u$ 和 $\mathbf v$：拿來找平面的法向量、找垂直兩個向量的向量、找 3×3 的特徵向量（[5.1](#u5-1)）。
 - 長度 ＝ $\mathbf u$、$\mathbf v$ 圍成的平行四邊形面積。
-- $\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v$（順序換了變號）。
-- **三重積** $\mathbf u\cdot(\mathbf v\times\mathbf w)=\det[\mathbf u\ \mathbf v\ \mathbf w]$，是平行六面體的體積。交換任兩個向量變號。
+- $\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v$（順序換了變號），$\mathbf u\times\mathbf u=\mathbf 0$。
+- **三重積** $\mathbf u\cdot(\mathbf v\times\mathbf w)=\det[\mathbf u\ \mathbf v\ \mathbf w]$（三個向量排成 3×3 行列式），絕對值是平行六面體的體積。交換任兩個向量會變號，因為行列式交換兩列變號。
 
 #### 平面方程式
 
-法向量 $\mathbf n=(a,b,c)$、通過點 $P_0$ 的平面：$ax+by+cz=\mathbf n\cdot P_0$。
+平面由一個點 $P_0$ 和一個**法向量** $\mathbf n={(a,b,c)}$（垂直平面的方向）決定。平面上任何一點 $X={(x,y,z)}$，$X-P_0$ 都躺在平面上，所以和 $\mathbf n$ 垂直：
+
+$$\mathbf n\cdot(X-P_0)=0$$
+
+展開就是
+
+$$ax+by+cz=\mathbf n\cdot P_0$$
+
+給三個點時：兩個邊向量做外積得到 $\mathbf n$，再代一個點（6.1 的中山 103 Q3）。
 
 #### 正交補空間
 
-$W^\perp$ ＝ 和 $W$ 裡每個向量都垂直的所有向量。$\dim W+\dim W^\perp=n$。例：$W$ 是 $\mathbb R^3$ 裡的一條直線，$W^\perp$ 是垂直它的平面。
+$W^\perp$（讀作 W perp）＝ 和 $W$ 裡**每個**向量都垂直的所有向量。例：$W$ 是 $\mathbb R^3$ 裡的一條直線，$W^\perp$ 是垂直它、通過原點的平面。
 
-**$W^\perp$ 的算法**：$W=\operatorname{span}\{\mathbf w_1,\dots\}$，把 $\mathbf w_i$ 當成矩陣的**列**，$W^\perp$ 就是這個矩陣的 null space。
+- **維度**：$\dim W+\dim W^\perp=n$。
+- **算法**：$W=\operatorname{span}\{\mathbf w_1,\dots,\mathbf w_k\}$，把 $\mathbf w_i$ 當成矩陣 $M$ 的**列**。$\mathbf x\in W^\perp$ ⟺ $\mathbf x$ 和每個 $\mathbf w_i$ 的內積是 0 ⟺ $M\mathbf x=\mathbf 0$。所以 $W^\perp$ 就是 $M$ 的 null space（[3.4](#u3-4)）。
+- 例：$W=\operatorname{span}\{(1,1,1)\}$，$W^\perp$ 是 $x+y+z=0$ 這個平面（6.2 的中正 108 Q5）。
 
 !!! read "還不懂？看別人怎麼講"
-    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 9 集「內積與對偶性」、第 10–11 集「外積」。
+    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 9 集「內積與對偶性」講內積為什麼等於「投影的長度 × 長度」；第 10、11 集講外積為什麼垂直兩個向量、長度為什麼是面積。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
+    - **互動教科書（英文）**：〈Interactive Linear Algebra〉的 [Orthogonal Projection](https://textbooks.math.gatech.edu/ila/1553/projections.html) 有投影到直線、平面的互動圖。
+    - **MIT 公開課（英文）**：Strang〈18.06〉[第 15 講 Projections onto Subspaces](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/) 從投影到一條直線講起，推法和上面一樣，再推廣到投影到平面。
 
 #### 換你試試（答案就在下面，先遮住）
 
-**T-1.** $\mathbf u=(1,2,2)$、$\mathbf v=(2,0,-1)$，求 $\|\mathbf u\|$、$\mathbf u\cdot\mathbf v$，兩者垂直嗎？
+**T-1.** $\mathbf u={(1,2,2)}$、$\mathbf v={(2,0,-1)}$，求 $\|\mathbf u\|$、$\mathbf u\cdot\mathbf v$，兩者垂直嗎？
 
 ??? quiz "看答案"
-    $\|\mathbf u\|=3$，$\mathbf u\cdot\mathbf v=2+0-2=0$，**垂直**。
+    $\|\mathbf u\|=\sqrt{1+4+4}=3$，$\mathbf u\cdot\mathbf v=2+0-2=0$。內積是 0，所以**垂直**。
 
-**T-2.** 求 $(1,0,0)\times(0,1,0)$。
+**T-2.** 求 ${(1,0,0)}\times{(0,1,0)}$。
 
 ??? quiz "看答案"
-    $(0\cdot0-0\cdot1,\ 0\cdot0-1\cdot0,\ 1\cdot1-0\cdot0)=(0,0,1)$。$x$ 軸叉 $y$ 軸得到 $z$ 軸（右手定則）。
+    遮第 1 欄 $0\cdot0-0\cdot1=0$；遮第 2 欄 $1\cdot0-0\cdot0=0$，變號還是 0；遮第 3 欄 $1\cdot1-0\cdot0=1$。答案 ${(0,0,1)}$：$x$ 軸叉 $y$ 軸得到 $z$ 軸（右手定則）。
 
 ### 6.1 向量幾何：角度、平面、外積 {#u6-1}
 
-!!! example "中山乙組 103 Q2（10%）：$A(1,-2,1)$、$B(0,1,6)$、$C(-3,4,-2)$。求線段 $AB$ 和 $A$ 到 $BC$ 中點 $P$ 的夾角（寫出 $\cos$ 值即可）"
-    $P=\big(\frac{0-3}2,\frac{1+4}2,\frac{6-2}2\big)=(-\frac32,\frac52,2)$。
+三種題型：求夾角（用內積）、求通過三點的平面（用外積找法向量）、求同時垂直兩個向量的向量（用外積）。
 
-    $\overrightarrow{AB}=(-1,3,5)$，$\overrightarrow{AP}=(-\frac52,\frac92,1)$。
+!!! example "中山乙組 103 Q2（10%）"
+    <div class="en-q" markdown="1">
 
-    $\overrightarrow{AB}\cdot\overrightarrow{AP}=\frac52+\frac{27}2+5=21$；$\|\overrightarrow{AB}\|=\sqrt{35}$；$\|\overrightarrow{AP}\|=\sqrt{\frac{25}4+\frac{81}4+1}=\frac{\sqrt{110}}2$。
+    2\. (10%) The points $A{(1,-2,1)}$, $B{(0,1,6)}$ and $C{(-3,4,-2)}$ form the vertices of a triangle. Calculate the angle between the line $\overline{AB}$ and the line from $A$ to the midpoint $P$ of $\overline{BC}$. You do not need to give the explicit value of the angle. Just express the angle using inverse trigonometric functions. Hint: use dot product for two vectors $\overrightarrow{AB}$ and $\overrightarrow{AP}$ which is a scalar equal to the multiplication of the lengths of the two vectors and the cosine of the angle between the two vectors.
 
-    $$\cos\theta=\frac{21}{\sqrt{35}\cdot\frac{\sqrt{110}}2}=\frac{42}{\sqrt{3850}}=\frac{42}{5\sqrt{154}}=\frac{3\sqrt{154}}{55},\qquad\theta=\cos^{-1}\frac{3\sqrt{154}}{55}$$
+    </div>
 
-    （$3850=25\times154$。題目說用反三角函數表示角度就好。）
+    **這題在問什麼**　三角形 $ABC$，$P$ 是 $BC$ 的中點。求線段 $AB$ 和線段 $AP$ 的夾角，寫成 $\cos^{-1}(\cdots)$ 就好，不用算出幾度。提示就是內積的幾何意義 $\overrightarrow{AB}\cdot\overrightarrow{AP}=\|\overrightarrow{AB}\|\,\|\overrightarrow{AP}\|\cos\theta$。
 
-!!! example "中山乙組 103 Q3（10%）：求通過 $A(1,2,1)$、$B(-1,1,3)$、$C(-2,-2,-2)$ 的平面"
-    $\overrightarrow{AB}=(-2,-1,2)$、$\overrightarrow{AC}=(-3,-4,-3)$。
+    **怎麼解**　(1) 中點 ＝ 兩點座標平均。(2) 兩個向量都從 $A$ 出發，終點減起點。(3) 代 $\cos\theta=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|}$。
 
-    $$\mathbf n=\overrightarrow{AB}\times\overrightarrow{AC}=\big((-1)(-3)-2(-4),\ 2(-3)-(-2)(-3),\ (-2)(-4)-(-1)(-3)\big)=(11,-12,5)$$
+    **詳解**　$P={(\frac{0-3}2,\frac{1+4}2,\frac{6-2}2)}={(-\frac32,\frac52,2)}$。
 
-    平面 $11x-12y+5z=\mathbf n\cdot A=11-24+5=-8$。
+    $\overrightarrow{AB}=B-A={(-1,3,5)}$，$\overrightarrow{AP}=P-A={(-\frac52,\frac92,1)}$。
 
-    **驗算**另外兩點：$B$：$-11-12+15=-8$ ✓；$C$：$-22+24-10=-8$ ✓。
+    - $\overrightarrow{AB}\cdot\overrightarrow{AP}=\frac52+\frac{27}2+5=21$
+    - $\|\overrightarrow{AB}\|=\sqrt{1+9+25}=\sqrt{35}$
+    - $\|\overrightarrow{AP}\|=\sqrt{\frac{25}4+\frac{81}4+1}=\sqrt{\frac{110}4}=\frac{\sqrt{110}}2$
 
-!!! example "中正 111 Q2（10%）：求同時垂直 $\mathbf u=(0,2,-2)$ 和 $\mathbf v=(1,3,0)$ 的向量"
-    $\mathbf u\times\mathbf v=(2\cdot0-(-2)\cdot3,\ (-2)\cdot1-0\cdot0,\ 0\cdot3-2\cdot1)=(6,-2,-2)$。
+    $$\cos\theta=\frac{21}{\sqrt{35}\cdot\frac{\sqrt{110}}2}=\frac{42}{\sqrt{3850}}=\frac{3\sqrt{154}}{55}$$
 
-    驗算：$(6,-2,-2)\cdot(0,2,-2)=0-4+4=0$ ✓，$\cdot(1,3,0)=6-6=0$ ✓。它的任何非零倍數都對。
+    （$3850=25\times154$，所以 $\frac{42}{\sqrt{3850}}=\frac{42}{5\sqrt{154}}=\frac{42\sqrt{154}}{770}=\frac{3\sqrt{154}}{55}$。）
 
-!!! example "中正 113 Q1（10 分，可能多選）：$\mathbf u\cdot(\mathbf v\times\mathbf w)=-4$，哪些對？"
-    (a) $\mathbf v\cdot(\mathbf u\times\mathbf w)=-4$：三重積是行列式，交換 $\mathbf u$、$\mathbf v$ 變號，等於 $4$。**錯**。
+    $$\theta=\cos^{-1}\frac{3\sqrt{154}}{55}\approx47.4^\circ$$
 
-    (b) $\mathbf v\cdot(\mathbf w\times\mathbf w)=0$：$\mathbf w\times\mathbf w=\mathbf 0$。**對**。
+    答案卷可以寫：$\theta=\cos^{-1}\frac{42}{\sqrt{3850}}=\cos^{-1}\frac{3\sqrt{154}}{55}$.
 
-    (c) $\mathbf u\times(\mathbf v\times\mathbf w)$ 在 $\mathbf v$、$\mathbf w$ 決定的平面上：公式 $\mathbf u\times(\mathbf v\times\mathbf w)=(\mathbf u\cdot\mathbf w)\mathbf v-(\mathbf u\cdot\mathbf v)\mathbf w$，是 $\mathbf v$、$\mathbf w$ 的線性組合。**對**。
+    **驗算**　$\cos\theta\approx0.677$，在 $-1$ 和 1 之間 ✓；是正的，和內積 21 是正的（夾角小於 90°）一致 ✓。
 
-    (d) $(\mathbf u\times\mathbf v)\times\mathbf w$ 在 $\mathbf u$、$\mathbf v$ 的平面上：$=-\mathbf w\times(\mathbf u\times\mathbf v)=-(\mathbf w\cdot\mathbf v)\mathbf u+(\mathbf w\cdot\mathbf u)\mathbf v$。**對**。
+!!! example "中山乙組 103 Q3（10%）"
+    <div class="en-q" markdown="1">
 
-    (e) 兩者相同：外積沒有結合律，(c)、(d) 一個在 $\mathbf v\mathbf w$ 平面、一個在 $\mathbf u\mathbf v$ 平面，一般不相等。**錯**。
+    3\. (10%) Find the plane containing the points $A{(1,2,1)}$, $B{(-1,1,3)}$ and $C{(-2,-2,-2)}$ . Hint: the cross product of two vectors $\overrightarrow{AB}$ and $\overrightarrow{AC}$ is another vector that is orthogonal to the two vectors.
+
+    </div>
+
+    **這題在問什麼**　求通過三個點的平面方程式。提示：$\overrightarrow{AB}\times\overrightarrow{AC}$ 同時垂直這兩個向量，也就是垂直整個平面，可以當法向量。
+
+    **怎麼解**　(1) 兩個邊向量。(2) 外積得法向量 $\mathbf n={(a,b,c)}$。(3) 平面 $ax+by+cz=\mathbf n\cdot A$。(4) 代另外兩點驗算。
+
+    **詳解**　$\overrightarrow{AB}={(-2,-1,2)}$、$\overrightarrow{AC}={(-3,-4,-3)}$。排成兩列：
+
+    $$\begin{bmatrix}-2&-1&2\\-3&-4&-3\end{bmatrix}$$
+
+    - 遮第 1 欄：${(-1)(-3)-2(-4)=3+8=11}$
+    - 遮第 2 欄：${(-2)(-3)-2(-3)=6+6=12}$，變號得 $-12$
+    - 遮第 3 欄：${(-2)(-4)-(-1)(-3)=8-3=5}$
+
+    $\mathbf n={(11,-12,5)}$，$\mathbf n\cdot A=11-24+5=-8$。平面是
+
+    $$11x-12y+5z=-8$$
+
+    **驗算**　$B$：$-11-12+15=-8$ ✓；$C$：$-22+24-10=-8$ ✓。
+
+!!! example "中正 111 Q2（10%）"
+    <div class="en-q" markdown="1">
+
+    2\. (10%) Find a vector that is orthogonal to both $\mathbf u={(0,2,-2)}$ and $\mathbf v={(1,3,0)}$.
+
+    </div>
+
+    **這題在問什麼**　找一個同時垂直 $\mathbf u$ 和 $\mathbf v$ 的向量。題目說 a vector，答案不唯一，給一個就好。
+
+    **怎麼解**　外積。
+
+    **詳解**　排成 $\begin{bmatrix}0&2&-2\\1&3&0\end{bmatrix}$：遮第 1 欄 $2\cdot0-(-2)\cdot3=6$；遮第 2 欄 $0\cdot0-(-2)\cdot1=2$，變號得 $-2$；遮第 3 欄 $0\cdot3-2\cdot1=-2$。
+
+    $$\mathbf u\times\mathbf v=(6,-2,-2)$$
+
+    答案卷可以寫：$\mathbf u\times\mathbf v={(6,-2,-2)}$ is orthogonal to both $\mathbf u$ and $\mathbf v$. Any nonzero multiple of it, e.g. ${(3,-1,-1)}$, also works.
+
+    **驗算**　${(6,-2,-2)}\cdot{(0,2,-2)}=0-4+4=0$ ✓，${(6,-2,-2)}\cdot{(1,3,0)}=6-6=0$ ✓。
+
+!!! example "中正 113 Q1（10 分，可能多選）"
+    <div class="en-q" markdown="1">
+
+    1\. (10 points) Let $\mathbf u,\mathbf v,\mathbf w$ be nonzero vectors in $\mathbb R^3$ with the same initial point and $\mathbf u\cdot(\mathbf v\times\mathbf w)=-4$. Which of the following statements are correct? Note that there may be *multiple* answers to this question.
+
+    (a) $\mathbf v\cdot(\mathbf u\times\mathbf w)=-4$
+
+    (b) $\mathbf v\cdot(\mathbf w\times\mathbf w)=0$
+
+    (c) $\mathbf u\times(\mathbf v\times\mathbf w)$ lies in the plane determined by $\mathbf v$ and $\mathbf w$.
+
+    (d) $(\mathbf u\times\mathbf v)\times\mathbf w$ lies in the plane determined by $\mathbf u$ and $\mathbf v$.
+
+    (e) The vectors $(\mathbf u\times\mathbf v)\times\mathbf w$ and $\mathbf u\times(\mathbf v\times\mathbf w)$ are the same.
+
+    </div>
+
+    **這題在問什麼**　已知三重積 $\mathbf u\cdot(\mathbf v\times\mathbf w)=-4$，複選出正確的敘述。(c)(d) 問「外積再外積」的結果落在哪個平面上；(e) 問外積有沒有結合律。
+
+    **怎麼解**　(a)(b) 用「三重積 ＝ 行列式」。(c)(d) 用這個公式：
+
+    $$\mathbf u\times(\mathbf v\times\mathbf w)=(\mathbf u\cdot\mathbf w)\mathbf v-(\mathbf u\cdot\mathbf v)\mathbf w$$
+
+    右邊是 $\mathbf v$、$\mathbf w$ 的線性組合。不背公式也想得通：$\mathbf v\times\mathbf w$ 垂直 $\mathbf v\mathbf w$ 平面；再和別的向量做外積，結果要垂直 $\mathbf v\times\mathbf w$，就回到 $\mathbf v\mathbf w$ 平面上了。
+
+    **詳解**
+
+    - (a) **錯**：$\mathbf v\cdot(\mathbf u\times\mathbf w)=\det[\mathbf v\ \mathbf u\ \mathbf w]$，和 $\det[\mathbf u\ \mathbf v\ \mathbf w]$ 比是交換了 $\mathbf u$、$\mathbf v$，變號，等於 4。
+    - (b) **對**：$\mathbf w\times\mathbf w=\mathbf 0$，內積是 0。
+    - (c) **對**：公式右邊是 $\mathbf v$、$\mathbf w$ 的組合。
+    - (d) **對**：$(\mathbf u\times\mathbf v)\times\mathbf w=-\mathbf w\times(\mathbf u\times\mathbf v)$，套公式得 $-(\mathbf w\cdot\mathbf v)\mathbf u+(\mathbf w\cdot\mathbf u)\mathbf v$，是 $\mathbf u$、$\mathbf v$ 的組合。
+    - (e) **錯**：(c) 在 $\mathbf v\mathbf w$ 平面、(d) 在 $\mathbf u\mathbf v$ 平面，一般不相等。外積沒有結合律。
 
     答案 **(b)(c)(d)**。
 
+    **驗算**　拿 $\mathbf u={(1,0,0)}$、$\mathbf v={(1,1,0)}$、$\mathbf w={(0,0,-4)}$ 試。$\mathbf v\times\mathbf w={(-4,4,0)}$，三重積 $\mathbf u\cdot{(-4,4,0)}=-4$，符合題目 ✓。
+
+    - (a)：$\mathbf u\times\mathbf w={(0,4,0)}$，$\mathbf v\cdot{(0,4,0)}=4\ne-4$，確實錯 ✓。
+    - (c)：$\mathbf u\times(\mathbf v\times\mathbf w)={(0,0,4)}=-\mathbf w$，在 $\mathbf v\mathbf w$ 平面上 ✓。
+    - (e)：$(\mathbf u\times\mathbf v)\times\mathbf w={(0,0,1)}\times{(0,0,-4)}=\mathbf 0$，和 ${(0,0,4)}$ 不同，確實錯 ✓。
+
 #### 換你試試
 
-**T-1.** 求通過 $(1,0,0)$、$(0,2,0)$、$(0,0,3)$ 的平面。
+**T-1.** 求通過 ${(1,0,0)}$、${(0,2,0)}$、${(0,0,3)}$ 的平面。
 
 ??? quiz "看答案"
-    $\overrightarrow{AB}=(-1,2,0)$、$\overrightarrow{AC}=(-1,0,3)$，外積 $(6,3,2)$。平面 $6x+3y+2z=6$。三點代入都成立 ✓。
+    邊向量 ${(-1,2,0)}$、${(-1,0,3)}$。外積：遮第 1 欄 $2\cdot3-0\cdot0=6$；遮第 2 欄 $(-1)\cdot3-0\cdot(-1)=-3$，變號得 3；遮第 3 欄 $(-1)\cdot0-2\cdot(-1)=2$。$\mathbf n={(6,3,2)}$，$\mathbf n\cdot{(1,0,0)}=6$，平面 $6x+3y+2z=6$。
+
+    **驗算**：三點代入都等於 6 ✓。兩邊除以 6 得 $x+\frac y2+\frac z3=1$，三個截距正好是 1、2、3 ✓。
 
 ### 6.2 投影與正交補空間 {#u6-2}
 
-!!! example "中正 108 Q2（10%）：$\mathbf u=(1,1,1)$、$\mathbf a=(0,2,-1)$。求 $\mathbf u$ 沿著 $\mathbf a$ 的分量和垂直 $\mathbf a$ 的分量"
-    $\mathbf u\cdot\mathbf a=0+2-1=1$，$\mathbf a\cdot\mathbf a=5$。
+#### 投影到平面（子空間）
 
-    - 沿著 $\mathbf a$：$\frac15(0,2,-1)=(0,\frac25,-\frac15)$。
-    - 垂直 $\mathbf a$：$(1,1,1)-(0,\frac25,-\frac15)=(1,\frac35,\frac65)$。
+投影到一個方向會了（6.0），投影到一個平面 $W$ 呢？**如果 $W$ 的基底 $\mathbf w_1,\mathbf w_2$ 互相垂直**，就是「分別投影到每個方向，再加起來」：
 
-    驗算：$(1,\frac35,\frac65)\cdot(0,2,-1)=\frac65-\frac65=0$ ✓。
+$$\operatorname{proj}_W\mathbf v=c_1\mathbf w_1+c_2\mathbf w_2$$
 
-    中正 111 Q1 是同一題型：$\mathbf u=(2,0,1)$、$\mathbf a=(1,2,3)$，答案 $\frac5{14}(1,2,3)$ 和 $(\frac{23}{14},-\frac57,-\frac1{14})$。
+$$c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\frac{\mathbf v\cdot\mathbf w_2}{\mathbf w_2\cdot\mathbf w_2}$$
 
-!!! example "中正 108 Q5（10%）：$W=\operatorname{span}\{(1,1,1)\}$，$\mathbf v=(1,0,1)$。(a) 求 $W^\perp$ 的單位正交基底；(b) 求 $\mathbf v$ 在 $W^\perp$ 上的投影"
-    **(a)** $W^\perp$ 是 $x+y+z=0$ 這個平面。先找一組基底 $(1,-1,0)$、$(1,0,-1)$，再用 Gram–Schmidt（[6.3](#u6-3)）變成正交：
+三件事要記得：
 
-    $$(1,0,-1)-\frac{(1,0,-1)\cdot(1,-1,0)}{2}(1,-1,0)=(1,0,-1)-\frac12(1,-1,0)=\Big(\frac12,\frac12,-1\Big)$$
+- $\mathbf v-\operatorname{proj}_W\mathbf v$ 垂直整個 $W$，也就是在 $W^\perp$ 裡。所以 $\mathbf v$ 拆成「$W$ 裡的一塊」加「$W^\perp$ 裡的一塊」：**投影到 $W^\perp$ ＝ $\mathbf v$ 減掉投影到 $W$**。
+- $W$ 上**離 $\mathbf v$ 最近的點**就是 $\operatorname{proj}_W\mathbf v$（直角三角形裡斜邊最長，其他點都比較遠）。
+- 基底不垂直時這個公式**不能用**（見下面的陷阱框），要先 Gram–Schmidt（[6.3](#u6-3)）或用正規方程式（[6.4](#u6-4)）。
 
-    正規化：$\Big\{\frac1{\sqrt2}(1,-1,0),\ \frac1{\sqrt6}(1,1,-2)\Big\}$。
+!!! example "中正 108 Q2（10%）＋ 中正 111 Q1（10%），同一題型"
+    <div class="en-q" markdown="1">
 
-    **(b)** 投影到 $W^\perp$ ＝ 扣掉投影到 $W$ 的部分（比投影到兩個基底向量再相加快）：
+    2\. Let $\mathbf u={(1,1,1)}$ and $\mathbf a={(0,2,-1)}$.
 
-    $$\mathbf v-\operatorname{proj}_W\mathbf v=(1,0,1)-\frac23(1,1,1)=\Big(\frac13,-\frac23,\frac13\Big)$$
+    a) (5%) Find the vector component of $\mathbf u$ along $\mathbf a$.
 
-    驗算：結果和 $(1,1,1)$ 垂直：$\frac13-\frac23+\frac13=0$ ✓。
+    b) (5%) Find the vector component of $\mathbf u$ orthogonal to $\mathbf a$.
 
-!!! example "中正 110 Q3（10 分）：$\mathbf v_1=(1,2,1)$、$\mathbf v_2=(3,0,-3)$ 生成平面 $P$。(a) $P$ 的單位正交基底；(b) $P$ 上離 $(1,0,0)$ 最近的點"
-    **(a)** $\mathbf v_1\cdot\mathbf v_2=3+0-3=0$，已經垂直，只要正規化：$\mathbf e_1=\frac1{\sqrt6}(1,2,1)$、$\mathbf e_2=\frac1{\sqrt2}(1,0,-1)$。
+    </div>
 
-    **(b)** 最近的點就是投影。有單位正交基底時，投影 ＝ 各方向的投影相加：
+    <div class="en-q" markdown="1">
 
-    $$(\mathbf q\cdot\mathbf e_1)\mathbf e_1+(\mathbf q\cdot\mathbf e_2)\mathbf e_2=\frac16(1,2,1)+\frac12(1,0,-1)=\Big(\frac23,\frac13,-\frac13\Big)$$
+    1\. (10%) Let $\mathbf u={(2,0,1)}$ and $\mathbf a={(1,2,3)}$. Find the vector component of $\mathbf u$ along $\mathbf a$ and the vector component of $\mathbf u$ orthogonal to $\mathbf a$.
 
-    驗算：$\mathbf q-$ 投影 $=(\frac13,-\frac13,\frac13)$，和 $\mathbf v_1$、$\mathbf v_2$ 都垂直 ✓。
+    </div>
+
+    **這題在問什麼**　兩題問法一樣（這是 Anton 課本的用語）：vector component of $\mathbf u$ along $\mathbf a$ 是 $\mathbf u$ 在 $\mathbf a$ 方向的投影；vector component of $\mathbf u$ orthogonal to $\mathbf a$ 是 $\mathbf u$ 減掉投影，剩下垂直 $\mathbf a$ 的部分。兩個答案都是**向量**。
+
+    **怎麼解**　用 6.0 的公式：先算 $\mathbf u\cdot\mathbf a$ 和 $\mathbf a\cdot\mathbf a$，投影是 $\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\mathbf a$；垂直分量是 $\mathbf u$ 減掉投影；最後驗算垂直分量和 $\mathbf a$ 的內積是 0。
+
+    **詳解（中正 108）**　$\mathbf u\cdot\mathbf a=0+2-1=1$，$\mathbf a\cdot\mathbf a=0+4+1=5$。
+
+    - a) 沿著 $\mathbf a$：$\frac15{(0,2,-1)}={(0,\frac25,-\frac15)}$
+    - b) 垂直 $\mathbf a$：${(1,1,1)}-{(0,\frac25,-\frac15)}={(1,\frac35,\frac65)}$
+
+    驗算：${(1,\frac35,\frac65)}\cdot{(0,2,-1)}=\frac65-\frac65=0$ ✓
+
+    **詳解（中正 111）**　$\mathbf u\cdot\mathbf a=2+0+3=5$，$\mathbf a\cdot\mathbf a=1+4+9=14$。
+
+    - 沿著 $\mathbf a$：$\frac5{14}{(1,2,3)}={(\frac5{14},\frac57,\frac{15}{14})}$
+    - 垂直 $\mathbf a$：${(2,0,1)}-{(\frac5{14},\frac{10}{14},\frac{15}{14})}={(\frac{23}{14},-\frac57,-\frac1{14})}$
+
+    答案卷可以寫：The vector component of $\mathbf u$ along $\mathbf a$ is $\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\|\mathbf a\|^2}\mathbf a=\frac5{14}{(1,2,3)}$, and the vector component of $\mathbf u$ orthogonal to $\mathbf a$ is $\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u={(\frac{23}{14},-\frac57,-\frac1{14})}$.
+
+    **驗算**　${(\frac{23}{14},-\frac57,-\frac1{14})}\cdot{(1,2,3)}=\frac{23-20-3}{14}=0$ ✓；兩塊加起來是 ${(2,0,1)}$ ✓。
+
+!!! example "中正 108 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. Let $W\subset\mathbb R^3$ be the subspace spanned by $\mathbf w={(1,1,1)}^T$. Let $W^\perp$ be the orthogonal complement of $W$ . Let $\mathbf v={(1,0,1)}^T$.
+
+    a) (6%) Find an orthonormal basis of $W^\perp$.
+
+    b) (4%) Find the projection of $\mathbf v$ to $W^\perp$.
+
+    </div>
+
+    **這題在問什麼**　$W$ 是 ${(1,1,1)}$ 方向的直線，$W^\perp$ 是垂直它的平面。(a) 找 $W^\perp$ 的單位正交基底（兩個互相垂直、長度 1 的向量）；(b) 把 $\mathbf v$ 投影到這個平面上。
+
+    **怎麼解**　(a) $W^\perp$ 是「${(1,1,1)}\cdot\mathbf x=0$ 的解」：先找一組基底，再用 Gram–Schmidt 變垂直、正規化。(b) 用「投影到 $W^\perp$ ＝ $\mathbf v$ 減掉投影到 $W$」，只要投影到一個方向，最快。
+
+    **詳解 (a)**　$W^\perp$ 是 $x+y+z=0$ 這個平面（2 維）。找兩個不平行的解當基底，例如 ${(1,-1,0)}$、${(1,0,-1)}$（代入都是 0）。這兩個的內積是 1，不垂直。用 Gram–Schmidt（[6.3](#u6-3)），把第二個扣掉它在第一個方向上的投影：
+
+    $$(1,0,-1)-\frac12(1,-1,0)=\Big(\frac12,\frac12,-1\Big)$$
+
+    乘 2 得 ${(1,1,-2)}$。正規化：
+
+    $$\Big\{\tfrac1{\sqrt2}(1,-1,0),\ \tfrac1{\sqrt6}(1,1,-2)\Big\}$$
+
+    **詳解 (b)**　$\mathbf v$ 投影到 $W$：$\frac{\mathbf v\cdot\mathbf w}{\mathbf w\cdot\mathbf w}\mathbf w=\frac23{(1,1,1)}$。所以投影到 $W^\perp$ 是
+
+    $$\mathbf v-\tfrac23(1,1,1)=\Big(\frac13,-\frac23,\frac13\Big)$$
+
+    **驗算**　(a) ${(1,-1,0)}\cdot{(1,1,-2)}=0$ ✓，兩個都和 ${(1,1,1)}$ 垂直 ✓。(b) 結果和 ${(1,1,1)}$ 垂直：$\frac13-\frac23+\frac13=0$ ✓。換個方法算，用 (a) 的兩個方向分別投影再相加：$\frac12{(1,-1,0)}-\frac16{(1,1,-2)}={(\frac13,-\frac23,\frac13)}$，一樣 ✓。
+
+!!! example "中正 110 Q3（10 分）"
+    <div class="en-q" markdown="1">
+
+    3\. (10 points)Let $\vec v_1=\begin{bmatrix}1\\2\\1\end{bmatrix}$ and $\vec v_2=\begin{bmatrix}3\\0\\-3\end{bmatrix}$ and let $P$ be the plane through the origin spanned by $\vec v_1$ and $\vec v_2$.
+
+    (a) (5 points) Find an orthonormal basis of $P$ .
+
+    (b) (5 points) Find the point on $P$ which is closest to the point ${(1,0,0)}$.
+
+    </div>
+
+    **這題在問什麼**　$P$ 是 $\vec v_1$、$\vec v_2$ 張成、通過原點的平面。(a) 求 $P$ 的單位正交基底；(b) 求 $P$ 上離 ${(1,0,0)}$ 最近的點，也就是 ${(1,0,0)}$ 在 $P$ 上的投影。
+
+    **怎麼解**　(a) 先檢查 $\vec v_1\cdot\vec v_2$：是 0 就只要正規化，不是 0 要 Gram–Schmidt。(b) 有互相垂直的基底，投影 ＝ 分別投影再相加。
+
+    **詳解 (a)**　$\vec v_1\cdot\vec v_2=3+0-3=0$，已經垂直。正規化（$\vec v_2$ 先除以 3 變成 ${(1,0,-1)}$）：
+
+    $$\mathbf e_1=\tfrac1{\sqrt6}(1,2,1),\quad\mathbf e_2=\tfrac1{\sqrt2}(1,0,-1)$$
+
+    **詳解 (b)**　$\mathbf q={(1,0,0)}$。用還沒正規化的 ${(1,2,1)}$、${(1,0,-1)}$ 算，不會有根號：
+
+    - 投影到 ${(1,2,1)}$：$\frac{1}{6}{(1,2,1)}$
+    - 投影到 ${(1,0,-1)}$：$\frac12{(1,0,-1)}$
+
+    相加：
+
+    $$\frac16(1,2,1)+\frac12(1,0,-1)=\Big(\frac23,\frac13,-\frac13\Big)$$
+
+    **驗算**　$\mathbf q$ 減掉投影是 ${(\frac13,-\frac13,\frac13)}$，和 ${(1,2,1)}$、${(1,0,-1)}$ 的內積都是 0 ✓。從 $\mathbf q$ 到這個點的連線垂直平面，所以它確實是最近的點。
 
 !!! trap "投影到平面：基底要先正交"
-    「投影 ＝ 各方向的投影相加」只有在基底**互相垂直**時才對。基底不垂直時，先用 Gram–Schmidt 變垂直，或改用最小平方的正規方程式（[6.4](#u6-4)）。
+    「投影 ＝ 各方向的投影相加」只有在基底**互相垂直**時才對。例如中正 108 Q5 的 ${(1,-1,0)}$、${(1,0,-1)}$ 不垂直，直接相加會得到 ${(\frac12,-\frac12,0)}$，是錯的。基底不垂直時，先用 Gram–Schmidt 變垂直，或改用最小平方的正規方程式（[6.4](#u6-4)）。
 
 #### 換你試試
 
-**T-1.** 求 $(3,4)$ 投影到 $(1,2)$ 方向的向量，以及垂直的分量。
+**T-1.** 求 ${(3,4)}$ 投影到 ${(1,2)}$ 方向的向量，以及垂直的分量。
 
 ??? quiz "看答案"
-    $\frac{3+8}{5}(1,2)=(\frac{11}5,\frac{22}5)$；垂直分量 $(3,4)-(\frac{11}5,\frac{22}5)=(\frac45,-\frac25)$。驗算 $(\frac45,-\frac25)\cdot(1,2)=0$ ✓。
+    $\mathbf u\cdot\mathbf a=3+8=11$，$\mathbf a\cdot\mathbf a=5$。投影 $\frac{11}5{(1,2)}={(\frac{11}5,\frac{22}5)}$；垂直分量 ${(3,4)}-{(\frac{11}5,\frac{22}5)}={(\frac45,-\frac25)}$。
+
+    **驗算**：${(\frac45,-\frac25)}\cdot{(1,2)}=\frac45-\frac45=0$ ✓。
 
 ### 6.3 Gram–Schmidt 與 QR 分解 {#u6-3}
 
-**Gram–Schmidt**：把一組獨立向量 $\mathbf a_1,\mathbf a_2,\dots$ 變成單位正交的 $\mathbf q_1,\mathbf q_2,\dots$，而且前 $k$ 個的 span 不變。
+**目的**：手上有一組獨立的向量 $\mathbf a_1,\mathbf a_2,\dots$（例如一個平面的基底），想換成一組**兩兩垂直、長度 1** 的向量 $\mathbf q_1,\mathbf q_2,\dots$，而且張成的空間不變。
 
-1. $\mathbf q_1=\dfrac{\mathbf a_1}{\|\mathbf a_1\|}$
-2. $\mathbf v_2=\mathbf a_2-(\mathbf a_2\cdot\mathbf q_1)\mathbf q_1$，$\mathbf q_2=\dfrac{\mathbf v_2}{\|\mathbf v_2\|}$
-3. $\mathbf v_3=\mathbf a_3-(\mathbf a_3\cdot\mathbf q_1)\mathbf q_1-(\mathbf a_3\cdot\mathbf q_2)\mathbf q_2$，$\mathbf q_3=\dfrac{\mathbf v_3}{\|\mathbf v_3\|}$
+**做法**：一個一個處理，每個新向量都**扣掉它在前面每個方向上的投影**，剩下的就和前面全部垂直（就是 6.0 圖裡的綠色向量）。
 
-每一步都是「**扣掉在前面每個方向上的投影**，剩下的就垂直了」。
+1. $\mathbf v_1=\mathbf a_1$
+2. $\mathbf v_2=\mathbf a_2-\dfrac{\mathbf a_2\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1$
+3. $\mathbf v_3=\mathbf a_3-\dfrac{\mathbf a_3\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1-\dfrac{\mathbf a_3\cdot\mathbf v_2}{\mathbf v_2\cdot\mathbf v_2}\mathbf v_2$
+4. 最後各自除以長度：$\mathbf q_i=\dfrac{\mathbf v_i}{\|\mathbf v_i\|}$
 
-**QR 分解**：$A=[\mathbf a_1\ \cdots\ \mathbf a_n]$ 的欄獨立，$Q=[\mathbf q_1\ \cdots\ \mathbf q_n]$，$R=Q^TA$ 是上三角，$r_{ij}=\mathbf q_i\cdot\mathbf a_j$。
+**小技巧**
 
-!!! example "中山乙組 103 Q5（20%）：求 $A=\begin{bmatrix}1&0&0\\1&1&0\\1&1&1\end{bmatrix}$ 的 QR 分解"
-    欄向量 $\mathbf a_1=(1,1,1)$、$\mathbf a_2=(0,1,1)$、$\mathbf a_3=(0,0,1)$。
+- 先求互相垂直的 $\mathbf v_i$，**最後**才正規化，中間就不會一直出現根號。
+- $\mathbf v_i$ 可以先乘上非零的倍數再往下算（例如 ${(\frac12,\frac12,-1)}$ 換成 ${(1,1,-2)}$），方向不變，計算更乾淨。
+- 每一步都驗算：新的 $\mathbf v_i$ 和前面每個 $\mathbf v_j$ 的內積是 0。
 
-    1. $\mathbf q_1=\frac1{\sqrt3}(1,1,1)$。
-    2. $\mathbf a_2\cdot\mathbf q_1=\frac2{\sqrt3}$，$\mathbf v_2=(0,1,1)-\frac23(1,1,1)=(-\frac23,\frac13,\frac13)$，長度 $\frac{\sqrt6}3$，$\mathbf q_2=\frac1{\sqrt6}(-2,1,1)$。
-    3. $\mathbf a_3\cdot\mathbf q_1=\frac1{\sqrt3}$、$\mathbf a_3\cdot\mathbf q_2=\frac1{\sqrt6}$，$\mathbf v_3=(0,0,1)-\frac13(1,1,1)-\frac16(-2,1,1)=(0,-\frac12,\frac12)$，$\mathbf q_3=\frac1{\sqrt2}(0,-1,1)$。
+**QR 分解**：$A=[\mathbf a_1\ \cdots\ \mathbf a_n]$ 的欄獨立。Gram–Schmidt 得到 $\mathbf q_1,\dots,\mathbf q_n$，令 $Q=[\mathbf q_1\ \cdots\ \mathbf q_n]$，則 $A=QR$：
 
-    $$Q=\begin{bmatrix}\frac1{\sqrt3}&-\frac2{\sqrt6}&0\\\frac1{\sqrt3}&\frac1{\sqrt6}&-\frac1{\sqrt2}\\\frac1{\sqrt3}&\frac1{\sqrt6}&\frac1{\sqrt2}\end{bmatrix},\qquad R=\begin{bmatrix}\mathbf q_1\cdot\mathbf a_1&\mathbf q_1\cdot\mathbf a_2&\mathbf q_1\cdot\mathbf a_3\\0&\mathbf q_2\cdot\mathbf a_2&\mathbf q_2\cdot\mathbf a_3\\0&0&\mathbf q_3\cdot\mathbf a_3\end{bmatrix}=\begin{bmatrix}\sqrt3&\frac2{\sqrt3}&\frac1{\sqrt3}\\0&\frac2{\sqrt6}&\frac1{\sqrt6}\\0&0&\frac1{\sqrt2}\end{bmatrix}$$
+- $Q$ 的欄單位正交，所以 $Q^TQ=I$，$R=Q^TA$。
+- $R$ 的第 ${(i,j)}$ 格是 $r_{ij}=\mathbf q_i\cdot\mathbf a_j$。$\mathbf a_j$ 只用得到 $\mathbf q_1,\dots,\mathbf q_j$（後面的 $\mathbf q$ 都和它垂直），所以 $i\gt j$ 的格子是 0，**$R$ 是上三角**。
+- $R$ 的對角線 $r_{jj}=\|\mathbf v_j\|$，一定是正的。
 
-    **驗算**：$R$ 的對角線就是 $\|\mathbf a_1\|$、$\|\mathbf v_2\|$、$\|\mathbf v_3\|$（$\sqrt3$、$\frac2{\sqrt6}=\frac{\sqrt6}3$、$\frac1{\sqrt2}$）✓；$QR$ 的第 1 欄 $=\sqrt3\mathbf q_1=\mathbf a_1$ ✓。
+!!! read "還不懂？看別人怎麼講"
+    - **MIT 公開課（英文）**：Strang〈18.06〉[第 17 講 Orthogonal Matrices and Gram-Schmidt](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/) 從「扣掉投影」推出 Gram–Schmidt，最後講 $A=QR$ 和為什麼 $R$ 是上三角。
 
-!!! example "中正 112 Q3（10 分）：$A$ 化簡成 $R=\begin{bmatrix}1&2&0&2\\0&0&1&9\\0&0&0&0\end{bmatrix}$，求 row space 的單位正交基底"
-    row space 的基底是 $R$ 的非零列 $\mathbf r_1=(1,2,0,2)$、$\mathbf r_2=(0,0,1,9)$（[3.4](#u3-4)），再做 Gram–Schmidt：
+!!! example "中山乙組 103 Q5（20%）"
+    <div class="en-q" markdown="1">
 
-    - $\|\mathbf r_1\|=3$，$\mathbf q_1=\frac13(1,2,0,2)$。
-    - $\mathbf r_2-\frac{\mathbf r_2\cdot\mathbf r_1}{\mathbf r_1\cdot\mathbf r_1}\mathbf r_1=(0,0,1,9)-\frac{18}9(1,2,0,2)=(-2,-4,1,5)$，長度 $\sqrt{46}$。
+    5\. (20%) Let matrix $A=\begin{bmatrix}1&0&0\\1&1&0\\1&1&1\end{bmatrix}$ that is composed of three column vectors $\mathbf a_1=\begin{bmatrix}1\\1\\1\end{bmatrix}$, $\mathbf a_2=\begin{bmatrix}0\\1\\1\end{bmatrix}$, $\mathbf a_3=\begin{bmatrix}0\\0\\1\end{bmatrix}$. Find the QR-decomposition of $A$, i.e., $A=QR$ where $Q$ is a 3x3 matrix with orthonormal column vectors and $R$ is a 3x3 invertible upper triangular matrix. Hint: use Gram-Schmidt process to transform the basis vectors of the three column vectors in $A$ into an orthogonal basis, and then normalize the orthogonal basis vectors to obtain an orthonormal basis corresponding to the column vectors $\mathbf q_1,\mathbf q_2,\mathbf q_3$ in matrix $Q$. The entry $r_{ij}$ of matrix $R$ is the inner product of vectors $\mathbf a_i$ and $\mathbf q_j$ .
 
-    答案 $\Big\{\frac13(1,2,0,2),\ \frac1{\sqrt{46}}(-2,-4,1,5)\Big\}$。驗算：$(-2,-4,1,5)\cdot(1,2,0,2)=-2-8+0+10=0$ ✓。
+    </div>
+
+    **這題在問什麼**　求 $A$ 的 QR 分解：$Q$ 的三欄是單位正交向量，$R$ 是可逆的上三角矩陣。提示說：用 Gram–Schmidt 把 $A$ 的三欄變成互相垂直，再正規化得到 $\mathbf q_1,\mathbf q_2,\mathbf q_3$。
+
+    **提示最後一句的下標寫反了**：正確是 $r_{ij}=\mathbf q_i\cdot\mathbf a_j$（第 $i$ 個 $\mathbf q$ 和第 $j$ 個 $\mathbf a$）。照字面用 $\mathbf a_i\cdot\mathbf q_j$ 會得到 $R^T$，變成下三角，和題目說的 upper triangular 矛盾，可以靠這點發現。
+
+    **怎麼解**　Gram–Schmidt 三步，正規化得到 $Q$；再用 $r_{ij}=\mathbf q_i\cdot\mathbf a_j$ 填 $R$ 的上三角 6 格。
+
+    **詳解（Gram–Schmidt）**
+
+    **第 1 步**　$\mathbf v_1=\mathbf a_1={(1,1,1)}$，長度 $\sqrt3$。
+
+    **第 2 步**　$\mathbf a_2\cdot\mathbf v_1=2$，$\mathbf v_1\cdot\mathbf v_1=3$：$\mathbf v_2={(0,1,1)}-\frac23{(1,1,1)}={(-\frac23,\frac13,\frac13)}$，長度 $\frac{\sqrt6}3$。
+
+    **第 3 步**　$\mathbf a_3\cdot\mathbf v_1=1$；$\mathbf a_3\cdot\mathbf v_2=\frac13$、$\mathbf v_2\cdot\mathbf v_2=\frac23$，係數 $\frac{1/3}{2/3}=\frac12$：
+
+    $$\mathbf v_3=(0,0,1)-\frac13(1,1,1)-\frac12\Big(-\frac23,\frac13,\frac13\Big)$$
+
+    $$=\Big(0,-\frac12,\frac12\Big)$$
+
+    長度 $\frac1{\sqrt2}$。
+
+    正規化：
+
+    - $\mathbf q_1=\frac1{\sqrt3}{(1,1,1)}$
+    - $\mathbf q_2=\frac1{\sqrt6}{(-2,1,1)}$（$\mathbf v_2$ 乘 3 再正規化）
+    - $\mathbf q_3=\frac1{\sqrt2}{(0,-1,1)}$
+
+    **詳解（$Q$ 和 $R$）**
+
+    $$Q=\begin{bmatrix}\frac1{\sqrt3}&-\frac2{\sqrt6}&0\\\frac1{\sqrt3}&\frac1{\sqrt6}&-\frac1{\sqrt2}\\\frac1{\sqrt3}&\frac1{\sqrt6}&\frac1{\sqrt2}\end{bmatrix}$$
+
+    $R$ 的上三角 6 格：
+
+    - 第 1 列：$\mathbf q_1\cdot\mathbf a_1=\frac3{\sqrt3}=\sqrt3$，$\mathbf q_1\cdot\mathbf a_2=\frac2{\sqrt3}$，$\mathbf q_1\cdot\mathbf a_3=\frac1{\sqrt3}$
+    - 第 2 列：$\mathbf q_2\cdot\mathbf a_2=\frac2{\sqrt6}$，$\mathbf q_2\cdot\mathbf a_3=\frac1{\sqrt6}$
+    - 第 3 列：$\mathbf q_3\cdot\mathbf a_3=\frac1{\sqrt2}$
+
+    $$R=\begin{bmatrix}\sqrt3&\frac2{\sqrt3}&\frac1{\sqrt3}\\0&\frac2{\sqrt6}&\frac1{\sqrt6}\\0&0&\frac1{\sqrt2}\end{bmatrix}$$
+
+    **驗算**　$R$ 的對角線就是 $\|\mathbf v_1\|,\|\mathbf v_2\|,\|\mathbf v_3\|$：$\sqrt3$、$\frac2{\sqrt6}=\frac{\sqrt6}3$、$\frac1{\sqrt2}$ ✓。$QR$ 的第 2 欄是 $\frac2{\sqrt3}\mathbf q_1+\frac2{\sqrt6}\mathbf q_2=\frac23{(1,1,1)}+\frac13{(-2,1,1)}={(0,1,1)}=\mathbf a_2$ ✓。
+
+!!! example "中正 112 Q3（10 分）"
+    <div class="en-q" markdown="1">
+
+    3\. (10 points) The matrix $A=\begin{bmatrix}1&2&1&-7\\2&4&1&-5\\1&2&2&-16\end{bmatrix}$ is converted to row-reduced echelon form by Gaussian elimination, resulting the following matrix $R=\begin{bmatrix}1&2&0&2\\0&0&1&9\\0&0&0&0\end{bmatrix}$. Give an orthonormal basis for the row space of $A$.
+
+    </div>
+
+    **這題在問什麼**　題目給了 $A$ 和它化簡後的 RREF $R$，要 $A$ 的 row space 的單位正交基底。
+
+    **注意：題目印的 $R$ 錯了一個正負號**。自己化簡一次：第 2 列減 2 倍第 1 列得 ${(0,0,-1,9)}$，乘 $-1$ 得 ${(0,0,1,-9)}$；第 3 列減第 1 列也是 ${(0,0,1,-9)}$。所以 $R$ 的第 2 列應該是 ${(0,0,1,-9)}$。印出來的 ${(0,0,1,9)}$ 根本不在 $A$ 的 row space 裡。
+
+    **怎麼解**　row space 的基底是 RREF 的非零列（[3.4](#u3-4)），再 Gram–Schmidt、正規化。考試時先花半分鐘驗一下題目給的 $R$；發現印錯，就在答案卷上寫出來，用正確的列作答。
+
+    **詳解**　$\mathbf r_1={(1,2,0,2)}$、$\mathbf r_2={(0,0,1,-9)}$。
+
+    - $\mathbf r_1\cdot\mathbf r_1=1+4+0+4=9$，$\mathbf q_1=\frac13{(1,2,0,2)}$。
+    - $\mathbf r_2\cdot\mathbf r_1=-18$，所以 $\mathbf r_2-\frac{-18}9\mathbf r_1=\mathbf r_2+2\mathbf r_1={(2,4,1,-5)}$，長度 $\sqrt{4+16+1+25}=\sqrt{46}$。
+
+    答案：$\{\frac13{(1,2,0,2)},\ \frac1{\sqrt{46}}{(2,4,1,-5)}\}$。
+
+    答案卷可以寫：Note: the RREF of $A$ is actually $\begin{bmatrix}1&2&0&2\\0&0&1&-9\\0&0&0&0\end{bmatrix}$ (row 2 of the given $R$ has a sign error). An orthonormal basis for the row space of $A$ is $\{\frac13{(1,2,0,2)},\ \frac1{\sqrt{46}}{(2,4,1,-5)}\}$.
+
+    照印錯的 $R$ 硬算，第二個向量會變成 $\frac1{\sqrt{46}}{(-2,-4,1,5)}$。把更正寫在答案卷上，閱卷的人就知道你會。
+
+    **驗算**　${(2,4,1,-5)}\cdot{(1,2,0,2)}=2+8+0-10=0$ ✓。而且 ${(2,4,1,-5)}$ 剛好就是 $A$ 的第 2 列，確定在 row space 裡 ✓。
 
     小技巧：**還沒正規化時用 $\frac{\mathbf r_2\cdot\mathbf r_1}{\mathbf r_1\cdot\mathbf r_1}$**，避免一開始就出現根號。
 
-!!! example "中正 111 Q5（10%）：$P_2$ 的內積 $\langle p,q\rangle=\int_{-1}^1p(x)q(x)\,dx$，對 $\{1,x,x^2\}$ 做 Gram–Schmidt 得到正交基底"
-    把內積換成積分，步驟完全一樣（只要求正交，不用正規化）：
+!!! example "中正 111 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. (10%) Let the vector space $P_2$ have the inner product
+
+    $$\langle\mathbf p,\mathbf q\rangle=\int_{-1}^{1}p(x)q(x)dx$$
+
+    Apply the Gram-Schmidt process to transform the standard basis $\{1,x,x^2\}$ for $P_2$ into an orthogonal basis $\{\varphi_1(x),\varphi_2(x),\varphi_3(x)\}$.
+
+    </div>
+
+    **這題在問什麼**　$P_2$ 是次數不超過 2 的多項式，內積定義成「相乘再從 $-1$ 積到 1」。對 $1,x,x^2$ 做 Gram–Schmidt，只要**正交**（orthogonal basis），不用正規化。
+
+    **怎麼解**　步驟和向量一模一樣，只是每個內積都換成積分。常用：奇函數在 $[-1,1]$ 上的積分是 0；$\int_{-1}^1x^{2k}\,dx=\frac2{2k+1}$。
+
+    **詳解**
 
     - $\varphi_1=1$。
     - $\langle x,1\rangle=\int_{-1}^1x\,dx=0$（奇函數），已經垂直：$\varphi_2=x$。
-    - $\langle x^2,1\rangle=\frac23$、$\langle1,1\rangle=2$、$\langle x^2,x\rangle=0$：
+    - $\langle x^2,1\rangle=\int_{-1}^1x^2\,dx=\frac23$，$\langle1,1\rangle=2$，$\langle x^2,x\rangle=\int_{-1}^1x^3\,dx=0$：
 
     $$\varphi_3=x^2-\frac{2/3}{2}\cdot1-0\cdot x=x^2-\frac13$$
 
-    答案 $\{1,\ x,\ x^2-\frac13\}$。驗算：$\int_{-1}^1(x^2-\frac13)\,dx=\frac23-\frac23=0$ ✓。
+    答案 $\{1,\ x,\ x^2-\frac13\}$（這就是 Legendre 多項式，只差倍數）。
+
+    **驗算**　$\langle\varphi_3,1\rangle=\int_{-1}^1(x^2-\frac13)\,dx=\frac23-\frac23=0$ ✓；$\langle\varphi_3,x\rangle=\int_{-1}^1(x^3-\frac x3)\,dx=0$（奇函數）✓。
 
 #### 換你試試
 
-**T-1.** 對 $\mathbf a_1=(1,1,0)$、$\mathbf a_2=(1,0,1)$ 做 Gram–Schmidt。
+**T-1.** 對 $\mathbf a_1={(1,1,0)}$、$\mathbf a_2={(1,0,1)}$ 做 Gram–Schmidt。
 
 ??? quiz "看答案"
-    $\mathbf q_1=\frac1{\sqrt2}(1,1,0)$。$\mathbf a_2-\frac12(1,1,0)=(\frac12,-\frac12,1)$，乘 2 得 $(1,-1,2)$，$\mathbf q_2=\frac1{\sqrt6}(1,-1,2)$。驗算：$(1,-1,2)\cdot(1,1,0)=0$ ✓。
+    $\mathbf v_1={(1,1,0)}$。$\mathbf a_2\cdot\mathbf v_1=1$，$\mathbf v_1\cdot\mathbf v_1=2$：$\mathbf v_2={(1,0,1)}-\frac12{(1,1,0)}={(\frac12,-\frac12,1)}$，乘 2 得 ${(1,-1,2)}$。
+
+    正規化：$\mathbf q_1=\frac1{\sqrt2}{(1,1,0)}$，$\mathbf q_2=\frac1{\sqrt6}{(1,-1,2)}$。
+
+    **驗算**：${(1,-1,2)}\cdot{(1,1,0)}=0$ ✓。
 
 ### 6.4 最小平方：沒有解時找最接近的 {#u6-4}
 
-$A\mathbf x=\mathbf b$ 沒有解（例如 3 條方程式 2 個未知數，資料點不在同一條線上）。改找讓 $\|A\mathbf x-\mathbf b\|$ 最小的 $\hat{\mathbf x}$。
+$A\mathbf x=\mathbf b$ 沒有解是常態：例如三個資料點不在同一條直線上，硬要找一條通過三點的直線，三條方程式、兩個未知數，沒有解。這時退一步，找讓誤差 $\|A\mathbf x-\mathbf b\|$ **最小**的 $\hat{\mathbf x}$，叫**最小平方解**（誤差長度的平方是每條方程式誤差的平方和，所以叫「最小平方」）。
 
-**想法**：$A\mathbf x$ 只能落在 $A$ 的 column space 裡，離 $\mathbf b$ 最近的是 $\mathbf b$ 的**投影**。誤差 $\mathbf b-A\hat{\mathbf x}$ 要垂直 column space，也就是 $A^T(\mathbf b-A\hat{\mathbf x})=\mathbf 0$：
+<figure class="fig">
+<svg viewBox="0 0 300 196" style="max-width:360px" role="img" aria-label="藍色平面是 A 的 column space。b 在平面外，p 是 b 在平面上的投影，誤差 e 等於 b 減 p，垂直平面。">
+<path class="fb" d="M14,180 L196,180 L286,116 L104,116 Z"/>
+<circle class="dot" cx="84" cy="164" r="3"/>
+<path class="arw" d="M84,164 L198.8,32"/>
+<path class="ah" d="M204,26 L201.2,36.8 L193.7,30.3 Z"/>
+<path class="arw-a" d="M84,164 L196.1,147.2"/>
+<path class="ah-a" d="M204,146 L194.9,152.4 L193.4,142.5 Z"/>
+<path class="arw-c" d="M204,146 L204,34"/>
+<path class="ah-c" d="M204,26 L209,36 L199,36 Z"/>
+<path class="ax" d="M194.1,147.5 L194.1,137.5 L204,136"/>
+<text x="270" y="132" class="tb" text-anchor="end">Col(A)</text>
+<text x="214" y="36">b</text>
+<text x="214" y="166" class="ta">p</text>
+<text x="214" y="92" class="tc">e = b − p</text>
+<text x="76" y="180" class="sm" text-anchor="end">0</text>
+</svg>
+<figcaption>不管 x 是什麼，Ax 都是 A 的欄的線性組合，只能落在 column space（藍色平面）裡。b 不在平面上；平面上離 b 最近的點是 b 的投影 p，這時誤差 e = b − p 垂直整個平面。最小平方解就是讓 Ax = p 的那個 x。</figcaption>
+</figure>
 
-$$A^TA\,\hat{\mathbf x}=A^T\mathbf b\qquad(\text{正規方程式})$$
+**推導**：誤差 $\mathbf b-A\hat{\mathbf x}$ 要垂直 column space，也就是和 $A$ 的**每一欄**內積都是 0。「$A$ 的每一欄和它做內積」寫在一起就是 $A^T(\mathbf b-A\hat{\mathbf x})=\mathbf 0$，移項：
+
+$$A^TA\,\hat{\mathbf x}=A^T\mathbf b$$
+
+這叫**正規方程式**（normal equations，中正考卷寫 normal system）。
+
+**步驟模板**
+
+1. 算 $A^TA$（就是 $A$ 的各欄互相內積）和 $A^T\mathbf b$（各欄和 $\mathbf b$ 內積）。
+2. 解 $A^TA\,\hat{\mathbf x}=A^T\mathbf b$。
+3. 問投影時，答案是 $A\hat{\mathbf x}$，**不是** $\hat{\mathbf x}$。
+4. **驗算**：誤差 $\mathbf b-A\hat{\mathbf x}$ 和 $A$ 的每一欄內積都是 0。
+
+**要知道的性質**
 
 - $A$ 的欄獨立時，$A^TA$ 可逆，$\hat{\mathbf x}$ 唯一。
-- $\mathbf b$ 的投影是 $A\hat{\mathbf x}$（注意不是 $\hat{\mathbf x}$）。
-- **配直線** $y=ax+b$：每個資料點 $(x_i,y_i)$ 是一條方程式 $ax_i+b=y_i$。
+- 正規方程式**一定有解**（投影一定存在）。但 $A$ 的欄相依時解有無限多個，只有投影 $A\hat{\mathbf x}$ 是唯一的。
+- $\mathbf b$ 本來就在 column space 裡時，最小平方解就是真正的解，誤差是 0。
 
-!!! example "中山乙組 112 Q2（16%）：$A=\begin{bmatrix}2&1\\-2&0\\2&3\end{bmatrix}$、$\mathbf b=\begin{bmatrix}-5\\8\\1\end{bmatrix}$。2.1 求最小平方解；2.2 求 $\mathbf b$ 在 $\operatorname{Col}(A)$ 上的投影"
-    $$A^TA=\begin{bmatrix}12&8\\8&10\end{bmatrix},\qquad A^T\mathbf b=\begin{bmatrix}-10-16+2\\-5+0+3\end{bmatrix}=\begin{bmatrix}-24\\-2\end{bmatrix}$$
+**配直線** $y=ax+b$：每個資料點 ${(x_i,y_i)}$ 給一條方程式 $ax_i+b=y_i$，未知數是 $a$、$b$：
 
-    兩式各除以公因數：$3x+2y=-6$、$4x+5y=-1$。解得 $\hat{\mathbf x}=(-4,3)$。
+$$A=\begin{bmatrix}x_1&1\\x_2&1\\\vdots&\vdots\\x_n&1\end{bmatrix},\quad\mathbf y=\begin{bmatrix}y_1\\y_2\\\vdots\\y_n\end{bmatrix}$$
 
-    **2.2**：$A\hat{\mathbf x}=(-8+3,\ 8,\ -8+9)=(-5,8,1)=\mathbf b$。
+$$A^TA=\begin{bmatrix}\sum x_i^2&\sum x_i\\\sum x_i&n\end{bmatrix}$$
 
-    投影就是 $\mathbf b$ 自己！表示 $\mathbf b$ 本來就在 column space 裡，$A\mathbf x=\mathbf b$ 其實有解，最小平方解就是真正的解，誤差 0。這是在考你知不知道「$\mathbf b\in\operatorname{Col}(A)$ 時最小平方解就是解」（中正 112 Q1(j) 的選項 (1)）。
+$$A^T\mathbf y=\begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}$$
 
-!!! example "中正 108 Q3（8%）：求配合 $(-2,-11)$、$(0,-2)$、$(4,2)$ 的最小平方直線 $y=ax+b$"
-    $$A=\begin{bmatrix}-2&1\\0&1\\4&1\end{bmatrix},\ \mathbf y=\begin{bmatrix}-11\\-2\\2\end{bmatrix},\quad A^TA=\begin{bmatrix}20&2\\2&3\end{bmatrix},\ A^T\mathbf y=\begin{bmatrix}22+0+8\\-11-2+2\end{bmatrix}=\begin{bmatrix}30\\-11\end{bmatrix}$$
+!!! read "還不懂？看別人怎麼講"
+    - **互動教科書（英文）**：〈Interactive Linear Algebra〉的 [Least-Squares Problems](https://textbooks.math.gatech.edu/ila/least-squares.html) 有上面這張圖的互動版，也有配直線的例子。
+    - **MIT 公開課（英文）**：Strang〈18.06〉[第 16 講 Projection Matrices and Least Squares](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/) 用三個資料點配一條直線，和中正 108 Q3 同一個題型。
 
-    $20a+2b=30$、$2a+3b=-11$：第一式 $b=15-10a$，代入 $2a+45-30a=-11$，$a=2$，$b=-5$。
+!!! example "中山乙組 112 Q2（16%）"
+    <div class="en-q" markdown="1">
+
+    2\. (16%) Let $A$ and $\mathbf b$ denote the matrix
+
+    $$A=\begin{bmatrix}2&1\\-2&0\\2&3\end{bmatrix}\quad\mathbf b=\begin{bmatrix}-5\\8\\1\end{bmatrix}$$
+
+    2.1 (10%) Find a least square solution to $A\mathbf x=\mathbf b$ i.e., a vector $\hat{\mathbf x}\in\mathbb R^2$ minimizing $\|A\hat{\mathbf x}-\mathbf b\|$ .
+
+    2.2 (6%) Using answer in 2.1, or otherwise, find the orthogonal projection $\hat{\mathbf b}$ of $\mathbf b$ onto the column space of $A$, i.e., $\hat{\mathbf b}=\operatorname{Proj}_{\operatorname{Col}(A)}(\mathbf b)$.
+
+    </div>
+
+    **這題在問什麼**　2.1 求最小平方解 $\hat{\mathbf x}$；2.2 求 $\mathbf b$ 在 column space 上的投影 $\hat{\mathbf b}$，也就是 $A\hat{\mathbf x}$。
+
+    **怎麼解**　照步驟模板。
+
+    **詳解 2.1**　$A$ 的兩欄 $\mathbf a_1={(2,-2,2)}$、$\mathbf a_2={(1,0,3)}$：
+
+    - $A^TA$：$\mathbf a_1\cdot\mathbf a_1=12$，$\mathbf a_1\cdot\mathbf a_2=2+0+6=8$，$\mathbf a_2\cdot\mathbf a_2=10$
+    - $A^T\mathbf b$：$\mathbf a_1\cdot\mathbf b=-10-16+2=-24$，$\mathbf a_2\cdot\mathbf b=-5+0+3=-2$
+
+    $$\begin{bmatrix}12&8\\8&10\end{bmatrix}\hat{\mathbf x}=\begin{bmatrix}-24\\-2\end{bmatrix}$$
+
+    兩式各除以公因數：$3x+2y=-6$、$4x+5y=-1$。第一式乘 4、第二式乘 3 再相減：$-7y=-21$，$y=3$，$x=-4$。$\hat{\mathbf x}={(-4,3)}$。
+
+    **詳解 2.2**　$\hat{\mathbf b}=A\hat{\mathbf x}={(-8+3,\ 8+0,\ -8+9)}={(-5,8,1)}$。
+
+    投影就是 $\mathbf b$ 自己！表示 $\mathbf b$ 本來就在 column space 裡，$A\mathbf x=\mathbf b$ 其實有解，最小平方解就是真正的解，誤差 0。這題在考你知不知道「$\mathbf b$ 在 $\operatorname{Col}(A)$ 裡時，最小平方解就是解」（中正 112 Q1(j) 的選項 (1)，本節的 C-1）。
+
+    **驗算**　誤差 $\mathbf b-A\hat{\mathbf x}=\mathbf 0$，當然和每一欄都垂直 ✓。代回原方程組：$2(-4)+3=-5$、$-2(-4)=8$、$2(-4)+3\cdot3=1$，三條都成立 ✓。
+
+!!! example "中正 108 Q3（8%）"
+    <div class="en-q" markdown="1">
+
+    3\. (8%) Find the least square line $y=ax+b$ that fits the three data point ${(-2,-11)}$, ${(0,-2)}$, ${(4,2)}$.
+
+    </div>
+
+    **這題在問什麼**　三個點不在同一條直線上，找最接近它們的直線 $y=ax+b$（least square line）。three data point 少了 s，是筆誤。
+
+    **怎麼解**　每個點一條方程式 $ax_i+b=y_i$，寫成矩陣，解正規方程式。
+
+    **詳解**
+
+    $$A=\begin{bmatrix}-2&1\\0&1\\4&1\end{bmatrix},\quad\mathbf y=\begin{bmatrix}-11\\-2\\2\end{bmatrix}$$
+
+    - $A^TA$：$\sum x_i^2=4+0+16=20$，$\sum x_i=2$，$n=3$
+    - $A^T\mathbf y$：$\sum x_iy_i=22+0+8=30$，$\sum y_i=-11-2+2=-11$
+
+    $$\begin{bmatrix}20&2\\2&3\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}30\\-11\end{bmatrix}$$
+
+    第一式除以 2 得 $b=15-10a$，代入第二式：$2a+45-30a=-11$，$a=2$，$b=-5$。
 
     $$y=2x-5$$
 
-    檢查：$A^TA$ 的右下角一定是資料點個數（3），左上角是 $\sum x_i^2$（$4+0+16=20$）。
+    **驗算**　殘差（$y_i$ 減直線的值）：$-11-(-9)=-2$、$-2-(-5)=3$、$2-3=-1$。殘差加起來 $-2+3-1=0$ ✓；殘差和 $x_i$ 的內積 ${(-2)(-2)+0\cdot3+4(-1)=0}$ ✓。誤差和 $A$ 的兩欄都垂直，正是正規方程式要的。
 
 #### 換你試試
 
-**T-1.** 求配合 $(0,1)$、$(1,3)$、$(2,4)$ 的最小平方直線。
+**T-1.** 求配合 ${(0,1)}$、${(1,3)}$、${(2,4)}$ 的最小平方直線。
 
 ??? quiz "看答案"
-    $A^TA=\begin{bmatrix}5&3\\3&3\end{bmatrix}$，$A^T\mathbf y=(0+3+8,\ 1+3+4)=(11,8)$。$5a+3b=11$、$3a+3b=8$，相減 $2a=3$，$a=\frac32$，$b=\frac76$。$y=\frac32x+\frac76$。
+    $\sum x_i^2=0+1+4=5$，$\sum x_i=3$，$n=3$；$\sum x_iy_i=0+3+8=11$，$\sum y_i=8$。
+
+    $$\begin{bmatrix}5&3\\3&3\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}11\\8\end{bmatrix}$$
+
+    兩式相減得 $2a=3$，$a=\frac32$；$3b=8-\frac92=\frac72$，$b=\frac76$。$y=\frac32x+\frac76$。
+
+    **驗算**：殘差 $1-\frac76=-\frac16$、$3-\frac83=\frac13$、$4-\frac{25}6=-\frac16$，加起來是 0 ✓。
 
 <div class="mcq" data-ans="3" markdown="1">
 
-**C-1.**（中正 112 Q1(j)）哪一個**錯**？
+**C-1.**（中正 112 Q1(j)，2 分）單選題：選出**錯誤**的敘述（incorrect）。
 
-1. $\mathbf b$ 在 $A$ 的 column space 裡，則最小平方解也是 $A\mathbf x=\mathbf b$ 的解
-2. 正規方程式 $A^TA\mathbf x=A^T\mathbf b$ 一定有解
-3. 最小平方解一定唯一
-4. 最小平方解對應到 $\mathbf b$ 在 column space 上的投影
+<div class="en-q" markdown="1">
+
+1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+(j) Which one of the following statements is incorrect?
+
+</div>
+
+1. If $\mathbf b$ is in column space of $A$, then the least square solution to $A\mathbf x=\mathbf b$ is also a solution to $A\mathbf x=\mathbf b$.
+2. The normal system $A^TA\mathbf x=A^T\mathbf b$ is always consistent.
+3. The least square solution to a system $A\mathbf x=\mathbf b$ is always unique.
+4. The least square solution to $A\mathbf x=\mathbf b$ is the projection of $\mathbf b$ in the column space of $A$.
 
 ??? quiz "看解析"
-    **C**。$A$ 的欄相依時，$A^TA$ 不可逆，最小平方解有無限多個（但投影 $A\hat{\mathbf x}$ 唯一）。(B) 一定有解，因為投影一定存在。(D) 嚴格說是 $A\hat{\mathbf x}$ 等於投影，選項的寫法比較鬆，出題者要的答案是 (C)。
+    **C**（原題的 (3)）。$A$ 的欄相依時，$A^TA$ 不可逆，最小平方解有無限多個（只有投影 $A\hat{\mathbf x}$ 唯一）。
+
+    - (1) 對：$\mathbf b$ 在 column space 裡，誤差可以是 0，最小平方解就是解（中山 112 Q2 就是這種情形）。
+    - (2) 對：consistent 是「有解」。投影一定存在，所以正規方程式一定有解。
+    - (4) 嚴格說是 $A\hat{\mathbf x}$ 等於投影，不是 $\hat{\mathbf x}$；選項寫得比較鬆，但出題者要的答案是 (3)。
 
 </div>
 
 ### 6.5 一般的內積空間 {#u6-5}
 
-內積不一定是「對應相乘相加」。只要滿足三個條件就是內積：
+內積不一定是「對應相乘相加」。只要滿足下面三個條件，就可以叫內積，記作 $\langle\mathbf u,\mathbf v\rangle$：
 
 1. **對稱**：$\langle\mathbf u,\mathbf v\rangle=\langle\mathbf v,\mathbf u\rangle$。
 2. **線性**：$\langle a\mathbf u+b\mathbf w,\mathbf v\rangle=a\langle\mathbf u,\mathbf v\rangle+b\langle\mathbf w,\mathbf v\rangle$。
 3. **正定**：$\langle\mathbf v,\mathbf v\rangle\ge0$，而且等於 0 **只有** $\mathbf v=\mathbf 0$。
 
-函數的內積通常是 $\langle f,g\rangle=\int_a^bf(x)g(x)\,dx$。**判斷不是內積：舉一個違反的例子**，最常違反的是第 3 條。
+有了內積，就能照樣定義長度 $\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}$、垂直（$\langle\mathbf u,\mathbf v\rangle=0$）、投影和 Gram–Schmidt（6.3 的中正 111 Q5）。
 
-!!! example "中山乙組 100 Q3.1（10%）：$f(x)=x$、$g(x)=x^2$，在 $0\le x\le1$ 上求內積和各自的 norm"
-    $$\langle f,g\rangle=\int_0^1x^3\,dx=\frac14,\quad\|f\|=\sqrt{\int_0^1x^2\,dx}=\frac1{\sqrt3},\quad\|g\|=\sqrt{\int_0^1x^4\,dx}=\frac1{\sqrt5}$$
+**常見的兩種**
 
-!!! example "中正 115 Q6（10 分）：判斷是不是內積"
-    (1) $\langle(a,b),(c,d)\rangle=ac-bd$：$\langle(0,1),(0,1)\rangle=-1<0$，違反正定。**不是**。
+- **函數的內積**：$\langle f,g\rangle=\int_a^bf(x)g(x)\,dx$。在對稱區間 $[-a,a]$ 上，奇函數的積分是 0，所以奇函數和偶函數一定互相垂直。
+- **加權內積**：$\langle\mathbf u,\mathbf v\rangle=w_1u_1v_1+w_2u_2v_2$（權重 $w_i\gt0$）。權重不同，長度跟著變，「單位圓」的形狀也會變。
 
-    (2) $\langle A,B\rangle=\operatorname{tr}(A+B)$：$\langle2A,B\rangle=\operatorname{tr}(2A+B)\ne2\operatorname{tr}(A+B)$，不線性；而且 $\langle-I,-I\rangle=-4<0$。**不是**。
+**判斷是不是內積**
 
-    (3) $\langle f,g\rangle=\int_0^1f'g\,dx$：$f=1$ 時 $\langle1,1\rangle=\int_0^10\,dx=0$，但 $1$ 不是零多項式，違反正定（也不對稱）。**不是**。
+- 要說「是」：三個條件都要驗。
+- 要說「不是」：**舉一個違反的例子就夠了**。最常違反的是第 3 條，找一個非零的 $\mathbf v$ 讓 $\langle\mathbf v,\mathbf v\rangle\le0$。
 
-!!! example "中正 113 Q5（10 分）：用內積 $\mathbf u\cdot\mathbf v=\frac14u_1v_1+\frac1{16}u_2v_2$ 畫出 $\mathbb R^2$ 的單位圓"
-    單位圓 ＝ 長度 1 的向量：$\frac14x^2+\frac1{16}y^2=1$，也就是 $\dfrac{x^2}{4}+\dfrac{y^2}{16}=1$。
+!!! example "中山乙組 100 Q3.1（10%）"
+    <div class="en-q" markdown="1">
 
-    這是**橢圓**：和 $x$ 軸交在 $(\pm2,0)$、和 $y$ 軸交在 $(0,\pm4)$。換了內積，「圓」的形狀就變了。
+    3\. (25%)
+
+    3.1 (10%) Given $f(x)=x$, $g(x)=x^2$, find the *Inner Product* and *norms* of $f(x)$ and $g(x)$ on the interval $0\le x\le 1$.
+
+    <div class="dim" markdown="1">
+
+    3.2 (5%) Let $B=\begin{bmatrix}2&1&-1\\1&-3&1\\1&3&-3\end{bmatrix}$, find $B^{-1}$.
+
+    3.3 (5%) Find the rank of matrix $B$, *Rank*$(B)$, where $B=\begin{bmatrix}3&1&4&0\\1&0&1&-2\\2&1&3&2\end{bmatrix}$.
+
+    3.4 (5%) An $n\times n$ matrix $B$ is orthogonal if $B^{-1}= B^T$. Determine whether $B=\begin{bmatrix}\frac{\sqrt3}{2}&\frac{1}{-2}\\\frac12&\frac{\sqrt3}{2}\end{bmatrix}$ is orthogonal and find $B^{-1}$.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　3.1 求 $f(x)=x$、$g(x)=x^2$ 在 $[0,1]$ 上的內積，以及各自的 norm（長度）。題目沒寫內積的定義，函數就用 $\langle f,g\rangle=\int_0^1f(x)g(x)\,dx$。其他小題（淡色）：3.2 在 [2.2](#u2-2)，3.3 在 [1.1](#u1-1)，3.4 在 [7.1](#u7-1)。
+
+    **怎麼解**　內積：相乘再積分。norm：自己和自己的內積，再開根號。
+
+    **詳解**
+
+    - $\langle f,g\rangle=\int_0^1x\cdot x^2\,dx=\int_0^1x^3\,dx=\frac14$
+    - $\|f\|=\sqrt{\int_0^1x^2\,dx}=\sqrt{\frac13}=\frac1{\sqrt3}$
+    - $\|g\|=\sqrt{\int_0^1x^4\,dx}=\sqrt{\frac15}=\frac1{\sqrt5}$
+
+    **驗算**　Cauchy–Schwarz：$|\langle f,g\rangle|\le\|f\|\,\|g\|$。$\frac14=0.25$，$\frac1{\sqrt{15}}\approx0.258$，成立 ✓。
+
+!!! example "中正 115 Q6（10 分）"
+    <div class="en-q" markdown="1">
+
+    6 For each of the following, provide or disprove that it is an inner product on the given real vector space.
+
+    (1) (3 pt) $\langle{(a,b)},{(c,d)}\rangle=ac-bd$ in $\mathbb R^2$.
+
+    (2) (3 pt) $\langle A,B\rangle=\operatorname{tr}(A+B)$ on the vector space of $2\times2$ real matrices.
+
+    (3) (4 pt) $\langle f,g\rangle=\int_0^1f'g\,dx$ on the vector space of polynomials. Note that $f'$ is the first derivative of $f$.
+
+    </div>
+
+    **這題在問什麼**　三個「看起來像內積」的定義，判斷是不是真的內積。provide 是 prove 的筆誤：是內積就證明，不是就舉反例。
+
+    **怎麼解**　先猜「不是」，找違反正定（第 3 條）的例子；找不到再檢查對稱、線性。
+
+    **詳解**
+
+    - (1) **不是**：$\langle{(0,1)},{(0,1)}\rangle=0\cdot0-1\cdot1=-1\lt0$，違反正定。
+    - (2) **不是**：$\langle-I,-I\rangle=\operatorname{tr}(-2I)=-4\lt0$，違反正定。（也不線性：$\langle2A,B\rangle=\operatorname{tr}(2A+B)$，一般不等於 $2\operatorname{tr}(A+B)$。）
+    - (3) **不是**：$f=1$ 時 $f'=0$，$\langle1,1\rangle=\int_0^10\,dx=0$，但 1 不是零多項式，違反正定。（也不對稱：$\langle x,1\rangle=\int_0^11\,dx=1$，$\langle1,x\rangle=\int_0^10\,dx=0$。）
+
+    答案卷可以寫：(1) Not an inner product: $\langle{(0,1)},{(0,1)}\rangle=-1\lt0$ violates positivity. (2) Not an inner product: $\langle-I,-I\rangle=\operatorname{tr}(-2I)=-4\lt0$. (3) Not an inner product: $\langle1,1\rangle=\int_0^1 0\,dx=0$ but $1\ne0$.
+
+    **驗算**　反例要確認兩件事：用的不是零向量，算出來真的違反條件。${(0,1)}$、$-I$、常數多項式 1 都不是零 ✓；三個值 $-1$、$-4$、0 都違反「非零向量和自己的內積要大於 0」✓。
+
+!!! example "中正 113 Q5（10 分）"
+    <div class="en-q" markdown="1">
+
+    5\. (10 points) Sketch the unit circle in $\mathbb R^2$ using the following inner product.
+
+    $$\mathbf u\cdot\mathbf v=\frac14u_1v_1+\frac1{16}u_2v_2$$
+
+    </div>
+
+    **這題在問什麼**　「單位圓」是所有長度 1 的向量。但長度要用題目給的內積量，不是平常的 $\sqrt{x^2+y^2}$。畫出這些點組成的圖形。
+
+    **怎麼解**　設 $\mathbf u={(x,y)}$。長度 1 就是 $\mathbf u\cdot\mathbf u=1$，代進內積的定義得到一條方程式，看它是什麼圖形。
+
+    **詳解**　$\mathbf u\cdot\mathbf u=\frac14x^2+\frac1{16}y^2=1$，也就是
+
+    $$\frac{x^2}{4}+\frac{y^2}{16}=1$$
+
+    這是**橢圓**：和 $x$ 軸交在 ${(\pm2,0)}$，和 $y$ 軸交在 ${(0,\pm4)}$，圖在下面。換了內積，「圓」的形狀就變了。
+
+    答案卷可以寫：The unit circle is $\{(x,y):\frac{x^2}{4}+\frac{y^2}{16}=1\}$, an ellipse with $x$-intercepts $\pm2$ and $y$-intercepts $\pm4$. 再附上圖。
+
+    **驗算**　${(2,0)}$：$\frac14\cdot4+0=1$ ✓；${(0,4)}$：$0+\frac1{16}\cdot16=1$ ✓。
+
+中正 113 Q5 要畫的圖：
+
+<figure class="fig">
+<svg viewBox="0 0 300 240" style="max-width:340px" role="img" aria-label="在新的內積下長度為 1 的點組成橢圓，和 x 軸交在正負 2、和 y 軸交在正負 4。虛線是平常的單位圓。">
+<path class="ax" d="M20,118 H280 M150,232 V8"/>
+<circle class="dash" cx="150" cy="118" r="24"/>
+<ellipse class="la" cx="150" cy="118" rx="48" ry="96"/>
+<circle class="dot" cx="198" cy="118" r="3"/>
+<circle class="dot" cx="102" cy="118" r="3"/>
+<circle class="dot" cx="150" cy="22" r="3"/>
+<circle class="dot" cx="150" cy="214" r="3"/>
+<text x="207" y="138" text-anchor="middle">2</text>
+<text x="91" y="138" text-anchor="middle">−2</text>
+<text x="157" y="14">4</text>
+<text x="157" y="232">−4</text>
+<text x="284" y="112" text-anchor="end" class="sm">x</text>
+<text x="142" y="16" class="sm" text-anchor="end">y</text>
+<text x="205" y="70" class="ta">長度 1</text>
+</svg>
+<figcaption>用題目的內積量長度，長度 1 的點組成 x²/4 + y²/16 = 1 的橢圓（紅色），和 x 軸交在 ±2、和 y 軸交在 ±4。虛線是平常的單位圓。</figcaption>
+</figure>
 
 <div class="mcq" data-ans="4" markdown="1">
 
-**C-2.**（中正 112 Q1(i)）$\langle f,g\rangle=\int_{-1}^1f(x)g(x)\,dx$，哪一對正交？
+**C-2.**（中正 112 Q1(i)，2 分）單選題：選出**正確**的敘述（correct）。
 
-1. $1$ 和 $e^x$
-2. $1$ 和 $x^2$
-3. $e^x$ 和 $e^{-x}$
-4. $x$ 和 $x^2$
+<div class="en-q" markdown="1">
+
+1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+(i) Let $V$ be the real vector space of continuous function over $[-1,1]$ with the inner product $\lt f,g\gt=\int_{-1}^{1}f(x)g(x)dx$. Which one of the following statements is correct?
+
+</div>
+
+1. $1,e^x$ is orthogonal.
+2. $1,x^2$ is orthogonal.
+3. $e^x,e^{-x}$ is orthogonal.
+4. $x,x^2$ is orthogonal.
 
 ??? quiz "看解析"
-    **D**。$\int_{-1}^1x^3\,dx=0$（奇函數在對稱區間積分為 0）。其他：$e-e^{-1}$、$\frac23$、$\int_{-1}^11\,dx=2$，都不是 0。
+    **D**（原題的 (4)）。$\langle x,x^2\rangle=\int_{-1}^1x^3\,dx=0$（奇函數在對稱區間的積分是 0）。其他三個都不是 0：
+
+    - $\int_{-1}^1e^x\,dx=e-e^{-1}$
+    - $\int_{-1}^1x^2\,dx=\frac23$
+    - $\int_{-1}^1e^xe^{-x}\,dx=\int_{-1}^11\,dx=2$
 
 </div>
 
@@ -4130,7 +4678,7 @@ $$A^TA\,\hat{\mathbf x}=A^T\mathbf b\qquad(\text{正規方程式})$$
 4. 不一定
 
 ??? quiz "看解析"
-    **B**。$\dim W+\dim W^\perp=5$。
+    **B**。$\dim W+\dim W^\perp=5$，所以是 $5-2=3$。
 
 </div>
 
@@ -4144,7 +4692,7 @@ $$A^TA\,\hat{\mathbf x}=A^T\mathbf b\qquad(\text{正規方程式})$$
 4. 投影 $\operatorname{proj}_{\mathbf a}\mathbf u$ 和 $\mathbf u$ 長度一樣
 
 ??? quiz "看解析"
-    **A**。和 $\mathbf q_i$ 內積就能證明每個係數是 0。(B) 可能含零向量（中山 108 Q3(C) 就考這個）；(C) 差一個負號；(D) 投影通常比較短。
+    **A**。設 $c_1\mathbf q_1+\cdots+c_k\mathbf q_k=\mathbf 0$，兩邊和 $\mathbf q_i$ 做內積，其他項都垂直消失，剩 $c_i\|\mathbf q_i\|^2=0$；$\mathbf q_i$ 不是零向量，所以 $c_i=0$。(B) 可能含零向量（中山 108 Q3(C) 就考這個）；(C) 差一個負號；(D) 投影通常比較短。
 
 </div>
 
