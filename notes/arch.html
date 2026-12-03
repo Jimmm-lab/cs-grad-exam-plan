@@ -142,6 +142,21 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 .fig .ah { fill: var(--muted); }
 .fig .arw-a { fill: none; stroke: var(--accent); stroke-width: 2.2; }
 .fig .ah-a { fill: var(--accent); }
+.fig .arw-b { fill: none; stroke: var(--ex); stroke-width: 2.2; }
+.fig .ah-b { fill: var(--ex); }
+.fig .arw-c { fill: none; stroke: var(--ok); stroke-width: 2.2; }
+.fig .ah-c { fill: var(--ok); }
+.fig .ax { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.fig .la { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.fig .lb { fill: none; stroke: var(--ex); stroke-width: 2.2; }
+.fig .lc { fill: none; stroke: var(--ok); stroke-width: 2.2; }
+.fig .dot { fill: var(--ink); }
+/* 考古題英文原題：<div class="en-q" markdown="1">；別處才解的小題包在 <div class="dim" markdown="1"> */
+.en-q { margin: 10px 0 12px; padding: 10px 14px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-family: "Times New Roman", Times, "Noto Serif", serif; line-height: 1.65; }
+.en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
+.en-q p { margin: 4px 0; }
+.en-q .dim { opacity: .5; }
+@media (max-width: 480px) { .en-q { padding: 8px 9px 6px; } }
 .ink { margin: 12px 0 0; }
 .ink + details.quiz { margin-top: 8px; }
 .ink-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ex); font: 500 14px/1 var(--font-body); cursor: pointer; }
@@ -534,7 +549,7 @@ window.MathJax = {
 <body data-slug="arch" data-split="1">
 <header class="top"><div class="wrap top-row">
   <a class="home" href="../index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>備考計畫</a>
-  <nav class="notes" aria-label="教材"><a href="method.html">學習方法</a><a href="discrete.html">離散數學</a><a href="la.html">線性代數</a><a href="os.html">作業系統</a><a href="ds.html">資料結構</a><a href="arch.html" aria-current="page">計結（選讀）</a></nav>
+  <nav class="notes" aria-label="教材"><a href="method.html">學習方法</a><a href="discrete.html">離散數學</a><a href="la.html">線性代數</a><a href="os.html">作業系統</a><a href="ds.html">資料結構</a><a href="arch.html" aria-current="page">計算機結構</a></nav>
 </div></header>
 <div class="wrap layout">
   <aside class="toc">
@@ -568,8 +583,8 @@ window.MathJax = {
 <section class="unit" data-unit="u0">
 <h1 id="_1">計算機結構：從中山考古題學</h1>
 <div class="admonition trap">
-<p class="admonition-title">116 年起甲組不考這科：選讀</p>
-<p>116 學年度的簡章把甲組筆試改成兩節：「作業系統與資料結構」和「離散數學與線性代數」，<strong>計算機結構不考了</strong>。這份教材留著當選讀：</p>
+<p class="admonition-title">116 年起甲組不考這科</p>
+<p>116 學年度的簡章把甲組筆試改成兩節：「作業系統與資料結構」和「離散數學與線性代數」，<strong>計算機結構不考了</strong>。這份教材留著：</p>
 <ul>
 <li>OS 的 cache、分頁、TLB 跟這裡的<a href="#u2">單元 2</a>、<a href="#u3">單元 3</a> 重疊，讀 <a href="os.html#u4">OS 單元 4</a> 卡住時可以回來翻。</li>
 <li>以前在行程表打過勾的計結進度照舊保留。</li>

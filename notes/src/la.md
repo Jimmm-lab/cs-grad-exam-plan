@@ -48,11 +48,97 @@
 !!! key "一句話重點"
     解方程組只有一個方法：**列運算化簡到「階梯形」，再從最下面往上讀答案**。會不會有解、有幾個解，看化簡後的形狀就知道。
 
+#### 考卷上的英文：先看懂題目在問什麼
+
+考卷是英文的。題目看不懂，會算也拿不到分。先認得這些字（右欄是考古題的原句）：
+
+| 英文 | 意思 | 考卷上的句子 |
+|---|---|---|
+| system of linear equations | 線性方程組 | find all solutions to the following system of linear equations（中山 114） |
+| unknowns | 未知數 | a system of linear equations in five unknowns（中山 110） |
+| augmented matrix | 增廣矩陣：係數和常數排在一起 | The following matrix describes a system of linear equations（中山 110） |
+| Gaussian elimination | 高斯消去法：化到階梯形，再往上代 | Using Gaussian elimination, find all solutions（中山 114） |
+| Gauss–Jordan elimination | 高斯–喬登消去法：一路化到 RREF | by using Gauss-Jordon elimination（中山 102，原題把 Jordan 拼錯了） |
+| (reduced) row echelon form | （簡化）列階梯形 | its reduced row echelon form（中正 110） |
+| general solution | 通解：把所有的解用參數寫出來 | What is the general solution to this system?（中山 110） |
+| homogeneous | 齊次：等號右邊全是 0 | Consider the homogeneous linear system Ax = 0（中正 112） |
+| trivial solution | 零解：未知數全部是 0 | Ax = 0 has only the trivial solution（中山 109） |
+| consistent | 有解（inconsistent 是無解） | the equation Ax = b is consistent for every b（中山 109） |
+| LU-factorization | LU 分解 | Find the LU-factorization of the matrix A（中山 101） |
+| Cramer's rule | Cramer 法則 | only by Cramer's law（中山 104，原題寫成 law） |
+
+題目的**動詞**決定你要交出什麼：
+
+| 動詞 | 要你做的事 |
+|---|---|
+| Find / Compute / Solve | 算出答案，過程要寫 |
+| find **all** solutions | 全部的解：無解寫「無解」，無限多解寫通解 |
+| Show that / Prove | 證明 |
+| Determine whether | 判斷是或不是，再說理由 |
+| Prove or disprove | 對的就證明，錯的就舉一個反例 |
+| Justify your answer / Explain | 一定要寫理由，只寫答案會被扣分 |
+| Please show step-by-step operations | 每一步列運算都要寫出來，否則不給分 |
+
 ### 1.0 觀念課：方程組其實在問「線交在哪裡」 {#u1-0}
 
-#### 兩個未知數：兩條直線
+#### 同一個方程組，兩種看法
 
-一條方程式 $x+y=3$ 在平面上是一條直線。兩條方程式的「解」就是兩條線的交點。兩條直線只有三種情況：
+MIT 線代課（Strang 教授的 18.06）第一堂就用這個例子：
+
+$$\begin{cases}2x-y=0\\-x+2y=3\end{cases}$$
+
+**看法一：一列一列看（row picture）**。每一條方程式（矩陣的一列）是平面上的一條直線。解就是**兩條線的交點**。畫出來，兩條線交在 $(1,2)$。
+
+**看法二：一欄一欄看（column picture）**。把 $x$ 的係數排成一個向量、$y$ 的係數排成另一個向量：
+
+$$x\begin{bmatrix}2\\-1\end{bmatrix}+y\begin{bmatrix}-1\\2\end{bmatrix}=\begin{bmatrix}0\\3\end{bmatrix}$$
+
+問題變成：**第 1 欄要取幾倍、第 2 欄要取幾倍，加起來才會剛好等於右邊的向量？** 答案是 1 倍和 2 倍：$1\cdot(2,-1)+2\cdot(-1,2)=(0,3)$。所以 $x=1$、$y=2$，跟看法一的答案一樣。
+
+<figure class="fig">
+<svg viewBox="0 0 270 262" style="max-width:330px" role="img" aria-label="列的圖：直線 2x−y=0 和直線 −x+2y=3 交在點 (1,2)。">
+<path class="ax" d="M8,200 H262 M60,256 V6"/>
+<path class="ax" d="M100,196 v8 M140,196 v8 M180,196 v8 M220,196 v8 M56,160 h8 M56,120 h8 M56,80 h8 M56,40 h8"/>
+<text class="sm" x="100" y="218" text-anchor="middle">1</text>
+<text class="sm" x="140" y="218" text-anchor="middle">2</text>
+<text class="sm" x="180" y="218" text-anchor="middle">3</text>
+<text class="sm" x="220" y="218" text-anchor="middle">4</text>
+<text class="sm" x="48" y="164" text-anchor="end">1</text>
+<text class="sm" x="48" y="124" text-anchor="end">2</text>
+<text class="sm" x="48" y="84" text-anchor="end">3</text>
+<text class="sm" x="48" y="44" text-anchor="end">4</text>
+<path class="lb" d="M40,240 L156,8"/>
+<path class="lc" d="M12,164 L252,44"/>
+<circle cx="100" cy="120" r="6" class="dot"/>
+<text x="110" y="146">(1, 2)</text>
+<text x="152" y="30" class="tb">2x − y = 0</text>
+<text x="262" y="112" class="tc" text-anchor="end">−x + 2y = 3</text>
+</svg>
+<svg viewBox="0 0 270 262" style="max-width:330px;margin-top:10px" role="img" aria-label="欄的圖：從原點先走 1 倍的第 1 欄 (2,−1)，再走 2 倍的第 2 欄 (−1,2)，剛好走到右邊的向量 (0,3)。">
+<path class="ax" d="M8,200 H262 M120,256 V6"/>
+<path class="dash" d="M120,200 L83.6,127.2"/>
+<path class="ah" d="M80,120 L88.9,126.7 L80,131.2 Z"/>
+<path class="arw-b" d="M120,200 L192.8,236.4"/>
+<path class="ah-b" d="M200,240 L188.8,240 L193.3,231.1 Z"/>
+<path class="arw-b" d="M200,240 L123.6,87.2"/>
+<path class="ah-b" d="M120,80 L128.9,86.7 L120,91.2 Z"/>
+<path class="arw-a" d="M120,200 L120,88"/>
+<path class="ah-a" d="M120,80 L125,90 L115,90 Z"/>
+<text x="146" y="257" class="tb" text-anchor="middle">1 × (2, −1)</text>
+<text x="168" y="164" class="tb">2 × (−1, 2)</text>
+<text x="128" y="66" class="ta">(0, 3)</text>
+<text x="74" y="110" class="sm" text-anchor="end">第 2 欄</text>
+<text x="112" y="216" class="sm" text-anchor="end">原點</text>
+</svg>
+<figcaption>上：列的圖，兩條直線交在 (1, 2)。下：欄的圖，1 倍的第 1 欄（藍）接上 2 倍的第 2 欄（藍），剛好走到右邊的 (0, 3)（紅）。兩種看法得到同一個答案。</figcaption>
+</figure>
+
+兩種看法以後都會用到：
+
+- **列的圖**用來想「有沒有解、有幾個解」（線會不會交、交在哪）。
+- **欄的圖**是單元 3 的主角：$A\mathbf x=\mathbf b$ 有解，等於「$\mathbf b$ 能用 $A$ 的各欄組出來」。
+
+#### 兩條直線只有三種情況
 
 | 情況 | 例子 | 解 |
 |---|---|---|
@@ -60,148 +146,317 @@
 | 平行不相交 | ${x+y=3}$<br>${x+y=5}$ | **無解**（一個數不可能同時加起來是 3 又是 5） |
 | 重合 | ${x+y=3}$<br>${2x+2y=6}$ | **無限多解**（第二條其實就是第一條） |
 
-所以**解的個數只可能是 0、1 或無限多**，不可能剛好 2 個。三個未知數時，每條方程式是一個平面，道理一樣。
+所以**解的個數只可能是 0、1 或無限多**，不可能剛好 2 個。三個未知數時，每條方程式是空間中的一個平面，道理一樣：三個平面可能交在一點、交在一條線（無限多解），或沒有共同的點（無解）。
 
 #### 增廣矩陣：只寫係數
 
-方程組
+解方程組時，$x_1$、$x_2$ 這些符號一直抄很浪費時間。方程組
 
 $$\begin{cases}x_1-x_2+x_3=4\\3x_1+2x_2+x_3=2\\4x_1+2x_2+2x_3=8\end{cases}$$
 
-只把係數和等號右邊抄下來，寫成**增廣矩陣**：
+只把係數和等號右邊的數抄下來，寫成**增廣矩陣**（augmented matrix）：
 
 $$\left[\begin{array}{ccc|c}1&-1&1&4\\3&2&1&2\\4&2&2&8\end{array}\right]$$
 
-每一列是一條方程式，直線 $|$ 左邊是係數 $A$，右邊是 $b$。
+- 每一**列**（橫的）是一條方程式。
+- 每一**欄**（直的）是一個未知數的係數：第 1 欄是 $x_1$、第 2 欄是 $x_2$、第 3 欄是 $x_3$。
+- 直線 $|$ 右邊是等號右邊的常數。有的考卷不畫直線（例如中山 110 Q1），要自己看出最後一欄是常數。
 
 #### 三種列運算不會改變解
 
-1. **交換兩列**（兩條方程式換順序寫）。
-2. **某一列乘上不是 0 的數**（方程式兩邊同乘）。
-3. **把某一列的倍數加到另一列**（兩條方程式相加減，消掉一個未知數）。
+| 列運算 | 英文 | 寫法 | 對應到方程式 |
+|---|---|---|---|
+| 交換兩列 | row swap（interchange） | ${R_1\leftrightarrow R_2}$ | 兩條方程式換順序寫 |
+| 某一列乘上不是 0 的數 | scaling | ${R_2\div5}$、${-R_3}$ | 方程式兩邊同乘一個數 |
+| 把某一列的倍數加到另一列 | row replacement | ${R_2-3R_1}$ | 兩條方程式相減，消掉一個未知數 |
 
-這三種動作都可以「反過來做」回到原來的樣子，所以化簡前後的解完全一樣。**不能乘 0**：乘 0 會把一條方程式整個丟掉，解會變多。
+**為什麼解不會變？** 每一種動作都可以「反過來做」回到原來的樣子：換回來、除回來、加回來。所以化簡前的解一定滿足化簡後的方程式，反過來也一樣，兩邊的解完全相同。
+
+**不能乘 0**：乘 0 會把一條方程式變成 $0=0$，等於丟掉一個條件，解會變多，而且沒辦法復原。
+
+$R_2-3R_1$ 的意思是「**新的第 2 列 ＝ 舊的第 2 列 − 3 × 第 1 列**」，第 1 列不動。
 
 #### 化簡的目標：階梯形
 
-把上面的例子化簡（$R_2$ 表示第 2 列）：
+用列運算，把左下角的數一個一個消成 0。上面的例子：
 
-$$\left[\begin{array}{ccc|c}1&-1&1&4\\3&2&1&2\\4&2&2&8\end{array}\right]\xrightarrow[R_3-4R_1]{R_2-3R_1}\left[\begin{array}{ccc|c}1&-1&1&4\\0&5&-2&-10\\0&6&-2&-8\end{array}\right]\xrightarrow{5R_3-6R_2}\left[\begin{array}{ccc|c}1&-1&1&4\\0&5&-2&-10\\0&0&2&20\end{array}\right]$$
+**第 1 步**：用第 1 列的 1，把它下面的 3 和 4 消成 0。
 
-最後一列是 $2x_3=20$，所以 $x_3=10$；往上代：$5x_2-20=-10$，$x_2=2$；再往上：$x_1-2+10=4$，$x_1=-4$。
+$$\left[\begin{array}{ccc|c}1&-1&1&4\\3&2&1&2\\4&2&2&8\end{array}\right]\xrightarrow[R_3-4R_1]{R_2-3R_1}\left[\begin{array}{ccc|c}1&-1&1&4\\0&5&-2&-10\\0&6&-2&-8\end{array}\right]$$
 
-**驗算**：$3(-4)+2(2)+10=2$ ✓，$4(-4)+2(2)+2(10)=8$ ✓。這題是中山乙組 102 Q3(b)。
+（$R_2-3R_1$：$(3,2,1,2)-3(1,-1,1,4)=(0,5,-2,-10)$。每一個數都要算，**包含直線右邊的數**。）
+
+**第 2 步**：第 2 欄要消掉第 3 列的 6。直接用 5 去消會出現分數；觀察到 $6-5=1$，先做 $R_3-R_2$ 得到 $(0,1,0,2)$，再把它換到第 2 列：
+
+$$\xrightarrow{R_3-R_2}\left[\begin{array}{ccc|c}1&-1&1&4\\0&5&-2&-10\\0&1&0&2\end{array}\right]\xrightarrow{R_2\leftrightarrow R_3}\left[\begin{array}{ccc|c}1&-1&1&4\\0&1&0&2\\0&5&-2&-10\end{array}\right]\xrightarrow{R_3-5R_2}\left[\begin{array}{ccc|c}1&-1&1&4\\0&1&0&2\\0&0&-2&-20\end{array}\right]$$
+
+**第 3 步：從最下面往上代（back substitution）**。最後一列是 $-2x_3=-20$，所以 $x_3=10$；第 2 列是 $x_2=2$；第 1 列 $x_1-2+10=4$，$x_1=-4$。
+
+**驗算**（代回原本的三條方程式）：$-4-2+10=4$ ✓，$3(-4)+2(2)+10=2$ ✓，$4(-4)+2(2)+2(10)=8$ ✓。
+
+這組方程式就是中山乙組 102 Q3(b)。題目指定用 Gauss–Jordan 消去法，要一路化到 RREF，完整原題和寫法在 [1.1](#u1-1)。
 
 !!! key "名詞"
-    - **pivot（樞紐）**：每一列從左邊數來第一個不是 0 的數。上面化簡完的 pivot 是 1、5、2。
-    - **階梯形（REF）**：每一列的 pivot 都在上一列 pivot 的右邊，pivot 下面全是 0。
-    - **簡化階梯形（RREF）**：再多做兩件事：pivot 都化成 1、pivot 的**上面**也清成 0。做到 RREF 就能直接讀出答案，不用往上代。
-    - **rank（秩）**：化簡後不是全 0 的列有幾列，也就是 pivot 有幾個。
+    - **pivot（樞紐）**：每一列從左邊數來第一個不是 0 的數。上面化簡完的 pivot 是 1、1、$-2$。
+    - **階梯形（REF，row echelon form）**：每一列的 pivot 都在上一列 pivot 的**右邊**，pivot 下面全是 0，全是 0 的列放最下面。
+    - **簡化階梯形（RREF，reduced row echelon form）**：再多做兩件事：pivot 都化成 1、pivot 的**上面**也清成 0。做到 RREF 就能直接讀出答案，不用往上代。
+    - **rank（秩）**：化成階梯形以後，不是全 0 的列有幾列，也就是 pivot 有幾個。
 
-#### 自由變數：有 pivot 的才被決定
+階梯形長得像樓梯。下面 ■ 是 pivot（不是 0 的數），$*$ 是什麼數都可以：
+
+$$\text{REF：}\begin{bmatrix}\blacksquare&*&*&*&*\\0&\blacksquare&*&*&*\\0&0&0&\blacksquare&*\\0&0&0&0&0\end{bmatrix}$$
+
+$$\text{RREF：}\begin{bmatrix}1&0&*&0&*\\0&1&*&0&*\\0&0&0&1&*\\0&0&0&0&0\end{bmatrix}$$
+
+RREF 裡，每個 pivot 是 1，而且 **pivot 所在的那一欄，除了 pivot 自己，其他全是 0**。一個矩陣的階梯形有很多種，但 **RREF 只有一種**：不管你用什麼順序化簡，最後的 RREF 都一樣，所以可以拿來對答案。
+
+#### 自由變數：沒有 pivot 的欄可以隨便填
 
 $$\left[\begin{array}{ccc|c}1&2&0&3\\0&0&1&4\end{array}\right]$$
 
-第 1 欄（$x_1$）和第 3 欄（$x_3$）有 pivot，第 2 欄（$x_2$）沒有。沒有 pivot 的變數**沒有被任何條件綁住，可以隨便填**，叫做自由變數。令 $x_2=t$：
+第 1 欄（$x_1$）和第 3 欄（$x_3$）有 pivot，第 2 欄（$x_2$）沒有。
 
-$$x_1=3-2t,\quad x_2=t,\quad x_3=4\qquad(t\text{ 是任意實數})$$
+- 有 pivot 的變數叫 **pivot 變數**（basic variable），它的值由方程式決定。
+- 沒有 pivot 的變數叫**自由變數**（free variable），沒有任何條件綁住它，**可以隨便填一個數**。
 
-寫成向量：
+令 $x_2=t$（$t$ 是任意實數），兩條方程式是 $x_1+2t=3$、$x_3=4$：
+
+$$x_1=3-2t,\quad x_2=t,\quad x_3=4$$
+
+寫成向量（這叫**參數式**，parametric form）：
 
 $$\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}3\\0\\4\end{bmatrix}+t\begin{bmatrix}-2\\1\\0\end{bmatrix}$$
 
-**通解 ＝ 一個特解 ＋ 齊次解**：$(3,0,4)$ 是一個解；$t(-2,1,0)$ 代進「右邊全是 0」的方程組（齊次方程組）會得到 0，加多少倍都不會破壞等式。
+$t=0$ 得到 $(3,0,4)$，$t=1$ 得到 $(1,1,4)$，$t=-5$ 得到 $(13,-5,4)$……每一個 $t$ 都是一個解，所以有無限多解。
+
+#### 通解 ＝ 特解 ＋ 齊次解
+
+上面的答案拆成兩塊來看：
+
+- $(3,0,4)$ 是**一個特定的解**（特解，particular solution）：代進原方程式成立。
+- $t(-2,1,0)$ 代進「右邊全改成 0」的方程組（**齊次方程組** $A\mathbf x=\mathbf 0$）會得到 0：$-2t+2t=0$、$0=0$。
+
+把一個「代進去得到 0」的東西加到一個解上，等號還是成立。所以：
+
+$$\text{所有的解}=\text{一個特解}+\text{齊次方程組的所有解}$$
+
+畫成圖：齊次方程組的解是**通過原點**的直線（或平面），原方程組的解是把它**平移**到特解那裡的平行線。
+
+<figure class="fig">
+<svg viewBox="0 0 300 220" style="max-width:360px" role="img" aria-label="直線 x+2y=0 通過原點；直線 x+2y=3 跟它平行，通過點 p=(3,0)。從 p 沿著方向 (−2,1) 走，都還在 x+2y=3 上。">
+<path class="ax" d="M8,140 H292 M80,214 V8"/>
+<path class="lb" d="M8,104 L200,200"/>
+<path class="la" d="M8,44 L290,185"/>
+<path class="arw-a" d="M80,140 L192,140"/>
+<path class="ah-a" d="M200,140 L190,135 L190,145 Z"/>
+<path class="arw-b" d="M200,140 L127.2,103.6"/>
+<path class="ah-b" d="M120,100 L131.2,100 L126.7,108.9 Z"/>
+<circle cx="200" cy="140" r="5" class="dot"/>
+<text x="14" y="32" class="ta">x + 2y = 3（所有的解）</text>
+<text x="196" y="214" class="tb" text-anchor="end">x + 2y = 0（齊次）</text>
+<text x="206" y="130">p = (3, 0)</text>
+<text x="146" y="96" class="tb" text-anchor="middle">t(−2, 1)</text>
+<text x="72" y="156" class="sm" text-anchor="end">原點</text>
+</svg>
+<figcaption>方程式 x + 2y = 3 的通解是 (3, 0) + t(−2, 1)。藍線是齊次方程式 x + 2y = 0 的解（通過原點），紅線是把藍線平移到特解 p = (3, 0) 得到的平行線。</figcaption>
+</figure>
 
 !!! trap "常卡住的地方"
-    - **算錯一步就全錯**：每做一次列運算，把新的一列寫清楚，不要在腦中一次做兩步。最後一定要把答案代回原方程式驗算。
-    - **避免分數**：上面用 $5R_3-6R_2$ 而不是 $R_3-\frac65R_2$，結果一樣但沒有分數。
+    - **算錯一步就全錯**：每做一次列運算，把新的一列完整寫下來，不要在腦中一次做兩步。最後一定要把答案代回**原本的**方程式驗算。
+    - **直線右邊的數也要算**：$R_2-3R_1$ 是整列相減，常數那一格最常忘記。
+    - **避免分數**：pivot 不是 1 的時候，先找找看有沒有別的列可以交換，或像上面 $R_3-R_2$ 那樣先湊出 1。真的要除的時候，留到最後再除。
     - **自由變數選哪一個**：選**沒有 pivot** 的那一欄。不要隨便挑一個有 pivot 的變數當參數。
 
 !!! read "還不懂？看別人怎麼講"
+    - **MIT 線代課（英文，有字幕）**：Strang 教授〈[Lecture 1: The Geometry of Linear Equations](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/index.html)〉，就是上面「列的圖、欄的圖」的出處。
+    - **互動教科書（英文）**：Georgia Tech 的〈[Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/)〉第 1 章 Row Reduction、Parametric Form 兩節，有可以拖拉的圖，把解集合畫出來。
     - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉（官方雙語字幕）第 1–3 集，用動畫看向量和矩陣在做什麼。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
     - **中文筆記（資工所考生整理）**：[矩陣與線性方程組](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter01/)：定義和定理整理，讀完觀念課後對照。
 
 #### 換你試試（答案就在下面，先遮住）
 
-**T-1.** 解 $x+2y=5$、$3x-y=1$，並說明幾何意義。
+**T-1.** 解 $x+2y=5$、$3x-y=1$，並說明幾何意義（用列的圖）。
 
 ??? quiz "看答案"
-    $R_2-3R_1$：$-7y=-14$，$y=2$，$x=1$。兩條直線交在一點 $(1,2)$。驗算：$3(1)-2=1$ ✓。
+    $R_2-3R_1$：$(3,-1,1)-3(1,2,5)=(0,-7,-14)$，也就是 $-7y=-14$，$y=2$；代回第一式 $x+4=5$，$x=1$。
+
+    幾何意義：兩條直線交在一點 $(1,2)$。驗算：$1+4=5$ ✓，$3-2=1$ ✓。
 
 **T-2.** 化簡後得到 $\left[\begin{array}{cc|c}1&3&2\\0&0&5\end{array}\right]$，原方程組有幾個解？
 
 ??? quiz "看答案"
-    **無解**。第二列是 $0x+0y=5$，也就是 $0=5$，不可能成立。只要化簡後出現「左邊全 0、右邊不是 0」的列，就無解。
+    **無解**。第二列是 $0x+0y=5$，也就是 $0=5$，不可能成立。只要化簡後出現「左邊全 0、右邊不是 0」的列，就無解（inconsistent）。
+
+    用列的圖想：原本兩條方程式是兩條**平行**的直線，永遠不會相交。
 
 **T-3.** 化簡後得到 $\left[\begin{array}{cccc|c}1&0&2&-1&3\\0&1&-1&4&0\end{array}\right]$，寫出通解。
 
 ??? quiz "看答案"
-    pivot 在第 1、2 欄，$x_3=s$、$x_4=t$ 是自由變數：$x_1=3-2s+t$，$x_2=s-4t$。
+    pivot 在第 1、2 欄，所以 $x_3$、$x_4$ 是自由變數，令 $x_3=s$、$x_4=t$。
+
+    第 1 列：$x_1+2s-t=3$，$x_1=3-2s+t$。第 2 列：$x_2-s+4t=0$，$x_2=s-4t$。
 
     $$\mathbf x=\begin{bmatrix}3\\0\\0\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\1\\0\end{bmatrix}+t\begin{bmatrix}1\\-4\\0\\1\end{bmatrix}$$
 
+    檢查：$s$ 那個向量的第 3 個分量是 1、$t$ 那個向量的第 4 個分量是 1，自由變數自己的位置一定是「1 和 0」。
+
 ### 1.1 做法：化簡到 RREF、判斷解的個數 {#u1-1}
 
-**步驟模板**
+**步驟模板（Gauss–Jordan 消去法）**
 
-1. 寫成增廣矩陣 $[A\mid b]$。
-2. 第一欄找一個不是 0 的數當 pivot（最好是 1，必要時交換列），把它**下面**全部消成 0。
-3. 往右下移一格，對剩下的部分重複第 2 步，直到變成階梯形。
-4. 要 RREF 的話：從最下面的 pivot 開始，往上把每個 pivot **上面**消成 0，再把 pivot 除成 1。
-5. 讀答案（下表），**代回原式驗算**。
+1. 寫成增廣矩陣 $[A\mid\mathbf b]$。
+2. 第 1 欄找一個不是 0 的數當 pivot（最好是 1，必要時交換列），把它**下面**全部消成 0。
+3. 蓋住第 1 列，往右下移一格，對剩下的部分重複第 2 步，直到變成階梯形（**到這裡是高斯消去法**，接著可以往上代）。
+4. 要 RREF 的話（**Gauss–Jordan**）：從最下面的 pivot 開始，把每個 pivot **上面**消成 0，再把 pivot 除成 1。
+5. 判斷解的個數（下表），有解就寫答案，**代回原式驗算**。
 
 | 化簡後看到的 | 結論 | 用 rank 說 |
 |---|---|---|
-| 有一列是 ${[0\ \cdots\ 0\mid c]}$，${c\ne0}$ | **無解** | $\operatorname{rank}A<\operatorname{rank}[A\mid b]$ |
-| 沒有上面那種列，每個變數都有 pivot | **唯一解** | $\operatorname{rank}A=\operatorname{rank}[A\mid b]=n$（變數個數） |
-| 沒有上面那種列，有自由變數 | **無限多解**，自由變數有 ${n-\operatorname{rank}A}$ 個 | $\operatorname{rank}A=\operatorname{rank}[A\mid b]<n$ |
+| 有一列是 ${[0\ \cdots\ 0\mid c]}$，${c\ne0}$ | **無解** | ${\operatorname{rank}A<\operatorname{rank}[A\mid b]}$ |
+| 沒有上面那種列，每個變數都有 pivot | **唯一解** | ${\operatorname{rank}A=\operatorname{rank}[A\mid b]=n}$（變數個數） |
+| 沒有上面那種列，有自由變數 | **無限多解**，自由變數有 ${n-\operatorname{rank}A}$ 個 | ${\operatorname{rank}A=\operatorname{rank}[A\mid b]<n}$ |
+
+**從 RREF 寫通解的四個動作**（Interactive Linear Algebra 的寫法）：
+
+1. 把 RREF 的每一列寫回方程式（全 0 的列丟掉）。
+2. 每條方程式只留 pivot 變數在左邊，**自由變數移到右邊**。
+3. 自由變數各給一個參數，並補上「$x_2=x_2$」這種自己等於自己的式子。
+4. 排成「常數向量 ＋ 參數 × 向量」，就是通解。
 
 !!! key "兩個不用算就知道的結論"
-    - **齊次方程組** $A\mathbf x=\mathbf 0$ 一定有解（全部填 0）。所以它只有兩種情況：只有 $\mathbf 0$（唯一解），或無限多解。
-    - **未知數比方程式多**的齊次方程組（例如 3 條方程式、5 個未知數）一定有無限多解：pivot 最多 3 個，至少剩 2 個自由變數。
+    - **齊次方程組** $A\mathbf x=\mathbf 0$ 一定有解（全部填 0，叫零解）。所以它只有兩種情況：只有零解（唯一解），或無限多解。
+    - **未知數比方程式多**的齊次方程組（例如 3 條方程式、5 個未知數）一定有無限多解：pivot 最多 3 個（一列最多一個），5 個變數至少剩 2 個自由變數。
 
-!!! example "中山乙組 110 Q1（15%）：增廣矩陣如下，五個未知數 $v,w,x,y,z$，求通解"
+!!! example "中山乙組 110 Q1（15%）"
+    <div class="en-q" markdown="1">
+
+    1\. (15%) The following matrix describes a system of linear equations in five unknowns: *v*, *w*, *x*, *y*, *z*. What is the general solution to this system?
+
     $$\left[\begin{array}{ccccc|c}1&5&0&2&-2&4\\0&1&0&0&4&8\\0&0&0&1&7&-2\end{array}\right]$$
 
-    **找 pivot**：第 1 列在 $v$、第 2 列在 $w$、第 3 列在 $y$。沒有 pivot 的是 $x$ 和 $z$：自由變數。$x$ 那一欄全是 0，表示**沒有任何方程式限制 $x$**。
+    </div>
 
-    **從下往上解**（令 $x=s$、$z=t$）：
+    **這題在問什麼**　矩陣是一個方程組的增廣矩陣：五個未知數 $v,w,x,y,z$ 依序對應前五欄，直線右邊是常數。general solution 是「通解」：把所有的解用參數寫出來。
 
-    - 第 3 列：$y+7t=-2$，$y=-2-7t$。
-    - 第 2 列：$w+4t=8$，$w=8-4t$。
-    - 第 1 列：$v+5w+2y-2t=4$，$v=4-5(8-4t)-2(-2-7t)+2t=-32+36t$。
+    **怎麼解**
+
+    1. 矩陣已經是階梯形了，找出 pivot 和自由變數。
+    2. 繼續化到 RREF（把 pivot 上面清成 0），再照「四個動作」寫通解。
+    3. 代一組數字回去驗算。
+
+    **詳解**　pivot 在第 1、2、4 欄（$v$、$w$、$y$），第 3、5 欄（$x$、$z$）沒有 pivot，是自由變數。**$x$ 那一欄全是 0，表示沒有任何方程式限制 $x$**，它也是自由變數，最容易漏掉。
+
+    化到 RREF：用第 2 列消掉第 1 列的 5，再用第 3 列消掉第 1 列的 2：
+
+    $$\xrightarrow{R_1-5R_2}\left[\begin{array}{ccccc|c}1&0&0&2&-22&-36\\0&1&0&0&4&8\\0&0&0&1&7&-2\end{array}\right]\xrightarrow{R_1-2R_3}\left[\begin{array}{ccccc|c}1&0&0&0&-36&-32\\0&1&0&0&4&8\\0&0&0&1&7&-2\end{array}\right]$$
+
+    寫回方程式，自由變數移到右邊（令 $x=s$、$z=t$）：
+
+    - $v-36t=-32$，$v=-32+36t$
+    - $w+4t=8$，$w=8-4t$
+    - $y+7t=-2$，$y=-2-7t$
 
     $$\begin{bmatrix}v\\w\\x\\y\\z\end{bmatrix}=\begin{bmatrix}-32\\8\\0\\-2\\0\end{bmatrix}+s\begin{bmatrix}0\\0\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}36\\-4\\0\\-7\\1\end{bmatrix},\quad s,t\in\mathbb R$$
 
-    **驗算**：取 $s=0$、$t=1$ 得 $(4,4,0,-9,1)$：第 1 列 $4+20-18-2=4$ ✓，第 2 列 $4+4=8$ ✓，第 3 列 $-9+7=-2$ ✓。
+    **驗算**：取 $s=0$、$t=1$ 得 $(4,4,0,-9,1)$。第 1 列 ${4+5(4)+0+2(-9)-2(1)=4}$ ✓，第 2 列 $4+4=8$ ✓，第 3 列 $-9+7=-2$ ✓。
+
+!!! example "中山乙組 102 Q3（25%）"
+    <div class="en-q" markdown="1">
+
+    3\. (25%) Matrices and Linear Systems
+
+    <div class="dim" markdown="1">
+
+    (a) (5%) Given $\mathbf A^{-1}=\begin{bmatrix}1&2&-1\\3&4&2\\0&1&-2\end{bmatrix}$, $\mathbf B^{-1}=\begin{bmatrix}0&1&1\\1&0&1\\-2&3&2\end{bmatrix}$, find $(\mathbf{AB})^{-1}$
+
+    </div>
+
+    (b) (10%) Solve the following linear system by using Gauss-Jordon elimination:
+
+    $$\begin{cases}x_1-x_2+x_3=4\\3x_1+2x_2+x_3=2\\4x_1+2x_2+2x_3=8\end{cases}$$
+
+    Please show step-by-step operations; otherwise, no points will be given.
+
+    (c) (5%) Find Rank(**A**), $\mathbf A=\begin{bmatrix}3&1&4&0\\1&0&1&-2\\2&1&3&2\end{bmatrix}$
+
+    <div class="dim" markdown="1">
+
+    (d) (5%) Find matrix **A** representing the linear transformation that maps $(x_1, x_2)$ onto $(2x_1-5x_2,\ 3x_1+4x_2)$
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　一大題分四小題，**每一小題各自獨立**：(a)、(c)、(d) 都叫 $\mathbf A$，但是三個不同的矩陣。這一節做 (b) 和 (c)；淡色的 (a) 用到反矩陣，在 [2.2](#u2-2) 詳解；(d) 是線性轉換，在 [4.1](#u4-1) 詳解。
+
+    - (b) 指定 Gauss–Jordan：要一路化到 **RREF**，而且每一步列運算都要寫出來（otherwise, no points will be given）。
+    - (c) 問 rank：化成階梯形，數 pivot。
+
+    **(b) 詳解**　每一步只做一種列運算，並且寫在箭頭上：
+
+    $$\left[\begin{array}{ccc|c}1&-1&1&4\\3&2&1&2\\4&2&2&8\end{array}\right]\xrightarrow[R_3-4R_1]{R_2-3R_1}\left[\begin{array}{ccc|c}1&-1&1&4\\0&5&-2&-10\\0&6&-2&-8\end{array}\right]\xrightarrow{R_3-R_2}\left[\begin{array}{ccc|c}1&-1&1&4\\0&5&-2&-10\\0&1&0&2\end{array}\right]$$
+
+    $$\xrightarrow{R_2\leftrightarrow R_3}\left[\begin{array}{ccc|c}1&-1&1&4\\0&1&0&2\\0&5&-2&-10\end{array}\right]\xrightarrow{R_3-5R_2}\left[\begin{array}{ccc|c}1&-1&1&4\\0&1&0&2\\0&0&-2&-20\end{array}\right]\xrightarrow{R_3\div(-2)}\left[\begin{array}{ccc|c}1&-1&1&4\\0&1&0&2\\0&0&1&10\end{array}\right]$$
+
+    到這裡是階梯形，Gauss–Jordan 還要把 pivot **上面**清成 0：
+
+    $$\xrightarrow{R_1+R_2}\left[\begin{array}{ccc|c}1&0&1&6\\0&1&0&2\\0&0&1&10\end{array}\right]\xrightarrow{R_1-R_3}\left[\begin{array}{ccc|c}1&0&0&-4\\0&1&0&2\\0&0&1&10\end{array}\right]$$
+
+    左邊變成 $I$，右邊直接讀出 $x_1=-4$、$x_2=2$、$x_3=10$。驗算見 [1.0](#u1-0)。
+
+    **(c) 詳解**　第 2 列開頭是 1，換到最上面當 pivot：
+
+    $$\begin{bmatrix}3&1&4&0\\1&0&1&-2\\2&1&3&2\end{bmatrix}\xrightarrow{R_1\leftrightarrow R_2}\begin{bmatrix}1&0&1&-2\\3&1&4&0\\2&1&3&2\end{bmatrix}\xrightarrow[R_3-2R_1]{R_2-3R_1}\begin{bmatrix}1&0&1&-2\\0&1&1&6\\0&1&1&6\end{bmatrix}\xrightarrow{R_3-R_2}\begin{bmatrix}1&0&1&-2\\0&1&1&6\\0&0&0&0\end{bmatrix}$$
+
+    兩個 pivot，所以 $\operatorname{Rank}(\mathbf A)=2$。
+
+    **看得出來的話更快**：第 1 列 ＝ 第 2 列 ＋ 第 3 列（$(1,0,1,-2)+(2,1,3,2)=(3,1,4,0)$），第 1 列是多餘的；第 2、3 列不成比例，所以 rank 是 2。中山 100 Q3.3 也考了這個矩陣（[3.4](#u3-4)）。
 
 #### 換你試試
 
-**T-1.**（中山乙組 114 Q1，16%）用高斯消去求所有解：
+**T-1.**（中山乙組 114 Q1，16%）題目指定 Gaussian elimination（化成階梯形再往上代），而且要 find **all** solutions：先判斷有幾個解，無限多解就寫通解。
+
+<div class="en-q" markdown="1">
+
+1\. (16 %) Using Gaussian elimination, find all solutions to the following system of linear equations.
 
 $$\begin{cases}2x_2+3x_3+4x_4=1\\x_1-3x_2+4x_3+5x_4=2\\-3x_1+10x_2-6x_3-7x_4=-4\end{cases}$$
 
+</div>
+
 ??? quiz "看答案"
-    第一列的 $x_1$ 係數是 0，先把第 1、2 列交換：
+    **怎麼解**：第一條方程式沒有 $x_1$，pivot 不能放在 0 上，先交換列；化成階梯形後數 pivot：4 個未知數、3 個 pivot，會有 1 個自由變數。
 
-    $$\left[\begin{array}{cccc|c}1&-3&4&5&2\\0&2&3&4&1\\-3&10&-6&-7&-4\end{array}\right]\xrightarrow{R_3+3R_1}\left[\begin{array}{cccc|c}1&-3&4&5&2\\0&2&3&4&1\\0&1&6&8&2\end{array}\right]$$
+    **詳解**　第 1、2 列交換，再用新的第 1 列消掉第 3 列的 $-3$：
 
-    $2R_3-R_2$：$[0\ 0\ 9\ 12\mid 3]$，同除 3 得 $[0\ 0\ 3\ 4\mid 1]$。
+    $$\left[\begin{array}{cccc|c}0&2&3&4&1\\1&-3&4&5&2\\-3&10&-6&-7&-4\end{array}\right]\xrightarrow{R_1\leftrightarrow R_2}\left[\begin{array}{cccc|c}1&-3&4&5&2\\0&2&3&4&1\\-3&10&-6&-7&-4\end{array}\right]\xrightarrow{R_3+3R_1}\left[\begin{array}{cccc|c}1&-3&4&5&2\\0&2&3&4&1\\0&1&6&8&2\end{array}\right]$$
 
-    $x_4=t$ 自由。$3x_3+4t=1$，$x_3=\frac{1-4t}3$。$2x_2+3x_3+4t=1$，代入得 $2x_2+(1-4t)+4t=1$，$x_2=0$。$x_1=2+3x_2-4x_3-5x_4=2-\frac{4-16t}3-5t=\frac{2+t}3$。
+    第 3 列的開頭是 1，換到第 2 列當 pivot，再消掉下面的 2：
 
-    $$(x_1,x_2,x_3,x_4)=\left(\tfrac23,0,\tfrac13,0\right)+t\left(\tfrac13,0,-\tfrac43,1\right)$$
+    $$\xrightarrow{R_2\leftrightarrow R_3}\left[\begin{array}{cccc|c}1&-3&4&5&2\\0&1&6&8&2\\0&2&3&4&1\end{array}\right]\xrightarrow{R_3-2R_2}\left[\begin{array}{cccc|c}1&-3&4&5&2\\0&1&6&8&2\\0&0&-9&-12&-3\end{array}\right]\xrightarrow{R_3\div(-3)}\left[\begin{array}{cccc|c}1&-3&4&5&2\\0&1&6&8&2\\0&0&3&4&1\end{array}\right]$$
+
+    沒有 $[0\ 0\ 0\ 0\mid c]$ 的列，有解；pivot 在第 1、2、3 欄，$x_4$ 是自由變數，令 $x_4=t$。從下往上代：
+
+    - 第 3 列：$3x_3+4t=1$，$x_3=\dfrac{1-4t}3$。
+    - 第 2 列：$x_2+6x_3+8t=2$，${x_2=2-2(1-4t)-8t=0}$。
+    - 第 1 列：$x_1-3(0)+4x_3+5t=2$，$x_1=2-\dfrac{4-16t}3-5t=\dfrac{2+t}3$。
+
+    $$(x_1,x_2,x_3,x_4)=\left(\tfrac23,\ 0,\ \tfrac13,\ 0\right)+t\left(\tfrac13,\ 0,\ -\tfrac43,\ 1\right),\quad t\in\mathbb R$$
 
     **驗算**（$t=1$，得 $(1,0,-1,1)$）：$0-3+4=1$ ✓，$1+0-4+5=2$ ✓，$-3+0+6-7=-4$ ✓。
 
-**T-2.**（變化題）討論 $k$、$m$：$x+y+z=1$，$x+2y+3z=2$，$x+3y+kz=m$ 何時唯一解、無限多解、無解？
+    **答案的寫法不唯一**：令 $t=3s+1$ 代進去，得到同一組解的另一種寫法 ${(1,0,-1,1)+s(1,0,-4,3)}$，沒有分數。兩種都對，因為 $s$ 跑遍所有實數時，$t$ 也跑遍所有實數。
+
+**T-2.**（變化題，練英文題目）For which values of $k$ and $m$ does the system $x+y+z=1$, $x+2y+3z=2$, $x+3y+kz=m$ have (a) a unique solution, (b) infinitely many solutions, (c) no solution? 中文：$k$、$m$ 是多少時，方程組有唯一解、無限多解、無解？
 
 ??? quiz "看答案"
-    $$\left[\begin{array}{ccc|c}1&1&1&1\\1&2&3&2\\1&3&k&m\end{array}\right]\to\left[\begin{array}{ccc|c}1&1&1&1\\0&1&2&1\\0&2&k-1&m-1\end{array}\right]\to\left[\begin{array}{ccc|c}1&1&1&1\\0&1&2&1\\0&0&k-5&m-3\end{array}\right]$$
+    **怎麼解**：照常化簡，參數 $k$、$m$ 跟著算；最後一列的 pivot 會變成含 $k$ 的式子，討論它是不是 0。
 
-    - $k\ne5$：三個 pivot，**唯一解**。
-    - $k=5$、$m=3$：最後一列 $0=0$，$z$ 自由，**無限多解** $(z,\,1-2z,\,z)$。
-    - $k=5$、$m\ne3$：最後一列 $0=m-3\ne0$，**無解**。
+    $$\left[\begin{array}{ccc|c}1&1&1&1\\1&2&3&2\\1&3&k&m\end{array}\right]\xrightarrow[R_3-R_1]{R_2-R_1}\left[\begin{array}{ccc|c}1&1&1&1\\0&1&2&1\\0&2&k-1&m-1\end{array}\right]\xrightarrow{R_3-2R_2}\left[\begin{array}{ccc|c}1&1&1&1\\0&1&2&1\\0&0&k-5&m-3\end{array}\right]$$
+
+    - (a) $k\ne5$：三個 pivot，**唯一解**。
+    - (b) $k=5$、$m=3$：最後一列是 $0=0$，$z$ 自由，**無限多解** $(z,\,1-2z,\,z)$。
+    - (c) $k=5$、$m\ne3$：最後一列是 $0=m-3\ne0$，**無解**。
 
     這種「討論參數」的題目，就是看最後一列的 pivot 會不會變成 0。
 
@@ -209,59 +464,114 @@ $$\begin{cases}2x_2+3x_3+4x_4=1\\x_1-3x_2+4x_3+5x_4=2\\-3x_1+10x_2-6x_3-7x_4=-4\
 
 高斯消去把 $A$ 化成上三角 $U$。把每一步「第 $i$ 列減掉第 $j$ 列的幾倍」的倍數 $\ell_{ij}$ 記下來，放進下三角矩陣 $L$（對角線是 1），就得到 $A=LU$。
 
-**為什麼有用**：要解很多個 $A\mathbf x=\mathbf b$（同一個 $A$、不同的 $\mathbf b$）時，不用每次重新消去，只要做兩次「代入」：
+- $L$：**L**ower triangular，下三角，放消去用的倍數。
+- $U$：**U**pper triangular，上三角，就是消去完的結果。
+
+**為什麼有用**：要解很多個 $A\mathbf x=\mathbf b$（同一個 $A$、不同的 $\mathbf b$）時，消去只要做一次，之後每個 $\mathbf b$ 只要做兩次「代入」：
 
 1. 解 $L\mathbf y=\mathbf b$（$L$ 是下三角：**從上往下**代）。
 2. 解 $U\mathbf x=\mathbf y$（$U$ 是上三角：**從下往上**代）。
 
-!!! example "中山乙組 101 Q6（20%）：求 $A$ 的 LU 分解，再用它解 $A\mathbf x=(-5,11,-12)$"
-    $$A=\begin{bmatrix}1&-3&0\\0&1&3\\2&-10&2\end{bmatrix}$$
+因為 $A\mathbf x=L(U\mathbf x)=L\mathbf y=\mathbf b$。
 
-    **消去並記下倍數**：
+**為什麼倍數可以直接放進 $L$**（Strang 的說法）：每一步 $R_i-\ell R_j$ 等於左乘一個「單位矩陣在 $(i,j)$ 位置放 $-\ell$」的矩陣 $E$。全部做完是 $E_k\cdots E_1A=U$，所以 $A=E_1^{-1}\cdots E_k^{-1}U$。而 $E^{-1}$ 就是把 $-\ell$ 改回 $+\ell$（減掉的再加回來），這些反矩陣乘起來，倍數剛好**原封不動**地落在各自的位置。所以 $L$ 不用另外算，消去時記下倍數就好。
 
-    - $R_2$ 的第一個數已經是 0：$\ell_{21}=0$。
-    - $R_3-2R_1$：$\ell_{31}=2$，$R_3$ 變成 $[0\ -4\ 2]$。
-    - $R_3-(-4)R_2$（也就是 $R_3+4R_2$）：$\ell_{32}=-4$，$R_3$ 變成 $[0\ 0\ 14]$。
+!!! example "中山乙組 101 Q6（20%）"
+    <div class="en-q" markdown="1">
+
+    6\. (20%)
+
+    6.1 (10%) Find the LU-factorization of the matrix $A=\begin{bmatrix}1&-3&0\\0&1&3\\2&-10&2\end{bmatrix}$,
+
+    6.2 (10%) Use the result of 6.1 to solve
+
+    $$\begin{bmatrix}1&-3&0\\0&1&3\\2&-10&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}-5\\11\\-12\end{bmatrix}$$
+
+    </div>
+
+    **這題在問什麼**　6.1 要把 $A$ 拆成「下三角 $L$ × 上三角 $U$」。6.2 指定 Use the result of 6.1：要用 $L$、$U$ 兩次代入來解，不能重新消去或用別的方法。
+
+    **怎麼解**
+
+    1. 對 $A$ 做高斯消去（只用「減掉某列的倍數」，不交換列），每一步記下倍數 $\ell_{ij}$。
+    2. 倍數放進 $L$ 的 $(i,j)$ 位置，消完的結果就是 $U$。
+    3. 先解 $L\mathbf y=\mathbf b$（從上往下），再解 $U\mathbf x=\mathbf y$（從下往上）。
+
+    **6.1 詳解**
+
+    - 第 2 列第一個數已經是 0，不用消：$\ell_{21}=0$。
+    - $R_3-2R_1$：$\ell_{31}=2$，第 3 列變成 $(2,-10,2)-2(1,-3,0)=(0,-4,2)$。
+    - 用第 2 列的 1 消掉第 3 列的 $-4$：做 $R_3+4R_2$，也就是 $R_3-(-4)R_2$，所以 $\ell_{32}=-4$。第 3 列變成 $(0,-4,2)+4(0,1,3)=(0,0,14)$。
 
     $$L=\begin{bmatrix}1&0&0\\0&1&0\\2&-4&1\end{bmatrix},\qquad U=\begin{bmatrix}1&-3&0\\0&1&3\\0&0&14\end{bmatrix}$$
 
-    **注意符號**：$L$ 裡放的是「減掉幾倍」的那個數。做的是 $R_3+4R_2$，就是減掉 $-4$ 倍，所以 $\ell_{32}=-4$。
+    **注意符號**：$L$ 裡放的是「**減掉**幾倍」的那個數。做的是 $R_3+4R_2$，就是減掉 $-4$ 倍，所以放 $-4$。
 
-    **解 $L\mathbf y=\mathbf b$**（從上往下）：$y_1=-5$，$y_2=11$，$2y_1-4y_2+y_3=-12$，$y_3=-12+10+44=42$。
+    **檢查**：$L$ 的第 3 列乘 $U$：$2(1,-3,0)-4(0,1,3)+1(0,0,14)=(2,-10,2)$，就是 $A$ 的第 3 列 ✓。
 
-    **解 $U\mathbf x=\mathbf y$**（從下往上）：$14x_3=42$，$x_3=3$；$x_2+9=11$，$x_2=2$；$x_1-6=-5$，$x_1=1$。
+    **6.2 詳解**
+
+    解 $L\mathbf y=\mathbf b$（從上往下）：$y_1=-5$；$y_2=11$；$2y_1-4y_2+y_3=-12$，$y_3=-12+10+44=42$。
+
+    解 $U\mathbf x=\mathbf y$（從下往上）：$14x_3=42$，$x_3=3$；$x_2+3x_3=11$，$x_2=2$；$x_1-3x_2=-5$，$x_1=1$。
 
     **驗算**：$A(1,2,3)=(1-6,\ 2+9,\ 2-20+6)=(-5,11,-12)$ ✓。
 
 #### 換你試試
 
-**T-1.**（變化題）求 $A=\begin{bmatrix}2&1&1\\4&3&3\\8&7&9\end{bmatrix}$ 的 LU 分解，並解 $A\mathbf x=(4,10,24)$。
+**T-1.**（變化題）Find the LU-factorization of $A=\begin{bmatrix}2&1&1\\4&3&3\\8&7&9\end{bmatrix}$, and use it to solve $A\mathbf x=(4,10,24)^T$.
 
 ??? quiz "看答案"
-    $R_2-2R_1$、$R_3-4R_1$：$[0\ 1\ 1]$、$[0\ 3\ 5]$；再 $R_3-3R_2$：$[0\ 0\ 2]$。
+    消去並記倍數：$R_2-2R_1$（$\ell_{21}=2$）得 $(0,1,1)$；$R_3-4R_1$（$\ell_{31}=4$）得 $(0,3,5)$；再 $R_3-3R_2$（$\ell_{32}=3$）得 $(0,0,2)$。
 
     $$L=\begin{bmatrix}1&0&0\\2&1&0\\4&3&1\end{bmatrix},\qquad U=\begin{bmatrix}2&1&1\\0&1&1\\0&0&2\end{bmatrix}$$
 
-    $L\mathbf y=\mathbf b$：$y=(4,\ 10-8,\ 24-16-6)=(4,2,2)$。$U\mathbf x=\mathbf y$：$x_3=1$，$x_2=1$，$x_1=1$。驗算 $A(1,1,1)=(4,10,24)$ ✓。
+    $L\mathbf y=\mathbf b$：$y_1=4$，$y_2=10-2(4)=2$，$y_3=24-4(4)-3(2)=2$。
+
+    $U\mathbf x=\mathbf y$：$2x_3=2$，$x_3=1$；$x_2+1=2$，$x_2=1$；$2x_1+1+1=4$，$x_1=1$。驗算 $A(1,1,1)=(4,10,24)$ ✓。
 
 ### 1.3 Cramer 法則 {#u1-3}
 
-$A$ 是方陣、$\det A\ne0$ 時，$A\mathbf x=\mathbf b$ 的唯一解是
+$A$ 是 $n\times n$ 方陣、$\det A\ne0$ 時，$A\mathbf x=\mathbf b$ 的唯一解是
 
 $$x_i=\frac{\det A_i}{\det A},\qquad A_i=\text{把 }A\text{ 的第 }i\text{ 欄換成 }\mathbf b$$
 
-行列式的算法在[單元 2](#u2-3)。Cramer 法則手算 3×3 要算 4 個行列式，比消去法慢，**題目指定用 Cramer 才用**。
+**為什麼**（3Blue1Brown 第 12 集用面積解釋同一件事）：把單位矩陣 $I$ 的第 $i$ 欄換成 $\mathbf x$，叫它 $X_i$。$A$ 乘上 $X_i$，第 $i$ 欄變成 $A\mathbf x=\mathbf b$，其他欄還是 $A$ 的欄，所以 $AX_i=A_i$。兩邊取行列式：$\det A\cdot\det X_i=\det A_i$。而 $\det X_i=x_i$（沿第 $i$ 列展開就看得出來），所以 $x_i=\det A_i/\det A$。
 
-!!! example "中山乙組 104 Q4（9%）：只用 Cramer 法則解方程組"
+行列式的算法在[單元 2.3](#u2-3)，還沒讀的話先跳過這節，讀完 2.3 再回來。手算 3×3 要算 4 個行列式，比消去法慢，**題目指定用 Cramer 才用**。
+
+!!! example "中山乙組 104 Q4（9%）"
+    <div class="en-q" markdown="1">
+
+    4\. (9%) Find the solution of the following equations only by Cramer's law.
+
     $$\begin{cases}8x_1-4x_2+3x_3=0\\x_1+5x_2-x_3=-5\\-2x_1+6x_2+x_3=-4\end{cases}$$
 
-    $\det A=\begin{vmatrix}8&-4&3\\1&5&-1\\-2&6&1\end{vmatrix}=8(5+6)+4(1-2)+3(6+10)=88-4+48=132$。
+    </div>
 
-    第 1 欄換成 $\mathbf b=(0,-5,-4)$：$\det A_1=\begin{vmatrix}0&-4&3\\-5&5&-1\\-4&6&1\end{vmatrix}=0+4(-5-4)+3(-30+20)=-36-30=-66$。
+    **這題在問什麼**　解方程組，但 only by Cramer's law（就是 Cramer's rule）：**只能用 Cramer 法則**，用消去法算出答案不給分。
 
-    第 2 欄換成 $\mathbf b$：$\det A_2=\begin{vmatrix}8&0&3\\1&-5&-1\\-2&-4&1\end{vmatrix}=8(-5-4)-0+3(-4-10)=-72-42=-114$。
+    **怎麼解**
 
-    第 3 欄換成 $\mathbf b$：$\det A_3=\begin{vmatrix}8&-4&0\\1&5&-5\\-2&6&-4\end{vmatrix}=8(-20+30)+4(-4-10)+0=80-56=24$。
+    1. 算係數矩陣的行列式 $\det A$，確定不是 0。
+    2. 第 1、2、3 欄輪流換成右邊的 $\mathbf b=(0,-5,-4)$，各算一個行列式。
+    3. 相除，再代回一條方程式驗算。
+
+    **詳解**　沿第 1 列展開（正負號 $+,-,+$）：
+
+    $$\det A=\begin{vmatrix}8&-4&3\\1&5&-1\\-2&6&1\end{vmatrix}=8(5+6)-(-4)(1-2)+3(6+10)=88-4+48=132$$
+
+    第 1 欄換成 $\mathbf b$（第 1 列有個 0，少算一項）：
+
+    $$\det A_1=\begin{vmatrix}0&-4&3\\-5&5&-1\\-4&6&1\end{vmatrix}=0-(-4)(-5-4)+3(-30+20)=-36-30=-66$$
+
+    第 2 欄換成 $\mathbf b$：
+
+    $$\det A_2=\begin{vmatrix}8&0&3\\1&-5&-1\\-2&-4&1\end{vmatrix}=8(-5-4)-0+3(-4-10)=-72-42=-114$$
+
+    第 3 欄換成 $\mathbf b$：
+
+    $$\det A_3=\begin{vmatrix}8&-4&0\\1&5&-5\\-2&6&-4\end{vmatrix}=8(-20+30)-(-4)(-4-10)+0=80-56=24$$
 
     $$x_1=\frac{-66}{132}=-\frac12,\quad x_2=\frac{-114}{132}=-\frac{19}{22},\quad x_3=\frac{24}{132}=\frac2{11}$$
 
@@ -272,33 +582,57 @@ $$x_i=\frac{\det A_i}{\det A},\qquad A_i=\text{把 }A\text{ 的第 }i\text{ 欄�
 **T-1.** 用 Cramer 法則解 $2x+y=5$、$x-3y=-1$。
 
 ??? quiz "看答案"
-    $\det A=-6-1=-7$。$x=\dfrac{\begin{vmatrix}5&1\\-1&-3\end{vmatrix}}{-7}=\dfrac{-14}{-7}=2$，$y=\dfrac{\begin{vmatrix}2&5\\1&-1\end{vmatrix}}{-7}=\dfrac{-7}{-7}=1$。
+    $\det A=\begin{vmatrix}2&1\\1&-3\end{vmatrix}=-6-1=-7$。
+
+    $x=\dfrac{\begin{vmatrix}5&1\\-1&-3\end{vmatrix}}{-7}=\dfrac{-15+1}{-7}=2$，$y=\dfrac{\begin{vmatrix}2&5\\1&-1\end{vmatrix}}{-7}=\dfrac{-2-5}{-7}=1$。
+
+    驗算：$4+1=5$ ✓，$2-3=-1$ ✓。
 
 ### 1.4 反過來：從通解推回矩陣 {#u1-4}
 
-中正很喜歡把題目反過來問：給你解，問矩陣。關鍵是兩件事：
+中正很喜歡把題目反過來問：給你解，問矩陣。只要記住三件事：
 
-- 通解裡**參數前面的向量**都在 $A$ 的 null space 裡：$A\mathbf n=\mathbf 0$。
-- **特解** $\mathbf x_p$ 滿足 $A\mathbf x_p=\mathbf b$。
-- $A\mathbf x$ 就是把 $A$ 的各欄照 $\mathbf x$ 的分量加起來（[單元 2.0](#u2-0)），所以 $A\mathbf e_1$ 就是第 1 欄。
+- 通解裡**參數前面的向量**都是齊次方程組的解：$A\mathbf n=\mathbf 0$。
+- **常數向量**（特解）$\mathbf x_p$ 滿足 $A\mathbf x_p=\mathbf b$。
+- $A\mathbf x$ 就是把 $A$ 的各欄照 $\mathbf x$ 的分量加起來（欄的圖，[2.0](#u2-0)），例如 $A(1,1,0)=\mathbf c_1+\mathbf c_2$。
 
-!!! example "中正 115 Q5（5%）：已知 $A\mathbf x=(2,4,2)$ 的通解是 $\mathbf x=(2,0,0)+s(1,1,0)+t(0,0,1)$，(1) $A$ 的 row space 維度？(2) $A$ 是什麼？"
-    假設 $A$ 是 3×3（$\mathbf x$ 和 $\mathbf b$ 都是 3 維），三個欄是 $\mathbf c_1,\mathbf c_2,\mathbf c_3$。
+!!! example "中正 115 Q5（5 分）"
+    <div class="en-q" markdown="1">
+
+    5\. Suppose we know that $Ax=\begin{bmatrix}2\\4\\2\end{bmatrix}$ and the general solution of $x$ is $\begin{bmatrix}2\\0\\0\end{bmatrix}+s\begin{bmatrix}1\\1\\0\end{bmatrix}+t\begin{bmatrix}0\\0\\1\end{bmatrix}$.
+
+    (1) (1 pt) What is the dimension of the row space of $A$?
+
+    (2) (4 pt) What is $A$?
+
+    </div>
+
+    **這題在問什麼**　告訴你 $A\mathbf x=(2,4,2)$ 的**所有解**長什麼樣子，要你反推 $A$。(1) 問 row space（各列組出來的空間）的維度，(2) 問 $A$ 的每一個數。
+
+    **怎麼解**
+
+    1. $\mathbf x$ 有 3 個分量、右邊也是 3 個分量，所以 $A$ 是 3×3，令三個欄是 $\mathbf c_1,\mathbf c_2,\mathbf c_3$。
+    2. 特解代進去：$A\mathbf x_p=\mathbf b$；參數前面的向量代進去：$A\mathbf n=\mathbf 0$。每個式子都會變成「欄的組合」，一個一個解出欄。
+    3. (1) 用「自由參數有幾個」算 rank（[3.4](#u3-4) 的 rank–nullity）。
+
+    **(2) 詳解**
 
     - $A(2,0,0)=2\mathbf c_1=(2,4,2)$，所以 $\mathbf c_1=(1,2,1)$。
-    - $A(1,1,0)=\mathbf c_1+\mathbf c_2=\mathbf 0$，所以 $\mathbf c_2=(-1,-2,-1)$。
+    - $A(1,1,0)=\mathbf c_1+\mathbf c_2=\mathbf 0$，所以 $\mathbf c_2=-\mathbf c_1=(-1,-2,-1)$。
     - $A(0,0,1)=\mathbf c_3=\mathbf 0$。
 
     $$A=\begin{bmatrix}1&-1&0\\2&-2&0\\1&-1&0\end{bmatrix}$$
 
-    (1) null space 有 2 個參數，維度 2，所以 $\operatorname{rank}A=3-2=1$，row space 維度是 **1**（[3.4 的 rank–nullity](#u3-4)）。也可以直接看：三列都是 $(1,-1,0)$ 的倍數。
+    **驗算**：$A(2,0,0)=(2,4,2)$ ✓；$A(1,1,0)=(1-1,\ 2-2,\ 1-1)=\mathbf 0$ ✓；第 3 欄是 0，所以 $A(0,0,1)=\mathbf 0$ ✓。
+
+    **(1) 詳解**　通解有 2 個自由參數，齊次方程組的解是 2 維（nullity $=2$），所以 $\operatorname{rank}A=3-2=1$，**row space 的維度是 1**。也可以直接看 (2) 的答案：三列都是 $(1,-1,0)$ 的倍數。
 
 #### 換你試試
 
 **T-1.**（變化題）3×3 矩陣 $A$ 滿足：$A\mathbf x=(3,-3,6)$ 的通解是 $(0,1,0)+s(1,0,-1)+t(0,1,1)$。求 $A$。
 
 ??? quiz "看答案"
-    $A(0,1,0)=\mathbf c_2=(3,-3,6)$。$A(1,0,-1)=\mathbf c_1-\mathbf c_3=\mathbf 0$，$\mathbf c_1=\mathbf c_3$。$A(0,1,1)=\mathbf c_2+\mathbf c_3=\mathbf 0$，$\mathbf c_3=(-3,3,-6)$。
+    $A(0,1,0)=\mathbf c_2=(3,-3,6)$。$A(1,0,-1)=\mathbf c_1-\mathbf c_3=\mathbf 0$，所以 $\mathbf c_1=\mathbf c_3$。$A(0,1,1)=\mathbf c_2+\mathbf c_3=\mathbf 0$，所以 $\mathbf c_3=(-3,3,-6)$。
 
     $$A=\begin{bmatrix}-3&3&-3\\3&-3&3\\-6&6&-6\end{bmatrix}$$
 
@@ -316,7 +650,7 @@ $$x_i=\frac{\det A_i}{\det A},\qquad A_i=\text{把 }A\text{ 的第 }i\text{ 欄�
 4. 要看 $A$ 的數字才知道有沒有無限多解
 
 ??? quiz "看解析"
-    **C**。齊次方程組一定有解（全 0），所以不會無解。5 個未知數、最多 3 個 pivot，至少 2 個自由變數，所以一定無限多解。
+    **C**。齊次方程組一定有解（全 0），所以不會無解。5 個未知數、最多 3 個 pivot（一列最多一個），至少 2 個自由變數，所以一定無限多解。
 
 </div>
 
@@ -353,33 +687,79 @@ $$x_i=\frac{\det A_i}{\det A},\qquad A_i=\text{把 }A\text{ 的第 }i\text{ 欄�
 !!! key "一句話重點"
     反矩陣用 $[A\mid I]$ 列運算求；行列式用「列運算化成三角形」或「挑 0 多的列展開」求。兩個都要練到 3×3 五分鐘內算完，而且算完一定要驗算。
 
+#### 考卷上的英文
+
+| 英文 | 意思 | 考卷上的句子 |
+|---|---|---|
+| inverse (matrix) | 反矩陣 | Find the inverse of the following matrix?（中山 111） |
+| invertible / nonsingular | 可逆 | Show A is invertible.（中山 112） |
+| singular | 不可逆（奇異矩陣） | All 2 × 2 singular matrices（中正 112） |
+| determinant, det(A) | 行列式 | Compute the determinant in each of the following matrices.（中山 114） |
+| transpose, $A^T$ | 轉置：列變成欄 | Show that if A is idempotent, then $A^T$ is idempotent.（中山 106） |
+| idempotent | 冪等：$A^2=A$ | A is called idempotent if $A^2 = A$（中山 106） |
+| elementary matrix | 基本矩陣：對 $I$ 做一次列運算得到的矩陣 | each $E_i$ is a 4 × 4 elementary matrix（中正 112） |
+| row equivalent | 列等價：用列運算可以從一個變成另一個 | Prove or disprove that A is row equivalent to I.（中正 115） |
+
 ### 2.0 觀念課：矩陣乘法在做什麼 {#u2-0}
+
+#### 矩陣是一種「變換」：看 $\mathbf e_1$、$\mathbf e_2$ 被送到哪裡
+
+3Blue1Brown 的看法：把矩陣 $A$ 想成一台機器，丟一個向量 $\mathbf x$ 進去，吐出另一個向量 $A\mathbf x$。平面上的每一點都被搬到新的位置。
+
+要知道 $A$ 怎麼搬，只要看兩個向量 $\mathbf e_1=(1,0)$、$\mathbf e_2=(0,1)$ 被送到哪裡：
+
+$$A=\begin{bmatrix}3&1\\1&2\end{bmatrix}:\quad A\mathbf e_1=\begin{bmatrix}3\\1\end{bmatrix},\quad A\mathbf e_2=\begin{bmatrix}1\\2\end{bmatrix}$$
+
+**矩陣的第 $j$ 欄，就是 $\mathbf e_j$ 被送到的位置。** 其他向量都是 $\mathbf e_1$、$\mathbf e_2$ 組出來的，例如 $(1,1)=\mathbf e_1+\mathbf e_2$，所以它被送到 $(3,1)+(1,2)=(4,3)$。邊長 1 的正方形被拉成一個平行四邊形：
+
+<figure class="fig">
+<svg viewBox="0 0 260 240" style="max-width:320px" role="img" aria-label="矩陣 A 把 e1 送到 (3,1)、把 e2 送到 (1,2)，邊長 1 的正方形變成以 (3,1)、(1,2) 為兩邊的平行四邊形，面積 5。">
+<path class="ax" d="M12,200 H252 M40,232 V20"/>
+<path class="fc" d="M40,200 L160,160 L200,80 L80,120 Z"/>
+<path class="fb" d="M40,200 L80,200 L80,160 L40,160 Z"/>
+<path class="arw-a" d="M40,200 L152.4,162.5"/>
+<path class="ah-a" d="M160,160 L152.1,167.9 L148.9,158.4 Z"/>
+<path class="arw-a" d="M40,200 L76.4,127.2"/>
+<path class="ah-a" d="M80,120 L80,131.2 L71.1,126.7 Z"/>
+<text x="60" y="219" class="tb" text-anchor="middle">e₁</text>
+<text x="32" y="184" class="tb" text-anchor="end">e₂</text>
+<text x="166" y="178" class="ta">Ae₁ = (3, 1)</text>
+<text x="46" y="104" class="ta">Ae₂ = (1, 2)</text>
+<text x="132" y="138" class="tc" text-anchor="middle">面積 5</text>
+<text x="206" y="76" class="sm">(4, 3)</text>
+</svg>
+<figcaption>藍色：邊長 1 的正方形（面積 1）。綠色：它被 A 送到的平行四邊形，兩條邊就是 A 的兩個欄 (3, 1)、(1, 2)。</figcaption>
+</figure>
+
+這張圖在 [2.3](#u2-3) 還會用到：面積從 1 變成 5，這個 5 就是 $\det A$。
 
 #### 矩陣乘向量：把各欄加起來
 
 $$\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}5\\6\end{bmatrix}=5\begin{bmatrix}1\\3\end{bmatrix}+6\begin{bmatrix}2\\4\end{bmatrix}=\begin{bmatrix}17\\39\end{bmatrix}$$
 
-$A\mathbf x$ 就是「第 1 欄乘 $x_1$，加上第 2 欄乘 $x_2$……」。你也可以用「列乘欄」算：$1\cdot5+2\cdot6=17$、$3\cdot5+4\cdot6=39$，答案一樣。
+$A\mathbf x$ 就是「第 1 欄乘 $x_1$，加上第 2 欄乘 $x_2$……」。這就是上面「$\mathbf e_1$ 送到第 1 欄」的意思：$\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2$，送過去就是 $x_1(\text{第 1 欄})+x_2(\text{第 2 欄})$。你也可以用「列乘欄」算：$1\cdot5+2\cdot6=17$、$3\cdot5+4\cdot6=39$，答案一樣。
 
-**為什麼要會「欄的組合」這個看法**：$A\mathbf x=\mathbf b$ 有沒有解，就是在問「$\mathbf b$ 能不能用 $A$ 的各欄組出來」。單元 3 的 column space、單元 1.4 從通解推回矩陣，都是用這個看法。
+**為什麼要會「欄的組合」這個看法**：$A\mathbf x=\mathbf b$ 有沒有解，就是在問「$\mathbf b$ 能不能用 $A$ 的各欄組出來」（[1.0](#u1-0) 的欄的圖）。單元 3 的 column space、[1.4](#u1-4) 從通解推回矩陣，都是用這個看法。
 
-#### 矩陣乘矩陣
+#### 矩陣乘矩陣：連續做兩次變換
 
-$AB$ 的第 $j$ 欄 ＝ $A$ 乘上 $B$ 的第 $j$ 欄；第 $(i,j)$ 個數 ＝ $A$ 的第 $i$ 列和 $B$ 的第 $j$ 欄對應相乘再相加。
+$AB$ 的意思是「**先做 $B$，再做 $A$**」：$(AB)\mathbf x=A(B\mathbf x)$。從右邊讀到左邊，跟函數的 $f(g(x))$ 一樣。
+
+**怎麼算**：$AB$ 的第 $j$ 欄 ＝ $A$ 乘上 $B$ 的第 $j$ 欄；第 $(i,j)$ 個數 ＝ $A$ 的第 $i$ 列和 $B$ 的第 $j$ 欄對應相乘再相加。
 
 - **大小**：$(m\times n)(n\times p)=m\times p$。中間的 $n$ 要一樣才能乘。
-- **順序不能換**：一般來說 $AB\ne BA$。例如 $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$、$B=\begin{bmatrix}1&0\\1&1\end{bmatrix}$：
+- **順序不能換**：拿兩個「推擠」（shear）來試。$H=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ 把平面往**水平**方向推（$\mathbf e_2$ 被推到 $(1,1)$），$W=\begin{bmatrix}1&0\\1&1\end{bmatrix}$ 往**垂直**方向推（$\mathbf e_1$ 被推到 $(1,1)$）。先垂直再水平、先水平再垂直，結果不一樣：
 
-$$AB=\begin{bmatrix}2&1\\1&1\end{bmatrix},\qquad BA=\begin{bmatrix}1&1\\1&2\end{bmatrix}$$
+$$HW=\begin{bmatrix}2&1\\1&1\end{bmatrix},\qquad WH=\begin{bmatrix}1&1\\1&2\end{bmatrix}$$
 
-- **單位矩陣** $I$：對角線是 1、其他是 0，$AI=IA=A$，就像數字的 1。
+- **單位矩陣** $I$：對角線是 1、其他是 0，什麼都不動的變換。$AI=IA=A$，就像數字的 1。
 - **轉置** $A^T$：列變欄、欄變列。$(AB)^T=B^TA^T$（順序會反過來）。
 
 #### 反矩陣：把 A 做的事情復原
 
-$A^{-1}$ 是「乘上去會抵消 $A$」的矩陣：$A^{-1}A=AA^{-1}=I$。有了它，$A\mathbf x=\mathbf b$ 兩邊左乘 $A^{-1}$ 就得到 $\mathbf x=A^{-1}\mathbf b$。
+$A^{-1}$ 是「把 $A$ 搬過去的東西搬回來」的矩陣：$A^{-1}A=AA^{-1}=I$。有了它，$A\mathbf x=\mathbf b$ 兩邊左乘 $A^{-1}$ 就得到 $\mathbf x=A^{-1}\mathbf b$。
 
-**不是每個方陣都有反矩陣**。$\begin{bmatrix}1&2\\2&4\end{bmatrix}$ 的第 2 欄是第 1 欄的 2 倍，乘上任何向量都只會落在 $(1,2)$ 這條直線上：平面被壓扁成一條線，資訊不見了，沒辦法復原。這種矩陣叫**奇異矩陣（singular）**，它的行列式是 0（[2.3](#u2-3)）。
+**不是每個方陣都有反矩陣**。$\begin{bmatrix}1&2\\2&4\end{bmatrix}$ 的第 2 欄是第 1 欄的 2 倍，乘上任何向量都只會落在 $(1,2)$ 這條直線上：整個平面被壓扁成一條線。很多點被壓到同一個位置，沒辦法知道原本是哪一點，所以沒辦法復原。這種矩陣叫**奇異矩陣（singular）**，它的行列式是 0（[2.3](#u2-3)）。
 
 **2×2 反矩陣公式**（一定要背）：
 
@@ -387,7 +767,31 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
 
 口訣：**主對角線交換，副對角線變號，除以行列式**。
 
-**$(AB)^{-1}=B^{-1}A^{-1}$**：先穿襪子再穿鞋，脫的時候要先脫鞋再脫襪子。$B^{-1}A^{-1}\cdot AB=B^{-1}(A^{-1}A)B=B^{-1}B=I$。
+**$(AB)^{-1}=B^{-1}A^{-1}$**：先穿襪子再穿鞋，脫的時候要先脫鞋再脫襪子。驗證：$B^{-1}A^{-1}\cdot AB=B^{-1}(A^{-1}A)B=B^{-1}B=I$。
+
+!!! example "中山乙組 109 #16、#20（各 2%，是非題）"
+    <div class="en-q" markdown="1">
+
+    ※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."
+
+    IV\. (20%) Please read the following True/False questions and determine the correctness of each description.
+
+    16\. (2%) If $A$ and $B$ are invertible 2×2 matrices, then $(AB)^{-1}=A^{-1}B^{-1}$.
+
+    20\. (2%) If $A$ and $B$ are any 2×2 matrices, then $AB = BA$.
+
+    </div>
+
+    **這題在問什麼**　是非題：敘述對就選 A（True），錯就選 B（False）。兩題都在問「矩陣相乘可不可以像數字一樣隨便換順序」。any 是「任意的、不管哪一對都」。
+
+    **怎麼解**　「對所有矩陣都成立」的敘述，要推翻只需要**一個反例**。拿上面的 $H$、$W$ 試。
+
+    **詳解**
+
+    - #20 **錯（B）**：$HW\ne WH$。
+    - #16 **錯（B）**：正確的是 $(AB)^{-1}=B^{-1}A^{-1}$。用 $H$、$W$ 驗證：$(HW)^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}=W^{-1}H^{-1}$，但 $H^{-1}W^{-1}=\begin{bmatrix}2&-1\\-1&1\end{bmatrix}$，不一樣。
+
+    **小心**：有些矩陣剛好可以交換（例如 $B=A$ 或 $B=I$），所以舉一個「成立的例子」不能證明它對；但舉一個「不成立的例子」就能證明它錯。
 
 !!! trap "常卡住的地方"
     - $AB=AC$ **不能**直接消掉 $A$ 得到 $B=C$，除非 $A$ 可逆。$AB=0$ 也**不代表** $A=0$ 或 $B=0$：$\begin{bmatrix}0&1\\0&0\end{bmatrix}^2=0$。
@@ -395,7 +799,8 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
     - 反矩陣只有方陣才談。$2\times3$ 的矩陣沒有反矩陣。
 
 !!! read "還不懂？看別人怎麼講"
-    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 3–4 集講「矩陣是一種變換、矩陣相乘是連續做兩個變換」，第 7 集講反矩陣。
+    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 3 集「矩陣是一種變換」、第 4 集「矩陣相乘是連續做兩個變換」、第 7 集反矩陣。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
+    - **互動教科書（英文）**：〈[Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/)〉第 3 章 Matrix Transformations、Matrix Multiplication 兩節，可以拖拉向量看矩陣怎麼搬動平面。
     - **中文筆記（資工所考生整理）**：[矩陣與線性方程組](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter01/)，有反矩陣的性質整理。
 
 #### 換你試試（答案就在下面，先遮住）
@@ -425,39 +830,91 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
 4. 如果左邊化出一整列 0，$A$ **不可逆**，停下來回答「不存在」。
 5. **驗算**：算 $AA^{-1}$ 的一兩個位置，看是不是 1 和 0。
 
-**為什麼有效**：每個列運算都等於左乘一個矩陣。把 $A$ 化成 $I$ 的所有運算合起來就是 $A^{-1}$；同樣的運算作用在 $I$ 上，得到的就是 $A^{-1}I=A^{-1}$。
+**為什麼有效**（Interactive Linear Algebra〈Matrix Inverses〉一節的說法）：
 
-!!! example "中山乙組 111 Q1（18%）：求 $A=\begin{bmatrix}1&-1&0\\2&1&3\\0&2&1\end{bmatrix}$ 的反矩陣"
+- 對 $I$ 做一次列運算得到的矩陣叫**基本矩陣**（elementary matrix）。例如 3×3 的 $R_2-2R_1$ 對應
+
+    $$E=\begin{bmatrix}1&0&0\\-2&1&0\\0&0&1\end{bmatrix}$$
+
+- 對 $A$ 做這個列運算，等於算 $EA$。（乘乘看：$EA$ 的第 2 列是 $-2\times$（$A$ 的第 1 列）$+$（$A$ 的第 2 列）。）
+- 把 $A$ 化成 $I$ 用了 $k$ 次列運算：$E_k\cdots E_2E_1A=I$，所以 $E_k\cdots E_1$ 就是 $A^{-1}$。
+- 右半邊的 $I$ 也被做了一模一樣的運算：$E_k\cdots E_1I=A^{-1}$。所以左邊變成 $I$ 的那一刻，右邊剛好是 $A^{-1}$。
+
+!!! example "中山乙組 111 Q1（18%）"
+    <div class="en-q" markdown="1">
+
+    1\. (18%) Find the inverse of the following matrix?
+
+    $$A=\begin{bmatrix}1&-1&0\\2&1&3\\0&2&1\end{bmatrix}$$
+
+    </div>
+
+    **這題在問什麼**　求 $A^{-1}$。句尾的問號是原題的寫法，意思就是「求反矩陣」。18% 是大題，每一步列運算都要寫出來。
+
+    **怎麼解**
+
+    1. 寫出 $[A\mid I]$。
+    2. 第 1 欄：用第 1 列的 1 消掉下面的 2。
+    3. 第 2 欄：想辦法讓 pivot 變成 1（避開分數），再消掉下面的數。
+    4. 第 3 欄：pivot 除成 1，再由下往上把 pivot 上面清成 0。
+    5. 讀右半邊，挑兩格驗算。
+
+    **詳解**
+
     $$\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\2&1&3&0&1&0\\0&2&1&0&0&1\end{array}\right]\xrightarrow{R_2-2R_1}\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&3&3&-2&1&0\\0&2&1&0&0&1\end{array}\right]$$
 
-    想避開分數：用 $R_2-R_3$ 讓第 2 列的 pivot 變成 1。
+    第 2 列的 pivot 是 3，直接除會出現分數。觀察到 $3-2=1$，先做 $R_2-R_3$，再用新的第 2 列消掉下面的 2：
 
     $$\xrightarrow{R_2-R_3}\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&1&2&-2&1&-1\\0&2&1&0&0&1\end{array}\right]\xrightarrow{R_3-2R_2}\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&1&2&-2&1&-1\\0&0&-3&4&-2&3\end{array}\right]$$
 
-    $R_3\div(-3)$：$[0\ 0\ 1\mid -\frac43\ \ \frac23\ \ -1]$。
+    左邊是階梯形了。第 3 列除以 $-3$，再往上清：
 
-    往上清：$R_2-2R_3$ 得 $[0\ 1\ 0\mid \frac23\ \ -\frac13\ \ 1]$；$R_1+R_2$ 得 $[1\ 0\ 0\mid \frac53\ \ -\frac13\ \ 1]$。
+    $$\xrightarrow{R_3\div(-3)}\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&1&2&-2&1&-1\\0&0&1&-\frac43&\frac23&-1\end{array}\right]\xrightarrow{R_2-2R_3}\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&1&0&\frac23&-\frac13&1\\0&0&1&-\frac43&\frac23&-1\end{array}\right]$$
 
-    $$A^{-1}=\begin{bmatrix}\frac53&-\frac13&1\\[2pt]\frac23&-\frac13&1\\[2pt]-\frac43&\frac23&-1\end{bmatrix}=\frac13\begin{bmatrix}5&-1&3\\2&-1&3\\-4&2&-3\end{bmatrix}$$
+    $$\xrightarrow{R_1+R_2}\left[\begin{array}{ccc|ccc}1&0&0&\frac53&-\frac13&1\\0&1&0&\frac23&-\frac13&1\\0&0&1&-\frac43&\frac23&-1\end{array}\right]$$
+
+    左邊變成 $I$，右邊就是答案。分數提出來，比較不容易抄錯：
+
+    $$A^{-1}=\frac13\begin{bmatrix}5&-1&3\\2&-1&3\\-4&2&-3\end{bmatrix}$$
 
     **驗算**：$A$ 的第 2 列 $(2,1,3)$ 乘 $A^{-1}$ 的第 2 欄 $(-\frac13,-\frac13,\frac23)$：$-\frac23-\frac13+2=1$ ✓；乘第 3 欄 $(1,1,-1)$：$2+1-3=0$ ✓。
 
 #### 換你試試
 
-**T-1.**（中山乙組 113 Q2，15%）求 $B=\begin{bmatrix}-4&0&5\\-3&3&5\\-1&2&2\end{bmatrix}$ 的反矩陣。
+<div class="exq" markdown="1">
+
+**T-1.**（中山乙組 113 Q2，15%）Let B denote the matrix 是「令 $B$ 代表下面這個矩陣」，要求 $B^{-1}$。
+
+<div class="en-q" markdown="1">
+
+2\. (15%) Let $B$ denote the matrix. Compute the inverse matrix of $B$.
+
+$$B=\begin{bmatrix}-4&0&5\\-3&3&5\\-1&2&2\end{bmatrix}$$
+
+</div>
+
+</div>
 
 ??? quiz "看答案"
-    先把第 3 列換到最上面並乘 $-1$，pivot 變成 1：
+    **怎麼解**：第 1 欄沒有 1 可以當 pivot，但第 3 列開頭是 $-1$：把第 3 列換到最上面，再乘 $-1$。之後一樣「先清下面、再清上面」。
 
-    $$\left[\begin{array}{ccc|ccc}1&-2&-2&0&0&-1\\-3&3&5&0&1&0\\-4&0&5&1&0&0\end{array}\right]\xrightarrow[R_3+4R_1]{R_2+3R_1}\left[\begin{array}{ccc|ccc}1&-2&-2&0&0&-1\\0&-3&-1&0&1&-3\\0&-8&-3&1&0&-4\end{array}\right]$$
+    **詳解**
 
-    $R_3-3R_2$：$[0\ 1\ 0\mid 1\ -3\ 5]$，剛好是乾淨的一列，把它換到第 2 列。原本的第 2 列加上它的 3 倍：$[0\ 0\ -1\mid 3\ -8\ 12]$，乘 $-1$ 得 $[0\ 0\ 1\mid -3\ 8\ -12]$。
+    $$\left[\begin{array}{ccc|ccc}-4&0&5&1&0&0\\-3&3&5&0&1&0\\-1&2&2&0&0&1\end{array}\right]\xrightarrow[-R_1]{R_1\leftrightarrow R_3}\left[\begin{array}{ccc|ccc}1&-2&-2&0&0&-1\\-3&3&5&0&1&0\\-4&0&5&1&0&0\end{array}\right]$$
 
-    最後 $R_1+2R_2+2R_3$：$[1\ 0\ 0\mid -4\ 10\ -15]$。
+    $$\xrightarrow[R_3+4R_1]{R_2+3R_1}\left[\begin{array}{ccc|ccc}1&-2&-2&0&0&-1\\0&-3&-1&0&1&-3\\0&-8&-3&1&0&-4\end{array}\right]\xrightarrow{R_3-3R_2}\left[\begin{array}{ccc|ccc}1&-2&-2&0&0&-1\\0&-3&-1&0&1&-3\\0&1&0&1&-3&5\end{array}\right]$$
+
+    第 3 列變成乾淨的 $(0,1,0)$，把它換到第 2 列當 pivot，再消掉下面的 $-3$：
+
+    $$\xrightarrow{R_2\leftrightarrow R_3}\left[\begin{array}{ccc|ccc}1&-2&-2&0&0&-1\\0&1&0&1&-3&5\\0&-3&-1&0&1&-3\end{array}\right]\xrightarrow[-R_3]{R_3+3R_2}\left[\begin{array}{ccc|ccc}1&-2&-2&0&0&-1\\0&1&0&1&-3&5\\0&0&1&-3&8&-12\end{array}\right]$$
+
+    最後一步清第 1 列：$R_1+2R_2+2R_3$，右半邊是 $(0,0,-1)+2(1,-3,5)+2(-3,8,-12)=(-4,10,-15)$：
 
     $$B^{-1}=\begin{bmatrix}-4&10&-15\\1&-3&5\\-3&8&-12\end{bmatrix}$$
 
-    答案全是整數，因為 $\det B=1$。驗算：$B$ 的第 1 列 $(-4,0,5)$ 乘第 1 欄 $(-4,1,-3)$：$16+0-15=1$ ✓。
+    答案全是整數，因為 $\det B=1$（[2.2](#u2-2) 的公式：$B^{-1}=\frac1{\det B}\operatorname{adj}B$）。
+
+    **驗算**：$B$ 的第 1 列 $(-4,0,5)$ 乘第 1 欄 $(-4,1,-3)$：$16+0-15=1$ ✓；乘第 2 欄 $(10,-3,8)$：$-40+0+40=0$ ✓。
 
 **T-2.** 判斷 $\begin{bmatrix}1&2&3\\2&4&7\\3&6&10\end{bmatrix}$ 是否可逆。
 
@@ -470,54 +927,158 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
 
 $$A^{-1}=\frac1{\det A}\operatorname{adj}A,\qquad \operatorname{adj}A=(\text{餘因子矩陣})^T$$
 
-- **餘因子** $C_{ij}=(-1)^{i+j}M_{ij}$，$M_{ij}$ 是刪掉第 $i$ 列、第 $j$ 欄後剩下的行列式。正負號像棋盤：$\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}$。
-- **最常錯的地方**：餘因子矩陣算完要**轉置**才是 $\operatorname{adj}A$。
-- 適合 $\det A$ 很好算、或題目問 $\operatorname{adj}A$ 的時候。3×3 要算 9 個 2×2 行列式，時間和列運算法差不多。
+- **子行列式**（minor）$M_{ij}$：刪掉第 $i$ 列、第 $j$ 欄後剩下的行列式。
+- **餘因子**（cofactor）$C_{ij}=(-1)^{i+j}M_{ij}$。正負號像棋盤，左上角是 $+$：$\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}$。
+- **伴隨矩陣**（adjugate，有的課本叫 adjoint）$\operatorname{adj}A$：把 9 個餘因子排成矩陣，再**轉置**。最常錯的就是忘記轉置。
 
-!!! example "中山乙組 100 Q3.2（5%）：$B=\begin{bmatrix}2&1&-1\\1&-3&1\\1&3&-3\end{bmatrix}$，求 $B^{-1}$"
-    **行列式**（第 1 列展開）：$2(9-3)-1(-3-1)+(-1)(3+3)=12+4-6=10$。
+**為什麼成立**：$A\operatorname{adj}A$ 的對角線位置，是「$A$ 的第 $i$ 列乘上第 $i$ 列的餘因子」，就是沿第 $i$ 列展開的 $\det A$；其他位置是「第 $i$ 列乘上第 $j$ 列的餘因子」，等於一個有兩列相同的行列式，是 0。所以 $A\operatorname{adj}A=(\det A)I$，兩邊除以 $\det A$ 就是公式。
 
-    **9 個餘因子**（注意棋盤正負號）：
+3×3 要算 9 個 2×2 行列式，時間和列運算法差不多。題目問 $\operatorname{adj}A$、或 $\det A$ 很好算的時候用這個方法。
 
-    $$C=\begin{bmatrix}6&4&6\\0&-5&-5\\-2&-3&-7\end{bmatrix}$$
+!!! example "中山乙組 100 Q3（25%）"
+    <div class="en-q" markdown="1">
 
-    例如 $C_{12}=-\begin{vmatrix}1&1\\1&-3\end{vmatrix}=-(-3-1)=4$，$C_{31}=+\begin{vmatrix}1&-1\\-3&1\end{vmatrix}=1-3=-2$。
+    3\. (25%)
+
+    <div class="dim" markdown="1">
+
+    3.1 (10%) Given $f(x)=x$, $g(x)=x^2$, find the *Inner Product* and *norms* of $f(x)$ and $g(x)$ on the interval $0\le x\le 1$.
+
+    </div>
+
+    3.2 (5%) Let $B=\begin{bmatrix}2&1&-1\\1&-3&1\\1&3&-3\end{bmatrix}$, find $B^{-1}$.
+
+    <div class="dim" markdown="1">
+
+    3.3 (5%) Find the rank of matrix $B$, *Rank*$(B)$, where $B=\begin{bmatrix}3&1&4&0\\1&0&1&-2\\2&1&3&2\end{bmatrix}$.
+
+    3.4 (5%) An $n\times n$ matrix $B$ is orthogonal if $B^{-1}= B^T$. Determine whether $B=\begin{bmatrix}\frac{\sqrt3}{2}&\frac{1}{-2}\\\frac12&\frac{\sqrt3}{2}\end{bmatrix}$ is orthogonal and find $B^{-1}$.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　四小題各自獨立。3.2、3.3、3.4 都把矩陣叫 $B$，但它們是**三個不同的矩陣**。這一節做 3.2：求 $3\times3$ 的反矩陣。其他小題（淡色）：
+
+    - 3.1 是函數的內積，在 [6.5](#u6-5)。
+    - 3.3 和中山 102 Q3(c) 是同一個矩陣，[1.1](#u1-1) 解過，rank 是 2。
+    - 3.4 是正交矩陣，在 [7.1](#u7-1)。矩陣右上角印成 $\frac1{-2}$，就是 $-\frac12$。
+
+    **怎麼解（3.2，用伴隨矩陣法）**
+
+    1. 算 9 個餘因子，注意棋盤正負號。
+    2. 用第 1 列和它的餘因子算 $\det B$（不用另外展開）。
+    3. 餘因子矩陣轉置，除以 $\det B$。
+    4. 驗算 $BB^{-1}$ 的一格。
+
+    **詳解**　每個餘因子是「刪掉那一列、那一欄，剩下的 2×2 行列式，再配上正負號」。例如 $C_{12}$ 刪掉第 1 列、第 2 欄：
+
+    $$C_{12}=-\begin{vmatrix}1&1\\1&-3\end{vmatrix}=-(-3-1)=4$$
+
+    九個全部列出來：
+
+    - 第 1 列：$C_{11}=+(9-3)=6$，$C_{12}=-(-3-1)=4$，$C_{13}=+(3+3)=6$
+    - 第 2 列：$C_{21}=-(-3+3)=0$，$C_{22}=+(-6+1)=-5$，$C_{23}=-(6-1)=-5$
+    - 第 3 列：$C_{31}=+(1-3)=-2$，$C_{32}=-(2+1)=-3$，$C_{33}=+(-6-1)=-7$
+
+    **行列式**（沿第 1 列展開，直接用上面算好的 $C_{11},C_{12},C_{13}$）：${\det B=2\cdot6+1\cdot4+(-1)\cdot6=10}$。
 
     **轉置再除以 10**：
 
-    $$B^{-1}=\frac1{10}\begin{bmatrix}6&0&-2\\4&-5&-3\\6&-5&-7\end{bmatrix}$$
+    $$C=\begin{bmatrix}6&4&6\\0&-5&-5\\-2&-3&-7\end{bmatrix},\qquad B^{-1}=\frac1{10}C^T=\frac1{10}\begin{bmatrix}6&0&-2\\4&-5&-3\\6&-5&-7\end{bmatrix}$$
 
-    **驗算**：$B$ 的第 1 列 $(2,1,-1)$ 乘第 1 欄 $(6,4,6)$：$12+4-6=10$，除以 10 得 1 ✓。
+    **驗算**：$B$ 的第 1 列 $(2,1,-1)$ 乘 $C^T$ 的第 1 欄 $(6,4,6)$：$12+4-6=10$，除以 10 得 1 ✓；乘第 2 欄 $(0,-5,-5)$：$0-5+5=0$ ✓。
 
 #### $(AB)^{-1}$：不用把 A、B 算出來
 
-!!! example "中山乙組 102 Q3(a)（5%）：已知 $A^{-1}=\begin{bmatrix}1&2&-1\\3&4&2\\0&1&-2\end{bmatrix}$、$B^{-1}=\begin{bmatrix}0&1&1\\1&0&1\\-2&3&2\end{bmatrix}$，求 $(AB)^{-1}$"
-    $(AB)^{-1}=B^{-1}A^{-1}$，**$B^{-1}$ 在左邊**：
+!!! example "中山乙組 102 Q3(a)（5%）"
+    <div class="en-q" markdown="1">
+
+    3\. (25%) Matrices and Linear Systems
+
+    (a) (5%) Given $\mathbf A^{-1}=\begin{bmatrix}1&2&-1\\3&4&2\\0&1&-2\end{bmatrix}$, $\mathbf B^{-1}=\begin{bmatrix}0&1&1\\1&0&1\\-2&3&2\end{bmatrix}$, find $(\mathbf{AB})^{-1}$
+
+    <div class="dim" markdown="1">
+
+    (b) (10%) Solve the following linear system by using Gauss-Jordon elimination: $x_1-x_2+x_3=4$, $3x_1+2x_2+x_3=2$, $4x_1+2x_2+2x_3=8$. Please show step-by-step operations; otherwise, no points will be given.
+
+    (c) (5%) Find Rank(**A**), $\mathbf A=\begin{bmatrix}3&1&4&0\\1&0&1&-2\\2&1&3&2\end{bmatrix}$
+
+    (d) (5%) Find matrix **A** representing the linear transformation that maps $(x_1, x_2)$ onto $(2x_1-5x_2,\ 3x_1+4x_2)$
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　題目給的是 $A^{-1}$ 和 $B^{-1}$（不是 $A$、$B$），要你求乘積 $AB$ 的反矩陣。(b)(c) 在 [1.1](#u1-1)，(d) 在 [4.1](#u4-1)。
+
+    **怎麼解**　用 $(AB)^{-1}=B^{-1}A^{-1}$，**$B^{-1}$ 在左邊**，直接相乘。把 $A$、$B$ 先求出來再相乘，是浪費時間又容易錯。
+
+    **詳解**
 
     $$B^{-1}A^{-1}=\begin{bmatrix}0&1&1\\1&0&1\\-2&3&2\end{bmatrix}\begin{bmatrix}1&2&-1\\3&4&2\\0&1&-2\end{bmatrix}=\begin{bmatrix}3&5&0\\1&3&-3\\7&10&4\end{bmatrix}$$
 
-    例如第 3 列第 1 欄：$(-2)(1)+3(3)+2(0)=7$。題目給反矩陣就是要你直接相乘，**把 $A$、$B$ 求出來再相乘是浪費時間**。
+    每一格都是「左邊的列」乘「右邊的欄」。例如第 3 列第 1 欄：${(-2)(1)+3(3)+2(0)=7}$；第 1 列第 2 欄：$0\cdot2+1\cdot4+1\cdot1=5$。
+
+    **常見錯誤**：寫成 $A^{-1}B^{-1}$，會得到完全不同的矩陣（這題 $A^{-1}B^{-1}$ 的第 1 列是 $(4,-2,1)$）。
 
 #### 證明題：用定義代進去
 
-證明題不用想得很難：**把要證的東西照定義展開，用題目給的條件一步一步換掉**。
+證明題不用想得很難：**把要證的東西照定義展開，用題目給的條件一步一步換掉**。每一步等號後面，寫出用了哪個條件。
 
-!!! example "中山乙組 106 Q1（16%）：$A^2=A$ 叫 idempotent。$A$、$B$ 是 $n\times n$ idempotent 矩陣"
-    **1.1（4%）若 $AB=BA$，證明 $AB$ 是 idempotent。**
+!!! example "中山乙組 106 Q1（16%）"
+    <div class="en-q" markdown="1">
 
-    $(AB)^2=ABAB=A(BA)B=A(AB)B=A^2B^2=AB$。第三個等號用了 $BA=AB$，第五個用了 $A^2=A$、$B^2=B$。
+    1\. (16%) If $A$ is an $n\times n$ matrix, then $A$ is called **idempotent** if $A^2 = A$. Let $A$ and $B$ be $n\times n$ idempotent matrices.
 
-    **1.2（4%）證明 $A^T$ 是 idempotent。**
+    1.1 (4%) Show that $AB$ is idempotent if $AB = BA$.
 
-    $(A^T)^2=A^TA^T=(AA)^T=(A^2)^T=A^T$。用到 $(XY)^T=Y^TX^T$。
+    1.2 (4%) Show that if $A$ is idempotent, then $A^T$ is idempotent.
 
-    **1.3（4%）$A+B$ 是 idempotent 嗎？**
+    1.3 (4%) Is $A+B$ idempotent? Justify your answer.
 
-    不一定。$(A+B)^2=A^2+AB+BA+B^2=A+B+(AB+BA)$，要 $AB+BA=0$ 才成立。**反例**：$A=B=I$，$(2I)^2=4I\ne2I$。注意展開時 $AB$ 和 $BA$ 不能合併成 $2AB$。
+    1.4 (4%) Find all values of $k$ for which $kA$ is also idempotent.
 
-    **1.4（4%）$kA$ 何時是 idempotent？**
+    </div>
 
-    $(kA)^2=k^2A^2=k^2A$，要等於 $kA$：$(k^2-k)A=0$。$A\ne0$ 時 $k=0$ 或 $k=1$；$A=0$ 時任何 $k$ 都可以。
+    **這題在問什麼**　題目先定義一個新名詞：$A^2=A$ 叫 idempotent（冪等，「做兩次跟做一次一樣」）。$A$、$B$ 都滿足 $A^2=A$、$B^2=B$，然後問四件事：
+
+    - 1.1 Show：證明「$AB=BA$ 的時候，$AB$ 也是 idempotent」，也就是證明 $(AB)^2=AB$。
+    - 1.2 Show：證明 $(A^T)^2=A^T$。
+    - 1.3 問 $A+B$ 是不是一定 idempotent。Justify your answer：要說理由，答「不一定」就要舉反例。
+    - 1.4 Find all values of $k$：$k$ 是多少時 $(kA)^2=kA$，**全部**的 $k$ 都要找出來。
+
+    **怎麼解**　每一小題都是：寫出要證的式子的左邊，用 $A^2=A$、$B^2=B$、題目給的條件化簡，看能不能化成右邊。
+
+    **1.1 詳解**
+
+    $$(AB)^2=(AB)(AB)=A(BA)B=A(AB)B=(AA)(BB)=A^2B^2=AB$$
+
+    第三個等號用了題目給的 $BA=AB$，最後一個等號用了 $A^2=A$、$B^2=B$。
+
+    **1.2 詳解**
+
+    $$(A^T)^2=A^TA^T=(AA)^T=(A^2)^T=A^T$$
+
+    第二個等號用了 $(XY)^T=Y^TX^T$（這裡 $X=Y=A$）。
+
+    **1.3 詳解**　**不一定**。展開：
+
+    $$(A+B)^2=A^2+AB+BA+B^2=A+B+(AB+BA)$$
+
+    要 $AB+BA=0$ 才會等於 $A+B$。注意 $AB$ 和 $BA$ **不能**合併成 $2AB$。
+
+    - **反例**（不成立）：$A=B=I$。$I^2=I$ 是 idempotent，但 $(2I)^2=4I\ne2I$。
+    - **成立的例子**：$A=\begin{bmatrix}1&0\\0&0\end{bmatrix}$、$B=\begin{bmatrix}0&0\\0&1\end{bmatrix}$，$AB=BA=0$，$A+B=I$ 是 idempotent。
+
+    所以答案是「不一定」，寫出上面的反例就有理由了。
+
+    **1.4 詳解**　$(kA)^2=k^2A^2=k^2A$，要等於 $kA$：
+
+    $$k^2A=kA\iff(k^2-k)A=0$$
+
+    - $A\ne0$ 時，要 $k^2-k=0$，所以 $k=0$ 或 $k=1$。
+    - $A=0$（零矩陣也是 idempotent）時，任何 $k$ 都可以。
 
 #### 換你試試
 
@@ -539,23 +1100,49 @@ $$A^{-1}=\frac1{\det A}\operatorname{adj}A,\qquad \operatorname{adj}A=(\text{餘
 
 ### 2.3 行列式 {#u2-3}
 
-#### 行列式是什麼
+#### 行列式是什麼：面積放大幾倍
 
-2×2：$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$。它是兩個欄向量圍成的**平行四邊形面積**（正負號表示方向）。3×3 是三個欄向量圍成的平行六面體體積。
+回到 [2.0](#u2-0) 的圖：$A=\begin{bmatrix}3&1\\1&2\end{bmatrix}$ 把面積 1 的正方形變成面積 5 的平行四邊形。**$\det A$ 就是 $A$ 把面積放大的倍數**（3Blue1Brown 第 6 集）。任何形狀被 $A$ 送過去，面積都乘上 $|\det A|$。
 
-所以 $\det A=0$ 就是「欄向量被壓扁了」（共線、共平面），也就是 $A$ 不可逆。這是行列式最重要的用途：**判斷可不可逆**。
+$$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc,\qquad\det\begin{bmatrix}3&1\\1&2\end{bmatrix}=6-1=5$$
+
+為什麼是 $ad-bc$：把兩個欄 $(a,c)$、$(b,d)$ 圍成的平行四邊形放進 $(a+b)\times(c+d)$ 的長方形，扣掉四個直角三角形和兩個小長方形，剩下的面積剛好是 $ad-bc$。
+
+- **正負號**：$\det A<0$ 表示平面被「翻面」了（像照鏡子），面積還是 $|\det A|$。
+- **$\det A=0$**：面積變成 0，平面被壓成一條線或一個點。這正是 2.0 說的「被壓扁、沒辦法復原」，所以 **$\det A=0\iff A$ 不可逆**。這是行列式最重要的用途。
+- **3×3**：$\det A$ 是三個欄向量圍成的平行六面體體積，也就是體積放大的倍數。
 
 #### 三種算法
 
 1. **2×2**：$ad-bc$。
-2. **餘因子展開**：沿任何一列或一欄展開，$\det A=\sum_j a_{ij}C_{ij}$。**挑 0 最多的列或欄**，0 的項不用算。
+2. **餘因子展開**（cofactor expansion）：沿任何一列或一欄展開，$\det A=\sum_j a_{ij}C_{ij}$，正負號照棋盤。**挑 0 最多的列或欄**，0 的項不用算。
 3. **列運算化成三角形**：三角矩陣的行列式 ＝ 對角線相乘。列運算對行列式的影響：
 
-| 列運算 | 行列式變成 |
-|---|---|
-| 交換兩列 | 乘 ${-1}$ |
-| 某一列乘 $k$ | 乘 $k$ |
-| 某一列加上另一列的倍數 | **不變** |
+| 列運算 | 行列式變成 | 用面積想 |
+|---|---|---|
+| 交換兩列 | 乘 ${-1}$ | 翻面 |
+| 某一列乘 $k$ | 乘 $k$ | 一條邊拉長 $k$ 倍 |
+| 某一列加上另一列的倍數 | **不變** | 推擠：底和高都沒變（下圖） |
+
+行列式也等於**各列**圍成的面積（因為 $\det A^T=\det A$）。把第 1 列的倍數加到第 2 列，第 2 列這條邊沿著第 1 列的方向滑過去，底和高都沒變：
+
+<figure class="fig">
+<svg viewBox="0 0 370 135" style="max-width:420px" role="img" aria-label="左：兩列 (3,0) 和 (0,2) 圍成長方形，面積 6。右：第 2 列加上第 1 列的三分之一倍變成 (1,2)，圍成平行四邊形，底 3、高 2，面積還是 6。">
+<path class="fb" d="M50,100 L140,100 L140,40 L50,40 Z"/>
+<path class="dash" d="M225,100 L315,100 L315,40 L225,40 Z"/>
+<path class="fc" d="M225,100 L315,100 L345,40 L255,40 Z"/>
+<path class="arw" d="M155,72 H183"/>
+<path class="ah" d="M191,72 L181,67 L181,77 Z"/>
+<text x="172" y="58" class="sm" text-anchor="middle">R₂ + R₁/3</text>
+<text x="95" y="76" class="tb" text-anchor="middle">面積 6</text>
+<text x="285" y="76" class="tc" text-anchor="middle">面積 6</text>
+<text x="95" y="120" class="sm" text-anchor="middle">(3, 0)</text>
+<text x="270" y="120" class="sm" text-anchor="middle">(3, 0)</text>
+<text x="44" y="74" class="sm" text-anchor="end">(0, 2)</text>
+<text x="252" y="30" class="sm" text-anchor="end">(1, 2)</text>
+</svg>
+<figcaption>左：兩列 (3, 0)、(0, 2) 圍成長方形，行列式 6。右：做 R₂ + R₁/3 後，第 2 列變成 (1, 2)，上邊往右滑（虛線是原來的位置），底還是 3、高還是 2，行列式還是 6。</figcaption>
+</figure>
 
 !!! trap "Sarrus 斜線法只能用在 3×3"
     「往右下斜三條相乘加起來、往左下斜三條相乘減掉」只對 3×3 有效。4×4 以上用這個方法一定錯。
@@ -564,7 +1151,7 @@ $$A^{-1}=\frac1{\det A}\operatorname{adj}A,\qquad \operatorname{adj}A=(\text{餘
 
 | 性質 | 說明 |
 |---|---|
-| ${\det(AB)=\det A\cdot\det B}$ | 乘法可以拆開 |
+| ${\det(AB)=\det A\cdot\det B}$ | 先放大 $\det B$ 倍、再放大 $\det A$ 倍 |
 | ${\det(A^T)=\det A}$ | 所以「列」的性質對「欄」也成立 |
 | ${\det(A^{-1})=\dfrac1{\det A}}$ | 由 ${AA^{-1}=I}$ 推得 |
 | ${\det(kA)=k^n\det A}$ | ${n\times n}$ 矩陣，**每一列**都乘了 $k$ |
@@ -574,53 +1161,110 @@ $$A^{-1}=\frac1{\det A}\operatorname{adj}A,\qquad \operatorname{adj}A=(\text{餘
 | 區塊三角 $\begin{bmatrix}B&C\\0&D\end{bmatrix}$ | ${\det B\cdot\det D}$ |
 | $\det(\operatorname{adj}A)=(\det A)^{n-1}$ | 由 ${A\operatorname{adj}A=(\det A)I}$ 推得 |
 
-!!! example "中正 109 Q1（10%）：計算 $\det\begin{bmatrix}0&1&5\\3&-6&9\\2&6&1\end{bmatrix}$"
+!!! example "中正 109 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. (10%) Compute the determinant of
+
+    $$A=\begin{bmatrix}0&1&5\\3&-6&9\\2&6&1\end{bmatrix}$$
+
+    </div>
+
+    **這題在問什麼**　算一個 3×3 行列式。10% 的分數，過程要寫。
+
+    **怎麼解**　兩種方法都會，用一種算、另一種驗算：列運算化成上三角（記得交換列要變號、提出公因數要乘回去），或沿 0 最多的列展開。
+
     **方法一：列運算**
 
     $$\begin{vmatrix}0&1&5\\3&-6&9\\2&6&1\end{vmatrix}\overset{R_1\leftrightarrow R_2}{=}-\begin{vmatrix}3&-6&9\\0&1&5\\2&6&1\end{vmatrix}=-3\begin{vmatrix}1&-2&3\\0&1&5\\2&6&1\end{vmatrix}$$
 
-    （交換列要變號；第 1 列提出公因數 3。）再 $R_3-2R_1$ 得 $(0,10,-5)$，$R_3-10R_2$ 得 $(0,0,-55)$：
+    （交換兩列要變號；第 1 列的 $(3,-6,9)$ 提出公因數 3。）再 $R_3-2R_1$ 得 $(0,10,-5)$，$R_3-10R_2$ 得 $(0,0,-55)$，這兩步不改變行列式：
 
     $$=-3\begin{vmatrix}1&-2&3\\0&1&5\\0&0&-55\end{vmatrix}=-3\cdot1\cdot1\cdot(-55)=165$$
 
-    **方法二：第 1 列展開**（第一個是 0，少算一項）：$0-1\cdot(3-18)+5\cdot(18+12)=15+150=165$ ✓。兩種方法互相驗算。
+    **方法二：沿第 1 列展開**（第一個是 0，少算一項）：
 
-!!! example "中山乙組 114 Q2.1（8%）：計算 5×5 行列式，寫出用的方法"
-    $$A=\begin{bmatrix}2&0&0&-3&1\\0&0&0&0&7\\-3&2&0&-1&-6\\2&-2&-1&1&4\\0&0&0&4&3\end{bmatrix}$$
+    $$0\cdot C_{11}+1\cdot\left(-\begin{vmatrix}3&9\\2&1\end{vmatrix}\right)+5\cdot\begin{vmatrix}3&-6\\2&6\end{vmatrix}=-(3-18)+5(18+12)=15+150=165$$
 
-    **方法：一直挑只有一個非 0 數的列展開。**
+    兩種方法答案一樣 ✓。
 
-    1. 第 2 列只有 $a_{25}=7$。位置 $(2,5)$ 的正負號是 $(-1)^{2+5}=-1$：$\det A=-7\det M$，$M$ 是刪掉第 2 列、第 5 欄的 4×4：
+!!! example "中山乙組 114 Q2（16%）"
+    <div class="en-q" markdown="1">
+
+    2\. (16%) Compute the determinant in each of the following matrices. Indicate clearly the method being used.
+
+    2.1 (8%)
+
+    $$\begin{bmatrix}2&0&0&-3&1\\0&0&0&0&7\\-3&2&0&-1&-6\\2&-2&-1&1&4\\0&0&0&4&3\end{bmatrix}$$
+
+    2.2 (8%)
+
+    $$\begin{bmatrix}1&b&b^2\\b&b^2&b^3\\b^2&b^3&b^4\end{bmatrix}$$
+
+    </div>
+
+    **這題在問什麼**　算兩個行列式。Indicate clearly the method being used：**要寫出用了什麼方法**，例如「沿第 2 列做餘因子展開」「列運算化成上三角」。只寫答案會被扣分。
+
+    **怎麼解**
+
+    - 2.1 是 5×5，不能用 Sarrus。找**只有一個非 0 數**的列或欄做餘因子展開，一次縮小一階，一直縮到 3×3 或三角矩陣。
+    - 2.2 有規律：先找列和列之間的倍數關係，不用硬展開。
+
+    **2.1 詳解**（方法：一直挑只有一個非 0 數的列展開）
+
+    1. 第 2 列只有 $a_{25}=7$。位置 $(2,5)$ 的正負號是 $(-1)^{2+5}=-1$，所以 $\det A=-7\det M$，$M$ 是刪掉第 2 列、第 5 欄的 4×4：
 
         $$M=\begin{bmatrix}2&0&0&-3\\-3&2&0&-1\\2&-2&-1&1\\0&0&0&4\end{bmatrix}$$
 
-    2. $M$ 的最後一列只有 4，位置 $(4,4)$ 正號：$\det M=4\begin{vmatrix}2&0&0\\-3&2&0\\2&-2&-1\end{vmatrix}$。
+    2. $M$ 的最後一列只有 4，位置 $(4,4)$ 是正號：$\det M=4\begin{vmatrix}2&0&0\\-3&2&0\\2&-2&-1\end{vmatrix}$。
     3. 剩下的是下三角，對角線相乘：$2\cdot2\cdot(-1)=-4$。
 
     $\det M=4(-4)=-16$，$\det A=-7(-16)=112$。
 
-!!! example "中山乙組 112 Q1（16%）：1.1 證明 $A$ 可逆；1.2 求 $\det(A^{-1})$"
+    **驗算**（換一條路）：$M$ 的第 3 欄只有一個 $-1$，在位置 $(3,3)$，正號：
+
+    $$\det M=-1\cdot\begin{vmatrix}2&0&-3\\-3&2&-1\\0&0&4\end{vmatrix}=-1\cdot4\cdot\begin{vmatrix}2&0\\-3&2\end{vmatrix}=-1\cdot4\cdot4=-16\ ✓$$
+
+    **2.2 詳解**（方法：列運算）第 2 列 ＝ 第 1 列 × $b$，第 3 列 ＝ 第 1 列 × $b^2$。做 $R_2-bR_1$ 得到整列 0：
+
+    $$\begin{vmatrix}1&b&b^2\\b&b^2&b^3\\b^2&b^3&b^4\end{vmatrix}\overset{R_2-bR_1}{=}\begin{vmatrix}1&b&b^2\\0&0&0\\b^2&b^3&b^4\end{vmatrix}=0$$
+
+    不管 $b$ 是多少，行列式都是 0。
+
+!!! example "中山乙組 112 Q1（16%）"
+    <div class="en-q" markdown="1">
+
+    1\. (16%) The matrix $A$ is shown below.
+
     $$A=\begin{bmatrix}1&2&3&4&5\\-1&6&7&8&9\\0&0&1&11&12\\0&0&0&3&14\\0&0&0&0&5\end{bmatrix}$$
 
-    只差第 2 列的 $-1$ 就是上三角。$R_2+R_1$（不改變行列式）：第 2 列變成 $(0,8,10,12,14)$，矩陣變成上三角，對角線是 $1,8,1,3,5$：
+    1.1 (8%) Show $A$ is invertible.
+
+    1.2 (8%) Find $\det(A^{-1})$.
+
+    </div>
+
+    **這題在問什麼**　1.1 是證明題：要寫出「為什麼可逆」，不能只寫「可逆」。1.2 求 $A^{-1}$ 的行列式。
+
+    **怎麼解**
+
+    - 1.1：用「$\det A\ne0\iff A$ 可逆」（[2.4](#u2-4)）。$A$ 只差第 2 列的 $-1$ 就是上三角，一次列運算就能化成三角形。
+    - 1.2：**不用求 $A^{-1}$**。$AA^{-1}=I$ 兩邊取行列式：$\det A\cdot\det(A^{-1})=\det I=1$，所以 $\det(A^{-1})=1/\det A$。
+
+    **詳解**　$R_2+R_1$（不改變行列式）：第 2 列變成 $(0,8,10,12,14)$，矩陣變成上三角，對角線是 $1,8,1,3,5$：
 
     $$\det A=1\cdot8\cdot1\cdot3\cdot5=120\ne0$$
 
-    所以 $A$ 可逆（1.1），$\det(A^{-1})=\dfrac1{120}$（1.2）。
+    1.1：$\det A=120\ne0$，所以 $A$ 可逆。
 
-    1.2 **不用求 $A^{-1}$**：用 $\det(A^{-1})=1/\det A$。
-
-!!! example "中山乙組 114 Q2.2（8%）：計算 $\det\begin{bmatrix}1&b&b^2\\b&b^2&b^3\\b^2&b^3&b^4\end{bmatrix}$"
-    第 2 列 ＝ 第 1 列 × $b$，第 3 列 ＝ 第 1 列 × $b^2$。**兩列成比例，行列式是 0**（不管 $b$ 是多少）。
-
-    看到題目有規律，先找列（或欄）之間的倍數關係，不用硬展開。
+    1.2：$\det(A^{-1})=\dfrac1{\det A}=\dfrac1{120}$。
 
 #### 換你試試
 
 **T-1.** 計算 $\det\begin{bmatrix}1&2&3\\2&5&7\\3&7&11\end{bmatrix}$。
 
 ??? quiz "看答案"
-    $R_2-2R_1=(0,1,1)$，$R_3-3R_1=(0,1,2)$，$R_3-R_2=(0,0,1)$。上三角，對角線 $1,1,1$，$\det=1$。
+    $R_2-2R_1=(0,1,1)$，$R_3-3R_1=(0,1,2)$，$R_3-R_2=(0,0,1)$。都是「加上另一列的倍數」，行列式不變。上三角，對角線 $1,1,1$，$\det=1$。
 
 **T-2.** 計算 $\det\begin{bmatrix}1&2&0&0\\3&4&0&0\\0&0&2&1\\0&0&5&3\end{bmatrix}$。
 
@@ -630,7 +1274,7 @@ $$A^{-1}=\frac1{\det A}\operatorname{adj}A,\qquad \operatorname{adj}A=(\text{餘
 **T-3.** $A$ 是 3×3，$\det A=5$。求 $\det(2A)$、$\det(A^{-1})$、$\det(A^TA)$、$\det(\operatorname{adj}A)$。
 
 ??? quiz "看答案"
-    $\det(2A)=2^3\cdot5=40$（不是 10）；$\det(A^{-1})=\frac15$；$\det(A^TA)=5\cdot5=25$；$\det(\operatorname{adj}A)=5^{3-1}=25$。
+    $\det(2A)=2^3\cdot5=40$（不是 10，三列各乘了 2）；$\det(A^{-1})=\frac15$；$\det(A^TA)=5\cdot5=25$；$\det(\operatorname{adj}A)=5^{3-1}=25$。
 
 ### 2.4 可逆矩陣定理：是非題的總開關 {#u2-4}
 
@@ -647,17 +1291,50 @@ $A$ 是 $n\times n$ 方陣。下面這些敘述**全部等價**：只要一個�
 9. $A$ 可以寫成基本矩陣（elementary matrix）的乘積。
 10. $T(\mathbf x)=A\mathbf x$ 是一對一，也是映成。
 
+**為什麼全部綁在一起**：這些都在說同一件事：**$A$ 沒有把空間壓扁**。用 pivot 來看最清楚：$n\times n$ 的 $A$ 化簡後，
+
+- 如果**每一欄都有 pivot**（$n$ 個）：RREF 是 $I$、rank $=n$、沒有自由變數（$A\mathbf x=\mathbf 0$ 只有零解）、每一列也都有 pivot（不會出現 $[0\ \cdots\ 0\mid c]$，每個 $\mathbf b$ 都有解）、三角形的對角線都不是 0（$\det\ne0$）。
+- 如果**少了一個 pivot**：出現整列 0、有自由變數、$\det=0$，上面每一條都不成立。
+
+Interactive Linear Algebra 把它整理成〈The Invertible Matrix Theorem〉一節。
+
 **用法**：題目問其中一個，就挑最好檢查的另一個來回答。最好檢查的通常是**行列式**（三角矩陣一眼看出來）或**化簡看 pivot**。
 
-!!! example "中正 115 Q1（5 分）：證明或否定 $A$ 和 $I$ 列等價"
+!!! example "中正 115 Q1（5 分）"
+    <div class="en-q" markdown="1">
+
+    1 (5 pt) Prove or disprove that $A$ is row equivalent to $I$.
+
     $$A=\begin{bmatrix}\pi&0&0&0\\13&2&0&0\\5&105&1&0\\e&3&11&7.7\end{bmatrix}$$
 
-    $A$ 是下三角，$\det A=\pi\cdot2\cdot1\cdot7.7=15.4\pi\ne0$，所以 $A$ 可逆。由可逆矩陣定理，$A$ 和 $I$ 列等價。
+    </div>
 
-    題目放 $\pi$、$e$、105 這些數字是要嚇你，其實只看對角線就好。
+    **這題在問什麼**　row equivalent to $I$：$A$ 能不能用列運算化成單位矩陣 $I$。Prove or disprove：如果對，就證明；如果錯，就說明為什麼不行。
 
-!!! example "中山乙組 109 #17（2%，是非）：$A$ 是 3×3，$A\mathbf x=\mathbf 0$ 只有零解，則對每個 $\mathbf b\in\mathbb R^3$，$A\mathbf x=\mathbf b$ 都有解"
-    **對**。「只有零解」是第 5 條，「每個 $\mathbf b$ 都有解」是第 6 條，兩個等價（前提是 $A$ 是方陣）。
+    **怎麼解**　由可逆矩陣定理，「$A$ 和 $I$ 列等價」$\iff$ $A$ 可逆 $\iff$ $\det A\ne0$。$A$ 是下三角，行列式就是對角線相乘。
+
+    **詳解**　$\det A=\pi\cdot2\cdot1\cdot7.7=15.4\pi\ne0$，所以 $A$ 可逆。由可逆矩陣定理，$A$ 和 $I$ 列等價（敘述正確，要 prove）。
+
+    題目放 $\pi$、$e$、105 這些數字是要嚇你，其實只要看對角線。
+
+!!! example "中山乙組 109 #17（2%，是非題）"
+    <div class="en-q" markdown="1">
+
+    IV\. (20%) Please read the following True/False questions and determine the correctness of each description.
+
+    17\. (2%) If $A$ is a 3×3 matrix such that the system $A\mathbf x = \mathbf 0$ has only the trivial solution, then the equation $A\mathbf x = \mathbf b$ is consistent for every $\mathbf b$ in $\mathbb R^3$.
+
+    </div>
+
+    **這題在問什麼**　trivial solution 是零解，consistent 是有解。問：3×3 的 $A$，如果 $A\mathbf x=\mathbf 0$ 只有零解，是不是每個 $\mathbf b$ 都讓 $A\mathbf x=\mathbf b$ 有解？
+
+    **怎麼解**　「只有零解」是定理的第 5 條，「每個 $\mathbf b$ 都有解」是第 6 條。
+
+    **詳解**　**對（A）**。只有零解 → 沒有自由變數 → 3 欄都有 pivot → 3 列也都有 pivot → 化簡後不會出現 $[0\ 0\ 0\mid c]$，所以每個 $\mathbf b$ 都有解。
+
+    **小心**：這要靠 $A$ 是**方陣**。如果 $A$ 是 4×3，3 欄都有 pivot 但第 4 列沒有，有些 $\mathbf b$ 會無解。
+
+學完這節，可以做 [8.2](#u8-2) 的 C-1（中正 112 Q1(c)），它考的就是這張清單。
 
 #### 觀念小考
 
@@ -671,7 +1348,7 @@ $A$ 是 $n\times n$ 方陣。下面這些敘述**全部等價**：只要一個�
 4. 不一定存在
 
 ??? quiz "看解析"
-    **B**。可逆矩陣的乘積一定可逆，反矩陣順序相反。中山 109 #16 就考「$(AB)^{-1}=A^{-1}B^{-1}$」，答案是錯。
+    **B**。可逆矩陣的乘積一定可逆，反矩陣順序相反（先脫鞋再脫襪子）。中山 109 #16 就考「$(AB)^{-1}=A^{-1}B^{-1}$」，答案是錯。
 
 </div>
 
@@ -722,13 +1399,29 @@ $A$ 是 $n\times n$ 方陣。下面這些敘述**全部等價**：只要一個�
 !!! key "一句話重點"
     這個單元的題目都在問同一件事：**這些向量能組出哪些向量？裡面有沒有多餘的？** 回答的方法也只有一個：把向量排成矩陣的欄，化簡，看 pivot。
 
+#### 考卷上的英文
+
+| 英文 | 意思 | 考卷上的句子 |
+|---|---|---|
+| span | 生成：所有線性組合 | Determine whether the polynomial p … is in the span of $p_1$, $p_2$, and $p_3$.（中正 115） |
+| subspace | 子空間 | Which of the following are subspaces of $\mathbb R^3$ ?（中正 113） |
+| linearly independent | 線性獨立 | $v_1$, $v_5$, $v_6$ are linear independent（中山 108，原題少了 -ly） |
+| basis（複數 bases） | 基底 | Find bases for the row space and the column space of the matrix（中正 114） |
+| dimension | 維度 | Find the dimensions of the following subspaces of $\mathbb R^4$.（中正 109） |
+| All vectors of the form … | 所有長成 … 這樣的向量 | All vectors of the form $(a, b, c, 0)$.（中正 109） |
+| null space / row space / column space | 零空間／列空間／欄空間（台灣課本常叫「行空間」） | Find a basis for the null space of A.（中正 110） |
+| rank / nullity | 秩／零度（null space 的維度） | Find the rank and the nullity of A.（中正 110） |
+| extend … to a basis | 補成基底 | Extend this basis to a basis for $\mathbb R^3$.（中正 110） |
+| coordinate vector | 座標向量 | Find the coordinate vector of v … relative to the basis S（中正 111） |
+| transition matrix | 轉移矩陣（換底矩陣） | Find the transition matrix from B to S.（中正 108） |
+
 ### 3.0 觀念課：span、獨立、基底、維度 {#u3-0}
 
 #### 線性組合與 span
 
 向量 $\mathbf v_1,\dots,\mathbf v_k$ 的**線性組合**是 $c_1\mathbf v_1+\cdots+c_k\mathbf v_k$（$c_i$ 是任意實數）。所有線性組合放在一起，叫做它們的 **span**：「用這些向量組得出來的所有向量」。
 
-在 $\mathbb R^3$ 裡想像：
+3Blue1Brown 第 2 集的想法：每個 $c_i$ 是一個旋鈕，轉動所有旋鈕，箭頭的尖端能走到的所有地方，就是 span。在 $\mathbb R^3$ 裡想像：
 
 | 向量 | span 長什麼樣子 |
 |---|---|
@@ -737,32 +1430,43 @@ $A$ 是 $n\times n$ 方陣。下面這些敘述**全部等價**：只要一個�
 | 兩個平行的向量，例如 $(1,2,0)$、$(2,4,0)$ | 還是一條直線：第二個是多餘的 |
 | 三個「不在同一平面」的向量 | 整個 $\mathbb R^3$ |
 
+**跟單元 1 的關係**：把向量排成矩陣 $A$ 的欄，$A\mathbf x$ 就是各欄的線性組合（[2.0](#u2-0)）。所以
+
+$$A\mathbf x=\mathbf b\ \text{有解}\iff\mathbf b\ \text{在}\ A\ \text{各欄的 span 裡}$$
+
+「$\mathbf p$ 在不在 span 裡」的題目，就是解一個方程組。
+
 #### 線性獨立：沒有多餘的向量
 
-**線性獨立**：沒有任何一個向量可以用其他向量組出來。等價的寫法（考試證明用這個）：
+把向量一個一個加進來：如果每個新向量都帶來**新的方向**（不在前面那些向量的 span 裡），span 就一直變大，這組向量**線性獨立**。如果某個向量已經能用其他向量組出來，它就是多餘的，這組向量**線性相依**。
+
+考試證明用的定義：
 
 $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=0\ \text{這組解}$$
 
-如果有不全為 0 的 $c$ 讓它等於 $\mathbf 0$，就是**線性相依**：例如 $2(1,2,0)-(2,4,0)=\mathbf 0$。
+如果有不全為 0 的 $c$ 讓它等於 $\mathbf 0$，就是相依：例如 $2(1,2,0)-(2,4,0)=\mathbf 0$，所以 $(2,4,0)=2(1,2,0)$ 是多餘的。
+
+用單元 1 的話說：向量排成 $A$ 的欄，**$A\mathbf x=\mathbf 0$ 只有零解（沒有自由變數）⟺ 獨立**。
 
 #### 子空間、基底、維度
 
-- **子空間**：一個集合，裡面的向量怎麼相加、怎麼乘倍數都不會跑出去。在 $\mathbb R^3$ 裡就是：$\{\mathbf 0\}$、通過原點的直線、通過原點的平面、整個 $\mathbb R^3$。**沒通過原點的直線或平面不是子空間**。
-- **基底**：一組**線性獨立**而且 **span 整個空間**的向量。「剛好夠用、沒有多餘」。
-- **維度**：基底裡有幾個向量。平面是 2 維、直線是 1 維。同一個空間可以有很多組基底，但向量個數都一樣。
+- **子空間**：一個集合，裡面的向量怎麼相加、怎麼乘倍數都不會跑出去。在 $\mathbb R^3$ 裡就是：$\{\mathbf 0\}$、通過原點的直線、通過原點的平面、整個 $\mathbb R^3$。**沒通過原點的直線或平面不是子空間**（[3.1](#u3-1) 有圖）。任何一組向量的 span 都是子空間。
+- **基底**：一組**線性獨立**而且 **span 整個空間**的向量，「剛好夠用、沒有多餘」。
+- **維度**：基底裡有幾個向量，也就是「描述這個空間需要幾個參數」。平面是 2 維、直線是 1 維。同一個空間可以有很多組基底，但向量個數都一樣。
 
 #### 不只是箭頭：多項式、矩陣也是向量
 
-只要能相加、能乘倍數，就能當向量。考試常見：
+只要能相加、能乘倍數，就能當向量（3Blue1Brown 第 16 集）。考試常見：
 
-- $P_3$（次數 $\le3$ 的多項式）：$a+bx+cx^2+dx^3$ 對應到 $(a,b,c,d)$，維度 4。
+- $P_3$（次數 $\le3$ 的多項式）：$a+bx+cx^2+dx^3$ 對應到 $(a,b,c,d)$，維度 4。$P_n$ 的維度是 $n+1$。
 - $2\times2$ 矩陣：$\begin{bmatrix}a&b\\c&d\end{bmatrix}$ 對應到 $(a,b,c,d)$，維度 4。
 - 2×2 對稱矩陣：$\begin{bmatrix}a&b\\b&d\end{bmatrix}$ 只有 3 個自由的數，維度 3。
 
 **把它們換成座標 $(a,b,c,\dots)$，就變回 $\mathbb R^n$ 的問題**，一樣用矩陣化簡解。
 
 !!! read "還不懂？看別人怎麼講"
-    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 2 集講 span 和基底，第 7 集講 column space、null space，第 16 集講「多項式也是向量」。
+    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 2 集講 span 和基底，第 7 集講 column space、null space，第 16 集講「多項式也是向量」。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
+    - **互動教科書（英文）**：〈[Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/)〉的 Vector Equations and Spans、Linear Independence、Subspaces、Basis and Dimension 四節，可以拖拉向量看 span 怎麼變。
     - **中文筆記（資工所考生整理）**：[向量空間](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter03/01.html)、[子空間](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter03/02.html)、[生成與線性獨立](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter03/03.html)、[基底與維度](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter03/04.html)。
 
 #### 換你試試（答案就在下面，先遮住）
@@ -785,29 +1489,111 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 2. $\mathbf u,\mathbf v\in W\Rightarrow\mathbf u+\mathbf v\in W$（加法封閉）。
 3. $\mathbf u\in W\Rightarrow c\mathbf u\in W$（純量乘法封閉）。
 
-**快速判斷**：條件是「齊次線性方程式」（等號右邊是 0、沒有平方、絕對值、相乘、常數項）的，一定是子空間；有常數、平方、「可逆」「不可逆」這類條件的，通常不是，**舉一個反例**就好。
+**為什麼一定要過原點**：第 3 條取 $c=0$，$0\cdot\mathbf u=\mathbf 0$ 就一定要在 $W$ 裡。所以先檢查 $\mathbf 0$，不在就直接淘汰。
 
-!!! example "中正 113 Q2（10 分，可能多選）：哪些是 $\mathbb R^3$ 的子空間？"
+<figure class="fig">
+<svg viewBox="0 0 290 200" style="max-width:340px" role="img" aria-label="藍線 W：x−2y=0 通過原點。紅線 L：x−2y=−2 不通過原點。u=(0,1) 和 v=(2,2) 都在 L 上，但 u+v=(2,3) 不在 L 上。">
+<path class="ax" d="M10,160 H285 M60,195 V8"/>
+<path class="lb" d="M20,180 L260,60"/>
+<path class="la" d="M20,140 L220,40"/>
+<path class="arw" d="M60,160 L60,128"/>
+<path class="ah" d="M60,120 L55,130 L65,130 Z"/>
+<path class="arw" d="M60,160 L134.3,85.7"/>
+<path class="ah" d="M140,80 L136.5,90.6 L129.4,83.5 Z"/>
+<path class="arw-c" d="M60,160 L135.6,46.7"/>
+<path class="ah-c" d="M140,40 L138.6,51.1 L130.3,45.5 Z"/>
+<text x="52" y="132" text-anchor="end">u</text>
+<text x="148" y="94">v</text>
+<text x="148" y="44" class="tc">u + v</text>
+<text x="266" y="62" class="tb">W</text>
+<text x="226" y="40" class="ta">L</text>
+<text x="54" y="178" class="sm" text-anchor="end">0</text>
+</svg>
+<figcaption>藍線 W：x − 2y = 0，通過原點，是子空間。紅線 L：x − 2y = −2，沒有通過原點：u = (0, 1)、v = (2, 2) 都在 L 上，u + v = (2, 3) 卻不在 L 上（綠色），所以 L 不是子空間。</figcaption>
+</figure>
+
+**快速判斷**：
+
+- 條件是「**齊次線性方程式**」（等號右邊是 0，沒有平方、絕對值、變數相乘、常數項）的，一定是子空間。可以寫成「參數 × 固定向量」相加，也就是某些向量的 span。
+- 有常數、平方、「可逆」「不可逆」這類條件的，通常不是，**舉一個反例**就好。
+
+!!! example "中正 113 Q2（10 分）"
+    <div class="en-q" markdown="1">
+
+    2\. (10 points) Which of the following are subspaces of $\mathbb R^3$ ? Note that there may be *multiple* answers to this question.
+
+    (a) All vectors of the form $(a, 0, 0)$.
+
+    (b) All vectors of the form $(a, 1, 0)$.
+
+    (c) All vectors of the form $(a, b, c)$ where $b = a + c$.
+
+    (d) All vectors of the form $(a, b, c)$ where $c = a - b$.
+
+    (e) All vectors of the form $(a, -a, 0)$.
+
+    </div>
+
+    **這題在問什麼**　五個集合，哪些是 $\mathbb R^3$ 的子空間。*multiple* answers：答案可能不只一個，要全部選出來。「All vectors of the form $(a,0,0)$」是「所有長成 $(a,0,0)$ 的向量」，$a$ 可以是任何實數。
+
+    **怎麼解**　先看 $\mathbf 0$ 在不在裡面，不在就淘汰；在的話，試著寫成「參數 × 固定向量」相加，寫得出來就是某些向量的 span，一定是子空間。
+
+    **詳解**
+
     | 選項 | 判斷 | 理由 |
     |---|---|---|
-    | (a) $(a,0,0)$ | 是 | 就是 $x$ 軸，$=\operatorname{span}\{(1,0,0)\}$ |
+    | (a) $(a,0,0)$ | 是 | $=a(1,0,0)$，就是 $x$ 軸 |
     | (b) $(a,1,0)$ | **不是** | 第二個分量永遠是 1，$\mathbf 0$ 不在裡面 |
-    | (c) ${b=a+c}$ | 是 | 齊次線性條件 ${a-b+c=0}$，是通過原點的平面 |
-    | (d) ${c=a-b}$ | 是 | ${a-b-c=0}$，同上 |
-    | (e) ${(a,-a,0)}$ | 是 | $=\operatorname{span}\{(1,-1,0)\}$ |
+    | (c) ${b=a+c}$ | 是 | ${(a,a+c,c)}$ ${=a(1,1,0)+c(0,1,1)}$，通過原點的平面 |
+    | (d) ${c=a-b}$ | 是 | ${(a,b,a-b)}$ ${=a(1,0,1)+b(0,1,-1)}$，同上 |
+    | (e) ${(a,-a,0)}$ | 是 | $=a(1,-1,0)$，通過原點的直線 |
 
     答案 **(a)(c)(d)(e)**。
 
-!!! example "中正 112 Q1(b)（2 分）：哪一個是 2×2 實矩陣的子空間？"
-    1. 反對稱矩陣 $A^T=-A$：**是**。$(A+B)^T=A^T+B^T=-A-B=-(A+B)$，$(cA)^T=-cA$，零矩陣也滿足。
-    2. 可逆矩陣：不是。零矩陣不可逆。
-    3. 奇異（不可逆）矩陣：不是。$\begin{bmatrix}1&0\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\0&1\end{bmatrix}=I$，兩個不可逆的加起來可逆了。
-    4. $A^2=0$ 的矩陣：不是。$\begin{bmatrix}0&1\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\1&0\end{bmatrix}=\begin{bmatrix}0&1\\1&0\end{bmatrix}$，平方是 $I\ne0$。
+!!! example "中正 112 Q1(b)（2 分）"
+    <div class="en-q" markdown="1">
+
+    1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+    (b) Which one of the following subset of all 2 × 2 real matrices is a vector subspace.
+
+    (1). All 2 × 2 anti-symmetric matrices that is $A^T = -A$.
+
+    (2). All 2 × 2 invertible matrices.
+
+    (3). All 2 × 2 singular matrices.
+
+    (4). All 2 × 2 matrices that satisfy the property $A^2 = 0$.
+
+    </div>
+
+    **這題在問什麼**　所有 2×2 實矩陣是一個向量空間。四個子集合裡，哪一個是子空間（單選）。anti-symmetric 是「反對稱」（$A^T=-A$），invertible 是可逆，singular 是不可逆。
+
+    **怎麼解**　一個一個檢查三個條件。「是」要說明三個條件都成立，「不是」舉一個反例。
+
+    **詳解**
+
+    1. 反對稱 $A^T=-A$：**是**。零矩陣滿足；$(A+B)^T=A^T+B^T=-A-B=-(A+B)$；$(cA)^T=cA^T=-cA$。
+    2. 可逆矩陣：不是。零矩陣不可逆，$\mathbf 0$ 不在裡面。
+    3. 不可逆矩陣：不是，加法不封閉。$\begin{bmatrix}1&0\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\0&1\end{bmatrix}=I$，兩個不可逆的加起來變成可逆。
+    4. $A^2=0$ 的矩陣：不是。$\begin{bmatrix}0&1\\0&0\end{bmatrix}$、$\begin{bmatrix}0&0\\1&0\end{bmatrix}$ 的平方都是 0，但相加得 $\begin{bmatrix}0&1\\1&0\end{bmatrix}$，平方是 $I\ne0$。
 
     答案 **(1)**。
 
-!!! example "中山乙組 109 #23（2%，是非）：$V$ 含零向量，而且 $\mathbf u,\mathbf v\in V$ 就有 $\mathbf u+\mathbf v\in V$，則 $V$ 是向量空間"
-    **錯**。少了純量乘法封閉。反例：第一象限 $\{(x,y):x\ge0,y\ge0\}$ 含 $\mathbf 0$、加法封閉，但 $(-1)(1,1)=(-1,-1)$ 跑出去了。
+!!! example "中山乙組 109 #23（2%，是非題）"
+    <div class="en-q" markdown="1">
+
+    IV\. (20%) Please read the following True/False questions and determine the correctness of each description.
+
+    23\. (2%) If $V$ is a set that contains the 0-vector, and such that whenever $\mathbf u$ and $\mathbf v$ are in $V$, then $\mathbf u + \mathbf v$ is in $V$, then $V$ is a vector space.
+
+    </div>
+
+    **這題在問什麼**　一個集合 $V$ 含零向量，而且加法封閉。問：這樣就能說 $V$ 是向量空間嗎？
+
+    **怎麼解**　對照三個條件：題目只給了第 1、2 條，少了第 3 條（乘倍數封閉）。找一個「含 $\mathbf 0$、加法封閉，但乘倍數會跑出去」的集合。
+
+    **詳解**　**錯（B）**。反例：第一象限 $\{(x,y):x\ge0,\ y\ge0\}$。它含 $\mathbf 0$，兩個第一象限的向量相加還在第一象限，但 $(-1)(1,1)=(-1,-1)$ 跑出去了。
 
 #### 換你試試
 
@@ -820,44 +1606,117 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 
 **步驟模板**
 
-- **獨立嗎？** 把向量排成矩陣的**欄**，化簡。**每一欄都有 pivot** ⟺ 獨立。方陣的話也可以算行列式：$\det\ne0$ ⟺ 獨立。
+- **獨立嗎？** 把向量排成矩陣的**欄**，化簡。**每一欄都有 pivot** ⟺ 獨立（沒有自由變數，$A\mathbf x=\mathbf 0$ 只有零解）。方陣的話也可以算行列式：$\det\ne0$ ⟺ 獨立。
 - **$\mathbf p$ 在 span 裡嗎？** 解 $c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf p$，也就是化簡 $[\mathbf v_1\ \cdots\ \mathbf v_k\mid\mathbf p]$。有解 ⟺ 在 span 裡。
 - **快速結論**：$\mathbb R^n$ 裡超過 $n$ 個向量一定相依；含零向量一定相依；兩個向量相依 ⟺ 互為倍數。
 
-!!! example "中山乙組 108 Q5（10%）：哪一組線性獨立？"
-    $$\mathbf v_1=\begin{bmatrix}0\\1\\-1\\0\end{bmatrix},\ \mathbf v_2=\begin{bmatrix}0\\1\\0\\-1\end{bmatrix},\ \mathbf v_3=\begin{bmatrix}1\\0\\0\\-1\end{bmatrix},\ \mathbf v_4=\begin{bmatrix}0\\0\\1\\-1\end{bmatrix},\ \mathbf v_5=\begin{bmatrix}1\\0\\-1\\0\end{bmatrix},\ \mathbf v_6=\begin{bmatrix}1\\-1\\0\\0\end{bmatrix}$$
+!!! example "中山乙組 108 Q5（10%）"
+    <div class="en-q" markdown="1">
 
-    (A) $\mathbf v_1,\mathbf v_5,\mathbf v_6$　(B) $\mathbf v_1,\mathbf v_3,\mathbf v_4$　(C) $\mathbf v_4,\mathbf v_5,\mathbf v_6$　(D) $\mathbf v_1,\mathbf v_2,\mathbf v_3$
+    I. All the following questions are multiple-choice questions.
 
-    **(A) 相依**：$\mathbf v_1+\mathbf v_6=(1,0,-1,0)=\mathbf v_5$。其他三組各排成 4×3 矩陣化簡，都有 3 個 pivot，**(B)(C)(D) 都獨立**。
+    5\. (10%)There are six vectors shown below. Please determine the right description
 
-    **離散數學的捷徑**：每個向量都是「一個位置 $+1$、另一個位置 $-1$」，可以看成 4 個點之間的一條邊：$\mathbf v_1$ 是 2–3、$\mathbf v_5$ 是 1–3、$\mathbf v_6$ 是 1–2。**這種向量相依 ⟺ 邊圍成一個圈**。(A) 的三條邊 1–2、2–3、1–3 是三角形，所以相依；(B) 是 2–3、1–4、3–4 這條路徑，沒有圈，所以獨立。
+    $$\vec v_1=\begin{bmatrix}0\\1\\-1\\0\end{bmatrix},\ \vec v_2=\begin{bmatrix}0\\1\\0\\-1\end{bmatrix},\ \vec v_3=\begin{bmatrix}1\\0\\0\\-1\end{bmatrix}$$
 
-!!! example "中正 115 Q3（10 分）：$p=1+x+x^2+x^3$ 在 $p_1=8-2x+x^2-4x^3$、$p_2=-3+9x+11x^2+6x^3$、$p_3=13-x+2x^2+4x^3$ 的 span 裡嗎？"
-    令 $c_1p_1+c_2p_2+c_3p_3=p$，比較 $1,x,x^2,x^3$ 的係數，得到 4 條方程式（一列一個次方）：
+    $$\vec v_4=\begin{bmatrix}0\\0\\1\\-1\end{bmatrix},\ \vec v_5=\begin{bmatrix}1\\0\\-1\\0\end{bmatrix},\ \vec v_6=\begin{bmatrix}1\\-1\\0\\0\end{bmatrix}$$
 
-    $$\left[\begin{array}{ccc|c}8&-3&13&1\\-2&9&-1&1\\1&11&2&1\\-4&6&4&1\end{array}\right]$$
+    (A) $\vec v_1$, $\vec v_5$, $\vec v_6$ are linear independent
 
-    用第 3 列（$x^2$ 那列，開頭是 1）去消其他列的第一個數：
+    (B) $\vec v_1$, $\vec v_3$, $\vec v_4$ are linear independent
 
-    - $x$ 列 $+2\times$：$31c_2+3c_3=3$
-    - 常數列 $-8\times$：$-91c_2-3c_3=-7$
-    - $x^3$ 列 $+4\times$：$50c_2+12c_3=5$
+    (C) $\vec v_4$, $\vec v_5$, $\vec v_6$ are linear independent
 
-    前兩條相加：$-60c_2=-4$，$c_2=\frac1{15}$；代回第一條：$3c_3=3-\frac{31}{15}=\frac{14}{15}$，$c_3=\frac{14}{45}$。
+    (D) $\vec v_1$, $\vec v_2$, $\vec v_3$ are linear independent
+
+    </div>
+
+    **這題在問什麼**　六個 $\mathbb R^4$ 的向量。(A)–(D) 各說某三個向量「線性獨立」（原題寫 linear independent，少了 -ly），選出正確的描述。正確的不只一個，都要選。
+
+    **怎麼解**　先觀察有沒有「一個向量是另外兩個的和或差」，有就相依；看不出來就把三個向量排成 4×3 矩陣化簡，3 個 pivot 就獨立。
+
+    **詳解**　**(A) 相依**：$\vec v_1+\vec v_6=(1,0,-1,0)=\vec v_5$。
+
+    (B) 排成欄化簡：
+
+    $$\begin{bmatrix}0&1&0\\1&0&0\\-1&0&1\\0&-1&-1\end{bmatrix}\xrightarrow{R_1\leftrightarrow R_2}\begin{bmatrix}1&0&0\\0&1&0\\-1&0&1\\0&-1&-1\end{bmatrix}\xrightarrow[R_4+R_2]{R_3+R_1}\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\\0&0&-1\end{bmatrix}\xrightarrow{R_4+R_3}\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\\0&0&0\end{bmatrix}$$
+
+    3 個 pivot，**(B) 獨立**。(C)、(D) 照樣化簡，也都有 3 個 pivot，**都獨立**。答案 **(B)(C)(D)**。
+
+    **捷徑（離散數學的圖）**：每個向量都是「一個位置 $+1$、另一個位置 $-1$」，可以看成 4 個點之間的一條邊：$\vec v_1$ 是 2–3、$\vec v_5$ 是 1–3、$\vec v_6$ 是 1–2。**這種向量相依 ⟺ 邊圍成一個圈**。(A) 的三條邊 1–2、2–3、1–3 是三角形，所以相依；(B) 是 2–3、3–4、1–4 這條路徑，沒有圈，所以獨立。
+
+!!! example "中正 115 Q3（10 分）"
+    <div class="en-q" markdown="1">
+
+    3 (10 pt) Determine whether the polynomial
+
+    $$p = 1 + x + x^2 + x^3$$
+
+    is in the span of $p_1 = 8 - 2x + x^2 - 4x^3$, $p_2 = -3 + 9x + 11x^2 + 6x^3$, and $p_3 = 13 - x + 2x^2 + 4x^3$.
+
+    </div>
+
+    **這題在問什麼**　Determine whether：判斷是或不是，再寫理由。問 $p$ 能不能寫成 $c_1p_1+c_2p_2+c_3p_3$。
+
+    **怎麼解**
+
+    1. 多項式換成係數向量（照 $1,x,x^2,x^3$ 的順序）。
+    2. 令 $c_1p_1+c_2p_2+c_3p_3=p$，比較每個次方的係數，得到 4 條方程式（一列一個次方，一欄一個 $p_i$）。
+    3. 化簡增廣矩陣：有解就在 span 裡，出現矛盾就不在。
+
+    **詳解**
+
+    $$\left[\begin{array}{ccc|c}8&-3&13&1\\-2&9&-1&1\\1&11&2&1\\-4&6&4&1\end{array}\right]\begin{matrix}\leftarrow 1\\\leftarrow x\\\leftarrow x^2\\\leftarrow x^3\end{matrix}$$
+
+    $x^2$ 那一列開頭是 1，換到最上面當 pivot，消掉其他列的第一個數：
+
+    $$\xrightarrow[R_4+4R_1]{R_1\leftrightarrow R_3,\ R_2+2R_1,\ R_3-8R_1}\left[\begin{array}{ccc|c}1&11&2&1\\0&31&3&3\\0&-91&-3&-7\\0&50&12&5\end{array}\right]$$
+
+    （第 2 列是原本的 $x$ 列 $+2\times$，第 3 列是原本的常數列 $-8\times$，第 4 列是 $x^3$ 列 $+4\times$。）
+
+    剩下三條只有 $c_2$、$c_3$ 的方程式：
+
+    - $31c_2+3c_3=3$
+    - $-91c_2-3c_3=-7$
+    - $50c_2+12c_3=5$
+
+    前兩條相加，$c_3$ 消掉：$-60c_2=-4$，$c_2=\frac1{15}$；代回第一條：$3c_3=3-\frac{31}{15}=\frac{14}{15}$，$c_3=\frac{14}{45}$。
 
     代進第三條：$50\cdot\frac1{15}+12\cdot\frac{14}{45}=\frac{150+168}{45}=\frac{318}{45}\ne5$。**矛盾，無解**，所以 $p$ **不在** span 裡。
 
-    （用 rank 說：$[p_1\ p_2\ p_3]$ 的 rank 是 3，加上 $p$ 之後 rank 變 4。）
+    （用 rank 說：$[p_1\ p_2\ p_3]$ 的 rank 是 3，加上 $p$ 這一欄之後 rank 變 4。也可以驗算：四個係數向量排成的 4×4 行列式是 372，不是 0，所以四個獨立，$p$ 不可能用另外三個組出來。）
 
-!!! example "中正 112 Q1(e)（2 分）：哪一組**不是** 2×2 對稱矩陣空間的基底？"
-    對稱矩陣 $\begin{bmatrix}a&b\\b&d\end{bmatrix}$ 用座標 $(a,b,d)$ 表示，空間是 3 維。每個選項 3 個矩陣，只要檢查獨立。
+!!! example "中正 112 Q1(e)（2 分）"
+    <div class="en-q" markdown="1">
 
-    選項 (3)：$\begin{bmatrix}1&1\\1&1\end{bmatrix},\begin{bmatrix}1&1\\1&0\end{bmatrix},\begin{bmatrix}-2&-2\\-2&1\end{bmatrix}$，座標是 $(1,1,1)$、$(1,1,0)$、$(-2,-2,1)$。
+    1\. (20 points) Multiple choices questions, gain two points for each correct answer.
 
-    $$\det\begin{bmatrix}1&1&-2\\1&1&-2\\1&0&1\end{bmatrix}=0\quad(\text{前兩列相同})$$
+    (e) Which one of the following statements is not a basis for the vector space of all symmetric 2 × 2 matrices.
 
-    相依，不是基底。確實 $-\begin{bmatrix}1&1\\1&1\end{bmatrix}+3\begin{bmatrix}1&1\\1&0\end{bmatrix}+\begin{bmatrix}-2&-2\\-2&1\end{bmatrix}=0$。其他三個選項的行列式都不是 0。答案 **(3)**。
+    (1). $A=\begin{bmatrix}1&0\\0&0\end{bmatrix},\begin{bmatrix}0&1\\1&0\end{bmatrix},\begin{bmatrix}0&0\\0&1\end{bmatrix}$.
+
+    (2). $A=\begin{bmatrix}3&3\\3&3\end{bmatrix},\begin{bmatrix}0&1\\1&0\end{bmatrix},\begin{bmatrix}1&1\\1&0\end{bmatrix}$.
+
+    (3). $A=\begin{bmatrix}1&1\\1&1\end{bmatrix},\begin{bmatrix}1&1\\1&0\end{bmatrix},\begin{bmatrix}-2&-2\\-2&1\end{bmatrix}$.
+
+    (4). $A=\begin{bmatrix}1&0\\0&0\end{bmatrix},\begin{bmatrix}-1&2\\2&-1\end{bmatrix},\begin{bmatrix}1&0\\0&1\end{bmatrix}$.
+
+    </div>
+
+    **這題在問什麼**　所有 2×2 對稱矩陣組成一個向量空間。四組矩陣裡，哪一組**不是**它的基底。（原文寫 statements，指的是這四組矩陣。）
+
+    **怎麼解**　對稱矩陣 $\begin{bmatrix}a&b\\b&d\end{bmatrix}$ 用座標 $(a,b,d)$ 表示，空間是 3 維。每個選項剛好 3 個矩陣，所以只要檢查**獨立**：三個座標向量排成 3×3，行列式不是 0 就是基底。
+
+    **詳解**
+
+    | 選項 | 座標 $(a,b,d)$ | 行列式 |
+    |---|---|---|
+    | (1) | ${(1,0,0)}$、${(0,1,0)}$、${(0,0,1)}$ | 1 |
+    | (2) | ${(3,3,3)}$、${(0,1,0)}$、${(1,1,0)}$ | $-3$ |
+    | (3) | ${(1,1,1)}$、${(1,1,0)}$、${(-2,-2,1)}$ | **0** |
+    | (4) | ${(1,0,0)}$、${(-1,2,-1)}$、${(1,0,1)}$ | 2 |
+
+    (3) 的三個座標向量排成欄，第 1、2 列都是 $(1,1,-2)$，兩列相同，行列式是 0，相依。確實 $-\begin{bmatrix}1&1\\1&1\end{bmatrix}+3\begin{bmatrix}1&1\\1&0\end{bmatrix}+\begin{bmatrix}-2&-2\\-2&1\end{bmatrix}=0$。答案 **(3)**。
 
 #### 換你試試
 
@@ -870,40 +1729,92 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 
 ### 3.3 基底與維度的計算 {#u3-3}
 
-- **維度 ＝ 自由參數的個數**。把集合裡的向量寫成「參數 × 固定向量」相加，那些固定向量就是一組基底。
+- **維度 ＝ 自由參數的個數**。把集合裡的向量寫成「參數 × 固定向量」相加，那些固定向量就是一組基底（它們一定獨立：每個參數自己的位置只有自己有）。
 - **從一堆向量挑出基底**：排成欄、化簡，**原本的** pivot 欄就是基底。
 - **把基底補成整個空間的基底**：加入不在 span 裡的向量（例如標準基底向量），用行列式或化簡確認獨立。
 
-!!! example "中正 109 Q2（15%）：求 $\mathbb R^4$ 子空間的維度"
-    (a) $(a,b,c,0)$：$a(1,0,0,0)+b(0,1,0,0)+c(0,0,1,0)$，三個參數，**維度 3**。
+**為什麼挑「原本的」pivot 欄**：列運算不會改變「欄和欄之間的關係」。化簡後如果第 2 欄 ＝ $-$第 1 欄，原本的矩陣也是第 2 欄 ＝ $-$第 1 欄（因為 $A\mathbf x=\mathbf 0$ 和 $R\mathbf x=\mathbf 0$ 的解一樣）。所以 $R$ 告訴你哪幾欄是多餘的，但基底要拿 $A$ 自己的欄。
 
-    (b) $(a,b,c,d)$，$d=a+b$、$c=a-b$：代進去變成 $(a,b,a-b,a+b)=a(1,0,1,1)+b(0,1,-1,1)$，**維度 2**。
+!!! example "中正 109 Q2（15%）"
+    <div class="en-q" markdown="1">
 
-    (c) $a=b=c=d$：$(a,a,a,a)=a(1,1,1,1)$，**維度 1**。
+    2\. Find the dimensions of the following subspaces of $\mathbb R^4$.
 
-!!! example "中正 110 Q2（8 分）：$\mathbf v_1=(1,0,2)$、$\mathbf v_2=(-1,0,-2)$、$\mathbf v_3=(1,2,6)$、$\mathbf v_4=(0,1,2)$ 生成子空間 $V$。(a) 從中挑出 $V$ 的基底；(b) 補成 $\mathbb R^3$ 的基底"
-    排成欄化簡：
+    (a) (5%) All vectors of the form $(a, b, c, 0)$.
+
+    (b) (5%) All vectors of the form $(a, b, c, d)$, where $d = a + b$ and $c = a - b$.
+
+    (c) (5%) All vectors of the form $(a, b, c, d)$, where $a = b = c = d$.
+
+    </div>
+
+    **這題在問什麼**　三個 $\mathbb R^4$ 的子空間，各問維度是多少。
+
+    **怎麼解**　用條件把變數消到最少，剩下的變數是自由參數；寫成「參數 × 固定向量」相加，參數有幾個，維度就是多少。
+
+    **詳解**
+
+    (a) $(a,b,c,0)=a(1,0,0,0)+b(0,1,0,0)+c(0,0,1,0)$，三個參數，**維度 3**。
+
+    (b) 用條件把 $c$、$d$ 換掉：$(a,b,a-b,a+b)=a(1,0,1,1)+b(0,1,-1,1)$，兩個參數，**維度 2**。
+
+    (c) 只剩一個自由的數：$(a,a,a,a)=a(1,1,1,1)$，**維度 1**。
+
+    **常見錯誤**：(b) 看到 4 個字母 $a,b,c,d$ 就答 4。要先扣掉條件：4 個變數、2 條獨立的條件，$4-2=2$。
+
+!!! example "中正 110 Q2（8 分）"
+    <div class="en-q" markdown="1">
+
+    2\. (8 points) The following vectors
+
+    $$\vec v_1=\begin{bmatrix}1\\0\\2\end{bmatrix},\ \vec v_2=\begin{bmatrix}-1\\0\\-2\end{bmatrix},\ \vec v_3=\begin{bmatrix}1\\2\\6\end{bmatrix},\ \vec v_4=\begin{bmatrix}0\\1\\2\end{bmatrix}$$
+
+    span a subspace $V$ of $\mathbb R^3$, but not a basis for $V$. Answer the following questions:
+
+    (a) (4 points) Choose a subset of $\{\vec v_1, \vec v_2, \vec v_3, \vec v_4\}$ which forms a basis for $V$.
+
+    (b) (4 points) Extend this basis to a basis for $\mathbb R^3$.
+
+    </div>
+
+    **這題在問什麼**　四個向量生成子空間 $V$，但裡面有多餘的，所以不是基底。(a) 從這四個裡面**挑**出一組 $V$ 的基底（subset：只能用原本的向量）。(b) 再補向量，變成 $\mathbb R^3$ 的基底（Extend：原本的要留著）。
+
+    **怎麼解**　(a) 排成欄化簡，原本的 pivot 欄就是基底。(b) 加一個不在 $V$ 裡的向量，用行列式確認三個向量獨立。
+
+    **(a) 詳解**
 
     $$\begin{bmatrix}1&-1&1&0\\0&0&2&1\\2&-2&6&2\end{bmatrix}\xrightarrow{R_3-2R_1}\begin{bmatrix}1&-1&1&0\\0&0&2&1\\0&0&4&2\end{bmatrix}\xrightarrow{R_3-2R_2}\begin{bmatrix}1&-1&1&0\\0&0&2&1\\0&0&0&0\end{bmatrix}$$
 
-    (a) pivot 在第 1、3 欄，基底是 $\{\mathbf v_1,\mathbf v_3\}$（**用原本的向量**），$\dim V=2$。多餘的：$\mathbf v_2=-\mathbf v_1$、$\mathbf v_4=-\frac12\mathbf v_1+\frac12\mathbf v_3$。
+    pivot 在第 1、3 欄，基底是 $\{\vec v_1,\vec v_3\}$（**用原本的向量**），$\dim V=2$。多餘的兩個：$\vec v_2=-\vec v_1$、$\vec v_4=-\frac12\vec v_1+\frac12\vec v_3$。
 
-    (b) 加一個不在 $V$ 裡的向量，試 $\mathbf e_3=(0,0,1)$：
+    **(b) 詳解**　$V$ 是平面，再補一個不在平面上的向量就好。試 $\mathbf e_3=(0,0,1)$：
 
     $$\det\begin{bmatrix}1&1&0\\0&2&0\\2&6&1\end{bmatrix}=1\cdot(2-0)-1\cdot(0-0)+0=2\ne0$$
 
-    所以 $\{\mathbf v_1,\mathbf v_3,\mathbf e_3\}$ 是 $\mathbb R^3$ 的基底。答案不唯一，只要行列式不是 0 都對。
+    三個獨立，所以 $\{\vec v_1,\vec v_3,\mathbf e_3\}$ 是 $\mathbb R^3$ 的基底。答案不唯一，只要行列式不是 0 都對。
 
-!!! example "中正 114 Q2（10%）：$V=\operatorname{span}\{v_1,v_2,v_3,v_4\}\subseteq P_4$，求 $V$ 的基底"
-    $v_1=t^4+t^2+2t+1$、$v_2=t^4+t^2+2t+2$、$v_3=2t^4+t^3+t+2$、$v_4=t^4+t^3-t^2-t$。
+!!! example "中正 114 Q2（10%）"
+    <div class="en-q" markdown="1">
 
-    照 $t^4,t^3,t^2,t,1$ 的係數寫成欄：
+    2\. (10%) Let $V$ be the subspace of $P_4$ spanned by $S = \{\mathbf v_1, \mathbf v_2, \mathbf v_3, \mathbf v_4\}$, where $\mathbf v_1 = t^4 + t^2 + 2t + 1$, $\mathbf v_2 = t^4 + t^2 + 2t + 2$, $\mathbf v_3 = 2t^4 + t^3 + t + 2$, and $\mathbf v_4 = t^4 + t^3 - t^2 - t$. Find a basis for $V$.
 
-    $$\begin{bmatrix}1&1&2&1\\0&0&1&1\\1&1&0&-1\\2&2&1&-1\\1&2&2&0\end{bmatrix}\to\begin{bmatrix}1&0&0&0\\0&1&0&-1\\0&0&1&1\\0&0&0&0\\0&0&0&0\end{bmatrix}$$
+    </div>
 
-    （過程：用第 1 列消掉第 3、4、5 列的第一個數，得到 $(0,0,-2,-2)$、$(0,0,-3,-3)$、$(0,1,0,-1)$，這兩個 $(0,0,*,*)$ 列都是 $(0,0,1,1)$ 的倍數，消完剩 3 個 pivot。）
+    **這題在問什麼**　$P_4$ 是次數 $\le4$ 的多項式（5 維，係數是 $t^4,t^3,t^2,t,1$ 前面的五個數）。四個多項式生成 $V$，要找 $V$ 的一組基底。
 
-    pivot 在第 1、2、3 欄：**基底 $\{v_1,v_2,v_3\}$**，$\dim V=3$。最後一欄讀出 $v_4=-v_2+v_3$，驗算：$-(t^4+t^2+2t+2)+(2t^4+t^3+t+2)=t^4+t^3-t^2-t$ ✓。
+    **怎麼解**　多項式換成係數向量，排成欄，化簡；pivot 欄對應的**原本的多項式**就是基底。
+
+    **詳解**　照 $t^4,t^3,t^2,t,1$ 的順序寫係數，一欄一個多項式（注意 $\mathbf v_3$ 沒有 $t^2$，$\mathbf v_4$ 沒有常數項，那一格是 0）：
+
+    $$\begin{bmatrix}1&1&2&1\\0&0&1&1\\1&1&0&-1\\2&2&1&-1\\1&2&2&0\end{bmatrix}\xrightarrow[R_5-R_1]{R_3-R_1,\ R_4-2R_1}\begin{bmatrix}1&1&2&1\\0&0&1&1\\0&0&-2&-2\\0&0&-3&-3\\0&1&0&-1\end{bmatrix}$$
+
+    第 5 列 $(0,1,0,-1)$ 換到第 2 列當 pivot；$(0,0,-2,-2)$、$(0,0,-3,-3)$ 都是 $(0,0,1,1)$ 的倍數，消成 0：
+
+    $$\to\begin{bmatrix}1&1&2&1\\0&1&0&-1\\0&0&1&1\\0&0&0&0\\0&0&0&0\end{bmatrix}\xrightarrow{R_1-R_2-2R_3}\begin{bmatrix}1&0&0&0\\0&1&0&-1\\0&0&1&1\\0&0&0&0\\0&0&0&0\end{bmatrix}$$
+
+    pivot 在第 1、2、3 欄：**基底 $\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}$**，$\dim V=3$。
+
+    **驗算**：RREF 的第 4 欄讀出 $\mathbf v_4=0\mathbf v_1-\mathbf v_2+\mathbf v_3$。$-(t^4+t^2+2t+2)+(2t^4+t^3+t+2)=t^4+t^3-t^2-t$ ✓。
 
 #### 換你試試
 
@@ -914,104 +1825,268 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 
 ### 3.4 四大子空間與 rank–nullity {#u3-4}
 
-$A$ 是 $m\times n$ 矩陣。化簡成 RREF $R$ 以後，三個子空間的基底這樣讀：
+$A$ 是 $m\times n$ 矩陣。先用一句話記住每個子空間是什麼（3Blue1Brown 第 7 集）：
 
-| 子空間 | 是什麼 | 基底怎麼找 | 維度 |
-|---|---|---|---|
-| null space $N(A)$ | ${A\mathbf x=\mathbf 0}$ 的所有解 | 自由變數各令 1 解出的向量（[單元 1](#u1-0)） | 自由變數個數（nullity） |
-| row space | 各列的 span | **$R$ 的非零列** | rank |
-| column space $C(A)$ | 各欄的 span ＝ 所有 $A\mathbf x$ | **原本 $A$ 的** pivot 欄 | rank |
+- **column space** $C(A)$：$A$ 的各欄的 span，也就是「$A\mathbf x$ 能到達的所有地方」，也就是讓 $A\mathbf x=\mathbf b$ **有解**的所有 $\mathbf b$。
+- **null space** $N(A)$：被 $A$ 送到 $\mathbf 0$ 的所有向量，也就是 $A\mathbf x=\mathbf 0$ 的所有解。
+- **row space**：$A$ 的各列的 span。
+
+化簡成 RREF $R$ 以後，基底這樣讀：
+
+| 子空間 | 基底怎麼找 | 維度 |
+|---|---|---|
+| null space $N(A)$ | 自由變數輪流令 1（其他令 0），解出的向量（[單元 1](#u1-0) 的通解寫法） | 自由變數個數（nullity） |
+| row space | **$R$ 的非零列** | rank |
+| column space $C(A)$ | **原本 $A$ 的** pivot 欄 | rank |
 
 $$\operatorname{rank}A+\operatorname{nullity}A=n\quad(\text{欄數，也就是未知數個數})$$
 
 意思是：每個未知數不是有 pivot（算進 rank），就是自由變數（算進 nullity）。
 
 !!! trap "column space 要用原本的欄"
-    列運算會**改變** column space（例如 $\begin{bmatrix}1\\1\end{bmatrix}$ 化簡成 $\begin{bmatrix}1\\0\end{bmatrix}$，兩個 span 不一樣），但**不會**改變 row space 和 null space。所以 column space 的基底要回去拿 $A$ 的欄，row space 可以直接用 $R$ 的列。中山 109 #11–#15 就是考這件事。
+    列運算會**改變** column space（例如 $\begin{bmatrix}1\\1\end{bmatrix}$ 化簡成 $\begin{bmatrix}1\\0\end{bmatrix}$，兩個 span 不一樣），但**不會**改變 row space 和 null space：
 
-!!! example "中正 110 Q1（12 分）：給 $A$ 和它的 RREF $R$，求 null space、row space、column space 的基底，以及 rank、nullity"
+    - row space 不變：新的列都是舊的列的組合，而且列運算可以反過來做。
+    - null space 不變：列運算不會改變 $A\mathbf x=\mathbf 0$ 的解（[1.0](#u1-0)）。
+
+    所以 column space 的基底要回去拿 $A$ 的欄，row space 可以直接用 $R$ 的列。中山 109 #11–#15 就是考這件事。
+
+!!! example "中正 110 Q1（12 分）"
+    <div class="en-q" markdown="1">
+
+    1\. (12 points) For the matrix $A$ and its reduced row echelon form are given below:
+
     $$A=\begin{bmatrix}5&15&5&0&4\\4&12&4&5&-3\\-2&-6&-2&0&-2\\-2&-6&-2&1&-5\end{bmatrix},\qquad R=\begin{bmatrix}1&3&1&0&0\\0&0&0&1&0\\0&0&0&0&1\\0&0&0&0&0\end{bmatrix}$$
 
-    pivot 在第 1、4、5 欄，自由變數是 $x_2$、$x_3$。
+    Answer the following questions:
 
-    (a) **null space**：$x_1=-3x_2-x_3$、$x_4=0$、$x_5=0$。令 $(x_2,x_3)=(1,0)$ 和 $(0,1)$，得到 $(-3,1,0,0,0)$、$(-1,0,1,0,0)$。
+    (a) (3 points) Find a basis for the null space of $A$.
+
+    (b) (3 points) Find a basis for the row space of $A$.
+
+    (c) (3 points) Find a basis for the column space of $A$.
+
+    (d) (3 points) Find the rank and the nullity of $A$.
+
+    </div>
+
+    **這題在問什麼**　題目已經給了 RREF $R$（不用自己化簡），問三個子空間的基底，以及 rank、nullity。
+
+    **怎麼解**　先找 pivot 在哪幾欄（第 1、4、5 欄），其他欄（第 2、3 欄）是自由變數。然後照上面的表讀答案。
+
+    **詳解**
+
+    (a) **null space**：$R$ 寫回方程式：$x_1+3x_2+x_3=0$、$x_4=0$、$x_5=0$，所以 $x_1=-3x_2-x_3$。令 $(x_2,x_3)=(1,0)$ 和 $(0,1)$：
+
+    $$\begin{bmatrix}-3\\1\\0\\0\\0\end{bmatrix},\ \begin{bmatrix}-1\\0\\1\\0\\0\end{bmatrix}$$
 
     (b) **row space**：$R$ 的非零列 $(1,3,1,0,0)$、$(0,0,0,1,0)$、$(0,0,0,0,1)$。
 
-    (c) **column space**：$A$ 的第 1、4、5 欄 $(5,4,-2,-2)$、$(0,5,0,1)$、$(4,-3,-2,-5)$。
+    (c) **column space**：**$A$ 的**第 1、4、5 欄 $(5,4,-2,-2)$、$(0,5,0,1)$、$(4,-3,-2,-5)$。
 
-    (d) rank $=3$，nullity $=2$，$3+2=5$ ✓。
+    (d) rank $=3$（3 個 pivot），nullity $=2$（2 個自由變數），$3+2=5$ 欄 ✓。
 
-!!! example "中正 114 Q3（15%）：求 row space 和 column space 的基底（RREF 要自己化）"
-    $$A=\begin{bmatrix}1&-2&5&0&3\\-2&5&-7&0&-6\\-1&3&-2&1&-3\\-3&8&-9&1&-9\end{bmatrix}$$
+    **驗算 (a)**：$A(-3,1,0,0,0)=-3(5,4,-2,-2)+(15,12,-6,-6)=\mathbf 0$ ✓。
 
-    1. $R_2+2R_1=(0,1,3,0,0)$，$R_3+R_1=(0,1,3,1,0)$，$R_4+3R_1=(0,2,6,1,0)$。
-    2. $R_3-R_2=(0,0,0,1,0)$，$R_4-2R_2=(0,0,0,1,0)$，再 $R_4-R_3=\mathbf 0$。
-    3. $R_1+2R_2=(1,0,11,0,3)$。
+!!! example "中正 114 Q3（15%）"
+    <div class="en-q" markdown="1">
+
+    3\. (15%) Find bases for the row space and the column space of the matrix:
+
+    $$A=\begin{bmatrix}1&-2&5&0&3\\-2&5&-7&0&-6\\-1&3&-2&1&-3\\-3&8&-9&1&-9\end{bmatrix}.$$
+
+    </div>
+
+    **這題在問什麼**　bases 是 basis 的複數：要兩組基底，row space 一組、column space 一組。這次 RREF 要自己化。
+
+    **怎麼解**　化成 RREF，記下 pivot 在哪幾欄。row space 用 $R$ 的非零列；column space 用 $A$ 的 pivot 欄。
+
+    **詳解**　用第 1 列消掉第 1 欄下面的數：
+
+    $$\xrightarrow[R_4+3R_1]{R_2+2R_1,\ R_3+R_1}\begin{bmatrix}1&-2&5&0&3\\0&1&3&0&0\\0&1&3&1&0\\0&2&6&1&0\end{bmatrix}\xrightarrow[R_4-2R_2]{R_3-R_2}\begin{bmatrix}1&-2&5&0&3\\0&1&3&0&0\\0&0&0&1&0\\0&0&0&1&0\end{bmatrix}$$
+
+    $R_4-R_3$ 得到整列 0；再 $R_1+2R_2$ 清掉第 1 列的 $-2$：
 
     $$R=\begin{bmatrix}1&0&11&0&3\\0&1&3&0&0\\0&0&0&1&0\\0&0&0&0&0\end{bmatrix}$$
 
-    **row space** 基底：$(1,0,11,0,3)$、$(0,1,3,0,0)$、$(0,0,0,1,0)$。
+    pivot 在第 1、2、4 欄。
 
-    **column space** 基底：$A$ 的第 1、2、4 欄 $(1,-2,-1,-3)$、$(-2,5,3,8)$、$(0,0,1,1)$。
+    - **row space** 基底：$(1,0,11,0,3)$、$(0,1,3,0,0)$、$(0,0,0,1,0)$。
+    - **column space** 基底：**$A$ 的**第 1、2、4 欄 $(1,-2,-1,-3)$、$(-2,5,3,8)$、$(0,0,1,1)$。
 
-!!! example "中山乙組 100 Q3.3、102 Q3(c)（各 5%）：求 $\operatorname{rank}\begin{bmatrix}3&1&4&0\\1&0&1&-2\\2&1&3&2\end{bmatrix}$"
-    中山連兩年考同一題。觀察：第 1 列 $=$ 第 2 列 $+$ 第 3 列（$(1,0,1,-2)+(2,1,3,2)=(3,1,4,0)$），而第 2、3 列不成比例，所以 **rank $=2$**。
+    兩個都是 3 個向量，因為 row space 和 column space 的維度都等於 rank。
 
-    不會觀察就化簡：把第 2 列移到最上面，$R_1-3R_2=(0,1,1,6)$，$R_3-2R_2=(0,1,1,6)$，兩列一樣，消掉一列，剩 2 個 pivot。
+中山 100 Q3.3 和 102 Q3(c) 求的是同一個 3×4 矩陣的 rank（答案 2），完整的題目和解法在 [1.1](#u1-1)。
 
-!!! example "中山乙組 109 #11–#15（各 2%，是非）：$A$ 和 $B$ 列等價"
+!!! example "中山乙組 109 #11–#15（各 2%，是非題）"
+    <div class="en-q" markdown="1">
+
+    ※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."
+
+    III\. (10%) If matrix $A$ and matrix $B$ are row equivalent. Please determine the correctness of the following descriptions.
+
+    11\. (2%) The row space of $A$ is equal to the row space of $B$.
+
+    12\. (2%) The column space of $A$ is equal to the column space of $B$.
+
+    13\. (2%) The null space of $A$ is equal to the null space of $B$.
+
+    14\. (2%) The rank($A$) is equal to the rank($B$).
+
+    15\. (2%) The determinant of $A$ is equal to the determinant of $B$.
+
+    </div>
+
+    **這題在問什麼**　$A$、$B$ 列等價：$A$ 做一連串列運算可以變成 $B$。五個敘述各問：這樣東西在列運算之下會不會變？
+
+    **怎麼解**　對照上面的 trap 框：row space、null space、rank 不變；column space 會變。行列式則看三種列運算各自怎麼影響（[2.3](#u2-3)）。「會變」的要能舉出例子。
+
+    **詳解**
+
     | 敘述 | 答案 | 理由 |
     |---|---|---|
-    | 11. row space 相同 | **對** | 列運算只是把列重新組合 |
-    | 12. column space 相同 | **錯** | 列運算會改變欄的 span |
-    | 13. null space 相同 | **對** | 列運算不改變 ${A\mathbf x=\mathbf 0}$ 的解 |
-    | 14. rank 相同 | **對** | pivot 個數一樣 |
-    | 15. 行列式相同 | **錯** | 交換列變號、乘 $k$ 倍會變 $k$ 倍 |
+    | 11. row space 相同 | **對（A）** | 新的列都是舊的列的組合，而且可以反過來 |
+    | 12. column space 相同 | **錯（B）** | ${\begin{bmatrix}1\\1\end{bmatrix}\xrightarrow{R_2-R_1}\begin{bmatrix}1\\0\end{bmatrix}}$，欄的 span 變了 |
+    | 13. null space 相同 | **對（A）** | 列運算不改變 ${A\mathbf x=\mathbf 0}$ 的解 |
+    | 14. rank 相同 | **對（A）** | pivot 個數一樣 |
+    | 15. 行列式相同 | **錯（B）** | 交換列會變號、某列乘 $k$ 會變 $k$ 倍；例如 $I$ 和 ${2R_1}$ 之後的矩陣 |
+
+學完這節，可以做 [8.2](#u8-2) 的 C-3（中正 113 Q3，求 $\mathbf u\mathbf v^T$ 的 rank）。
 
 #### 換你試試
 
-**T-1.**（中正 112 Q1(a) 改寫）$A=\begin{bmatrix}1&4&0&1\\1&4&-3&-3\\0&0&3&4\end{bmatrix}$，求 rank、nullity；$A\mathbf x=\mathbf b$ 對每個 $\mathbf b\in\mathbb R^3$ 都有解嗎？
+<div class="exq" markdown="1">
+
+**T-1.**（中正 112 Q1(a)，2 分）單選題：選出**正確**的敘述。homogeneous linear system 是齊次方程組（右邊全是 0）。
+
+<div class="en-q" markdown="1">
+
+1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+(a) Consider the homogeneous linear system $Ax = 0$ , where $A=\begin{bmatrix}1&4&0&1\\1&4&-3&-3\\0&0&3&4\end{bmatrix}$, which one of the following statements is correct?
+
+(1). $Ax = 0$ has no solution.
+
+(2). Dimension of null space of $A$ is 2.
+
+(3). Dimension of null space of $A$ is 3.
+
+(4). For any vector $b\in\mathbb R^3$, $Ax = b$ has at least one solution.
+
+</div>
+
+</div>
 
 ??? quiz "看答案"
-    $R_2-R_1=(0,0,-3,-4)$，$R_3+R_2=\mathbf 0$。pivot 2 個：rank $=2$，nullity $=4-2=2$。
+    **怎麼解**：化簡算 rank，用 rank–nullity 算 null space 的維度；(4) 問的是 column space 是不是整個 $\mathbb R^3$。
 
-    column space 只有 2 維，不是整個 $\mathbb R^3$，所以**不是每個 $\mathbf b$ 都有解**。
+    **詳解**　$R_2-R_1=(0,0,-3,-4)$，$R_3+R_2=\mathbf 0$。2 個 pivot：rank $=2$，nullity $=4-2=2$。答案 **(2)**。
 
-**T-2.** $A$ 是 $4\times7$ 矩陣，rank $=3$。column space、row space、null space 各是幾維？
+    - (1) 錯：齊次方程組一定有零解。
+    - (3) 錯：nullity 是 2。
+    - (4) 錯：column space 只有 2 維（rank），是 $\mathbb R^3$ 裡的一個平面，不是每個 $\mathbf b$ 都有解。例如化簡 $[A\mid\mathbf b]$ 會得到最後一列 $[0\ 0\ 0\ 0\mid b_3+b_2-b_1]$，取 $\mathbf b=(1,0,0)$ 就無解。
+
+<div class="exq" markdown="1">
+
+**T-2.**（中正 112 Q1(f)，2 分）單選題：選出**錯誤**的敘述（incorrect）。
+
+<div class="en-q" markdown="1">
+
+1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+(f) Let $A$ be a 4 × 7 matrix. Which one of the following statements is incorrect?
+
+(1). The maximum possible value of rank($A$) is 4.
+
+(2). If rank($A$) = 3, then dimension of column space of $A$ is 4.
+
+(3). If rank($A$) = 4, then $Ax = 0$ has infinite number of solutions.
+
+(4). Rank($A$) + Nullity($A$) = 7
+
+</div>
+
+</div>
 
 ??? quiz "看答案"
-    column space 3 維（在 $\mathbb R^4$ 裡）、row space 3 維（在 $\mathbb R^7$ 裡）、null space $7-3=4$ 維。中正 112 Q1(f) 的錯誤選項就是「rank 3 則 column space 是 4 維」。
+    **怎麼解**：4×7 是 4 列、7 欄。rank 不會超過列數也不會超過欄數；rank–nullity 的 $n$ 是**欄數** 7。
+
+    **詳解**　答案 **(2)**：column space 的維度**就是** rank，rank 3 就是 3 維，不是 4 維。
+
+    - (1) 對：每一列最多一個 pivot，4 列最多 4 個。
+    - (3) 對：rank 4 時 nullity $=7-4=3>0$，有自由變數，$A\mathbf x=\mathbf 0$ 有無限多解。
+    - (4) 對：rank–nullity，$n=7$ 是欄數。
 
 ### 3.5 座標與換底 {#u3-5}
 
 $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 是基底，$\mathbf v=c_1\mathbf b_1+\cdots+c_n\mathbf b_n$，則 $\mathbf v$ 相對於 $B$ 的**座標**是 $[\mathbf v]_B=(c_1,\dots,c_n)$。
 
-- **求座標**：解 $[\mathbf b_1\ \cdots\ \mathbf b_n\mid\mathbf v]$。
-- **轉移矩陣**：從 $B$ 到標準基底 $S$ 的轉移矩陣 $P_{B\to S}=[\mathbf b_1\ \cdots\ \mathbf b_n]$（基底向量直接排成欄），滿足 $[\mathbf v]_S=P_{B\to S}[\mathbf v]_B$。反方向 $P_{S\to B}=P_{B\to S}^{-1}$。
+**座標就是一份配方**（3Blue1Brown 第 13 集）：$[\mathbf v]_B=(3,-2)$ 的意思是「拿 3 份 $\mathbf b_1$、$-2$ 份 $\mathbf b_2$，加起來就是 $\mathbf v$」。同一個向量，換一組基底，配方就不一樣。
+
+- **求座標**：解 $c_1\mathbf b_1+\cdots+c_n\mathbf b_n=\mathbf v$，也就是化簡 $[\mathbf b_1\ \cdots\ \mathbf b_n\mid\mathbf v]$。
+- **轉移矩陣**：從 $B$ 到標準基底 $S$ 的轉移矩陣是 $P_{B\to S}=[\mathbf b_1\ \cdots\ \mathbf b_n]$（基底向量直接排成欄），滿足 $[\mathbf v]_S=P_{B\to S}[\mathbf v]_B$。為什麼：$P_{B\to S}[\mathbf v]_B=c_1\mathbf b_1+\cdots+c_n\mathbf b_n$，照著配方加起來，得到的就是 $\mathbf v$ 的標準座標。
+- **反方向**：$P_{S\to B}=P_{B\to S}^{-1}$。
 
 !!! trap "方向不要搞反"
-    「from $B$ to $S$」是**輸入 $B$ 座標、輸出 $S$ 座標**的矩陣，它的欄是「$B$ 的向量用 $S$ 座標寫」。記法：轉移矩陣乘在**舊**座標上。
+    「from $B$ to $S$」是**輸入 $B$ 座標、輸出 $S$ 座標**的矩陣，它的欄是「$B$ 的向量用 $S$ 座標寫」。記法：轉移矩陣乘在**舊**座標上，算出**新**座標。
 
-!!! example "中正 111 Q3（10%）：求 $\mathbf v=(3,4,3)$ 相對於 $S=\{(3,2,1),(-2,1,0),(5,0,0)\}$ 的座標"
-    $c_1(3,2,1)+c_2(-2,1,0)+c_3(5,0,0)=(3,4,3)$。第三個分量只有 $c_1$：$c_1=3$；第二個分量 $2c_1+c_2=4$，$c_2=-2$；第一個分量 $9+4+5c_3=3$，$c_3=-2$。
+!!! example "中正 111 Q3（10%）"
+    <div class="en-q" markdown="1">
 
-    $[\mathbf v]_S=(3,-2,-2)$。驗算：$3(3,2,1)-2(-2,1,0)-2(5,0,0)=(9+4-10,\ 6-2,\ 3)=(3,4,3)$ ✓。
+    3\. (10%) Find the coordinate vector of $\mathbf v = (3, 4, 3)$ relative to the basis $S = \{(3,2,1), (-2,1,0), (5,0,0)\}$.
 
-!!! example "中正 108 Q1（15%）：$B=\{\mathbf u_1,\mathbf u_2,\mathbf u_3\}$，$\mathbf u_1=(1,2,1)$、$\mathbf u_2=(2,5,0)$、$\mathbf u_3=(3,3,8)$"
-    **a) 從 $B$ 到 $S$ 的轉移矩陣**：直接排成欄，$P_{B\to S}=\begin{bmatrix}1&2&3\\2&5&3\\1&0&8\end{bmatrix}$。
+    </div>
 
-    **b) 從 $S$ 到 $B$**：求反矩陣。
+    **這題在問什麼**　$\mathbf v$ 要用幾份 $(3,2,1)$、幾份 $(-2,1,0)$、幾份 $(5,0,0)$ 組出來？那三個數就是座標向量。**注意**：這題的 $S$ 只是這組基底的名字，**不是**標準基底。
+
+    **怎麼解**　解 $c_1(3,2,1)+c_2(-2,1,0)+c_3(5,0,0)=(3,4,3)$。這組向量有很多 0，從只有一個未知數的分量開始解，不用化簡整個矩陣。
+
+    **詳解**　逐個分量比較：
+
+    - 第三個分量只有 $c_1$：$c_1=3$。
+    - 第二個分量：$2c_1+c_2=4$，$c_2=-2$。
+    - 第一個分量：$3c_1-2c_2+5c_3=3$，$9+4+5c_3=3$，$c_3=-2$。
+
+    $[\mathbf v]_S=(3,-2,-2)$。
+
+    **驗算**：$3(3,2,1)-2(-2,1,0)-2(5,0,0)=(9+4-10,\ 6-2,\ 3)=(3,4,3)$ ✓。
+
+!!! example "中正 108 Q1（15%）"
+    <div class="en-q" markdown="1">
+
+    1\. Let $S$ be the standard basis for $\mathbb R^3$, and let $B = \{\mathbf u_1, \mathbf u_2, \mathbf u_3\}$ be another basis for $\mathbb R^3$ in which $\mathbf u_1 = (1, 2, 1)^T$, $\mathbf u_2 = (2, 5, 0)^T$, and $\mathbf u_3 = (3, 3, 8)^T$.
+
+    a) (5%) Find the transition matrix from $B$ to $S$.
+
+    b) (5%) Find the transition matrix from $S$ to $B$.
+
+    c) (5%) Let $(5, -3, 1)^T$ be the coordinate vector of $\mathbf w$ relative to $S$. Find the coordinate vector of $\mathbf w$ relative to $B$.
+
+    </div>
+
+    **這題在問什麼**　這題的 $S$ 才是標準基底。a) 輸入 $B$ 座標、輸出標準座標的矩陣；b) 反方向；c) 已知 $\mathbf w$ 的標準座標是 $(5,-3,1)$，求它的 $B$ 座標（用幾份 $\mathbf u_1,\mathbf u_2,\mathbf u_3$ 組出 $\mathbf w$）。
+
+    **怎麼解**　a) $\mathbf u_1,\mathbf u_2,\mathbf u_3$ 直接排成欄。b) 求 a) 的反矩陣（[2.1](#u2-1) 的 $[A\mid I]$）。c) 用 b) 的矩陣乘 $(5,-3,1)$，再用 $\mathbf u_1,\mathbf u_2,\mathbf u_3$ 組回去驗算。
+
+    **a) 詳解**
+
+    $$P_{B\to S}=\begin{bmatrix}1&2&3\\2&5&3\\1&0&8\end{bmatrix}$$
+
+    **b) 詳解**
 
     $$\left[\begin{array}{ccc|ccc}1&2&3&1&0&0\\2&5&3&0&1&0\\1&0&8&0&0&1\end{array}\right]\xrightarrow[R_3-R_1]{R_2-2R_1}\left[\begin{array}{ccc|ccc}1&2&3&1&0&0\\0&1&-3&-2&1&0\\0&-2&5&-1&0&1\end{array}\right]$$
 
-    $R_3+2R_2=(0,0,-1\mid-5,2,1)$，乘 $-1$：$(0,0,1\mid5,-2,-1)$。$R_2+3R_3=(0,1,0\mid13,-5,-3)$，$R_1-3R_3=(1,2,0\mid-14,6,3)$，$R_1-2R_2=(1,0,0\mid-40,16,9)$。
+    $$\xrightarrow[-R_3]{R_3+2R_2}\left[\begin{array}{ccc|ccc}1&2&3&1&0&0\\0&1&-3&-2&1&0\\0&0&1&5&-2&-1\end{array}\right]\xrightarrow[R_1-3R_3]{R_2+3R_3}\left[\begin{array}{ccc|ccc}1&2&0&-14&6&3\\0&1&0&13&-5&-3\\0&0&1&5&-2&-1\end{array}\right]$$
+
+    最後 $R_1-2R_2$ 得 $(1,0,0\mid-40,16,9)$：
 
     $$P_{S\to B}=\begin{bmatrix}-40&16&9\\13&-5&-3\\5&-2&-1\end{bmatrix}$$
 
-    **c) $[\mathbf w]_S=(5,-3,1)$，求 $[\mathbf w]_B$**：$P_{S\to B}(5,-3,1)=(-200-48+9,\ 65+15-3,\ 25+6-1)=(-239,77,30)$。
+    **c) 詳解**
 
-    **驗算**：$-239(1,2,1)+77(2,5,0)+30(3,3,8)=(-239+154+90,\ -478+385+90,\ -239+240)=(5,-3,1)$ ✓。
+    $$[\mathbf w]_B=P_{S\to B}\begin{bmatrix}5\\-3\\1\end{bmatrix}=\begin{bmatrix}-200-48+9\\65+15-3\\25+6-1\end{bmatrix}=\begin{bmatrix}-239\\77\\30\end{bmatrix}$$
+
+    **驗算**：照配方組回去：$-239(1,2,1)+77(2,5,0)+30(3,3,8)=(-239+154+90,\ -478+385+90,\ -239+240)=(5,-3,1)$ ✓。
 
 #### 換你試試
 
@@ -1020,7 +2095,7 @@ $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 是基底，$\mathbf v=c_1\mathbf b_1+\cdo
 ??? quiz "看答案"
     $P_{B\to S}=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$，$P_{S\to B}=\frac1{-2}\begin{bmatrix}-1&-1\\-1&1\end{bmatrix}=\begin{bmatrix}\frac12&\frac12\\\frac12&-\frac12\end{bmatrix}$。
 
-    $[(5,1)]_B=(3,2)$。驗算：$3(1,1)+2(1,-1)=(5,1)$ ✓。
+    $[(5,1)]_B=(3,2)$。驗算：${3(1,1)+2(1,-1)=(5,1)}$ ✓。
 
 #### 觀念小考
 
@@ -1164,7 +2239,7 @@ $$A=\big[\,T(\mathbf v_1)\ \ T(\mathbf v_2)\,\big]\,\big[\,\mathbf v_1\ \ \mathb
 !!! example "中正 112 Q4（10 分）：$S=\{\mathbf v_1,\mathbf v_2\}$，$\mathbf v_1=(1,1)$、$\mathbf v_2=(1,0)$，$T(\mathbf v_1)=(1,-2)$、$T(\mathbf v_1)=(-4,1)$。(a) 求 $T(5,-3)$；(b) 求 $T(x_1,x_2)$"
     **題目印錯了**：兩個都寫 $T(\mathbf v_1)$。同一個向量不可能有兩個像，所以第二個應該是 $T(\mathbf v_2)=(-4,1)$。**考試遇到這種情況，在答案卷上寫出你的假設**（例如「題目第二個 $T(\mathbf v_1)$ 應為 $T(\mathbf v_2)$，以下依此作答」），再照假設算。
 
-    **(a) 不用求矩陣的做法**：把 $(5,-3)$ 用 $\mathbf v_1,\mathbf v_2$ 表示：$c_1(1,1)+c_2(1,0)=(5,-3)$，$c_1=-3$、$c_2=8$。
+    **(a) 不用求矩陣的做法**：把 $(5,-3)$ 用 $\mathbf v_1,\mathbf v_2$ 表示：${c_1(1,1)+c_2(1,0)=(5,-3)}$，$c_1=-3$、$c_2=8$。
 
     $$T(5,-3)=-3T(\mathbf v_1)+8T(\mathbf v_2)=-3(1,-2)+8(-4,1)=(-35,\ 14)$$
 
@@ -1548,9 +2623,9 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
     檢查：$A$ 的第 2 列是 $(0,1,0)$，$A^{11}$ 的第 2 列也應該是 $(0,1,0)$ ✓。
 
 !!! example "中山乙組 100 Q4（20%）：$B=\begin{bmatrix}3&2\\-1&0\end{bmatrix}$，$f(x)=x^5-3x^4+4x^3-2x^2+6x-2$。求 $f(B)$、$f(B)$ 的特徵值、$\det f(B)$"
-    **Cayley–Hamilton 定理**：矩陣代進自己的特徵多項式會得到 0。$B$ 的特徵多項式 $p(x)=x^2-3x+2=(x-1)(x-2)$，所以 $p(B)=0$。
+    **Cayley–Hamilton 定理**：矩陣代進自己的特徵多項式會得到 0。$B$ 的特徵多項式 ${p(x)=x^2-3x+2=(x-1)(x-2)}$，所以 $p(B)=0$。
 
-    $f(x)$ 除以 $p(x)$：$f(x)=q(x)p(x)+(ax+b)$，代入 $B$ 得 $f(B)=aB+bI$。要找 $a$、$b$，代 $p$ 的兩個根：
+    $f(x)$ 除以 $p(x)$：${f(x)=q(x)p(x)+(ax+b)}$，代入 $B$ 得 $f(B)=aB+bI$。要找 $a$、$b$，代 $p$ 的兩個根：
 
     $$f(1)=1-3+4-2+6-2=4=a+b,\qquad f(2)=32-48+32-8+12-2=18=2a+b$$
 
@@ -2147,7 +3222,7 @@ $$A=U\Sigma V^T$$
 
     這兩個不垂直（內積 $-1$），做 Gram–Schmidt：$(1,0,1)-\frac{-1}{2}(-1,1,0)=(\frac12,\frac12,1)$，取 $(1,1,2)$。
 
-    檢查三個向量兩兩垂直：$(-1,-1,1)\cdot(-1,1,0)=0$、$(-1,-1,1)\cdot(1,1,2)=0$、$(-1,1,0)\cdot(1,1,2)=0$ ✓。正規化：
+    檢查三個向量兩兩垂直：${(-1,-1,1)\cdot(-1,1,0)=0}$、$(-1,-1,1)\cdot(1,1,2)=0$、$(-1,1,0)\cdot(1,1,2)=0$ ✓。正規化：
 
     $$P=\begin{bmatrix}-\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\-\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&\frac2{\sqrt6}\end{bmatrix},\qquad D=\begin{bmatrix}1&0&0\\0&-2&0\\0&0&-2\end{bmatrix}$$
 
@@ -2497,7 +3572,7 @@ $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end
 **第 2 題（8 分）** $A=\begin{bmatrix}2&1&0\\1&1&1\\0&1&3\end{bmatrix}$。(a) 求 $\det A$ 和 $A^{-1}$；(b) 用 (a) 解 $A\mathbf x=(1,0,2)$。
 
 ??? quiz "看參考答案"
-    (a) $\det A=2(3-1)-1(3-0)+0=1$。餘因子矩陣（$A$ 對稱，所以它也對稱）：
+    (a) ${\det A=2(3-1)-1(3-0)+0=1}$。餘因子矩陣（$A$ 對稱，所以它也對稱）：
 
     $$A^{-1}=\operatorname{adj}A=\begin{bmatrix}2&-3&1\\-3&6&-2\\1&-2&1\end{bmatrix}$$
 
@@ -2537,7 +3612,7 @@ $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end
 **第 5 題（8 分）** 求配合 $(-1,0)$、$(0,1)$、$(1,3)$、$(2,4)$ 的最小平方直線 $y=ax+b$。
 
 ??? quiz "看參考答案"
-    $\sum x_i^2=6$、$\sum x_i=2$、$n=4$、$\sum x_iy_i=0+0+3+8=11$、$\sum y_i=8$：
+    $\sum x_i^2=6$、$\sum x_i=2$、$n=4$、${\sum x_iy_i=0+0+3+8=11}$、$\sum y_i=8$：
 
     $$\begin{bmatrix}6&2\\2&4\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}11\\8\end{bmatrix}$$
 

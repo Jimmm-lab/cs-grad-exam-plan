@@ -142,6 +142,21 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 .fig .ah { fill: var(--muted); }
 .fig .arw-a { fill: none; stroke: var(--accent); stroke-width: 2.2; }
 .fig .ah-a { fill: var(--accent); }
+.fig .arw-b { fill: none; stroke: var(--ex); stroke-width: 2.2; }
+.fig .ah-b { fill: var(--ex); }
+.fig .arw-c { fill: none; stroke: var(--ok); stroke-width: 2.2; }
+.fig .ah-c { fill: var(--ok); }
+.fig .ax { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.fig .la { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.fig .lb { fill: none; stroke: var(--ex); stroke-width: 2.2; }
+.fig .lc { fill: none; stroke: var(--ok); stroke-width: 2.2; }
+.fig .dot { fill: var(--ink); }
+/* 考古題英文原題：<div class="en-q" markdown="1">；別處才解的小題包在 <div class="dim" markdown="1"> */
+.en-q { margin: 10px 0 12px; padding: 10px 14px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-family: "Times New Roman", Times, "Noto Serif", serif; line-height: 1.65; }
+.en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
+.en-q p { margin: 4px 0; }
+.en-q .dim { opacity: .5; }
+@media (max-width: 480px) { .en-q { padding: 8px 9px 6px; } }
 .ink { margin: 12px 0 0; }
 .ink + details.quiz { margin-top: 8px; }
 .ink-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ex); font: 500 14px/1 var(--font-body); cursor: pointer; }
@@ -534,7 +549,7 @@ window.MathJax = {
 <body data-slug="ds" data-split="1">
 <header class="top"><div class="wrap top-row">
   <a class="home" href="../index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>備考計畫</a>
-  <nav class="notes" aria-label="教材"><a href="method.html">學習方法</a><a href="discrete.html">離散數學</a><a href="la.html">線性代數</a><a href="os.html">作業系統</a><a href="ds.html" aria-current="page">資料結構</a><a href="arch.html">計結（選讀）</a></nav>
+  <nav class="notes" aria-label="教材"><a href="method.html">學習方法</a><a href="discrete.html">離散數學</a><a href="la.html">線性代數</a><a href="os.html">作業系統</a><a href="ds.html" aria-current="page">資料結構</a><a href="arch.html">計算機結構</a></nav>
 </div></header>
 <div class="wrap layout">
   <aside class="toc">

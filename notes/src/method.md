@@ -2,7 +2,7 @@
 
 這頁講三件事：中山的兩節筆試到底怎麼考、有研究支持的讀書方法、每天照什麼流程讀。
 
-116 學年度起，甲組筆試改成兩節：第一節「**作業系統與資料結構**」、第二節「**離散數學與線性代數**」，**計算機結構不考了**。四份必讀教材裡，離散數學、作業系統、資料結構是從 **111–115 學年度中山資工碩甲組考古題**逐題拆出來的，每個觀念旁邊都標了它出現在哪一年第幾題；100–110 年以前常考、近年沒考的題型（磁碟排程、運算式、圖論、群論、紅黑樹與 B-tree、偏序與布林代數等）也補進去了。線性代數甲組沒考過，教材改用中山乙組「工程數學」的線代題和中正資工「數學」的線代部分。計算機結構的教材留著當選讀。108、109 年留作模考，教材不用。
+116 學年度起，甲組筆試改成兩節：第一節「**作業系統與資料結構**」、第二節「**離散數學與線性代數**」，**計算機結構不考了**。四份必讀教材裡，離散數學、作業系統、資料結構是從 **111–115 學年度中山資工碩甲組考古題**逐題拆出來的，每個觀念旁邊都標了它出現在哪一年第幾題；100–110 年以前常考、近年沒考的題型（磁碟排程、運算式、圖論、群論、紅黑樹與 B-tree、偏序與布林代數等）也補進去了。線性代數甲組沒考過，教材改用中山乙組「工程數學」的線代題和中正資工「數學」的線代部分。計算機結構的教材留著。108、109 年留作模考，教材不用。
 
 ## 先看結論：中山怎麼考 {#exam}
 
@@ -283,12 +283,12 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 
 ### 手動模擬的題目有動畫
 
-資料結構、OS（還有選讀的計結）很多題目要你「一步一步模擬」。教材裡標著 **動畫** 的方塊，每一步都會說明在做什麼，可以按「下一步」慢慢看，也可以拉下面的滑桿跳到某一步。**數字都可以改**，把考古題或他校題目的數字填進去，就能檢查自己手算的每一步。
+資料結構、OS、計結很多題目要你「一步一步模擬」。教材裡標著 **動畫** 的方塊，每一步都會說明在做什麼，可以按「下一步」慢慢看，也可以拉下面的滑桿跳到某一步。**數字都可以改**，把考古題或他校題目的數字填進去，就能檢查自己手算的每一步。
 
 | 科目 | 有動畫的主題 |
 |---|---|
 | 資料結構 | insertion sort、heap（建 heap、heap sort）、radix sort、樹的走訪、由走訪重建樹、BST 插入刪除、AVL 旋轉、雜湊探測、Prim／Kruskal／Dijkstra、stack 輸出順序、遞迴呼叫樹 |
-| 計算機結構（選讀） | cache 位址切割與 hit／miss（direct-mapped、set-associative、LRU／FIFO） |
+| 計算機結構 | cache 位址切割與 hit／miss（direct-mapped、set-associative、LRU／FIFO） |
 | 作業系統 | CPU 排程 Gantt chart（FCFS、SJF、SRTF、Priority、RR）、page 置換（FIFO、LRU、OPT） |
 
 **用法建議**：**先自己在紙上（或手寫板上）算完，再用動畫對答案**，看到哪一步開始不一樣，就知道自己錯在哪個觀念。直接看動畫會覺得「好像懂了」，但考試時還是畫不出來。
@@ -323,7 +323,7 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 |---|---|---|
 | 離散數學 | Grimaldi《Discrete and Combinatorial Mathematics》（中山題目風格最接近） | [MIT 6.042J Mathematics for Computer Science（免費課本與影片）](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) |
 | 線性代數 | Anton《Elementary Linear Algebra》（中山乙組和中正都大量用它的例題） | [PrepareCSEMaster 線性代數筆記（中文）](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter01/)、中正資工「數學」108–115 年考古題（[中正資工系考古題頁](https://cs.ccu.edu.tw/p/404-1094-6488.php?Lang=zh-tw)） |
-| 計算機結構（選讀） | Patterson & Hennessy《Computer Organization and Design》（RISC-V 版） | [Onur Mutlu 的計算機結構考古題與詳解（ETH）](https://safari.ethz.ch/architecture/fall2022/doku.php?id=exams)、[Digital Design & Computer Architecture 考古題](https://safari.ethz.ch/digitaltechnik/spring2020/doku.php?id=exams)、[MIT 6.823 多執行緒習題](https://csg.csail.mit.edu/6.823S21/StudyMaterials/quiz4/pset10.pdf)、[清大 OCW 黃婷婷計算機結構](https://ocw.nthu.edu.tw/courses/13) |
+| 計算機結構 | Patterson & Hennessy《Computer Organization and Design》（RISC-V 版） | [Onur Mutlu 的計算機結構考古題與詳解（ETH）](https://safari.ethz.ch/architecture/fall2022/doku.php?id=exams)、[Digital Design & Computer Architecture 考古題](https://safari.ethz.ch/digitaltechnik/spring2020/doku.php?id=exams)、[MIT 6.823 多執行緒習題](https://csg.csail.mit.edu/6.823S21/StudyMaterials/quiz4/pset10.pdf)、[清大 OCW 黃婷婷計算機結構](https://ocw.nthu.edu.tw/courses/13) |
 | 作業系統 | Silberschatz《Operating System Concepts》（恐龍書） | 恐龍書每章最後的名詞列表和 Practice Exercises |
 | 資料結構 | Horowitz《Fundamentals of Data Structures in C》 | 自己用 C 編譯考古題的程式驗證答案 |
 
@@ -335,8 +335,8 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 | 離散數學 | 生成函數、遞迴的中文文章 | 數學傳播：[〈一般生成函數之應用〉](https://web.math.sinica.edu.tw/media/pdf/d323/32302.pdf)、[〈遞迴關係〉](https://www.math.sinica.edu.tw/mathmedia/journals/4174) |
 | 線性代數 | 第一次學，想先「看到」矩陣在做什麼（每集十幾分鐘） | [3Blue1Brown：線性代數的本質](https://3blue1brown.com/topics/linear-algebra)（[B 站中文字幕版](https://www.bilibili.com/video/av6731067/)） |
 | 線性代數 | 中文從頭講、照課本順序 | [清大 OCW 趙啟超：線性代數](https://ocw.nthu.edu.tw/courses/89) |
-| 計算機結構（選讀） | 中文從頭講 | [清大 OCW 黃婷婷：計算機結構](https://ocw.nthu.edu.tw/courses/13) |
-| 計算機結構（選讀） | 112、114 年那種 Mutlu 風格的題目（英文） | [Onur Mutlu DDCA 2020 講課影片](https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_FRrloMa2fUYWPGiZUBQo2) |
+| 計算機結構 | 中文從頭講 | [清大 OCW 黃婷婷：計算機結構](https://ocw.nthu.edu.tw/courses/13) |
+| 計算機結構 | 112、114 年那種 Mutlu 風格的題目（英文） | [Onur Mutlu DDCA 2020 講課影片](https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_FRrloMa2fUYWPGiZUBQo2) |
 | 作業系統 | 中文、照恐龍書的順序講 | [清大周志遠：作業系統（YouTube 播放清單）](https://www.youtube.com/playlist?list=PLS0SUwlYe8cxj8FCPRoPHAehIiN9Vo6VZ)、[講義下載頁](https://ocw.nthu.edu.tw/ocw/index.php?page=course_news_content&cid=141&id=999) |
 | 全部 | 資工所考生整理的中文筆記（離散、線代、計組、部分 OS） | [PrepareCSEMaster](https://saberliou.github.io/PrepareCSEMaster/) |
 
@@ -349,4 +349,4 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
     2. 中正資工「數學」108–115 年的前 50 分：格式跟新考卷一樣，衝刺期當模考。
     3. Anton 課本的例題：兩校都直接拿課本例題改數字。
 
-    計結的 Mutlu 考古題不用再做了；計結教材留著當選讀，讀 OS 的分頁、TLB、cache 卡住時可以回去翻。
+    計結的 Mutlu 考古題不用再做了；計結教材留著，讀 OS 的分頁、TLB、cache 卡住時可以回去翻。

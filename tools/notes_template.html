@@ -142,6 +142,21 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 .fig .ah { fill: var(--muted); }
 .fig .arw-a { fill: none; stroke: var(--accent); stroke-width: 2.2; }
 .fig .ah-a { fill: var(--accent); }
+.fig .arw-b { fill: none; stroke: var(--ex); stroke-width: 2.2; }
+.fig .ah-b { fill: var(--ex); }
+.fig .arw-c { fill: none; stroke: var(--ok); stroke-width: 2.2; }
+.fig .ah-c { fill: var(--ok); }
+.fig .ax { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.fig .la { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.fig .lb { fill: none; stroke: var(--ex); stroke-width: 2.2; }
+.fig .lc { fill: none; stroke: var(--ok); stroke-width: 2.2; }
+.fig .dot { fill: var(--ink); }
+/* 考古題英文原題：<div class="en-q" markdown="1">；別處才解的小題包在 <div class="dim" markdown="1"> */
+.en-q { margin: 10px 0 12px; padding: 10px 14px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-family: "Times New Roman", Times, "Noto Serif", serif; line-height: 1.65; }
+.en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
+.en-q p { margin: 4px 0; }
+.en-q .dim { opacity: .5; }
+@media (max-width: 480px) { .en-q { padding: 8px 9px 6px; } }
 .ink { margin: 12px 0 0; }
 .ink + details.quiz { margin-top: 8px; }
 .ink-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ex); font: 500 14px/1 var(--font-body); cursor: pointer; }

@@ -23,7 +23,7 @@ PAGES = [
     ("la", "線性代數"),
     ("os", "作業系統"),
     ("ds", "資料結構"),
-    ("arch", "計結（選讀）"),  # 116 年起甲組不考，教材留著
+    ("arch", "計算機結構"),  # 116 年起甲組不考，教材留著
 ]
 
 TEMPLATE = (ROOT / "tools" / "notes_template.html").read_text(encoding="utf-8")
