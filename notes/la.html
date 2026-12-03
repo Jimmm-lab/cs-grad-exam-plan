@@ -4931,168 +4931,449 @@ window.MathJax = {
 <h2 id="u7">單元 7：正交矩陣、對稱矩陣、SVD</h2>
 <div class="admonition key">
 <p class="admonition-title">一句話重點</p>
-<p><strong>對稱矩陣一定能用正交矩陣對角化</strong>：<span class="arithmatex">\(A=QDQ^T\)</span>。<strong>任何矩陣都有 SVD</strong>：<span class="arithmatex">\(A=U\Sigma V^T\)</span>，算法是先對角化 <span class="arithmatex">\(A^TA\)</span>。兩個都是單元 5 加上單元 6 的 Gram–Schmidt。</p>
+<p><strong>對稱矩陣一定能用正交矩陣對角化</strong>：<span class="arithmatex">\(A=QDQ^T\)</span>。<strong>任何矩陣都有 SVD</strong>：<span class="arithmatex">\(A=U\Sigma V^T\)</span>，算法是先對角化 <span class="arithmatex">\(A^TA\)</span>。兩個都只用到單元 5 的特徵值和單元 6 的 Gram–Schmidt。中正幾乎每年一題（正交對角化、SVD 或說明題）；中山考過正交矩陣、正交對角化、SVD。</p>
 </div>
+<h4 id="_74">考卷上的英文</h4>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>意思</th>
+<th>考卷上的句子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>orthogonal matrix</td>
+<td>正交矩陣：各欄單位正交</td>
+<td>An <span class="arithmatex">\(n\times n\)</span> matrix <span class="arithmatex">\(B\)</span> is orthogonal if <span class="arithmatex">\(B^{-1}= B^T\)</span>.（中山 100）</td>
+</tr>
+<tr>
+<td>symmetric matrix</td>
+<td>對稱矩陣：<span class="arithmatex">\(A^T=A\)</span></td>
+<td>Find a 3x3 symmetric matrix whose eigenvalues are ...（中正 108）</td>
+</tr>
+<tr>
+<td>orthogonally diagonalize</td>
+<td>正交對角化：<span class="arithmatex">\(A=PDP^T\)</span>，<span class="arithmatex">\(P\)</span> 是正交矩陣</td>
+<td><span class="arithmatex">\(A^TA\)</span> can be orthogonally diagonalized as <span class="arithmatex">\(QDQ^T\)</span>（中正 115）</td>
+</tr>
+<tr>
+<td>diagonalizes</td>
+<td>讓它變成對角矩陣</td>
+<td>find the orthogonal matrix that diagonalizes the matrix（中山 104）</td>
+</tr>
+<tr>
+<td>singular value decomposition (SVD)</td>
+<td>奇異值分解</td>
+<td>Please decompose the A by using SVD decomposition.（中山 107）</td>
+</tr>
+<tr>
+<td>reduced SVD</td>
+<td>精簡的 SVD：只留非零的奇異值</td>
+<td>Find the reduced singular value decomposition of <span class="arithmatex">\(A\)</span>.（中正 115）</td>
+</tr>
+<tr>
+<td>rank 1 approximation</td>
+<td>最接近的 rank 1 矩陣</td>
+<td>Compute the rank 1 approximation of <span class="arithmatex">\(A\)</span>.（中正 115）</td>
+</tr>
+<tr>
+<td>spectral decomposition</td>
+<td>譜分解</td>
+<td>Briefly explain spectral decomposition ...（中正 112）</td>
+</tr>
+<tr>
+<td>matrix factorization</td>
+<td>矩陣分解</td>
+<td>Briefly explain each of the following matrix factorization methods.（中正 110）</td>
+</tr>
+<tr>
+<td>constraint</td>
+<td>成立條件</td>
+<td>specify the existing constraints for each matrix factorization（中正 110）</td>
+</tr>
+<tr>
+<td>Explain your reasoning.</td>
+<td>說明理由</td>
+<td>... ? Explain your reasoning.（中正 115）</td>
+</tr>
+</tbody>
+</table>
 <h3 id="u7-0">7.0 觀念課：正交矩陣、對稱矩陣、SVD 是什麼</h3>
-<h4 id="_74">正交矩陣：不改變長度和角度</h4>
-<p>方陣 <span class="arithmatex">\(Q\)</span> 的各欄是<strong>單位正交</strong>的（兩兩垂直、長度 1），叫做正交矩陣。等價的說法：</p>
-<div class="arithmatex">\[Q^TQ=I\qquad\Longleftrightarrow\qquad Q^{-1}=Q^T\]</div>
+<h4 id="_75">正交矩陣：反矩陣就是轉置</h4>
+<p>方陣 <span class="arithmatex">\(Q=[\mathbf q_1\ \cdots\ \mathbf q_n]\)</span> 的各欄<strong>兩兩垂直、長度都是 1</strong>（單位正交，orthonormal），就叫<strong>正交矩陣</strong>。</p>
+<p><strong>為什麼 <span class="arithmatex">\(Q^TQ=I\)</span></strong>：<span class="arithmatex">\(Q^TQ\)</span> 的第 <span class="arithmatex">\({(i,j)}\)</span> 格是「<span class="arithmatex">\(Q^T\)</span> 的第 <span class="arithmatex">\(i\)</span> 列」乘「<span class="arithmatex">\(Q\)</span> 的第 <span class="arithmatex">\(j\)</span> 欄」，也就是 <span class="arithmatex">\(\mathbf q_i\cdot\mathbf q_j\)</span>：</p>
 <ul>
-<li>反矩陣不用算，<strong>轉置就好</strong>。</li>
-<li>乘上 <span class="arithmatex">\(Q\)</span> 不改變長度和角度：旋轉、鏡射都是正交矩陣。</li>
-<li><span class="arithmatex">\(\det Q=\pm1\)</span>。</li>
-<li>正交矩陣<strong>不一定對稱</strong>（旋轉矩陣就不對稱）。</li>
+<li><span class="arithmatex">\(i=j\)</span>：自己和自己的內積 ＝ 長度平方 ＝ 1。</li>
+<li><span class="arithmatex">\(i\ne j\)</span>：兩個不同的欄互相垂直，內積 ＝ 0。</li>
 </ul>
-<h4 id="_75">對稱矩陣的三個好性質（譜定理）</h4>
-<p><span class="arithmatex">\(A=A^T\)</span> 的實矩陣：</p>
+<p>所以 <span class="arithmatex">\(Q^TQ=I\)</span>，也就是</p>
+<div class="arithmatex">\[Q^{-1}=Q^T\]</div>
+<p>反矩陣不用算，<strong>轉置就好</strong>。</p>
+<p><strong>例子</strong></p>
+<ul>
+<li>旋轉：<span class="arithmatex">\(\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}\)</span>（<a href="#u4-2">4.2</a>）</li>
+<li>鏡射：<span class="arithmatex">\(\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\)</span>（對 <span class="arithmatex">\(x\)</span> 軸翻過去）</li>
+<li>對調：<span class="arithmatex">\(\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\)</span>（<span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span> 交換）</li>
+</ul>
+<p><strong>性質</strong></p>
+<ul>
+<li>不改變長度：<span class="arithmatex">\(\|Q\mathbf x\|=\|\mathbf x\|\)</span>。因為 <span class="arithmatex">\(\|Q\mathbf x\|^2=(Q\mathbf x)^T(Q\mathbf x)=\mathbf x^TQ^TQ\mathbf x=\mathbf x^T\mathbf x\)</span>。同樣的算法可知內積和角度也不變：旋轉、鏡射都只是「轉一下、翻一下」。</li>
+<li><span class="arithmatex">\(\det Q=\pm1\)</span>：<span class="arithmatex">\(\det(Q^TQ)=(\det Q)^2=\det I=1\)</span>。</li>
+<li>列也是單位正交的（<span class="arithmatex">\(QQ^T=I\)</span> 也成立）。</li>
+<li><strong>不一定對稱</strong>：旋轉矩陣就不對稱。</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">欄互相垂直還不夠</p>
+<p>正交矩陣的欄要<strong>單位</strong>正交，長度不是 1 就不算。例如 <span class="arithmatex">\(\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span> 的兩欄互相垂直，但長度是 <span class="arithmatex">\(\sqrt2\)</span>，<span class="arithmatex">\(Q^TQ=2I\)</span>，不是正交矩陣。每一欄除以 <span class="arithmatex">\(\sqrt2\)</span> 才是。</p>
+</div>
+<h4 id="_76">對稱矩陣的三個好性質（譜定理）</h4>
+<p><span class="arithmatex">\(A^T=A\)</span> 的實矩陣（沿著對角線對折，兩邊一樣）：</p>
 <ol>
 <li>特徵值<strong>全部是實數</strong>。</li>
 <li><strong>不同特徵值的特徵向量互相垂直</strong>。</li>
 <li><strong>一定可以正交對角化</strong>：<span class="arithmatex">\(A=QDQ^T\)</span>，<span class="arithmatex">\(Q\)</span> 是正交矩陣。</li>
 </ol>
-<p>把 <span class="arithmatex">\(A=QDQ^T\)</span> 乘開，得到<strong>譜分解</strong>：</p>
+<p>第 2 點考試最常用（中正 115 Q4 就靠它），證明也短。設 <span class="arithmatex">\(A\mathbf v_1=\lambda_1\mathbf v_1\)</span>、<span class="arithmatex">\(A\mathbf v_2=\lambda_2\mathbf v_2\)</span>，<span class="arithmatex">\(\lambda_1\ne\lambda_2\)</span>。把 <span class="arithmatex">\(\mathbf v_1^TA\mathbf v_2\)</span> 用兩種方法算：</p>
+<div class="arithmatex">\[\mathbf v_1^T(A\mathbf v_2)=\lambda_2\,\mathbf v_1^T\mathbf v_2\]</div>
+<div class="arithmatex">\[(\mathbf v_1^TA)\mathbf v_2=(A\mathbf v_1)^T\mathbf v_2=\lambda_1\,\mathbf v_1^T\mathbf v_2\]</div>
+<p>第二行用到 <span class="arithmatex">\(A\)</span> 對稱：<span class="arithmatex">\(\mathbf v_1^TA=\mathbf v_1^TA^T=(A\mathbf v_1)^T\)</span>。兩行算的是同一個數，相減得 <span class="arithmatex">\((\lambda_1-\lambda_2)\,\mathbf v_1\cdot\mathbf v_2=0\)</span>；<span class="arithmatex">\(\lambda_1\ne\lambda_2\)</span>，所以 <span class="arithmatex">\(\mathbf v_1\cdot\mathbf v_2=0\)</span>。</p>
+<p>把 <span class="arithmatex">\(A=QDQ^T\)</span> 乘開，得到<strong>譜分解</strong>（spectral decomposition）：</p>
 <div class="arithmatex">\[A=\lambda_1\mathbf q_1\mathbf q_1^T+\lambda_2\mathbf q_2\mathbf q_2^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T\]</div>
-<p>每一項 <span class="arithmatex">\(\mathbf q_i\mathbf q_i^T\)</span> 是「投影到 <span class="arithmatex">\(\mathbf q_i\)</span> 方向」（<a href="#u4-0">4.0</a>）。所以對稱矩陣就是「在 <span class="arithmatex">\(n\)</span> 個互相垂直的方向上，各自拉長 <span class="arithmatex">\(\lambda_i\)</span> 倍」。</p>
+<p>每一項 <span class="arithmatex">\(\mathbf q_i\mathbf q_i^T\)</span> 是「投影到 <span class="arithmatex">\(\mathbf q_i\)</span> 方向」的矩陣（<a href="#u4-0">4.0</a>、<a href="#u6-0">6.0</a>）。所以對稱矩陣做的事是：在 <span class="arithmatex">\(n\)</span> 個互相垂直的方向上，各自拉長 <span class="arithmatex">\(\lambda_i\)</span> 倍。</p>
+<p><strong>例</strong>：<span class="arithmatex">\(A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span>，特徵值 3、1，單位特徵向量 <span class="arithmatex">\(\mathbf q_1=\frac1{\sqrt2}{(1,1)}\)</span>、<span class="arithmatex">\(\mathbf q_2=\frac1{\sqrt2}{(1,-1)}\)</span>（互相垂直 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>）。</p>
+<div class="arithmatex">\[A=3\cdot\frac12\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}+1\cdot\frac12\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}\]</div>
+<p>加起來：左上 <span class="arithmatex">\(\frac32+\frac12=2\)</span>、右上 <span class="arithmatex">\(\frac32-\frac12=1\)</span>，正好是 <span class="arithmatex">\(A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 <h4 id="svd">SVD：每個矩陣都是「轉、拉、轉」</h4>
-<p>任何 <span class="arithmatex">\(m\times n\)</span> 矩陣都可以寫成</p>
+<p>對角化只能用在方陣，而且要有夠多的特徵向量。<strong>SVD（奇異值分解）每個矩陣都有</strong>，長方形的也有：</p>
 <div class="arithmatex">\[A=U\Sigma V^T\]</div>
 <ul>
-<li><span class="arithmatex">\(V\)</span>（<span class="arithmatex">\(n\times n\)</span>）、<span class="arithmatex">\(U\)</span>（<span class="arithmatex">\(m\times m\)</span>）是正交矩陣，<span class="arithmatex">\(\Sigma\)</span>（<span class="arithmatex">\(m\times n\)</span>）只有對角線有非負的數 <span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>，叫<strong>奇異值</strong>。</li>
-<li>意思：先用 <span class="arithmatex">\(V^T\)</span> 轉一下，再沿著座標軸拉長 <span class="arithmatex">\(\sigma_i\)</span> 倍，最後用 <span class="arithmatex">\(U\)</span> 轉一下。</li>
-<li><span class="arithmatex">\(A^TA=V\Sigma^T\Sigma V^T\)</span>，所以 <strong><span class="arithmatex">\(\sigma_i^2\)</span> 是 <span class="arithmatex">\(A^TA\)</span> 的特徵值，<span class="arithmatex">\(V\)</span> 的欄是 <span class="arithmatex">\(A^TA\)</span> 的特徵向量</strong>。</li>
-<li>非零奇異值的個數 ＝ rank。</li>
-<li>和對角化比：對角化只有方陣、而且要夠多特徵向量才行；SVD <strong>每個矩陣都有</strong>。</li>
+<li><span class="arithmatex">\(A\)</span> 是 <span class="arithmatex">\(m\times n\)</span>。<span class="arithmatex">\(V\)</span>（<span class="arithmatex">\(n\times n\)</span>）、<span class="arithmatex">\(U\)</span>（<span class="arithmatex">\(m\times m\)</span>）是正交矩陣。</li>
+<li><span class="arithmatex">\(\Sigma\)</span>（<span class="arithmatex">\(m\times n\)</span>，和 <span class="arithmatex">\(A\)</span> 一樣大）只有對角線有數 <span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>，叫<strong>奇異值</strong>（singular values）。</li>
+<li>意思：<span class="arithmatex">\(V^T\)</span> 先轉一下，<span class="arithmatex">\(\Sigma\)</span> 沿著座標軸各拉長 <span class="arithmatex">\(\sigma_i\)</span> 倍，<span class="arithmatex">\(U\)</span> 最後再轉一下。</li>
 </ul>
+<p><strong>核心的一句話</strong>：<span class="arithmatex">\(A\)</span> 把互相垂直的單位向量 <span class="arithmatex">\(\mathbf v_1,\mathbf v_2,\dots\)</span> 送到<strong>仍然互相垂直</strong>的向量 <span class="arithmatex">\(A\mathbf v_i=\sigma_i\mathbf u_i\)</span>（<span class="arithmatex">\(\mathbf u_i\)</span> 是單位向量）。寫成矩陣就是 <span class="arithmatex">\(AV=U\Sigma\)</span>，兩邊右乘 <span class="arithmatex">\(V^T\)</span> 得 <span class="arithmatex">\(A=U\Sigma V^T\)</span>。</p>
+<p><strong><span class="arithmatex">\(\mathbf v_i\)</span>、<span class="arithmatex">\(\sigma_i\)</span> 怎麼找</strong>：</p>
+<div class="arithmatex">\[A^TA=(U\Sigma V^T)^T(U\Sigma V^T)=V\Sigma^T\Sigma V^T\]</div>
+<p>（中間的 <span class="arithmatex">\(U^TU=I\)</span> 消掉了。）右邊正是 <span class="arithmatex">\(A^TA\)</span> 的正交對角化，所以：</p>
+<ul>
+<li><span class="arithmatex">\(\sigma_i^2\)</span> 是 <span class="arithmatex">\(A^TA\)</span> 的特徵值。</li>
+<li><span class="arithmatex">\(\mathbf v_i\)</span> 是 <span class="arithmatex">\(A^TA\)</span> 的單位特徵向量。</li>
+<li><span class="arithmatex">\(\mathbf u_i=\dfrac{A\mathbf v_i}{\sigma_i}\)</span>。</li>
+</ul>
+<p><span class="arithmatex">\(A^TA\)</span> 是對稱矩陣，一定能正交對角化，所以<strong>每個矩陣都有 SVD</strong>。非零奇異值的個數 ＝ <span class="arithmatex">\(\operatorname{rank}A\)</span>。</p>
+<p><strong>例</strong>：<span class="arithmatex">\(A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}\)</span>。</p>
+<ol>
+<li><span class="arithmatex">\(A^TA=\begin{bmatrix}5&amp;3\\3&amp;5\end{bmatrix}\)</span>，特徵值 8、2，<span class="arithmatex">\(\sigma_1=\sqrt8=2\sqrt2\)</span>、<span class="arithmatex">\(\sigma_2=\sqrt2\)</span>。</li>
+<li>特徵向量 <span class="arithmatex">\(\mathbf v_1=\frac1{\sqrt2}{(1,1)}\)</span>、<span class="arithmatex">\(\mathbf v_2=\frac1{\sqrt2}{(1,-1)}\)</span>。</li>
+<li><span class="arithmatex">\(A\mathbf v_1=\frac1{\sqrt2}{(4,0)}={(2\sqrt2,0)}\)</span>，除以 <span class="arithmatex">\(\sigma_1\)</span> 得 <span class="arithmatex">\(\mathbf u_1={(1,0)}\)</span>；<span class="arithmatex">\(A\mathbf v_2=\frac1{\sqrt2}{(0,-2)}={(0,-\sqrt2)}\)</span>，除以 <span class="arithmatex">\(\sigma_2\)</span> 得 <span class="arithmatex">\(\mathbf u_2={(0,-1)}\)</span>。</li>
+</ol>
+<div class="arithmatex">\[A=\underbrace{\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}}_{U}\underbrace{\begin{bmatrix}2\sqrt2&amp;0\\0&amp;\sqrt2\end{bmatrix}}_{\Sigma}\underbrace{\frac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}}_{V^T}\]</div>
+<p>驗算：<span class="arithmatex">\(U\Sigma=\begin{bmatrix}2\sqrt2&amp;0\\0&amp;-\sqrt2\end{bmatrix}\)</span>，再乘 <span class="arithmatex">\(V^T\)</span>：第 1 列 <span class="arithmatex">\(2\sqrt2\cdot\frac1{\sqrt2}{(1,1)}={(2,2)}\)</span>，第 2 列 <span class="arithmatex">\(-\sqrt2\cdot\frac1{\sqrt2}{(1,-1)}={(-1,1)}\)</span>，正好是 <span class="arithmatex">\(A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<figure class="fig">
+<svg viewBox="0 0 300 130" style="max-width:380px" role="img" aria-label="左邊是單位圓和互相垂直的單位向量 v1、v2。乘上 A 以後，單位圓變成橢圓，v1、v2 變成仍然互相垂直的 sigma1 u1 和 sigma2 u2，長度分別是 2 根號 2 和根號 2。">
+<path class="ax" d="M12,66 H92 M52,106 V26"/>
+<path class="ax" d="M124,66 H300 M212,116 V16"/>
+<circle class="ln" cx="52" cy="66" r="28"/>
+<ellipse class="ln" cx="212" cy="66" rx="79.2" ry="39.6"/>
+<path class="arw-a" d="M52,66 L66.1,51.9"/>
+<path class="ah-a" d="M71.8,46.2 L68.3,56.8 L61.2,49.7 Z"/>
+<path class="arw-b" d="M52,66 L66.1,80.1"/>
+<path class="ah-b" d="M71.8,85.8 L61.2,82.3 L68.3,75.2 Z"/>
+<path class="ax" d="M56.9,61.1 L61.9,66 L56.9,70.9"/>
+<text x="75.8" y="44.2" class="ta">v₁</text>
+<text x="75.8" y="97.8" class="tb">v₂</text>
+<path class="arw" d="M96,66 L120,66"/>
+<path class="ah" d="M128,66 L118,71 L118,61 Z"/>
+<text x="111" y="57" text-anchor="middle">A</text>
+<path class="arw-a" d="M212,66 L283.2,66"/>
+<path class="ah-a" d="M291.2,66 L281.2,71 L281.2,61 Z"/>
+<path class="arw-b" d="M212,66 L212,97.6"/>
+<path class="ah-b" d="M212,105.6 L207,95.6 L217,95.6 Z"/>
+<path class="ax" d="M219,66 L219,73 L212,73"/>
+<text x="287.2" y="58" class="ta" text-anchor="end">σ₁u₁</text>
+<text x="218" y="97.6" class="tb">σ₂u₂</text>
+<text x="52" y="122" class="sm" text-anchor="middle">單位圓</text>
+<text x="264" y="122" class="sm" text-anchor="middle">橢圓</text>
+</svg>
+<figcaption>上面例子的 A 把單位圓變成橢圓。左邊互相垂直的單位向量 v₁、v₂，被 A 送到右邊、仍然互相垂直的 Av₁ = (2√2, 0) 和 Av₂ = (0, −√2)。它們的長度 2√2、√2 就是奇異值，方向就是 u₁、u₂。</figcaption>
+</figure>
+
 <div class="admonition read">
 <p class="admonition-title">還不懂？看別人怎麼講</p>
 <ul>
-<li><strong>影片</strong>：3Blue1Brown〈<a href="https://www.bilibili.com/video/av6731067/">線性代數的本質</a>〉第 13 集「換基底」和第 14 集「特徵向量」看懂之後，SVD 就是「換兩組不同的基底」。</li>
-<li>這個單元的課本章節：Anton《Elementary Linear Algebra》的 Orthogonal Diagonalization 和 Singular Value Decomposition 兩節。中山、中正的題目都很接近它的例題。</li>
+<li><strong>影片</strong>：3Blue1Brown〈<a href="https://www.bilibili.com/video/av6731067/">線性代數的本質</a>〉第 13 集「換基底」、第 14 集「特徵向量與特徵值」。看懂「換一組基底來看同一個轉換」之後，正交對角化就是「換成一組互相垂直的基底」，SVD 則是「輸入、輸出各換一組互相垂直的基底」。英文原版在 <a href="https://3blue1brown.com/topics/linear-algebra">3Blue1Brown 網站</a>。</li>
+<li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/">第 25 講 Symmetric Matrices and Positive Definiteness</a> 前半段講譜定理和 <span class="arithmatex">\(A=Q\Lambda Q^T\)</span>；<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/">第 29 講 Singular Value Decomposition</a> 從「把垂直的 <span class="arithmatex">\(\mathbf v\)</span> 送到垂直的 <span class="arithmatex">\(\mathbf u\)</span>」講 SVD，和上面的推法一樣。</li>
+<li><strong>課本</strong>：Anton《Elementary Linear Algebra》的 Orthogonal Diagonalization 和 Singular Value Decomposition 兩節。中山、中正的題目都很接近它的例題。</li>
 </ul>
 </div>
-<h4 id="_76">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_77">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\begin{bmatrix}\frac35&amp;-\frac45\\\frac45&amp;\frac35\end{bmatrix}\)</span> 是正交矩陣嗎？反矩陣是什麼？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p>兩欄長度都是 <span class="arithmatex">\(\sqrt{\frac9{25}+\frac{16}{25}}=1\)</span>，內積 <span class="arithmatex">\(-\frac{12}{25}+\frac{12}{25}=0\)</span>，<strong>是</strong>。反矩陣 ＝ 轉置 <span class="arithmatex">\(\begin{bmatrix}\frac35&amp;\frac45\\-\frac45&amp;\frac35\end{bmatrix}\)</span>。</p>
+<p>兩欄長度都是 <span class="arithmatex">\(\sqrt{\frac9{25}+\frac{16}{25}}=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；兩欄內積 <span class="arithmatex">\(\frac35\cdot(-\frac45)+\frac45\cdot\frac35=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。所以<strong>是</strong>正交矩陣（它是旋轉，<span class="arithmatex">\(\cos\theta=\frac35\)</span>、<span class="arithmatex">\(\sin\theta=\frac45\)</span>）。</p>
+<p>反矩陣 ＝ 轉置 <span class="arithmatex">\(\begin{bmatrix}\frac35&amp;\frac45\\-\frac45&amp;\frac35\end{bmatrix}\)</span>。</p>
 </details>
 <h3 id="u7-1">7.1 正交矩陣</h3>
+<p><strong>怎麼判斷</strong>：檢查每一欄長度是 1、任兩欄內積是 0；或直接算 <span class="arithmatex">\(Q^TQ\)</span> 看是不是 <span class="arithmatex">\(I\)</span>。是的話，反矩陣就是轉置。</p>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 100 Q3.4（5%）：<span class="arithmatex">\(B^{-1}=B^T\)</span> 叫正交矩陣。判斷 <span class="arithmatex">\(B=\begin{bmatrix}\frac{\sqrt3}2&amp;-\frac12\\\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\)</span> 是否正交，並求 <span class="arithmatex">\(B^{-1}\)</span></p>
-<div class="arithmatex">\[B^TB=\begin{bmatrix}\frac{\sqrt3}2&amp;\frac12\\-\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\begin{bmatrix}\frac{\sqrt3}2&amp;-\frac12\\\frac12&amp;\frac{\sqrt3}2\end{bmatrix}=\begin{bmatrix}\frac34+\frac14&amp;-\frac{\sqrt3}4+\frac{\sqrt3}4\\-\frac{\sqrt3}4+\frac{\sqrt3}4&amp;\frac14+\frac34\end{bmatrix}=I\]</div>
-<p>是正交矩陣（其實是逆時針轉 30°），<span class="arithmatex">\(B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&amp;\frac12\\-\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\)</span>。</p>
+<p class="admonition-title">中山乙組 100 Q3.4（5%）</p>
+<div class="en-q" markdown="1">
+<p>3. (25%)</p>
+<div class="dim" markdown="1">
+<p>3.1 (10%) Given <span class="arithmatex">\(f(x)=x\)</span>, <span class="arithmatex">\(g(x)=x^2\)</span>, find the <em>Inner Product</em> and <em>norms</em> of <span class="arithmatex">\(f(x)\)</span> and <span class="arithmatex">\(g(x)\)</span> on the interval <span class="arithmatex">\(0\le x\le 1\)</span>.</p>
+<p>3.2 (5%) Let <span class="arithmatex">\(B=\begin{bmatrix}2&amp;1&amp;-1\\1&amp;-3&amp;1\\1&amp;3&amp;-3\end{bmatrix}\)</span>, find <span class="arithmatex">\(B^{-1}\)</span>.</p>
+<p>3.3 (5%) Find the rank of matrix <span class="arithmatex">\(B\)</span>, <em>Rank</em><span class="arithmatex">\((B)\)</span>, where <span class="arithmatex">\(B=\begin{bmatrix}3&amp;1&amp;4&amp;0\\1&amp;0&amp;1&amp;-2\\2&amp;1&amp;3&amp;2\end{bmatrix}\)</span>.</p>
 </div>
+<p>3.4 (5%) An <span class="arithmatex">\(n\times n\)</span> matrix <span class="arithmatex">\(B\)</span> is orthogonal if <span class="arithmatex">\(B^{-1}= B^T\)</span>. Determine whether <span class="arithmatex">\(B=\begin{bmatrix}\frac{\sqrt3}{2}&amp;\frac{1}{-2}\\\frac12&amp;\frac{\sqrt3}{2}\end{bmatrix}\)</span> is orthogonal and find <span class="arithmatex">\(B^{-1}\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　題目先給定義：<span class="arithmatex">\(B^{-1}=B^T\)</span> 的方陣叫正交矩陣。判斷這個 <span class="arithmatex">\(2\times2\)</span> 的 <span class="arithmatex">\(B\)</span> 是不是正交矩陣，並求 <span class="arithmatex">\(B^{-1}\)</span>。矩陣右上角印成 <span class="arithmatex">\(\frac1{-2}\)</span>，就是 <span class="arithmatex">\(-\frac12\)</span>。其他小題（淡色）：3.1 在 <a href="#u6-5">6.5</a>，3.2 在 <a href="#u2-2">2.2</a>，3.3 在 <a href="#u1-1">1.1</a>。</p>
+<p><strong>怎麼解</strong>　算 <span class="arithmatex">\(B^TB\)</span>。等於 <span class="arithmatex">\(I\)</span> 就是正交矩陣，而且 <span class="arithmatex">\(B^{-1}=B^T\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(B=\begin{bmatrix}\frac{\sqrt3}2&amp;-\frac12\\\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\)</span>。<span class="arithmatex">\(B^TB\)</span> 的四格就是兩欄互相內積：</p>
+<ul>
+<li>(1,1)：第 1 欄長度平方 <span class="arithmatex">\(\frac34+\frac14=1\)</span></li>
+<li>(2,2)：第 2 欄長度平方 <span class="arithmatex">\(\frac14+\frac34=1\)</span></li>
+<li>(1,2)、(2,1)：兩欄內積 <span class="arithmatex">\(-\frac{\sqrt3}4+\frac{\sqrt3}4=0\)</span></li>
+</ul>
+<p>所以 <span class="arithmatex">\(B^TB=I\)</span>，<strong><span class="arithmatex">\(B\)</span> 是正交矩陣</strong>，而且</p>
+<div class="arithmatex">\[B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&amp;\frac12\\-\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\]</div>
+<p><span class="arithmatex">\(B\)</span> 其實是逆時針轉 30° 的旋轉矩陣（<span class="arithmatex">\(\cos30^\circ=\frac{\sqrt3}2\)</span>、<span class="arithmatex">\(\sin30^\circ=\frac12\)</span>），反矩陣就是順時針轉回 30°。</p>
+<p>答案卷可以寫：<span class="arithmatex">\(B^TB=I\)</span>, so <span class="arithmatex">\(B\)</span> is orthogonal and <span class="arithmatex">\(B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&amp;\frac12\\-\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\)</span>.</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(BB^{-1}\)</span> 的 (1,1) 格：<span class="arithmatex">\(\frac{\sqrt3}2\cdot\frac{\sqrt3}2+(-\frac12)(-\frac12)=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；(1,2) 格：<span class="arithmatex">\(\frac{\sqrt3}2\cdot\frac12+(-\frac12)\cdot\frac{\sqrt3}2=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<p>正交矩陣的其他考古題：中山 111 Q2 的旋轉矩陣在 <a href="#u4-2">4.2</a>；中正 109 Q4、110 Q4（補第三個向量，湊成單位正交基底）在 <a href="#u4-4">4.4</a>。</p>
 <h3 id="u7-2">7.2 正交對角化</h3>
 <p><strong>步驟模板</strong>（<span class="arithmatex">\(A\)</span> 對稱）</p>
 <ol>
-<li>求特徵值（<a href="#u5-1">5.1</a>）。</li>
-<li>每個特徵值求特徵向量。</li>
-<li><strong>重根的特徵空間</strong>裡，用 Gram–Schmidt 把基底變成互相垂直（不同特徵值的特徵向量自動垂直，不用處理）。</li>
-<li>每個向量正規化，排成 <span class="arithmatex">\(Q\)</span>；特徵值照同樣順序放進 <span class="arithmatex">\(D\)</span>。<span class="arithmatex">\(A=QDQ^T\)</span>。</li>
-<li><strong>驗算</strong>：<span class="arithmatex">\(Q\)</span> 的欄兩兩內積是 0。</li>
+<li>求特徵值（<a href="#u5-1">5.1</a>）。題目給了就直接用。</li>
+<li>每個特徵值求特徵向量（解 <span class="arithmatex">\((A-\lambda I)\mathbf x=\mathbf 0\)</span>）。</li>
+<li><strong>重根的特徵空間</strong>裡，用 Gram–Schmidt（<a href="#u6-3">6.3</a>）把基底變成互相垂直。不同特徵值的特徵向量自動垂直（7.0 證明過），不用處理。</li>
+<li>每個向量正規化，依序排成 <span class="arithmatex">\(Q\)</span>；特徵值照同樣順序放進 <span class="arithmatex">\(D\)</span>，<span class="arithmatex">\(A=QDQ^T\)</span>。</li>
+<li><strong>驗算</strong>：<span class="arithmatex">\(Q\)</span> 的欄兩兩內積是 0，而且 <span class="arithmatex">\(A\mathbf q_i=\lambda_i\mathbf q_i\)</span>。</li>
 </ol>
+<p>為什麼第 3 步只在同一個特徵空間裡做？同一個特徵值的特徵向量，任意組合還是特徵向量：</p>
+<div class="arithmatex">\[A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf x+b\mathbf y)\]</div>
+<p>所以 Gram–Schmidt 做出來的新向量還是特徵向量。不同特徵值的向量混在一起做，就不是特徵向量了。</p>
 <div class="admonition example">
-<p class="admonition-title">中正 109 Q3（10%）：<span class="arithmatex">\(A=\begin{bmatrix}-1&amp;1&amp;-1\\1&amp;-1&amp;-1\\-1&amp;-1&amp;-1\end{bmatrix}\)</span> 的特徵值是 <span class="arithmatex">\(1,-2,-2\)</span>。求正交矩陣 <span class="arithmatex">\(P\)</span> 和對角矩陣 <span class="arithmatex">\(D\)</span> 使 <span class="arithmatex">\(A=PDP^T\)</span></p>
-<p><strong><span class="arithmatex">\(\lambda=1\)</span></strong>：<span class="arithmatex">\(A-I=\begin{bmatrix}-2&amp;1&amp;-1\\1&amp;-2&amp;-1\\-1&amp;-1&amp;-2\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\((-3,-3,3)\)</span>，取 <span class="arithmatex">\((-1,-1,1)\)</span>。</p>
-<p><strong><span class="arithmatex">\(\lambda=-2\)</span></strong>：<span class="arithmatex">\(A+2I=\begin{bmatrix}1&amp;1&amp;-1\\1&amp;1&amp;-1\\-1&amp;-1&amp;1\end{bmatrix}\)</span>，只剩 <span class="arithmatex">\(x_1+x_2-x_3=0\)</span>，基底 <span class="arithmatex">\((-1,1,0)\)</span>、<span class="arithmatex">\((1,0,1)\)</span>。</p>
-<p>這兩個不垂直（內積 <span class="arithmatex">\(-1\)</span>），做 Gram–Schmidt：<span class="arithmatex">\((1,0,1)-\frac{-1}{2}(-1,1,0)=(\frac12,\frac12,1)\)</span>，取 <span class="arithmatex">\((1,1,2)\)</span>。</p>
-<p>檢查三個向量兩兩垂直：<span class="arithmatex">\({(-1,-1,1)\cdot(-1,1,0)=0}\)</span>、<span class="arithmatex">\((-1,-1,1)\cdot(1,1,2)=0\)</span>、<span class="arithmatex">\((-1,1,0)\cdot(1,1,2)=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。正規化：</p>
-<div class="arithmatex">\[P=\begin{bmatrix}-\frac1{\sqrt3}&amp;-\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\-\frac1{\sqrt3}&amp;\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\\frac1{\sqrt3}&amp;0&amp;\frac2{\sqrt6}\end{bmatrix},\qquad D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;-2&amp;0\\0&amp;0&amp;-2\end{bmatrix}\]</div>
+<p class="admonition-title">中正 109 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. (10%) The matrix <span class="arithmatex">\(A=\begin{bmatrix}-1&amp;1&amp;-1\\1&amp;-1&amp;-1\\-1&amp;-1&amp;-1\end{bmatrix}\)</span> has eigenvalues <span class="arithmatex">\(1\)</span>, <span class="arithmatex">\(-2\)</span> and <span class="arithmatex">\(-2\)</span>. Find an orthogonal matrix <span class="arithmatex">\(P\)</span> and a diagonal matrix <span class="arithmatex">\(D\)</span> such that <span class="arithmatex">\(A=PDP^T\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(A\)</span> 是對稱矩陣，特徵值已經給了（<span class="arithmatex">\(-2\)</span> 是重根）。求正交矩陣 <span class="arithmatex">\(P\)</span> 和對角矩陣 <span class="arithmatex">\(D\)</span>，讓 <span class="arithmatex">\(A=PDP^T\)</span>，也就是正交對角化。</p>
+<p><strong>怎麼解</strong>　照步驟模板。<span class="arithmatex">\(\lambda=-2\)</span> 是重根，特徵空間是 2 維，要在裡面做 Gram–Schmidt。</p>
+<p><strong>詳解</strong></p>
+<p><strong><span class="arithmatex">\(\lambda=1\)</span></strong>：<span class="arithmatex">\(A-I=\begin{bmatrix}-2&amp;1&amp;-1\\1&amp;-2&amp;-1\\-1&amp;-1&amp;-2\end{bmatrix}\)</span>。只有一個自由變數時，前兩列的外積就是解（<a href="#u5-1">5.1</a>）：<span class="arithmatex">\({(-2,1,-1)}\times{(1,-2,-1)}={(-3,-3,3)}\)</span>，取 <span class="arithmatex">\({(-1,-1,1)}\)</span>。</p>
+<p><strong><span class="arithmatex">\(\lambda=-2\)</span></strong>：<span class="arithmatex">\(A+2I=\begin{bmatrix}1&amp;1&amp;-1\\1&amp;1&amp;-1\\-1&amp;-1&amp;1\end{bmatrix}\)</span>，三列都是同一條 <span class="arithmatex">\(x_1+x_2-x_3=0\)</span>。這是一個平面，找兩個不平行的解：<span class="arithmatex">\({(-1,1,0)}\)</span>、<span class="arithmatex">\({(1,0,1)}\)</span>。</p>
+<p>這兩個內積是 <span class="arithmatex">\(-1\)</span>，不垂直。Gram–Schmidt：</p>
+<div class="arithmatex">\[(1,0,1)-\frac{-1}{2}(-1,1,0)=\Big(\frac12,\frac12,1\Big)\]</div>
+<p>乘 2 取 <span class="arithmatex">\({(1,1,2)}\)</span>（代入 <span class="arithmatex">\(x_1+x_2-x_3\)</span> 是 0，還在特徵空間裡）。</p>
+<p>三個向量的長度是 <span class="arithmatex">\(\sqrt3\)</span>、<span class="arithmatex">\(\sqrt2\)</span>、<span class="arithmatex">\(\sqrt6\)</span>，正規化後排起來：</p>
+<div class="arithmatex">\[P=\begin{bmatrix}-\frac1{\sqrt3}&amp;-\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\-\frac1{\sqrt3}&amp;\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\\frac1{\sqrt3}&amp;0&amp;\frac2{\sqrt6}\end{bmatrix}\]</div>
+<div class="arithmatex">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;-2&amp;0\\0&amp;0&amp;-2\end{bmatrix}\]</div>
+<p>答案卷可以寫：<span class="arithmatex">\(A=PDP^T\)</span> with the <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(D\)</span> above; the columns of <span class="arithmatex">\(P\)</span> are orthonormal eigenvectors for <span class="arithmatex">\(\lambda=1,-2,-2\)</span>.</p>
+<p><strong>驗算</strong>　兩兩垂直：</p>
+<ul>
+<li><span class="arithmatex">\({(-1,-1,1)}\cdot{(-1,1,0)}=1-1+0=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+<li><span class="arithmatex">\({(-1,-1,1)}\cdot{(1,1,2)}=-1-1+2=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+<li><span class="arithmatex">\({(-1,1,0)}\cdot{(1,1,2)}=-1+1+0=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+</ul>
+<p>特徵向量：<span class="arithmatex">\(A{(-1,-1,1)}={(1-1-1,\ -1+1-1,\ 1+1-1)}={(-1,-1,1)}\)</span>，乘了 1 倍 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 104 Q5（16%）：<span class="arithmatex">\(A=\begin{bmatrix}0&amp;1&amp;0\\1&amp;-2&amp;0\\0&amp;0&amp;3\end{bmatrix}\)</span>。求特徵值、特徵向量、讓 <span class="arithmatex">\(A\)</span> 對角化的正交矩陣</p>
-<p><strong>5.1</strong>：沿第 3 列展開，<span class="arithmatex">\((3-\lambda)[\lambda(\lambda+2)-1]=(3-\lambda)(\lambda^2+2\lambda-1)\)</span>，特徵值 <span class="arithmatex">\(3\)</span>、<span class="arithmatex">\(-1\pm\sqrt2\)</span>。</p>
-<p><strong>5.2</strong>：<span class="arithmatex">\(\lambda=3\)</span>：<span class="arithmatex">\((0,0,1)\)</span>。<span class="arithmatex">\(\lambda=-1\pm\sqrt2\)</span>：第 1 列 <span class="arithmatex">\(-\lambda x_1+x_2=0\)</span>，<span class="arithmatex">\(x_2=\lambda x_1\)</span>，特徵向量 <span class="arithmatex">\((1,\lambda,0)\)</span>：</p>
-<div class="arithmatex">\[\begin{aligned}\lambda=-1+\sqrt2&amp;:\ (1,\ -1+\sqrt2,\ 0)\\ \lambda=-1-\sqrt2&amp;:\ (1,\ -1-\sqrt2,\ 0)\end{aligned}\]</div>
-<p><strong>5.3</strong>：三個特徵值不同，特徵向量自動垂直（檢查：<span class="arithmatex">\(1+(-1+\sqrt2)(-1-\sqrt2)=1+(1-2)=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>）。長度平方 <span class="arithmatex">\(1+(3-2\sqrt2)=4-2\sqrt2\)</span> 和 <span class="arithmatex">\(4+2\sqrt2\)</span>：</p>
-<div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt{4-2\sqrt2}}&amp;\frac1{\sqrt{4+2\sqrt2}}&amp;0\\\frac{-1+\sqrt2}{\sqrt{4-2\sqrt2}}&amp;\frac{-1-\sqrt2}{\sqrt{4+2\sqrt2}}&amp;0\\0&amp;0&amp;1\end{bmatrix},\quad Q^TAQ=\operatorname{diag}(-1+\sqrt2,\ -1-\sqrt2,\ 3)\]</div>
+<p class="admonition-title">中山乙組 104 Q5（16%）</p>
+<div class="en-q" markdown="1">
+<p>5. (16%) The matrix <span class="arithmatex">\(A=\begin{bmatrix}0&amp;1&amp;0\\1&amp;-2&amp;0\\0&amp;0&amp;3\end{bmatrix}\)</span>,</p>
+<p>5.1 (6%) Please find the eigenvalues.</p>
+<p>5.2 (6%) Please find, for each eigenvalue, the corresponding eigenvector of the matrix.</p>
+<p>5.3 (4%) Please also find the orthogonal matrix that diagonalizes the matrix.</p>
+</div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(A\)</span> 是對稱矩陣。5.1 求特徵值，5.2 每個特徵值求特徵向量，5.3 求讓 <span class="arithmatex">\(A\)</span> 對角化的正交矩陣 <span class="arithmatex">\(Q\)</span>（<span class="arithmatex">\(Q^TAQ\)</span> 是對角矩陣）。</p>
+<p><strong>怎麼解</strong>　第 3 列只有對角線有數，沿第 3 列展開最快。三個特徵值都不同，特徵向量自動垂直，5.3 只要正規化。</p>
+<p><strong>詳解 5.1</strong>　沿第 3 列展開：</p>
+<div class="arithmatex">\[\det(A-\lambda I)=(3-\lambda)\big[(-\lambda)(-2-\lambda)-1\big]\]</div>
+<div class="arithmatex">\[=(3-\lambda)(\lambda^2+2\lambda-1)\]</div>
+<p><span class="arithmatex">\(\lambda^2+2\lambda-1=0\)</span> 用公式解：<span class="arithmatex">\(\lambda=\frac{-2\pm\sqrt{4+4}}2=-1\pm\sqrt2\)</span>。特徵值是 <span class="arithmatex">\(3\)</span>、<span class="arithmatex">\(-1+\sqrt2\)</span>、<span class="arithmatex">\(-1-\sqrt2\)</span>。</p>
+<p><strong>詳解 5.2</strong>　<span class="arithmatex">\(\lambda=3\)</span>：<span class="arithmatex">\(A-3I\)</span> 的前兩列是 <span class="arithmatex">\(-3x_1+x_2=0\)</span>、<span class="arithmatex">\(x_1-5x_2=0\)</span>，只有 <span class="arithmatex">\(x_1=x_2=0\)</span>；<span class="arithmatex">\(x_3\)</span> 自由。特徵向量 <span class="arithmatex">\({(0,0,1)}\)</span>。</p>
+<p><span class="arithmatex">\(\lambda=-1\pm\sqrt2\)</span>：<span class="arithmatex">\(A-\lambda I\)</span> 的第 1 列是 <span class="arithmatex">\(-\lambda x_1+x_2=0\)</span>，所以 <span class="arithmatex">\(x_2=\lambda x_1\)</span>；第 3 列 <span class="arithmatex">\((3-\lambda)x_3=0\)</span>，所以 <span class="arithmatex">\(x_3=0\)</span>。特徵向量 <span class="arithmatex">\({(1,\lambda,0)}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\(\lambda=-1+\sqrt2\)</span>：<span class="arithmatex">\({(1,\ -1+\sqrt2,\ 0)}\)</span></li>
+<li><span class="arithmatex">\(\lambda=-1-\sqrt2\)</span>：<span class="arithmatex">\({(1,\ -1-\sqrt2,\ 0)}\)</span></li>
+</ul>
+<p><strong>詳解 5.3</strong>　三個特徵值不同，特徵向量自動垂直。長度平方：<span class="arithmatex">\(1+(-1+\sqrt2)^2=1+(3-2\sqrt2)=4-2\sqrt2\)</span>，另一個是 <span class="arithmatex">\(4+2\sqrt2\)</span>，第三個是 1。每一欄除以自己的長度：</p>
+<div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt{4-2\sqrt2}}&amp;\frac1{\sqrt{4+2\sqrt2}}&amp;0\\\frac{-1+\sqrt2}{\sqrt{4-2\sqrt2}}&amp;\frac{-1-\sqrt2}{\sqrt{4+2\sqrt2}}&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="arithmatex">\[Q^TAQ=\begin{bmatrix}-1+\sqrt2&amp;0&amp;0\\0&amp;-1-\sqrt2&amp;0\\0&amp;0&amp;3\end{bmatrix}\]</div>
 <p>數字醜沒關係，寫清楚「每一欄除以自己的長度」就拿得到分。</p>
+<p><strong>驗算</strong>　前兩個向量的內積：<span class="arithmatex">\(1+(-1+\sqrt2)(-1-\sqrt2)=1+(1-2)=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(\lambda=-1+\sqrt2\)</span> 代進第 2 條方程式 <span class="arithmatex">\(x_1+(-2-\lambda)x_2=0\)</span>：<span class="arithmatex">\(1+(-1-\sqrt2)(-1+\sqrt2)=1+(1-2)=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，也成立。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 108 Q4（7%）：求 3×3 對稱矩陣，特徵值 <span class="arithmatex">\(4,2,0\)</span>，特徵向量 <span class="arithmatex">\((1,1,0)\)</span>、<span class="arithmatex">\((0,0,1)\)</span>、<span class="arithmatex">\((-1,1,0)\)</span></p>
-<p>用譜分解最快（<span class="arithmatex">\(\lambda=0\)</span> 那項是 0，不用算）：</p>
-<div class="arithmatex">\[A=4\mathbf q_1\mathbf q_1^T+2\mathbf q_2\mathbf q_2^T=4\cdot\frac12\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}+2\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{bmatrix}=\begin{bmatrix}2&amp;2&amp;0\\2&amp;2&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
-<p>驗算：<span class="arithmatex">\(A(1,1,0)=(4,4,0)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(A(-1,1,0)=\mathbf 0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<strong>記得先正規化</strong>：<span class="arithmatex">\(\mathbf q_1=\frac1{\sqrt2}(1,1,0)\)</span>，所以 <span class="arithmatex">\(\mathbf q_1\mathbf q_1^T\)</span> 有 <span class="arithmatex">\(\frac12\)</span>。</p>
+<p class="admonition-title">中正 108 Q4（7%）</p>
+<div class="en-q" markdown="1">
+<p>4. (7%) Find a 3x3 symmetric matrix whose eigenvalues are <span class="arithmatex">\(\lambda_1=4\)</span>, <span class="arithmatex">\(\lambda_2=2\)</span>, <span class="arithmatex">\(\lambda_3=0\)</span> and for which the corresponding eigenvectors are <span class="arithmatex">\(\mathbf v_1={(1,1,0)}^T\)</span>, <span class="arithmatex">\(\mathbf v_2={(0,0,1)}^T\)</span>, <span class="arithmatex">\(\mathbf v_3={(-1,1,0)}^T\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　給三個特徵值和對應的特徵向量，求一個<strong>對稱</strong>矩陣 <span class="arithmatex">\(A\)</span>。</p>
+<p><strong>怎麼解</strong>　先驗三個向量兩兩垂直：<span class="arithmatex">\({(1,1,0)}\cdot{(-1,1,0)}=0\)</span>，另外兩對也是 0。所以正規化後就是正交矩陣 <span class="arithmatex">\(Q\)</span>，<span class="arithmatex">\(A=QDQ^T\)</span>。用譜分解最快，而且 <span class="arithmatex">\(\lambda_3=0\)</span> 那一項是 0，不用算：</p>
+<div class="arithmatex">\[A=4\mathbf q_1\mathbf q_1^T+2\mathbf q_2\mathbf q_2^T\]</div>
+<p><strong>記得先正規化</strong>：<span class="arithmatex">\(\mathbf q_1=\frac1{\sqrt2}{(1,1,0)}\)</span>，所以 <span class="arithmatex">\(\mathbf q_1\mathbf q_1^T\)</span> 前面有 <span class="arithmatex">\(\frac12\)</span>。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\mathbf q_1\mathbf q_1^T=\frac12\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="arithmatex">\[\mathbf q_2\mathbf q_2^T=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="arithmatex">\[A=4\cdot\frac12\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}+2\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="arithmatex">\[=\begin{bmatrix}2&amp;2&amp;0\\2&amp;2&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
+<p><strong>驗算</strong>　<span class="arithmatex">\(A\)</span> 對稱 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(A\mathbf v_1={(4,4,0)}=4\mathbf v_1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(A\mathbf v_2={(0,0,2)}=2\mathbf v_2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(A\mathbf v_3={(0,0,0)}=0\cdot\mathbf v_3\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 115 Q4（5 分）：有沒有 3×3 對稱矩陣，特徵值 <span class="arithmatex">\(-1,3,7\)</span>，特徵向量 <span class="arithmatex">\((0,1,-1)\)</span>、<span class="arithmatex">\((2,0,0)\)</span>、<span class="arithmatex">\((-3,2,-2)\)</span>？</p>
-<p><strong>沒有</strong>。對稱矩陣不同特徵值的特徵向量一定互相垂直，但 <span class="arithmatex">\((0,1,-1)\cdot(-3,2,-2)=0+2+2=4\ne0\)</span>。</p>
-<p>（這三個向量獨立，所以「非對稱」的矩陣是存在的，用 <span class="arithmatex">\(PDP^{-1}\)</span> 就做得出來，只是不會對稱。）</p>
+<p class="admonition-title">中正 115 Q4（5 分）</p>
+<div class="en-q" markdown="1">
+<p>4 (5 pt) Is there a <span class="arithmatex">\(3\times3\)</span> symmetric matrix with eigenvalues <span class="arithmatex">\(\lambda_1=-1\)</span>, <span class="arithmatex">\(\lambda_2=3\)</span>, <span class="arithmatex">\(\lambda_3=7\)</span>, and corresponding eigenvectors <span class="arithmatex">\(v_1=\begin{bmatrix}0&amp;1&amp;-1\end{bmatrix}\)</span>, <span class="arithmatex">\(v_2=\begin{bmatrix}2&amp;0&amp;0\end{bmatrix}\)</span>, <span class="arithmatex">\(v_3=\begin{bmatrix}-3&amp;2&amp;-2\end{bmatrix}\)</span> ? Explain your reasoning.</p>
 </div>
-<h4 id="_77">換你試試</h4>
+<p><strong>這題在問什麼</strong>　有沒有一個 3×3 <strong>對稱</strong>矩陣，特徵值是 <span class="arithmatex">\(-1,3,7\)</span>，對應的特徵向量是這三個？（向量印成橫的，當成一般的向量看就好。）要說明理由。</p>
+<p><strong>怎麼解</strong>　三個特徵值都不同。對稱矩陣「不同特徵值的特徵向量一定垂直」（7.0），所以檢查這三個向量是不是兩兩垂直。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(v_1\cdot v_3=0\cdot(-3)+1\cdot2+(-1)(-2)=4\ne0\)</span>，不垂直，所以<strong>沒有</strong>這樣的對稱矩陣。（<span class="arithmatex">\(v_2\cdot v_3=-6\)</span> 也不是 0。）</p>
+<p>其實還有更強的理由：<span class="arithmatex">\(v_3=2v_1-\frac32v_2\)</span>，三個向量線性相依。不同特徵值的特徵向量一定線性獨立（這也是 <a href="#u5-2">5.2</a>「特徵值全部不同就一定能對角化」的原因），所以<strong>任何</strong> 3×3 矩陣，對稱或不對稱，都不可能有這三組特徵值和特徵向量。</p>
+<p>答案卷可以寫：No. For a symmetric matrix, eigenvectors corresponding to distinct eigenvalues must be orthogonal, but <span class="arithmatex">\(v_1\cdot v_3=0+2+2=4\ne0\)</span>. (In fact <span class="arithmatex">\(v_3=2v_1-\frac32v_2\)</span>, so no <span class="arithmatex">\(3\times3\)</span> matrix at all can have these eigenpairs.)</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(v_3=2v_1-\frac32v_2\)</span>：<span class="arithmatex">\(2{(0,1,-1)}-\frac32{(2,0,0)}={(-3,2,-2)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。如果真的有這樣的 <span class="arithmatex">\(A\)</span>，<span class="arithmatex">\(Av_3=2(-1)v_1-\frac32\cdot3v_2={(-9,-2,2)}\)</span>，但應該等於 <span class="arithmatex">\(7v_3={(-21,14,-14)}\)</span>，矛盾 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<h4 id="_78">換你試試</h4>
 <p><strong>T-1.</strong> 正交對角化 <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(A=I+J\)</span>（<span class="arithmatex">\(J\)</span> 是全 1 矩陣），<span class="arithmatex">\(J\)</span> 的特徵值 <span class="arithmatex">\(3,0,0\)</span>，所以 <span class="arithmatex">\(A\)</span> 的特徵值 <span class="arithmatex">\(4,1,1\)</span>。</p>
-<p><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\((1,1,1)\)</span>。<span class="arithmatex">\(\lambda=1\)</span>：<span class="arithmatex">\(x_1+x_2+x_3=0\)</span>，基底 <span class="arithmatex">\((1,-1,0)\)</span>、<span class="arithmatex">\((1,0,-1)\)</span>，Gram–Schmidt 得 <span class="arithmatex">\((1,1,-2)\)</span>。</p>
-<div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt3}&amp;\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\\frac1{\sqrt3}&amp;-\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\\frac1{\sqrt3}&amp;0&amp;-\frac2{\sqrt6}\end{bmatrix},\qquad D=\operatorname{diag}(4,1,1)\]</div>
+<p><span class="arithmatex">\(A=I+J\)</span>（<span class="arithmatex">\(J\)</span> 是全部是 1 的矩陣）。<span class="arithmatex">\(J\)</span> 的 rank 是 1，特徵值是 <span class="arithmatex">\(3,0,0\)</span>（<span class="arithmatex">\(J{(1,1,1)}=3{(1,1,1)}\)</span>），所以 <span class="arithmatex">\(A\)</span> 的特徵值是 <span class="arithmatex">\(4,1,1\)</span>。</p>
+<p><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\({(1,1,1)}\)</span>。<span class="arithmatex">\(\lambda=1\)</span>：<span class="arithmatex">\(A-I=J\)</span>，只剩 <span class="arithmatex">\(x_1+x_2+x_3=0\)</span>，基底 <span class="arithmatex">\({(1,-1,0)}\)</span>、<span class="arithmatex">\({(1,0,-1)}\)</span>，Gram–Schmidt 得 <span class="arithmatex">\({(1,1,-2)}\)</span>（和 6.2 的中正 108 Q5 一樣）。</p>
+<div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt3}&amp;\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\\frac1{\sqrt3}&amp;-\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\\frac1{\sqrt3}&amp;0&amp;-\frac2{\sqrt6}\end{bmatrix}\]</div>
+<div class="arithmatex">\[D=\operatorname{diag}(4,1,1)\]</div>
+<p><strong>驗算</strong>：<span class="arithmatex">\({(1,1,1)}\)</span>、<span class="arithmatex">\({(1,-1,0)}\)</span>、<span class="arithmatex">\({(1,1,-2)}\)</span> 兩兩內積都是 0 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(A{(1,1,-2)}={(1,1,-2)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <h3 id="u7-3">7.3 SVD 的算法</h3>
-<p><strong>步驟模板</strong></p>
+<p><strong>步驟模板</strong>（就是 7.0 的推導，照順序做）</p>
 <ol>
 <li>算 <span class="arithmatex">\(A^TA\)</span>（<span class="arithmatex">\(n\times n\)</span> 對稱）。求特徵值，<strong>由大到小</strong>排：<span class="arithmatex">\(\lambda_1\ge\lambda_2\ge\cdots\ge0\)</span>。奇異值 <span class="arithmatex">\(\sigma_i=\sqrt{\lambda_i}\)</span>。</li>
 <li><span class="arithmatex">\(A^TA\)</span> 的單位正交特徵向量 <span class="arithmatex">\(\mathbf v_1,\dots,\mathbf v_n\)</span>（同樣順序）排成 <span class="arithmatex">\(V\)</span>。</li>
-<li><span class="arithmatex">\(\sigma_i&gt;0\)</span> 的，算 <span class="arithmatex">\(\mathbf u_i=\dfrac{A\mathbf v_i}{\sigma_i}\)</span>（自動是單位向量，而且互相垂直）。</li>
-<li>如果 <span class="arithmatex">\(U\)</span> 還缺欄（<span class="arithmatex">\(m&gt;\)</span> 非零奇異值個數），補上和前面垂直的單位向量（3 維可以用外積）。</li>
-<li><span class="arithmatex">\(A=U\Sigma V^T\)</span>。<strong>reduced SVD</strong> 只留 <span class="arithmatex">\(\sigma_i&gt;0\)</span> 的部分：<span class="arithmatex">\(A=\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T\)</span>。</li>
-<li><strong>驗算</strong>：<span class="arithmatex">\(\|\mathbf u_i\|\)</span> 應該是 1，不是 1 就是前面算錯。</li>
+<li><span class="arithmatex">\(\sigma_i\gt0\)</span> 的，算 <span class="arithmatex">\(\mathbf u_i=\dfrac{A\mathbf v_i}{\sigma_i}\)</span>（自動是單位向量，而且互相垂直）。</li>
+<li>如果 <span class="arithmatex">\(U\)</span> 還缺欄（<span class="arithmatex">\(m\)</span> 比非零奇異值的個數多），補上和前面都垂直的單位向量（3 維可以用外積）。</li>
+<li><span class="arithmatex">\(A=U\Sigma V^T\)</span>。<strong>reduced SVD</strong> 只留 <span class="arithmatex">\(\sigma_i\gt0\)</span> 的部分：<span class="arithmatex">\(A=\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T\)</span>（<span class="arithmatex">\(r\)</span> 是 rank）。</li>
+<li><strong>驗算</strong>：<span class="arithmatex">\(\|\mathbf u_i\|\)</span> 應該是 1。不是 1，就是前面算錯了（或題目印錯，見中正 115 Q7）。</li>
 </ol>
+<p><strong>為什麼 <span class="arithmatex">\(\mathbf u_i\)</span> 自動是單位向量</strong>：<span class="arithmatex">\(\|A\mathbf v_i\|^2=\mathbf v_i^TA^TA\mathbf v_i=\lambda_i\mathbf v_i^T\mathbf v_i=\lambda_i=\sigma_i^2\)</span>，所以 <span class="arithmatex">\(\|A\mathbf v_i\|=\sigma_i\)</span>，除以 <span class="arithmatex">\(\sigma_i\)</span> 長度剛好是 1。<span class="arithmatex">\(i\ne j\)</span> 時同樣算 <span class="arithmatex">\(\mathbf v_i^TA^TA\mathbf v_j=\lambda_j\mathbf v_i^T\mathbf v_j=0\)</span>，所以 <span class="arithmatex">\(A\mathbf v_i\)</span>、<span class="arithmatex">\(A\mathbf v_j\)</span> 互相垂直。</p>
+<p><strong>rank <span class="arithmatex">\(k\)</span> 近似</strong>：只留最大的 <span class="arithmatex">\(k\)</span> 項 <span class="arithmatex">\(\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_k\mathbf u_k\mathbf v_k^T\)</span>，是所有 rank <span class="arithmatex">\(k\)</span> 矩陣裡最接近 <span class="arithmatex">\(A\)</span> 的。中正 115 Q7(2) 的 rank 1 approximation 就是只留第一項。</p>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 107 Q6（10%）：求 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;1\\1&amp;1\\0&amp;0\end{bmatrix}\)</span> 的 SVD</p>
+<p class="admonition-title">中山乙組 107 Q6（10%）</p>
+<div class="en-q" markdown="1">
+<p>6. (10%) Let matrix <span class="arithmatex">\(A=\begin{bmatrix}1&amp;1\\1&amp;1\\0&amp;0\end{bmatrix}\)</span>. Please decompose the A by using SVD decomposition.</p>
+</div>
+<p><strong>這題在問什麼</strong>　求 <span class="arithmatex">\(3\times2\)</span> 矩陣 <span class="arithmatex">\(A\)</span> 的 SVD：<span class="arithmatex">\(A=U\Sigma V^T\)</span>。</p>
+<p><strong>怎麼解</strong>　步驟模板。<span class="arithmatex">\(A\)</span> 的 rank 是 1，只有一個非零奇異值，<span class="arithmatex">\(U\)</span> 要補兩欄。</p>
+<p><strong>詳解</strong></p>
 <ol>
-<li><span class="arithmatex">\(A^TA=\begin{bmatrix}2&amp;2\\2&amp;2\end{bmatrix}\)</span>，特徵值 <span class="arithmatex">\(4,0\)</span>，<span class="arithmatex">\(\sigma_1=2\)</span>、<span class="arithmatex">\(\sigma_2=0\)</span>。</li>
-<li><span class="arithmatex">\(\mathbf v_1=\frac1{\sqrt2}(1,1)\)</span>、<span class="arithmatex">\(\mathbf v_2=\frac1{\sqrt2}(1,-1)\)</span>。</li>
-<li><span class="arithmatex">\(\mathbf u_1=\frac{A\mathbf v_1}{2}=\frac1{2}\cdot\frac1{\sqrt2}(2,2,0)=\frac1{\sqrt2}(1,1,0)\)</span>。</li>
-<li>補 <span class="arithmatex">\(U\)</span> 的另外兩欄：和 <span class="arithmatex">\(\mathbf u_1\)</span> 垂直的 <span class="arithmatex">\(\frac1{\sqrt2}(1,-1,0)\)</span>、<span class="arithmatex">\((0,0,1)\)</span>。</li>
+<li><span class="arithmatex">\(A^TA=\begin{bmatrix}2&amp;2\\2&amp;2\end{bmatrix}\)</span>，特徵值 4、0（trace 4、det 0），<span class="arithmatex">\(\sigma_1=2\)</span>、<span class="arithmatex">\(\sigma_2=0\)</span>。</li>
+<li><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\(\mathbf v_1=\frac1{\sqrt2}{(1,1)}\)</span>；<span class="arithmatex">\(\lambda=0\)</span>：<span class="arithmatex">\(\mathbf v_2=\frac1{\sqrt2}{(1,-1)}\)</span>。</li>
+<li><span class="arithmatex">\(\mathbf u_1=\frac{A\mathbf v_1}{2}=\frac12\cdot\frac1{\sqrt2}{(2,2,0)}=\frac1{\sqrt2}{(1,1,0)}\)</span>。</li>
+<li>補 <span class="arithmatex">\(U\)</span> 的另外兩欄：和 <span class="arithmatex">\(\mathbf u_1\)</span> 垂直的單位向量，例如 <span class="arithmatex">\(\frac1{\sqrt2}{(1,-1,0)}\)</span>、<span class="arithmatex">\({(0,0,1)}\)</span>。</li>
 </ol>
 <p>所以 <span class="arithmatex">\(A=U\Sigma V^T\)</span>，其中</p>
 <div class="arithmatex">\[U=\begin{bmatrix}\frac1{\sqrt2}&amp;\frac1{\sqrt2}&amp;0\\\frac1{\sqrt2}&amp;-\frac1{\sqrt2}&amp;0\\0&amp;0&amp;1\end{bmatrix},\quad\Sigma=\begin{bmatrix}2&amp;0\\0&amp;0\\0&amp;0\end{bmatrix}\]</div>
 <div class="arithmatex">\[V^T=\begin{bmatrix}\frac1{\sqrt2}&amp;\frac1{\sqrt2}\\\frac1{\sqrt2}&amp;-\frac1{\sqrt2}\end{bmatrix}\]</div>
-<p>驗算 reduced 形式：<span class="arithmatex">\(2\mathbf u_1\mathbf v_1^T=2\cdot\frac12\begin{bmatrix}1&amp;1\\1&amp;1\\0&amp;0\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(\Sigma\)</span> 和 <span class="arithmatex">\(A\)</span> 一樣是 <span class="arithmatex">\(3\times2\)</span>。</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(\|\mathbf u_1\|=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。reduced 形式乘回來：<span class="arithmatex">\(2\mathbf u_1\mathbf v_1^T=2\cdot\frac12\begin{bmatrix}1&amp;1\\1&amp;1\\0&amp;0\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 115 Q7（10 分）：<span class="arithmatex">\(A=\begin{bmatrix}2&amp;-2&amp;1\\-4&amp;-9&amp;-8\end{bmatrix}\)</span>，已知 <span class="arithmatex">\(A^TA=QDQ^T\)</span>，<span class="arithmatex">\(D=\operatorname{diag}(144,9,0)\)</span>、<span class="arithmatex">\(Q=\frac13\begin{bmatrix}1&amp;2&amp;2\\2&amp;-2&amp;1\\2&amp;1&amp;-2\end{bmatrix}\)</span>。(1) 求 reduced SVD；(2) 求 rank 1 近似</p>
-<p><strong>先檢查題目</strong>：用印出來的 <span class="arithmatex">\(A\)</span> 算 <span class="arithmatex">\(A^TA\)</span>，第 (1,2) 個數是 <span class="arithmatex">\(2(-2)+(-4)(-9)=32\)</span>，但 <span class="arithmatex">\(QDQ^T\)</span> 的 (1,2) 是 28，<strong>對不上</strong>。如果 <span class="arithmatex">\(a_{22}=-8\)</span>，<span class="arithmatex">\(A^TA\)</span> 就完全等於 <span class="arithmatex">\(QDQ^T\)</span>，所以題目的 <span class="arithmatex">\(-9\)</span> 應該是 <span class="arithmatex">\(-8\)</span> 的印刷錯誤。</p>
-<p><strong>考試時這樣寫</strong>：「依題目給的 <span class="arithmatex">\(QDQ^T\)</span> 反推，<span class="arithmatex">\(A\)</span> 的第 2 列應為 <span class="arithmatex">\((-4,-8,-8)\)</span>，以下依此作答。」然後照算。</p>
-<p>(1) <span class="arithmatex">\(\sigma_1=12\)</span>、<span class="arithmatex">\(\sigma_2=3\)</span>。<span class="arithmatex">\(\mathbf v_1=\frac13(1,2,2)\)</span>、<span class="arithmatex">\(\mathbf v_2=\frac13(2,-2,1)\)</span>（<span class="arithmatex">\(Q\)</span> 的前兩欄）。</p>
-<div class="arithmatex">\[\mathbf u_1=\frac{A\mathbf v_1}{12}=\frac1{12}\cdot\frac13(2-4+2,\ -4-16-16)=(0,-1),\qquad\mathbf u_2=\frac{A\mathbf v_2}{3}=\frac13\cdot\frac13(4+4+1,\ -8+16-8)=(1,0)\]</div>
+<p class="admonition-title">中正 115 Q7（10 分）</p>
+<div class="en-q" markdown="1">
+<p>7 Consider the following matrix.</p>
+<div class="arithmatex">\[A=\begin{bmatrix}2&amp;-2&amp;1\\-4&amp;-9&amp;-8\end{bmatrix}\]</div>
+<p>Suppose we know that <span class="arithmatex">\(A^TA\)</span> can be orthogonally diagonalized as <span class="arithmatex">\(QDQ^T\)</span>, in which</p>
+<div class="arithmatex">\[D=\begin{bmatrix}144&amp;0&amp;0\\0&amp;9&amp;0\\0&amp;0&amp;0\end{bmatrix}\ \text{and}\]</div>
+<div class="arithmatex">\[Q=\begin{bmatrix}1/3&amp;2/3&amp;2/3\\2/3&amp;-2/3&amp;1/3\\2/3&amp;1/3&amp;-2/3\end{bmatrix}.\]</div>
+<p>(1) (8 pt) Find the reduced singular value decomposition of <span class="arithmatex">\(A\)</span>.</p>
+<p>(2) (2 pt) Compute the rank 1 approximation of <span class="arithmatex">\(A\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　已經告訴你 <span class="arithmatex">\(A^TA=QDQ^T\)</span>：<span class="arithmatex">\(D\)</span> 是 <span class="arithmatex">\(A^TA\)</span> 的特徵值，<span class="arithmatex">\(Q\)</span> 的欄是單位特徵向量。(1) 求 reduced SVD；(2) 求最接近 <span class="arithmatex">\(A\)</span> 的 rank 1 矩陣。</p>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\(D\)</span> 給了 <span class="arithmatex">\(\sigma_i^2\)</span>，<span class="arithmatex">\(Q\)</span> 給了 <span class="arithmatex">\(\mathbf v_i\)</span>，剩下用 <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>。但<strong>先檢查題目給的資料是否吻合</strong>。</p>
+<p><strong>先檢查題目</strong>　用印出來的 <span class="arithmatex">\(A\)</span> 算 <span class="arithmatex">\(A^TA\)</span> 的第 (1,2) 格：<span class="arithmatex">\(A\)</span> 的第 1 欄 <span class="arithmatex">\({(2,-4)}\)</span> 和第 2 欄 <span class="arithmatex">\({(-2,-9)}\)</span> 的內積是 <span class="arithmatex">\(-4+36=32\)</span>。用 <span class="arithmatex">\(QDQ^T=144\mathbf q_1\mathbf q_1^T+9\mathbf q_2\mathbf q_2^T\)</span> 算同一格：<span class="arithmatex">\(144\cdot\frac{1\cdot2}9+9\cdot\frac{2\cdot(-2)}9=32-4=28\)</span>。<strong>對不上</strong>。</p>
+<p>如果 <span class="arithmatex">\(a_{22}=-8\)</span>，內積變成 <span class="arithmatex">\(-4+32=28\)</span>，其他格也全部吻合，所以題目的 <span class="arithmatex">\(-9\)</span> 應該是 <span class="arithmatex">\(-8\)</span> 的印刷錯誤。在答案卷上寫一句再作答：</p>
+<p>答案卷可以寫：Note: the given <span class="arithmatex">\(Q\)</span> and <span class="arithmatex">\(D\)</span> force the second row of <span class="arithmatex">\(A\)</span> to be <span class="arithmatex">\({(-4,-8,-8)}\)</span>, so the entry <span class="arithmatex">\(-9\)</span> seems to be a typo. I use <span class="arithmatex">\(a_{22}=-8\)</span> below.</p>
+<p><strong>詳解 (1)</strong>　用 <span class="arithmatex">\(A=\begin{bmatrix}2&amp;-2&amp;1\\-4&amp;-8&amp;-8\end{bmatrix}\)</span>。</p>
+<ul>
+<li>奇異值：<span class="arithmatex">\(\sigma_1=\sqrt{144}=12\)</span>、<span class="arithmatex">\(\sigma_2=\sqrt9=3\)</span>（0 不放進 reduced SVD）。</li>
+<li><span class="arithmatex">\(\mathbf v_1=\frac13{(1,2,2)}\)</span>、<span class="arithmatex">\(\mathbf v_2=\frac13{(2,-2,1)}\)</span>：<span class="arithmatex">\(Q\)</span> 的前兩欄。</li>
+<li><span class="arithmatex">\(A\mathbf v_1=\frac13{(2-4+2,\ -4-16-16)}={(0,-12)}\)</span>，<span class="arithmatex">\(\mathbf u_1=\frac{A\mathbf v_1}{12}={(0,-1)}\)</span>。</li>
+<li><span class="arithmatex">\(A\mathbf v_2=\frac13{(4+4+1,\ -8+16-8)}={(3,0)}\)</span>，<span class="arithmatex">\(\mathbf u_2=\frac{A\mathbf v_2}{3}={(1,0)}\)</span>。</li>
+</ul>
 <div class="arithmatex">\[A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\begin{bmatrix}12&amp;0\\0&amp;3\end{bmatrix}\begin{bmatrix}\frac13&amp;\frac23&amp;\frac23\\\frac23&amp;-\frac23&amp;\frac13\end{bmatrix}\]</div>
-<p>(2) rank 1 近似 ＝ 只留最大的奇異值：<span class="arithmatex">\(12\,\mathbf u_1\mathbf v_1^T=12\begin{bmatrix}0\\-1\end{bmatrix}\frac13\begin{bmatrix}1&amp;2&amp;2\end{bmatrix}=\begin{bmatrix}0&amp;0&amp;0\\-4&amp;-8&amp;-8\end{bmatrix}\)</span>。</p>
-<p>（如果硬用印錯的 <span class="arithmatex">\(A\)</span>：<span class="arithmatex">\(\mathbf u_1=\frac1{12}\cdot\frac13(0,-38)=(0,-\frac{19}{18})\)</span>，長度不是 1。這就是第 6 步驗算會抓到的錯。）</p>
+<p><strong>詳解 (2)</strong>　rank 1 近似只留最大的奇異值那一項：</p>
+<div class="arithmatex">\[12\,\mathbf u_1\mathbf v_1^T=12\begin{bmatrix}0\\-1\end{bmatrix}\cdot\frac13\begin{bmatrix}1&amp;2&amp;2\end{bmatrix}\]</div>
+<div class="arithmatex">\[=\begin{bmatrix}0&amp;0&amp;0\\-4&amp;-8&amp;-8\end{bmatrix}\]</div>
+<p><strong>驗算</strong>　<span class="arithmatex">\(\mathbf u_1={(0,-1)}\)</span>、<span class="arithmatex">\(\mathbf u_2={(1,0)}\)</span> 長度都是 1、互相垂直 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。三個矩陣乘回來：第 1 列 <span class="arithmatex">\(3\cdot\frac13{(2,-2,1)}={(2,-2,1)}\)</span>，第 2 列 <span class="arithmatex">\(-12\cdot\frac13{(1,2,2)}={(-4,-8,-8)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>如果硬用印錯的 <span class="arithmatex">\(A\)</span>：<span class="arithmatex">\(A\mathbf v_1=\frac13{(0,-38)}\)</span>，<span class="arithmatex">\(\mathbf u_1={(0,-\frac{19}{18})}\)</span>，長度不是 1。步驟模板第 6 步的驗算就會抓到。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 115 Q3（15%）：把 <span class="arithmatex">\(M=\begin{bmatrix}1&amp;-1\\1&amp;1\end{bmatrix}\)</span> 寫成兩個 rank 1 矩陣的和 <span class="arithmatex">\(B+C\)</span></p>
-<p><strong>最快的做法：按欄拆開</strong>。每一欄自己是一個 rank 1 矩陣：</p>
-<div class="arithmatex">\[B=\begin{bmatrix}1&amp;0\\1&amp;0\end{bmatrix},\qquad C=\begin{bmatrix}0&amp;-1\\0&amp;1\end{bmatrix}\]</div>
-<p><span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(C\)</span> 都不是零矩陣，而且只有一欄非零，rank 都是 1。按列拆也可以：<span class="arithmatex">\(\begin{bmatrix}1&amp;-1\\0&amp;0\end{bmatrix}+\begin{bmatrix}0&amp;0\\1&amp;1\end{bmatrix}\)</span>。</p>
-<p><strong>用 SVD 的看法</strong>：<span class="arithmatex">\(M^TM=2I\)</span>，<span class="arithmatex">\(\sigma_1=\sigma_2=\sqrt2\)</span>，<span class="arithmatex">\(M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T\)</span>，兩項各是 rank 1。取 <span class="arithmatex">\(\mathbf v_1=\mathbf e_1\)</span>、<span class="arithmatex">\(\mathbf v_2=\mathbf e_2\)</span> 時，得到的正好就是按欄拆的答案。</p>
+<p class="admonition-title">中山乙組 115 Q3（15%）</p>
+<div class="en-q" markdown="1">
+<p>B. Linear algebra</p>
+<p>3. (15%) Find matrices <span class="arithmatex">\(\mathbf B\)</span> and <span class="arithmatex">\(\mathbf C\)</span> of rank 1 to satisfy <span class="arithmatex">\(\mathbf M=\mathbf B+\mathbf C\)</span> where</p>
+<div class="arithmatex">\[\mathbf M=\begin{bmatrix}1&amp;-1\\1&amp;1\end{bmatrix}\]</div>
 </div>
-<h4 id="_78">換你試試</h4>
+<p><strong>這題在問什麼</strong>　把 <span class="arithmatex">\(\mathbf M\)</span> 拆成兩個 rank 1 矩陣的和。答案不唯一，給一組，並說明兩個都是 rank 1。</p>
+<p><strong>怎麼解</strong>　rank 1 矩陣就是「只有一個方向」的矩陣：每一欄都是同一個向量的倍數（<span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的樣子）。最快的做法是<strong>按欄拆開</strong>：每個矩陣只留 <span class="arithmatex">\(\mathbf M\)</span> 的一欄，其他欄補 0。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\mathbf B=\begin{bmatrix}1&amp;0\\1&amp;0\end{bmatrix},\qquad\mathbf C=\begin{bmatrix}0&amp;-1\\0&amp;1\end{bmatrix}\]</div>
+<p><span class="arithmatex">\(\mathbf B\)</span>、<span class="arithmatex">\(\mathbf C\)</span> 都不是零矩陣，而且只有一欄非零，rank 都是 1；<span class="arithmatex">\(\mathbf B+\mathbf C=\mathbf M\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。按列拆也可以：<span class="arithmatex">\(\begin{bmatrix}1&amp;-1\\0&amp;0\end{bmatrix}+\begin{bmatrix}0&amp;0\\1&amp;1\end{bmatrix}\)</span>。</p>
+<p><strong>用 SVD 的看法</strong>：<span class="arithmatex">\(\mathbf M^T\mathbf M=2I\)</span>，<span class="arithmatex">\(\sigma_1=\sigma_2=\sqrt2\)</span>，</p>
+<div class="arithmatex">\[\mathbf M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T\]</div>
+<p>兩項各是 rank 1。<span class="arithmatex">\(\mathbf M^T\mathbf M=2I\)</span> 時，任何一對單位正交的 <span class="arithmatex">\(\mathbf v_1,\mathbf v_2\)</span> 都可以；取 <span class="arithmatex">\(\mathbf v_1={(1,0)}\)</span>、<span class="arithmatex">\(\mathbf v_2={(0,1)}\)</span>，得 <span class="arithmatex">\(\mathbf u_1=\frac1{\sqrt2}{(1,1)}\)</span>、<span class="arithmatex">\(\mathbf u_2=\frac1{\sqrt2}{(-1,1)}\)</span>，兩項正好就是上面按欄拆的 <span class="arithmatex">\(\mathbf B\)</span>、<span class="arithmatex">\(\mathbf C\)</span>。</p>
+<p>答案卷可以寫：<span class="arithmatex">\(\mathbf B=\begin{bmatrix}1&amp;0\\1&amp;0\end{bmatrix}\)</span> and <span class="arithmatex">\(\mathbf C=\begin{bmatrix}0&amp;-1\\0&amp;1\end{bmatrix}\)</span>. Each has exactly one nonzero column, so <span class="arithmatex">\(\operatorname{rank}\mathbf B=\operatorname{rank}\mathbf C=1\)</span>, and <span class="arithmatex">\(\mathbf B+\mathbf C=\mathbf M\)</span>.</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(\det\mathbf B=0\)</span>、<span class="arithmatex">\(\det\mathbf C=0\)</span>，不是滿秩；又都不是零矩陣，所以 rank 正好是 1 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<h4 id="_79">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0\\1&amp;1\\0&amp;1\end{bmatrix}\)</span> 的奇異值和 reduced SVD。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(A^TA=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span>，特徵值 3、1，<span class="arithmatex">\(\sigma_1=\sqrt3\)</span>、<span class="arithmatex">\(\sigma_2=1\)</span>。<span class="arithmatex">\(\mathbf v_1=\frac1{\sqrt2}(1,1)\)</span>、<span class="arithmatex">\(\mathbf v_2=\frac1{\sqrt2}(1,-1)\)</span>。</p>
-<p><span class="arithmatex">\(\mathbf u_1=\frac{A\mathbf v_1}{\sqrt3}=\frac1{\sqrt6}(1,2,1)\)</span>，<span class="arithmatex">\(\mathbf u_2=\frac{A\mathbf v_2}{1}=\frac1{\sqrt2}(1,0,-1)\)</span>。</p>
-<p><span class="arithmatex">\(A=\sqrt3\,\mathbf u_1\mathbf v_1^T+1\cdot\mathbf u_2\mathbf v_2^T\)</span>。驗算 <span class="arithmatex">\(\mathbf u_1\cdot\mathbf u_2=\frac{1+0-1}{\sqrt{12}}=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(A^TA=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span>，特徵值 3、1（7.0 的例子），<span class="arithmatex">\(\sigma_1=\sqrt3\)</span>、<span class="arithmatex">\(\sigma_2=1\)</span>。<span class="arithmatex">\(\mathbf v_1=\frac1{\sqrt2}{(1,1)}\)</span>、<span class="arithmatex">\(\mathbf v_2=\frac1{\sqrt2}{(1,-1)}\)</span>。</p>
+<p><span class="arithmatex">\(\mathbf u_1=\frac{A\mathbf v_1}{\sqrt3}=\frac1{\sqrt6}{(1,2,1)}\)</span>，<span class="arithmatex">\(\mathbf u_2=\frac{A\mathbf v_2}{1}=\frac1{\sqrt2}{(1,0,-1)}\)</span>。</p>
+<p>reduced SVD：<span class="arithmatex">\(A=\sqrt3\,\mathbf u_1\mathbf v_1^T+1\cdot\mathbf u_2\mathbf v_2^T\)</span>，也就是 <span class="arithmatex">\(U_r=[\mathbf u_1\ \mathbf u_2]\)</span>（<span class="arithmatex">\(3\times2\)</span>）、<span class="arithmatex">\(\Sigma_r=\operatorname{diag}{(\sqrt3,1)}\)</span>、<span class="arithmatex">\(V_r=[\mathbf v_1\ \mathbf v_2]\)</span>。</p>
+<p><strong>驗算</strong>：<span class="arithmatex">\(\|\mathbf u_1\|=\sqrt{\frac{1+4+1}6}=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(\mathbf u_1\cdot\mathbf u_2=\frac{1+0-1}{\sqrt{12}}=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <p><strong>T-2.</strong> <span class="arithmatex">\(3\times5\)</span> 矩陣的 SVD 裡，<span class="arithmatex">\(U\)</span>、<span class="arithmatex">\(\Sigma\)</span>、<span class="arithmatex">\(V\)</span> 各是多大？最多有幾個非零奇異值？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(U\)</span> 是 <span class="arithmatex">\(3\times3\)</span>、<span class="arithmatex">\(\Sigma\)</span> 是 <span class="arithmatex">\(3\times5\)</span>、<span class="arithmatex">\(V\)</span> 是 <span class="arithmatex">\(5\times5\)</span>。非零奇異值個數 ＝ rank <span class="arithmatex">\(\le3\)</span>。</p>
+<p><span class="arithmatex">\(U\)</span> 是 <span class="arithmatex">\(3\times3\)</span>、<span class="arithmatex">\(\Sigma\)</span> 是 <span class="arithmatex">\(3\times5\)</span>（和 <span class="arithmatex">\(A\)</span> 一樣大）、<span class="arithmatex">\(V\)</span> 是 <span class="arithmatex">\(5\times5\)</span>。非零奇異值的個數 ＝ rank <span class="arithmatex">\(\le3\)</span>。</p>
 </details>
 <h3 id="u7-4">7.4 說明題的答題範本（中正 110 Q5、112 Q2）</h3>
-<p>中正會出「簡要說明某某分解，並寫出成立條件」，題目是英文，用英文作答最保險。下面三段背熟，考試時照抄改寫。</p>
+<p>中正會出「簡要說明某某分解，並寫出成立條件」。題目是英文，用英文作答最保險。下面的範本背熟，考試時照抄改寫。</p>
+<p><strong>怎麼寫說明題</strong>：每一種分解都寫這四件事，閱卷的人就找得到得分點。</p>
+<ol>
+<li><strong>對象和條件</strong>：什麼矩陣才有（constraint）。</li>
+<li><strong>形式</strong>：<span class="arithmatex">\(A=\cdots\)</span>，每個矩陣是什麼形狀、有什麼性質。</li>
+<li><strong>怎麼算</strong>：一兩句。</li>
+<li><strong>用途或重要性質</strong>：一兩句。</li>
+</ol>
 <div class="admonition example">
-<p class="admonition-title">中正 110 Q5（10 分）：Briefly explain QR decomposition and singular value decomposition, and the constraints for each.</p>
-<p><strong>QR decomposition.</strong> If <span class="arithmatex">\(A\)</span> is an <span class="arithmatex">\(m\times n\)</span> matrix whose columns are linearly independent, then <span class="arithmatex">\(A=QR\)</span>, where <span class="arithmatex">\(Q\)</span> is <span class="arithmatex">\(m\times n\)</span> with orthonormal columns and <span class="arithmatex">\(R\)</span> is an <span class="arithmatex">\(n\times n\)</span> invertible upper triangular matrix (with positive diagonal entries). <span class="arithmatex">\(Q\)</span> comes from applying the Gram–Schmidt process to the columns of <span class="arithmatex">\(A\)</span>, and <span class="arithmatex">\(r_{ij}=\mathbf q_i\cdot\mathbf a_j\)</span>. <em>Constraint: the columns of <span class="arithmatex">\(A\)</span> must be linearly independent.</em> Use: the least squares solution satisfies <span class="arithmatex">\(R\hat{\mathbf x}=Q^T\mathbf b\)</span>.</p>
-<p><strong>Singular value decomposition.</strong> Every <span class="arithmatex">\(m\times n\)</span> matrix <span class="arithmatex">\(A\)</span> can be written as <span class="arithmatex">\(A=U\Sigma V^T\)</span>, where <span class="arithmatex">\(U\)</span> (<span class="arithmatex">\(m\times m\)</span>) and <span class="arithmatex">\(V\)</span> (<span class="arithmatex">\(n\times n\)</span>) are orthogonal and <span class="arithmatex">\(\Sigma\)</span> (<span class="arithmatex">\(m\times n\)</span>) is diagonal with <span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>. The singular values are the square roots of the eigenvalues of <span class="arithmatex">\(A^TA\)</span>; the columns of <span class="arithmatex">\(V\)</span> are orthonormal eigenvectors of <span class="arithmatex">\(A^TA\)</span>, and <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>. <em>Constraint: none; it exists for every matrix.</em> The number of nonzero singular values equals <span class="arithmatex">\(\operatorname{rank}A\)</span>, and keeping the largest <span class="arithmatex">\(k\)</span> terms gives the best rank-<span class="arithmatex">\(k\)</span> approximation.</p>
+<p class="admonition-title">中正 110 Q5（10 分）</p>
+<div class="en-q" markdown="1">
+<p>5.(10 points) Briefly explain each of the following matrix factorization methods. You also need to specify the existing constraints for each matrix factorization.</p>
+<p>(a) (5 points) QR decomposition</p>
+<p>(b) (5 points) Singular value decomposition</p>
+</div>
+<p><strong>這題在問什麼</strong>　簡要說明 QR 分解和 SVD，並寫出各自的成立條件（constraints：什麼樣的矩陣才能這樣分解）。</p>
+<p><strong>中文重點</strong>　QR：欄獨立才有，<span class="arithmatex">\(Q\)</span> 來自 Gram–Schmidt（<a href="#u6-3">6.3</a>），<span class="arithmatex">\(R\)</span> 是上三角。SVD：每個矩陣都有，奇異值是 <span class="arithmatex">\(A^TA\)</span> 特徵值的平方根。</p>
+<p><strong>答案卷可以寫</strong></p>
+<p><strong>(a) QR decomposition.</strong> If <span class="arithmatex">\(A\)</span> is an <span class="arithmatex">\(m\times n\)</span> matrix whose columns are linearly independent, then <span class="arithmatex">\(A=QR\)</span>, where <span class="arithmatex">\(Q\)</span> is <span class="arithmatex">\(m\times n\)</span> with orthonormal columns and <span class="arithmatex">\(R\)</span> is an <span class="arithmatex">\(n\times n\)</span> invertible upper triangular matrix (with positive diagonal entries). <span class="arithmatex">\(Q\)</span> comes from applying the Gram–Schmidt process to the columns of <span class="arithmatex">\(A\)</span>, and <span class="arithmatex">\(r_{ij}=\mathbf q_i\cdot\mathbf a_j\)</span>. <em>Constraint: the columns of <span class="arithmatex">\(A\)</span> must be linearly independent.</em> Use: the least squares solution satisfies <span class="arithmatex">\(R\hat{\mathbf x}=Q^T\mathbf b\)</span>.</p>
+<p><strong>(b) Singular value decomposition.</strong> Every <span class="arithmatex">\(m\times n\)</span> matrix <span class="arithmatex">\(A\)</span> can be written as <span class="arithmatex">\(A=U\Sigma V^T\)</span>, where <span class="arithmatex">\(U\)</span> (<span class="arithmatex">\(m\times m\)</span>) and <span class="arithmatex">\(V\)</span> (<span class="arithmatex">\(n\times n\)</span>) are orthogonal and <span class="arithmatex">\(\Sigma\)</span> (<span class="arithmatex">\(m\times n\)</span>) is diagonal with <span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>. The singular values are the square roots of the eigenvalues of <span class="arithmatex">\(A^TA\)</span>; the columns of <span class="arithmatex">\(V\)</span> are orthonormal eigenvectors of <span class="arithmatex">\(A^TA\)</span>, and <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>. <em>Constraint: none; it exists for every matrix.</em> The number of nonzero singular values equals <span class="arithmatex">\(\operatorname{rank}A\)</span>, and keeping the largest <span class="arithmatex">\(k\)</span> terms gives the best rank-<span class="arithmatex">\(k\)</span> approximation.</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 112 Q2(a)（5 分）：Briefly explain spectral decomposition (matrix property, eigenvalues, diagonalization) and give its definition.</p>
-<p><strong>Spectral decomposition.</strong> <em>Property required: <span class="arithmatex">\(A\)</span> is a real symmetric matrix (<span class="arithmatex">\(A=A^T\)</span>).</em> Then all eigenvalues of <span class="arithmatex">\(A\)</span> are real, eigenvectors from different eigenvalues are orthogonal, and <span class="arithmatex">\(A\)</span> is orthogonally diagonalizable: <span class="arithmatex">\(A=QDQ^T\)</span>, where <span class="arithmatex">\(Q\)</span> is orthogonal and <span class="arithmatex">\(D\)</span> holds the eigenvalues. Writing it out gives the spectral decomposition</p>
-<div class="arithmatex">\[A=\lambda_1\mathbf q_1\mathbf q_1^T+\lambda_2\mathbf q_2\mathbf q_2^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T,\]</div>
+<p class="admonition-title">中正 112 Q2（10 分）</p>
+<div class="en-q" markdown="1">
+<p>2. (10 points)</p>
+<p>(a) (5 points) Briefly explain spectral decomposition about matrix property, eigenvalues and diagonalization. Then give the definition of spectral decomposition.</p>
+<p>(b) (5 points) Briefly explain singular value decomposition about matrix property, singular values, diagonalization and orthonormal matrices. Then give the definition of singular value decomposition.</p>
+</div>
+<p><strong>這題在問什麼</strong>　(a) 從「矩陣要有什麼性質、特徵值、對角化」三方面說明譜分解，再寫出定義。(b) 從「矩陣性質、奇異值、對角化、單位正交矩陣」四方面說明 SVD，再寫出定義。題目列出的關鍵字就是得分點，每一個都要寫到。</p>
+<p><strong>中文重點</strong>　譜分解：對稱矩陣才有，特徵值是實數、特徵向量可以選成互相垂直，<span class="arithmatex">\(A=QDQ^T\)</span> 展開成投影的和。SVD：每個矩陣都有，被對角化的是 <span class="arithmatex">\(A^TA\)</span>。</p>
+<p><strong>答案卷可以寫</strong></p>
+<p><strong>(a) Spectral decomposition.</strong> <em>Matrix property:</em> <span class="arithmatex">\(A\)</span> is a real symmetric matrix (<span class="arithmatex">\(A=A^T\)</span>). <em>Eigenvalues:</em> all eigenvalues of <span class="arithmatex">\(A\)</span> are real, and eigenvectors from different eigenvalues are orthogonal. <em>Diagonalization:</em> <span class="arithmatex">\(A\)</span> is orthogonally diagonalizable, <span class="arithmatex">\(A=QDQ^T\)</span>, where <span class="arithmatex">\(Q\)</span> is orthogonal and <span class="arithmatex">\(D\)</span> holds the eigenvalues. <em>Definition:</em> writing it out gives the spectral decomposition</p>
+<div class="arithmatex">\[A=\lambda_1\mathbf q_1\mathbf q_1^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T,\]</div>
 <p>where each <span class="arithmatex">\(\mathbf q_i\mathbf q_i^T\)</span> is the projection onto the eigenvector <span class="arithmatex">\(\mathbf q_i\)</span>.</p>
-<p>（112 Q2(b) 問 SVD，用上面 110 Q5 的第二段。）</p>
+<p><strong>(b) Singular value decomposition.</strong> <em>Matrix property:</em> any <span class="arithmatex">\(m\times n\)</span> matrix, not necessarily square or symmetric. <em>Singular values:</em> <span class="arithmatex">\(\sigma_i=\sqrt{\lambda_i(A^TA)}\)</span>, <span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>; the number of nonzero ones is <span class="arithmatex">\(\operatorname{rank}A\)</span>. <em>Diagonalization:</em> <span class="arithmatex">\(A^TA=V(\Sigma^T\Sigma)V^T\)</span> is an orthogonal diagonalization of the symmetric matrix <span class="arithmatex">\(A^TA\)</span>. <em>Orthonormal matrices:</em> <span class="arithmatex">\(U\)</span> and <span class="arithmatex">\(V\)</span> have orthonormal columns. <em>Definition:</em> <span class="arithmatex">\(A=U\Sigma V^T=\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T\)</span>, where <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>.</p>
 </div>
 <table>
 <thead>
@@ -5136,7 +5417,7 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<h4 id="_79">觀念小考</h4>
+<h4 id="_80">觀念小考</h4>
 <div class="mcq" data-ans="2">
 <p><strong>C-1.</strong> <span class="arithmatex">\(Q\)</span> 是正交矩陣。哪一個<strong>不一定</strong>對？</p>
 <ol>
@@ -5147,7 +5428,7 @@ window.MathJax = {
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>B</strong>。旋轉 90° 的矩陣是正交矩陣但不對稱。中山 108 Q3(D) 考過。</p>
+<p><strong>B</strong>。旋轉 90° 的矩陣 <span class="arithmatex">\(\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}\)</span> 是正交矩陣，但轉置是 <span class="arithmatex">\(\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\)</span>，不對稱。中山 108 Q3(D) 考過。(A)(C)(D) 在 7.0 都證明過。</p>
 </details>
 </div>
 <div class="mcq" data-ans="4">
@@ -5233,7 +5514,7 @@ window.MathJax = {
 </tbody>
 </table>
 <p><strong>答題格式</strong>：錯的題目寫「錯，反例：……，因為……」；對的題目寫「對，由某某定理」或兩三行證明。中山的是非題只要選 A/B，但新考卷不確定題型，<strong>練習時一律寫理由</strong>。</p>
-<h4 id="_80">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_81">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> 「若 <span class="arithmatex">\(AB=O\)</span>，則 <span class="arithmatex">\(A=O\)</span> 或 <span class="arithmatex">\(B=O\)</span>」對嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>

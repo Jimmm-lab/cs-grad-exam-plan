@@ -4699,138 +4699,397 @@ $$A^T\mathbf y=\begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}$$
 ## 單元 7：正交矩陣、對稱矩陣、SVD {#u7}
 
 !!! key "一句話重點"
-    **對稱矩陣一定能用正交矩陣對角化**：$A=QDQ^T$。**任何矩陣都有 SVD**：$A=U\Sigma V^T$，算法是先對角化 $A^TA$。兩個都是單元 5 加上單元 6 的 Gram–Schmidt。
+    **對稱矩陣一定能用正交矩陣對角化**：$A=QDQ^T$。**任何矩陣都有 SVD**：$A=U\Sigma V^T$，算法是先對角化 $A^TA$。兩個都只用到單元 5 的特徵值和單元 6 的 Gram–Schmidt。中正幾乎每年一題（正交對角化、SVD 或說明題）；中山考過正交矩陣、正交對角化、SVD。
+
+#### 考卷上的英文
+
+| 英文 | 意思 | 考卷上的句子 |
+|---|---|---|
+| orthogonal matrix | 正交矩陣：各欄單位正交 | An $n\times n$ matrix $B$ is orthogonal if $B^{-1}= B^T$.（中山 100） |
+| symmetric matrix | 對稱矩陣：$A^T=A$ | Find a 3x3 symmetric matrix whose eigenvalues are ...（中正 108） |
+| orthogonally diagonalize | 正交對角化：$A=PDP^T$，$P$ 是正交矩陣 | $A^TA$ can be orthogonally diagonalized as $QDQ^T$（中正 115） |
+| diagonalizes | 讓它變成對角矩陣 | find the orthogonal matrix that diagonalizes the matrix（中山 104） |
+| singular value decomposition (SVD) | 奇異值分解 | Please decompose the A by using SVD decomposition.（中山 107） |
+| reduced SVD | 精簡的 SVD：只留非零的奇異值 | Find the reduced singular value decomposition of $A$.（中正 115） |
+| rank 1 approximation | 最接近的 rank 1 矩陣 | Compute the rank 1 approximation of $A$.（中正 115） |
+| spectral decomposition | 譜分解 | Briefly explain spectral decomposition ...（中正 112） |
+| matrix factorization | 矩陣分解 | Briefly explain each of the following matrix factorization methods.（中正 110） |
+| constraint | 成立條件 | specify the existing constraints for each matrix factorization（中正 110） |
+| Explain your reasoning. | 說明理由 | ... ? Explain your reasoning.（中正 115） |
 
 ### 7.0 觀念課：正交矩陣、對稱矩陣、SVD 是什麼 {#u7-0}
 
-#### 正交矩陣：不改變長度和角度
+#### 正交矩陣：反矩陣就是轉置
 
-方陣 $Q$ 的各欄是**單位正交**的（兩兩垂直、長度 1），叫做正交矩陣。等價的說法：
+方陣 $Q=[\mathbf q_1\ \cdots\ \mathbf q_n]$ 的各欄**兩兩垂直、長度都是 1**（單位正交，orthonormal），就叫**正交矩陣**。
 
-$$Q^TQ=I\qquad\Longleftrightarrow\qquad Q^{-1}=Q^T$$
+**為什麼 $Q^TQ=I$**：$Q^TQ$ 的第 ${(i,j)}$ 格是「$Q^T$ 的第 $i$ 列」乘「$Q$ 的第 $j$ 欄」，也就是 $\mathbf q_i\cdot\mathbf q_j$：
 
-- 反矩陣不用算，**轉置就好**。
-- 乘上 $Q$ 不改變長度和角度：旋轉、鏡射都是正交矩陣。
-- $\det Q=\pm1$。
-- 正交矩陣**不一定對稱**（旋轉矩陣就不對稱）。
+- $i=j$：自己和自己的內積 ＝ 長度平方 ＝ 1。
+- $i\ne j$：兩個不同的欄互相垂直，內積 ＝ 0。
+
+所以 $Q^TQ=I$，也就是
+
+$$Q^{-1}=Q^T$$
+
+反矩陣不用算，**轉置就好**。
+
+**例子**
+
+- 旋轉：$\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$（[4.2](#u4-2)）
+- 鏡射：$\begin{bmatrix}1&0\\0&-1\end{bmatrix}$（對 $x$ 軸翻過去）
+- 對調：$\begin{bmatrix}0&1\\1&0\end{bmatrix}$（$x$、$y$ 交換）
+
+**性質**
+
+- 不改變長度：$\|Q\mathbf x\|=\|\mathbf x\|$。因為 $\|Q\mathbf x\|^2=(Q\mathbf x)^T(Q\mathbf x)=\mathbf x^TQ^TQ\mathbf x=\mathbf x^T\mathbf x$。同樣的算法可知內積和角度也不變：旋轉、鏡射都只是「轉一下、翻一下」。
+- $\det Q=\pm1$：$\det(Q^TQ)=(\det Q)^2=\det I=1$。
+- 列也是單位正交的（$QQ^T=I$ 也成立）。
+- **不一定對稱**：旋轉矩陣就不對稱。
+
+!!! trap "欄互相垂直還不夠"
+    正交矩陣的欄要**單位**正交，長度不是 1 就不算。例如 $\begin{bmatrix}1&1\\1&-1\end{bmatrix}$ 的兩欄互相垂直，但長度是 $\sqrt2$，$Q^TQ=2I$，不是正交矩陣。每一欄除以 $\sqrt2$ 才是。
 
 #### 對稱矩陣的三個好性質（譜定理）
 
-$A=A^T$ 的實矩陣：
+$A^T=A$ 的實矩陣（沿著對角線對折，兩邊一樣）：
 
 1. 特徵值**全部是實數**。
 2. **不同特徵值的特徵向量互相垂直**。
 3. **一定可以正交對角化**：$A=QDQ^T$，$Q$ 是正交矩陣。
 
-把 $A=QDQ^T$ 乘開，得到**譜分解**：
+第 2 點考試最常用（中正 115 Q4 就靠它），證明也短。設 $A\mathbf v_1=\lambda_1\mathbf v_1$、$A\mathbf v_2=\lambda_2\mathbf v_2$，$\lambda_1\ne\lambda_2$。把 $\mathbf v_1^TA\mathbf v_2$ 用兩種方法算：
+
+$$\mathbf v_1^T(A\mathbf v_2)=\lambda_2\,\mathbf v_1^T\mathbf v_2$$
+
+$$(\mathbf v_1^TA)\mathbf v_2=(A\mathbf v_1)^T\mathbf v_2=\lambda_1\,\mathbf v_1^T\mathbf v_2$$
+
+第二行用到 $A$ 對稱：$\mathbf v_1^TA=\mathbf v_1^TA^T=(A\mathbf v_1)^T$。兩行算的是同一個數，相減得 $(\lambda_1-\lambda_2)\,\mathbf v_1\cdot\mathbf v_2=0$；$\lambda_1\ne\lambda_2$，所以 $\mathbf v_1\cdot\mathbf v_2=0$。
+
+把 $A=QDQ^T$ 乘開，得到**譜分解**（spectral decomposition）：
 
 $$A=\lambda_1\mathbf q_1\mathbf q_1^T+\lambda_2\mathbf q_2\mathbf q_2^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T$$
 
-每一項 $\mathbf q_i\mathbf q_i^T$ 是「投影到 $\mathbf q_i$ 方向」（[4.0](#u4-0)）。所以對稱矩陣就是「在 $n$ 個互相垂直的方向上，各自拉長 $\lambda_i$ 倍」。
+每一項 $\mathbf q_i\mathbf q_i^T$ 是「投影到 $\mathbf q_i$ 方向」的矩陣（[4.0](#u4-0)、[6.0](#u6-0)）。所以對稱矩陣做的事是：在 $n$ 個互相垂直的方向上，各自拉長 $\lambda_i$ 倍。
+
+**例**：$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$，特徵值 3、1，單位特徵向量 $\mathbf q_1=\frac1{\sqrt2}{(1,1)}$、$\mathbf q_2=\frac1{\sqrt2}{(1,-1)}$（互相垂直 ✓）。
+
+$$A=3\cdot\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}+1\cdot\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$$
+
+加起來：左上 $\frac32+\frac12=2$、右上 $\frac32-\frac12=1$，正好是 $A$ ✓。
 
 #### SVD：每個矩陣都是「轉、拉、轉」
 
-任何 $m\times n$ 矩陣都可以寫成
+對角化只能用在方陣，而且要有夠多的特徵向量。**SVD（奇異值分解）每個矩陣都有**，長方形的也有：
 
 $$A=U\Sigma V^T$$
 
-- $V$（$n\times n$）、$U$（$m\times m$）是正交矩陣，$\Sigma$（$m\times n$）只有對角線有非負的數 $\sigma_1\ge\sigma_2\ge\cdots\ge0$，叫**奇異值**。
-- 意思：先用 $V^T$ 轉一下，再沿著座標軸拉長 $\sigma_i$ 倍，最後用 $U$ 轉一下。
-- $A^TA=V\Sigma^T\Sigma V^T$，所以 **$\sigma_i^2$ 是 $A^TA$ 的特徵值，$V$ 的欄是 $A^TA$ 的特徵向量**。
-- 非零奇異值的個數 ＝ rank。
-- 和對角化比：對角化只有方陣、而且要夠多特徵向量才行；SVD **每個矩陣都有**。
+- $A$ 是 $m\times n$。$V$（$n\times n$）、$U$（$m\times m$）是正交矩陣。
+- $\Sigma$（$m\times n$，和 $A$ 一樣大）只有對角線有數 $\sigma_1\ge\sigma_2\ge\cdots\ge0$，叫**奇異值**（singular values）。
+- 意思：$V^T$ 先轉一下，$\Sigma$ 沿著座標軸各拉長 $\sigma_i$ 倍，$U$ 最後再轉一下。
+
+**核心的一句話**：$A$ 把互相垂直的單位向量 $\mathbf v_1,\mathbf v_2,\dots$ 送到**仍然互相垂直**的向量 $A\mathbf v_i=\sigma_i\mathbf u_i$（$\mathbf u_i$ 是單位向量）。寫成矩陣就是 $AV=U\Sigma$，兩邊右乘 $V^T$ 得 $A=U\Sigma V^T$。
+
+**$\mathbf v_i$、$\sigma_i$ 怎麼找**：
+
+$$A^TA=(U\Sigma V^T)^T(U\Sigma V^T)=V\Sigma^T\Sigma V^T$$
+
+（中間的 $U^TU=I$ 消掉了。）右邊正是 $A^TA$ 的正交對角化，所以：
+
+- $\sigma_i^2$ 是 $A^TA$ 的特徵值。
+- $\mathbf v_i$ 是 $A^TA$ 的單位特徵向量。
+- $\mathbf u_i=\dfrac{A\mathbf v_i}{\sigma_i}$。
+
+$A^TA$ 是對稱矩陣，一定能正交對角化，所以**每個矩陣都有 SVD**。非零奇異值的個數 ＝ $\operatorname{rank}A$。
+
+**例**：$A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$。
+
+1. $A^TA=\begin{bmatrix}5&3\\3&5\end{bmatrix}$，特徵值 8、2，$\sigma_1=\sqrt8=2\sqrt2$、$\sigma_2=\sqrt2$。
+2. 特徵向量 $\mathbf v_1=\frac1{\sqrt2}{(1,1)}$、$\mathbf v_2=\frac1{\sqrt2}{(1,-1)}$。
+3. $A\mathbf v_1=\frac1{\sqrt2}{(4,0)}={(2\sqrt2,0)}$，除以 $\sigma_1$ 得 $\mathbf u_1={(1,0)}$；$A\mathbf v_2=\frac1{\sqrt2}{(0,-2)}={(0,-\sqrt2)}$，除以 $\sigma_2$ 得 $\mathbf u_2={(0,-1)}$。
+
+$$A=\underbrace{\begin{bmatrix}1&0\\0&-1\end{bmatrix}}_{U}\underbrace{\begin{bmatrix}2\sqrt2&0\\0&\sqrt2\end{bmatrix}}_{\Sigma}\underbrace{\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}}_{V^T}$$
+
+驗算：$U\Sigma=\begin{bmatrix}2\sqrt2&0\\0&-\sqrt2\end{bmatrix}$，再乘 $V^T$：第 1 列 $2\sqrt2\cdot\frac1{\sqrt2}{(1,1)}={(2,2)}$，第 2 列 $-\sqrt2\cdot\frac1{\sqrt2}{(1,-1)}={(-1,1)}$，正好是 $A$ ✓。
+
+<figure class="fig">
+<svg viewBox="0 0 300 130" style="max-width:380px" role="img" aria-label="左邊是單位圓和互相垂直的單位向量 v1、v2。乘上 A 以後，單位圓變成橢圓，v1、v2 變成仍然互相垂直的 sigma1 u1 和 sigma2 u2，長度分別是 2 根號 2 和根號 2。">
+<path class="ax" d="M12,66 H92 M52,106 V26"/>
+<path class="ax" d="M124,66 H300 M212,116 V16"/>
+<circle class="ln" cx="52" cy="66" r="28"/>
+<ellipse class="ln" cx="212" cy="66" rx="79.2" ry="39.6"/>
+<path class="arw-a" d="M52,66 L66.1,51.9"/>
+<path class="ah-a" d="M71.8,46.2 L68.3,56.8 L61.2,49.7 Z"/>
+<path class="arw-b" d="M52,66 L66.1,80.1"/>
+<path class="ah-b" d="M71.8,85.8 L61.2,82.3 L68.3,75.2 Z"/>
+<path class="ax" d="M56.9,61.1 L61.9,66 L56.9,70.9"/>
+<text x="75.8" y="44.2" class="ta">v₁</text>
+<text x="75.8" y="97.8" class="tb">v₂</text>
+<path class="arw" d="M96,66 L120,66"/>
+<path class="ah" d="M128,66 L118,71 L118,61 Z"/>
+<text x="111" y="57" text-anchor="middle">A</text>
+<path class="arw-a" d="M212,66 L283.2,66"/>
+<path class="ah-a" d="M291.2,66 L281.2,71 L281.2,61 Z"/>
+<path class="arw-b" d="M212,66 L212,97.6"/>
+<path class="ah-b" d="M212,105.6 L207,95.6 L217,95.6 Z"/>
+<path class="ax" d="M219,66 L219,73 L212,73"/>
+<text x="287.2" y="58" class="ta" text-anchor="end">σ₁u₁</text>
+<text x="218" y="97.6" class="tb">σ₂u₂</text>
+<text x="52" y="122" class="sm" text-anchor="middle">單位圓</text>
+<text x="264" y="122" class="sm" text-anchor="middle">橢圓</text>
+</svg>
+<figcaption>上面例子的 A 把單位圓變成橢圓。左邊互相垂直的單位向量 v₁、v₂，被 A 送到右邊、仍然互相垂直的 Av₁ = (2√2, 0) 和 Av₂ = (0, −√2)。它們的長度 2√2、√2 就是奇異值，方向就是 u₁、u₂。</figcaption>
+</figure>
 
 !!! read "還不懂？看別人怎麼講"
-    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 13 集「換基底」和第 14 集「特徵向量」看懂之後，SVD 就是「換兩組不同的基底」。
-    - 這個單元的課本章節：Anton《Elementary Linear Algebra》的 Orthogonal Diagonalization 和 Singular Value Decomposition 兩節。中山、中正的題目都很接近它的例題。
+    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 13 集「換基底」、第 14 集「特徵向量與特徵值」。看懂「換一組基底來看同一個轉換」之後，正交對角化就是「換成一組互相垂直的基底」，SVD 則是「輸入、輸出各換一組互相垂直的基底」。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
+    - **MIT 公開課（英文）**：Strang〈18.06〉[第 25 講 Symmetric Matrices and Positive Definiteness](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/) 前半段講譜定理和 $A=Q\Lambda Q^T$；[第 29 講 Singular Value Decomposition](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/) 從「把垂直的 $\mathbf v$ 送到垂直的 $\mathbf u$」講 SVD，和上面的推法一樣。
+    - **課本**：Anton《Elementary Linear Algebra》的 Orthogonal Diagonalization 和 Singular Value Decomposition 兩節。中山、中正的題目都很接近它的例題。
 
 #### 換你試試（答案就在下面，先遮住）
 
 **T-1.** $\begin{bmatrix}\frac35&-\frac45\\\frac45&\frac35\end{bmatrix}$ 是正交矩陣嗎？反矩陣是什麼？
 
 ??? quiz "看答案"
-    兩欄長度都是 $\sqrt{\frac9{25}+\frac{16}{25}}=1$，內積 $-\frac{12}{25}+\frac{12}{25}=0$，**是**。反矩陣 ＝ 轉置 $\begin{bmatrix}\frac35&\frac45\\-\frac45&\frac35\end{bmatrix}$。
+    兩欄長度都是 $\sqrt{\frac9{25}+\frac{16}{25}}=1$ ✓；兩欄內積 $\frac35\cdot(-\frac45)+\frac45\cdot\frac35=0$ ✓。所以**是**正交矩陣（它是旋轉，$\cos\theta=\frac35$、$\sin\theta=\frac45$）。
+
+    反矩陣 ＝ 轉置 $\begin{bmatrix}\frac35&\frac45\\-\frac45&\frac35\end{bmatrix}$。
 
 ### 7.1 正交矩陣 {#u7-1}
 
-!!! example "中山乙組 100 Q3.4（5%）：$B^{-1}=B^T$ 叫正交矩陣。判斷 $B=\begin{bmatrix}\frac{\sqrt3}2&-\frac12\\\frac12&\frac{\sqrt3}2\end{bmatrix}$ 是否正交，並求 $B^{-1}$"
-    $$B^TB=\begin{bmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{bmatrix}\begin{bmatrix}\frac{\sqrt3}2&-\frac12\\\frac12&\frac{\sqrt3}2\end{bmatrix}=\begin{bmatrix}\frac34+\frac14&-\frac{\sqrt3}4+\frac{\sqrt3}4\\-\frac{\sqrt3}4+\frac{\sqrt3}4&\frac14+\frac34\end{bmatrix}=I$$
+**怎麼判斷**：檢查每一欄長度是 1、任兩欄內積是 0；或直接算 $Q^TQ$ 看是不是 $I$。是的話，反矩陣就是轉置。
 
-    是正交矩陣（其實是逆時針轉 30°），$B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{bmatrix}$。
+!!! example "中山乙組 100 Q3.4（5%）"
+    <div class="en-q" markdown="1">
+
+    3\. (25%)
+
+    <div class="dim" markdown="1">
+
+    3.1 (10%) Given $f(x)=x$, $g(x)=x^2$, find the *Inner Product* and *norms* of $f(x)$ and $g(x)$ on the interval $0\le x\le 1$.
+
+    3.2 (5%) Let $B=\begin{bmatrix}2&1&-1\\1&-3&1\\1&3&-3\end{bmatrix}$, find $B^{-1}$.
+
+    3.3 (5%) Find the rank of matrix $B$, *Rank*$(B)$, where $B=\begin{bmatrix}3&1&4&0\\1&0&1&-2\\2&1&3&2\end{bmatrix}$.
+
+    </div>
+
+    3.4 (5%) An $n\times n$ matrix $B$ is orthogonal if $B^{-1}= B^T$. Determine whether $B=\begin{bmatrix}\frac{\sqrt3}{2}&\frac{1}{-2}\\\frac12&\frac{\sqrt3}{2}\end{bmatrix}$ is orthogonal and find $B^{-1}$.
+
+    </div>
+
+    **這題在問什麼**　題目先給定義：$B^{-1}=B^T$ 的方陣叫正交矩陣。判斷這個 $2\times2$ 的 $B$ 是不是正交矩陣，並求 $B^{-1}$。矩陣右上角印成 $\frac1{-2}$，就是 $-\frac12$。其他小題（淡色）：3.1 在 [6.5](#u6-5)，3.2 在 [2.2](#u2-2)，3.3 在 [1.1](#u1-1)。
+
+    **怎麼解**　算 $B^TB$。等於 $I$ 就是正交矩陣，而且 $B^{-1}=B^T$。
+
+    **詳解**　$B=\begin{bmatrix}\frac{\sqrt3}2&-\frac12\\\frac12&\frac{\sqrt3}2\end{bmatrix}$。$B^TB$ 的四格就是兩欄互相內積：
+
+    - (1,1)：第 1 欄長度平方 $\frac34+\frac14=1$
+    - (2,2)：第 2 欄長度平方 $\frac14+\frac34=1$
+    - (1,2)、(2,1)：兩欄內積 $-\frac{\sqrt3}4+\frac{\sqrt3}4=0$
+
+    所以 $B^TB=I$，**$B$ 是正交矩陣**，而且
+
+    $$B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{bmatrix}$$
+
+    $B$ 其實是逆時針轉 30° 的旋轉矩陣（$\cos30^\circ=\frac{\sqrt3}2$、$\sin30^\circ=\frac12$），反矩陣就是順時針轉回 30°。
+
+    答案卷可以寫：$B^TB=I$, so $B$ is orthogonal and $B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{bmatrix}$.
+
+    **驗算**　$BB^{-1}$ 的 (1,1) 格：$\frac{\sqrt3}2\cdot\frac{\sqrt3}2+(-\frac12)(-\frac12)=1$ ✓；(1,2) 格：$\frac{\sqrt3}2\cdot\frac12+(-\frac12)\cdot\frac{\sqrt3}2=0$ ✓。
+
+正交矩陣的其他考古題：中山 111 Q2 的旋轉矩陣在 [4.2](#u4-2)；中正 109 Q4、110 Q4（補第三個向量，湊成單位正交基底）在 [4.4](#u4-4)。
 
 ### 7.2 正交對角化 {#u7-2}
 
 **步驟模板**（$A$ 對稱）
 
-1. 求特徵值（[5.1](#u5-1)）。
-2. 每個特徵值求特徵向量。
-3. **重根的特徵空間**裡，用 Gram–Schmidt 把基底變成互相垂直（不同特徵值的特徵向量自動垂直，不用處理）。
-4. 每個向量正規化，排成 $Q$；特徵值照同樣順序放進 $D$。$A=QDQ^T$。
-5. **驗算**：$Q$ 的欄兩兩內積是 0。
+1. 求特徵值（[5.1](#u5-1)）。題目給了就直接用。
+2. 每個特徵值求特徵向量（解 $(A-\lambda I)\mathbf x=\mathbf 0$）。
+3. **重根的特徵空間**裡，用 Gram–Schmidt（[6.3](#u6-3)）把基底變成互相垂直。不同特徵值的特徵向量自動垂直（7.0 證明過），不用處理。
+4. 每個向量正規化，依序排成 $Q$；特徵值照同樣順序放進 $D$，$A=QDQ^T$。
+5. **驗算**：$Q$ 的欄兩兩內積是 0，而且 $A\mathbf q_i=\lambda_i\mathbf q_i$。
 
-!!! example "中正 109 Q3（10%）：$A=\begin{bmatrix}-1&1&-1\\1&-1&-1\\-1&-1&-1\end{bmatrix}$ 的特徵值是 $1,-2,-2$。求正交矩陣 $P$ 和對角矩陣 $D$ 使 $A=PDP^T$"
-    **$\lambda=1$**：$A-I=\begin{bmatrix}-2&1&-1\\1&-2&-1\\-1&-1&-2\end{bmatrix}$，前兩列外積 $(-3,-3,3)$，取 $(-1,-1,1)$。
+為什麼第 3 步只在同一個特徵空間裡做？同一個特徵值的特徵向量，任意組合還是特徵向量：
 
-    **$\lambda=-2$**：$A+2I=\begin{bmatrix}1&1&-1\\1&1&-1\\-1&-1&1\end{bmatrix}$，只剩 $x_1+x_2-x_3=0$，基底 $(-1,1,0)$、$(1,0,1)$。
+$$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf x+b\mathbf y)$$
 
-    這兩個不垂直（內積 $-1$），做 Gram–Schmidt：$(1,0,1)-\frac{-1}{2}(-1,1,0)=(\frac12,\frac12,1)$，取 $(1,1,2)$。
+所以 Gram–Schmidt 做出來的新向量還是特徵向量。不同特徵值的向量混在一起做，就不是特徵向量了。
 
-    檢查三個向量兩兩垂直：${(-1,-1,1)\cdot(-1,1,0)=0}$、$(-1,-1,1)\cdot(1,1,2)=0$、$(-1,1,0)\cdot(1,1,2)=0$ ✓。正規化：
+!!! example "中正 109 Q3（10%）"
+    <div class="en-q" markdown="1">
 
-    $$P=\begin{bmatrix}-\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\-\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&\frac2{\sqrt6}\end{bmatrix},\qquad D=\begin{bmatrix}1&0&0\\0&-2&0\\0&0&-2\end{bmatrix}$$
+    3\. (10%) The matrix $A=\begin{bmatrix}-1&1&-1\\1&-1&-1\\-1&-1&-1\end{bmatrix}$ has eigenvalues $1$, $-2$ and $-2$. Find an orthogonal matrix $P$ and a diagonal matrix $D$ such that $A=PDP^T$.
 
-!!! example "中山乙組 104 Q5（16%）：$A=\begin{bmatrix}0&1&0\\1&-2&0\\0&0&3\end{bmatrix}$。求特徵值、特徵向量、讓 $A$ 對角化的正交矩陣"
-    **5.1**：沿第 3 列展開，$(3-\lambda)[\lambda(\lambda+2)-1]=(3-\lambda)(\lambda^2+2\lambda-1)$，特徵值 $3$、$-1\pm\sqrt2$。
+    </div>
 
-    **5.2**：$\lambda=3$：$(0,0,1)$。$\lambda=-1\pm\sqrt2$：第 1 列 $-\lambda x_1+x_2=0$，$x_2=\lambda x_1$，特徵向量 $(1,\lambda,0)$：
+    **這題在問什麼**　$A$ 是對稱矩陣，特徵值已經給了（$-2$ 是重根）。求正交矩陣 $P$ 和對角矩陣 $D$，讓 $A=PDP^T$，也就是正交對角化。
 
-    $$\begin{aligned}\lambda=-1+\sqrt2&:\ (1,\ -1+\sqrt2,\ 0)\\ \lambda=-1-\sqrt2&:\ (1,\ -1-\sqrt2,\ 0)\end{aligned}$$
+    **怎麼解**　照步驟模板。$\lambda=-2$ 是重根，特徵空間是 2 維，要在裡面做 Gram–Schmidt。
 
-    **5.3**：三個特徵值不同，特徵向量自動垂直（檢查：$1+(-1+\sqrt2)(-1-\sqrt2)=1+(1-2)=0$ ✓）。長度平方 $1+(3-2\sqrt2)=4-2\sqrt2$ 和 $4+2\sqrt2$：
+    **詳解**
 
-    $$Q=\begin{bmatrix}\frac1{\sqrt{4-2\sqrt2}}&\frac1{\sqrt{4+2\sqrt2}}&0\\\frac{-1+\sqrt2}{\sqrt{4-2\sqrt2}}&\frac{-1-\sqrt2}{\sqrt{4+2\sqrt2}}&0\\0&0&1\end{bmatrix},\quad Q^TAQ=\operatorname{diag}(-1+\sqrt2,\ -1-\sqrt2,\ 3)$$
+    **$\lambda=1$**：$A-I=\begin{bmatrix}-2&1&-1\\1&-2&-1\\-1&-1&-2\end{bmatrix}$。只有一個自由變數時，前兩列的外積就是解（[5.1](#u5-1)）：${(-2,1,-1)}\times{(1,-2,-1)}={(-3,-3,3)}$，取 ${(-1,-1,1)}$。
+
+    **$\lambda=-2$**：$A+2I=\begin{bmatrix}1&1&-1\\1&1&-1\\-1&-1&1\end{bmatrix}$，三列都是同一條 $x_1+x_2-x_3=0$。這是一個平面，找兩個不平行的解：${(-1,1,0)}$、${(1,0,1)}$。
+
+    這兩個內積是 $-1$，不垂直。Gram–Schmidt：
+
+    $$(1,0,1)-\frac{-1}{2}(-1,1,0)=\Big(\frac12,\frac12,1\Big)$$
+
+    乘 2 取 ${(1,1,2)}$（代入 $x_1+x_2-x_3$ 是 0，還在特徵空間裡）。
+
+    三個向量的長度是 $\sqrt3$、$\sqrt2$、$\sqrt6$，正規化後排起來：
+
+    $$P=\begin{bmatrix}-\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\-\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&\frac2{\sqrt6}\end{bmatrix}$$
+
+    $$D=\begin{bmatrix}1&0&0\\0&-2&0\\0&0&-2\end{bmatrix}$$
+
+    答案卷可以寫：$A=PDP^T$ with the $P$ and $D$ above; the columns of $P$ are orthonormal eigenvectors for $\lambda=1,-2,-2$.
+
+    **驗算**　兩兩垂直：
+
+    - ${(-1,-1,1)}\cdot{(-1,1,0)}=1-1+0=0$ ✓
+    - ${(-1,-1,1)}\cdot{(1,1,2)}=-1-1+2=0$ ✓
+    - ${(-1,1,0)}\cdot{(1,1,2)}=-1+1+0=0$ ✓
+
+    特徵向量：$A{(-1,-1,1)}={(1-1-1,\ -1+1-1,\ 1+1-1)}={(-1,-1,1)}$，乘了 1 倍 ✓。
+
+!!! example "中山乙組 104 Q5（16%）"
+    <div class="en-q" markdown="1">
+
+    5\. (16%) The matrix $A=\begin{bmatrix}0&1&0\\1&-2&0\\0&0&3\end{bmatrix}$,
+
+    5.1 (6%) Please find the eigenvalues.
+
+    5.2 (6%) Please find, for each eigenvalue, the corresponding eigenvector of the matrix.
+
+    5.3 (4%) Please also find the orthogonal matrix that diagonalizes the matrix.
+
+    </div>
+
+    **這題在問什麼**　$A$ 是對稱矩陣。5.1 求特徵值，5.2 每個特徵值求特徵向量，5.3 求讓 $A$ 對角化的正交矩陣 $Q$（$Q^TAQ$ 是對角矩陣）。
+
+    **怎麼解**　第 3 列只有對角線有數，沿第 3 列展開最快。三個特徵值都不同，特徵向量自動垂直，5.3 只要正規化。
+
+    **詳解 5.1**　沿第 3 列展開：
+
+    $$\det(A-\lambda I)=(3-\lambda)\big[(-\lambda)(-2-\lambda)-1\big]$$
+
+    $$=(3-\lambda)(\lambda^2+2\lambda-1)$$
+
+    $\lambda^2+2\lambda-1=0$ 用公式解：$\lambda=\frac{-2\pm\sqrt{4+4}}2=-1\pm\sqrt2$。特徵值是 $3$、$-1+\sqrt2$、$-1-\sqrt2$。
+
+    **詳解 5.2**　$\lambda=3$：$A-3I$ 的前兩列是 $-3x_1+x_2=0$、$x_1-5x_2=0$，只有 $x_1=x_2=0$；$x_3$ 自由。特徵向量 ${(0,0,1)}$。
+
+    $\lambda=-1\pm\sqrt2$：$A-\lambda I$ 的第 1 列是 $-\lambda x_1+x_2=0$，所以 $x_2=\lambda x_1$；第 3 列 $(3-\lambda)x_3=0$，所以 $x_3=0$。特徵向量 ${(1,\lambda,0)}$：
+
+    - $\lambda=-1+\sqrt2$：${(1,\ -1+\sqrt2,\ 0)}$
+    - $\lambda=-1-\sqrt2$：${(1,\ -1-\sqrt2,\ 0)}$
+
+    **詳解 5.3**　三個特徵值不同，特徵向量自動垂直。長度平方：$1+(-1+\sqrt2)^2=1+(3-2\sqrt2)=4-2\sqrt2$，另一個是 $4+2\sqrt2$，第三個是 1。每一欄除以自己的長度：
+
+    $$Q=\begin{bmatrix}\frac1{\sqrt{4-2\sqrt2}}&\frac1{\sqrt{4+2\sqrt2}}&0\\\frac{-1+\sqrt2}{\sqrt{4-2\sqrt2}}&\frac{-1-\sqrt2}{\sqrt{4+2\sqrt2}}&0\\0&0&1\end{bmatrix}$$
+
+    $$Q^TAQ=\begin{bmatrix}-1+\sqrt2&0&0\\0&-1-\sqrt2&0\\0&0&3\end{bmatrix}$$
 
     數字醜沒關係，寫清楚「每一欄除以自己的長度」就拿得到分。
 
-!!! example "中正 108 Q4（7%）：求 3×3 對稱矩陣，特徵值 $4,2,0$，特徵向量 $(1,1,0)$、$(0,0,1)$、$(-1,1,0)$"
-    用譜分解最快（$\lambda=0$ 那項是 0，不用算）：
+    **驗算**　前兩個向量的內積：$1+(-1+\sqrt2)(-1-\sqrt2)=1+(1-2)=0$ ✓。$\lambda=-1+\sqrt2$ 代進第 2 條方程式 $x_1+(-2-\lambda)x_2=0$：$1+(-1-\sqrt2)(-1+\sqrt2)=1+(1-2)=0$ ✓，也成立。
 
-    $$A=4\mathbf q_1\mathbf q_1^T+2\mathbf q_2\mathbf q_2^T=4\cdot\frac12\begin{bmatrix}1&1&0\\1&1&0\\0&0&0\end{bmatrix}+2\begin{bmatrix}0&0&0\\0&0&0\\0&0&1\end{bmatrix}=\begin{bmatrix}2&2&0\\2&2&0\\0&0&2\end{bmatrix}$$
+!!! example "中正 108 Q4（7%）"
+    <div class="en-q" markdown="1">
 
-    驗算：$A(1,1,0)=(4,4,0)$ ✓，$A(-1,1,0)=\mathbf 0$ ✓。**記得先正規化**：$\mathbf q_1=\frac1{\sqrt2}(1,1,0)$，所以 $\mathbf q_1\mathbf q_1^T$ 有 $\frac12$。
+    4\. (7%) Find a 3x3 symmetric matrix whose eigenvalues are $\lambda_1=4$, $\lambda_2=2$, $\lambda_3=0$ and for which the corresponding eigenvectors are $\mathbf v_1={(1,1,0)}^T$, $\mathbf v_2={(0,0,1)}^T$, $\mathbf v_3={(-1,1,0)}^T$.
 
-!!! example "中正 115 Q4（5 分）：有沒有 3×3 對稱矩陣，特徵值 $-1,3,7$，特徵向量 $(0,1,-1)$、$(2,0,0)$、$(-3,2,-2)$？"
-    **沒有**。對稱矩陣不同特徵值的特徵向量一定互相垂直，但 $(0,1,-1)\cdot(-3,2,-2)=0+2+2=4\ne0$。
+    </div>
 
-    （這三個向量獨立，所以「非對稱」的矩陣是存在的，用 $PDP^{-1}$ 就做得出來，只是不會對稱。）
+    **這題在問什麼**　給三個特徵值和對應的特徵向量，求一個**對稱**矩陣 $A$。
+
+    **怎麼解**　先驗三個向量兩兩垂直：${(1,1,0)}\cdot{(-1,1,0)}=0$，另外兩對也是 0。所以正規化後就是正交矩陣 $Q$，$A=QDQ^T$。用譜分解最快，而且 $\lambda_3=0$ 那一項是 0，不用算：
+
+    $$A=4\mathbf q_1\mathbf q_1^T+2\mathbf q_2\mathbf q_2^T$$
+
+    **記得先正規化**：$\mathbf q_1=\frac1{\sqrt2}{(1,1,0)}$，所以 $\mathbf q_1\mathbf q_1^T$ 前面有 $\frac12$。
+
+    **詳解**
+
+    $$\mathbf q_1\mathbf q_1^T=\frac12\begin{bmatrix}1&1&0\\1&1&0\\0&0&0\end{bmatrix}$$
+
+    $$\mathbf q_2\mathbf q_2^T=\begin{bmatrix}0&0&0\\0&0&0\\0&0&1\end{bmatrix}$$
+
+    $$A=4\cdot\frac12\begin{bmatrix}1&1&0\\1&1&0\\0&0&0\end{bmatrix}+2\begin{bmatrix}0&0&0\\0&0&0\\0&0&1\end{bmatrix}$$
+
+    $$=\begin{bmatrix}2&2&0\\2&2&0\\0&0&2\end{bmatrix}$$
+
+    **驗算**　$A$ 對稱 ✓。$A\mathbf v_1={(4,4,0)}=4\mathbf v_1$ ✓，$A\mathbf v_2={(0,0,2)}=2\mathbf v_2$ ✓，$A\mathbf v_3={(0,0,0)}=0\cdot\mathbf v_3$ ✓。
+
+!!! example "中正 115 Q4（5 分）"
+    <div class="en-q" markdown="1">
+
+    4 (5 pt) Is there a $3\times3$ symmetric matrix with eigenvalues $\lambda_1=-1$, $\lambda_2=3$, $\lambda_3=7$, and corresponding eigenvectors $v_1=\begin{bmatrix}0&1&-1\end{bmatrix}$, $v_2=\begin{bmatrix}2&0&0\end{bmatrix}$, $v_3=\begin{bmatrix}-3&2&-2\end{bmatrix}$ ? Explain your reasoning.
+
+    </div>
+
+    **這題在問什麼**　有沒有一個 3×3 **對稱**矩陣，特徵值是 $-1,3,7$，對應的特徵向量是這三個？（向量印成橫的，當成一般的向量看就好。）要說明理由。
+
+    **怎麼解**　三個特徵值都不同。對稱矩陣「不同特徵值的特徵向量一定垂直」（7.0），所以檢查這三個向量是不是兩兩垂直。
+
+    **詳解**　$v_1\cdot v_3=0\cdot(-3)+1\cdot2+(-1)(-2)=4\ne0$，不垂直，所以**沒有**這樣的對稱矩陣。（$v_2\cdot v_3=-6$ 也不是 0。）
+
+    其實還有更強的理由：$v_3=2v_1-\frac32v_2$，三個向量線性相依。不同特徵值的特徵向量一定線性獨立（這也是 [5.2](#u5-2)「特徵值全部不同就一定能對角化」的原因），所以**任何** 3×3 矩陣，對稱或不對稱，都不可能有這三組特徵值和特徵向量。
+
+    答案卷可以寫：No. For a symmetric matrix, eigenvectors corresponding to distinct eigenvalues must be orthogonal, but $v_1\cdot v_3=0+2+2=4\ne0$. (In fact $v_3=2v_1-\frac32v_2$, so no $3\times3$ matrix at all can have these eigenpairs.)
+
+    **驗算**　$v_3=2v_1-\frac32v_2$：$2{(0,1,-1)}-\frac32{(2,0,0)}={(-3,2,-2)}$ ✓。如果真的有這樣的 $A$，$Av_3=2(-1)v_1-\frac32\cdot3v_2={(-9,-2,2)}$，但應該等於 $7v_3={(-21,14,-14)}$，矛盾 ✓。
 
 #### 換你試試
 
 **T-1.** 正交對角化 $A=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}$。
 
 ??? quiz "看答案"
-    $A=I+J$（$J$ 是全 1 矩陣），$J$ 的特徵值 $3,0,0$，所以 $A$ 的特徵值 $4,1,1$。
+    $A=I+J$（$J$ 是全部是 1 的矩陣）。$J$ 的 rank 是 1，特徵值是 $3,0,0$（$J{(1,1,1)}=3{(1,1,1)}$），所以 $A$ 的特徵值是 $4,1,1$。
 
-    $\lambda=4$：$(1,1,1)$。$\lambda=1$：$x_1+x_2+x_3=0$，基底 $(1,-1,0)$、$(1,0,-1)$，Gram–Schmidt 得 $(1,1,-2)$。
+    $\lambda=4$：${(1,1,1)}$。$\lambda=1$：$A-I=J$，只剩 $x_1+x_2+x_3=0$，基底 ${(1,-1,0)}$、${(1,0,-1)}$，Gram–Schmidt 得 ${(1,1,-2)}$（和 6.2 的中正 108 Q5 一樣）。
 
-    $$Q=\begin{bmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{bmatrix},\qquad D=\operatorname{diag}(4,1,1)$$
+    $$Q=\begin{bmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{bmatrix}$$
+
+    $$D=\operatorname{diag}(4,1,1)$$
+
+    **驗算**：${(1,1,1)}$、${(1,-1,0)}$、${(1,1,-2)}$ 兩兩內積都是 0 ✓；$A{(1,1,-2)}={(1,1,-2)}$ ✓。
 
 ### 7.3 SVD 的算法 {#u7-3}
 
-**步驟模板**
+**步驟模板**（就是 7.0 的推導，照順序做）
 
 1. 算 $A^TA$（$n\times n$ 對稱）。求特徵值，**由大到小**排：$\lambda_1\ge\lambda_2\ge\cdots\ge0$。奇異值 $\sigma_i=\sqrt{\lambda_i}$。
 2. $A^TA$ 的單位正交特徵向量 $\mathbf v_1,\dots,\mathbf v_n$（同樣順序）排成 $V$。
-3. $\sigma_i>0$ 的，算 $\mathbf u_i=\dfrac{A\mathbf v_i}{\sigma_i}$（自動是單位向量，而且互相垂直）。
-4. 如果 $U$ 還缺欄（$m>$ 非零奇異值個數），補上和前面垂直的單位向量（3 維可以用外積）。
-5. $A=U\Sigma V^T$。**reduced SVD** 只留 $\sigma_i>0$ 的部分：$A=\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T$。
-6. **驗算**：$\|\mathbf u_i\|$ 應該是 1，不是 1 就是前面算錯。
+3. $\sigma_i\gt0$ 的，算 $\mathbf u_i=\dfrac{A\mathbf v_i}{\sigma_i}$（自動是單位向量，而且互相垂直）。
+4. 如果 $U$ 還缺欄（$m$ 比非零奇異值的個數多），補上和前面都垂直的單位向量（3 維可以用外積）。
+5. $A=U\Sigma V^T$。**reduced SVD** 只留 $\sigma_i\gt0$ 的部分：$A=\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T$（$r$ 是 rank）。
+6. **驗算**：$\|\mathbf u_i\|$ 應該是 1。不是 1，就是前面算錯了（或題目印錯，見中正 115 Q7）。
 
-!!! example "中山乙組 107 Q6（10%）：求 $A=\begin{bmatrix}1&1\\1&1\\0&0\end{bmatrix}$ 的 SVD"
-    1. $A^TA=\begin{bmatrix}2&2\\2&2\end{bmatrix}$，特徵值 $4,0$，$\sigma_1=2$、$\sigma_2=0$。
-    2. $\mathbf v_1=\frac1{\sqrt2}(1,1)$、$\mathbf v_2=\frac1{\sqrt2}(1,-1)$。
-    3. $\mathbf u_1=\frac{A\mathbf v_1}{2}=\frac1{2}\cdot\frac1{\sqrt2}(2,2,0)=\frac1{\sqrt2}(1,1,0)$。
-    4. 補 $U$ 的另外兩欄：和 $\mathbf u_1$ 垂直的 $\frac1{\sqrt2}(1,-1,0)$、$(0,0,1)$。
+**為什麼 $\mathbf u_i$ 自動是單位向量**：$\|A\mathbf v_i\|^2=\mathbf v_i^TA^TA\mathbf v_i=\lambda_i\mathbf v_i^T\mathbf v_i=\lambda_i=\sigma_i^2$，所以 $\|A\mathbf v_i\|=\sigma_i$，除以 $\sigma_i$ 長度剛好是 1。$i\ne j$ 時同樣算 $\mathbf v_i^TA^TA\mathbf v_j=\lambda_j\mathbf v_i^T\mathbf v_j=0$，所以 $A\mathbf v_i$、$A\mathbf v_j$ 互相垂直。
+
+**rank $k$ 近似**：只留最大的 $k$ 項 $\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_k\mathbf u_k\mathbf v_k^T$，是所有 rank $k$ 矩陣裡最接近 $A$ 的。中正 115 Q7(2) 的 rank 1 approximation 就是只留第一項。
+
+!!! example "中山乙組 107 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. (10%) Let matrix $A=\begin{bmatrix}1&1\\1&1\\0&0\end{bmatrix}$. Please decompose the A by using SVD decomposition.
+
+    </div>
+
+    **這題在問什麼**　求 $3\times2$ 矩陣 $A$ 的 SVD：$A=U\Sigma V^T$。
+
+    **怎麼解**　步驟模板。$A$ 的 rank 是 1，只有一個非零奇異值，$U$ 要補兩欄。
+
+    **詳解**
+
+    1. $A^TA=\begin{bmatrix}2&2\\2&2\end{bmatrix}$，特徵值 4、0（trace 4、det 0），$\sigma_1=2$、$\sigma_2=0$。
+    2. $\lambda=4$：$\mathbf v_1=\frac1{\sqrt2}{(1,1)}$；$\lambda=0$：$\mathbf v_2=\frac1{\sqrt2}{(1,-1)}$。
+    3. $\mathbf u_1=\frac{A\mathbf v_1}{2}=\frac12\cdot\frac1{\sqrt2}{(2,2,0)}=\frac1{\sqrt2}{(1,1,0)}$。
+    4. 補 $U$ 的另外兩欄：和 $\mathbf u_1$ 垂直的單位向量，例如 $\frac1{\sqrt2}{(1,-1,0)}$、${(0,0,1)}$。
 
     所以 $A=U\Sigma V^T$，其中
 
@@ -4838,65 +5097,163 @@ $$A=U\Sigma V^T$$
 
     $$V^T=\begin{bmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}\\\frac1{\sqrt2}&-\frac1{\sqrt2}\end{bmatrix}$$
 
-    驗算 reduced 形式：$2\mathbf u_1\mathbf v_1^T=2\cdot\frac12\begin{bmatrix}1&1\\1&1\\0&0\end{bmatrix}=A$ ✓。
+    $\Sigma$ 和 $A$ 一樣是 $3\times2$。
 
-!!! example "中正 115 Q7（10 分）：$A=\begin{bmatrix}2&-2&1\\-4&-9&-8\end{bmatrix}$，已知 $A^TA=QDQ^T$，$D=\operatorname{diag}(144,9,0)$、$Q=\frac13\begin{bmatrix}1&2&2\\2&-2&1\\2&1&-2\end{bmatrix}$。(1) 求 reduced SVD；(2) 求 rank 1 近似"
-    **先檢查題目**：用印出來的 $A$ 算 $A^TA$，第 (1,2) 個數是 $2(-2)+(-4)(-9)=32$，但 $QDQ^T$ 的 (1,2) 是 28，**對不上**。如果 $a_{22}=-8$，$A^TA$ 就完全等於 $QDQ^T$，所以題目的 $-9$ 應該是 $-8$ 的印刷錯誤。
+    **驗算**　$\|\mathbf u_1\|=1$ ✓。reduced 形式乘回來：$2\mathbf u_1\mathbf v_1^T=2\cdot\frac12\begin{bmatrix}1&1\\1&1\\0&0\end{bmatrix}=A$ ✓。
 
-    **考試時這樣寫**：「依題目給的 $QDQ^T$ 反推，$A$ 的第 2 列應為 $(-4,-8,-8)$，以下依此作答。」然後照算。
+!!! example "中正 115 Q7（10 分）"
+    <div class="en-q" markdown="1">
 
-    (1) $\sigma_1=12$、$\sigma_2=3$。$\mathbf v_1=\frac13(1,2,2)$、$\mathbf v_2=\frac13(2,-2,1)$（$Q$ 的前兩欄）。
+    7 Consider the following matrix.
 
-    $$\mathbf u_1=\frac{A\mathbf v_1}{12}=\frac1{12}\cdot\frac13(2-4+2,\ -4-16-16)=(0,-1),\qquad\mathbf u_2=\frac{A\mathbf v_2}{3}=\frac13\cdot\frac13(4+4+1,\ -8+16-8)=(1,0)$$
+    $$A=\begin{bmatrix}2&-2&1\\-4&-9&-8\end{bmatrix}$$
+
+    Suppose we know that $A^TA$ can be orthogonally diagonalized as $QDQ^T$, in which
+
+    $$D=\begin{bmatrix}144&0&0\\0&9&0\\0&0&0\end{bmatrix}\ \text{and}$$
+
+    $$Q=\begin{bmatrix}1/3&2/3&2/3\\2/3&-2/3&1/3\\2/3&1/3&-2/3\end{bmatrix}.$$
+
+    (1) (8 pt) Find the reduced singular value decomposition of $A$.
+
+    (2) (2 pt) Compute the rank 1 approximation of $A$.
+
+    </div>
+
+    **這題在問什麼**　已經告訴你 $A^TA=QDQ^T$：$D$ 是 $A^TA$ 的特徵值，$Q$ 的欄是單位特徵向量。(1) 求 reduced SVD；(2) 求最接近 $A$ 的 rank 1 矩陣。
+
+    **怎麼解**　$D$ 給了 $\sigma_i^2$，$Q$ 給了 $\mathbf v_i$，剩下用 $\mathbf u_i=A\mathbf v_i/\sigma_i$。但**先檢查題目給的資料是否吻合**。
+
+    **先檢查題目**　用印出來的 $A$ 算 $A^TA$ 的第 (1,2) 格：$A$ 的第 1 欄 ${(2,-4)}$ 和第 2 欄 ${(-2,-9)}$ 的內積是 $-4+36=32$。用 $QDQ^T=144\mathbf q_1\mathbf q_1^T+9\mathbf q_2\mathbf q_2^T$ 算同一格：$144\cdot\frac{1\cdot2}9+9\cdot\frac{2\cdot(-2)}9=32-4=28$。**對不上**。
+
+    如果 $a_{22}=-8$，內積變成 $-4+32=28$，其他格也全部吻合，所以題目的 $-9$ 應該是 $-8$ 的印刷錯誤。在答案卷上寫一句再作答：
+
+    答案卷可以寫：Note: the given $Q$ and $D$ force the second row of $A$ to be ${(-4,-8,-8)}$, so the entry $-9$ seems to be a typo. I use $a_{22}=-8$ below.
+
+    **詳解 (1)**　用 $A=\begin{bmatrix}2&-2&1\\-4&-8&-8\end{bmatrix}$。
+
+    - 奇異值：$\sigma_1=\sqrt{144}=12$、$\sigma_2=\sqrt9=3$（0 不放進 reduced SVD）。
+    - $\mathbf v_1=\frac13{(1,2,2)}$、$\mathbf v_2=\frac13{(2,-2,1)}$：$Q$ 的前兩欄。
+    - $A\mathbf v_1=\frac13{(2-4+2,\ -4-16-16)}={(0,-12)}$，$\mathbf u_1=\frac{A\mathbf v_1}{12}={(0,-1)}$。
+    - $A\mathbf v_2=\frac13{(4+4+1,\ -8+16-8)}={(3,0)}$，$\mathbf u_2=\frac{A\mathbf v_2}{3}={(1,0)}$。
 
     $$A=\begin{bmatrix}0&1\\-1&0\end{bmatrix}\begin{bmatrix}12&0\\0&3\end{bmatrix}\begin{bmatrix}\frac13&\frac23&\frac23\\\frac23&-\frac23&\frac13\end{bmatrix}$$
 
-    (2) rank 1 近似 ＝ 只留最大的奇異值：$12\,\mathbf u_1\mathbf v_1^T=12\begin{bmatrix}0\\-1\end{bmatrix}\frac13\begin{bmatrix}1&2&2\end{bmatrix}=\begin{bmatrix}0&0&0\\-4&-8&-8\end{bmatrix}$。
+    **詳解 (2)**　rank 1 近似只留最大的奇異值那一項：
 
-    （如果硬用印錯的 $A$：$\mathbf u_1=\frac1{12}\cdot\frac13(0,-38)=(0,-\frac{19}{18})$，長度不是 1。這就是第 6 步驗算會抓到的錯。）
+    $$12\,\mathbf u_1\mathbf v_1^T=12\begin{bmatrix}0\\-1\end{bmatrix}\cdot\frac13\begin{bmatrix}1&2&2\end{bmatrix}$$
 
-!!! example "中山乙組 115 Q3（15%）：把 $M=\begin{bmatrix}1&-1\\1&1\end{bmatrix}$ 寫成兩個 rank 1 矩陣的和 $B+C$"
-    **最快的做法：按欄拆開**。每一欄自己是一個 rank 1 矩陣：
+    $$=\begin{bmatrix}0&0&0\\-4&-8&-8\end{bmatrix}$$
 
-    $$B=\begin{bmatrix}1&0\\1&0\end{bmatrix},\qquad C=\begin{bmatrix}0&-1\\0&1\end{bmatrix}$$
+    **驗算**　$\mathbf u_1={(0,-1)}$、$\mathbf u_2={(1,0)}$ 長度都是 1、互相垂直 ✓。三個矩陣乘回來：第 1 列 $3\cdot\frac13{(2,-2,1)}={(2,-2,1)}$，第 2 列 $-12\cdot\frac13{(1,2,2)}={(-4,-8,-8)}$ ✓。
 
-    $B$、$C$ 都不是零矩陣，而且只有一欄非零，rank 都是 1。按列拆也可以：$\begin{bmatrix}1&-1\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\1&1\end{bmatrix}$。
+    如果硬用印錯的 $A$：$A\mathbf v_1=\frac13{(0,-38)}$，$\mathbf u_1={(0,-\frac{19}{18})}$，長度不是 1。步驟模板第 6 步的驗算就會抓到。
 
-    **用 SVD 的看法**：$M^TM=2I$，$\sigma_1=\sigma_2=\sqrt2$，$M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T$，兩項各是 rank 1。取 $\mathbf v_1=\mathbf e_1$、$\mathbf v_2=\mathbf e_2$ 時，得到的正好就是按欄拆的答案。
+!!! example "中山乙組 115 Q3（15%）"
+    <div class="en-q" markdown="1">
+
+    B\. Linear algebra
+
+    3\. (15%) Find matrices $\mathbf B$ and $\mathbf C$ of rank 1 to satisfy $\mathbf M=\mathbf B+\mathbf C$ where
+
+    $$\mathbf M=\begin{bmatrix}1&-1\\1&1\end{bmatrix}$$
+
+    </div>
+
+    **這題在問什麼**　把 $\mathbf M$ 拆成兩個 rank 1 矩陣的和。答案不唯一，給一組，並說明兩個都是 rank 1。
+
+    **怎麼解**　rank 1 矩陣就是「只有一個方向」的矩陣：每一欄都是同一個向量的倍數（$\mathbf u\mathbf v^T$ 的樣子）。最快的做法是**按欄拆開**：每個矩陣只留 $\mathbf M$ 的一欄，其他欄補 0。
+
+    **詳解**
+
+    $$\mathbf B=\begin{bmatrix}1&0\\1&0\end{bmatrix},\qquad\mathbf C=\begin{bmatrix}0&-1\\0&1\end{bmatrix}$$
+
+    $\mathbf B$、$\mathbf C$ 都不是零矩陣，而且只有一欄非零，rank 都是 1；$\mathbf B+\mathbf C=\mathbf M$ ✓。按列拆也可以：$\begin{bmatrix}1&-1\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\1&1\end{bmatrix}$。
+
+    **用 SVD 的看法**：$\mathbf M^T\mathbf M=2I$，$\sigma_1=\sigma_2=\sqrt2$，
+
+    $$\mathbf M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T$$
+
+    兩項各是 rank 1。$\mathbf M^T\mathbf M=2I$ 時，任何一對單位正交的 $\mathbf v_1,\mathbf v_2$ 都可以；取 $\mathbf v_1={(1,0)}$、$\mathbf v_2={(0,1)}$，得 $\mathbf u_1=\frac1{\sqrt2}{(1,1)}$、$\mathbf u_2=\frac1{\sqrt2}{(-1,1)}$，兩項正好就是上面按欄拆的 $\mathbf B$、$\mathbf C$。
+
+    答案卷可以寫：$\mathbf B=\begin{bmatrix}1&0\\1&0\end{bmatrix}$ and $\mathbf C=\begin{bmatrix}0&-1\\0&1\end{bmatrix}$. Each has exactly one nonzero column, so $\operatorname{rank}\mathbf B=\operatorname{rank}\mathbf C=1$, and $\mathbf B+\mathbf C=\mathbf M$.
+
+    **驗算**　$\det\mathbf B=0$、$\det\mathbf C=0$，不是滿秩；又都不是零矩陣，所以 rank 正好是 1 ✓。
 
 #### 換你試試
 
 **T-1.** 求 $A=\begin{bmatrix}1&0\\1&1\\0&1\end{bmatrix}$ 的奇異值和 reduced SVD。
 
 ??? quiz "看答案"
-    $A^TA=\begin{bmatrix}2&1\\1&2\end{bmatrix}$，特徵值 3、1，$\sigma_1=\sqrt3$、$\sigma_2=1$。$\mathbf v_1=\frac1{\sqrt2}(1,1)$、$\mathbf v_2=\frac1{\sqrt2}(1,-1)$。
+    $A^TA=\begin{bmatrix}2&1\\1&2\end{bmatrix}$，特徵值 3、1（7.0 的例子），$\sigma_1=\sqrt3$、$\sigma_2=1$。$\mathbf v_1=\frac1{\sqrt2}{(1,1)}$、$\mathbf v_2=\frac1{\sqrt2}{(1,-1)}$。
 
-    $\mathbf u_1=\frac{A\mathbf v_1}{\sqrt3}=\frac1{\sqrt6}(1,2,1)$，$\mathbf u_2=\frac{A\mathbf v_2}{1}=\frac1{\sqrt2}(1,0,-1)$。
+    $\mathbf u_1=\frac{A\mathbf v_1}{\sqrt3}=\frac1{\sqrt6}{(1,2,1)}$，$\mathbf u_2=\frac{A\mathbf v_2}{1}=\frac1{\sqrt2}{(1,0,-1)}$。
 
-    $A=\sqrt3\,\mathbf u_1\mathbf v_1^T+1\cdot\mathbf u_2\mathbf v_2^T$。驗算 $\mathbf u_1\cdot\mathbf u_2=\frac{1+0-1}{\sqrt{12}}=0$ ✓。
+    reduced SVD：$A=\sqrt3\,\mathbf u_1\mathbf v_1^T+1\cdot\mathbf u_2\mathbf v_2^T$，也就是 $U_r=[\mathbf u_1\ \mathbf u_2]$（$3\times2$）、$\Sigma_r=\operatorname{diag}{(\sqrt3,1)}$、$V_r=[\mathbf v_1\ \mathbf v_2]$。
+
+    **驗算**：$\|\mathbf u_1\|=\sqrt{\frac{1+4+1}6}=1$ ✓，$\mathbf u_1\cdot\mathbf u_2=\frac{1+0-1}{\sqrt{12}}=0$ ✓。
 
 **T-2.** $3\times5$ 矩陣的 SVD 裡，$U$、$\Sigma$、$V$ 各是多大？最多有幾個非零奇異值？
 
 ??? quiz "看答案"
-    $U$ 是 $3\times3$、$\Sigma$ 是 $3\times5$、$V$ 是 $5\times5$。非零奇異值個數 ＝ rank $\le3$。
+    $U$ 是 $3\times3$、$\Sigma$ 是 $3\times5$（和 $A$ 一樣大）、$V$ 是 $5\times5$。非零奇異值的個數 ＝ rank $\le3$。
 
 ### 7.4 說明題的答題範本（中正 110 Q5、112 Q2） {#u7-4}
 
-中正會出「簡要說明某某分解，並寫出成立條件」，題目是英文，用英文作答最保險。下面三段背熟，考試時照抄改寫。
+中正會出「簡要說明某某分解，並寫出成立條件」。題目是英文，用英文作答最保險。下面的範本背熟，考試時照抄改寫。
 
-!!! example "中正 110 Q5（10 分）：Briefly explain QR decomposition and singular value decomposition, and the constraints for each."
-    **QR decomposition.** If $A$ is an $m\times n$ matrix whose columns are linearly independent, then $A=QR$, where $Q$ is $m\times n$ with orthonormal columns and $R$ is an $n\times n$ invertible upper triangular matrix (with positive diagonal entries). $Q$ comes from applying the Gram–Schmidt process to the columns of $A$, and $r_{ij}=\mathbf q_i\cdot\mathbf a_j$. *Constraint: the columns of $A$ must be linearly independent.* Use: the least squares solution satisfies $R\hat{\mathbf x}=Q^T\mathbf b$.
+**怎麼寫說明題**：每一種分解都寫這四件事，閱卷的人就找得到得分點。
 
-    **Singular value decomposition.** Every $m\times n$ matrix $A$ can be written as $A=U\Sigma V^T$, where $U$ ($m\times m$) and $V$ ($n\times n$) are orthogonal and $\Sigma$ ($m\times n$) is diagonal with $\sigma_1\ge\sigma_2\ge\cdots\ge0$. The singular values are the square roots of the eigenvalues of $A^TA$; the columns of $V$ are orthonormal eigenvectors of $A^TA$, and $\mathbf u_i=A\mathbf v_i/\sigma_i$. *Constraint: none; it exists for every matrix.* The number of nonzero singular values equals $\operatorname{rank}A$, and keeping the largest $k$ terms gives the best rank-$k$ approximation.
+1. **對象和條件**：什麼矩陣才有（constraint）。
+2. **形式**：$A=\cdots$，每個矩陣是什麼形狀、有什麼性質。
+3. **怎麼算**：一兩句。
+4. **用途或重要性質**：一兩句。
 
-!!! example "中正 112 Q2(a)（5 分）：Briefly explain spectral decomposition (matrix property, eigenvalues, diagonalization) and give its definition."
-    **Spectral decomposition.** *Property required: $A$ is a real symmetric matrix ($A=A^T$).* Then all eigenvalues of $A$ are real, eigenvectors from different eigenvalues are orthogonal, and $A$ is orthogonally diagonalizable: $A=QDQ^T$, where $Q$ is orthogonal and $D$ holds the eigenvalues. Writing it out gives the spectral decomposition
+!!! example "中正 110 Q5（10 分）"
+    <div class="en-q" markdown="1">
 
-    $$A=\lambda_1\mathbf q_1\mathbf q_1^T+\lambda_2\mathbf q_2\mathbf q_2^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T,$$
+    5\.(10 points) Briefly explain each of the following matrix factorization methods. You also need to specify the existing constraints for each matrix factorization.
+
+    (a) (5 points) QR decomposition
+
+    (b) (5 points) Singular value decomposition
+
+    </div>
+
+    **這題在問什麼**　簡要說明 QR 分解和 SVD，並寫出各自的成立條件（constraints：什麼樣的矩陣才能這樣分解）。
+
+    **中文重點**　QR：欄獨立才有，$Q$ 來自 Gram–Schmidt（[6.3](#u6-3)），$R$ 是上三角。SVD：每個矩陣都有，奇異值是 $A^TA$ 特徵值的平方根。
+
+    **答案卷可以寫**
+
+    **(a) QR decomposition.** If $A$ is an $m\times n$ matrix whose columns are linearly independent, then $A=QR$, where $Q$ is $m\times n$ with orthonormal columns and $R$ is an $n\times n$ invertible upper triangular matrix (with positive diagonal entries). $Q$ comes from applying the Gram–Schmidt process to the columns of $A$, and $r_{ij}=\mathbf q_i\cdot\mathbf a_j$. *Constraint: the columns of $A$ must be linearly independent.* Use: the least squares solution satisfies $R\hat{\mathbf x}=Q^T\mathbf b$.
+
+    **(b) Singular value decomposition.** Every $m\times n$ matrix $A$ can be written as $A=U\Sigma V^T$, where $U$ ($m\times m$) and $V$ ($n\times n$) are orthogonal and $\Sigma$ ($m\times n$) is diagonal with $\sigma_1\ge\sigma_2\ge\cdots\ge0$. The singular values are the square roots of the eigenvalues of $A^TA$; the columns of $V$ are orthonormal eigenvectors of $A^TA$, and $\mathbf u_i=A\mathbf v_i/\sigma_i$. *Constraint: none; it exists for every matrix.* The number of nonzero singular values equals $\operatorname{rank}A$, and keeping the largest $k$ terms gives the best rank-$k$ approximation.
+
+!!! example "中正 112 Q2（10 分）"
+    <div class="en-q" markdown="1">
+
+    2\. (10 points)
+
+    (a) (5 points) Briefly explain spectral decomposition about matrix property, eigenvalues and diagonalization. Then give the definition of spectral decomposition.
+
+    (b) (5 points) Briefly explain singular value decomposition about matrix property, singular values, diagonalization and orthonormal matrices. Then give the definition of singular value decomposition.
+
+    </div>
+
+    **這題在問什麼**　(a) 從「矩陣要有什麼性質、特徵值、對角化」三方面說明譜分解，再寫出定義。(b) 從「矩陣性質、奇異值、對角化、單位正交矩陣」四方面說明 SVD，再寫出定義。題目列出的關鍵字就是得分點，每一個都要寫到。
+
+    **中文重點**　譜分解：對稱矩陣才有，特徵值是實數、特徵向量可以選成互相垂直，$A=QDQ^T$ 展開成投影的和。SVD：每個矩陣都有，被對角化的是 $A^TA$。
+
+    **答案卷可以寫**
+
+    **(a) Spectral decomposition.** *Matrix property:* $A$ is a real symmetric matrix ($A=A^T$). *Eigenvalues:* all eigenvalues of $A$ are real, and eigenvectors from different eigenvalues are orthogonal. *Diagonalization:* $A$ is orthogonally diagonalizable, $A=QDQ^T$, where $Q$ is orthogonal and $D$ holds the eigenvalues. *Definition:* writing it out gives the spectral decomposition
+
+    $$A=\lambda_1\mathbf q_1\mathbf q_1^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T,$$
 
     where each $\mathbf q_i\mathbf q_i^T$ is the projection onto the eigenvector $\mathbf q_i$.
 
-    （112 Q2(b) 問 SVD，用上面 110 Q5 的第二段。）
+    **(b) Singular value decomposition.** *Matrix property:* any $m\times n$ matrix, not necessarily square or symmetric. *Singular values:* $\sigma_i=\sqrt{\lambda_i(A^TA)}$, $\sigma_1\ge\sigma_2\ge\cdots\ge0$; the number of nonzero ones is $\operatorname{rank}A$. *Diagonalization:* $A^TA=V(\Sigma^T\Sigma)V^T$ is an orthogonal diagonalization of the symmetric matrix $A^TA$. *Orthonormal matrices:* $U$ and $V$ have orthonormal columns. *Definition:* $A=U\Sigma V^T=\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T$, where $\mathbf u_i=A\mathbf v_i/\sigma_i$.
 
 | 分解 | 對象 | 條件 | 形式 |
 |---|---|---|---|
@@ -4918,7 +5275,7 @@ $$A=U\Sigma V^T$$
 4. $\|Q\mathbf x\|=\|\mathbf x\|$
 
 ??? quiz "看解析"
-    **B**。旋轉 90° 的矩陣是正交矩陣但不對稱。中山 108 Q3(D) 考過。
+    **B**。旋轉 90° 的矩陣 $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ 是正交矩陣，但轉置是 $\begin{bmatrix}0&1\\-1&0\end{bmatrix}$，不對稱。中山 108 Q3(D) 考過。(A)(C)(D) 在 7.0 都證明過。
 
 </div>
 
