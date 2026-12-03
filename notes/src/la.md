@@ -2158,209 +2158,710 @@ $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 是基底，$\mathbf v=c_1\mathbf b_1+\cdo
 ## 單元 4：線性轉換 {#u4}
 
 !!! key "一句話重點"
-    線性轉換就是「乘上一個矩陣」。要找這個矩陣，就看**基底向量被送到哪裡**，把結果排成欄。
+    線性轉換就是「乘上一個矩陣」。要找這個矩陣，看**基底向量被送到哪裡**，把結果排成欄。題目給的如果是別的向量被送到哪裡，就把向量拆成那些向量的組合，或直接用公式 ${A=[\,T(\mathbf v_1)\ T(\mathbf v_2)\,][\,\mathbf v_1\ \mathbf v_2\,]^{-1}}$。
+
+#### 考卷上的英文
+
+| 英文 | 意思 | 考卷上的句子 |
+|---|---|---|
+| linear transformation | 線性轉換 | Let $T:\mathbb R^2\to\mathbb R^2$ be the linear transformation given by ${T(\vec x)=A\vec x}$.（中山 111） |
+| standard matrix | 標準矩陣：${T(\mathbf x)=A\mathbf x}$ 的那個 $A$ | Find the standard matrix $A$ for the linear transformation …（中正 114） |
+| linear operator | 線性算子：送回同一個空間的線性轉換 | let $T:\mathbb R^2\to\mathbb R^2$ be the linear operator for which …（中正 112） |
+| map … onto … | 把…送到…（這裡的 onto 只是「到」，不是「映成」） | the linear transformation that maps ${(x_1, x_2)}$ onto …（中山 102） |
+| describe … geometrically | 用幾何說明：旋轉幾度、對哪條線鏡射、投影到哪裡 | Describe $T$ geometrically.（中山 111） |
+| reflect … about the $x$-axis | 對 $x$ 軸鏡射 | reflects points about the x-axis and then about the y-axis（中山 109） |
+| rotate … counterclockwise | 逆時針旋轉（clockwise 是順時針） | rotates points about the origin by 180 degrees counterclockwise（中山 109） |
+| Null($T$)、kernel | 核：被送到 $\mathbf 0$ 的所有向量 | then Null($T$) = span{…}（中山 109） |
+| image（of $P$ under $T$） | 像：$P$ 被 $T$ 送過去以後的樣子 | the images of $P$ and $Q$ under $T$ are overlapped（中正 115） |
+| invertible | 可逆 | an invertible matrix transformation（中正 115） |
+| the matrix of $T$ with respect to the basis $B$ | $T$ 在基底 $B$ 下的矩陣 $[T]_B$ | Write down $[T]_B$, the matrix of $T$ with respect to the basis $B$.（中正 110） |
+| interchange | 互換 | the linear transformation that interchanges $v_1$ and $v_3$（中正 110） |
+| conjecture／prove or disprove | 猜測／證明或推翻 | Conjecture the form of a simple expression for $A^k$ …（中山 105） |
 
 ### 4.0 觀念課：轉換、矩陣、基底的去向 {#u4-0}
 
-#### 什麼是線性轉換
+#### 轉換：輸入一個向量，輸出一個向量
 
-$T:\mathbb R^n\to\mathbb R^m$ 是線性的，意思是它滿足兩個條件：
+$T:\mathbb R^n\to\mathbb R^m$ 讀作「$T$ 從 $\mathbb R^n$ 送到 $\mathbb R^m$」：輸入一個 $n$ 維向量，輸出一個 $m$ 維向量，就像函數 $f(x)$ 輸入一個數、輸出一個數。輸出的向量叫做**像**（image）。
 
-$$T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v),\qquad T(c\mathbf u)=cT(\mathbf u)$$
+例如 $T{(x_1,x_2)}={(x_1+x_2,\ 2x_2)}$ 是 $\mathbb R^2\to\mathbb R^2$，$T{(3,1)}={(4,2)}$：點 ${(3,1)}$ 被搬到 ${(4,2)}$。
 
-直接的後果：**$T(\mathbf 0)=\mathbf 0$**。所以「平移」$T(x,y)=(x+1,y)$ 不是線性的；有平方、乘積的也不是，例如 $T(x,y)=(xy,y)$。
+3Blue1Brown 第 3 集建議這樣想：不要只看一個點，想像**整個平面的每個點同時被搬家**。平面上畫滿格子線，看格子被搬成什麼樣子。
+
+#### 什麼叫「線性」
+
+用看的（3Blue1Brown 的說法）：搬完以後
+
+1. **原點不動**；
+2. **格子線還是直線，而且互相平行、間隔相等**。格子可以被拉長、壓扁、轉動、翻面，但不能彎曲。
+
+<figure class="fig">
+<svg viewBox="0 0 360 150" style="max-width:440px" role="img" aria-label="左：原本的方格。中：線性轉換以後，格線還是直線、互相平行、間隔相等，原點不動。右：平移以後，原點被搬走了，所以平移不是線性轉換。">
+<path class="ax" d="M4,66 H116 M60,118 V14"/>
+<path class="grid" d="M28,98 L28,34 M28,98 L92,98 M44,98 L44,34 M28,82 L92,82 M60,98 L60,34 M28,66 L92,66 M76,98 L76,34 M28,50 L92,50 M92,98 L92,34 M28,34 L92,34"/>
+<circle class="dot" cx="60" cy="66" r="3.2"/>
+<path class="ax" d="M124,66 H236 M180,118 V14"/>
+<path class="grid" d="M132,107.6 L164,43.6 M132,107.6 L196,88.4 M148,102.8 L180,38.8 M140,91.6 L204,72.4 M164,98 L196,34 M148,75.6 L212,56.4 M180,93.2 L212,29.2 M156,59.6 L220,40.4 M196,88.4 L228,24.4 M164,43.6 L228,24.4"/>
+<circle class="dot" cx="180" cy="66" r="3.2"/>
+<path class="ax" d="M244,66 H356 M300,118 V14"/>
+<path class="grid" d="M284,82 L284,18 M284,82 L348,82 M300,82 L300,18 M284,66 L348,66 M316,82 L316,18 M284,50 L348,50 M332,82 L332,18 M284,34 L348,34 M348,82 L348,18 M284,18 L348,18"/>
+<path class="arw-a" d="M300,66 L312.1,53.9"/>
+<path class="ah-a" d="M316,50 L313.5,57.4 L308.6,52.5 Z"/>
+<circle class="dot" cx="300" cy="66" r="2.4"/>
+<circle class="ta" cx="316" cy="50" r="3.6"/>
+<text x="60" y="144" text-anchor="middle">原本</text>
+<text x="180" y="144" text-anchor="middle">線性</text>
+<text x="300" y="144" text-anchor="middle" class="ta">平移：不是線性</text>
+</svg>
+<figcaption>左：原本的格子。中：線性轉換把正方形格子變成平行四邊形格子，線還是直的、平行、等距，原點（黑點）不動。右：整個平面往右上平移，格子沒有變形，但原點被搬到紅點的位置，所以平移不是線性轉換。</figcaption>
+</figure>
+
+**考試用的定義**：對所有向量 $\mathbf u$、$\mathbf v$ 和所有數字 $c$，
+
+$$T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$$
+
+$$T(c\mathbf u)=cT(\mathbf u)$$
+
+白話：「先相加再送」和「先送再相加」結果一樣；「先放大再送」和「先送再放大」結果一樣。
+
+**判斷步驟**
+
+1. 先算 $T(\mathbf 0)$。**不是 $\mathbf 0$ 就一定不是線性**：第二條取 $c=0$，${T(\mathbf 0)=T(0\mathbf u)=0\,T(\mathbf u)=\mathbf 0}$。平移 $T{(x,y)}={(x+1,\ y)}$ 就在這裡出局：${T(0,0)=(1,0)}$。
+2. 再看公式：每個輸出分量都是「輸入的常數倍相加」，例如 $2x_1-5x_2$，**沒有常數項、平方、變數相乘、$\sin$、絕對值**，就是線性的。
+3. 要說「不是線性」，舉一個反例就夠了。
+
+$T(\mathbf 0)=\mathbf 0$ 只是**必要條件**：$T{(x,y)}={(xy,\ y)}$ 把原點送到原點，但 ${T(2,2)=(4,2)}$，${2T(1,1)=(2,2)}$，兩個不一樣，所以不是線性。
 
 #### 每個線性轉換都是一個矩陣
 
-$\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2$，所以 $T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)$。只要知道**兩個基底向量去哪裡**，就知道每個向量去哪裡。這就是單元 2 的「欄的組合」：
+[2.0](#u2-0) 看過：矩陣的第 $j$ 欄，就是 $\mathbf e_j$ 被送到的位置。反過來也成立：**任何線性轉換都是「乘上一個矩陣」**。理由只有一行。任何向量都能拆成 $\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2$，用線性的兩個條件：
 
-$$T(\mathbf x)=A\mathbf x,\qquad A=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)\,\big]$$
+$$T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,\big]\begin{bmatrix}x_1\\x_2\end{bmatrix}$$
 
-$A$ 叫做 $T$ 的**標準矩陣**。
+所以只要知道**基底向量去哪裡**，就知道每個向量去哪裡。$n$ 維也一樣：
+
+$$A=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)\,\big]$$
+
+這個 $A$ 叫做 $T$ 的**標準矩陣**（standard matrix），$T(\mathbf x)=A\mathbf x$。$T:\mathbb R^n\to\mathbb R^m$ 的標準矩陣是 $m\times n$：輸入幾維就有幾欄，輸出幾維每欄就有幾個數。
+
+**例**：$T{(x_1,x_2,x_3)}={(x_1+2x_3,\ x_2-x_3)}$ 是 $\mathbb R^3\to\mathbb R^2$。
+
+- $T(\mathbf e_1)=T{(1,0,0)}={(1,0)}$
+- $T(\mathbf e_2)=T{(0,1,0)}={(0,1)}$
+- $T(\mathbf e_3)=T{(0,0,1)}={(2,-1)}$
+
+排成欄：$A=\begin{bmatrix}1&0&2\\0&1&-1\end{bmatrix}$，是 $2\times3$。你會發現**公式的係數直接抄成矩陣的每一列**就是答案：第 1 列是 $x_1+0x_2+2x_3$ 的係數 $1,0,2$。
 
 #### 平面上常見的轉換
 
-看 $\mathbf e_1=(1,0)$ 和 $\mathbf e_2=(0,1)$ 被送到哪，就能寫出矩陣：
+只要看 $\mathbf e_1={(1,0)}$ 和 $\mathbf e_2={(0,1)}$ 被送到哪裡，就能寫出矩陣。下圖用一個 F 字看每種轉換在做什麼（F 左右不對稱，翻面看得出來）：
+
+<figure class="fig">
+<svg viewBox="0 0 340 320" style="max-width:400px" role="img" aria-label="灰色虛線是原本的 F，紅色是轉換以後的 F。逆時針轉 90 度：F 躺下來朝左。對 x 軸鏡射：F 上下顛倒。對 y=x 鏡射：F 躺下來朝右而且翻面。投影到 x 軸：整個 F 被壓扁成 x 軸上的一小段。">
+<path class="ax" d="M12,84 H158 M85,150 V24"/>
+<path class="dash" d="M85,84 L85,28 L118.6,28 M85,56 L107.4,56"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" d="M85,84 L29,84 L29,50.4 M57,84 L57,61.6"/>
+<text x="8" y="18">逆時針轉 90°</text>
+<path class="ax" d="M182,84 H328 M255,150 V24"/>
+<path class="dash" d="M255,84 L255,28 L288.6,28 M255,56 L277.4,56"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" d="M255,84 L255,140 L288.6,140 M255,112 L277.4,112"/>
+<text x="178" y="18">對 x 軸鏡射</text>
+<path class="ax" d="M12,244 H158 M85,310 V184"/>
+<path class="lc" style="stroke-width:1.4" d="M37.4,291.6 L149.4,179.6"/>
+<text x="43.4" y="293.6" class="tc sm">y = x</text>
+<path class="dash" d="M85,244 L85,188 L118.6,188 M85,216 L107.4,216"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" d="M85,244 L141,244 L141,210.4 M113,244 L113,221.6"/>
+<text x="8" y="178">對 y = x 鏡射</text>
+<path class="ax" d="M182,244 H328 M255,310 V184"/>
+<path class="dash" d="M255,244 L255,188 L288.6,188 M255,216 L277.4,216"/>
+<path class="dash" style="stroke-width:1" d="M288.6,188 L288.6,244 M277.4,216 L277.4,244"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" d="M255,244 L288.6,244"/>
+<text x="178" y="178">投影到 x 軸</text>
+</svg>
+<figcaption>灰色虛線是原本的 F，紅色是轉換以後的 F。投影把整個 F 壓扁成 x 軸上的一小段：直的那一劃整條被壓成一個點。</figcaption>
+</figure>
 
 | 轉換 | $\mathbf e_1\to$ | $\mathbf e_2\to$ | 矩陣 |
 |---|---|---|---|
-| 逆時針旋轉 $\theta$ | $(\cos\theta,\sin\theta)$ | ${(-\sin\theta,\cos\theta)}$ | $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$ |
-| 對 $x$ 軸鏡射 | $(1,0)$ | ${(0,-1)}$ | $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ |
-| 對 ${y=x}$ 鏡射 | $(0,1)$ | $(1,0)$ | $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ |
-| 投影到 $x$ 軸 | $(1,0)$ | $(0,0)$ | $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ |
+| 逆時針旋轉 $\theta$ | ${(\cos\theta,\sin\theta)}$ | ${(-\sin\theta,\cos\theta)}$ | $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$ |
+| 對 $x$ 軸鏡射 | ${(1,0)}$ | ${(0,-1)}$ | $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ |
+| 對 $y$ 軸鏡射 | ${(-1,0)}$ | ${(0,1)}$ | $\begin{bmatrix}-1&0\\0&1\end{bmatrix}$ |
+| 對 ${y=x}$ 鏡射 | ${(0,1)}$ | ${(1,0)}$ | $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ |
+| 投影到 $x$ 軸 | ${(1,0)}$ | ${(0,0)}$ | $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ |
 | 投影到單位向量 ${\mathbf u=(u_1,u_2)}$ 的方向 | $u_1\mathbf u$ | $u_2\mathbf u$ | $\mathbf u\mathbf u^T$ |
+
+**旋轉矩陣怎麼來的**：$\mathbf e_1$ 在單位圓上 $0^\circ$ 的位置，逆時針轉 $\theta$ 以後到 ${(\cos\theta,\sin\theta)}$。$\mathbf e_2$ 本來在 $90^\circ$，轉完在 $90^\circ+\theta$，座標是 ${(\cos(90^\circ+\theta),\ \sin(90^\circ+\theta))}$ $={(-\sin\theta,\ \cos\theta)}$。兩個排成欄就是旋轉矩陣。**順時針**轉 $\theta$ 就是逆時針轉 $-\theta$，矩陣是 $\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}$（中山 105 Q4 就是它，在 [4.2](#u4-2)）。
+
+**投影矩陣怎麼來的**：把 $\mathbf x$ 投影到單位向量 $\mathbf u$ 的方向，結果是 $(\mathbf u\cdot\mathbf x)\,\mathbf u$（[6.2](#u6-2) 會細講）。$\mathbf e_1$ 的投影是 ${(\mathbf u\cdot\mathbf e_1)\mathbf u=u_1\mathbf u}$，$\mathbf e_2$ 的是 $u_2\mathbf u$，排成欄就是 $\mathbf u\mathbf u^T$。
 
 #### 連續做兩個轉換 ＝ 矩陣相乘（右邊先做）
 
-「先做 $S$ 再做 $T$」是 $T(S(\mathbf x))=[T][S]\mathbf x$。**先做的寫在右邊**，跟函數合成 $f(g(x))$ 一樣。
+「先做 $S$，再做 $T$」是 ${T(S(\mathbf x))=[T]\,[S]\,\mathbf x}$。**先做的寫在右邊**，跟函數合成 $f(g(x))$ 先算 $g$ 一樣（3Blue1Brown 第 4 集）。順序通常不能換：[2.0](#u2-0) 的兩個推移是一個例子，[4.1](#u4-1) 的 T-2 會看到「先鏡射再轉」和「先轉再鏡射」也不一樣。
 
 #### kernel 和 range
 
-- **kernel**（核）：被送到 $\mathbf 0$ 的向量，就是 $A$ 的 null space。
-- **range**（值域）：所有 $T(\mathbf x)$，就是 $A$ 的 column space。
-- **一對一** ⟺ kernel $=\{\mathbf 0\}$；**映成** ⟺ range 是整個 $\mathbb R^m$。
-- $\dim\ker T+\dim\operatorname{range}T=n$（就是單元 3 的 rank–nullity）。
+- **kernel**（核，也寫成 $\ker T$ 或 $\operatorname{Null}(T)$）：所有被送到 $\mathbf 0$ 的向量。就是 $A\mathbf x=\mathbf 0$ 的解，也就是 $A$ 的 null space。
+- **range**（值域）：所有送得到的 $T(\mathbf x)$。$A\mathbf x$ 是 $A$ 各欄的組合，所以 range 就是 $A$ 的 column space。
+- **一對一**（one-to-one）：不同的向量一定送到不同的地方 ⟺ kernel 只有 $\mathbf 0$。
+- **映成**（onto）：range 是整個 $\mathbb R^m$，每個向量都送得到。
+- ${\dim\ker T+\dim\operatorname{range}T=n}$（輸入的維度），就是 [3.4](#u3-4) 的 rank–nullity。
+
+[4.3](#u4-3) 有圖和考古題。
 
 !!! read "還不懂？看別人怎麼講"
-    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 3 集「矩陣就是線性轉換」（本單元最重要的一集）、第 4 集「矩陣乘法是合成」、第 13 集「換基底」。
+    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 3 集「矩陣就是線性轉換」（本單元最重要的一集，上面的格子圖就是它的看法）、第 4 集「矩陣乘法是合成」、第 13 集「換基底」（4.4 用得到）。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
+    - **互動教科書（英文）**：〈Interactive Linear Algebra〉的 [Linear Transformations](https://textbooks.math.gatech.edu/ila/linear-transformations.html) 一節，有很多「轉換前、轉換後」的互動圖，也有 one-to-one、onto 的例子（[LibreTexts 版](https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/03%3A_Linear_Transformations_and_Matrix_Algebra/3.03%3A_Linear_Transformations)）。
+    - **MIT 公開課（英文）**：Strang〈18.06〉[第 30 講 Linear Transformations and Their Matrices](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-30-linear-transformations-and-their-matrices/) 用投影當例子，講「不用座標也能描述轉換」；[第 31 講 Change of Basis](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/) 講換基底。
     - **中文筆記（資工所考生整理）**：[線性映射](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter04/01.html)、[矩陣表示法與換底公式](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter04/03.html)、[核空間與像集](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter04/04.html)。
 
 #### 換你試試（答案就在下面，先遮住）
 
-**T-1.** 哪些是線性轉換？(a) $T(x,y)=(2x-y,\ 3y)$；(b) $T(x,y)=(x,\ y+2)$；(c) $T(x,y)=(x^2,\ y)$；(d) $T(x,y,z)=x+y+z$。
+**T-1.** 哪些是線性轉換？(a) $T{(x,y)}={(2x-y,\ 3y)}$；(b) $T{(x,y)}={(x,\ y+2)}$；(c) $T{(x,y)}={(x^2,\ y)}$；(d) $T{(x,y,z)}=x+y+z$。
 
 ??? quiz "看答案"
-    (a) 是，矩陣 $\begin{bmatrix}2&-1\\0&3\end{bmatrix}$。(b) 不是，$T(0,0)=(0,2)\ne\mathbf 0$。(c) 不是，$T(2,0)=(4,0)\ne2T(1,0)=(2,0)$。(d) 是，矩陣 $[1\ 1\ 1]$（$1\times3$）。
+    (a) 是：每個分量都是常數倍相加，矩陣 $\begin{bmatrix}2&-1\\0&3\end{bmatrix}$。
 
-**T-2.** 寫出「逆時針轉 90°」的矩陣，並算出 $(3,1)$ 轉完的位置。
+    (b) 不是：$T{(0,0)}={(0,2)}\ne\mathbf 0$。
+
+    (c) 不是：$T{(0,0)}=\mathbf 0$ 過了第一關，但有平方。反例 ${T(2,0)=(4,0)}$，${2T(1,0)=(2,0)}$，不相等。
+
+    (d) 是：$\mathbb R^3\to\mathbb R$，矩陣是 $1\times3$ 的 $[1\ 1\ 1]$。
+
+**T-2.** 寫出「逆時針轉 90°」的矩陣，並算出 ${(3,1)}$ 轉完的位置。
 
 ??? quiz "看答案"
-    $\theta=90^\circ$：$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$。$(3,1)\to(-1,3)$。畫圖檢查：$(3,1)$ 在第一象限偏 $x$ 軸，轉 90° 後在第二象限偏 $y$ 軸 ✓。
+    $\theta=90^\circ$：$\begin{bmatrix}\cos90^\circ&-\sin90^\circ\\\sin90^\circ&\cos90^\circ\end{bmatrix}=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$。
+
+    ${(3,1)}\to\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}3\\1\end{bmatrix}=\begin{bmatrix}-1\\3\end{bmatrix}$。畫圖檢查：${(3,1)}$ 在第一象限、靠近 $x$ 軸，轉 90° 後應該在第二象限、靠近 $y$ 軸，${(-1,3)}$ 正是如此 ✓。
 
 ### 4.1 找標準矩陣 {#u4-1}
 
-**兩種題型**
+題目會用兩種方式告訴你 $T$：
 
-1. **給公式** $T(x_1,x_2)=(\dots)$：把係數抄成矩陣的列，或代 $\mathbf e_1$、$\mathbf e_2$ 排成欄。
-2. **給「非標準向量」的像** $T(\mathbf v_1)$、$T(\mathbf v_2)$：$A[\mathbf v_1\ \mathbf v_2]=[T(\mathbf v_1)\ T(\mathbf v_2)]$，所以
+**題型 1：給公式** $T{(x_1,x_2)}=(\dots)$。把每個輸出分量的係數抄成矩陣的一列；或代 $\mathbf e_1$、$\mathbf e_2$，把結果排成欄。兩種做法答案一樣。
+
+**題型 2：給「別的向量」被送到哪裡**，例如只告訴你 $T(\mathbf v_1)$、$T(\mathbf v_2)$。有兩種做法：
+
+- **做法一：拆向量。** 把要算的向量（例如 $\mathbf e_1$）寫成 $c_1\mathbf v_1+c_2\mathbf v_2$，再用線性：${T(\mathbf e_1)=c_1T(\mathbf v_1)+c_2T(\mathbf v_2)}$。
+- **做法二：一條公式。** $A\mathbf v_1=T(\mathbf v_1)$、$A\mathbf v_2=T(\mathbf v_2)$ 兩條並排寫成一條，
+
+$$A\big[\,\mathbf v_1\ \ \mathbf v_2\,\big]=\big[\,T(\mathbf v_1)\ \ T(\mathbf v_2)\,\big]$$
+
+兩邊**右乘**反矩陣（$\mathbf v$ 排成的矩陣本來就在 $A$ 的右邊）：
 
 $$A=\big[\,T(\mathbf v_1)\ \ T(\mathbf v_2)\,\big]\,\big[\,\mathbf v_1\ \ \mathbf v_2\,\big]^{-1}$$
 
-!!! example "中山乙組 102 Q3(d)（5%）：求把 $(x_1,x_2)$ 送到 $(2x_1-5x_2,\ 3x_1+4x_2)$ 的矩陣"
-    係數直接抄：$A=\begin{bmatrix}2&-5\\3&4\end{bmatrix}$。檢查：$A\mathbf e_1=(2,3)$ 就是 $x_1=1$、$x_2=0$ 代進公式的結果 ✓。
+$\mathbf v_1$、$\mathbf v_2$ 必須線性獨立，反矩陣才存在；不獨立的話，資訊不夠決定 $T$。
 
-!!! example "中正 114 Q1（10%）：$T(1,1)=(1,-2)$、$T(2,3)=(-2,5)$，求標準矩陣"
-    $$A=\begin{bmatrix}1&-2\\-2&5\end{bmatrix}\begin{bmatrix}1&2\\1&3\end{bmatrix}^{-1}=\begin{bmatrix}1&-2\\-2&5\end{bmatrix}\begin{bmatrix}3&-2\\-1&1\end{bmatrix}=\begin{bmatrix}5&-4\\-11&9\end{bmatrix}$$
+!!! example "中山乙組 102 Q3(d)（5%）"
+    <div class="en-q" markdown="1">
 
-    （$\begin{bmatrix}1&2\\1&3\end{bmatrix}$ 的行列式是 1，反矩陣用 2×2 公式。）
+    3\. (25%) Matrices and Linear Systems
 
-    **驗算**：$A(1,1)=(5-4,\ -11+9)=(1,-2)$ ✓，$A(2,3)=(10-12,\ -22+27)=(-2,5)$ ✓。
+    <div class="dim" markdown="1">
 
-!!! example "中正 112 Q4（10 分）：$S=\{\mathbf v_1,\mathbf v_2\}$，$\mathbf v_1=(1,1)$、$\mathbf v_2=(1,0)$，$T(\mathbf v_1)=(1,-2)$、$T(\mathbf v_1)=(-4,1)$。(a) 求 $T(5,-3)$；(b) 求 $T(x_1,x_2)$"
-    **題目印錯了**：兩個都寫 $T(\mathbf v_1)$。同一個向量不可能有兩個像，所以第二個應該是 $T(\mathbf v_2)=(-4,1)$。**考試遇到這種情況，在答案卷上寫出你的假設**（例如「題目第二個 $T(\mathbf v_1)$ 應為 $T(\mathbf v_2)$，以下依此作答」），再照假設算。
+    (a) (5%) Given $\mathbf A^{-1}=\begin{bmatrix}1&2&-1\\3&4&2\\0&1&-2\end{bmatrix}$, $\mathbf B^{-1}=\begin{bmatrix}0&1&1\\1&0&1\\-2&3&2\end{bmatrix}$, find $(\mathbf{AB})^{-1}$
 
-    **(a) 不用求矩陣的做法**：把 $(5,-3)$ 用 $\mathbf v_1,\mathbf v_2$ 表示：${c_1(1,1)+c_2(1,0)=(5,-3)}$，$c_1=-3$、$c_2=8$。
+    (b) (10%) Solve the following linear system by using Gauss-Jordon elimination:
 
-    $$T(5,-3)=-3T(\mathbf v_1)+8T(\mathbf v_2)=-3(1,-2)+8(-4,1)=(-35,\ 14)$$
+    $$\begin{cases}x_1-x_2+x_3=4\\3x_1+2x_2+x_3=2\\4x_1+2x_2+2x_3=8\end{cases}$$
 
-    **(b)**：$A=\begin{bmatrix}1&-4\\-2&1\end{bmatrix}\begin{bmatrix}1&1\\1&0\end{bmatrix}^{-1}=\begin{bmatrix}1&-4\\-2&1\end{bmatrix}\begin{bmatrix}0&1\\1&-1\end{bmatrix}=\begin{bmatrix}-4&5\\1&-3\end{bmatrix}$
+    Please show step-by-step operations; otherwise, no points will be given.
 
-    $$T\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}-4x_1+5x_2\\x_1-3x_2\end{bmatrix}$$
+    (c) (5%) Find Rank(**A**), $\mathbf A=\begin{bmatrix}3&1&4&0\\1&0&1&-2\\2&1&3&2\end{bmatrix}$
 
-    驗算：$T(5,-3)=(-20-15,\ 5+9)=(-35,14)$，和 (a) 一樣 ✓。
+    </div>
 
-!!! example "中山乙組 109 #22（2%，是非）：先對 $x$ 軸鏡射、再對 $y$ 軸鏡射，等於繞原點逆時針轉 180°"
-    **對**。$\begin{bmatrix}-1&0\\0&1\end{bmatrix}\begin{bmatrix}1&0\\0&-1\end{bmatrix}=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$，而轉 180° 的矩陣是 $\begin{bmatrix}\cos180^\circ&-\sin180^\circ\\\sin180^\circ&\cos180^\circ\end{bmatrix}=-I$，一樣。
+    (d) (5%) Find matrix **A** representing the linear transformation that maps ${(x_1, x_2)}$ onto ${(2x_1-5x_2,\ 3x_1+4x_2)}$
+
+    </div>
+
+    **這題在問什麼**　(d) 和前三小題無關（淡色的 (a) 在 [2.2](#u2-2)，(b)(c) 在 [1.1](#u1-1)）。要找一個矩陣 $\mathbf A$，讓
+
+    $$\mathbf A\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}2x_1-5x_2\\3x_1+4x_2\end{bmatrix}$$
+
+    maps … onto … 在這裡只是「把…送到…」。
+
+    **怎麼解**　題型 1：係數抄成列，或代 $\mathbf e_1$、$\mathbf e_2$ 排成欄。
+
+    **詳解**　$T(\mathbf e_1)=T{(1,0)}={(2,3)}$，$T(\mathbf e_2)=T{(0,1)}={(-5,4)}$，排成欄：
+
+    $$\mathbf A=\begin{bmatrix}2&-5\\3&4\end{bmatrix}$$
+
+    **驗算**　隨便代一個向量，例如 ${(1,1)}$：公式給 ${(2-5,\ 3+4)=(-3,7)}$；矩陣給 $\begin{bmatrix}2&-5\\3&4\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}-3\\7\end{bmatrix}$ ✓。
+
+!!! example "中正 114 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. (10%) Find the standard matrix $A$ for the linear transformation $T:\mathbb R^2\to\mathbb R^2$ for which $T\left(\begin{bmatrix}1\\1\end{bmatrix}\right)=\begin{bmatrix}1\\-2\end{bmatrix}$ and $T\left(\begin{bmatrix}2\\3\end{bmatrix}\right)=\begin{bmatrix}-2\\5\end{bmatrix}$.
+
+    </div>
+
+    **這題在問什麼**　沒有給 $T$ 的公式，只告訴你兩個向量 $\mathbf v_1={(1,1)}$、$\mathbf v_2={(2,3)}$ 被送到哪裡。要找標準矩陣 $A$，也就是滿足 $T(\mathbf x)=A\mathbf x$ 的矩陣。
+
+    **怎麼解**　題型 2。兩種做法都寫出來，考試選一種就好。
+
+    **詳解（做法一：拆向量）**　把 $\mathbf e_1$ 寫成 $c_1{(1,1)}+c_2{(2,3)}$：
+
+    $$\begin{cases}c_1+2c_2=1\\c_1+3c_2=0\end{cases}\Rightarrow c_2=-1,\ c_1=3$$
+
+    所以 $\mathbf e_1=3\mathbf v_1-\mathbf v_2$，${T(\mathbf e_1)=3(1,-2)-(-2,5)=(5,-11)}$。同樣解出 $\mathbf e_2=-2\mathbf v_1+\mathbf v_2$，${T(\mathbf e_2)=-2(1,-2)+(-2,5)=(-4,9)}$。排成欄：
+
+    $$A=\begin{bmatrix}5&-4\\-11&9\end{bmatrix}$$
+
+    **詳解（做法二：公式）**　$\begin{bmatrix}1&2\\1&3\end{bmatrix}$ 的行列式是 $3-2=1$，用 2×2 反矩陣的口訣（[2.0](#u2-0)：主對角線交換、副對角線變號、除以行列式）：
+
+    $$A=\begin{bmatrix}1&-2\\-2&5\end{bmatrix}\begin{bmatrix}1&2\\1&3\end{bmatrix}^{-1}$$
+
+    $$=\begin{bmatrix}1&-2\\-2&5\end{bmatrix}\begin{bmatrix}3&-2\\-1&1\end{bmatrix}=\begin{bmatrix}5&-4\\-11&9\end{bmatrix}$$
+
+    **驗算**　$A{(1,1)}={(5-4,\ -11+9)}={(1,-2)}$ ✓；$A{(2,3)}={(10-12,\ -22+27)}={(-2,5)}$ ✓。
+
+!!! example "中正 112 Q4（10 分）"
+    <div class="en-q" markdown="1">
+
+    4\. (10 points) Consider the basis $S=\{\mathbf v_1,\mathbf v_2\}$ for $\mathbb R^2$, where $\mathbf v_1={(1,1)}^T$ and $\mathbf v_2={(1,0)}^T$, and let $T:\mathbb R^2\to\mathbb R^2$ be the linear operator for which : $T(\mathbf v_1)={(1,-2)}^T$ and $T(\mathbf v_1)={(-4,1)}^T$.
+
+    (a) (4 points) Compute $T{(5,-3)}$.
+
+    (b) (6 points) Find a formula for $T{(x_1, x_2)}$.
+
+    </div>
+
+    **這題在問什麼**　和上一題同一型：只知道 $\mathbf v_1={(1,1)}$、$\mathbf v_2={(1,0)}$ 被送到哪裡。(a) 算 ${(5,-3)}$ 被送到哪裡；(b) 寫出 $T$ 的一般公式，等於是找標準矩陣。linear operator 是「從 $\mathbb R^2$ 送回 $\mathbb R^2$」的線性轉換。
+
+    **題目印錯了**：兩個都寫 $T(\mathbf v_1)$。同一個向量不可能被送到兩個地方，第二個應該是 $T(\mathbf v_2)={(-4,1)}$。**考試遇到這種情況，在答案卷上寫出你的假設**，例如「Assume the second condition is $T(\mathbf v_2)={(-4,1)}^T$.」，再照假設算。
+
+    **怎麼解**　(a) 用做法一：把 ${(5,-3)}$ 拆成 $\mathbf v_1$、$\mathbf v_2$ 的組合，不必先求矩陣。(b) 把一般的 ${(x_1,x_2)}$ 也照樣拆。
+
+    **詳解 (a)**　解 ${c_1(1,1)+c_2(1,0)=(5,-3)}$：看第二個分量，$c_1=-3$；第一個分量 $c_1+c_2=5$，$c_2=8$。
+
+    $$T(5,-3)=-3\,T(\mathbf v_1)+8\,T(\mathbf v_2)$$
+
+    $$=-3(1,-2)+8(-4,1)=(-35,\ 14)$$
+
+    **詳解 (b)**　一樣拆：${c_1(1,1)+c_2(1,0)=(x_1,x_2)}$，得 $c_1=x_2$、$c_2=x_1-x_2$。
+
+    $$T(x_1,x_2)=x_2(1,-2)+(x_1-x_2)(-4,1)$$
+
+    $$=(-4x_1+5x_2,\ x_1-3x_2)$$
+
+    寫成矩陣是 $T(\mathbf x)=\begin{bmatrix}-4&5\\1&-3\end{bmatrix}\mathbf x$。用做法二的公式也會得到同一個矩陣：
+
+    $$\begin{bmatrix}1&-4\\-2&1\end{bmatrix}\begin{bmatrix}1&1\\1&0\end{bmatrix}^{-1}=\begin{bmatrix}1&-4\\-2&1\end{bmatrix}\begin{bmatrix}0&1\\1&-1\end{bmatrix}$$
+
+    $$=\begin{bmatrix}-4&5\\1&-3\end{bmatrix}$$
+
+    **驗算**　$T(\mathbf v_1)=T{(1,1)}={(-4+5,\ 1-3)}={(1,-2)}$ ✓；$T(\mathbf v_2)=T{(1,0)}={(-4,1)}$ ✓。用 (b) 的公式算 $T{(5,-3)}={(-20-15,\ 5+9)}={(-35,14)}$，和 (a) 一樣 ✓。
+
+!!! example "中山乙組 109 #22（2%，是非題）"
+    <div class="en-q" markdown="1">
+
+    ※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."
+
+    IV\. (20%) Please read the following True/False questions and determine the correctness of each description.
+
+    22\. (2%) The matrix of the linear transformation $T$ which reflects points about the $x$-axis and then about the $y$-axis is the same as the matrix of the linear transformation $S$ which rotates points about the origin by 180 degrees counterclockwise.
+
+    </div>
+
+    **這題在問什麼**　$T$：先對 $x$ 軸鏡射，再對 $y$ 軸鏡射。$S$：繞原點逆時針轉 180°。問兩個轉換的矩陣是不是一樣。對選 A，錯選 B。
+
+    **怎麼解**　用 [4.0](#u4-0) 的表寫出三個矩陣。$T$ 是兩個轉換連續做，**先做的寫在右邊**。
+
+    **詳解**
+
+    $$[T]=\underbrace{\begin{bmatrix}-1&0\\0&1\end{bmatrix}}_{\text{後：對 }y\text{ 軸}}\underbrace{\begin{bmatrix}1&0\\0&-1\end{bmatrix}}_{\text{先：對 }x\text{ 軸}}=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$$
+
+    $$[S]=\begin{bmatrix}\cos180^\circ&-\sin180^\circ\\\sin180^\circ&\cos180^\circ\end{bmatrix}=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$$
+
+    兩個一樣，答案**對（A）**。
+
+    **驗算**　拿一個點跑一次：${(1,2)}$ 對 $x$ 軸鏡射得 ${(1,-2)}$，再對 $y$ 軸鏡射得 ${(-1,-2)}$；${(1,2)}$ 轉 180° 也是 ${(-1,-2)}$ ✓。
 
 #### 換你試試
 
 **T-1.** 求「投影到直線 $y=2x$」的矩陣。
 
 ??? quiz "看答案"
-    單位方向 $\mathbf u=\frac1{\sqrt5}(1,2)$，矩陣 $\mathbf u\mathbf u^T=\frac15\begin{bmatrix}1&2\\2&4\end{bmatrix}$。檢查：$(1,2)$ 投影後不變 $\frac15(5,10)=(1,2)$ ✓；和直線垂直的 $(2,-1)$ 投影成 $\mathbf 0$ ✓。
+    直線的方向是 ${(1,2)}$，長度 $\sqrt5$，單位方向 $\mathbf u=\frac1{\sqrt5}{(1,2)}$。用表上的公式：
+
+    $$\mathbf u\mathbf u^T=\frac15\begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}1&2\end{bmatrix}=\frac15\begin{bmatrix}1&2\\2&4\end{bmatrix}$$
+
+    **檢查**：直線上的 ${(1,2)}$ 投影後應該不動，$\frac15{(1+4,\ 2+8)}={(1,2)}$ ✓；和直線垂直的 ${(2,-1)}$ 應該被壓成 $\mathbf 0$，$\frac15{(2-2,\ 4-4)}=\mathbf 0$ ✓。
 
 **T-2.** 先對 $y=x$ 鏡射、再逆時針轉 90°，合起來是什麼矩陣？是什麼轉換？
 
 ??? quiz "看答案"
-    先做的放右邊：$\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}=\begin{bmatrix}-1&0\\0&1\end{bmatrix}$，是**對 $y$ 軸鏡射**。順序反過來會得到 $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$（對 $x$ 軸鏡射），所以順序很重要。
+    先做的放右邊：
+
+    $$\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}=\begin{bmatrix}-1&0\\0&1\end{bmatrix}$$
+
+    這是**對 $y$ 軸鏡射**。順序反過來，${\begin{bmatrix}0&1\\1&0\end{bmatrix}\begin{bmatrix}0&-1\\1&0\end{bmatrix}=\begin{bmatrix}1&0\\0&-1\end{bmatrix}}$，是對 $x$ 軸鏡射。所以順序很重要。
 
 ### 4.2 旋轉矩陣與它的次方 {#u4-2}
 
-旋轉 $\theta$ 再旋轉 $\theta$ 就是旋轉 $2\theta$，所以
+**想法**：轉 $\theta$ 再轉 $\theta$，就是轉 $2\theta$；轉 $n$ 次就是轉 $n\theta$。用 $R(\theta)$ 表示逆時針轉 $\theta$ 的矩陣：
 
-$$R(\theta)^n=R(n\theta),\qquad R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$$
+$$R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$$
 
-**認出旋轉矩陣**：$\begin{bmatrix}a&-b\\b&a\end{bmatrix}$ 而且 $a^2+b^2=1$。把 $(a,b)$ 當成 $(\cos\theta,\sin\theta)$ 找出角度。
+$$R(\theta)^n=R(n\theta)$$
 
-!!! example "中山乙組 111 Q2（14%）：$A=\begin{bmatrix}-\frac{\sqrt3}2&-\frac12\\\frac12&-\frac{\sqrt3}2\end{bmatrix}$，$T(\mathbf x)=A\mathbf x$。2.1 描述 $T$ 的幾何意義；2.2 求 $A^{2011}$"
-    **2.1**：形狀是 $\begin{bmatrix}a&-b\\b&a\end{bmatrix}$，$\cos\theta=-\frac{\sqrt3}2$、$\sin\theta=\frac12$，$\theta=150^\circ$。$T$ 是**繞原點逆時針旋轉 150°**。
+**步驟模板：旋轉矩陣的高次方**
 
-    **2.2**：轉 12 次是 $1800^\circ=5\times360^\circ$，回到原位，$A^{12}=I$。$2011=12\times167+7$，所以
+1. **認出旋轉矩陣**：長成 $\begin{bmatrix}a&-b\\b&a\end{bmatrix}$（對角線兩格相同，另外兩格互為相反數），而且 $a^2+b^2=1$。
+2. **找角度**：第一欄 ${(a,b)}={(\cos\theta,\sin\theta)}$，用 $a$、$b$ 的正負號決定象限。例如 $a<0$、$b>0$ 在第二象限。
+3. **找週期**：找最小的 $k$，讓 $k\theta$ 是 $360^\circ$ 的倍數，這時 $A^k=I$（轉一整圈回到原位）。
+4. **次方取餘數**：$n$ 除以 $k$ 的餘數是 $r$，$A^n=A^r$。也可以直接算 $n\theta$，減掉 $360^\circ$ 的倍數。
 
-    $$A^{2011}=A^7=R(1050^\circ)=R(330^\circ)=\begin{bmatrix}\cos330^\circ&-\sin330^\circ\\\sin330^\circ&\cos330^\circ\end{bmatrix}=\begin{bmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{bmatrix}$$
+常用的值：$\cos30^\circ=\frac{\sqrt3}2$、$\sin30^\circ=\frac12$；$\cos60^\circ=\frac12$、$\sin60^\circ=\frac{\sqrt3}2$；$\cos45^\circ=\sin45^\circ=\frac{\sqrt2}2$。
 
-    （$1050-720=330$。）找「幾次會回到 $I$」是這類題目的關鍵。
+!!! example "中山乙組 111 Q2（14%）"
+    <div class="en-q" markdown="1">
 
-!!! example "中山乙組 105 Q4（20%）：$A=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}$。求 $A^2$、$A^3$，猜 $A^k$ 並證明"
-    **4.1** 直接乘，用倍角公式：
+    2\. (14%) Let $A$ denote the matrix
 
-    $$A^2=\begin{bmatrix}\cos^2\theta-\sin^2\theta&2\sin\theta\cos\theta\\-2\sin\theta\cos\theta&\cos^2\theta-\sin^2\theta\end{bmatrix}=\begin{bmatrix}\cos2\theta&\sin2\theta\\-\sin2\theta&\cos2\theta\end{bmatrix}$$
+    $$A=\begin{bmatrix}-\frac{\sqrt3}{2}&-\frac12\\\frac12&-\frac{\sqrt3}{2}\end{bmatrix}$$
 
-    **4.2** $A^3=A^2A$，同樣用和角公式得 $\begin{bmatrix}\cos3\theta&\sin3\theta\\-\sin3\theta&\cos3\theta\end{bmatrix}$。
+    Let $T:\mathbb R^2\to\mathbb R^2$ be the linear transformation given by $T(\vec x)=A\vec x$.
 
-    **4.3 猜測**：$A^k=\begin{bmatrix}\cos k\theta&\sin k\theta\\-\sin k\theta&\cos k\theta\end{bmatrix}$。（$A$ 是順時針轉 $\theta$，轉 $k$ 次就是轉 $k\theta$。）
+    2.1 (6%) Describe $T$ geometrically.
 
-    **4.4 數學歸納法**：$k=1$ 成立。假設 $k$ 成立，則
+    2.2 (8%) Compute $A^{2011}$.
 
-    $$A^{k+1}=A^kA=\begin{bmatrix}\cos k\theta\cos\theta-\sin k\theta\sin\theta&\cos k\theta\sin\theta+\sin k\theta\cos\theta\\-\sin k\theta\cos\theta-\cos k\theta\sin\theta&-\sin k\theta\sin\theta+\cos k\theta\cos\theta\end{bmatrix}=\begin{bmatrix}\cos(k+1)\theta&\sin(k+1)\theta\\-\sin(k+1)\theta&\cos(k+1)\theta\end{bmatrix}$$
+    </div>
 
-    用的是 $\cos(a+b)=\cos a\cos b-\sin a\sin b$、$\sin(a+b)=\sin a\cos b+\cos a\sin b$。所以對所有正整數 $k$ 成立。
+    **這題在問什麼**　2.1：$T$ 對平面做了什麼事？要回答「繞原點逆時針旋轉幾度」或「對哪條線鏡射」這類幾何描述。2.2：$A$ 的 2011 次方，當然不能真的乘 2011 次。
+
+    **怎麼解**　照步驟模板：認出旋轉矩陣 → 找角度 → 找週期 → 次方取餘數。
+
+    **詳解 2.1**　對角線兩格都是 $-\frac{\sqrt3}2$，另外兩格 $-\frac12$、$\frac12$ 互為相反數，而且 ${\big(\frac{\sqrt3}2\big)^2+\big(\frac12\big)^2=1}$，是旋轉矩陣。第一欄 ${(\cos\theta,\sin\theta)=\big(-\frac{\sqrt3}2,\frac12\big)}$：cos 負、sin 正，在第二象限，${\theta=180^\circ-30^\circ=150^\circ}$。
+
+    答案卷可以寫：$T$ rotates every vector counterclockwise about the origin by $150^\circ$.（$T$ 把每個向量繞原點逆時針轉 150°。）
+
+    **詳解 2.2**　轉幾次會回到原位？$150^\circ\times k$ 要是 $360^\circ$ 的倍數，最小的是 $k=12$（${12\times150^\circ=1800^\circ=5\times360^\circ}$），所以 $A^{12}=I$。$2011=12\times167+7$，
+
+    $$A^{2011}=(A^{12})^{167}A^7=A^7=R(1050^\circ)=R(330^\circ)$$
+
+    （${1050^\circ-2\times360^\circ=330^\circ}$。）
+
+    $$A^{2011}=\begin{bmatrix}\cos330^\circ&-\sin330^\circ\\\sin330^\circ&\cos330^\circ\end{bmatrix}=\begin{bmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{bmatrix}$$
+
+    **驗算**　直接算總角度：${2011\times150^\circ=301650^\circ}$，${301650-837\times360=330}$，一樣是 $330^\circ$ ✓。再抽查一格：$A\cdot A$ 的左上角是 ${\frac34-\frac14=\frac12}$，正好是 $R(300^\circ)$ 的左上角 $\cos300^\circ=\frac12$ ✓。
+
+!!! example "中山乙組 105 Q4（20%）"
+    <div class="en-q" markdown="1">
+
+    4\. (20%) Let $A=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}$
+
+    4.1 (4%) Determine a simple expression for $A^2$ and show the detail of your calculations.
+
+    4.2 (6%) Determine a simple expression for $A^3$ and show the detail of your calculations.
+
+    4.3 (4%) Conjecture the form of a simple expression for $A^k$, $k$ is a positive integer.
+
+    4.4 (6%) Prove or disprove your conjecture in 4.3.
+
+    </div>
+
+    **這題在問什麼**　4.1、4.2：把 $A^2$、$A^3$ 乘出來，化簡成「簡單的式子」，而且要寫出計算過程（show the detail）。4.3：猜 $A^k$ 長什麼樣子。4.4：證明你的猜測（或推翻它）。
+
+    **怎麼解**　這個 $A$ 是**順時針**轉 $\theta$，也就是 $R(-\theta)$，所以答案一定是 $\cos k\theta$、$\sin k\theta$ 的樣子。但題目要過程，所以要真的乘，再用三角函數的和角公式化簡：
+
+    - $\cos(a+b)=\cos a\cos b-\sin a\sin b$
+    - $\sin(a+b)=\sin a\cos b+\cos a\sin b$
+
+    4.4 這種「對所有正整數 $k$ 都成立」的證明，用**數學歸納法**。
+
+    **詳解 4.1**　左上角是「第 1 列乘第 1 欄」：${\cos\theta\cdot\cos\theta+\sin\theta\cdot(-\sin\theta)}$。四格都這樣算：
+
+    $$A^2=\begin{bmatrix}\cos^2\theta-\sin^2\theta&2\sin\theta\cos\theta\\-2\sin\theta\cos\theta&\cos^2\theta-\sin^2\theta\end{bmatrix}$$
+
+    再用倍角公式 ${\cos2\theta=\cos^2\theta-\sin^2\theta}$、${\sin2\theta=2\sin\theta\cos\theta}$：
+
+    $$A^2=\begin{bmatrix}\cos2\theta&\sin2\theta\\-\sin2\theta&\cos2\theta\end{bmatrix}$$
+
+    **詳解 4.2**　$A^3=A^2A$，每一格用和角公式（$a=2\theta$、$b=\theta$）：
+
+    - 左上：${\cos2\theta\cos\theta-\sin2\theta\sin\theta=\cos3\theta}$
+    - 右上：${\cos2\theta\sin\theta+\sin2\theta\cos\theta=\sin3\theta}$
+    - 左下：${-\sin2\theta\cos\theta-\cos2\theta\sin\theta=-\sin3\theta}$
+    - 右下：${-\sin2\theta\sin\theta+\cos2\theta\cos\theta=\cos3\theta}$
+
+    $$A^3=\begin{bmatrix}\cos3\theta&\sin3\theta\\-\sin3\theta&\cos3\theta\end{bmatrix}$$
+
+    **詳解 4.3**　猜
+
+    $$A^k=\begin{bmatrix}\cos k\theta&\sin k\theta\\-\sin k\theta&\cos k\theta\end{bmatrix}$$
+
+    幾何上就是：順時針轉 $\theta$ 做 $k$ 次，等於順時針轉 $k\theta$。
+
+    **詳解 4.4（數學歸納法）**
+
+    1. $k=1$：就是 $A$ 本身，成立。
+    2. 假設 $k$ 成立，算 $A^{k+1}=A^kA$。和 4.2 一樣，每一格用和角公式（$a=k\theta$、$b=\theta$）：
+        - 左上：$\cos k\theta\cos\theta-\sin k\theta\sin\theta=\cos(k+1)\theta$
+        - 右上：$\cos k\theta\sin\theta+\sin k\theta\cos\theta=\sin(k+1)\theta$
+        - 左下：$-\sin k\theta\cos\theta-\cos k\theta\sin\theta=-\sin(k+1)\theta$
+        - 右下：$-\sin k\theta\sin\theta+\cos k\theta\cos\theta=\cos(k+1)\theta$
+    3. 所以 $k+1$ 也成立。由數學歸納法，猜測對所有正整數 $k$ 成立（prove）。
+
+    **驗算**　取 $\theta=90^\circ$：$A=\begin{bmatrix}0&1\\-1&0\end{bmatrix}$，直接乘得 $A^2=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$；公式給 $\begin{bmatrix}\cos180^\circ&\sin180^\circ\\-\sin180^\circ&\cos180^\circ\end{bmatrix}$，一樣 ✓。
 
 #### 換你試試
 
 **T-1.** $A=\begin{bmatrix}\frac12&-\frac{\sqrt3}2\\\frac{\sqrt3}2&\frac12\end{bmatrix}$，求 $A^{100}$。
 
 ??? quiz "看答案"
-    $\cos\theta=\frac12$、$\sin\theta=\frac{\sqrt3}2$，$\theta=60^\circ$，$A^6=I$。$100=6\times16+4$，$A^{100}=A^4=R(240^\circ)=\begin{bmatrix}-\frac12&\frac{\sqrt3}2\\-\frac{\sqrt3}2&-\frac12\end{bmatrix}$。
+    **認出來**：對角線相同、另外兩格相反，${\frac14+\frac34=1}$，是旋轉矩陣。$\cos\theta=\frac12$、$\sin\theta=\frac{\sqrt3}2$，$\theta=60^\circ$。
+
+    **週期**：$6\times60^\circ=360^\circ$，$A^6=I$。$100=6\times16+4$，所以 $A^{100}=A^4=R(240^\circ)$：
+
+    $$A^{100}=\begin{bmatrix}\cos240^\circ&-\sin240^\circ\\\sin240^\circ&\cos240^\circ\end{bmatrix}=\begin{bmatrix}-\frac12&\frac{\sqrt3}2\\-\frac{\sqrt3}2&-\frac12\end{bmatrix}$$
 
 ### 4.3 kernel、range、一對一 {#u4-3}
 
-!!! example "中山乙組 109 #19（2%，是非）：$T(x,y)=(x,0)$，則 $\operatorname{Null}(T)=\operatorname{span}\{(1,0)\}$"
-    **錯**。$T(x,y)=\mathbf 0$ ⟺ $x=0$，kernel 是 $\{(0,y)\}=\operatorname{span}\{(0,1)\}$，是 $y$ 軸。$\operatorname{span}\{(1,0)\}$ 是 range（$x$ 軸）。這題在考你分不分得清 kernel 和 range。
+先看最簡單的例子 $T{(x,y)}={(x,0)}$：把每個點**垂直壓到 $x$ 軸上**，也就是投影到 $x$ 軸。
 
-!!! example "中正 115 Q2（5 分）：兩個不重疊的球 $P$、$Q$，是否存在可逆的線性轉換 $T:\mathbb R^3\to\mathbb R^3$，讓 $P$、$Q$ 的像重疊？"
-    **不存在**。可逆就是一對一：如果 $T(\mathbf p)=T(\mathbf q)$，其中 $\mathbf p\in P$、$\mathbf q\in Q$，則 $T(\mathbf p-\mathbf q)=\mathbf 0$，kernel 只有 $\mathbf 0$，所以 $\mathbf p=\mathbf q$，但 $P$、$Q$ 沒有共同的點，矛盾。所以像不會有共同的點。
+<figure class="fig">
+<svg viewBox="0 0 300 200" style="max-width:380px" role="img" aria-label="T(x,y)=(x,0) 把每個點垂直壓到 x 軸上，例如 (3,2) 被送到 (3,0)。y 軸上的點全部被送到原點，所以 kernel 是 y 軸；送得到的點是整條 x 軸，所以 range 是 x 軸。">
+<path class="ax" d="M12,112 H288 M150,192 V10"/>
+<path class="lb" style="stroke-width:3" d="M16,112 H284"/>
+<path class="la" style="stroke-width:3" d="M150,14 V188"/>
+<path class="dash" d="M240,52 L240,106"/>
+<circle class="dot" cx="240" cy="52" r="3.6"/>
+<circle class="tb" cx="240" cy="112" r="3.6"/>
+<path class="dash" d="M72,82 L72,106"/>
+<circle class="dot" cx="72" cy="82" r="3.6"/>
+<circle class="tb" cx="72" cy="112" r="3.6"/>
+<path class="dash" d="M204,166 L204,118"/>
+<circle class="dot" cx="204" cy="166" r="3.6"/>
+<circle class="tb" cx="204" cy="112" r="3.6"/>
+<path class="dash" d="M126,163 L126,118"/>
+<circle class="dot" cx="126" cy="163" r="3.6"/>
+<circle class="tb" cx="126" cy="112" r="3.6"/>
+<circle class="ta" cx="150" cy="40" r="3.6"/>
+<circle class="ta" cx="150" cy="76" r="3.6"/>
+<circle class="ta" cx="150" cy="154" r="3.6"/>
+<path class="arw-a" d="M164,40 V100 M164,154 V124"/>
+<path class="ah-a" d="M164,108 l-4.5,-9 h9 Z M164,116 l-4.5,9 h9 Z"/>
+<text x="141" y="24" class="ta" text-anchor="end">kernel：y 軸</text>
+<text x="141" y="40" class="ta sm" text-anchor="end">整條被壓到原點</text>
+<text x="16" y="136" class="tb">range：x 軸</text>
+<text x="247" y="56" class="sm">(3, 2)</text>
+<text x="245" y="105" class="sm tb">(3, 0)</text>
+</svg>
+<figcaption>T(x, y) = (x, 0) 把每個黑點垂直壓到 x 軸上（藍點）。y 軸上的紅點全部被送到原點：kernel 是 y 軸。送得到的點是整條 x 軸：range 是 x 軸。</figcaption>
+</figure>
 
-    （可逆的線性轉換可以把球拉成橢球、轉方向，但不會讓兩個不同的點撞在一起。）
+- **kernel**：哪些點被送到原點？${T(x,y)=(0,0)}$ ⟺ $x=0$，是整條 $y$ 軸，$\operatorname{span}\{(0,1)\}$。
+- **range**：送得到哪些點？${(x,0)}$，$x$ 任意，是整條 $x$ 軸，$\operatorname{span}\{(1,0)\}$。
+- **不是一對一**：${(0,1)}$、${(0,2)}$ 都被送到原點。一般來說，只要 kernel 裡有非零向量 $\mathbf k$，就有 ${T(\mathbf p+\mathbf k)=T(\mathbf p)+T(\mathbf k)=T(\mathbf p)}$，兩個不同的點撞在一起。
+- **不是映成**：${(0,1)}$ 送不到。
+- 檢查 rank–nullity：${\dim\ker+\dim\operatorname{range}=1+1=2}$ ✓。
+
+**步驟模板**（$T(\mathbf x)=A\mathbf x$，$A$ 是 $m\times n$）
+
+1. 化簡 $A$，化到 RREF 最方便。
+2. **kernel**：解 $A\mathbf x=\mathbf 0$，寫成參數式，參數前面的向量就是基底（[3.4](#u3-4)）。
+3. **range**：**原本 $A$ 的** pivot 欄就是 column space 的基底（[3.4](#u3-4)）。
+4. **一對一** ⟺ 沒有自由變數 ⟺ rank $=n$（欄數）。**映成** ⟺ 每一列都有 pivot ⟺ rank $=m$（列數）。
+5. **方陣**（${m=n}$）：一對一 ⟺ 映成 ⟺ 可逆 ⟺ ${\det A\ne0}$（[2.4](#u2-4) 的可逆矩陣定理）。
+
+!!! example "中山乙組 109 #19（2%，是非題）"
+    <div class="en-q" markdown="1">
+
+    ※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."
+
+    IV\. (20%) Please read the following True/False questions and determine the correctness of each description.
+
+    19\. (2%) If $T\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}x\\0\end{bmatrix}$, then $\text{Null}(T)=\text{span}\left\{\begin{bmatrix}1\\0\end{bmatrix}\right\}$.
+
+    </div>
+
+    **這題在問什麼**　就是上圖的 $T$。Null($T$) 是 kernel（null space）：被送到 $\mathbf 0$ 的向量。問它是不是 ${(1,0)}$ 的 span，也就是 $x$ 軸。
+
+    **怎麼解**　直接解 $T{(x,y)}=\mathbf 0$。
+
+    **詳解**　${(x,0)}={(0,0)}$ ⟺ $x=0$，$y$ 任意。kernel 是 $\{(0,y)\}=\operatorname{span}\{(0,1)\}$，是 $y$ 軸，不是 $x$ 軸。答案**錯（B）**。$\operatorname{span}\{(1,0)\}$ 其實是 range，這題在考你分不分得清 kernel 和 range。
+
+    **驗算**　$T{(1,0)}={(1,0)}\ne\mathbf 0$，所以 ${(1,0)}$ 根本不在 kernel 裡；$T{(0,1)}={(0,0)}$，${(0,1)}$ 才在 ✓。
+
+!!! example "中正 115 Q2（5 分）"
+    <div class="en-q" markdown="1">
+
+    2 (5 pt) Given two non-overlapped spheres $P$ and $Q$, determine whether there exists an invertible matrix transformation $T:\mathbb R^3\to\mathbb R^3$ such that the images of $P$ and $Q$ under $T$ are overlapped. Briefly explain your answer.
+
+    </div>
+
+    **這題在問什麼**　$P$、$Q$ 是兩顆不重疊（沒有共同點）的球。有沒有一個**可逆**的矩陣轉換 $T(\mathbf x)=A\mathbf x$，讓 $P$、$Q$ 被送過去以後（the images under $T$）重疊？要簡單說明理由。
+
+    **怎麼解**　可逆 ⟹ 一對一（kernel 只有 $\mathbf 0$）。一對一的意思就是「不同的點不會被送到同一個點」，所以兩個沒有共同點的集合，送過去也不會有共同點。用反證法寫。
+
+    **詳解**　**不存在。** 假設像重疊，也就是有 $\mathbf p\in P$、$\mathbf q\in Q$ 使 $T(\mathbf p)=T(\mathbf q)$。則 ${T(\mathbf p-\mathbf q)=T(\mathbf p)-T(\mathbf q)=\mathbf 0}$，$\mathbf p-\mathbf q$ 在 kernel 裡。$T$ 可逆，kernel 只有 $\mathbf 0$，所以 $\mathbf p=\mathbf q$：這個點同時在 $P$ 和 $Q$ 裡，和「不重疊」矛盾。
+
+    答案卷可以寫：No. An invertible $T$ is one-to-one. If $T(\mathbf p)=T(\mathbf q)$ with $\mathbf p\in P$ and $\mathbf q\in Q$, then applying $T^{-1}$ gives $\mathbf p=\mathbf q$, which contradicts that $P$ and $Q$ do not overlap.
+
+    **直覺**　可逆的轉換可以把球拉成橢球、轉方向、翻面，但不會讓兩個不同的點撞在一起。**不可逆**就不一定了：例如投影到 $xy$ 平面，上下疊著的兩顆球會被壓成同一個圓盤。
 
 #### 換你試試
 
 **T-1.** $T(\mathbf x)=A\mathbf x$，$A=\begin{bmatrix}1&2&0\\2&4&1\end{bmatrix}$。求 kernel 的基底，判斷 $T$ 是否一對一、是否映成。
 
 ??? quiz "看答案"
-    $R_2-2R_1=(0,0,1)$：$x_3=0$、$x_1=-2x_2$，kernel $=\operatorname{span}\{(-2,1,0)\}$，**不是一對一**。
+    **化簡**：$R_2-2R_1={(0,0,1)}$，得 $\begin{bmatrix}1&2&0\\0&0&1\end{bmatrix}$。pivot 在第 1、3 欄，$x_2$ 是自由變數。
 
-    rank $=2$，range 是 2 維，就是整個 $\mathbb R^2$，**是映成**。驗證 $1+2=3$（欄數）✓。
+    **kernel**：$x_3=0$、$x_1=-2x_2$，$\mathbf x=x_2{(-2,1,0)}$，kernel $=\operatorname{span}\{(-2,1,0)\}$。有自由變數，**不是一對一**。
+
+    **range**：rank $=2$，range 是 $\mathbb R^2$ 裡的 2 維子空間，就是整個 $\mathbb R^2$，**是映成**。檢查 rank–nullity：$2+1=3$（欄數）✓。
 
 ### 4.4 相對於基底的矩陣、相似矩陣 {#u4-4}
 
-$T$ 在基底 $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 下的矩陣 $[T]_B$：**第 $j$ 欄是 $T(\mathbf b_j)$ 用 $B$ 座標寫**。
+標準矩陣用的是標準基底 $\mathbf e_1,\mathbf e_2$。換一組基底 $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 來描述**同一個轉換**，會得到另一個矩陣，記作 $[T]_B$。選對基底，矩陣可以變得非常簡單。
 
-和標準矩陣的關係（$P=[\mathbf b_1\ \cdots\ \mathbf b_n]$）：
+**例**：$T$ 是投影到直線 $y=x$。單位方向 $\mathbf u=\frac1{\sqrt2}{(1,1)}$，標準矩陣是 ${\mathbf u\mathbf u^T=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}}$，看不太出它在做什麼。改用基底 $\mathbf b_1={(1,1)}$（在直線上）、$\mathbf b_2={(1,-1)}$（和直線垂直）：
+
+<figure class="fig">
+<svg viewBox="0 0 260 210" style="max-width:330px" role="img" aria-label="投影到直線 y=x。b1=(1,1) 在直線上，投影以後不動。b2=(1,-1) 和直線垂直，投影以後變成 0。x=(2,0)=b1+b2，投影以後剩下 b1。">
+<path class="ax" d="M10,120 H250 M104,200 V8"/>
+<path class="lc" style="stroke-width:1.4" d="M27.2,196.8 L214.4,9.6"/>
+<text x="210.4" y="25.6" class="tc sm">y = x</text>
+<path class="arw" d="M104,120 L192,120"/>
+<path class="ah" d="M200,120 L190,125 L190,115 Z"/>
+<path class="dash" d="M200,120 L152,72"/>
+<path class="arw-b" d="M104,120 L146.3,77.7"/>
+<path class="ah-b" d="M152,72 L148.5,82.6 L141.4,75.5 Z"/>
+<path class="arw-a" d="M104,120 L146.3,162.3"/>
+<path class="ah-a" d="M152,168 L141.4,164.5 L148.5,157.4 Z"/>
+<text x="144" y="68" class="tb" text-anchor="end">b₁ = T(b₁)</text>
+<text x="158" y="174" class="ta">b₂</text>
+<text x="96" y="138" class="ta sm" text-anchor="end">T(b₂) = 0</text>
+<text x="180" y="140">x = (2, 0)</text>
+<text x="182" y="86" class="sm">T(x) = b₁</text>
+</svg>
+<figcaption>投影到直線 y = x。b₁ 在直線上，投影後不動；b₂ 和直線垂直，投影後變成 0。x = (2, 0) = b₁ + b₂，投影後只剩 b₁。</figcaption>
+</figure>
+
+- $\mathbf b_1$ 在直線上，投影以後不動：${T(\mathbf b_1)=\mathbf b_1=1\mathbf b_1+0\mathbf b_2}$。
+- $\mathbf b_2$ 和直線垂直，投影以後變成 $\mathbf 0$：${T(\mathbf b_2)=0\mathbf b_1+0\mathbf b_2}$。
+
+把係數排成欄：$[T]_B=\begin{bmatrix}1&0\\0&0\end{bmatrix}$。意思是：用 $B$ 座標來看，這個投影就是「第一個座標留著、第二個座標變 0」。
+
+**步驟模板：求 $[T]_B$**
+
+1. 算每個基底向量的像 $T(\mathbf b_j)$。
+2. 把 $T(\mathbf b_j)$ 寫成 $\mathbf b_1,\dots,\mathbf b_n$ 的組合，係數就是它的 $B$ 座標（[3.5](#u3-5)）。
+3. 這組係數排成第 $j$ 欄。
+
+**和標準矩陣的關係**：令 $P=[\mathbf b_1\ \cdots\ \mathbf b_n]$（基底向量排成欄），
 
 $$[T]_S=P\,[T]_B\,P^{-1}$$
 
-兩個矩陣 $A$、$C$ 如果 $A=PCP^{-1}$，叫做**相似**。相似矩陣是同一個轉換用不同基底寫，所以有一樣的**特徵值、行列式、trace、rank**。單元 5 的對角化就是「找一組基底讓矩陣變成對角」。
+從右往左讀，像翻譯一樣（3Blue1Brown 第 13 集）：
 
-!!! example "中正 110 Q4（10 分）、109 Q4（6%）：$\mathbf v_1=(\frac23,-\frac13,-\frac23)$、$\mathbf v_2=(-\frac{\sqrt2}2,0,-\frac{\sqrt2}2)$"
-    **(a) 找 $\mathbf v_3$ 讓三個成為單位正交基底；有幾種選法？**
+1. $P^{-1}$：把標準座標翻譯成 $B$ 座標（[3.5](#u3-5) 的轉移矩陣 $P_{S\to B}$）；
+2. $[T]_B$：用 $B$ 座標做 $T$；
+3. $P$：把結果翻譯回標準座標。
 
-    $\mathbf v_3$ 要同時垂直 $\mathbf v_1$、$\mathbf v_2$，用外積（[6.0](#u6-0)）：
+用上面的例子檢查：$P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$，$P^{-1}=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}$，
+
+$$P\begin{bmatrix}1&0\\0&0\end{bmatrix}P^{-1}=\begin{bmatrix}1&0\\1&0\end{bmatrix}\cdot\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}$$
+
+和標準矩陣一樣 ✓。
+
+**相似矩陣**：$A=PCP^{-1}$（$P$ 可逆）時，說 $A$ 和 $C$ **相似**（similar）。相似矩陣是**同一個轉換用不同基底寫**，所以和座標無關的性質都一樣：**特徵值、行列式、trace、rank**。會變的是特徵向量，因為座標換了。單元 5 的對角化 $A=PDP^{-1}$，就是「找一組基底，讓矩陣變成對角」。
+
+!!! example "中山乙組 109 #18（2%，是非題）"
+    <div class="en-q" markdown="1">
+
+    ※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."
+
+    IV\. (20%) Please read the following True/False questions and determine the correctness of each description.
+
+    18\. (2%) If $P$ and $D$ are $n\times n$ matrices, then $\det(PDP^{-1}) = \det(D)$.
+
+    </div>
+
+    **這題在問什麼**　$PDP^{-1}$ 和 $D$ 相似，問它們的行列式是不是相等。式子裡有 $P^{-1}$，所以題目默認 $P$ 可逆。
+
+    **怎麼解**　用行列式的乘法性質 ${\det(XY)=\det X\det Y}$，以及 ${\det(P^{-1})=\frac1{\det P}}$（[2.3](#u2-3)）。
+
+    **詳解**　$\det(PDP^{-1})=\det P\cdot\det D\cdot\frac1{\det P}=\det D$。答案**對（A）**。也可以用上面的說法：相似矩陣是同一個轉換，面積（體積）的放大倍率一樣。
+
+    **驗算**　$P=\begin{bmatrix}1&1\\0&1\end{bmatrix}$、$D=\begin{bmatrix}2&0\\0&3\end{bmatrix}$：$PDP^{-1}=\begin{bmatrix}2&1\\0&3\end{bmatrix}$，行列式 $6=\det D$ ✓。
+
+!!! example "中正 110 Q4（10 分）"
+    <div class="en-q" markdown="1">
+
+    4\. (10 points) Let $\mathbf v_1$ and $\mathbf v_2$ denote the following vectors in $\mathbb R^3$.
+
+    $$\mathbf v_1=\begin{bmatrix}2/3\\-1/3\\-2/3\end{bmatrix}\quad \mathbf v_2=\begin{bmatrix}-\sqrt2/2\\0\\-\sqrt2/2\end{bmatrix}$$
+
+    (a) (3 points) Find a vector $\mathbf v_3$ so that $\mathbf v_1, \mathbf v_2, \mathbf v_3$ form an orthonormal basis $B$ of $\mathbb R^3$. How many choices are there for the answer?
+
+    (b) (3 points) Let $T:\mathbb R^3\to\mathbb R^3$ denote the linear transformation that interchanges $\mathbf v_1$ and $\mathbf v_3$ and has $\mathbf v_2$ as an eigenvector with eigenvalue $-5$. Write down $[T]_B$, the matrix of $T$ with respect to the basis $B$.
+
+    (c) (4 points) Write down a product of matrices that equals the standard matrix of $T$.
+
+    </div>
+
+    **這題在問什麼**
+
+    - (a) orthonormal basis（單位正交基底）：三個向量**兩兩垂直、長度都是 1**。已經有 $\mathbf v_1$、$\mathbf v_2$，找第三個，並回答有幾種選法。
+    - (b) $T$ 把 $\mathbf v_1$ 和 $\mathbf v_3$ 互換（${T(\mathbf v_1)=\mathbf v_3}$、${T(\mathbf v_3)=\mathbf v_1}$），而且 $\mathbf v_2$ 是特徵值 $-5$ 的特徵向量，也就是 ${T(\mathbf v_2)=-5\mathbf v_2}$（[5.0](#u5-0)）。寫出 $[T]_B$。
+    - (c) 寫出「幾個矩陣相乘」等於 $T$ 的標準矩陣。只要寫成乘積，不用乘開。
+
+    **怎麼解**　(a) 同時垂直兩個向量：用外積（[6.1](#u6-1)）。(b) 照上面的步驟模板，$T(\mathbf v_j)$ 的 $B$ 座標排成第 $j$ 欄。(c) 用 ${[T]_S=P[T]_BP^{-1}}$，而且欄是單位正交的矩陣有 $P^{-1}=P^T$（[7.1](#u7-1)）。
+
+    **詳解 (a)**　先確認 $\mathbf v_1$、$\mathbf v_2$ 符合條件：${\mathbf v_1\cdot\mathbf v_2=-\frac{\sqrt2}3+0+\frac{\sqrt2}3=0}$，${\|\mathbf v_1\|^2=\frac49+\frac19+\frac49=1}$，${\|\mathbf v_2\|^2=\frac12+\frac12=1}$ ✓。
 
     $$\mathbf v_1\times\mathbf v_2=\Big(\tfrac{\sqrt2}6,\ \tfrac{2\sqrt2}3,\ -\tfrac{\sqrt2}6\Big)=\tfrac{\sqrt2}6(1,4,-1)$$
 
-    長度 $\frac{\sqrt2}6\sqrt{18}=1$，已經是單位向量。$\pm(\mathbf v_1\times\mathbf v_2)$ 都可以，**2 種**。
+    長度 ${\frac{\sqrt2}6\sqrt{1+16+1}=\frac{\sqrt2}6\cdot3\sqrt2=1}$，已經是單位向量。取 $\mathbf v_3=\frac{\sqrt2}6{(1,4,-1)}$。
 
-    **(b) $T$ 交換 $\mathbf v_1$ 和 $\mathbf v_3$，$\mathbf v_2$ 是特徵值 $-5$ 的特徵向量。寫出 $[T]_B$**
+    **幾種選法**：在 $\mathbb R^3$ 裡，同時垂直 $\mathbf v_1$、$\mathbf v_2$ 的向量排成一條通過原點的直線，這條線上長度 1 的向量只有兩個：$\pm\frac{\sqrt2}6{(1,4,-1)}$。答案 **2 種**。
 
-    $T(\mathbf v_1)=\mathbf v_3$、$T(\mathbf v_2)=-5\mathbf v_2$、$T(\mathbf v_3)=\mathbf v_1$，用 $B$ 座標寫成欄：
+    **詳解 (b)**　三個像用 $B$ 座標寫：
+
+    - ${T(\mathbf v_1)=\mathbf v_3=0\mathbf v_1+0\mathbf v_2+1\mathbf v_3}$ → 第 1 欄 ${(0,0,1)}$
+    - ${T(\mathbf v_2)=-5\mathbf v_2}$ → 第 2 欄 ${(0,-5,0)}$
+    - ${T(\mathbf v_3)=\mathbf v_1}$ → 第 3 欄 ${(1,0,0)}$
 
     $$[T]_B=\begin{bmatrix}0&0&1\\0&-5&0\\1&0&0\end{bmatrix}$$
 
-    **(c) 寫出等於 $T$ 標準矩陣的矩陣乘積**
+    **詳解 (c)**　$P=[\mathbf v_1\ \mathbf v_2\ \mathbf v_3]$ 的欄是單位正交的，$P^{-1}=P^T$：
 
-    $P=[\mathbf v_1\ \mathbf v_2\ \mathbf v_3]$ 的欄是單位正交的，所以 $P^{-1}=P^T$（[單元 7](#u7-0)）：
+    $$[T]_S=P\,[T]_B\,P^T$$
 
-    $$[T]_S=P\,[T]_B\,P^T,\qquad P=\begin{bmatrix}\frac23&-\frac{\sqrt2}2&\frac{\sqrt2}6\\-\frac13&0&\frac{2\sqrt2}3\\-\frac23&-\frac{\sqrt2}2&-\frac{\sqrt2}6\end{bmatrix}$$
+    $$P=\begin{bmatrix}\frac23&-\frac{\sqrt2}2&\frac{\sqrt2}6\\-\frac13&0&\frac{2\sqrt2}3\\-\frac23&-\frac{\sqrt2}2&-\frac{\sqrt2}6\end{bmatrix}$$
+
+    **驗算**　讓 $P[T]_BP^T$ 作用在 $\mathbf v_2$ 上：$P^T\mathbf v_2$ 是 $\mathbf v_1,\mathbf v_2,\mathbf v_3$ 各自和 $\mathbf v_2$ 的內積，等於 ${(0,1,0)}$；${[T]_B(0,1,0)=(0,-5,0)}$；${P(0,-5,0)=-5\mathbf v_2}$ ✓，正是 $\mathbf v_2$ 該去的地方。
+
+!!! example "中正 109 Q4（6%）"
+    <div class="en-q" markdown="1">
+
+    4\. (6%) Let $\mathbf v_1$ and $\mathbf v_3$ denote the following vectors in $\mathbb R^3$ ;
+
+    $$\mathbf v_1=\begin{bmatrix}2/3\\-1/3\\-2/3\end{bmatrix}\quad \mathbf v_2=\begin{bmatrix}-\sqrt2/2\\0\\-\sqrt2/2\end{bmatrix}$$
+
+    Find a vector $\mathbf v_3$ so that $\mathbf v_1, \mathbf v_2, \mathbf v_3$ form an orthonormal basis for $\mathbb R^3$. How many choices are there for the answer?
+
+    </div>
+
+    **這題在問什麼**　和上一題 110 Q4(a) 一模一樣（中正會重複出題）。第一行印成「$\mathbf v_1$ and $\mathbf v_3$」，但下面給的是 $\mathbf v_1$、$\mathbf v_2$，應該是「$\mathbf v_1$ and $\mathbf v_2$」。
+
+    **詳解**　同上：$\mathbf v_3=\pm\frac{\sqrt2}6{(1,4,-1)}$，**2 種**。
 
 #### 換你試試
 
-**T-1.** $B=\{(1,1),(1,-1)\}$，$T$ 是對 $y=x$ 的鏡射。求 $[T]_B$。
+**T-1.** $B=\{(1,1),{(1,-1)}\}$，$T$ 是對 $y=x$ 的鏡射。求 $[T]_B$。
 
 ??? quiz "看答案"
-    $(1,1)$ 在直線 $y=x$ 上，鏡射後不變：$T(\mathbf b_1)=\mathbf b_1$。$(1,-1)$ 垂直這條線，鏡射後變號：$T(\mathbf b_2)=-\mathbf b_2$。$[T]_B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$。
+    ${(1,1)}$ 在直線 $y=x$ 上，鏡射後不動：$T(\mathbf b_1)=\mathbf b_1$，$B$ 座標 ${(1,0)}$。${(1,-1)}$ 和這條線垂直，鏡射後變號：$T(\mathbf b_2)=-\mathbf b_2$，$B$ 座標 ${(0,-1)}$。
 
-    選對基底，矩陣就變成對角的：這就是下一單元對角化的想法。
+    $$[T]_B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$$
+
+    和上面的投影一樣，選對基底，矩陣就變成對角的：這就是下一單元對角化的想法。
 
 #### 觀念小考
 
@@ -2368,13 +2869,13 @@ $$[T]_S=P\,[T]_B\,P^{-1}$$
 
 **C-1.** 下面哪一個**不是**線性轉換？
 
-1. $T(x,y)=(y,x)$
-2. $T(x,y)=(0,0)$
-3. $T(x,y)=(x+y,\ 1)$
-4. $T(x,y)=(3x,\ x-y)$
+1. $T{(x,y)}={(y,x)}$
+2. $T{(x,y)}={(0,0)}$
+3. $T{(x,y)}={(x+y,\ 1)}$
+4. $T{(x,y)}={(3x,\ x-y)}$
 
 ??? quiz "看解析"
-    **C**。$T(0,0)=(0,1)\ne\mathbf 0$。零轉換 (B) 是線性的。
+    **C**。$T{(0,0)}={(0,1)}\ne\mathbf 0$。零轉換 (B) 是線性的：矩陣是零矩陣。
 
 </div>
 
@@ -2388,7 +2889,7 @@ $$[T]_S=P\,[T]_B\,P^{-1}$$
 4. $T$ 不是映成
 
 ??? quiz "看解析"
-    **B**。標準矩陣是 $3\times4$，rank 最多 3，kernel 至少 $4-3=1$ 維，所以一定不是一對一。映成要看 rank 是不是 3，不一定。
+    **B**。標準矩陣是 $3\times4$，rank 最多 3，kernel 至少 $4-3=1$ 維，所以一定不是一對一（4 維塞進 3 維，一定有向量被壓扁）。映成要看 rank 是不是 3，不一定。
 
 </div>
 
@@ -2402,7 +2903,7 @@ $$[T]_S=P\,[T]_B\,P^{-1}$$
 4. 特徵向量
 
 ??? quiz "看解析"
-    **D**。$B\mathbf v=\lambda\mathbf v$ 時，$A(P\mathbf v)=\lambda(P\mathbf v)$，$A$ 的特徵向量是 $P\mathbf v$，被換了座標。特徵值、行列式、trace、rank 都一樣。中山 109 #18「$\det(PDP^{-1})=\det D$」就是這個性質，答案是對。
+    **D**。$B\mathbf v=\lambda\mathbf v$ 時，$A(P\mathbf v)=PBP^{-1}P\mathbf v=PB\mathbf v=\lambda(P\mathbf v)$，$A$ 的特徵向量是 $P\mathbf v$，被換了座標。特徵值、行列式、trace、rank 都一樣。行列式相同就是上面中山 109 #18 那題。
 
 </div>
 
