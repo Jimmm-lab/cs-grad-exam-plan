@@ -2912,134 +2912,322 @@ $$P\begin{bmatrix}1&0\\0&0\end{bmatrix}P^{-1}=\begin{bmatrix}1&0\\1&0\end{bmatri
 !!! key "一句話重點"
     特徵向量是「被 $A$ 作用以後**方向不變**、只被拉長 $\lambda$ 倍」的向量。找到 $n$ 個獨立的特徵向量，就能寫成 $A=PDP^{-1}$，$A^n$、$f(A)$ 都變得很好算。中山 16 年裡有 13 年考這個單元，**一定要練到又快又準**。
 
+#### 考卷上的英文
+
+| 英文 | 意思 | 考卷上的句子 |
+|---|---|---|
+| eigenvalue／eigenvector | 特徵值／特徵向量 | Find the eigenvalues and the corresponding eigenvectors of the matrix $A$.（中山 103） |
+| corresponding／associated | 對應的 | And Find the associated eigenvectors.（中山 106） |
+| respective | 各自對應的（照順序配對） | with respective eigenvectors $s_1$, $s_2$, $s_3$（中山 115） |
+| characteristic polynomial | 特徵多項式 ${\det(\lambda I-A)}$ | Find the characteristic polynomial of $A$.（中山 110） |
+| diagonalize／diagonalizable | 對角化／可以對角化 | Confirm that $P$ diagonalizes $A$, and then compute $A^{11}$.（中正 114） |
+| makes matrix $A$ diagonal | 讓 $A$ 變成對角矩陣，也就是對角化 | Find matrix $P$ that makes matrix $A$ diagonal（中山 103） |
+| the $n$-th power | $n$ 次方 | Find the n-th power of matrix $A$, that is, $A^n$.（中山 103） |
+| trace | 跡：對角線的和，記作 tr | Trace of $A$ : tr($A$) = 7（中正 112） |
+| transition probability | 轉移機率 | Give a matrix $A$ representing the state transition probabilities.（中山 102） |
+| simple matrix | 可以對角化的矩陣（有些書指特徵值全部相異） | The matrix $A$ is a simple matrix.（中山 109） |
+| multiple answers | 答案可能不只一個（複選） | Note that there may be *multiple* answers to this question.（中正 113） |
+
 ### 5.0 觀念課：方向不變的向量 {#u5-0}
 
-#### 先看一個例子
+#### 大部分的向量都會被轉歪
+
+[單元 4](#u4-0) 說過，矩陣 $A$ 會把平面上每個向量搬到新的位置。大部分的向量搬完以後**方向變了**，離開了原本那條通過原點的直線。但有少數特別的向量，搬完以後**還在原本的直線上**，只是被拉長、縮短或反向。這些就是**特徵向量**，拉長的倍數就是**特徵值**（3Blue1Brown 第 14 集）。
 
 $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ 作用在三個向量上：
 
+<figure class="fig">
+<svg viewBox="0 0 300 230" style="max-width:360px" role="img" aria-label="A 等於 2 1 1 2。灰色是原本的向量，彩色是乘上 A 以後。v=(1,1) 被拉長 3 倍，還在同一條直線上；w=(1,-1) 不動；u=(1,0) 被送到 (2,1)，方向變了。">
+<path class="ax" d="M8,172 H292 M90,226 V6"/>
+<path class="dash" d="M38,224 L228,34 M14,96 L144,226"/>
+<path class="arw-b" d="M90,172 L204.3,57.7"/>
+<path class="ah-b" d="M210,52 L206.5,62.6 L199.4,55.5 Z"/>
+<path class="arw" d="M90,172 L124.3,137.7"/>
+<path class="ah" d="M130,132 L126.5,142.6 L119.4,135.5 Z"/>
+<path class="arw-c" d="M90,172 L124.3,206.3"/>
+<path class="ah-c" d="M130,212 L119.4,208.5 L126.5,201.4 Z"/>
+<path class="arw-a" d="M90,172 L162.8,135.6"/>
+<path class="ah-a" d="M170,132 L163.3,140.9 L158.8,132 Z"/>
+<path class="arw" d="M90,172 L122,172"/>
+<path class="ah" d="M130,172 L120,177 L120,167 Z"/>
+<text x="222" y="62" class="tb">Av = 3v</text>
+<text x="124" y="128" text-anchor="end">v</text>
+<text x="176" y="137" class="ta">Au = (2, 1)</text>
+<text x="126" y="191" text-anchor="middle">u</text>
+<text x="138" y="216" class="tc">w = Aw</text>
+</svg>
+<figcaption>灰色是原本的向量，彩色是乘上 A 以後。v = (1, 1) 被拉長 3 倍，還在同一條虛線上；w = (1, −1) 乘完完全不動（拉長 1 倍）；u = (1, 0) 被送到 (2, 1)，離開了原本的直線。v、w 是特徵向量，u 不是。</figcaption>
+</figure>
+
 | $\mathbf v$ | $A\mathbf v$ | 方向變了嗎 |
 |---|---|---|
-| $(1,0)$ | $(2,1)$ | 變了 |
-| $(1,1)$ | ${(3,3)=3(1,1)}$ | **沒變**，拉長 3 倍 |
+| ${(1,0)}$ | ${(2,1)}$ | 變了 |
+| ${(1,1)}$ | ${(3,3)=3(1,1)}$ | **沒變**，拉長 3 倍 |
 | ${(1,-1)}$ | ${(1,-1)=1\cdot(1,-1)}$ | **沒變**，長度也不變 |
 
-$(1,1)$ 是特徵值 3 的**特徵向量**，$(1,-1)$ 是特徵值 1 的特徵向量。
+${(1,1)}$ 是特徵值 3 的**特徵向量**，${(1,-1)}$ 是特徵值 1 的特徵向量。特徵向量乘上任何非零倍數還是特徵向量（${(2,2)}$ 也被拉長 3 倍），所以答案寫 ${(1,1)}$ 或 ${(2,2)}$ 都對，通常取最簡單的整數。
 
 #### 定義與求法
 
-$$A\mathbf v=\lambda\mathbf v,\qquad\mathbf v\ne\mathbf 0$$
+$$A\mathbf v=\lambda\mathbf v,\quad\mathbf v\ne\mathbf 0$$
 
-移項：$(A-\lambda I)\mathbf v=\mathbf 0$。要有**非零**解，$A-\lambda I$ 必須不可逆（[2.4](#u2-4)），也就是
+**怎麼找**：移項得 $A\mathbf v-\lambda\mathbf v=\mathbf 0$，也就是 $(A-\lambda I)\mathbf v=\mathbf 0$（$\lambda\mathbf v$ 要寫成 $\lambda I\mathbf v$ 才能和 $A\mathbf v$ 合併）。這是一個齊次方程組，$\mathbf v=\mathbf 0$ 永遠是解，但特徵向量不能是 $\mathbf 0$。要有**非零**解，$A-\lambda I$ 必須不可逆（可逆的話只有零解，[2.4](#u2-4)），也就是
 
-$$\det(A-\lambda I)=0\qquad(\text{特徵方程式})$$
+$$\det(A-\lambda I)=0$$
+
+這叫**特徵方程式**，左邊展開是 $\lambda$ 的多項式，叫**特徵多項式**。
 
 **兩個步驟**：
 
 1. 解 $\det(A-\lambda I)=0$，得到特徵值 $\lambda$。
-2. 每個 $\lambda$ 代回去解 $(A-\lambda I)\mathbf v=\mathbf 0$（[單元 1](#u1-0) 的齊次方程組），null space 的基底就是特徵向量。
+2. 每個 $\lambda$ 代回去，解 $(A-\lambda I)\mathbf v=\mathbf 0$（[單元 1](#u1-0) 的齊次方程組）。null space 的基底就是特徵向量。
 
-用上面的例子跑一次：$\det\begin{bmatrix}2-\lambda&1\\1&2-\lambda\end{bmatrix}=(2-\lambda)^2-1=(\lambda-1)(\lambda-3)$，$\lambda=1,3$。$\lambda=3$ 時 $A-3I=\begin{bmatrix}-1&1\\1&-1\end{bmatrix}$，解出 $\mathbf v=(1,1)$ ✓。
+用上面的例子跑一次：
+
+$$\det\begin{bmatrix}2-\lambda&1\\1&2-\lambda\end{bmatrix}=(2-\lambda)^2-1$$
+
+因式分解 ${(2-\lambda)^2-1=(\lambda-1)(\lambda-3)}$，所以 $\lambda=1,3$。$\lambda=3$ 時 $A-3I=\begin{bmatrix}-1&1\\1&-1\end{bmatrix}$，方程式 $-v_1+v_2=0$，取 $\mathbf v={(1,1)}$ ✓。
 
 #### 不用算就知道的事
 
 - **特徵值加起來 ＝ trace**（對角線和），**乘起來 ＝ 行列式**。拿來驗算。
 - **三角矩陣的特徵值就是對角線**。
-- **2×2**：特徵方程式是 $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$。
-- **3×3**：$\det(\lambda I-A)=\lambda^3-(\operatorname{tr}A)\lambda^2+(M_{11}+M_{22}+M_{33})\lambda-\det A$，$M_{ii}$ 是刪掉第 $i$ 列第 $i$ 欄的 2×2 行列式。手算時這條公式比硬展開不容易錯。
-- 0 是特徵值 ⟺ $A$ 不可逆。
+- **2×2**：特徵方程式是 ${\lambda^2-(\operatorname{tr}A)\lambda+\det A=0}$。
+- **3×3**：$\det(\lambda I-A)=\lambda^3-(\operatorname{tr}A)\lambda^2+S\lambda-\det A$，其中 ${S=M_{11}+M_{22}+M_{33}}$，$M_{ii}$ 是刪掉第 $i$ 列第 $i$ 欄剩下的 2×2 行列式（主子式）。手算時這條公式比硬展開不容易錯。
+- 0 是特徵值 ⟺ $\det A=0$ ⟺ $A$ 不可逆。
 
-#### 對角化：換一組基底，矩陣就變對角
+#### 對角化：用特徵向量當基底，矩陣就變對角
 
 如果 $A$ 有 $n$ 個獨立的特徵向量 $\mathbf v_1,\dots,\mathbf v_n$（特徵值 $\lambda_1,\dots,\lambda_n$），令
 
-$$P=\big[\,\mathbf v_1\ \cdots\ \mathbf v_n\,\big],\qquad D=\begin{bmatrix}\lambda_1&&\\&\ddots&\\&&\lambda_n\end{bmatrix}$$
+$$P=\big[\,\mathbf v_1\ \cdots\ \mathbf v_n\,\big],\quad D=\begin{bmatrix}\lambda_1&&\\&\ddots&\\&&\lambda_n\end{bmatrix}$$
 
-則 $AP=PD$，也就是 $A=PDP^{-1}$。**$P$ 的第幾欄對應 $D$ 的第幾個特徵值，順序要一致**。
+$A\mathbf v_i=\lambda_i\mathbf v_i$ 這 $n$ 條並排寫，就是 $AP=PD$（$PD$ 是把 $P$ 的第 $i$ 欄乘上 $\lambda_i$）。$P$ 的欄獨立，所以可逆，兩邊右乘 $P^{-1}$：
 
-好處：$A^n=PD^nP^{-1}$，而 $D^n$ 只要把對角線各自 $n$ 次方。
+$$A=PDP^{-1}$$
+
+**$P$ 的第幾欄對應 $D$ 的第幾個特徵值，順序要一致**。
+
+**為什麼叫「對角化」**：這就是 [4.4](#u4-4) 的換基底。用特徵向量當基底，$A$ 做的事只是「沿著每個特徵向量的方向，各自拉長 $\lambda_i$ 倍」，所以在這組基底下的矩陣是對角矩陣 $D$。
+
+**好處**：算次方時，中間的 $P^{-1}P=I$ 會消掉：
+
+$$A^2=PD\underbrace{P^{-1}P}_{I}DP^{-1}=PD^2P^{-1}$$
+
+同理 $A^n=PD^nP^{-1}$，而 $D^n$ 只要把對角線各自 $n$ 次方。
 
 !!! read "還不懂？看別人怎麼講"
-    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 14 集「特徵向量與特徵值」，用動畫看「方向不變」是什麼意思，最後講對角化為什麼能算 $A^n$；第 15 集講 2×2 特徵值的快速算法。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
+    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 14 集「特徵向量與特徵值」，用動畫看「方向不變」是什麼意思，最後講為什麼用特徵向量當基底能算 $A^n$；第 15 集講 2×2 特徵值的快速算法。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
+    - **互動教科書（英文）**：〈Interactive Linear Algebra〉的 [Eigenvalues and Eigenvectors](https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/05%3A_Eigenvalues_and_Eigenvectors/5.01%3A_Eigenvalues_and_Eigenvectors)（LibreTexts 版）有很多「哪個向量方向不變」的互動圖；[Diagonalization](https://textbooks.math.gatech.edu/ila/diagonalization.html) 一節講 5.2 的「能不能對角化」。
+    - **MIT 公開課（英文）**：Strang〈18.06〉[第 21 講 Eigenvalues and Eigenvectors](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/)、[第 22 講 Diagonalization and Powers of A](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/)，第 22 講正好是 5.3 的 $A^n$。
 
 #### 換你試試（答案就在下面，先遮住）
 
 **T-1.** 求 $\begin{bmatrix}4&1\\2&3\end{bmatrix}$ 的特徵值和特徵向量。
 
 ??? quiz "看答案"
-    $\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)$。$\lambda=2$：$A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$，$\mathbf v=(1,-2)$。$\lambda=5$：$A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$，$\mathbf v=(1,1)$。驗算：$2+5=7=\operatorname{tr}$ ✓，$2\cdot5=10=\det$ ✓。
+    **特徵值**：$\operatorname{tr}=7$、$\det=12-2=10$，特徵方程式 $\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)=0$。
+
+    **特徵向量**：
+
+    - $\lambda=2$：$A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$，$2v_1+v_2=0$，$\mathbf v={(1,-2)}$。
+    - $\lambda=5$：$A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$，$-v_1+v_2=0$，$\mathbf v={(1,1)}$。
+
+    **驗算**：$2+5=7=\operatorname{tr}$ ✓，$2\cdot5=10=\det$ ✓；$A{(1,1)}={(5,5)}$ ✓。
 
 **T-2.** $\begin{bmatrix}3&5&-1\\0&-2&7\\0&0&4\end{bmatrix}$ 的特徵值？
 
 ??? quiz "看答案"
-    上三角，直接讀對角線：$3,-2,4$。
+    上三角，直接讀對角線：$3,-2,4$。理由：$A-\lambda I$ 還是上三角，行列式是對角線相乘 $(3-\lambda)(-2-\lambda)(4-\lambda)$。
 
 ### 5.1 求特徵值與特徵向量（3×3） {#u5-1}
 
 **步驟模板**
 
-1. 用 trace、主子式、行列式寫出特徵多項式（或挑 0 多的列展開 $\det(A-\lambda I)$）。
-2. **因式分解**：試 $\pm1,\pm2,\dots$（常數項的因數），找到一個根後用長除法或綜合除法降成二次式。
+1. 用 trace、主子式和、行列式寫出特徵多項式（或挑 0 多的列、欄展開 $\det(A-\lambda I)$）。
+2. **因式分解**：試常數項的因數 $\pm1,\pm2,\dots$，找到一個根 $r$ 以後，用綜合除法除以 $(\lambda-r)$，降成二次式。
 3. 每個 $\lambda$ 解 $(A-\lambda I)\mathbf v=\mathbf 0$。
-4. **3×3 的捷徑**：$A-\lambda I$ 的 rank 是 2 時，任取兩個**不成比例**的列做外積，就是特徵向量（外積垂直這兩列，所以乘上去都是 0）。
-5. **驗算**：$A\mathbf v=\lambda\mathbf v$，至少驗一個分量。
+4. **3×3 的捷徑**：$A-\lambda I$ 的 rank 是 2 時，任取兩個**不成比例**的列做外積，就是特徵向量。理由：外積和這兩列都垂直，所以乘上去兩列都得 0；第三列是前兩列的組合，也得 0。
+5. **驗算**：特徵值的和 ＝ trace、積 ＝ 行列式；特徵向量代回 $A\mathbf v=\lambda\mathbf v$，至少驗一個分量。
 
-!!! example "中山乙組 106 Q3（18%）：$A=\begin{bmatrix}2&1&2\\2&2&-2\\3&1&1\end{bmatrix}$，求特徵多項式、特徵值、特徵向量"
-    **3.1 特徵多項式**：$\operatorname{tr}A=5$；主子式 $M_{11}=\begin{vmatrix}2&-2\\1&1\end{vmatrix}=4$、$M_{22}=\begin{vmatrix}2&2\\3&1\end{vmatrix}=-4$、$M_{33}=\begin{vmatrix}2&1\\2&2\end{vmatrix}=2$，和是 2；$\det A=2(2+2)-1(2+6)+2(2-6)=-8$。
+!!! example "中山乙組 106 Q3（18%）"
+    <div class="en-q" markdown="1">
+
+    3\. (18%) The matrix is $A=\begin{bmatrix}2&1&2\\2&2&-2\\3&1&1\end{bmatrix}$
+
+    3.1 (3%) Find the characteristic polynomial.
+
+    3.2 (6%) Find the eigenvalues,
+
+    3.3 (9%) And Find the associated eigenvectors.
+
+    </div>
+
+    **這題在問什麼**　標準的三步驟：特徵多項式 → 特徵值 → 每個特徵值對應的特徵向量（associated eigenvectors）。
+
+    **怎麼解**　照步驟模板。這個矩陣沒有很多 0，用 trace、主子式、行列式組出特徵多項式最快。
+
+    **詳解 3.1**　$\operatorname{tr}A=2+2+1=5$。主子式：
+
+    - $M_{11}=\begin{vmatrix}2&-2\\1&1\end{vmatrix}=4$（刪第 1 列第 1 欄）
+    - $M_{22}=\begin{vmatrix}2&2\\3&1\end{vmatrix}=-4$
+    - $M_{33}=\begin{vmatrix}2&1\\2&2\end{vmatrix}=2$
+
+    和是 $2$。行列式沿第 1 列展開：$\det A=2(2+2)-1(2+6)+2(2-6)=-8$。
 
     $$\det(\lambda I-A)=\lambda^3-5\lambda^2+2\lambda+8$$
 
-    **3.2 特徵值**：試 $\lambda=-1$：$-1-5-2+8=0$ ✓。除以 $(\lambda+1)$ 得 $\lambda^2-6\lambda+8=(\lambda-2)(\lambda-4)$。
+    **詳解 3.2**　常數項 8 的因數試 $\lambda=-1$：$-1-5-2+8=0$ ✓。用綜合除法除以 $(\lambda+1)$：
+
+    | | $\lambda^3$ | $\lambda^2$ | $\lambda$ | 常數 |
+    |---|---|---|---|---|
+    | 係數 | 1 | $-5$ | 2 | 8 |
+    | 乘 $-1$ 往右加 | | $-1$ | 6 | $-8$ |
+    | 結果 | 1 | $-6$ | 8 | 0 |
+
+    商是 $\lambda^2-6\lambda+8=(\lambda-2)(\lambda-4)$，所以
 
     $$\lambda=-1,\ 2,\ 4$$
 
-    驗算：和 $-1+2+4=5=\operatorname{tr}A$，積 $(-1)\cdot2\cdot4=-8=\det A$ ✓。
+    驗算：和 $-1+2+4=5=\operatorname{tr}A$ ✓，積 $(-1)\cdot2\cdot4=-8=\det A$ ✓。
 
-    **3.3 特徵向量**（用外積捷徑）：
+    **詳解 3.3**（用外積捷徑）
 
-    - $\lambda=4$：$A-4I=\begin{bmatrix}-2&1&2\\2&-2&-2\\3&1&-3\end{bmatrix}$，前兩列外積 $(2,0,2)$，取 $\mathbf v=(1,0,1)$。
-    - $\lambda=2$：$A-2I=\begin{bmatrix}0&1&2\\2&0&-2\\3&1&-1\end{bmatrix}$，前兩列外積 $(-2,4,-2)$，取 $\mathbf v=(1,-2,1)$。
-    - $\lambda=-1$：$A+I=\begin{bmatrix}3&1&2\\2&3&-2\\3&1&2\end{bmatrix}$，第 1、3 列一樣，用第 1、2 列：外積 $(-8,10,7)$。
+    - $\lambda=4$：$A-4I=\begin{bmatrix}-2&1&2\\2&-2&-2\\3&1&-3\end{bmatrix}$，前兩列外積 ${(2,0,2)}$，取 $\mathbf v={(1,0,1)}$。
+    - $\lambda=2$：$A-2I=\begin{bmatrix}0&1&2\\2&0&-2\\3&1&-1\end{bmatrix}$，前兩列外積 ${(-2,4,-2)}$，取 $\mathbf v={(1,-2,1)}$。
+    - $\lambda=-1$：$A+I=\begin{bmatrix}3&1&2\\2&3&-2\\3&1&2\end{bmatrix}$，第 1、3 列一樣，改用第 1、2 列：外積 ${(-8,10,7)}$。
 
-    **驗算** $\lambda=-1$：$A(-8,10,7)=(-16+10+14,\ -16+20-14,\ -24+10+7)=(8,-10,-7)=-1\cdot(-8,10,7)$ ✓。
+    **驗算**　$\lambda=-1$ 代回去：
 
-!!! example "中山乙組 113 Q1（15%）：求 $A=\begin{bmatrix}1&0&-2\\0&5&0\\-2&0&4\end{bmatrix}$ 的特徵值"
-    第 2 列只有中間一個數，沿第 2 列展開：
+    $$A\begin{bmatrix}-8\\10\\7\end{bmatrix}=\begin{bmatrix}-16+10+14\\-16+20-14\\-24+10+7\end{bmatrix}=\begin{bmatrix}8\\-10\\-7\end{bmatrix}$$
 
-    $$\det(A-\lambda I)=(5-\lambda)\begin{vmatrix}1-\lambda&-2\\-2&4-\lambda\end{vmatrix}=(5-\lambda)(\lambda^2-5\lambda)=-\lambda(\lambda-5)^2$$
+    正好是 $-1\cdot{(-8,10,7)}$ ✓。
 
-    特徵值 $0,5,5$。驗算：和 $10=1+5+4$ ✓；有 0 表示 $\det A=0$，確實第 1、3 列成比例。
+!!! example "中山乙組 113 Q1（15%）"
+    <div class="en-q" markdown="1">
 
-!!! example "中山乙組 110 Q2（15%）：$A=\begin{bmatrix}3&0&0\\0&2&1\\0&1&2\end{bmatrix}$，求特徵多項式和特徵值"
-    沿第 1 列展開：$(3-\lambda)[(2-\lambda)^2-1]=(3-\lambda)(\lambda-1)(\lambda-3)$。
+    1\.(15%) Let $A$ denote the matrix. Find the eigenvalues for $A$.
 
-    特徵多項式 $(\lambda-3)^2(\lambda-1)$（差一個負號也算對，寫清楚你用 $\det(\lambda I-A)$ 還是 $\det(A-\lambda I)$），特徵值 $3,3,1$。
+    $$A=\begin{bmatrix}1&0&-2\\0&5&0\\-2&0&4\end{bmatrix}$$
+
+    </div>
+
+    **這題在問什麼**　只要特徵值，不用特徵向量。
+
+    **怎麼解**　第 2 列只有中間一個數不是 0，沿第 2 列展開 $\det(A-\lambda I)$，一次就分解出一個因式。
+
+    **詳解**
+
+    $$\det(A-\lambda I)=(5-\lambda)\begin{vmatrix}1-\lambda&-2\\-2&4-\lambda\end{vmatrix}$$
+
+    2×2 的部分：$(1-\lambda)(4-\lambda)-4=\lambda^2-5\lambda=\lambda(\lambda-5)$。所以 $\det(A-\lambda I)=-\lambda(\lambda-5)^2$，特徵值 $0,5,5$。
+
+    **驗算**　和 $0+5+5=10=1+5+4$ ✓。有特徵值 0，表示 $\det A=0$：確實第 1 列 ${(1,0,-2)}$ 和第 3 列 ${(-2,0,4)}$ 成比例 ✓。
+
+!!! example "中山乙組 110 Q2（15%）"
+    <div class="en-q" markdown="1">
+
+    2\. (15%) Consider the matrix
+
+    $$A=\begin{bmatrix}3&0&0\\0&2&1\\0&1&2\end{bmatrix}$$
+
+    2.1 (10%) Find the characteristic polynomial of $A$.
+
+    2.2 (5%) Find the eigenvalues for $A$.
+
+    </div>
+
+    **這題在問什麼**　特徵多項式和特徵值，配分大部分在 2.1，所以展開過程要寫清楚。
+
+    **怎麼解**　第 1 列只有一個非零的數，沿第 1 列展開。
+
+    **詳解**
+
+    $$\det(A-\lambda I)=(3-\lambda)\big[(2-\lambda)^2-1\big]$$
+
+    $$=(3-\lambda)(\lambda-1)(\lambda-3)$$
+
+    特徵多項式寫成 $\det(\lambda I-A)=(\lambda-3)^2(\lambda-1)$。兩種寫法差一個負號（3×3 時 $\det(A-\lambda I)=-\det(\lambda I-A)$），都算對，**寫清楚你用的是哪一個**。特徵值 $3,3,1$。
+
+    **驗算**　和 $3+3+1=7=\operatorname{tr}A$ ✓；積 $9=\det A=3(4-1)$ ✓。
 
 #### 換你試試
 
-**T-1.**（中山乙組 105 Q1 的特徵值部分）兩個鹽水槽的濃度變化寫成 $\mathbf x'=A\mathbf x$，$A=\begin{bmatrix}-\frac1{10}&\frac1{15}\\\frac1{10}&-\frac1{15}\end{bmatrix}$。求特徵值和特徵向量。（原題後面要解微分方程，甲組不考。）
+<div class="exq" markdown="1">
+
+**T-1.**（中山乙組 105 Q1 的 1.2、1.3，8%）A、B 兩個槽各裝鹽水（200、300 加侖），兩條管子每分鐘各把 20 加侖從 A 抽到 B、從 B 抽到 A。槽裡鹽的量 $x(t)$、$y(t)$ 滿足 $\mathbf x'=A\mathbf x$，
+
+$$A=\begin{bmatrix}-\frac1{10}&\frac1{15}\\\frac1{10}&-\frac1{15}\end{bmatrix}$$
+
+這是 1.1 的答案（推法在答案裡）。求 $A$ 的特徵多項式、特徵值和特徵向量。
+
+<div class="en-q" markdown="1">
+
+1\. (24%) Suppose that we have a system (showing in Figure 1) consisting of two interconnected tanks, each containing a brine solution. Tank A contains $x(t)$ pounds of salt in 200 gallons of brine, and tank B contains $y(t)$ pounds of salt in 300 gallons of brine. The mixture in each tank is kept uniform by constant stirring. When $t = 0$, brine is pumped from tank A to tanks B at 20 gallons/minute and from tank B to tank A at 20 gallons/minute. If $x(0) = 10$ and $y(0) = 40$.
+
+<div class="dim" markdown="1">
+
+1.1 (4%) Please find the system of the differential equation in matrix form.
+
+</div>
+
+1.2 (4%) Please find the characteristic polynomial of the coefficient matrix from 1.1.
+
+1.3 (4%) Please find the eigenvalues and associated eigenvectors from 1.1 and 1.2.
+
+<div class="dim" markdown="1">
+
+1.4 (4%) Please find the general solution in matrix form.
+
+1.5 (8%) Please find the amount of salt in each tank at time t.
+
+</div>
+
+</div>
+
+</div>
 
 ??? quiz "看答案"
-    $\operatorname{tr}A=-\frac1{10}-\frac1{15}=-\frac16$，$\det A=\frac1{150}-\frac1{150}=0$。特徵方程式 $\lambda^2+\frac16\lambda=0$，$\lambda=0,-\frac16$。
+    **1.1 的 $A$ 怎麼來**（了解就好）：A 槽的濃度是每加侖 $\frac x{200}$ 磅，每分鐘流出 20 加侖，帶走 ${20\cdot\frac x{200}=\frac x{10}}$ 磅；從 B 流進來 ${20\cdot\frac y{300}=\frac y{15}}$ 磅。所以 ${x'=-\frac x{10}+\frac y{15}}$。B 槽剛好相反：${y'=\frac x{10}-\frac y{15}}$。
 
-    $\lambda=0$：$-\frac x{10}+\frac y{15}=0$，乘 30 得 $-3x+2y=0$，$\mathbf v=(2,3)$。$\lambda=-\frac16$：$(-\frac1{10}+\frac16)x+\frac1{15}y=0$，即 $\frac1{15}x+\frac1{15}y=0$，$\mathbf v=(1,-1)$。
+    **1.2**　$\operatorname{tr}A=-\frac1{10}-\frac1{15}=-\frac16$，$\det A=\frac1{150}-\frac1{150}=0$。特徵多項式 ${\lambda^2+\frac16\lambda=\lambda\big(\lambda+\frac16\big)}$。
+
+    **1.3**　特徵值 $\lambda=0,\ -\frac16$。
+
+    - $\lambda=0$：$-\frac x{10}+\frac y{15}=0$，乘 30 得 $-3x+2y=0$，$\mathbf v={(2,3)}$。
+    - $\lambda=-\frac16$：$\big(-\frac1{10}+\frac16\big)x+\frac1{15}y=0$，也就是 $\frac1{15}x+\frac1{15}y=0$，$\mathbf v={(1,-1)}$。
+
+    **驗算**：
+
+    $$A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}-\frac1{10}-\frac1{15}\\\frac1{10}+\frac1{15}\end{bmatrix}=\begin{bmatrix}-\frac16\\\frac16\end{bmatrix}$$
+
+    正好是 $-\frac16{(1,-1)}$ ✓。
 
     **分數太多時，先把整個矩陣乘 30**：$30A$ 的特徵值是 $A$ 的 30 倍，特徵向量一樣。
+
+    1.4、1.5（淡色）是微分方程，甲組不考。有興趣的話：解是 $\mathbf x(t)=c_1{(2,3)}+c_2e^{-t/6}{(1,-1)}$，代 $x(0)=10$、$y(0)=40$ 得 $x=20-10e^{-t/6}$、$y=30+10e^{-t/6}$。時間夠久，鹽照容量 200 : 300 分配成 20 : 30，正好是特徵值 0 的特徵向量 ${(2,3)}$ 的方向。
 
 **T-2.** 求 $\begin{bmatrix}1&2&0\\2&1&0\\0&0&3\end{bmatrix}$ 的特徵值和特徵向量。
 
 ??? quiz "看答案"
-    沿第 3 列展開：$(3-\lambda)[(1-\lambda)^2-4]=(3-\lambda)(\lambda-3)(\lambda+1)$，特徵值 $3,3,-1$。
+    **特徵值**：沿第 3 列展開，$(3-\lambda)[(1-\lambda)^2-4]=(3-\lambda)(\lambda-3)(\lambda+1)$，特徵值 $3,3,-1$。
 
-    $\lambda=3$：$A-3I=\begin{bmatrix}-2&2&0\\2&-2&0\\0&0&0\end{bmatrix}$，$x_1=x_2$、$x_3$ 自由：$(1,1,0)$、$(0,0,1)$。$\lambda=-1$：$A+I=\begin{bmatrix}2&2&0\\2&2&0\\0&0&4\end{bmatrix}$，$(1,-1,0)$。
+    **特徵向量**：
+
+    - $\lambda=3$：$A-3I=\begin{bmatrix}-2&2&0\\2&-2&0\\0&0&0\end{bmatrix}$，只剩 $x_1=x_2$，$x_3$ 自由：${(1,1,0)}$、${(0,0,1)}$。二重根，有 2 個獨立的特徵向量。
+    - $\lambda=-1$：$A+I=\begin{bmatrix}2&2&0\\2&2&0\\0&0&4\end{bmatrix}$，$x_1=-x_2$、$x_3=0$：${(1,-1,0)}$。
+
+    **驗算**：$3+3-1=5=\operatorname{tr}$ ✓。
 
 ### 5.2 能不能對角化 {#u5-2}
 
 $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 ⟺ **每個特徵值的幾何重數等於代數重數**。
 
 - **代數重數**：$\lambda$ 是特徵多項式的幾重根。
-- **幾何重數**：$\lambda$ 有幾個獨立的特徵向量 $=\dim N(A-\lambda I)=n-\operatorname{rank}(A-\lambda I)$。
-- 幾何重數 $\le$ 代數重數，而且至少是 1。
+- **幾何重數**：$\lambda$ 有幾個獨立的特徵向量，也就是 $\dim N(A-\lambda I)=n-\operatorname{rank}(A-\lambda I)$（[3.4](#u3-4) 的 rank–nullity）。
+- 一定有 1 $\le$ 幾何重數 $\le$ 代數重數。
+
+**為什麼重根會出問題**：特徵向量不夠多，就湊不出 $n$ 欄的可逆矩陣 $P$。最典型的例子是推移（shear）$\begin{bmatrix}1&1\\0&1\end{bmatrix}$：特徵值 1、1，但只有 $x$ 軸方向不變（3Blue1Brown 第 14 集的例子），只有一個特徵方向，不能對角化。
 
 **判斷流程**
 
@@ -3047,181 +3235,414 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
 2. 有重根 → 只檢查重根：算 $\operatorname{rank}(A-\lambda I)$，看 $n-\operatorname{rank}$ 是否等於重數。
 3. 實對稱矩陣 → 一定可以對角化（[單元 7](#u7-0)）。
 
-!!! example "中山乙組 108 Q2（10%）：哪一個矩陣可以對角化？（題目寫 diagonal matrix，意思是 diagonalizable）"
-    $$(A)\begin{bmatrix}4&6&-2\\-1&-1&1\\0&0&1\end{bmatrix}\ (B)\begin{bmatrix}4&6&-2\\-1&-1&1\\0&0&3\end{bmatrix}\ (C)\begin{bmatrix}2&0&0\\1&2&0\\0&0&-1\end{bmatrix}\ (D)\begin{bmatrix}-1&-3&-9\\0&5&18\\0&-2&-7\end{bmatrix}$$
+!!! example "中山乙組 108 Q2（10%）"
+    <div class="en-q" markdown="1">
 
-    (A)、(B) 的左上 2×2 $\begin{bmatrix}4&6\\-1&-1\end{bmatrix}$ 特徵值是 $\lambda^2-3\lambda+2=0$ 的根 $1,2$。
+    I\. All the following questions are multiple-choice questions.
+
+    2\. (10%) Please determine which the following matrix is a diagonal matrix.
+
+    (A) $\begin{bmatrix}4&6&-2\\-1&-1&1\\0&0&1\end{bmatrix}$; (B) $\begin{bmatrix}4&6&-2\\-1&-1&1\\0&0&3\end{bmatrix}$; (C) $\begin{bmatrix}2&0&0\\1&2&0\\0&0&-1\end{bmatrix}$;(D) $\begin{bmatrix}-1&-3&-9\\0&5&18\\0&-2&-7\end{bmatrix}$
+
+    </div>
+
+    **這題在問什麼**　選擇題。字面上問「哪一個是 diagonal matrix（對角矩陣）」，但四個都明顯不是對角矩陣，題目的意思是 **diagonalizable**（可以對角化）。
+
+    **怎麼解**　照判斷流程：先求特徵值；全部不同就可以；有重根就算 $\operatorname{rank}(A-\lambda I)$。(A)、(B) 的第 3 列是 ${(0,0,\ast)}$，沿第 3 列展開，特徵值是右下角那個數加上左上 2×2 的特徵值。
+
+    **詳解**　(A)、(B) 的左上 2×2 $\begin{bmatrix}4&6\\-1&-1\end{bmatrix}$：$\operatorname{tr}=3$、$\det=-4+6=2$，特徵值是 $\lambda^2-3\lambda+2=0$ 的根 $1,2$。
 
     - (A)：特徵值 $1,2,1$，1 是二重根。$A-I=\begin{bmatrix}3&6&-2\\-1&-2&1\\0&0&0\end{bmatrix}$ 前兩列不成比例，rank 2，幾何重數 $3-2=1<2$，**不行**。
     - (B)：特徵值 $1,2,3$ 全部不同，**可以**。
     - (C)：下三角，特徵值 $2,2,-1$。$C-2I=\begin{bmatrix}0&0&0\\1&0&0\\0&0&-3\end{bmatrix}$ rank 2，幾何重數 1，**不行**。
-    - (D)：第 1 欄只有 $-1$，特徵值是 $-1$ 和 $\begin{bmatrix}5&18\\-2&-7\end{bmatrix}$ 的特徵值（$\lambda^2+2\lambda+1=0$，$-1,-1$），三重根 $-1$。$D+I$ 每一列都是 $(0,1,3)$ 的倍數，rank 1，幾何重數 $2<3$，**不行**。
+    - (D)：第 1 欄只有 $-1$，特徵值是 $-1$ 和 $\begin{bmatrix}5&18\\-2&-7\end{bmatrix}$ 的特徵值（${\lambda^2+2\lambda+1=0}$，$-1,-1$），三重根 $-1$。$D+I$ 每一列都是 ${(0,1,3)}$ 的倍數，rank 1，幾何重數 $2<3$，**不行**。
 
     答案 **(B)**。
 
-!!! example "中山乙組 107 Q5（30%）：$A=\begin{bmatrix}3&1&1\\2&4&2\\-1&-1&1\end{bmatrix}$。5.1 特徵值與特徵向量；5.2 求讓 $A$ 對角化的 $P$；5.3 $A^T$、$A^{-1}$ 也能對角化嗎？"
-    **5.1**：$\operatorname{tr}A=8$，主子式 $6+4+10=20$，$\det A=16$：
+    **驗算**　(B) 的三個特徵值和 $1+2+3=6=4-1+3=\operatorname{tr}$ ✓。
 
-    $$\lambda^3-8\lambda^2+20\lambda-16=(\lambda-2)^2(\lambda-4)$$
+!!! example "中山乙組 107 Q5（30%）"
+    <div class="en-q" markdown="1">
 
-    - $\lambda=2$（二重根）：$A-2I=\begin{bmatrix}1&1&1\\2&2&2\\-1&-1&-1\end{bmatrix}$，rank 1，只剩 $x_1+x_2+x_3=0$：$(-1,1,0)$、$(-1,0,1)$。**幾何重數 2 = 代數重數**。
-    - $\lambda=4$：$A-4I=\begin{bmatrix}-1&1&1\\2&0&2\\-1&-1&-3\end{bmatrix}$，前兩列外積 $(2,4,-2)$，取 $(1,2,-1)$。
+    5\. (30%) Let matrix $A=\begin{bmatrix}3&1&1\\2&4&2\\-1&-1&1\end{bmatrix}$.
 
-    **5.2**：$P=\begin{bmatrix}-1&-1&1\\1&0&2\\0&1&-1\end{bmatrix}$，$D=\begin{bmatrix}2&0&0\\0&2&0\\0&0&4\end{bmatrix}$，$P^{-1}AP=D$。
+    5.1 (10%) Please find the eigenvalues and the corresponding eigenvector of the matrix $A$.
 
-    **5.3 都可以**。$A=PDP^{-1}$ 轉置得 $A^T=(P^{-1})^TDP^T=QDQ^{-1}$，其中 $Q=(P^T)^{-1}$。$A$ 沒有 0 特徵值所以可逆，$A^{-1}=PD^{-1}P^{-1}$，$D^{-1}=\operatorname{diag}(\frac12,\frac12,\frac14)$ 也是對角矩陣。
+    5.2 (10%) Find matrix $P$ that makes matrix $A$ diagonal.
+
+    5.3 (10%) Are the $A^T$ and $A^{-1}$ both dragonized as well? If yes, please prove your reason.
+
+    </div>
+
+    **這題在問什麼**　5.1 特徵值和特徵向量；5.2 找讓 $A$ 對角化的 $P$（寫出 $P^{-1}AP=D$）；5.3「dragonized」是 diagonalized 的錯字，問 $A^T$ 和 $A^{-1}$ 是不是也能對角化，能的話要證明。
+
+    **怎麼解**　5.1 照步驟模板；有重根，要檢查幾何重數夠不夠，5.2 才做得出來。5.3 從 $A=PDP^{-1}$ 出發，對兩邊取轉置、取反矩陣。
+
+    **詳解 5.1**　$\operatorname{tr}A=8$；主子式 ${M_{11}=4+2=6}$、${M_{22}=3+1=4}$、${M_{33}=12-2=10}$，和 20；$\det A=16$：
+
+    $$\lambda^3-8\lambda^2+20\lambda-16$$
+
+    $$=(\lambda-2)^2(\lambda-4)$$
+
+    （試 $\lambda=2$：$8-32+40-16=0$，綜合除法得 $\lambda^2-6\lambda+8$。）
+
+    - $\lambda=2$（二重根）：$A-2I=\begin{bmatrix}1&1&1\\2&2&2\\-1&-1&-1\end{bmatrix}$，rank 1，只剩 ${x_1+x_2+x_3=0}$：${(-1,1,0)}$、${(-1,0,1)}$。**幾何重數 2 ＝ 代數重數**。
+    - $\lambda=4$：$A-4I=\begin{bmatrix}-1&1&1\\2&0&2\\-1&-1&-3\end{bmatrix}$，前兩列外積 ${(2,4,-2)}$，取 ${(1,2,-1)}$。
+
+    **詳解 5.2**　特徵向量排成欄，特徵值照同樣順序放進 $D$：
+
+    $$P=\begin{bmatrix}-1&-1&1\\1&0&2\\0&1&-1\end{bmatrix},\quad D=\begin{bmatrix}2&0&0\\0&2&0\\0&0&4\end{bmatrix}$$
+
+    滿足 $P^{-1}AP=D$。
+
+    **詳解 5.3　都可以。**
+
+    - $A^T$：$A=PDP^{-1}$ 兩邊轉置，$A^T=(P^{-1})^TD^TP^T=(P^T)^{-1}DP^T$（$D$ 是對角矩陣，$D^T=D$）。令 $Q=(P^T)^{-1}$，就是 $A^T=QDQ^{-1}$。
+    - $A^{-1}$：特徵值沒有 0，所以 $A$ 可逆。$A^{-1}=(PDP^{-1})^{-1}=PD^{-1}P^{-1}$，$D^{-1}=\operatorname{diag}{(\frac12,\frac12,\frac14)}$ 也是對角矩陣。
+
+    答案卷可以寫：Yes. Since $A=PDP^{-1}$, we have $A^T=(P^T)^{-1}DP^T$, so $A^T$ is diagonalized by $(P^T)^{-1}$. Since 0 is not an eigenvalue, $A$ is invertible and $A^{-1}=PD^{-1}P^{-1}$, so $A^{-1}$ is diagonalized by the same $P$.
+
+    **驗算**　$A{(1,2,-1)}={(3+2-1,\ 2+8-2,\ -1-2-1)}={(4,8,-4)}=4{(1,2,-1)}$ ✓；$A{(-1,1,0)}={(-2,2,0)}=2{(-1,1,0)}$ ✓。
 
 #### 換你試試
 
 **T-1.** $\begin{bmatrix}5&1\\0&5\end{bmatrix}$ 可以對角化嗎？
 
 ??? quiz "看答案"
-    **不行**。特徵值 5、5；$A-5I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ rank 1，只有 1 個獨立特徵向量 $(1,0)$。這是最典型的「不能對角化」例子。
+    **不行**。上三角，特徵值 5、5（二重根）。$A-5I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ rank 1，幾何重數 $2-1=1<2$，只有 1 個獨立特徵向量 ${(1,0)}$。這是最典型的「不能對角化」例子：它是推移再放大 5 倍。
 
 ### 5.3 用對角化算 $A^n$ 和 $f(A)$ {#u5-3}
 
-**步驟模板**
+**步驟模板：算 $A^n$**
 
 1. 對角化 $A=PDP^{-1}$。
-2. $A^n=PD^nP^{-1}$。題目說「不用算 $P^{-1}$」時，寫到 $P\operatorname{diag}(\lambda_1^n,\dots)P^{-1}$ 就好。
+2. $A^n=PD^nP^{-1}$。題目說「不用算 $P^{-1}$」時，寫到 $P\operatorname{diag}{(\lambda_1^n,\dots)}P^{-1}$ 就好。
 3. **驗算**：把 $n=1$ 代進你的公式，應該得到 $A$。
 
-!!! example "中山乙組 103 Q4（30%）＝ 中正 111 Q4（10%）：$A=\begin{bmatrix}0&0&-2\\1&2&1\\1&0&3\end{bmatrix}$"
-    兩校考同一個矩陣（Anton 課本的例題），中正問 $A^{13}$。
+**算 $f(A)$（$f$ 是多項式）**：$f(A)=Pf(D)P^{-1}$，$f(D)$ 是把對角線各自代進 $f$。另一個方法是 **Cayley–Hamilton 定理**：矩陣代進自己的特徵多項式會得到零矩陣。為什麼（可對角化的情形）：特徵多項式 $p$ 在每個特徵值都是 0，所以 ${p(A)=Pp(D)P^{-1}=P\,O\,P^{-1}=O}$。
 
-    **4.1 特徵值**：第 2 欄只有中間的 $2-\lambda$，沿第 2 欄展開：
+!!! example "中山乙組 103 Q4（30%）＝ 中正 111 Q4（10%）"
+    <div class="en-q" markdown="1">
 
-    $$\det(A-\lambda I)=(2-\lambda)\begin{vmatrix}-\lambda&-2\\1&3-\lambda\end{vmatrix}=(2-\lambda)(\lambda^2-3\lambda+2)=-(\lambda-1)(\lambda-2)^2$$
+    4\. (30%) Let matrix $A=\begin{bmatrix}0&0&-2\\1&2&1\\1&0&3\end{bmatrix}$.
 
-    - $\lambda=2$：$A-2I=\begin{bmatrix}-2&0&-2\\1&0&1\\1&0&1\end{bmatrix}$，$x_1+x_3=0$、$x_2$ 自由：$(0,1,0)$、$(-1,0,1)$。
-    - $\lambda=1$：$A-I=\begin{bmatrix}-1&0&-2\\1&1&1\\1&0&2\end{bmatrix}$，$x_1=-2x_3$、$x_2=x_3$：$(-2,1,1)$。
+    4.1 (10%) Find the eigenvalues and the corresponding eigenvectors of the matrix $A$.
 
-    **4.2**：$P=\begin{bmatrix}-2&0&-1\\1&1&0\\1&0&1\end{bmatrix}$，$D=\operatorname{diag}(1,2,2)$。
+    4.2\. (10%) Find matrix $P$ that makes matrix $A$ diagonal, that is, $D = P^{-1}AP$ where $D$ is a diagonal matrix.
 
-    **4.3**：$A^n=P\begin{bmatrix}1&0&0\\0&2^n&0\\0&0&2^n\end{bmatrix}P^{-1}$。這題說可以停在這裡。把 $P^{-1}=\begin{bmatrix}-1&0&-1\\1&1&1\\1&0&2\end{bmatrix}$ 乘開：
+    4.3 (10%) Find the n-th power of matrix $A$, that is, $A^n$. It is not necessary to explicitly compute $P^{-1}$.You can just express the result in terms of $P$ and $P^{-1}$.
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    4\. (10%) Find $A^{13}$, where
+
+    $$A=\begin{bmatrix}0&0&-2\\1&2&1\\1&0&3\end{bmatrix}$$
+
+    </div>
+
+    **這題在問什麼**　兩校考同一個矩陣（它也是 Anton 課本對角化一節的例題，課本例題真的會重考）。中山（第一個原題）分三步：特徵值和特徵向量 → 對角化 → $A^n$，而且說 $A^n$ 可以留著 $P^{-1}$ 不算。中正（第二個原題）直接問 $A^{13}$，就要真的乘出來。
+
+    **怎麼解**　照步驟模板。第 2 欄只有中間的 $2-\lambda$，沿第 2 欄展開最快。
+
+    **詳解 4.1**
+
+    $$\det(A-\lambda I)=(2-\lambda)\begin{vmatrix}-\lambda&-2\\1&3-\lambda\end{vmatrix}$$
+
+    $$=(2-\lambda)(\lambda^2-3\lambda+2)=(2-\lambda)(\lambda-1)(\lambda-2)$$
+
+    特徵值 $1,2,2$（2 是二重根）。
+
+    - $\lambda=2$：$A-2I=\begin{bmatrix}-2&0&-2\\1&0&1\\1&0&1\end{bmatrix}$，只剩 $x_1+x_3=0$，$x_2$ 自由：${(0,1,0)}$、${(-1,0,1)}$。
+    - $\lambda=1$：$A-I=\begin{bmatrix}-1&0&-2\\1&1&1\\1&0&2\end{bmatrix}$，$x_1=-2x_3$、$x_2=x_3$：${(-2,1,1)}$。
+
+    **詳解 4.2**　二重根 2 有 2 個獨立的特徵向量，可以對角化：
+
+    $$P=\begin{bmatrix}-2&0&-1\\1&1&0\\1&0&1\end{bmatrix},\quad D=\begin{bmatrix}1&0&0\\0&2&0\\0&0&2\end{bmatrix}$$
+
+    **詳解 4.3**
+
+    $$A^n=P\begin{bmatrix}1&0&0\\0&2^n&0\\0&0&2^n\end{bmatrix}P^{-1}$$
+
+    中山這題說可以停在這裡。要乘開的話，$P^{-1}=\begin{bmatrix}-1&0&-1\\1&1&1\\1&0&2\end{bmatrix}$：
 
     $$A^n=\begin{bmatrix}2-2^n&0&2-2^{n+1}\\2^n-1&2^n&2^n-1\\2^n-1&0&2^{n+1}-1\end{bmatrix}$$
 
-    **驗算** $n=1$：$\begin{bmatrix}0&0&-2\\1&2&1\\1&0&3\end{bmatrix}=A$ ✓。
-
-    **中正 111 Q4**：$2^{13}=8192$，
+    **中正 111 Q4**：代 $n=13$，$2^{13}=8192$：
 
     $$A^{13}=\begin{bmatrix}-8190&0&-16382\\8191&8192&8191\\8191&0&16383\end{bmatrix}$$
 
-!!! example "中正 114 Q4（15%）：$A=\begin{bmatrix}-1&7&-1\\0&1&0\\0&15&-2\end{bmatrix}$、$P=\begin{bmatrix}1&1&1\\0&0&1\\1&0&5\end{bmatrix}$。確認 $P$ 讓 $A$ 對角化，再求 $A^{11}$"
-    **確認**：不用先求 $P^{-1}$，直接看 $P$ 的每一欄是不是特徵向量：
+    **驗算**　$n=1$ 代進 $A^n$ 的公式：$\begin{bmatrix}0&0&-2\\1&2&1\\1&0&3\end{bmatrix}=A$ ✓。
 
-    - $A(1,0,1)=(-2,0,-2)=-2(1,0,1)$
-    - $A(1,0,0)=(-1,0,0)=-1(1,0,0)$
-    - $A(1,1,5)=(-1+7-5,\ 1,\ 15-10)=(1,1,5)$
+!!! example "中正 114 Q4（15%）"
+    <div class="en-q" markdown="1">
 
-    三欄都是特徵向量，$\det P=1\ne0$ 所以獨立，$P^{-1}AP=D=\operatorname{diag}(-2,-1,1)$。
+    4\. (15%) Let $A=\begin{bmatrix}-1&7&-1\\0&1&0\\0&15&-2\end{bmatrix}$ and $P=\begin{bmatrix}1&1&1\\0&0&1\\1&0&5\end{bmatrix}$. Confirm that $P$ diagonalizes $A$, and then compute $A^{11}$.
 
-    **$A^{11}$**：$P^{-1}=\begin{bmatrix}0&-5&1\\1&4&-1\\0&1&0\end{bmatrix}$，$D^{11}=\operatorname{diag}(-2048,-1,1)$。
+    </div>
 
-    $$A^{11}=PD^{11}P^{-1}=\begin{bmatrix}-2048&-1&1\\0&0&1\\-2048&0&5\end{bmatrix}\begin{bmatrix}0&-5&1\\1&4&-1\\0&1&0\end{bmatrix}=\begin{bmatrix}-1&10237&-2047\\0&1&0\\0&10245&-2048\end{bmatrix}$$
+    **這題在問什麼**　題目已經給了 $P$。先確認「$P$ 真的能把 $A$ 對角化」（confirm），再算 $A^{11}$。
 
-    檢查：$A$ 的第 2 列是 $(0,1,0)$，$A^{11}$ 的第 2 列也應該是 $(0,1,0)$ ✓。
+    **怎麼解**　確認不用先求 $P^{-1}$：直接檢查 $P$ 的每一欄是不是 $A$ 的特徵向量，再確認 $P$ 可逆（欄獨立）。然後 $A^{11}=PD^{11}P^{-1}$。
 
-!!! example "中山乙組 100 Q4（20%）：$B=\begin{bmatrix}3&2\\-1&0\end{bmatrix}$，$f(x)=x^5-3x^4+4x^3-2x^2+6x-2$。求 $f(B)$、$f(B)$ 的特徵值、$\det f(B)$"
-    **Cayley–Hamilton 定理**：矩陣代進自己的特徵多項式會得到 0。$B$ 的特徵多項式 ${p(x)=x^2-3x+2=(x-1)(x-2)}$，所以 $p(B)=0$。
+    **詳解（確認）**
 
-    $f(x)$ 除以 $p(x)$：${f(x)=q(x)p(x)+(ax+b)}$，代入 $B$ 得 $f(B)=aB+bI$。要找 $a$、$b$，代 $p$ 的兩個根：
+    - $A{(1,0,1)}={(-1-1,\ 0,\ -2)}={(-2,0,-2)}=-2{(1,0,1)}$
+    - $A{(1,0,0)}={(-1,0,0)}=-1{(1,0,0)}$
+    - $A{(1,1,5)}={(-1+7-5,\ 1,\ 15-10)}={(1,1,5)}$
 
-    $$f(1)=1-3+4-2+6-2=4=a+b,\qquad f(2)=32-48+32-8+12-2=18=2a+b$$
+    三欄都是特徵向量（特徵值 $-2,-1,1$），$\det P=1\ne0$ 所以獨立，$P^{-1}AP=D=\operatorname{diag}{(-2,-1,1)}$。
 
-    $a=14$、$b=-10$：
+    **詳解（$A^{11}$）**　$P^{-1}=\begin{bmatrix}0&-5&1\\1&4&-1\\0&1&0\end{bmatrix}$，$D^{11}=\operatorname{diag}{(-2048,-1,1)}$。先算 $PD^{11}$（$P$ 的每一欄乘上對應的特徵值的 11 次方）：
+
+    $$PD^{11}=\begin{bmatrix}-2048&-1&1\\0&0&1\\-2048&0&5\end{bmatrix}$$
+
+    再右乘 $P^{-1}$，得到 $A^{11}=PD^{11}P^{-1}$：
+
+    $$A^{11}=\begin{bmatrix}-1&10237&-2047\\0&1&0\\0&10245&-2048\end{bmatrix}$$
+
+    **驗算**　$A$ 的第 2 列是 ${(0,1,0)}$：不管乘幾次，第 2 列都保持 ${(0,1,0)}$，答案的第 2 列確實是 ${(0,1,0)}$ ✓。$A$ 的第 1 欄是 ${(-1,0,0)}$，表示 ${(1,0,0)}$ 是特徵值 $-1$ 的特徵向量，所以 $A^{11}$ 的第 1 欄是 $(-1)^{11}{(1,0,0)}={(-1,0,0)}$ ✓。
+
+!!! example "中山乙組 100 Q4（20%）"
+    <div class="en-q" markdown="1">
+
+    4\. (20%) Let $\mathbf B=\begin{bmatrix}3&2\\-1&0\end{bmatrix}$ and $f(x)=x^5-3x^4+4x^3-2x^2+6x-2$.
+
+    4.1\. (10%) Find $f(\mathbf B)$.
+
+    4.2\. (5%) Find the eigenvalues of $f(\mathbf B)$.
+
+    4.3\. (5%) What is the determinant of $f(\mathbf B)$ (i.e., $|f(\mathbf B)|$)?
+
+    </div>
+
+    **這題在問什麼**　把矩陣 $B$ 代進 5 次多項式 $f$（$x^5$ 變成 $B^5$，常數 $-2$ 變成 $-2I$），再求 $f(B)$ 的特徵值和行列式。
+
+    **怎麼解**　不要真的算 $B^5$。用 Cayley–Hamilton 把 $f(B)$ 降成一次式 $aB+bI$；特徵值用 5.6 的性質「$f(A)$ 的特徵值是 $f(\lambda)$」。
+
+    **詳解 4.1**　$B$ 的特徵多項式 ${p(x)=x^2-3x+2=(x-1)(x-2)}$（$\operatorname{tr}=3$、$\det=2$），Cayley–Hamilton 說 $p(B)=O$。
+
+    $f(x)$ 除以二次的 $p(x)$，餘式最多一次：${f(x)=q(x)p(x)+(ax+b)}$。代入 $B$，$q(B)p(B)=O$，剩下 $f(B)=aB+bI$。要找 $a$、$b$，代 $p$ 的兩個根（這時 $q(x)p(x)=0$）：
+
+    $$f(1)=1-3+4-2+6-2=4$$
+
+    $$f(2)=32-48+32-8+12-2=18$$
+
+    所以 $a+b=4$、$2a+b=18$，相減得 $a=14$，$b=-10$：
 
     $$f(B)=14B-10I=\begin{bmatrix}32&28\\-14&-10\end{bmatrix}$$
 
-    **特徵值**：$B$ 的特徵值是 1、2，所以 $f(B)$ 的特徵值是 $f(1)=4$、$f(2)=18$。
+    **詳解 4.2**　$B$ 的特徵值是 1、2，所以 $f(B)$ 的特徵值是 $f(1)=4$、$f(2)=18$。
 
-    **行列式**：$4\times18=72$。驗算：$32(-10)-28(-14)=-320+392=72$ ✓。
+    **詳解 4.3**　行列式是特徵值的乘積：$4\times18=72$。
+
+    **驗算**　直接算行列式：$32(-10)-28(-14)=-320+392=72$ ✓；trace ${32-10=22=4+18}$ ✓。
 
 #### 換你試試
 
 **T-1.** 求 $\begin{bmatrix}2&1\\1&2\end{bmatrix}^n$。
 
 ??? quiz "看答案"
-    特徵值 3、1，特徵向量 $(1,1)$、$(1,-1)$。$P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$，$P^{-1}=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}$。
+    5.0 算過：特徵值 3、1，特徵向量 ${(1,1)}$、${(1,-1)}$。$P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$，$P^{-1}=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}$。
 
-    $$A^n=\frac12\begin{bmatrix}3^n+1&3^n-1\\3^n-1&3^n+1\end{bmatrix}$$
+    $$A^n=P\begin{bmatrix}3^n&0\\0&1\end{bmatrix}P^{-1}$$
 
-    $n=1$：$\frac12\begin{bmatrix}4&2\\2&4\end{bmatrix}=A$ ✓。
+    $$=\frac12\begin{bmatrix}3^n+1&3^n-1\\3^n-1&3^n+1\end{bmatrix}$$
+
+    驗算 $n=1$：$\frac12\begin{bmatrix}4&2\\2&4\end{bmatrix}=A$ ✓。
 
 **T-2.** 求 $\begin{bmatrix}4&1\\2&3\end{bmatrix}^n$（特徵值和特徵向量在 5.0 的 T-1 算過了）。
 
 ??? quiz "看答案"
-    $P=\begin{bmatrix}1&1\\-2&1\end{bmatrix}$（$\lambda=2,5$），$P^{-1}=\frac13\begin{bmatrix}1&-1\\2&1\end{bmatrix}$。
+    $P=\begin{bmatrix}1&1\\-2&1\end{bmatrix}$（$\lambda=2,5$），$\det P=3$，$P^{-1}=\frac13\begin{bmatrix}1&-1\\2&1\end{bmatrix}$。
 
     $$A^n=\frac13\begin{bmatrix}2^n+2\cdot5^n&-2^n+5^n\\-2\cdot2^n+2\cdot5^n&2\cdot2^n+5^n\end{bmatrix}$$
 
-    $n=1$：$\frac13\begin{bmatrix}12&3\\6&9\end{bmatrix}=A$ ✓。
+    驗算 $n=1$：$\frac13\begin{bmatrix}12&3\\6&9\end{bmatrix}=A$ ✓。
 
 **T-3.** $B=\begin{bmatrix}3&2\\-1&0\end{bmatrix}$，用 Cayley–Hamilton 求 $B^4$。
 
 ??? quiz "看答案"
-    $B^2=3B-2I$。$B^4=(3B-2I)^2=9B^2-12B+4I=9(3B-2I)-12B+4I=15B-14I=\begin{bmatrix}31&30\\-15&-14\end{bmatrix}$。
+    $p(B)=B^2-3B+2I=O$，所以 $B^2=3B-2I$。一直用這條把次方降下來：
 
-    檢查：特徵值 1、2 代進 $15x-14$ 得 $1$、$16$，正好是 $1^4$、$2^4$ ✓。
+    $$B^4=(3B-2I)^2=9B^2-12B+4I$$
+
+    $$=9(3B-2I)-12B+4I=15B-14I$$
+
+    $$B^4=\begin{bmatrix}31&30\\-15&-14\end{bmatrix}$$
+
+    **檢查**：特徵值 1、2 代進 $15x-14$ 得 1、16，正好是 $1^4$、$2^4$ ✓。
 
 ### 5.4 由特徵值、特徵向量反推矩陣 {#u5-4}
 
-給了特徵值和特徵向量，直接算 $A=PDP^{-1}$。
+給了特徵值和特徵向量，直接算 $A=PDP^{-1}$。小技巧：**$PD$ 就是把 $P$ 的每一欄乘上對應的特徵值**，不用真的做矩陣乘法。
 
-!!! example "中山乙組 115 Q4（15%）：求特徵值 $-1,0,1$、特徵向量 $(1,1,0)$、$(0,1,0)$、$(0,1,1)$ 的矩陣 $A$"
-    $P=\begin{bmatrix}1&0&0\\1&1&1\\0&0&1\end{bmatrix}$，$D=\operatorname{diag}(-1,0,1)$。
+!!! example "中山乙組 115 Q4（15%）"
+    <div class="en-q" markdown="1">
+
+    B\. Linear algebra
+
+    4\. (15%) Find matrix $A$ with eigenvalues $\lambda_1=-1$, $\lambda_2=0$, $\lambda_3=1$ with respective eigenvectors $s_1=\begin{bmatrix}1\\1\\0\end{bmatrix}$ , $s_2=\begin{bmatrix}0\\1\\0\end{bmatrix}$ , $s_3=\begin{bmatrix}0\\1\\1\end{bmatrix}$
+
+    </div>
+
+    **這題在問什麼**　已知三個特徵值和各自對應的特徵向量（respective：$\lambda_1$ 配 $s_1$、$\lambda_2$ 配 $s_2$、$\lambda_3$ 配 $s_3$），反推矩陣 $A$。
+
+    **怎麼解**　$P=[s_1\ s_2\ s_3]$、$D=\operatorname{diag}{(-1,0,1)}$，$A=PDP^{-1}$。
+
+    **詳解**　$P=\begin{bmatrix}1&0&0\\1&1&1\\0&0&1\end{bmatrix}$。
 
     $P^{-1}$：$[P\mid I]$ 做 $R_2-R_1$、$R_2-R_3$，得 $P^{-1}=\begin{bmatrix}1&0&0\\-1&1&-1\\0&0&1\end{bmatrix}$。
 
-    $PD$ 就是把 $P$ 的每一欄乘上對應的特徵值：$PD=\begin{bmatrix}-1&0&0\\-1&0&1\\0&0&1\end{bmatrix}$。
+    $PD$：第 1 欄乘 $-1$、第 2 欄乘 0、第 3 欄乘 1，$PD=\begin{bmatrix}-1&0&0\\-1&0&1\\0&0&1\end{bmatrix}$。
 
-    $$A=PDP^{-1}=\begin{bmatrix}-1&0&0\\-1&0&1\\0&0&1\end{bmatrix}\begin{bmatrix}1&0&0\\-1&1&-1\\0&0&1\end{bmatrix}=\begin{bmatrix}-1&0&0\\-1&0&1\\0&0&1\end{bmatrix}$$
+    再右乘 $P^{-1}$：
 
-    **驗算**：$A(1,1,0)=(-1,-1,0)$ ✓，$A(0,1,0)=\mathbf 0$ ✓，$A(0,1,1)=(0,1,1)$ ✓。
+    $$A=\begin{bmatrix}-1&0&0\\-1&0&1\\0&0&1\end{bmatrix}\begin{bmatrix}1&0&0\\-1&1&-1\\0&0&1\end{bmatrix}$$
 
-!!! example "中正 109 Q5（9%）：2×2 的 $A$ 特徵值 $2$、$-1$，特徵向量 $(2,-1)$、$(1,-1)$。(a) 求 $A$；(b) $A+I$ 的特徵值；(c) $(A+I)^{100}$"
-    **(a)** $P=\begin{bmatrix}2&1\\-1&-1\end{bmatrix}$，$\det P=-1$，$P^{-1}=\begin{bmatrix}1&1\\-1&-2\end{bmatrix}$。
+    $$=\begin{bmatrix}-1&0&0\\-1&0&1\\0&0&1\end{bmatrix}$$
+
+    （這題剛好 $A=PD$：$P^{-1}$ 和 $I$ 只差在第 2 列，而 $PD$ 的第 2 欄全是 0，所以乘上 $P^{-1}$ 不會變。一般不會這樣，還是要乘。）
+
+    **驗算**　$As_1={(-1,-1,0)}=-s_1$ ✓，$As_2=\mathbf 0=0\cdot s_2$ ✓，$As_3={(0,1,1)}=s_3$ ✓。
+
+!!! example "中正 109 Q5（9%）"
+    <div class="en-q" markdown="1">
+
+    5\. Let $A$ be the 2x2 matrix with eigenvalues $\lambda_1 = 2$, and $\lambda_2 = -1$ for which $v_1=\begin{bmatrix}2\\-1\end{bmatrix}$ and $v_2=\begin{bmatrix}1\\-1\end{bmatrix}$ are corresponding eigenvectors .
+
+    (a) (3%) Find $A$.
+
+    (b) (2%) What are the eigenvalues of $(A+I)$?
+
+    (c) (4%) Calculate $(A+I)^{100}$.
+
+    </div>
+
+    **這題在問什麼**　(a) 由特徵值、特徵向量反推 $A$；(b) $A+I$ 的特徵值；(c) $(A+I)$ 的 100 次方。
+
+    **怎麼解**　(a) $A=PDP^{-1}$。(b) 用性質「$A+cI$ 的特徵值是 $\lambda+c$，特徵向量不變」（5.6）。(c) $A+I$ 和 $A$ 有一樣的 $P$，用 $P\,\operatorname{diag}{(3^{100},0)}\,P^{-1}$。
+
+    **詳解 (a)**　$P=\begin{bmatrix}2&1\\-1&-1\end{bmatrix}$，$\det P=-2+1=-1$，$P^{-1}=\begin{bmatrix}1&1\\-1&-2\end{bmatrix}$。$PD$ 是第 1 欄乘 2、第 2 欄乘 $-1$：
 
     $$A=\begin{bmatrix}4&-1\\-2&1\end{bmatrix}\begin{bmatrix}1&1\\-1&-2\end{bmatrix}=\begin{bmatrix}5&6\\-3&-4\end{bmatrix}$$
 
-    **(b)** $A+I$ 的特徵值是 $2+1=3$、$-1+1=0$（特徵向量不變）。
+    **詳解 (b)**　$(A+I)\mathbf v=A\mathbf v+\mathbf v=(\lambda+1)\mathbf v$，特徵值是 $2+1=3$、$-1+1=0$。
 
-    **(c)** $(A+I)^{100}=P\operatorname{diag}(3^{100},0)P^{-1}=3^{100}\begin{bmatrix}2\\-1\end{bmatrix}\begin{bmatrix}1&1\end{bmatrix}=3^{100}\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$
+    **詳解 (c)**
 
-    也可以寫成 $3^{99}(A+I)$，因為 $A+I=\begin{bmatrix}6&6\\-3&-3\end{bmatrix}=3\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$。
+    $$(A+I)^{100}=P\begin{bmatrix}3^{100}&0\\0&0\end{bmatrix}P^{-1}$$
+
+    $$=3^{100}\begin{bmatrix}2\\-1\end{bmatrix}\begin{bmatrix}1&1\end{bmatrix}$$
+
+    $$=3^{100}\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$$
+
+    第二個特徵值是 0，只剩第一項：$P$ 的第 1 欄乘上 $P^{-1}$ 的第 1 列，再乘 $3^{100}$。
+
+    **驗算**　$A{(2,-1)}={(10-6,\ -6+4)}={(4,-2)}=2{(2,-1)}$ ✓。另一個看法：$A+I=\begin{bmatrix}6&6\\-3&-3\end{bmatrix}=3\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$，而 $\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$ 平方還是自己，所以 $(A+I)^{100}=3^{100}\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$ ✓。
 
 #### 換你試試
 
-**T-1.** 求 2×2 矩陣 $A$：特徵值 1、3，特徵向量 $(1,0)$、$(1,1)$。
+**T-1.** 求 2×2 矩陣 $A$：特徵值 1、3，特徵向量 ${(1,0)}$、${(1,1)}$。
 
 ??? quiz "看答案"
-    $P=\begin{bmatrix}1&1\\0&1\end{bmatrix}$，$P^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$，$PD=\begin{bmatrix}1&3\\0&3\end{bmatrix}$，$A=\begin{bmatrix}1&2\\0&3\end{bmatrix}$。驗算：$A(1,1)=(3,3)$ ✓。
+    $P=\begin{bmatrix}1&1\\0&1\end{bmatrix}$，$P^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$，$PD=\begin{bmatrix}1&3\\0&3\end{bmatrix}$（第 2 欄乘 3）。
+
+    $$A=PDP^{-1}=\begin{bmatrix}1&3\\0&3\end{bmatrix}\begin{bmatrix}1&-1\\0&1\end{bmatrix}$$
+
+    $$=\begin{bmatrix}1&2\\0&3\end{bmatrix}$$
+
+    驗算：$A{(1,1)}={(3,3)}$ ✓；上三角，對角線 1、3 就是特徵值 ✓。
 
 ### 5.5 馬可夫鏈：特徵值 1 的特徵向量是長期狀態 {#u5-5}
 
-!!! example "中山乙組 102 Q4（25%）：兩個狀態的機器，$P(S1\to S1)=0.3$、$P(S1\to S2)=0.7$、$P(S2\to S1)=0.6$、$P(S2\to S2)=0.4$，一開始在 S1"
-    **(a) 轉移矩陣**：第 $j$ 欄放「從狀態 $j$ 出發」的機率（每一欄加起來是 1）：
+一台機器（或一個系統）有幾個狀態，每一步照固定的機率換狀態。把「現在在各狀態的機率」寫成向量 $\mathbf x_k$，下一步就是 $\mathbf x_{k+1}=A\mathbf x_k$，$A$ 叫**轉移矩陣**。走 $n$ 步就是 $\mathbf x_n=A^n\mathbf x_0$，又是 5.3 的 $A^n$。
 
-    $$A=\begin{bmatrix}0.3&0.6\\0.7&0.4\end{bmatrix},\qquad\mathbf x_{k+1}=A\mathbf x_k,\quad\mathbf x_0=\begin{bmatrix}1\\0\end{bmatrix}$$
+- 轉移矩陣每一欄加起來是 1（從同一個狀態出發，總要去某個地方），所以 **1 一定是特徵值**。
+- 其他特徵值的絕對值小於 1，$\lambda^n\to0$，最後只剩特徵值 1 那一項：**特徵值 1 的特徵向量（調成總和 1）就是長期的機率分布**（steady state）。
 
-    **(b) 第 2 個 cycle 後**：$\mathbf x_1=(0.3,0.7)$，$\mathbf x_2=A\mathbf x_1=(0.09+0.42,\ 0.21+0.28)=(0.51,\ 0.49)$。在 S1 的機率 0.51、S2 的機率 0.49。
+中山 102 Q4 的機器畫成圖是這樣：
 
-    **(c) 第 1000 個 cycle 後**：對角化。特徵值：一個一定是 1（每欄和為 1），另一個是 $\operatorname{tr}A-1=-0.3$。
+<figure class="fig">
+<svg viewBox="0 0 300 150" style="max-width:360px" role="img" aria-label="兩個狀態 S1、S2。S1 留在 S1 的機率 0.3，S1 到 S2 是 0.7；S2 到 S1 是 0.6，S2 留在 S2 是 0.4。">
+<circle class="box" cx="92" cy="80" r="24"/>
+<circle class="box" cx="208" cy="80" r="24"/>
+<text x="92" y="85" text-anchor="middle">S1</text>
+<text x="208" y="85" text-anchor="middle">S2</text>
+<path class="arw-a" d="M112,66 Q150,38 181.6,61.3"/>
+<path class="ah-a" d="M188,66 L177,64.1 L182.9,56 Z"/>
+<path class="arw-b" d="M188,94 Q150,122 118.4,98.7"/>
+<path class="ah-b" d="M112,94 L123,95.9 L117.1,104 Z"/>
+<path class="arw" d="M72,67 C34,44 34,116 65.2,97.1"/>
+<path class="ah" d="M72,93 L66,102.5 L60.9,93.9 Z"/>
+<path class="arw" d="M228,67 C266,44 266,116 234.8,97.1"/>
+<path class="ah" d="M228,93 L239.1,93.9 L234,102.5 Z"/>
+<text x="150" y="42" class="ta" text-anchor="middle">0.7</text>
+<text x="150" y="132" class="tb" text-anchor="middle">0.6</text>
+<text x="38" y="85" text-anchor="end">0.3</text>
+<text x="262" y="85">0.4</text>
+</svg>
+<figcaption>從同一個狀態出去的箭頭，機率加起來是 1：S1 是 0.3 + 0.7，S2 是 0.6 + 0.4。</figcaption>
+</figure>
 
-    - $\lambda=1$：$A-I=\begin{bmatrix}-0.7&0.6\\0.7&-0.6\end{bmatrix}$，$\mathbf v=(6,7)$。
-    - $\lambda=-0.3$：$A+0.3I=\begin{bmatrix}0.6&0.6\\0.7&0.7\end{bmatrix}$，$\mathbf v=(1,-1)$。
+!!! example "中山乙組 102 Q4（25%）"
+    <div class="en-q" markdown="1">
 
-    把 $\mathbf x_0$ 拆成特徵向量：$(1,0)=\frac1{13}(6,7)+\frac7{13}(1,-1)$。所以
+    4\. (25%) Eigen value and matrix diagonization
+
+    A finite state machine (FSM) has two states: state S1 and state S2. Let Prob(S1→S2) denote the probability that the machine moves from state S1 to state S2 in a cycle. Assume that the state transition probabilities are fixed in every cycle: Prob(S1→S1)=0.3, Prob(S1→S2)=0.7, Prob(S2→S1)=0.6, Prob(S2→S2)=0.4. Initially, the FSM is in state S1 at cycle 0.
+
+    (a) (5%) Give a matrix $\mathbf A$ representing the state transition probabilities.
+
+    (b) (5%) At the end of the second cycle, what is the probability that the FSM is in state S1? What is the probability that the FSM is in state S2?
+
+    (c) (15%) At the end of the 1000th cycle, what is the probability that the FSM is in state S1? What is the probability that the FSM is in state S2?
+
+    (Hint: You need to convert $\mathbf A$ to a diagonal matrix)
+
+    </div>
+
+    **這題在問什麼**　一台有限狀態機（FSM）有兩個狀態 S1、S2，每個 cycle 照固定機率換狀態，例如 Prob(S1→S2)=0.7 是「現在在 S1，下一個 cycle 跑到 S2 的機率」。一開始（cycle 0）在 S1。(a) 寫出轉移矩陣；(b) 2 個 cycle 後在 S1、S2 的機率；(c) 1000 個 cycle 後的機率，提示要對角化。標題的 diagonization 是 diagonalization 的錯字。
+
+    **怎麼解**　題目就是上面那張圖。(a) 第 $j$ 欄放「從狀態 $j$ 出發」的機率。(b) 乘兩次。(c) 對角化，把 $\mathbf x_0$ 拆成特徵向量的組合，每一項乘上 $\lambda^n$。
+
+    **詳解 (a)**　第 1 欄是從 S1 出發（留在 S1 0.3、去 S2 0.7），第 2 欄是從 S2 出發：
+
+    $$\mathbf A=\begin{bmatrix}0.3&0.6\\0.7&0.4\end{bmatrix}$$
+
+    用 $\mathbf x_k$ 表示第 $k$ 個 cycle 結束時「在 S1 的機率、在 S2 的機率」，則 $\mathbf x_{k+1}=\mathbf A\mathbf x_k$。一開始在 S1，所以 $\mathbf x_0={(1,0)}$。
+
+    **詳解 (b)**　$\mathbf x_1=\mathbf A\mathbf x_0={(0.3,\ 0.7)}$（就是第 1 欄），
+
+    $$\mathbf x_2=\mathbf A\mathbf x_1=\begin{bmatrix}0.09+0.42\\0.21+0.28\end{bmatrix}=\begin{bmatrix}0.51\\0.49\end{bmatrix}$$
+
+    在 S1 的機率 0.51、在 S2 的機率 0.49。
+
+    **詳解 (c)**　特徵值：一個一定是 1，另一個是 $\operatorname{tr}\mathbf A-1=0.7-1=-0.3$。
+
+    - $\lambda=1$：$\mathbf A-I=\begin{bmatrix}-0.7&0.6\\0.7&-0.6\end{bmatrix}$，$-0.7v_1+0.6v_2=0$，$\mathbf v={(6,7)}$。
+    - $\lambda=-0.3$：$\mathbf A+0.3I=\begin{bmatrix}0.6&0.6\\0.7&0.7\end{bmatrix}$，$\mathbf v={(1,-1)}$。
+
+    把 $\mathbf x_0$ 拆成特徵向量的組合：${(1,0)}=\frac1{13}{(6,7)}+\frac7{13}{(1,-1)}$。每乘一次 $\mathbf A$，第一項乘 1、第二項乘 $-0.3$：
 
     $$\mathbf x_n=\frac1{13}\begin{bmatrix}6\\7\end{bmatrix}+\frac7{13}(-0.3)^n\begin{bmatrix}1\\-1\end{bmatrix}$$
 
-    $n=1000$：$(-0.3)^{1000}$ 小到可以忽略，$P(S1)\approx\frac6{13}\approx0.4615$、$P(S2)\approx\frac7{13}\approx0.5385$。精確值是 $\frac6{13}+\frac7{13}(0.3)^{1000}$ 和 $\frac7{13}-\frac7{13}(0.3)^{1000}$。
+    $n=1000$：$(-0.3)^{1000}=0.3^{1000}$ 小到可以忽略，
 
-    驗算 $n=2$：$\frac6{13}+\frac7{13}(0.09)=\frac{6.63}{13}=0.51$ ✓。
+    - $P(\text{S1})=\frac6{13}+\frac7{13}(0.3)^{1000}\approx\frac6{13}\approx0.4615$
+    - $P(\text{S2})=\frac7{13}-\frac7{13}(0.3)^{1000}\approx\frac7{13}\approx0.5385$
+
+    也就是特徵值 1 的特徵向量 ${(6,7)}$ 調成總和 1。
+
+    **驗算**　$n=2$ 代進公式：${\frac6{13}+\frac7{13}(0.09)=\frac{6.63}{13}=0.51}$，和 (b) 一樣 ✓。
 
 !!! trap "轉移矩陣有兩種寫法"
-    有些書用「第 $i$ 列是從狀態 $i$ 出發」（每一列加起來是 1），寫成 $\mathbf x_{k+1}^T=\mathbf x_k^TA$。兩種都對，**在答案上寫清楚你用哪一種**，算出來的機率一樣。
+    有些書用「第 $i$ **列**是從狀態 $i$ 出發」（每一列加起來是 1），寫成 $\mathbf x_{k+1}^T=\mathbf x_k^TA$。兩種都對，**在答案上寫清楚你用哪一種**，算出來的機率一樣。
+
+!!! read "還不懂？看別人怎麼講"
+    - **互動教科書（英文）**：〈Interactive Linear Algebra〉的 [Stochastic Matrices](https://textbooks.math.gatech.edu/ila/stochastic-matrices.html)（[LibreTexts 版](https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/05%3A_Eigenvalues_and_Eigenvectors/5.05%3A_Stochastic_Matrices)）講轉移矩陣（stochastic matrix）和長期狀態（steady state），算法和這題一樣。
+    - **MIT 公開課（英文）**：Strang〈18.06〉[第 24 講 Markov Matrices](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/) 前半段。
 
 ### 5.6 特徵值性質總表 {#u5-6}
 
@@ -3237,62 +3658,145 @@ $A\mathbf v=\lambda\mathbf v$ 時：
 | $A^T$ | 一樣 | **不一定一樣** |
 | ${PAP^{-1}}$（相似） | 一樣 | $P\mathbf v$ |
 
+每一行都可以自己推：例如 $A^2\mathbf v=A(\lambda\mathbf v)=\lambda A\mathbf v=\lambda^2\mathbf v$；$A\mathbf v=\lambda\mathbf v$ 兩邊乘 $A^{-1}$ 再除以 $\lambda$，得 ${A^{-1}\mathbf v=\frac1\lambda\mathbf v}$。${A^T-\lambda I=(A-\lambda I)^T}$，而轉置不改變行列式，所以 $A^T$ 和 $A$ 的特徵多項式一樣、特徵值一樣；但解出來的特徵向量不一定一樣。
+
 另外：特徵值總和 $=\operatorname{tr}A$，乘積 $=\det A$；三角矩陣看對角線；實對稱矩陣的特徵值都是實數。
 
-!!! example "中山乙組 109 #6–#10（各 2%，是非）：4×4 矩陣 $A$ 的特徵值是 1、1、2、3"
+!!! example "中山乙組 109 #6–#10（各 2%，是非題）"
+    <div class="en-q" markdown="1">
+
+    ※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."
+
+    II\. (10%) The four eigenvalue of a 4x4 matrix $A$ are 1, 1, 2, and 3. Please determine the correctness of the following descriptions.
+
+    6\. (2%) The determinant of $A$ is 6.
+
+    7\. (2%) The trace of $A$ is 7.
+
+    8\. (2%) The rank($A-I$)=3, where $I$ is the 4x4 identity matrix.
+
+    9\. (2%) The determinant of the adjoint matrix $A^+$ is 6.
+
+    10\. (2%) The matrix $A$ is a simple matrix.
+
+    </div>
+
+    **這題在問什麼**　4×4 矩陣的四個特徵值是 1、1、2、3，判斷五個敘述對（A）或錯（B）。第 8 題問 $A-I$ 的 rank；第 9 題問「adjoint matrix」的行列式；第 10 題問 $A$ 是不是 simple matrix。
+
+    **怎麼解**　6、7 用「積 ＝ 行列式、和 ＝ trace」。8 用幾何重數：$\operatorname{rank}(A-I)$ 等於 4 減掉 $\lambda=1$ 的幾何重數。9、10 要先確定名詞的定義。
+
+    **詳解**
+
     | 敘述 | 答案 | 理由 |
     |---|---|---|
-    | 6. ${\det A=6}$ | **對** | ${1\cdot1\cdot2\cdot3}$ |
-    | 7. ${\operatorname{tr}A=7}$ | **對** | ${1+1+2+3}$ |
-    | 8. ${\operatorname{rank}(A-I)=3}$ | **錯** | 1 是二重根，幾何重數可能是 1 或 2，rank 可能是 3 或 2，**不能確定** |
+    | 6. ${\det A=6}$ | **對（A）** | ${1\cdot1\cdot2\cdot3=6}$ |
+    | 7. ${\operatorname{tr}A=7}$ | **對（A）** | ${1+1+2+3=7}$ |
+    | 8. ${\operatorname{rank}(A-I)=3}$ | **錯（B）** | 1 是二重根，幾何重數可能是 1 或 2，rank 可能是 3 或 2，**不能確定** |
     | 9. adjoint 矩陣 ${A^+}$ 的行列式是 6 | 看定義 | adjoint 指伴隨矩陣 $\operatorname{adj}A$（國內課本最常見的用法）：${\det=6^{4-1}=216}$，**錯**。指共軛轉置 $A^H$（物理寫成 $A^\dagger$）：${\det=\overline{6}=6}$，**對** |
-    | 10. $A$ 是 simple matrix | **錯** | simple 指可以對角化（也有書指特徵值全部相異）。有重根，兩種定義下都不能說成立 |
+    | 10. $A$ 是 simple matrix | **錯（B）** | simple 指可以對角化（也有書指特徵值全部相異）。有重根，兩種定義下都不能說一定成立 |
 
     第 9 題的符號不常見，兩種解讀都說得通。遇到這種定義不明確的題目，在答案卷上寫出你採用的定義再作答。
 
-!!! example "中山乙組 108 Q3（10%）：選出正確的敘述"
-    (A) $\begin{bmatrix}2&-3\\1&-1\end{bmatrix}$ 和 $\begin{bmatrix}0&-1\\1&1\end{bmatrix}$ 有相同的特徵值。
+    **驗算**　第 8 題的兩種情況都舉得出例子：${\operatorname{diag}(1,1,2,3)}$ 的 ${\operatorname{rank}(A-I)=2}$；把左上角換成 $\begin{bmatrix}1&1\\0&1\end{bmatrix}$，${\operatorname{rank}(A-I)=3}$。兩個矩陣的特徵值都是 1、1、2、3。
 
-    (B) $A$ 可以對角化，則 $A$ 的各欄線性獨立。
+!!! example "中山乙組 108 Q3（10%）"
+    <div class="en-q" markdown="1">
 
-    (C) $V$ 的每一個正交集合都線性獨立。
+    I\. All the following questions are multiple-choice questions.
 
-    (D) $A$ 是正交矩陣，則 $A$ 是對稱矩陣。
+    3\. (10%) Please select the right following description
 
-    **(A) 對**：兩個的 trace 都是 1、行列式都是 1，特徵多項式都是 $\lambda^2-\lambda+1$。(B) 錯：零矩陣可以對角化，但欄不獨立。(C) 錯：正交集合可以含零向量；要「非零向量」的正交集合才獨立。(D) 錯：旋轉 90° 的矩陣 $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ 正交但不對稱。答案 **(A)**。
+    (A) $A=\begin{bmatrix}2&-3\\1&-1\end{bmatrix}$ and $B=\begin{bmatrix}0&-1\\1&1\end{bmatrix}$ have the same eigenvalues.
 
-!!! example "中正 113 Q4（10 分，可能多選）：$A^7$ 的特徵值有哪些？"
-    $$A=\begin{bmatrix}2&0&0&0\\3&-1&0&0\\8&7&0.5&0\\-1&9&6&0\end{bmatrix}\qquad(a)\ 1\quad(b)\ -1\quad(c)\ 2\quad(d)\ 64\quad(e)\ 128$$
+    (B) If matrix $A$ is diagonalizable, then the column of $A$ are linearly independent.
 
-    下三角，$A$ 的特徵值 $2,-1,0.5,0$。$A^7$ 的特徵值 $128,-1,\frac1{128},0$。答案 **(b)(e)**。
+    (C) Every orthogonal set of $V$ must be linearly independent.
+
+    (D) If $A$ is an orthogonal matrix, then $A$ is symmetric
+
+    </div>
+
+    **這題在問什麼**　選擇題，選出**正確**的敘述（the right description）。(A) 兩個矩陣特徵值是否相同；(B) 可對角化是否保證各欄獨立；(C) 正交集合（兩兩垂直的向量）是否一定線性獨立；(D) 正交矩陣是否一定對稱。
+
+    **怎麼解**　2×2 的特徵值只看 trace 和行列式。其他三個是「一定」的敘述，舉一個反例就能推翻。
+
+    **詳解**
+
+    - **(A) 對**：兩個的 trace 都是 1、行列式都是 1（$-2+3$、$0+1$），特徵多項式都是 ${\lambda^2-\lambda+1}$，特徵值一樣。
+    - (B) 錯：零矩陣已經是對角矩陣（當然可以對角化），但各欄都是 $\mathbf 0$，不獨立。
+    - (C) 錯：正交集合可以含零向量，例如 $\{(1,0),{(0,0)}\}$ 兩兩內積是 0，但含 $\mathbf 0$ 就相依。要「**非零**向量」的正交集合才一定獨立（[6.0](#u6-0)）。
+    - (D) 錯：旋轉 90° 的矩陣 $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ 是正交矩陣，但不對稱。
+
+    答案 **(A)**。
+
+    **驗算**　(A) 的特徵方程式 $\lambda^2-\lambda+1=0$ 判別式 $1-4<0$，特徵值是複數 $\frac{1\pm\sqrt3\,i}2$，兩個矩陣一樣，所以「相同」成立。
+
+!!! example "中正 113 Q4（10 分）"
+    <div class="en-q" markdown="1">
+
+    4\. (10 points) Which of the following are the eigenvalues of $\mathbf A^7$ ? Note that there may be *multiple* answers to this question.
+
+    $$\mathbf A=\begin{bmatrix}2&0&0&0\\3&-1&0&0\\8&7&0.5&0\\-1&9&6&0\end{bmatrix}$$
+
+    (a) 1　(b) $-1$　(c) 2　(d) 64　(e) 128
+
+    </div>
+
+    **這題在問什麼**　複選題：$A^7$ 的特徵值有哪些。
+
+    **怎麼解**　$A$ 是下三角，特徵值直接讀對角線；$A^7$ 的特徵值是 $\lambda^7$。不用真的算 $A^7$。
+
+    **詳解**　$A$ 的特徵值 $2,-1,0.5,0$。$A^7$ 的特徵值是 $2^7=128$、$(-1)^7=-1$、$0.5^7=\frac1{128}$、$0$。選項裡有的是 $-1$ 和 128，答案 **(b)(e)**。
+
+    **驗算**　陷阱選項：(a) 1 是 $(-1)$ 的偶次方才會出現；(c) 2 是 $A$ 的特徵值，不是 $A^7$ 的；(d) 64 是 $2^6$，次方算錯才會選。
 
 #### 觀念小考
 
 <div class="mcq" data-ans="3" markdown="1">
 
-**C-1.**（中正 112 Q1(d)）3×3 矩陣 $A$ 的特徵值是 $-1,2,4$。哪一個**錯**？
+**C-1.**（中正 112 Q1(d)，2 分）單選題：選出**錯誤**的敘述（incorrect）。
 
-1. $A$ 可逆
-2. $A$ 可以對角化
-3. $\operatorname{tr}A=7$
-4. $\det A=-8$
+<div class="en-q" markdown="1">
+
+1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+(d) Let $A$ be a 3 x 3 matrix with eigenvalues $-1,2,4$. Which one of the following statemnts is incorrect?
+
+</div>
+
+1. $A$ is invertible.
+2. $A$ is diagonalizable.
+3. Trace of $A$ : tr($A$) = 7
+4. det($A$) = $-8$
 
 ??? quiz "看解析"
-    **C**。$\operatorname{tr}A=-1+2+4=5$。(A) 沒有 0 特徵值所以可逆；(B) 三個不同特徵值，一定可以對角化；(D) $(-1)(2)(4)=-8$。
+    **C**（原題的 (3)）。$\operatorname{tr}A=-1+2+4=5$，不是 7。
+
+    - (1) 對：沒有 0 特徵值，$\det A=-8\ne0$，可逆。
+    - (2) 對：三個不同的特徵值，一定可以對角化（[5.2](#u5-2)）。
+    - (4) 對：$(-1)\cdot2\cdot4=-8$。
 
 </div>
 
 <div class="mcq" data-ans="4" markdown="1">
 
-**C-2.**（中正 112 Q1(h)）3×3 矩陣 $A$ 的特徵值是 2、3、4。哪一個**錯**？
+**C-2.**（中正 112 Q1(h)，2 分）單選題：選出**錯誤**的敘述（incorrect）。
 
-1. $A^{-1}$ 的特徵值是 $\frac12,\frac13,\frac14$
-2. $A^2$ 的特徵值是 4、9、16
-3. $A^T$ 的特徵值是 2、3、4
-4. $A+5I$ 的特徵值是 2、3、4
+<div class="en-q" markdown="1">
+
+1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+(h) Let $A$ be a 3 x 3 matrix with eigenvalues : 2, 3, 4 which one of the following statements is incorrect?
+
+</div>
+
+1. $A^{-1}$ has eigenvalues 1/2, 1/3, 1/4.
+2. $A^2$ has eigenvalues 4, 9, 16.
+3. $A^T$ has eigenvalues 2, 3, 4.
+4. $A + 5I$ has eigenvalues 2, 3, 4.
 
 ??? quiz "看解析"
-    **D**。$A+5I$ 的特徵值是 7、8、9。
+    **D**（原題的 (4)）。$A+5I$ 的特徵值是每個加 5：7、8、9。其他三個照 5.6 的表都對：$A^{-1}$ 取倒數、$A^2$ 取平方、$A^T$ 不變。
 
 </div>
 
@@ -3306,7 +3810,7 @@ $A\mathbf v=\lambda\mathbf v$ 時：
 4. $A$ 和 $A^T$ 有相同的特徵向量
 
 ??? quiz "看解析"
-    **B**。(A) 反例：零矩陣、$\operatorname{diag}(1,0)$。(C) 反例：$\begin{bmatrix}1&1\\0&1\end{bmatrix}$ 可逆但不能對角化。(D) 特徵值一樣，特徵向量不一定一樣。「可逆」和「可對角化」是兩件不相干的事，是非題很愛混在一起考。
+    **B**。(A) 反例：零矩陣、$\operatorname{diag}{(1,0)}$。(C) 反例：$\begin{bmatrix}1&1\\0&1\end{bmatrix}$ 可逆但不能對角化。(D) 特徵值一樣，特徵向量不一定一樣。「可逆」和「可對角化」是兩件不相干的事，是非題很愛混在一起考。
 
 </div>
 
@@ -3320,7 +3824,7 @@ $A\mathbf v=\lambda\mathbf v$ 時：
 4. 資訊不夠，無法判斷能不能對角化
 
 ??? quiz "看解析"
-    **A**。幾何重數 $=3-2=1$，小於代數重數 2，所以不能對角化。
+    **A**。幾何重數 $=3-\operatorname{rank}(A-2I)=3-2=1$，小於代數重數 2，所以不能對角化。
 
 </div>
 

@@ -3381,9 +3381,100 @@ window.MathJax = {
 <p class="admonition-title">一句話重點</p>
 <p>特徵向量是「被 <span class="arithmatex">\(A\)</span> 作用以後<strong>方向不變</strong>、只被拉長 <span class="arithmatex">\(\lambda\)</span> 倍」的向量。找到 <span class="arithmatex">\(n\)</span> 個獨立的特徵向量，就能寫成 <span class="arithmatex">\(A=PDP^{-1}\)</span>，<span class="arithmatex">\(A^n\)</span>、<span class="arithmatex">\(f(A)\)</span> 都變得很好算。中山 16 年裡有 13 年考這個單元，<strong>一定要練到又快又準</strong>。</p>
 </div>
+<h4 id="_51">考卷上的英文</h4>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>意思</th>
+<th>考卷上的句子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eigenvalue／eigenvector</td>
+<td>特徵值／特徵向量</td>
+<td>Find the eigenvalues and the corresponding eigenvectors of the matrix <span class="arithmatex">\(A\)</span>.（中山 103）</td>
+</tr>
+<tr>
+<td>corresponding／associated</td>
+<td>對應的</td>
+<td>And Find the associated eigenvectors.（中山 106）</td>
+</tr>
+<tr>
+<td>respective</td>
+<td>各自對應的（照順序配對）</td>
+<td>with respective eigenvectors <span class="arithmatex">\(s_1\)</span>, <span class="arithmatex">\(s_2\)</span>, <span class="arithmatex">\(s_3\)</span>（中山 115）</td>
+</tr>
+<tr>
+<td>characteristic polynomial</td>
+<td>特徵多項式 <span class="arithmatex">\({\det(\lambda I-A)}\)</span></td>
+<td>Find the characteristic polynomial of <span class="arithmatex">\(A\)</span>.（中山 110）</td>
+</tr>
+<tr>
+<td>diagonalize／diagonalizable</td>
+<td>對角化／可以對角化</td>
+<td>Confirm that <span class="arithmatex">\(P\)</span> diagonalizes <span class="arithmatex">\(A\)</span>, and then compute <span class="arithmatex">\(A^{11}\)</span>.（中正 114）</td>
+</tr>
+<tr>
+<td>makes matrix <span class="arithmatex">\(A\)</span> diagonal</td>
+<td>讓 <span class="arithmatex">\(A\)</span> 變成對角矩陣，也就是對角化</td>
+<td>Find matrix <span class="arithmatex">\(P\)</span> that makes matrix <span class="arithmatex">\(A\)</span> diagonal（中山 103）</td>
+</tr>
+<tr>
+<td>the <span class="arithmatex">\(n\)</span>-th power</td>
+<td><span class="arithmatex">\(n\)</span> 次方</td>
+<td>Find the n-th power of matrix <span class="arithmatex">\(A\)</span>, that is, <span class="arithmatex">\(A^n\)</span>.（中山 103）</td>
+</tr>
+<tr>
+<td>trace</td>
+<td>跡：對角線的和，記作 tr</td>
+<td>Trace of <span class="arithmatex">\(A\)</span> : tr(<span class="arithmatex">\(A\)</span>) = 7（中正 112）</td>
+</tr>
+<tr>
+<td>transition probability</td>
+<td>轉移機率</td>
+<td>Give a matrix <span class="arithmatex">\(A\)</span> representing the state transition probabilities.（中山 102）</td>
+</tr>
+<tr>
+<td>simple matrix</td>
+<td>可以對角化的矩陣（有些書指特徵值全部相異）</td>
+<td>The matrix <span class="arithmatex">\(A\)</span> is a simple matrix.（中山 109）</td>
+</tr>
+<tr>
+<td>multiple answers</td>
+<td>答案可能不只一個（複選）</td>
+<td>Note that there may be <em>multiple</em> answers to this question.（中正 113）</td>
+</tr>
+</tbody>
+</table>
 <h3 id="u5-0">5.0 觀念課：方向不變的向量</h3>
-<h4 id="_51">先看一個例子</h4>
+<h4 id="_52">大部分的向量都會被轉歪</h4>
+<p><a href="#u4-0">單元 4</a> 說過，矩陣 <span class="arithmatex">\(A\)</span> 會把平面上每個向量搬到新的位置。大部分的向量搬完以後<strong>方向變了</strong>，離開了原本那條通過原點的直線。但有少數特別的向量，搬完以後<strong>還在原本的直線上</strong>，只是被拉長、縮短或反向。這些就是<strong>特徵向量</strong>，拉長的倍數就是<strong>特徵值</strong>（3Blue1Brown 第 14 集）。</p>
 <p><span class="arithmatex">\(A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span> 作用在三個向量上：</p>
+<figure class="fig">
+<svg viewBox="0 0 300 230" style="max-width:360px" role="img" aria-label="A 等於 2 1 1 2。灰色是原本的向量，彩色是乘上 A 以後。v=(1,1) 被拉長 3 倍，還在同一條直線上；w=(1,-1) 不動；u=(1,0) 被送到 (2,1)，方向變了。">
+<path class="ax" d="M8,172 H292 M90,226 V6"/>
+<path class="dash" d="M38,224 L228,34 M14,96 L144,226"/>
+<path class="arw-b" d="M90,172 L204.3,57.7"/>
+<path class="ah-b" d="M210,52 L206.5,62.6 L199.4,55.5 Z"/>
+<path class="arw" d="M90,172 L124.3,137.7"/>
+<path class="ah" d="M130,132 L126.5,142.6 L119.4,135.5 Z"/>
+<path class="arw-c" d="M90,172 L124.3,206.3"/>
+<path class="ah-c" d="M130,212 L119.4,208.5 L126.5,201.4 Z"/>
+<path class="arw-a" d="M90,172 L162.8,135.6"/>
+<path class="ah-a" d="M170,132 L163.3,140.9 L158.8,132 Z"/>
+<path class="arw" d="M90,172 L122,172"/>
+<path class="ah" d="M130,172 L120,177 L120,167 Z"/>
+<text x="222" y="62" class="tb">Av = 3v</text>
+<text x="124" y="128" text-anchor="end">v</text>
+<text x="176" y="137" class="ta">Au = (2, 1)</text>
+<text x="126" y="191" text-anchor="middle">u</text>
+<text x="138" y="216" class="tc">w = Aw</text>
+</svg>
+<figcaption>灰色是原本的向量，彩色是乘上 A 以後。v = (1, 1) 被拉長 3 倍，還在同一條虛線上；w = (1, −1) 乘完完全不動（拉長 1 倍）；u = (1, 0) 被送到 (2, 1)，離開了原本的直線。v、w 是特徵向量，u 不是。</figcaption>
+</figure>
+
 <table>
 <thead>
 <tr>
@@ -3394,12 +3485,12 @@ window.MathJax = {
 </thead>
 <tbody>
 <tr>
-<td><span class="arithmatex">\((1,0)\)</span></td>
-<td><span class="arithmatex">\((2,1)\)</span></td>
+<td><span class="arithmatex">\({(1,0)}\)</span></td>
+<td><span class="arithmatex">\({(2,1)}\)</span></td>
 <td>變了</td>
 </tr>
 <tr>
-<td><span class="arithmatex">\((1,1)\)</span></td>
+<td><span class="arithmatex">\({(1,1)}\)</span></td>
 <td><span class="arithmatex">\({(3,3)=3(1,1)}\)</span></td>
 <td><strong>沒變</strong>，拉長 3 倍</td>
 </tr>
@@ -3410,103 +3501,219 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<p><span class="arithmatex">\((1,1)\)</span> 是特徵值 3 的<strong>特徵向量</strong>，<span class="arithmatex">\((1,-1)\)</span> 是特徵值 1 的特徵向量。</p>
-<h4 id="_52">定義與求法</h4>
-<div class="arithmatex">\[A\mathbf v=\lambda\mathbf v,\qquad\mathbf v\ne\mathbf 0\]</div>
-<p>移項：<span class="arithmatex">\((A-\lambda I)\mathbf v=\mathbf 0\)</span>。要有<strong>非零</strong>解，<span class="arithmatex">\(A-\lambda I\)</span> 必須不可逆（<a href="#u2-4">2.4</a>），也就是</p>
-<div class="arithmatex">\[\det(A-\lambda I)=0\qquad(\text{特徵方程式})\]</div>
+<p><span class="arithmatex">\({(1,1)}\)</span> 是特徵值 3 的<strong>特徵向量</strong>，<span class="arithmatex">\({(1,-1)}\)</span> 是特徵值 1 的特徵向量。特徵向量乘上任何非零倍數還是特徵向量（<span class="arithmatex">\({(2,2)}\)</span> 也被拉長 3 倍），所以答案寫 <span class="arithmatex">\({(1,1)}\)</span> 或 <span class="arithmatex">\({(2,2)}\)</span> 都對，通常取最簡單的整數。</p>
+<h4 id="_53">定義與求法</h4>
+<div class="arithmatex">\[A\mathbf v=\lambda\mathbf v,\quad\mathbf v\ne\mathbf 0\]</div>
+<p><strong>怎麼找</strong>：移項得 <span class="arithmatex">\(A\mathbf v-\lambda\mathbf v=\mathbf 0\)</span>，也就是 <span class="arithmatex">\((A-\lambda I)\mathbf v=\mathbf 0\)</span>（<span class="arithmatex">\(\lambda\mathbf v\)</span> 要寫成 <span class="arithmatex">\(\lambda I\mathbf v\)</span> 才能和 <span class="arithmatex">\(A\mathbf v\)</span> 合併）。這是一個齊次方程組，<span class="arithmatex">\(\mathbf v=\mathbf 0\)</span> 永遠是解，但特徵向量不能是 <span class="arithmatex">\(\mathbf 0\)</span>。要有<strong>非零</strong>解，<span class="arithmatex">\(A-\lambda I\)</span> 必須不可逆（可逆的話只有零解，<a href="#u2-4">2.4</a>），也就是</p>
+<div class="arithmatex">\[\det(A-\lambda I)=0\]</div>
+<p>這叫<strong>特徵方程式</strong>，左邊展開是 <span class="arithmatex">\(\lambda\)</span> 的多項式，叫<strong>特徵多項式</strong>。</p>
 <p><strong>兩個步驟</strong>：</p>
 <ol>
 <li>解 <span class="arithmatex">\(\det(A-\lambda I)=0\)</span>，得到特徵值 <span class="arithmatex">\(\lambda\)</span>。</li>
-<li>每個 <span class="arithmatex">\(\lambda\)</span> 代回去解 <span class="arithmatex">\((A-\lambda I)\mathbf v=\mathbf 0\)</span>（<a href="#u1-0">單元 1</a> 的齊次方程組），null space 的基底就是特徵向量。</li>
+<li>每個 <span class="arithmatex">\(\lambda\)</span> 代回去，解 <span class="arithmatex">\((A-\lambda I)\mathbf v=\mathbf 0\)</span>（<a href="#u1-0">單元 1</a> 的齊次方程組）。null space 的基底就是特徵向量。</li>
 </ol>
-<p>用上面的例子跑一次：<span class="arithmatex">\(\det\begin{bmatrix}2-\lambda&amp;1\\1&amp;2-\lambda\end{bmatrix}=(2-\lambda)^2-1=(\lambda-1)(\lambda-3)\)</span>，<span class="arithmatex">\(\lambda=1,3\)</span>。<span class="arithmatex">\(\lambda=3\)</span> 時 <span class="arithmatex">\(A-3I=\begin{bmatrix}-1&amp;1\\1&amp;-1\end{bmatrix}\)</span>，解出 <span class="arithmatex">\(\mathbf v=(1,1)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<h4 id="_53">不用算就知道的事</h4>
+<p>用上面的例子跑一次：</p>
+<div class="arithmatex">\[\det\begin{bmatrix}2-\lambda&amp;1\\1&amp;2-\lambda\end{bmatrix}=(2-\lambda)^2-1\]</div>
+<p>因式分解 <span class="arithmatex">\({(2-\lambda)^2-1=(\lambda-1)(\lambda-3)}\)</span>，所以 <span class="arithmatex">\(\lambda=1,3\)</span>。<span class="arithmatex">\(\lambda=3\)</span> 時 <span class="arithmatex">\(A-3I=\begin{bmatrix}-1&amp;1\\1&amp;-1\end{bmatrix}\)</span>，方程式 <span class="arithmatex">\(-v_1+v_2=0\)</span>，取 <span class="arithmatex">\(\mathbf v={(1,1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<h4 id="_54">不用算就知道的事</h4>
 <ul>
 <li><strong>特徵值加起來 ＝ trace</strong>（對角線和），<strong>乘起來 ＝ 行列式</strong>。拿來驗算。</li>
 <li><strong>三角矩陣的特徵值就是對角線</strong>。</li>
-<li><strong>2×2</strong>：特徵方程式是 <span class="arithmatex">\(\lambda^2-(\operatorname{tr}A)\lambda+\det A=0\)</span>。</li>
-<li><strong>3×3</strong>：<span class="arithmatex">\(\det(\lambda I-A)=\lambda^3-(\operatorname{tr}A)\lambda^2+(M_{11}+M_{22}+M_{33})\lambda-\det A\)</span>，<span class="arithmatex">\(M_{ii}\)</span> 是刪掉第 <span class="arithmatex">\(i\)</span> 列第 <span class="arithmatex">\(i\)</span> 欄的 2×2 行列式。手算時這條公式比硬展開不容易錯。</li>
-<li>0 是特徵值 ⟺ <span class="arithmatex">\(A\)</span> 不可逆。</li>
+<li><strong>2×2</strong>：特徵方程式是 <span class="arithmatex">\({\lambda^2-(\operatorname{tr}A)\lambda+\det A=0}\)</span>。</li>
+<li><strong>3×3</strong>：<span class="arithmatex">\(\det(\lambda I-A)=\lambda^3-(\operatorname{tr}A)\lambda^2+S\lambda-\det A\)</span>，其中 <span class="arithmatex">\({S=M_{11}+M_{22}+M_{33}}\)</span>，<span class="arithmatex">\(M_{ii}\)</span> 是刪掉第 <span class="arithmatex">\(i\)</span> 列第 <span class="arithmatex">\(i\)</span> 欄剩下的 2×2 行列式（主子式）。手算時這條公式比硬展開不容易錯。</li>
+<li>0 是特徵值 ⟺ <span class="arithmatex">\(\det A=0\)</span> ⟺ <span class="arithmatex">\(A\)</span> 不可逆。</li>
 </ul>
-<h4 id="_54">對角化：換一組基底，矩陣就變對角</h4>
+<h4 id="_55">對角化：用特徵向量當基底，矩陣就變對角</h4>
 <p>如果 <span class="arithmatex">\(A\)</span> 有 <span class="arithmatex">\(n\)</span> 個獨立的特徵向量 <span class="arithmatex">\(\mathbf v_1,\dots,\mathbf v_n\)</span>（特徵值 <span class="arithmatex">\(\lambda_1,\dots,\lambda_n\)</span>），令</p>
-<div class="arithmatex">\[P=\big[\,\mathbf v_1\ \cdots\ \mathbf v_n\,\big],\qquad D=\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{bmatrix}\]</div>
-<p>則 <span class="arithmatex">\(AP=PD\)</span>，也就是 <span class="arithmatex">\(A=PDP^{-1}\)</span>。<strong><span class="arithmatex">\(P\)</span> 的第幾欄對應 <span class="arithmatex">\(D\)</span> 的第幾個特徵值，順序要一致</strong>。</p>
-<p>好處：<span class="arithmatex">\(A^n=PD^nP^{-1}\)</span>，而 <span class="arithmatex">\(D^n\)</span> 只要把對角線各自 <span class="arithmatex">\(n\)</span> 次方。</p>
+<div class="arithmatex">\[P=\big[\,\mathbf v_1\ \cdots\ \mathbf v_n\,\big],\quad D=\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{bmatrix}\]</div>
+<p><span class="arithmatex">\(A\mathbf v_i=\lambda_i\mathbf v_i\)</span> 這 <span class="arithmatex">\(n\)</span> 條並排寫，就是 <span class="arithmatex">\(AP=PD\)</span>（<span class="arithmatex">\(PD\)</span> 是把 <span class="arithmatex">\(P\)</span> 的第 <span class="arithmatex">\(i\)</span> 欄乘上 <span class="arithmatex">\(\lambda_i\)</span>）。<span class="arithmatex">\(P\)</span> 的欄獨立，所以可逆，兩邊右乘 <span class="arithmatex">\(P^{-1}\)</span>：</p>
+<div class="arithmatex">\[A=PDP^{-1}\]</div>
+<p><strong><span class="arithmatex">\(P\)</span> 的第幾欄對應 <span class="arithmatex">\(D\)</span> 的第幾個特徵值，順序要一致</strong>。</p>
+<p><strong>為什麼叫「對角化」</strong>：這就是 <a href="#u4-4">4.4</a> 的換基底。用特徵向量當基底，<span class="arithmatex">\(A\)</span> 做的事只是「沿著每個特徵向量的方向，各自拉長 <span class="arithmatex">\(\lambda_i\)</span> 倍」，所以在這組基底下的矩陣是對角矩陣 <span class="arithmatex">\(D\)</span>。</p>
+<p><strong>好處</strong>：算次方時，中間的 <span class="arithmatex">\(P^{-1}P=I\)</span> 會消掉：</p>
+<div class="arithmatex">\[A^2=PD\underbrace{P^{-1}P}_{I}DP^{-1}=PD^2P^{-1}\]</div>
+<p>同理 <span class="arithmatex">\(A^n=PD^nP^{-1}\)</span>，而 <span class="arithmatex">\(D^n\)</span> 只要把對角線各自 <span class="arithmatex">\(n\)</span> 次方。</p>
 <div class="admonition read">
 <p class="admonition-title">還不懂？看別人怎麼講</p>
 <ul>
-<li><strong>影片</strong>：3Blue1Brown〈<a href="https://www.bilibili.com/video/av6731067/">線性代數的本質</a>〉第 14 集「特徵向量與特徵值」，用動畫看「方向不變」是什麼意思，最後講對角化為什麼能算 <span class="arithmatex">\(A^n\)</span>；第 15 集講 2×2 特徵值的快速算法。英文原版在 <a href="https://3blue1brown.com/topics/linear-algebra">3Blue1Brown 網站</a>。</li>
+<li><strong>影片</strong>：3Blue1Brown〈<a href="https://www.bilibili.com/video/av6731067/">線性代數的本質</a>〉第 14 集「特徵向量與特徵值」，用動畫看「方向不變」是什麼意思，最後講為什麼用特徵向量當基底能算 <span class="arithmatex">\(A^n\)</span>；第 15 集講 2×2 特徵值的快速算法。英文原版在 <a href="https://3blue1brown.com/topics/linear-algebra">3Blue1Brown 網站</a>。</li>
+<li><strong>互動教科書（英文）</strong>：〈Interactive Linear Algebra〉的 <a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/05%3A_Eigenvalues_and_Eigenvectors/5.01%3A_Eigenvalues_and_Eigenvectors">Eigenvalues and Eigenvectors</a>（LibreTexts 版）有很多「哪個向量方向不變」的互動圖；<a href="https://textbooks.math.gatech.edu/ila/diagonalization.html">Diagonalization</a> 一節講 5.2 的「能不能對角化」。</li>
+<li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/">第 21 講 Eigenvalues and Eigenvectors</a>、<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/">第 22 講 Diagonalization and Powers of A</a>，第 22 講正好是 5.3 的 <span class="arithmatex">\(A^n\)</span>。</li>
 </ul>
 </div>
-<h4 id="_55">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_56">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\)</span> 的特徵值和特徵向量。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)\)</span>。<span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}2&amp;1\\2&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(\mathbf v=(1,-2)\)</span>。<span class="arithmatex">\(\lambda=5\)</span>：<span class="arithmatex">\(A-5I=\begin{bmatrix}-1&amp;1\\2&amp;-2\end{bmatrix}\)</span>，<span class="arithmatex">\(\mathbf v=(1,1)\)</span>。驗算：<span class="arithmatex">\(2+5=7=\operatorname{tr}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(2\cdot5=10=\det\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><strong>特徵值</strong>：<span class="arithmatex">\(\operatorname{tr}=7\)</span>、<span class="arithmatex">\(\det=12-2=10\)</span>，特徵方程式 <span class="arithmatex">\(\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)=0\)</span>。</p>
+<p><strong>特徵向量</strong>：</p>
+<ul>
+<li><span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}2&amp;1\\2&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(2v_1+v_2=0\)</span>，<span class="arithmatex">\(\mathbf v={(1,-2)}\)</span>。</li>
+<li><span class="arithmatex">\(\lambda=5\)</span>：<span class="arithmatex">\(A-5I=\begin{bmatrix}-1&amp;1\\2&amp;-2\end{bmatrix}\)</span>，<span class="arithmatex">\(-v_1+v_2=0\)</span>，<span class="arithmatex">\(\mathbf v={(1,1)}\)</span>。</li>
+</ul>
+<p><strong>驗算</strong>：<span class="arithmatex">\(2+5=7=\operatorname{tr}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(2\cdot5=10=\det\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(A{(1,1)}={(5,5)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <p><strong>T-2.</strong> <span class="arithmatex">\(\begin{bmatrix}3&amp;5&amp;-1\\0&amp;-2&amp;7\\0&amp;0&amp;4\end{bmatrix}\)</span> 的特徵值？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p>上三角，直接讀對角線：<span class="arithmatex">\(3,-2,4\)</span>。</p>
+<p>上三角，直接讀對角線：<span class="arithmatex">\(3,-2,4\)</span>。理由：<span class="arithmatex">\(A-\lambda I\)</span> 還是上三角，行列式是對角線相乘 <span class="arithmatex">\((3-\lambda)(-2-\lambda)(4-\lambda)\)</span>。</p>
 </details>
 <h3 id="u5-1">5.1 求特徵值與特徵向量（3×3）</h3>
 <p><strong>步驟模板</strong></p>
 <ol>
-<li>用 trace、主子式、行列式寫出特徵多項式（或挑 0 多的列展開 <span class="arithmatex">\(\det(A-\lambda I)\)</span>）。</li>
-<li><strong>因式分解</strong>：試 <span class="arithmatex">\(\pm1,\pm2,\dots\)</span>（常數項的因數），找到一個根後用長除法或綜合除法降成二次式。</li>
+<li>用 trace、主子式和、行列式寫出特徵多項式（或挑 0 多的列、欄展開 <span class="arithmatex">\(\det(A-\lambda I)\)</span>）。</li>
+<li><strong>因式分解</strong>：試常數項的因數 <span class="arithmatex">\(\pm1,\pm2,\dots\)</span>，找到一個根 <span class="arithmatex">\(r\)</span> 以後，用綜合除法除以 <span class="arithmatex">\((\lambda-r)\)</span>，降成二次式。</li>
 <li>每個 <span class="arithmatex">\(\lambda\)</span> 解 <span class="arithmatex">\((A-\lambda I)\mathbf v=\mathbf 0\)</span>。</li>
-<li><strong>3×3 的捷徑</strong>：<span class="arithmatex">\(A-\lambda I\)</span> 的 rank 是 2 時，任取兩個<strong>不成比例</strong>的列做外積，就是特徵向量（外積垂直這兩列，所以乘上去都是 0）。</li>
-<li><strong>驗算</strong>：<span class="arithmatex">\(A\mathbf v=\lambda\mathbf v\)</span>，至少驗一個分量。</li>
+<li><strong>3×3 的捷徑</strong>：<span class="arithmatex">\(A-\lambda I\)</span> 的 rank 是 2 時，任取兩個<strong>不成比例</strong>的列做外積，就是特徵向量。理由：外積和這兩列都垂直，所以乘上去兩列都得 0；第三列是前兩列的組合，也得 0。</li>
+<li><strong>驗算</strong>：特徵值的和 ＝ trace、積 ＝ 行列式；特徵向量代回 <span class="arithmatex">\(A\mathbf v=\lambda\mathbf v\)</span>，至少驗一個分量。</li>
 </ol>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 106 Q3（18%）：<span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;2\\2&amp;2&amp;-2\\3&amp;1&amp;1\end{bmatrix}\)</span>，求特徵多項式、特徵值、特徵向量</p>
-<p><strong>3.1 特徵多項式</strong>：<span class="arithmatex">\(\operatorname{tr}A=5\)</span>；主子式 <span class="arithmatex">\(M_{11}=\begin{vmatrix}2&amp;-2\\1&amp;1\end{vmatrix}=4\)</span>、<span class="arithmatex">\(M_{22}=\begin{vmatrix}2&amp;2\\3&amp;1\end{vmatrix}=-4\)</span>、<span class="arithmatex">\(M_{33}=\begin{vmatrix}2&amp;1\\2&amp;2\end{vmatrix}=2\)</span>，和是 2；<span class="arithmatex">\(\det A=2(2+2)-1(2+6)+2(2-6)=-8\)</span>。</p>
-<div class="arithmatex">\[\det(\lambda I-A)=\lambda^3-5\lambda^2+2\lambda+8\]</div>
-<p><strong>3.2 特徵值</strong>：試 <span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(-1-5-2+8=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。除以 <span class="arithmatex">\((\lambda+1)\)</span> 得 <span class="arithmatex">\(\lambda^2-6\lambda+8=(\lambda-2)(\lambda-4)\)</span>。</p>
-<div class="arithmatex">\[\lambda=-1,\ 2,\ 4\]</div>
-<p>驗算：和 <span class="arithmatex">\(-1+2+4=5=\operatorname{tr}A\)</span>，積 <span class="arithmatex">\((-1)\cdot2\cdot4=-8=\det A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<p><strong>3.3 特徵向量</strong>（用外積捷徑）：</p>
+<p class="admonition-title">中山乙組 106 Q3（18%）</p>
+<div class="en-q" markdown="1">
+<p>3. (18%) The matrix is <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;2\\2&amp;2&amp;-2\\3&amp;1&amp;1\end{bmatrix}\)</span></p>
+<p>3.1 (3%) Find the characteristic polynomial.</p>
+<p>3.2 (6%) Find the eigenvalues,</p>
+<p>3.3 (9%) And Find the associated eigenvectors.</p>
+</div>
+<p><strong>這題在問什麼</strong>　標準的三步驟：特徵多項式 → 特徵值 → 每個特徵值對應的特徵向量（associated eigenvectors）。</p>
+<p><strong>怎麼解</strong>　照步驟模板。這個矩陣沒有很多 0，用 trace、主子式、行列式組出特徵多項式最快。</p>
+<p><strong>詳解 3.1</strong>　<span class="arithmatex">\(\operatorname{tr}A=2+2+1=5\)</span>。主子式：</p>
 <ul>
-<li><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\(A-4I=\begin{bmatrix}-2&amp;1&amp;2\\2&amp;-2&amp;-2\\3&amp;1&amp;-3\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\((2,0,2)\)</span>，取 <span class="arithmatex">\(\mathbf v=(1,0,1)\)</span>。</li>
-<li><span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}0&amp;1&amp;2\\2&amp;0&amp;-2\\3&amp;1&amp;-1\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\((-2,4,-2)\)</span>，取 <span class="arithmatex">\(\mathbf v=(1,-2,1)\)</span>。</li>
-<li><span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(A+I=\begin{bmatrix}3&amp;1&amp;2\\2&amp;3&amp;-2\\3&amp;1&amp;2\end{bmatrix}\)</span>，第 1、3 列一樣，用第 1、2 列：外積 <span class="arithmatex">\((-8,10,7)\)</span>。</li>
+<li><span class="arithmatex">\(M_{11}=\begin{vmatrix}2&amp;-2\\1&amp;1\end{vmatrix}=4\)</span>（刪第 1 列第 1 欄）</li>
+<li><span class="arithmatex">\(M_{22}=\begin{vmatrix}2&amp;2\\3&amp;1\end{vmatrix}=-4\)</span></li>
+<li><span class="arithmatex">\(M_{33}=\begin{vmatrix}2&amp;1\\2&amp;2\end{vmatrix}=2\)</span></li>
 </ul>
-<p><strong>驗算</strong> <span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(A(-8,10,7)=(-16+10+14,\ -16+20-14,\ -24+10+7)=(8,-10,-7)=-1\cdot(-8,10,7)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>和是 <span class="arithmatex">\(2\)</span>。行列式沿第 1 列展開：<span class="arithmatex">\(\det A=2(2+2)-1(2+6)+2(2-6)=-8\)</span>。</p>
+<div class="arithmatex">\[\det(\lambda I-A)=\lambda^3-5\lambda^2+2\lambda+8\]</div>
+<p><strong>詳解 3.2</strong>　常數項 8 的因數試 <span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(-1-5-2+8=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。用綜合除法除以 <span class="arithmatex">\((\lambda+1)\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><span class="arithmatex">\(\lambda^3\)</span></th>
+<th><span class="arithmatex">\(\lambda^2\)</span></th>
+<th><span class="arithmatex">\(\lambda\)</span></th>
+<th>常數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>係數</td>
+<td>1</td>
+<td><span class="arithmatex">\(-5\)</span></td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td>乘 <span class="arithmatex">\(-1\)</span> 往右加</td>
+<td></td>
+<td><span class="arithmatex">\(-1\)</span></td>
+<td>6</td>
+<td><span class="arithmatex">\(-8\)</span></td>
+</tr>
+<tr>
+<td>結果</td>
+<td>1</td>
+<td><span class="arithmatex">\(-6\)</span></td>
+<td>8</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>商是 <span class="arithmatex">\(\lambda^2-6\lambda+8=(\lambda-2)(\lambda-4)\)</span>，所以</p>
+<div class="arithmatex">\[\lambda=-1,\ 2,\ 4\]</div>
+<p>驗算：和 <span class="arithmatex">\(-1+2+4=5=\operatorname{tr}A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，積 <span class="arithmatex">\((-1)\cdot2\cdot4=-8=\det A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><strong>詳解 3.3</strong>（用外積捷徑）</p>
+<ul>
+<li><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\(A-4I=\begin{bmatrix}-2&amp;1&amp;2\\2&amp;-2&amp;-2\\3&amp;1&amp;-3\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\({(2,0,2)}\)</span>，取 <span class="arithmatex">\(\mathbf v={(1,0,1)}\)</span>。</li>
+<li><span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}0&amp;1&amp;2\\2&amp;0&amp;-2\\3&amp;1&amp;-1\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\({(-2,4,-2)}\)</span>，取 <span class="arithmatex">\(\mathbf v={(1,-2,1)}\)</span>。</li>
+<li><span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(A+I=\begin{bmatrix}3&amp;1&amp;2\\2&amp;3&amp;-2\\3&amp;1&amp;2\end{bmatrix}\)</span>，第 1、3 列一樣，改用第 1、2 列：外積 <span class="arithmatex">\({(-8,10,7)}\)</span>。</li>
+</ul>
+<p><strong>驗算</strong>　<span class="arithmatex">\(\lambda=-1\)</span> 代回去：</p>
+<div class="arithmatex">\[A\begin{bmatrix}-8\\10\\7\end{bmatrix}=\begin{bmatrix}-16+10+14\\-16+20-14\\-24+10+7\end{bmatrix}=\begin{bmatrix}8\\-10\\-7\end{bmatrix}\]</div>
+<p>正好是 <span class="arithmatex">\(-1\cdot{(-8,10,7)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 113 Q1（15%）：求 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0&amp;-2\\0&amp;5&amp;0\\-2&amp;0&amp;4\end{bmatrix}\)</span> 的特徵值</p>
-<p>第 2 列只有中間一個數，沿第 2 列展開：</p>
-<div class="arithmatex">\[\det(A-\lambda I)=(5-\lambda)\begin{vmatrix}1-\lambda&amp;-2\\-2&amp;4-\lambda\end{vmatrix}=(5-\lambda)(\lambda^2-5\lambda)=-\lambda(\lambda-5)^2\]</div>
-<p>特徵值 <span class="arithmatex">\(0,5,5\)</span>。驗算：和 <span class="arithmatex">\(10=1+5+4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；有 0 表示 <span class="arithmatex">\(\det A=0\)</span>，確實第 1、3 列成比例。</p>
+<p class="admonition-title">中山乙組 113 Q1（15%）</p>
+<div class="en-q" markdown="1">
+<p>1.(15%) Let <span class="arithmatex">\(A\)</span> denote the matrix. Find the eigenvalues for <span class="arithmatex">\(A\)</span>.</p>
+<div class="arithmatex">\[A=\begin{bmatrix}1&amp;0&amp;-2\\0&amp;5&amp;0\\-2&amp;0&amp;4\end{bmatrix}\]</div>
+</div>
+<p><strong>這題在問什麼</strong>　只要特徵值，不用特徵向量。</p>
+<p><strong>怎麼解</strong>　第 2 列只有中間一個數不是 0，沿第 2 列展開 <span class="arithmatex">\(\det(A-\lambda I)\)</span>，一次就分解出一個因式。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\det(A-\lambda I)=(5-\lambda)\begin{vmatrix}1-\lambda&amp;-2\\-2&amp;4-\lambda\end{vmatrix}\]</div>
+<p>2×2 的部分：<span class="arithmatex">\((1-\lambda)(4-\lambda)-4=\lambda^2-5\lambda=\lambda(\lambda-5)\)</span>。所以 <span class="arithmatex">\(\det(A-\lambda I)=-\lambda(\lambda-5)^2\)</span>，特徵值 <span class="arithmatex">\(0,5,5\)</span>。</p>
+<p><strong>驗算</strong>　和 <span class="arithmatex">\(0+5+5=10=1+5+4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。有特徵值 0，表示 <span class="arithmatex">\(\det A=0\)</span>：確實第 1 列 <span class="arithmatex">\({(1,0,-2)}\)</span> 和第 3 列 <span class="arithmatex">\({(-2,0,4)}\)</span> 成比例 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 110 Q2（15%）：<span class="arithmatex">\(A=\begin{bmatrix}3&amp;0&amp;0\\0&amp;2&amp;1\\0&amp;1&amp;2\end{bmatrix}\)</span>，求特徵多項式和特徵值</p>
-<p>沿第 1 列展開：<span class="arithmatex">\((3-\lambda)[(2-\lambda)^2-1]=(3-\lambda)(\lambda-1)(\lambda-3)\)</span>。</p>
-<p>特徵多項式 <span class="arithmatex">\((\lambda-3)^2(\lambda-1)\)</span>（差一個負號也算對，寫清楚你用 <span class="arithmatex">\(\det(\lambda I-A)\)</span> 還是 <span class="arithmatex">\(\det(A-\lambda I)\)</span>），特徵值 <span class="arithmatex">\(3,3,1\)</span>。</p>
+<p class="admonition-title">中山乙組 110 Q2（15%）</p>
+<div class="en-q" markdown="1">
+<p>2. (15%) Consider the matrix</p>
+<div class="arithmatex">\[A=\begin{bmatrix}3&amp;0&amp;0\\0&amp;2&amp;1\\0&amp;1&amp;2\end{bmatrix}\]</div>
+<p>2.1 (10%) Find the characteristic polynomial of <span class="arithmatex">\(A\)</span>.</p>
+<p>2.2 (5%) Find the eigenvalues for <span class="arithmatex">\(A\)</span>.</p>
 </div>
-<h4 id="_56">換你試試</h4>
-<p><strong>T-1.</strong>（中山乙組 105 Q1 的特徵值部分）兩個鹽水槽的濃度變化寫成 <span class="arithmatex">\(\mathbf x'=A\mathbf x\)</span>，<span class="arithmatex">\(A=\begin{bmatrix}-\frac1{10}&amp;\frac1{15}\\\frac1{10}&amp;-\frac1{15}\end{bmatrix}\)</span>。求特徵值和特徵向量。（原題後面要解微分方程，甲組不考。）</p>
+<p><strong>這題在問什麼</strong>　特徵多項式和特徵值，配分大部分在 2.1，所以展開過程要寫清楚。</p>
+<p><strong>怎麼解</strong>　第 1 列只有一個非零的數，沿第 1 列展開。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\det(A-\lambda I)=(3-\lambda)\big[(2-\lambda)^2-1\big]\]</div>
+<div class="arithmatex">\[=(3-\lambda)(\lambda-1)(\lambda-3)\]</div>
+<p>特徵多項式寫成 <span class="arithmatex">\(\det(\lambda I-A)=(\lambda-3)^2(\lambda-1)\)</span>。兩種寫法差一個負號（3×3 時 <span class="arithmatex">\(\det(A-\lambda I)=-\det(\lambda I-A)\)</span>），都算對，<strong>寫清楚你用的是哪一個</strong>。特徵值 <span class="arithmatex">\(3,3,1\)</span>。</p>
+<p><strong>驗算</strong>　和 <span class="arithmatex">\(3+3+1=7=\operatorname{tr}A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；積 <span class="arithmatex">\(9=\det A=3(4-1)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<h4 id="_57">換你試試</h4>
+<div class="exq">
+<p><strong>T-1.</strong>（中山乙組 105 Q1 的 1.2、1.3，8%）A、B 兩個槽各裝鹽水（200、300 加侖），兩條管子每分鐘各把 20 加侖從 A 抽到 B、從 B 抽到 A。槽裡鹽的量 <span class="arithmatex">\(x(t)\)</span>、<span class="arithmatex">\(y(t)\)</span> 滿足 <span class="arithmatex">\(\mathbf x'=A\mathbf x\)</span>，</p>
+<div class="arithmatex">\[A=\begin{bmatrix}-\frac1{10}&amp;\frac1{15}\\\frac1{10}&amp;-\frac1{15}\end{bmatrix}\]</div>
+<p>這是 1.1 的答案（推法在答案裡）。求 <span class="arithmatex">\(A\)</span> 的特徵多項式、特徵值和特徵向量。</p>
+<div class="en-q">
+<p>1. (24%) Suppose that we have a system (showing in Figure 1) consisting of two interconnected tanks, each containing a brine solution. Tank A contains <span class="arithmatex">\(x(t)\)</span> pounds of salt in 200 gallons of brine, and tank B contains <span class="arithmatex">\(y(t)\)</span> pounds of salt in 300 gallons of brine. The mixture in each tank is kept uniform by constant stirring. When <span class="arithmatex">\(t = 0\)</span>, brine is pumped from tank A to tanks B at 20 gallons/minute and from tank B to tank A at 20 gallons/minute. If <span class="arithmatex">\(x(0) = 10\)</span> and <span class="arithmatex">\(y(0) = 40\)</span>.</p>
+<div class="dim">
+<p>1.1 (4%) Please find the system of the differential equation in matrix form.</p>
+</div>
+<p>1.2 (4%) Please find the characteristic polynomial of the coefficient matrix from 1.1.</p>
+<p>1.3 (4%) Please find the eigenvalues and associated eigenvectors from 1.1 and 1.2.</p>
+<div class="dim">
+<p>1.4 (4%) Please find the general solution in matrix form.</p>
+<p>1.5 (8%) Please find the amount of salt in each tank at time t.</p>
+</div>
+</div>
+</div>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(\operatorname{tr}A=-\frac1{10}-\frac1{15}=-\frac16\)</span>，<span class="arithmatex">\(\det A=\frac1{150}-\frac1{150}=0\)</span>。特徵方程式 <span class="arithmatex">\(\lambda^2+\frac16\lambda=0\)</span>，<span class="arithmatex">\(\lambda=0,-\frac16\)</span>。</p>
-<p><span class="arithmatex">\(\lambda=0\)</span>：<span class="arithmatex">\(-\frac x{10}+\frac y{15}=0\)</span>，乘 30 得 <span class="arithmatex">\(-3x+2y=0\)</span>，<span class="arithmatex">\(\mathbf v=(2,3)\)</span>。<span class="arithmatex">\(\lambda=-\frac16\)</span>：<span class="arithmatex">\((-\frac1{10}+\frac16)x+\frac1{15}y=0\)</span>，即 <span class="arithmatex">\(\frac1{15}x+\frac1{15}y=0\)</span>，<span class="arithmatex">\(\mathbf v=(1,-1)\)</span>。</p>
+<p><strong>1.1 的 <span class="arithmatex">\(A\)</span> 怎麼來</strong>（了解就好）：A 槽的濃度是每加侖 <span class="arithmatex">\(\frac x{200}\)</span> 磅，每分鐘流出 20 加侖，帶走 <span class="arithmatex">\({20\cdot\frac x{200}=\frac x{10}}\)</span> 磅；從 B 流進來 <span class="arithmatex">\({20\cdot\frac y{300}=\frac y{15}}\)</span> 磅。所以 <span class="arithmatex">\({x'=-\frac x{10}+\frac y{15}}\)</span>。B 槽剛好相反：<span class="arithmatex">\({y'=\frac x{10}-\frac y{15}}\)</span>。</p>
+<p><strong>1.2</strong>　<span class="arithmatex">\(\operatorname{tr}A=-\frac1{10}-\frac1{15}=-\frac16\)</span>，<span class="arithmatex">\(\det A=\frac1{150}-\frac1{150}=0\)</span>。特徵多項式 <span class="arithmatex">\({\lambda^2+\frac16\lambda=\lambda\big(\lambda+\frac16\big)}\)</span>。</p>
+<p><strong>1.3</strong>　特徵值 <span class="arithmatex">\(\lambda=0,\ -\frac16\)</span>。</p>
+<ul>
+<li><span class="arithmatex">\(\lambda=0\)</span>：<span class="arithmatex">\(-\frac x{10}+\frac y{15}=0\)</span>，乘 30 得 <span class="arithmatex">\(-3x+2y=0\)</span>，<span class="arithmatex">\(\mathbf v={(2,3)}\)</span>。</li>
+<li><span class="arithmatex">\(\lambda=-\frac16\)</span>：<span class="arithmatex">\(\big(-\frac1{10}+\frac16\big)x+\frac1{15}y=0\)</span>，也就是 <span class="arithmatex">\(\frac1{15}x+\frac1{15}y=0\)</span>，<span class="arithmatex">\(\mathbf v={(1,-1)}\)</span>。</li>
+</ul>
+<p><strong>驗算</strong>：</p>
+<div class="arithmatex">\[A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}-\frac1{10}-\frac1{15}\\\frac1{10}+\frac1{15}\end{bmatrix}=\begin{bmatrix}-\frac16\\\frac16\end{bmatrix}\]</div>
+<p>正好是 <span class="arithmatex">\(-\frac16{(1,-1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 <p><strong>分數太多時，先把整個矩陣乘 30</strong>：<span class="arithmatex">\(30A\)</span> 的特徵值是 <span class="arithmatex">\(A\)</span> 的 30 倍，特徵向量一樣。</p>
+<p>1.4、1.5（淡色）是微分方程，甲組不考。有興趣的話：解是 <span class="arithmatex">\(\mathbf x(t)=c_1{(2,3)}+c_2e^{-t/6}{(1,-1)}\)</span>，代 <span class="arithmatex">\(x(0)=10\)</span>、<span class="arithmatex">\(y(0)=40\)</span> 得 <span class="arithmatex">\(x=20-10e^{-t/6}\)</span>、<span class="arithmatex">\(y=30+10e^{-t/6}\)</span>。時間夠久，鹽照容量 200 : 300 分配成 20 : 30，正好是特徵值 0 的特徵向量 <span class="arithmatex">\({(2,3)}\)</span> 的方向。</p>
 </details>
 <p><strong>T-2.</strong> 求 <span class="arithmatex">\(\begin{bmatrix}1&amp;2&amp;0\\2&amp;1&amp;0\\0&amp;0&amp;3\end{bmatrix}\)</span> 的特徵值和特徵向量。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p>沿第 3 列展開：<span class="arithmatex">\((3-\lambda)[(1-\lambda)^2-4]=(3-\lambda)(\lambda-3)(\lambda+1)\)</span>，特徵值 <span class="arithmatex">\(3,3,-1\)</span>。</p>
-<p><span class="arithmatex">\(\lambda=3\)</span>：<span class="arithmatex">\(A-3I=\begin{bmatrix}-2&amp;2&amp;0\\2&amp;-2&amp;0\\0&amp;0&amp;0\end{bmatrix}\)</span>，<span class="arithmatex">\(x_1=x_2\)</span>、<span class="arithmatex">\(x_3\)</span> 自由：<span class="arithmatex">\((1,1,0)\)</span>、<span class="arithmatex">\((0,0,1)\)</span>。<span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(A+I=\begin{bmatrix}2&amp;2&amp;0\\2&amp;2&amp;0\\0&amp;0&amp;4\end{bmatrix}\)</span>，<span class="arithmatex">\((1,-1,0)\)</span>。</p>
+<p><strong>特徵值</strong>：沿第 3 列展開，<span class="arithmatex">\((3-\lambda)[(1-\lambda)^2-4]=(3-\lambda)(\lambda-3)(\lambda+1)\)</span>，特徵值 <span class="arithmatex">\(3,3,-1\)</span>。</p>
+<p><strong>特徵向量</strong>：</p>
+<ul>
+<li><span class="arithmatex">\(\lambda=3\)</span>：<span class="arithmatex">\(A-3I=\begin{bmatrix}-2&amp;2&amp;0\\2&amp;-2&amp;0\\0&amp;0&amp;0\end{bmatrix}\)</span>，只剩 <span class="arithmatex">\(x_1=x_2\)</span>，<span class="arithmatex">\(x_3\)</span> 自由：<span class="arithmatex">\({(1,1,0)}\)</span>、<span class="arithmatex">\({(0,0,1)}\)</span>。二重根，有 2 個獨立的特徵向量。</li>
+<li><span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(A+I=\begin{bmatrix}2&amp;2&amp;0\\2&amp;2&amp;0\\0&amp;0&amp;4\end{bmatrix}\)</span>，<span class="arithmatex">\(x_1=-x_2\)</span>、<span class="arithmatex">\(x_3=0\)</span>：<span class="arithmatex">\({(1,-1,0)}\)</span>。</li>
+</ul>
+<p><strong>驗算</strong>：<span class="arithmatex">\(3+3-1=5=\operatorname{tr}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <h3 id="u5-2">5.2 能不能對角化</h3>
 <p><span class="arithmatex">\(n\times n\)</span> 的 <span class="arithmatex">\(A\)</span> 可以對角化 ⟺ 有 <span class="arithmatex">\(n\)</span> 個線性獨立的特徵向量 ⟺ <strong>每個特徵值的幾何重數等於代數重數</strong>。</p>
 <ul>
 <li><strong>代數重數</strong>：<span class="arithmatex">\(\lambda\)</span> 是特徵多項式的幾重根。</li>
-<li><strong>幾何重數</strong>：<span class="arithmatex">\(\lambda\)</span> 有幾個獨立的特徵向量 <span class="arithmatex">\(=\dim N(A-\lambda I)=n-\operatorname{rank}(A-\lambda I)\)</span>。</li>
-<li>幾何重數 <span class="arithmatex">\(\le\)</span> 代數重數，而且至少是 1。</li>
+<li><strong>幾何重數</strong>：<span class="arithmatex">\(\lambda\)</span> 有幾個獨立的特徵向量，也就是 <span class="arithmatex">\(\dim N(A-\lambda I)=n-\operatorname{rank}(A-\lambda I)\)</span>（<a href="#u3-4">3.4</a> 的 rank–nullity）。</li>
+<li>一定有 1 <span class="arithmatex">\(\le\)</span> 幾何重數 <span class="arithmatex">\(\le\)</span> 代數重數。</li>
 </ul>
+<p><strong>為什麼重根會出問題</strong>：特徵向量不夠多，就湊不出 <span class="arithmatex">\(n\)</span> 欄的可逆矩陣 <span class="arithmatex">\(P\)</span>。最典型的例子是推移（shear）<span class="arithmatex">\(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span>：特徵值 1、1，但只有 <span class="arithmatex">\(x\)</span> 軸方向不變（3Blue1Brown 第 14 集的例子），只有一個特徵方向，不能對角化。</p>
 <p><strong>判斷流程</strong></p>
 <ol>
 <li>特徵值<strong>全部不同</strong> → 一定可以對角化，不用再檢查。</li>
@@ -3514,144 +3721,284 @@ window.MathJax = {
 <li>實對稱矩陣 → 一定可以對角化（<a href="#u7-0">單元 7</a>）。</li>
 </ol>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 108 Q2（10%）：哪一個矩陣可以對角化？（題目寫 diagonal matrix，意思是 diagonalizable）</p>
-<div class="arithmatex">\[(A)\begin{bmatrix}4&amp;6&amp;-2\\-1&amp;-1&amp;1\\0&amp;0&amp;1\end{bmatrix}\ (B)\begin{bmatrix}4&amp;6&amp;-2\\-1&amp;-1&amp;1\\0&amp;0&amp;3\end{bmatrix}\ (C)\begin{bmatrix}2&amp;0&amp;0\\1&amp;2&amp;0\\0&amp;0&amp;-1\end{bmatrix}\ (D)\begin{bmatrix}-1&amp;-3&amp;-9\\0&amp;5&amp;18\\0&amp;-2&amp;-7\end{bmatrix}\]</div>
-<p>(A)、(B) 的左上 2×2 <span class="arithmatex">\(\begin{bmatrix}4&amp;6\\-1&amp;-1\end{bmatrix}\)</span> 特徵值是 <span class="arithmatex">\(\lambda^2-3\lambda+2=0\)</span> 的根 <span class="arithmatex">\(1,2\)</span>。</p>
+<p class="admonition-title">中山乙組 108 Q2（10%）</p>
+<div class="en-q" markdown="1">
+<p>I. All the following questions are multiple-choice questions.</p>
+<p>2. (10%) Please determine which the following matrix is a diagonal matrix.</p>
+<p>(A) <span class="arithmatex">\(\begin{bmatrix}4&amp;6&amp;-2\\-1&amp;-1&amp;1\\0&amp;0&amp;1\end{bmatrix}\)</span>; (B) <span class="arithmatex">\(\begin{bmatrix}4&amp;6&amp;-2\\-1&amp;-1&amp;1\\0&amp;0&amp;3\end{bmatrix}\)</span>; (C) <span class="arithmatex">\(\begin{bmatrix}2&amp;0&amp;0\\1&amp;2&amp;0\\0&amp;0&amp;-1\end{bmatrix}\)</span>;(D) <span class="arithmatex">\(\begin{bmatrix}-1&amp;-3&amp;-9\\0&amp;5&amp;18\\0&amp;-2&amp;-7\end{bmatrix}\)</span></p>
+</div>
+<p><strong>這題在問什麼</strong>　選擇題。字面上問「哪一個是 diagonal matrix（對角矩陣）」，但四個都明顯不是對角矩陣，題目的意思是 <strong>diagonalizable</strong>（可以對角化）。</p>
+<p><strong>怎麼解</strong>　照判斷流程：先求特徵值；全部不同就可以；有重根就算 <span class="arithmatex">\(\operatorname{rank}(A-\lambda I)\)</span>。(A)、(B) 的第 3 列是 <span class="arithmatex">\({(0,0,\ast)}\)</span>，沿第 3 列展開，特徵值是右下角那個數加上左上 2×2 的特徵值。</p>
+<p><strong>詳解</strong>　(A)、(B) 的左上 2×2 <span class="arithmatex">\(\begin{bmatrix}4&amp;6\\-1&amp;-1\end{bmatrix}\)</span>：<span class="arithmatex">\(\operatorname{tr}=3\)</span>、<span class="arithmatex">\(\det=-4+6=2\)</span>，特徵值是 <span class="arithmatex">\(\lambda^2-3\lambda+2=0\)</span> 的根 <span class="arithmatex">\(1,2\)</span>。</p>
 <ul>
 <li>(A)：特徵值 <span class="arithmatex">\(1,2,1\)</span>，1 是二重根。<span class="arithmatex">\(A-I=\begin{bmatrix}3&amp;6&amp;-2\\-1&amp;-2&amp;1\\0&amp;0&amp;0\end{bmatrix}\)</span> 前兩列不成比例，rank 2，幾何重數 <span class="arithmatex">\(3-2=1&lt;2\)</span>，<strong>不行</strong>。</li>
 <li>(B)：特徵值 <span class="arithmatex">\(1,2,3\)</span> 全部不同，<strong>可以</strong>。</li>
 <li>(C)：下三角，特徵值 <span class="arithmatex">\(2,2,-1\)</span>。<span class="arithmatex">\(C-2I=\begin{bmatrix}0&amp;0&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;-3\end{bmatrix}\)</span> rank 2，幾何重數 1，<strong>不行</strong>。</li>
-<li>(D)：第 1 欄只有 <span class="arithmatex">\(-1\)</span>，特徵值是 <span class="arithmatex">\(-1\)</span> 和 <span class="arithmatex">\(\begin{bmatrix}5&amp;18\\-2&amp;-7\end{bmatrix}\)</span> 的特徵值（<span class="arithmatex">\(\lambda^2+2\lambda+1=0\)</span>，<span class="arithmatex">\(-1,-1\)</span>），三重根 <span class="arithmatex">\(-1\)</span>。<span class="arithmatex">\(D+I\)</span> 每一列都是 <span class="arithmatex">\((0,1,3)\)</span> 的倍數，rank 1，幾何重數 <span class="arithmatex">\(2&lt;3\)</span>，<strong>不行</strong>。</li>
+<li>(D)：第 1 欄只有 <span class="arithmatex">\(-1\)</span>，特徵值是 <span class="arithmatex">\(-1\)</span> 和 <span class="arithmatex">\(\begin{bmatrix}5&amp;18\\-2&amp;-7\end{bmatrix}\)</span> 的特徵值（<span class="arithmatex">\({\lambda^2+2\lambda+1=0}\)</span>，<span class="arithmatex">\(-1,-1\)</span>），三重根 <span class="arithmatex">\(-1\)</span>。<span class="arithmatex">\(D+I\)</span> 每一列都是 <span class="arithmatex">\({(0,1,3)}\)</span> 的倍數，rank 1，幾何重數 <span class="arithmatex">\(2&lt;3\)</span>，<strong>不行</strong>。</li>
 </ul>
 <p>答案 <strong>(B)</strong>。</p>
+<p><strong>驗算</strong>　(B) 的三個特徵值和 <span class="arithmatex">\(1+2+3=6=4-1+3=\operatorname{tr}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 107 Q5（30%）：<span class="arithmatex">\(A=\begin{bmatrix}3&amp;1&amp;1\\2&amp;4&amp;2\\-1&amp;-1&amp;1\end{bmatrix}\)</span>。5.1 特徵值與特徵向量；5.2 求讓 <span class="arithmatex">\(A\)</span> 對角化的 <span class="arithmatex">\(P\)</span>；5.3 <span class="arithmatex">\(A^T\)</span>、<span class="arithmatex">\(A^{-1}\)</span> 也能對角化嗎？</p>
-<p><strong>5.1</strong>：<span class="arithmatex">\(\operatorname{tr}A=8\)</span>，主子式 <span class="arithmatex">\(6+4+10=20\)</span>，<span class="arithmatex">\(\det A=16\)</span>：</p>
-<div class="arithmatex">\[\lambda^3-8\lambda^2+20\lambda-16=(\lambda-2)^2(\lambda-4)\]</div>
-<ul>
-<li><span class="arithmatex">\(\lambda=2\)</span>（二重根）：<span class="arithmatex">\(A-2I=\begin{bmatrix}1&amp;1&amp;1\\2&amp;2&amp;2\\-1&amp;-1&amp;-1\end{bmatrix}\)</span>，rank 1，只剩 <span class="arithmatex">\(x_1+x_2+x_3=0\)</span>：<span class="arithmatex">\((-1,1,0)\)</span>、<span class="arithmatex">\((-1,0,1)\)</span>。<strong>幾何重數 2 = 代數重數</strong>。</li>
-<li><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\(A-4I=\begin{bmatrix}-1&amp;1&amp;1\\2&amp;0&amp;2\\-1&amp;-1&amp;-3\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\((2,4,-2)\)</span>，取 <span class="arithmatex">\((1,2,-1)\)</span>。</li>
-</ul>
-<p><strong>5.2</strong>：<span class="arithmatex">\(P=\begin{bmatrix}-1&amp;-1&amp;1\\1&amp;0&amp;2\\0&amp;1&amp;-1\end{bmatrix}\)</span>，<span class="arithmatex">\(D=\begin{bmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;4\end{bmatrix}\)</span>，<span class="arithmatex">\(P^{-1}AP=D\)</span>。</p>
-<p><strong>5.3 都可以</strong>。<span class="arithmatex">\(A=PDP^{-1}\)</span> 轉置得 <span class="arithmatex">\(A^T=(P^{-1})^TDP^T=QDQ^{-1}\)</span>，其中 <span class="arithmatex">\(Q=(P^T)^{-1}\)</span>。<span class="arithmatex">\(A\)</span> 沒有 0 特徵值所以可逆，<span class="arithmatex">\(A^{-1}=PD^{-1}P^{-1}\)</span>，<span class="arithmatex">\(D^{-1}=\operatorname{diag}(\frac12,\frac12,\frac14)\)</span> 也是對角矩陣。</p>
+<p class="admonition-title">中山乙組 107 Q5（30%）</p>
+<div class="en-q" markdown="1">
+<p>5. (30%) Let matrix <span class="arithmatex">\(A=\begin{bmatrix}3&amp;1&amp;1\\2&amp;4&amp;2\\-1&amp;-1&amp;1\end{bmatrix}\)</span>.</p>
+<p>5.1 (10%) Please find the eigenvalues and the corresponding eigenvector of the matrix <span class="arithmatex">\(A\)</span>.</p>
+<p>5.2 (10%) Find matrix <span class="arithmatex">\(P\)</span> that makes matrix <span class="arithmatex">\(A\)</span> diagonal.</p>
+<p>5.3 (10%) Are the <span class="arithmatex">\(A^T\)</span> and <span class="arithmatex">\(A^{-1}\)</span> both dragonized as well? If yes, please prove your reason.</p>
 </div>
-<h4 id="_57">換你試試</h4>
+<p><strong>這題在問什麼</strong>　5.1 特徵值和特徵向量；5.2 找讓 <span class="arithmatex">\(A\)</span> 對角化的 <span class="arithmatex">\(P\)</span>（寫出 <span class="arithmatex">\(P^{-1}AP=D\)</span>）；5.3「dragonized」是 diagonalized 的錯字，問 <span class="arithmatex">\(A^T\)</span> 和 <span class="arithmatex">\(A^{-1}\)</span> 是不是也能對角化，能的話要證明。</p>
+<p><strong>怎麼解</strong>　5.1 照步驟模板；有重根，要檢查幾何重數夠不夠，5.2 才做得出來。5.3 從 <span class="arithmatex">\(A=PDP^{-1}\)</span> 出發，對兩邊取轉置、取反矩陣。</p>
+<p><strong>詳解 5.1</strong>　<span class="arithmatex">\(\operatorname{tr}A=8\)</span>；主子式 <span class="arithmatex">\({M_{11}=4+2=6}\)</span>、<span class="arithmatex">\({M_{22}=3+1=4}\)</span>、<span class="arithmatex">\({M_{33}=12-2=10}\)</span>，和 20；<span class="arithmatex">\(\det A=16\)</span>：</p>
+<div class="arithmatex">\[\lambda^3-8\lambda^2+20\lambda-16\]</div>
+<div class="arithmatex">\[=(\lambda-2)^2(\lambda-4)\]</div>
+<p>（試 <span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(8-32+40-16=0\)</span>，綜合除法得 <span class="arithmatex">\(\lambda^2-6\lambda+8\)</span>。）</p>
+<ul>
+<li><span class="arithmatex">\(\lambda=2\)</span>（二重根）：<span class="arithmatex">\(A-2I=\begin{bmatrix}1&amp;1&amp;1\\2&amp;2&amp;2\\-1&amp;-1&amp;-1\end{bmatrix}\)</span>，rank 1，只剩 <span class="arithmatex">\({x_1+x_2+x_3=0}\)</span>：<span class="arithmatex">\({(-1,1,0)}\)</span>、<span class="arithmatex">\({(-1,0,1)}\)</span>。<strong>幾何重數 2 ＝ 代數重數</strong>。</li>
+<li><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\(A-4I=\begin{bmatrix}-1&amp;1&amp;1\\2&amp;0&amp;2\\-1&amp;-1&amp;-3\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\({(2,4,-2)}\)</span>，取 <span class="arithmatex">\({(1,2,-1)}\)</span>。</li>
+</ul>
+<p><strong>詳解 5.2</strong>　特徵向量排成欄，特徵值照同樣順序放進 <span class="arithmatex">\(D\)</span>：</p>
+<div class="arithmatex">\[P=\begin{bmatrix}-1&amp;-1&amp;1\\1&amp;0&amp;2\\0&amp;1&amp;-1\end{bmatrix},\quad D=\begin{bmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;4\end{bmatrix}\]</div>
+<p>滿足 <span class="arithmatex">\(P^{-1}AP=D\)</span>。</p>
+<p><strong>詳解 5.3　都可以。</strong></p>
+<ul>
+<li><span class="arithmatex">\(A^T\)</span>：<span class="arithmatex">\(A=PDP^{-1}\)</span> 兩邊轉置，<span class="arithmatex">\(A^T=(P^{-1})^TD^TP^T=(P^T)^{-1}DP^T\)</span>（<span class="arithmatex">\(D\)</span> 是對角矩陣，<span class="arithmatex">\(D^T=D\)</span>）。令 <span class="arithmatex">\(Q=(P^T)^{-1}\)</span>，就是 <span class="arithmatex">\(A^T=QDQ^{-1}\)</span>。</li>
+<li><span class="arithmatex">\(A^{-1}\)</span>：特徵值沒有 0，所以 <span class="arithmatex">\(A\)</span> 可逆。<span class="arithmatex">\(A^{-1}=(PDP^{-1})^{-1}=PD^{-1}P^{-1}\)</span>，<span class="arithmatex">\(D^{-1}=\operatorname{diag}{(\frac12,\frac12,\frac14)}\)</span> 也是對角矩陣。</li>
+</ul>
+<p>答案卷可以寫：Yes. Since <span class="arithmatex">\(A=PDP^{-1}\)</span>, we have <span class="arithmatex">\(A^T=(P^T)^{-1}DP^T\)</span>, so <span class="arithmatex">\(A^T\)</span> is diagonalized by <span class="arithmatex">\((P^T)^{-1}\)</span>. Since 0 is not an eigenvalue, <span class="arithmatex">\(A\)</span> is invertible and <span class="arithmatex">\(A^{-1}=PD^{-1}P^{-1}\)</span>, so <span class="arithmatex">\(A^{-1}\)</span> is diagonalized by the same <span class="arithmatex">\(P\)</span>.</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(A{(1,2,-1)}={(3+2-1,\ 2+8-2,\ -1-2-1)}={(4,8,-4)}=4{(1,2,-1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(A{(-1,1,0)}={(-2,2,0)}=2{(-1,1,0)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<h4 id="_58">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\begin{bmatrix}5&amp;1\\0&amp;5\end{bmatrix}\)</span> 可以對角化嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><strong>不行</strong>。特徵值 5、5；<span class="arithmatex">\(A-5I=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\)</span> rank 1，只有 1 個獨立特徵向量 <span class="arithmatex">\((1,0)\)</span>。這是最典型的「不能對角化」例子。</p>
+<p><strong>不行</strong>。上三角，特徵值 5、5（二重根）。<span class="arithmatex">\(A-5I=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\)</span> rank 1，幾何重數 <span class="arithmatex">\(2-1=1&lt;2\)</span>，只有 1 個獨立特徵向量 <span class="arithmatex">\({(1,0)}\)</span>。這是最典型的「不能對角化」例子：它是推移再放大 5 倍。</p>
 </details>
 <h3 id="u5-3">5.3 用對角化算 <span class="arithmatex">\(A^n\)</span> 和 <span class="arithmatex">\(f(A)\)</span></h3>
-<p><strong>步驟模板</strong></p>
+<p><strong>步驟模板：算 <span class="arithmatex">\(A^n\)</span></strong></p>
 <ol>
 <li>對角化 <span class="arithmatex">\(A=PDP^{-1}\)</span>。</li>
-<li><span class="arithmatex">\(A^n=PD^nP^{-1}\)</span>。題目說「不用算 <span class="arithmatex">\(P^{-1}\)</span>」時，寫到 <span class="arithmatex">\(P\operatorname{diag}(\lambda_1^n,\dots)P^{-1}\)</span> 就好。</li>
+<li><span class="arithmatex">\(A^n=PD^nP^{-1}\)</span>。題目說「不用算 <span class="arithmatex">\(P^{-1}\)</span>」時，寫到 <span class="arithmatex">\(P\operatorname{diag}{(\lambda_1^n,\dots)}P^{-1}\)</span> 就好。</li>
 <li><strong>驗算</strong>：把 <span class="arithmatex">\(n=1\)</span> 代進你的公式，應該得到 <span class="arithmatex">\(A\)</span>。</li>
 </ol>
+<p><strong>算 <span class="arithmatex">\(f(A)\)</span>（<span class="arithmatex">\(f\)</span> 是多項式）</strong>：<span class="arithmatex">\(f(A)=Pf(D)P^{-1}\)</span>，<span class="arithmatex">\(f(D)\)</span> 是把對角線各自代進 <span class="arithmatex">\(f\)</span>。另一個方法是 <strong>Cayley–Hamilton 定理</strong>：矩陣代進自己的特徵多項式會得到零矩陣。為什麼（可對角化的情形）：特徵多項式 <span class="arithmatex">\(p\)</span> 在每個特徵值都是 0，所以 <span class="arithmatex">\({p(A)=Pp(D)P^{-1}=P\,O\,P^{-1}=O}\)</span>。</p>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 103 Q4（30%）＝ 中正 111 Q4（10%）：<span class="arithmatex">\(A=\begin{bmatrix}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{bmatrix}\)</span></p>
-<p>兩校考同一個矩陣（Anton 課本的例題），中正問 <span class="arithmatex">\(A^{13}\)</span>。</p>
-<p><strong>4.1 特徵值</strong>：第 2 欄只有中間的 <span class="arithmatex">\(2-\lambda\)</span>，沿第 2 欄展開：</p>
-<div class="arithmatex">\[\det(A-\lambda I)=(2-\lambda)\begin{vmatrix}-\lambda&amp;-2\\1&amp;3-\lambda\end{vmatrix}=(2-\lambda)(\lambda^2-3\lambda+2)=-(\lambda-1)(\lambda-2)^2\]</div>
+<p class="admonition-title">中山乙組 103 Q4（30%）＝ 中正 111 Q4（10%）</p>
+<div class="en-q" markdown="1">
+<p>4. (30%) Let matrix <span class="arithmatex">\(A=\begin{bmatrix}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{bmatrix}\)</span>.</p>
+<p>4.1 (10%) Find the eigenvalues and the corresponding eigenvectors of the matrix <span class="arithmatex">\(A\)</span>.</p>
+<p>4.2. (10%) Find matrix <span class="arithmatex">\(P\)</span> that makes matrix <span class="arithmatex">\(A\)</span> diagonal, that is, <span class="arithmatex">\(D = P^{-1}AP\)</span> where <span class="arithmatex">\(D\)</span> is a diagonal matrix.</p>
+<p>4.3 (10%) Find the n-th power of matrix <span class="arithmatex">\(A\)</span>, that is, <span class="arithmatex">\(A^n\)</span>. It is not necessary to explicitly compute <span class="arithmatex">\(P^{-1}\)</span>.You can just express the result in terms of <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(P^{-1}\)</span>.</p>
+</div>
+<div class="en-q" markdown="1">
+<p>4. (10%) Find <span class="arithmatex">\(A^{13}\)</span>, where</p>
+<div class="arithmatex">\[A=\begin{bmatrix}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{bmatrix}\]</div>
+</div>
+<p><strong>這題在問什麼</strong>　兩校考同一個矩陣（它也是 Anton 課本對角化一節的例題，課本例題真的會重考）。中山（第一個原題）分三步：特徵值和特徵向量 → 對角化 → <span class="arithmatex">\(A^n\)</span>，而且說 <span class="arithmatex">\(A^n\)</span> 可以留著 <span class="arithmatex">\(P^{-1}\)</span> 不算。中正（第二個原題）直接問 <span class="arithmatex">\(A^{13}\)</span>，就要真的乘出來。</p>
+<p><strong>怎麼解</strong>　照步驟模板。第 2 欄只有中間的 <span class="arithmatex">\(2-\lambda\)</span>，沿第 2 欄展開最快。</p>
+<p><strong>詳解 4.1</strong></p>
+<div class="arithmatex">\[\det(A-\lambda I)=(2-\lambda)\begin{vmatrix}-\lambda&amp;-2\\1&amp;3-\lambda\end{vmatrix}\]</div>
+<div class="arithmatex">\[=(2-\lambda)(\lambda^2-3\lambda+2)=(2-\lambda)(\lambda-1)(\lambda-2)\]</div>
+<p>特徵值 <span class="arithmatex">\(1,2,2\)</span>（2 是二重根）。</p>
 <ul>
-<li><span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}-2&amp;0&amp;-2\\1&amp;0&amp;1\\1&amp;0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(x_1+x_3=0\)</span>、<span class="arithmatex">\(x_2\)</span> 自由：<span class="arithmatex">\((0,1,0)\)</span>、<span class="arithmatex">\((-1,0,1)\)</span>。</li>
-<li><span class="arithmatex">\(\lambda=1\)</span>：<span class="arithmatex">\(A-I=\begin{bmatrix}-1&amp;0&amp;-2\\1&amp;1&amp;1\\1&amp;0&amp;2\end{bmatrix}\)</span>，<span class="arithmatex">\(x_1=-2x_3\)</span>、<span class="arithmatex">\(x_2=x_3\)</span>：<span class="arithmatex">\((-2,1,1)\)</span>。</li>
+<li><span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}-2&amp;0&amp;-2\\1&amp;0&amp;1\\1&amp;0&amp;1\end{bmatrix}\)</span>，只剩 <span class="arithmatex">\(x_1+x_3=0\)</span>，<span class="arithmatex">\(x_2\)</span> 自由：<span class="arithmatex">\({(0,1,0)}\)</span>、<span class="arithmatex">\({(-1,0,1)}\)</span>。</li>
+<li><span class="arithmatex">\(\lambda=1\)</span>：<span class="arithmatex">\(A-I=\begin{bmatrix}-1&amp;0&amp;-2\\1&amp;1&amp;1\\1&amp;0&amp;2\end{bmatrix}\)</span>，<span class="arithmatex">\(x_1=-2x_3\)</span>、<span class="arithmatex">\(x_2=x_3\)</span>：<span class="arithmatex">\({(-2,1,1)}\)</span>。</li>
 </ul>
-<p><strong>4.2</strong>：<span class="arithmatex">\(P=\begin{bmatrix}-2&amp;0&amp;-1\\1&amp;1&amp;0\\1&amp;0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(D=\operatorname{diag}(1,2,2)\)</span>。</p>
-<p><strong>4.3</strong>：<span class="arithmatex">\(A^n=P\begin{bmatrix}1&amp;0&amp;0\\0&amp;2^n&amp;0\\0&amp;0&amp;2^n\end{bmatrix}P^{-1}\)</span>。這題說可以停在這裡。把 <span class="arithmatex">\(P^{-1}=\begin{bmatrix}-1&amp;0&amp;-1\\1&amp;1&amp;1\\1&amp;0&amp;2\end{bmatrix}\)</span> 乘開：</p>
+<p><strong>詳解 4.2</strong>　二重根 2 有 2 個獨立的特徵向量，可以對角化：</p>
+<div class="arithmatex">\[P=\begin{bmatrix}-2&amp;0&amp;-1\\1&amp;1&amp;0\\1&amp;0&amp;1\end{bmatrix},\quad D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
+<p><strong>詳解 4.3</strong></p>
+<div class="arithmatex">\[A^n=P\begin{bmatrix}1&amp;0&amp;0\\0&amp;2^n&amp;0\\0&amp;0&amp;2^n\end{bmatrix}P^{-1}\]</div>
+<p>中山這題說可以停在這裡。要乘開的話，<span class="arithmatex">\(P^{-1}=\begin{bmatrix}-1&amp;0&amp;-1\\1&amp;1&amp;1\\1&amp;0&amp;2\end{bmatrix}\)</span>：</p>
 <div class="arithmatex">\[A^n=\begin{bmatrix}2-2^n&amp;0&amp;2-2^{n+1}\\2^n-1&amp;2^n&amp;2^n-1\\2^n-1&amp;0&amp;2^{n+1}-1\end{bmatrix}\]</div>
-<p><strong>驗算</strong> <span class="arithmatex">\(n=1\)</span>：<span class="arithmatex">\(\begin{bmatrix}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<p><strong>中正 111 Q4</strong>：<span class="arithmatex">\(2^{13}=8192\)</span>，</p>
+<p><strong>中正 111 Q4</strong>：代 <span class="arithmatex">\(n=13\)</span>，<span class="arithmatex">\(2^{13}=8192\)</span>：</p>
 <div class="arithmatex">\[A^{13}=\begin{bmatrix}-8190&amp;0&amp;-16382\\8191&amp;8192&amp;8191\\8191&amp;0&amp;16383\end{bmatrix}\]</div>
+<p><strong>驗算</strong>　<span class="arithmatex">\(n=1\)</span> 代進 <span class="arithmatex">\(A^n\)</span> 的公式：<span class="arithmatex">\(\begin{bmatrix}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 114 Q4（15%）：<span class="arithmatex">\(A=\begin{bmatrix}-1&amp;7&amp;-1\\0&amp;1&amp;0\\0&amp;15&amp;-2\end{bmatrix}\)</span>、<span class="arithmatex">\(P=\begin{bmatrix}1&amp;1&amp;1\\0&amp;0&amp;1\\1&amp;0&amp;5\end{bmatrix}\)</span>。確認 <span class="arithmatex">\(P\)</span> 讓 <span class="arithmatex">\(A\)</span> 對角化，再求 <span class="arithmatex">\(A^{11}\)</span></p>
-<p><strong>確認</strong>：不用先求 <span class="arithmatex">\(P^{-1}\)</span>，直接看 <span class="arithmatex">\(P\)</span> 的每一欄是不是特徵向量：</p>
+<p class="admonition-title">中正 114 Q4（15%）</p>
+<div class="en-q" markdown="1">
+<p>4. (15%) Let <span class="arithmatex">\(A=\begin{bmatrix}-1&amp;7&amp;-1\\0&amp;1&amp;0\\0&amp;15&amp;-2\end{bmatrix}\)</span> and <span class="arithmatex">\(P=\begin{bmatrix}1&amp;1&amp;1\\0&amp;0&amp;1\\1&amp;0&amp;5\end{bmatrix}\)</span>. Confirm that <span class="arithmatex">\(P\)</span> diagonalizes <span class="arithmatex">\(A\)</span>, and then compute <span class="arithmatex">\(A^{11}\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　題目已經給了 <span class="arithmatex">\(P\)</span>。先確認「<span class="arithmatex">\(P\)</span> 真的能把 <span class="arithmatex">\(A\)</span> 對角化」（confirm），再算 <span class="arithmatex">\(A^{11}\)</span>。</p>
+<p><strong>怎麼解</strong>　確認不用先求 <span class="arithmatex">\(P^{-1}\)</span>：直接檢查 <span class="arithmatex">\(P\)</span> 的每一欄是不是 <span class="arithmatex">\(A\)</span> 的特徵向量，再確認 <span class="arithmatex">\(P\)</span> 可逆（欄獨立）。然後 <span class="arithmatex">\(A^{11}=PD^{11}P^{-1}\)</span>。</p>
+<p><strong>詳解（確認）</strong></p>
 <ul>
-<li><span class="arithmatex">\(A(1,0,1)=(-2,0,-2)=-2(1,0,1)\)</span></li>
-<li><span class="arithmatex">\(A(1,0,0)=(-1,0,0)=-1(1,0,0)\)</span></li>
-<li><span class="arithmatex">\(A(1,1,5)=(-1+7-5,\ 1,\ 15-10)=(1,1,5)\)</span></li>
+<li><span class="arithmatex">\(A{(1,0,1)}={(-1-1,\ 0,\ -2)}={(-2,0,-2)}=-2{(1,0,1)}\)</span></li>
+<li><span class="arithmatex">\(A{(1,0,0)}={(-1,0,0)}=-1{(1,0,0)}\)</span></li>
+<li><span class="arithmatex">\(A{(1,1,5)}={(-1+7-5,\ 1,\ 15-10)}={(1,1,5)}\)</span></li>
 </ul>
-<p>三欄都是特徵向量，<span class="arithmatex">\(\det P=1\ne0\)</span> 所以獨立，<span class="arithmatex">\(P^{-1}AP=D=\operatorname{diag}(-2,-1,1)\)</span>。</p>
-<p><strong><span class="arithmatex">\(A^{11}\)</span></strong>：<span class="arithmatex">\(P^{-1}=\begin{bmatrix}0&amp;-5&amp;1\\1&amp;4&amp;-1\\0&amp;1&amp;0\end{bmatrix}\)</span>，<span class="arithmatex">\(D^{11}=\operatorname{diag}(-2048,-1,1)\)</span>。</p>
-<div class="arithmatex">\[A^{11}=PD^{11}P^{-1}=\begin{bmatrix}-2048&amp;-1&amp;1\\0&amp;0&amp;1\\-2048&amp;0&amp;5\end{bmatrix}\begin{bmatrix}0&amp;-5&amp;1\\1&amp;4&amp;-1\\0&amp;1&amp;0\end{bmatrix}=\begin{bmatrix}-1&amp;10237&amp;-2047\\0&amp;1&amp;0\\0&amp;10245&amp;-2048\end{bmatrix}\]</div>
-<p>檢查：<span class="arithmatex">\(A\)</span> 的第 2 列是 <span class="arithmatex">\((0,1,0)\)</span>，<span class="arithmatex">\(A^{11}\)</span> 的第 2 列也應該是 <span class="arithmatex">\((0,1,0)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>三欄都是特徵向量（特徵值 <span class="arithmatex">\(-2,-1,1\)</span>），<span class="arithmatex">\(\det P=1\ne0\)</span> 所以獨立，<span class="arithmatex">\(P^{-1}AP=D=\operatorname{diag}{(-2,-1,1)}\)</span>。</p>
+<p><strong>詳解（<span class="arithmatex">\(A^{11}\)</span>）</strong>　<span class="arithmatex">\(P^{-1}=\begin{bmatrix}0&amp;-5&amp;1\\1&amp;4&amp;-1\\0&amp;1&amp;0\end{bmatrix}\)</span>，<span class="arithmatex">\(D^{11}=\operatorname{diag}{(-2048,-1,1)}\)</span>。先算 <span class="arithmatex">\(PD^{11}\)</span>（<span class="arithmatex">\(P\)</span> 的每一欄乘上對應的特徵值的 11 次方）：</p>
+<div class="arithmatex">\[PD^{11}=\begin{bmatrix}-2048&amp;-1&amp;1\\0&amp;0&amp;1\\-2048&amp;0&amp;5\end{bmatrix}\]</div>
+<p>再右乘 <span class="arithmatex">\(P^{-1}\)</span>，得到 <span class="arithmatex">\(A^{11}=PD^{11}P^{-1}\)</span>：</p>
+<div class="arithmatex">\[A^{11}=\begin{bmatrix}-1&amp;10237&amp;-2047\\0&amp;1&amp;0\\0&amp;10245&amp;-2048\end{bmatrix}\]</div>
+<p><strong>驗算</strong>　<span class="arithmatex">\(A\)</span> 的第 2 列是 <span class="arithmatex">\({(0,1,0)}\)</span>：不管乘幾次，第 2 列都保持 <span class="arithmatex">\({(0,1,0)}\)</span>，答案的第 2 列確實是 <span class="arithmatex">\({(0,1,0)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(A\)</span> 的第 1 欄是 <span class="arithmatex">\({(-1,0,0)}\)</span>，表示 <span class="arithmatex">\({(1,0,0)}\)</span> 是特徵值 <span class="arithmatex">\(-1\)</span> 的特徵向量，所以 <span class="arithmatex">\(A^{11}\)</span> 的第 1 欄是 <span class="arithmatex">\((-1)^{11}{(1,0,0)}={(-1,0,0)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 100 Q4（20%）：<span class="arithmatex">\(B=\begin{bmatrix}3&amp;2\\-1&amp;0\end{bmatrix}\)</span>，<span class="arithmatex">\(f(x)=x^5-3x^4+4x^3-2x^2+6x-2\)</span>。求 <span class="arithmatex">\(f(B)\)</span>、<span class="arithmatex">\(f(B)\)</span> 的特徵值、<span class="arithmatex">\(\det f(B)\)</span></p>
-<p><strong>Cayley–Hamilton 定理</strong>：矩陣代進自己的特徵多項式會得到 0。<span class="arithmatex">\(B\)</span> 的特徵多項式 <span class="arithmatex">\({p(x)=x^2-3x+2=(x-1)(x-2)}\)</span>，所以 <span class="arithmatex">\(p(B)=0\)</span>。</p>
-<p><span class="arithmatex">\(f(x)\)</span> 除以 <span class="arithmatex">\(p(x)\)</span>：<span class="arithmatex">\({f(x)=q(x)p(x)+(ax+b)}\)</span>，代入 <span class="arithmatex">\(B\)</span> 得 <span class="arithmatex">\(f(B)=aB+bI\)</span>。要找 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span>，代 <span class="arithmatex">\(p\)</span> 的兩個根：</p>
-<div class="arithmatex">\[f(1)=1-3+4-2+6-2=4=a+b,\qquad f(2)=32-48+32-8+12-2=18=2a+b\]</div>
-<p><span class="arithmatex">\(a=14\)</span>、<span class="arithmatex">\(b=-10\)</span>：</p>
-<div class="arithmatex">\[f(B)=14B-10I=\begin{bmatrix}32&amp;28\\-14&amp;-10\end{bmatrix}\]</div>
-<p><strong>特徵值</strong>：<span class="arithmatex">\(B\)</span> 的特徵值是 1、2，所以 <span class="arithmatex">\(f(B)\)</span> 的特徵值是 <span class="arithmatex">\(f(1)=4\)</span>、<span class="arithmatex">\(f(2)=18\)</span>。</p>
-<p><strong>行列式</strong>：<span class="arithmatex">\(4\times18=72\)</span>。驗算：<span class="arithmatex">\(32(-10)-28(-14)=-320+392=72\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p class="admonition-title">中山乙組 100 Q4（20%）</p>
+<div class="en-q" markdown="1">
+<p>4. (20%) Let <span class="arithmatex">\(\mathbf B=\begin{bmatrix}3&amp;2\\-1&amp;0\end{bmatrix}\)</span> and <span class="arithmatex">\(f(x)=x^5-3x^4+4x^3-2x^2+6x-2\)</span>.</p>
+<p>4.1. (10%) Find <span class="arithmatex">\(f(\mathbf B)\)</span>.</p>
+<p>4.2. (5%) Find the eigenvalues of <span class="arithmatex">\(f(\mathbf B)\)</span>.</p>
+<p>4.3. (5%) What is the determinant of <span class="arithmatex">\(f(\mathbf B)\)</span> (i.e., <span class="arithmatex">\(|f(\mathbf B)|\)</span>)?</p>
 </div>
-<h4 id="_58">換你試試</h4>
+<p><strong>這題在問什麼</strong>　把矩陣 <span class="arithmatex">\(B\)</span> 代進 5 次多項式 <span class="arithmatex">\(f\)</span>（<span class="arithmatex">\(x^5\)</span> 變成 <span class="arithmatex">\(B^5\)</span>，常數 <span class="arithmatex">\(-2\)</span> 變成 <span class="arithmatex">\(-2I\)</span>），再求 <span class="arithmatex">\(f(B)\)</span> 的特徵值和行列式。</p>
+<p><strong>怎麼解</strong>　不要真的算 <span class="arithmatex">\(B^5\)</span>。用 Cayley–Hamilton 把 <span class="arithmatex">\(f(B)\)</span> 降成一次式 <span class="arithmatex">\(aB+bI\)</span>；特徵值用 5.6 的性質「<span class="arithmatex">\(f(A)\)</span> 的特徵值是 <span class="arithmatex">\(f(\lambda)\)</span>」。</p>
+<p><strong>詳解 4.1</strong>　<span class="arithmatex">\(B\)</span> 的特徵多項式 <span class="arithmatex">\({p(x)=x^2-3x+2=(x-1)(x-2)}\)</span>（<span class="arithmatex">\(\operatorname{tr}=3\)</span>、<span class="arithmatex">\(\det=2\)</span>），Cayley–Hamilton 說 <span class="arithmatex">\(p(B)=O\)</span>。</p>
+<p><span class="arithmatex">\(f(x)\)</span> 除以二次的 <span class="arithmatex">\(p(x)\)</span>，餘式最多一次：<span class="arithmatex">\({f(x)=q(x)p(x)+(ax+b)}\)</span>。代入 <span class="arithmatex">\(B\)</span>，<span class="arithmatex">\(q(B)p(B)=O\)</span>，剩下 <span class="arithmatex">\(f(B)=aB+bI\)</span>。要找 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span>，代 <span class="arithmatex">\(p\)</span> 的兩個根（這時 <span class="arithmatex">\(q(x)p(x)=0\)</span>）：</p>
+<div class="arithmatex">\[f(1)=1-3+4-2+6-2=4\]</div>
+<div class="arithmatex">\[f(2)=32-48+32-8+12-2=18\]</div>
+<p>所以 <span class="arithmatex">\(a+b=4\)</span>、<span class="arithmatex">\(2a+b=18\)</span>，相減得 <span class="arithmatex">\(a=14\)</span>，<span class="arithmatex">\(b=-10\)</span>：</p>
+<div class="arithmatex">\[f(B)=14B-10I=\begin{bmatrix}32&amp;28\\-14&amp;-10\end{bmatrix}\]</div>
+<p><strong>詳解 4.2</strong>　<span class="arithmatex">\(B\)</span> 的特徵值是 1、2，所以 <span class="arithmatex">\(f(B)\)</span> 的特徵值是 <span class="arithmatex">\(f(1)=4\)</span>、<span class="arithmatex">\(f(2)=18\)</span>。</p>
+<p><strong>詳解 4.3</strong>　行列式是特徵值的乘積：<span class="arithmatex">\(4\times18=72\)</span>。</p>
+<p><strong>驗算</strong>　直接算行列式：<span class="arithmatex">\(32(-10)-28(-14)=-320+392=72\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；trace <span class="arithmatex">\({32-10=22=4+18}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<h4 id="_59">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}^n\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p>特徵值 3、1，特徵向量 <span class="arithmatex">\((1,1)\)</span>、<span class="arithmatex">\((1,-1)\)</span>。<span class="arithmatex">\(P=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span>，<span class="arithmatex">\(P^{-1}=\frac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span>。</p>
-<div class="arithmatex">\[A^n=\frac12\begin{bmatrix}3^n+1&amp;3^n-1\\3^n-1&amp;3^n+1\end{bmatrix}\]</div>
-<p><span class="arithmatex">\(n=1\)</span>：<span class="arithmatex">\(\frac12\begin{bmatrix}4&amp;2\\2&amp;4\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>5.0 算過：特徵值 3、1，特徵向量 <span class="arithmatex">\({(1,1)}\)</span>、<span class="arithmatex">\({(1,-1)}\)</span>。<span class="arithmatex">\(P=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span>，<span class="arithmatex">\(P^{-1}=\frac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span>。</p>
+<div class="arithmatex">\[A^n=P\begin{bmatrix}3^n&amp;0\\0&amp;1\end{bmatrix}P^{-1}\]</div>
+<div class="arithmatex">\[=\frac12\begin{bmatrix}3^n+1&amp;3^n-1\\3^n-1&amp;3^n+1\end{bmatrix}\]</div>
+<p>驗算 <span class="arithmatex">\(n=1\)</span>：<span class="arithmatex">\(\frac12\begin{bmatrix}4&amp;2\\2&amp;4\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <p><strong>T-2.</strong> 求 <span class="arithmatex">\(\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}^n\)</span>（特徵值和特徵向量在 5.0 的 T-1 算過了）。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(P=\begin{bmatrix}1&amp;1\\-2&amp;1\end{bmatrix}\)</span>（<span class="arithmatex">\(\lambda=2,5\)</span>），<span class="arithmatex">\(P^{-1}=\frac13\begin{bmatrix}1&amp;-1\\2&amp;1\end{bmatrix}\)</span>。</p>
+<p><span class="arithmatex">\(P=\begin{bmatrix}1&amp;1\\-2&amp;1\end{bmatrix}\)</span>（<span class="arithmatex">\(\lambda=2,5\)</span>），<span class="arithmatex">\(\det P=3\)</span>，<span class="arithmatex">\(P^{-1}=\frac13\begin{bmatrix}1&amp;-1\\2&amp;1\end{bmatrix}\)</span>。</p>
 <div class="arithmatex">\[A^n=\frac13\begin{bmatrix}2^n+2\cdot5^n&amp;-2^n+5^n\\-2\cdot2^n+2\cdot5^n&amp;2\cdot2^n+5^n\end{bmatrix}\]</div>
-<p><span class="arithmatex">\(n=1\)</span>：<span class="arithmatex">\(\frac13\begin{bmatrix}12&amp;3\\6&amp;9\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>驗算 <span class="arithmatex">\(n=1\)</span>：<span class="arithmatex">\(\frac13\begin{bmatrix}12&amp;3\\6&amp;9\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <p><strong>T-3.</strong> <span class="arithmatex">\(B=\begin{bmatrix}3&amp;2\\-1&amp;0\end{bmatrix}\)</span>，用 Cayley–Hamilton 求 <span class="arithmatex">\(B^4\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(B^2=3B-2I\)</span>。<span class="arithmatex">\(B^4=(3B-2I)^2=9B^2-12B+4I=9(3B-2I)-12B+4I=15B-14I=\begin{bmatrix}31&amp;30\\-15&amp;-14\end{bmatrix}\)</span>。</p>
-<p>檢查：特徵值 1、2 代進 <span class="arithmatex">\(15x-14\)</span> 得 <span class="arithmatex">\(1\)</span>、<span class="arithmatex">\(16\)</span>，正好是 <span class="arithmatex">\(1^4\)</span>、<span class="arithmatex">\(2^4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(p(B)=B^2-3B+2I=O\)</span>，所以 <span class="arithmatex">\(B^2=3B-2I\)</span>。一直用這條把次方降下來：</p>
+<div class="arithmatex">\[B^4=(3B-2I)^2=9B^2-12B+4I\]</div>
+<div class="arithmatex">\[=9(3B-2I)-12B+4I=15B-14I\]</div>
+<div class="arithmatex">\[B^4=\begin{bmatrix}31&amp;30\\-15&amp;-14\end{bmatrix}\]</div>
+<p><strong>檢查</strong>：特徵值 1、2 代進 <span class="arithmatex">\(15x-14\)</span> 得 1、16，正好是 <span class="arithmatex">\(1^4\)</span>、<span class="arithmatex">\(2^4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <h3 id="u5-4">5.4 由特徵值、特徵向量反推矩陣</h3>
-<p>給了特徵值和特徵向量，直接算 <span class="arithmatex">\(A=PDP^{-1}\)</span>。</p>
+<p>給了特徵值和特徵向量，直接算 <span class="arithmatex">\(A=PDP^{-1}\)</span>。小技巧：<strong><span class="arithmatex">\(PD\)</span> 就是把 <span class="arithmatex">\(P\)</span> 的每一欄乘上對應的特徵值</strong>，不用真的做矩陣乘法。</p>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 115 Q4（15%）：求特徵值 <span class="arithmatex">\(-1,0,1\)</span>、特徵向量 <span class="arithmatex">\((1,1,0)\)</span>、<span class="arithmatex">\((0,1,0)\)</span>、<span class="arithmatex">\((0,1,1)\)</span> 的矩陣 <span class="arithmatex">\(A\)</span></p>
-<p><span class="arithmatex">\(P=\begin{bmatrix}1&amp;0&amp;0\\1&amp;1&amp;1\\0&amp;0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(D=\operatorname{diag}(-1,0,1)\)</span>。</p>
+<p class="admonition-title">中山乙組 115 Q4（15%）</p>
+<div class="en-q" markdown="1">
+<p>B. Linear algebra</p>
+<p>4. (15%) Find matrix <span class="arithmatex">\(A\)</span> with eigenvalues <span class="arithmatex">\(\lambda_1=-1\)</span>, <span class="arithmatex">\(\lambda_2=0\)</span>, <span class="arithmatex">\(\lambda_3=1\)</span> with respective eigenvectors <span class="arithmatex">\(s_1=\begin{bmatrix}1\\1\\0\end{bmatrix}\)</span> , <span class="arithmatex">\(s_2=\begin{bmatrix}0\\1\\0\end{bmatrix}\)</span> , <span class="arithmatex">\(s_3=\begin{bmatrix}0\\1\\1\end{bmatrix}\)</span></p>
+</div>
+<p><strong>這題在問什麼</strong>　已知三個特徵值和各自對應的特徵向量（respective：<span class="arithmatex">\(\lambda_1\)</span> 配 <span class="arithmatex">\(s_1\)</span>、<span class="arithmatex">\(\lambda_2\)</span> 配 <span class="arithmatex">\(s_2\)</span>、<span class="arithmatex">\(\lambda_3\)</span> 配 <span class="arithmatex">\(s_3\)</span>），反推矩陣 <span class="arithmatex">\(A\)</span>。</p>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\(P=[s_1\ s_2\ s_3]\)</span>、<span class="arithmatex">\(D=\operatorname{diag}{(-1,0,1)}\)</span>，<span class="arithmatex">\(A=PDP^{-1}\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(P=\begin{bmatrix}1&amp;0&amp;0\\1&amp;1&amp;1\\0&amp;0&amp;1\end{bmatrix}\)</span>。</p>
 <p><span class="arithmatex">\(P^{-1}\)</span>：<span class="arithmatex">\([P\mid I]\)</span> 做 <span class="arithmatex">\(R_2-R_1\)</span>、<span class="arithmatex">\(R_2-R_3\)</span>，得 <span class="arithmatex">\(P^{-1}=\begin{bmatrix}1&amp;0&amp;0\\-1&amp;1&amp;-1\\0&amp;0&amp;1\end{bmatrix}\)</span>。</p>
-<p><span class="arithmatex">\(PD\)</span> 就是把 <span class="arithmatex">\(P\)</span> 的每一欄乘上對應的特徵值：<span class="arithmatex">\(PD=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\)</span>。</p>
-<div class="arithmatex">\[A=PDP^{-1}=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0&amp;0\\-1&amp;1&amp;-1\\0&amp;0&amp;1\end{bmatrix}=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\]</div>
-<p><strong>驗算</strong>：<span class="arithmatex">\(A(1,1,0)=(-1,-1,0)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(A(0,1,0)=\mathbf 0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(A(0,1,1)=(0,1,1)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(PD\)</span>：第 1 欄乘 <span class="arithmatex">\(-1\)</span>、第 2 欄乘 0、第 3 欄乘 1，<span class="arithmatex">\(PD=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\)</span>。</p>
+<p>再右乘 <span class="arithmatex">\(P^{-1}\)</span>：</p>
+<div class="arithmatex">\[A=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0&amp;0\\-1&amp;1&amp;-1\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="arithmatex">\[=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<p>（這題剛好 <span class="arithmatex">\(A=PD\)</span>：<span class="arithmatex">\(P^{-1}\)</span> 和 <span class="arithmatex">\(I\)</span> 只差在第 2 列，而 <span class="arithmatex">\(PD\)</span> 的第 2 欄全是 0，所以乘上 <span class="arithmatex">\(P^{-1}\)</span> 不會變。一般不會這樣，還是要乘。）</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(As_1={(-1,-1,0)}=-s_1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(As_2=\mathbf 0=0\cdot s_2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(As_3={(0,1,1)}=s_3\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 109 Q5（9%）：2×2 的 <span class="arithmatex">\(A\)</span> 特徵值 <span class="arithmatex">\(2\)</span>、<span class="arithmatex">\(-1\)</span>，特徵向量 <span class="arithmatex">\((2,-1)\)</span>、<span class="arithmatex">\((1,-1)\)</span>。(a) 求 <span class="arithmatex">\(A\)</span>；(b) <span class="arithmatex">\(A+I\)</span> 的特徵值；(c) <span class="arithmatex">\((A+I)^{100}\)</span></p>
-<p><strong>(a)</strong> <span class="arithmatex">\(P=\begin{bmatrix}2&amp;1\\-1&amp;-1\end{bmatrix}\)</span>，<span class="arithmatex">\(\det P=-1\)</span>，<span class="arithmatex">\(P^{-1}=\begin{bmatrix}1&amp;1\\-1&amp;-2\end{bmatrix}\)</span>。</p>
-<div class="arithmatex">\[A=\begin{bmatrix}4&amp;-1\\-2&amp;1\end{bmatrix}\begin{bmatrix}1&amp;1\\-1&amp;-2\end{bmatrix}=\begin{bmatrix}5&amp;6\\-3&amp;-4\end{bmatrix}\]</div>
-<p><strong>(b)</strong> <span class="arithmatex">\(A+I\)</span> 的特徵值是 <span class="arithmatex">\(2+1=3\)</span>、<span class="arithmatex">\(-1+1=0\)</span>（特徵向量不變）。</p>
-<p><strong>(c)</strong> <span class="arithmatex">\((A+I)^{100}=P\operatorname{diag}(3^{100},0)P^{-1}=3^{100}\begin{bmatrix}2\\-1\end{bmatrix}\begin{bmatrix}1&amp;1\end{bmatrix}=3^{100}\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\)</span></p>
-<p>也可以寫成 <span class="arithmatex">\(3^{99}(A+I)\)</span>，因為 <span class="arithmatex">\(A+I=\begin{bmatrix}6&amp;6\\-3&amp;-3\end{bmatrix}=3\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\)</span>。</p>
+<p class="admonition-title">中正 109 Q5（9%）</p>
+<div class="en-q" markdown="1">
+<p>5. Let <span class="arithmatex">\(A\)</span> be the 2x2 matrix with eigenvalues <span class="arithmatex">\(\lambda_1 = 2\)</span>, and <span class="arithmatex">\(\lambda_2 = -1\)</span> for which <span class="arithmatex">\(v_1=\begin{bmatrix}2\\-1\end{bmatrix}\)</span> and <span class="arithmatex">\(v_2=\begin{bmatrix}1\\-1\end{bmatrix}\)</span> are corresponding eigenvectors .</p>
+<p>(a) (3%) Find <span class="arithmatex">\(A\)</span>.</p>
+<p>(b) (2%) What are the eigenvalues of <span class="arithmatex">\((A+I)\)</span>?</p>
+<p>(c) (4%) Calculate <span class="arithmatex">\((A+I)^{100}\)</span>.</p>
 </div>
-<h4 id="_59">換你試試</h4>
-<p><strong>T-1.</strong> 求 2×2 矩陣 <span class="arithmatex">\(A\)</span>：特徵值 1、3，特徵向量 <span class="arithmatex">\((1,0)\)</span>、<span class="arithmatex">\((1,1)\)</span>。</p>
+<p><strong>這題在問什麼</strong>　(a) 由特徵值、特徵向量反推 <span class="arithmatex">\(A\)</span>；(b) <span class="arithmatex">\(A+I\)</span> 的特徵值；(c) <span class="arithmatex">\((A+I)\)</span> 的 100 次方。</p>
+<p><strong>怎麼解</strong>　(a) <span class="arithmatex">\(A=PDP^{-1}\)</span>。(b) 用性質「<span class="arithmatex">\(A+cI\)</span> 的特徵值是 <span class="arithmatex">\(\lambda+c\)</span>，特徵向量不變」（5.6）。(c) <span class="arithmatex">\(A+I\)</span> 和 <span class="arithmatex">\(A\)</span> 有一樣的 <span class="arithmatex">\(P\)</span>，用 <span class="arithmatex">\(P\,\operatorname{diag}{(3^{100},0)}\,P^{-1}\)</span>。</p>
+<p><strong>詳解 (a)</strong>　<span class="arithmatex">\(P=\begin{bmatrix}2&amp;1\\-1&amp;-1\end{bmatrix}\)</span>，<span class="arithmatex">\(\det P=-2+1=-1\)</span>，<span class="arithmatex">\(P^{-1}=\begin{bmatrix}1&amp;1\\-1&amp;-2\end{bmatrix}\)</span>。<span class="arithmatex">\(PD\)</span> 是第 1 欄乘 2、第 2 欄乘 <span class="arithmatex">\(-1\)</span>：</p>
+<div class="arithmatex">\[A=\begin{bmatrix}4&amp;-1\\-2&amp;1\end{bmatrix}\begin{bmatrix}1&amp;1\\-1&amp;-2\end{bmatrix}=\begin{bmatrix}5&amp;6\\-3&amp;-4\end{bmatrix}\]</div>
+<p><strong>詳解 (b)</strong>　<span class="arithmatex">\((A+I)\mathbf v=A\mathbf v+\mathbf v=(\lambda+1)\mathbf v\)</span>，特徵值是 <span class="arithmatex">\(2+1=3\)</span>、<span class="arithmatex">\(-1+1=0\)</span>。</p>
+<p><strong>詳解 (c)</strong></p>
+<div class="arithmatex">\[(A+I)^{100}=P\begin{bmatrix}3^{100}&amp;0\\0&amp;0\end{bmatrix}P^{-1}\]</div>
+<div class="arithmatex">\[=3^{100}\begin{bmatrix}2\\-1\end{bmatrix}\begin{bmatrix}1&amp;1\end{bmatrix}\]</div>
+<div class="arithmatex">\[=3^{100}\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\]</div>
+<p>第二個特徵值是 0，只剩第一項：<span class="arithmatex">\(P\)</span> 的第 1 欄乘上 <span class="arithmatex">\(P^{-1}\)</span> 的第 1 列，再乘 <span class="arithmatex">\(3^{100}\)</span>。</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(A{(2,-1)}={(10-6,\ -6+4)}={(4,-2)}=2{(2,-1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。另一個看法：<span class="arithmatex">\(A+I=\begin{bmatrix}6&amp;6\\-3&amp;-3\end{bmatrix}=3\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\)</span>，而 <span class="arithmatex">\(\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\)</span> 平方還是自己，所以 <span class="arithmatex">\((A+I)^{100}=3^{100}\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<h4 id="_60">換你試試</h4>
+<p><strong>T-1.</strong> 求 2×2 矩陣 <span class="arithmatex">\(A\)</span>：特徵值 1、3，特徵向量 <span class="arithmatex">\({(1,0)}\)</span>、<span class="arithmatex">\({(1,1)}\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(P=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(P^{-1}=\begin{bmatrix}1&amp;-1\\0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(PD=\begin{bmatrix}1&amp;3\\0&amp;3\end{bmatrix}\)</span>，<span class="arithmatex">\(A=\begin{bmatrix}1&amp;2\\0&amp;3\end{bmatrix}\)</span>。驗算：<span class="arithmatex">\(A(1,1)=(3,3)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(P=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(P^{-1}=\begin{bmatrix}1&amp;-1\\0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(PD=\begin{bmatrix}1&amp;3\\0&amp;3\end{bmatrix}\)</span>（第 2 欄乘 3）。</p>
+<div class="arithmatex">\[A=PDP^{-1}=\begin{bmatrix}1&amp;3\\0&amp;3\end{bmatrix}\begin{bmatrix}1&amp;-1\\0&amp;1\end{bmatrix}\]</div>
+<div class="arithmatex">\[=\begin{bmatrix}1&amp;2\\0&amp;3\end{bmatrix}\]</div>
+<p>驗算：<span class="arithmatex">\(A{(1,1)}={(3,3)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；上三角，對角線 1、3 就是特徵值 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <h3 id="u5-5">5.5 馬可夫鏈：特徵值 1 的特徵向量是長期狀態</h3>
-<div class="admonition example">
-<p class="admonition-title">中山乙組 102 Q4（25%）：兩個狀態的機器，<span class="arithmatex">\(P(S1\to S1)=0.3\)</span>、<span class="arithmatex">\(P(S1\to S2)=0.7\)</span>、<span class="arithmatex">\(P(S2\to S1)=0.6\)</span>、<span class="arithmatex">\(P(S2\to S2)=0.4\)</span>，一開始在 S1</p>
-<p><strong>(a) 轉移矩陣</strong>：第 <span class="arithmatex">\(j\)</span> 欄放「從狀態 <span class="arithmatex">\(j\)</span> 出發」的機率（每一欄加起來是 1）：</p>
-<div class="arithmatex">\[A=\begin{bmatrix}0.3&amp;0.6\\0.7&amp;0.4\end{bmatrix},\qquad\mathbf x_{k+1}=A\mathbf x_k,\quad\mathbf x_0=\begin{bmatrix}1\\0\end{bmatrix}\]</div>
-<p><strong>(b) 第 2 個 cycle 後</strong>：<span class="arithmatex">\(\mathbf x_1=(0.3,0.7)\)</span>，<span class="arithmatex">\(\mathbf x_2=A\mathbf x_1=(0.09+0.42,\ 0.21+0.28)=(0.51,\ 0.49)\)</span>。在 S1 的機率 0.51、S2 的機率 0.49。</p>
-<p><strong>(c) 第 1000 個 cycle 後</strong>：對角化。特徵值：一個一定是 1（每欄和為 1），另一個是 <span class="arithmatex">\(\operatorname{tr}A-1=-0.3\)</span>。</p>
+<p>一台機器（或一個系統）有幾個狀態，每一步照固定的機率換狀態。把「現在在各狀態的機率」寫成向量 <span class="arithmatex">\(\mathbf x_k\)</span>，下一步就是 <span class="arithmatex">\(\mathbf x_{k+1}=A\mathbf x_k\)</span>，<span class="arithmatex">\(A\)</span> 叫<strong>轉移矩陣</strong>。走 <span class="arithmatex">\(n\)</span> 步就是 <span class="arithmatex">\(\mathbf x_n=A^n\mathbf x_0\)</span>，又是 5.3 的 <span class="arithmatex">\(A^n\)</span>。</p>
 <ul>
-<li><span class="arithmatex">\(\lambda=1\)</span>：<span class="arithmatex">\(A-I=\begin{bmatrix}-0.7&amp;0.6\\0.7&amp;-0.6\end{bmatrix}\)</span>，<span class="arithmatex">\(\mathbf v=(6,7)\)</span>。</li>
-<li><span class="arithmatex">\(\lambda=-0.3\)</span>：<span class="arithmatex">\(A+0.3I=\begin{bmatrix}0.6&amp;0.6\\0.7&amp;0.7\end{bmatrix}\)</span>，<span class="arithmatex">\(\mathbf v=(1,-1)\)</span>。</li>
+<li>轉移矩陣每一欄加起來是 1（從同一個狀態出發，總要去某個地方），所以 <strong>1 一定是特徵值</strong>。</li>
+<li>其他特徵值的絕對值小於 1，<span class="arithmatex">\(\lambda^n\to0\)</span>，最後只剩特徵值 1 那一項：<strong>特徵值 1 的特徵向量（調成總和 1）就是長期的機率分布</strong>（steady state）。</li>
 </ul>
-<p>把 <span class="arithmatex">\(\mathbf x_0\)</span> 拆成特徵向量：<span class="arithmatex">\((1,0)=\frac1{13}(6,7)+\frac7{13}(1,-1)\)</span>。所以</p>
+<p>中山 102 Q4 的機器畫成圖是這樣：</p>
+<figure class="fig">
+<svg viewBox="0 0 300 150" style="max-width:360px" role="img" aria-label="兩個狀態 S1、S2。S1 留在 S1 的機率 0.3，S1 到 S2 是 0.7；S2 到 S1 是 0.6，S2 留在 S2 是 0.4。">
+<circle class="box" cx="92" cy="80" r="24"/>
+<circle class="box" cx="208" cy="80" r="24"/>
+<text x="92" y="85" text-anchor="middle">S1</text>
+<text x="208" y="85" text-anchor="middle">S2</text>
+<path class="arw-a" d="M112,66 Q150,38 181.6,61.3"/>
+<path class="ah-a" d="M188,66 L177,64.1 L182.9,56 Z"/>
+<path class="arw-b" d="M188,94 Q150,122 118.4,98.7"/>
+<path class="ah-b" d="M112,94 L123,95.9 L117.1,104 Z"/>
+<path class="arw" d="M72,67 C34,44 34,116 65.2,97.1"/>
+<path class="ah" d="M72,93 L66,102.5 L60.9,93.9 Z"/>
+<path class="arw" d="M228,67 C266,44 266,116 234.8,97.1"/>
+<path class="ah" d="M228,93 L239.1,93.9 L234,102.5 Z"/>
+<text x="150" y="42" class="ta" text-anchor="middle">0.7</text>
+<text x="150" y="132" class="tb" text-anchor="middle">0.6</text>
+<text x="38" y="85" text-anchor="end">0.3</text>
+<text x="262" y="85">0.4</text>
+</svg>
+<figcaption>從同一個狀態出去的箭頭，機率加起來是 1：S1 是 0.3 + 0.7，S2 是 0.6 + 0.4。</figcaption>
+</figure>
+
+<div class="admonition example">
+<p class="admonition-title">中山乙組 102 Q4（25%）</p>
+<div class="en-q" markdown="1">
+<p>4. (25%) Eigen value and matrix diagonization</p>
+<p>A finite state machine (FSM) has two states: state S1 and state S2. Let Prob(S1→S2) denote the probability that the machine moves from state S1 to state S2 in a cycle. Assume that the state transition probabilities are fixed in every cycle: Prob(S1→S1)=0.3, Prob(S1→S2)=0.7, Prob(S2→S1)=0.6, Prob(S2→S2)=0.4. Initially, the FSM is in state S1 at cycle 0.</p>
+<p>(a) (5%) Give a matrix <span class="arithmatex">\(\mathbf A\)</span> representing the state transition probabilities.</p>
+<p>(b) (5%) At the end of the second cycle, what is the probability that the FSM is in state S1? What is the probability that the FSM is in state S2?</p>
+<p>(c) (15%) At the end of the 1000th cycle, what is the probability that the FSM is in state S1? What is the probability that the FSM is in state S2?</p>
+<p>(Hint: You need to convert <span class="arithmatex">\(\mathbf A\)</span> to a diagonal matrix)</p>
+</div>
+<p><strong>這題在問什麼</strong>　一台有限狀態機（FSM）有兩個狀態 S1、S2，每個 cycle 照固定機率換狀態，例如 Prob(S1→S2)=0.7 是「現在在 S1，下一個 cycle 跑到 S2 的機率」。一開始（cycle 0）在 S1。(a) 寫出轉移矩陣；(b) 2 個 cycle 後在 S1、S2 的機率；(c) 1000 個 cycle 後的機率，提示要對角化。標題的 diagonization 是 diagonalization 的錯字。</p>
+<p><strong>怎麼解</strong>　題目就是上面那張圖。(a) 第 <span class="arithmatex">\(j\)</span> 欄放「從狀態 <span class="arithmatex">\(j\)</span> 出發」的機率。(b) 乘兩次。(c) 對角化，把 <span class="arithmatex">\(\mathbf x_0\)</span> 拆成特徵向量的組合，每一項乘上 <span class="arithmatex">\(\lambda^n\)</span>。</p>
+<p><strong>詳解 (a)</strong>　第 1 欄是從 S1 出發（留在 S1 0.3、去 S2 0.7），第 2 欄是從 S2 出發：</p>
+<div class="arithmatex">\[\mathbf A=\begin{bmatrix}0.3&amp;0.6\\0.7&amp;0.4\end{bmatrix}\]</div>
+<p>用 <span class="arithmatex">\(\mathbf x_k\)</span> 表示第 <span class="arithmatex">\(k\)</span> 個 cycle 結束時「在 S1 的機率、在 S2 的機率」，則 <span class="arithmatex">\(\mathbf x_{k+1}=\mathbf A\mathbf x_k\)</span>。一開始在 S1，所以 <span class="arithmatex">\(\mathbf x_0={(1,0)}\)</span>。</p>
+<p><strong>詳解 (b)</strong>　<span class="arithmatex">\(\mathbf x_1=\mathbf A\mathbf x_0={(0.3,\ 0.7)}\)</span>（就是第 1 欄），</p>
+<div class="arithmatex">\[\mathbf x_2=\mathbf A\mathbf x_1=\begin{bmatrix}0.09+0.42\\0.21+0.28\end{bmatrix}=\begin{bmatrix}0.51\\0.49\end{bmatrix}\]</div>
+<p>在 S1 的機率 0.51、在 S2 的機率 0.49。</p>
+<p><strong>詳解 (c)</strong>　特徵值：一個一定是 1，另一個是 <span class="arithmatex">\(\operatorname{tr}\mathbf A-1=0.7-1=-0.3\)</span>。</p>
+<ul>
+<li><span class="arithmatex">\(\lambda=1\)</span>：<span class="arithmatex">\(\mathbf A-I=\begin{bmatrix}-0.7&amp;0.6\\0.7&amp;-0.6\end{bmatrix}\)</span>，<span class="arithmatex">\(-0.7v_1+0.6v_2=0\)</span>，<span class="arithmatex">\(\mathbf v={(6,7)}\)</span>。</li>
+<li><span class="arithmatex">\(\lambda=-0.3\)</span>：<span class="arithmatex">\(\mathbf A+0.3I=\begin{bmatrix}0.6&amp;0.6\\0.7&amp;0.7\end{bmatrix}\)</span>，<span class="arithmatex">\(\mathbf v={(1,-1)}\)</span>。</li>
+</ul>
+<p>把 <span class="arithmatex">\(\mathbf x_0\)</span> 拆成特徵向量的組合：<span class="arithmatex">\({(1,0)}=\frac1{13}{(6,7)}+\frac7{13}{(1,-1)}\)</span>。每乘一次 <span class="arithmatex">\(\mathbf A\)</span>，第一項乘 1、第二項乘 <span class="arithmatex">\(-0.3\)</span>：</p>
 <div class="arithmatex">\[\mathbf x_n=\frac1{13}\begin{bmatrix}6\\7\end{bmatrix}+\frac7{13}(-0.3)^n\begin{bmatrix}1\\-1\end{bmatrix}\]</div>
-<p><span class="arithmatex">\(n=1000\)</span>：<span class="arithmatex">\((-0.3)^{1000}\)</span> 小到可以忽略，<span class="arithmatex">\(P(S1)\approx\frac6{13}\approx0.4615\)</span>、<span class="arithmatex">\(P(S2)\approx\frac7{13}\approx0.5385\)</span>。精確值是 <span class="arithmatex">\(\frac6{13}+\frac7{13}(0.3)^{1000}\)</span> 和 <span class="arithmatex">\(\frac7{13}-\frac7{13}(0.3)^{1000}\)</span>。</p>
-<p>驗算 <span class="arithmatex">\(n=2\)</span>：<span class="arithmatex">\(\frac6{13}+\frac7{13}(0.09)=\frac{6.63}{13}=0.51\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(n=1000\)</span>：<span class="arithmatex">\((-0.3)^{1000}=0.3^{1000}\)</span> 小到可以忽略，</p>
+<ul>
+<li><span class="arithmatex">\(P(\text{S1})=\frac6{13}+\frac7{13}(0.3)^{1000}\approx\frac6{13}\approx0.4615\)</span></li>
+<li><span class="arithmatex">\(P(\text{S2})=\frac7{13}-\frac7{13}(0.3)^{1000}\approx\frac7{13}\approx0.5385\)</span></li>
+</ul>
+<p>也就是特徵值 1 的特徵向量 <span class="arithmatex">\({(6,7)}\)</span> 調成總和 1。</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(n=2\)</span> 代進公式：<span class="arithmatex">\({\frac6{13}+\frac7{13}(0.09)=\frac{6.63}{13}=0.51}\)</span>，和 (b) 一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition trap">
 <p class="admonition-title">轉移矩陣有兩種寫法</p>
-<p>有些書用「第 <span class="arithmatex">\(i\)</span> 列是從狀態 <span class="arithmatex">\(i\)</span> 出發」（每一列加起來是 1），寫成 <span class="arithmatex">\(\mathbf x_{k+1}^T=\mathbf x_k^TA\)</span>。兩種都對，<strong>在答案上寫清楚你用哪一種</strong>，算出來的機率一樣。</p>
+<p>有些書用「第 <span class="arithmatex">\(i\)</span> <strong>列</strong>是從狀態 <span class="arithmatex">\(i\)</span> 出發」（每一列加起來是 1），寫成 <span class="arithmatex">\(\mathbf x_{k+1}^T=\mathbf x_k^TA\)</span>。兩種都對，<strong>在答案上寫清楚你用哪一種</strong>，算出來的機率一樣。</p>
+</div>
+<div class="admonition read">
+<p class="admonition-title">還不懂？看別人怎麼講</p>
+<ul>
+<li><strong>互動教科書（英文）</strong>：〈Interactive Linear Algebra〉的 <a href="https://textbooks.math.gatech.edu/ila/stochastic-matrices.html">Stochastic Matrices</a>（<a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/05%3A_Eigenvalues_and_Eigenvectors/5.05%3A_Stochastic_Matrices">LibreTexts 版</a>）講轉移矩陣（stochastic matrix）和長期狀態（steady state），算法和這題一樣。</li>
+<li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/">第 24 講 Markov Matrices</a> 前半段。</li>
+</ul>
 </div>
 <h3 id="u5-6">5.6 特徵值性質總表</h3>
 <p><span class="arithmatex">\(A\mathbf v=\lambda\mathbf v\)</span> 時：</p>
@@ -3701,9 +4048,22 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
+<p>每一行都可以自己推：例如 <span class="arithmatex">\(A^2\mathbf v=A(\lambda\mathbf v)=\lambda A\mathbf v=\lambda^2\mathbf v\)</span>；<span class="arithmatex">\(A\mathbf v=\lambda\mathbf v\)</span> 兩邊乘 <span class="arithmatex">\(A^{-1}\)</span> 再除以 <span class="arithmatex">\(\lambda\)</span>，得 <span class="arithmatex">\({A^{-1}\mathbf v=\frac1\lambda\mathbf v}\)</span>。<span class="arithmatex">\({A^T-\lambda I=(A-\lambda I)^T}\)</span>，而轉置不改變行列式，所以 <span class="arithmatex">\(A^T\)</span> 和 <span class="arithmatex">\(A\)</span> 的特徵多項式一樣、特徵值一樣；但解出來的特徵向量不一定一樣。</p>
 <p>另外：特徵值總和 <span class="arithmatex">\(=\operatorname{tr}A\)</span>，乘積 <span class="arithmatex">\(=\det A\)</span>；三角矩陣看對角線；實對稱矩陣的特徵值都是實數。</p>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 109 #6–#10（各 2%，是非）：4×4 矩陣 <span class="arithmatex">\(A\)</span> 的特徵值是 1、1、2、3</p>
+<p class="admonition-title">中山乙組 109 #6–#10（各 2%，是非題）</p>
+<div class="en-q" markdown="1">
+<p>※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."</p>
+<p>II. (10%) The four eigenvalue of a 4x4 matrix <span class="arithmatex">\(A\)</span> are 1, 1, 2, and 3. Please determine the correctness of the following descriptions.</p>
+<p>6. (2%) The determinant of <span class="arithmatex">\(A\)</span> is 6.</p>
+<p>7. (2%) The trace of <span class="arithmatex">\(A\)</span> is 7.</p>
+<p>8. (2%) The rank(<span class="arithmatex">\(A-I\)</span>)=3, where <span class="arithmatex">\(I\)</span> is the 4x4 identity matrix.</p>
+<p>9. (2%) The determinant of the adjoint matrix <span class="arithmatex">\(A^+\)</span> is 6.</p>
+<p>10. (2%) The matrix <span class="arithmatex">\(A\)</span> is a simple matrix.</p>
+</div>
+<p><strong>這題在問什麼</strong>　4×4 矩陣的四個特徵值是 1、1、2、3，判斷五個敘述對（A）或錯（B）。第 8 題問 <span class="arithmatex">\(A-I\)</span> 的 rank；第 9 題問「adjoint matrix」的行列式；第 10 題問 <span class="arithmatex">\(A\)</span> 是不是 simple matrix。</p>
+<p><strong>怎麼解</strong>　6、7 用「積 ＝ 行列式、和 ＝ trace」。8 用幾何重數：<span class="arithmatex">\(\operatorname{rank}(A-I)\)</span> 等於 4 減掉 <span class="arithmatex">\(\lambda=1\)</span> 的幾何重數。9、10 要先確定名詞的定義。</p>
+<p><strong>詳解</strong></p>
 <table>
 <thead>
 <tr>
@@ -3715,17 +4075,17 @@ window.MathJax = {
 <tbody>
 <tr>
 <td>6. <span class="arithmatex">\({\det A=6}\)</span></td>
-<td><strong>對</strong></td>
-<td><span class="arithmatex">\({1\cdot1\cdot2\cdot3}\)</span></td>
+<td><strong>對（A）</strong></td>
+<td><span class="arithmatex">\({1\cdot1\cdot2\cdot3=6}\)</span></td>
 </tr>
 <tr>
 <td>7. <span class="arithmatex">\({\operatorname{tr}A=7}\)</span></td>
-<td><strong>對</strong></td>
-<td><span class="arithmatex">\({1+1+2+3}\)</span></td>
+<td><strong>對（A）</strong></td>
+<td><span class="arithmatex">\({1+1+2+3=7}\)</span></td>
 </tr>
 <tr>
 <td>8. <span class="arithmatex">\({\operatorname{rank}(A-I)=3}\)</span></td>
-<td><strong>錯</strong></td>
+<td><strong>錯（B）</strong></td>
 <td>1 是二重根，幾何重數可能是 1 或 2，rank 可能是 3 或 2，<strong>不能確定</strong></td>
 </tr>
 <tr>
@@ -3735,51 +4095,86 @@ window.MathJax = {
 </tr>
 <tr>
 <td>10. <span class="arithmatex">\(A\)</span> 是 simple matrix</td>
-<td><strong>錯</strong></td>
-<td>simple 指可以對角化（也有書指特徵值全部相異）。有重根，兩種定義下都不能說成立</td>
+<td><strong>錯（B）</strong></td>
+<td>simple 指可以對角化（也有書指特徵值全部相異）。有重根，兩種定義下都不能說一定成立</td>
 </tr>
 </tbody>
 </table>
 <p>第 9 題的符號不常見，兩種解讀都說得通。遇到這種定義不明確的題目，在答案卷上寫出你採用的定義再作答。</p>
+<p><strong>驗算</strong>　第 8 題的兩種情況都舉得出例子：<span class="arithmatex">\({\operatorname{diag}(1,1,2,3)}\)</span> 的 <span class="arithmatex">\({\operatorname{rank}(A-I)=2}\)</span>；把左上角換成 <span class="arithmatex">\(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\({\operatorname{rank}(A-I)=3}\)</span>。兩個矩陣的特徵值都是 1、1、2、3。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中山乙組 108 Q3（10%）：選出正確的敘述</p>
-<p>(A) <span class="arithmatex">\(\begin{bmatrix}2&amp;-3\\1&amp;-1\end{bmatrix}\)</span> 和 <span class="arithmatex">\(\begin{bmatrix}0&amp;-1\\1&amp;1\end{bmatrix}\)</span> 有相同的特徵值。</p>
-<p>(B) <span class="arithmatex">\(A\)</span> 可以對角化，則 <span class="arithmatex">\(A\)</span> 的各欄線性獨立。</p>
-<p>(C) <span class="arithmatex">\(V\)</span> 的每一個正交集合都線性獨立。</p>
-<p>(D) <span class="arithmatex">\(A\)</span> 是正交矩陣，則 <span class="arithmatex">\(A\)</span> 是對稱矩陣。</p>
-<p><strong>(A) 對</strong>：兩個的 trace 都是 1、行列式都是 1，特徵多項式都是 <span class="arithmatex">\(\lambda^2-\lambda+1\)</span>。(B) 錯：零矩陣可以對角化，但欄不獨立。(C) 錯：正交集合可以含零向量；要「非零向量」的正交集合才獨立。(D) 錯：旋轉 90° 的矩陣 <span class="arithmatex">\(\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}\)</span> 正交但不對稱。答案 <strong>(A)</strong>。</p>
+<p class="admonition-title">中山乙組 108 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>I. All the following questions are multiple-choice questions.</p>
+<p>3. (10%) Please select the right following description</p>
+<p>(A) <span class="arithmatex">\(A=\begin{bmatrix}2&amp;-3\\1&amp;-1\end{bmatrix}\)</span> and <span class="arithmatex">\(B=\begin{bmatrix}0&amp;-1\\1&amp;1\end{bmatrix}\)</span> have the same eigenvalues.</p>
+<p>(B) If matrix <span class="arithmatex">\(A\)</span> is diagonalizable, then the column of <span class="arithmatex">\(A\)</span> are linearly independent.</p>
+<p>(C) Every orthogonal set of <span class="arithmatex">\(V\)</span> must be linearly independent.</p>
+<p>(D) If <span class="arithmatex">\(A\)</span> is an orthogonal matrix, then <span class="arithmatex">\(A\)</span> is symmetric</p>
+</div>
+<p><strong>這題在問什麼</strong>　選擇題，選出<strong>正確</strong>的敘述（the right description）。(A) 兩個矩陣特徵值是否相同；(B) 可對角化是否保證各欄獨立；(C) 正交集合（兩兩垂直的向量）是否一定線性獨立；(D) 正交矩陣是否一定對稱。</p>
+<p><strong>怎麼解</strong>　2×2 的特徵值只看 trace 和行列式。其他三個是「一定」的敘述，舉一個反例就能推翻。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li><strong>(A) 對</strong>：兩個的 trace 都是 1、行列式都是 1（<span class="arithmatex">\(-2+3\)</span>、<span class="arithmatex">\(0+1\)</span>），特徵多項式都是 <span class="arithmatex">\({\lambda^2-\lambda+1}\)</span>，特徵值一樣。</li>
+<li>(B) 錯：零矩陣已經是對角矩陣（當然可以對角化），但各欄都是 <span class="arithmatex">\(\mathbf 0\)</span>，不獨立。</li>
+<li>(C) 錯：正交集合可以含零向量，例如 <span class="arithmatex">\(\{(1,0),{(0,0)}\}\)</span> 兩兩內積是 0，但含 <span class="arithmatex">\(\mathbf 0\)</span> 就相依。要「<strong>非零</strong>向量」的正交集合才一定獨立（<a href="#u6-0">6.0</a>）。</li>
+<li>(D) 錯：旋轉 90° 的矩陣 <span class="arithmatex">\(\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}\)</span> 是正交矩陣，但不對稱。</li>
+</ul>
+<p>答案 <strong>(A)</strong>。</p>
+<p><strong>驗算</strong>　(A) 的特徵方程式 <span class="arithmatex">\(\lambda^2-\lambda+1=0\)</span> 判別式 <span class="arithmatex">\(1-4&lt;0\)</span>，特徵值是複數 <span class="arithmatex">\(\frac{1\pm\sqrt3\,i}2\)</span>，兩個矩陣一樣，所以「相同」成立。</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">中正 113 Q4（10 分，可能多選）：<span class="arithmatex">\(A^7\)</span> 的特徵值有哪些？</p>
-<div class="arithmatex">\[A=\begin{bmatrix}2&amp;0&amp;0&amp;0\\3&amp;-1&amp;0&amp;0\\8&amp;7&amp;0.5&amp;0\\-1&amp;9&amp;6&amp;0\end{bmatrix}\qquad(a)\ 1\quad(b)\ -1\quad(c)\ 2\quad(d)\ 64\quad(e)\ 128\]</div>
-<p>下三角，<span class="arithmatex">\(A\)</span> 的特徵值 <span class="arithmatex">\(2,-1,0.5,0\)</span>。<span class="arithmatex">\(A^7\)</span> 的特徵值 <span class="arithmatex">\(128,-1,\frac1{128},0\)</span>。答案 <strong>(b)(e)</strong>。</p>
+<p class="admonition-title">中正 113 Q4（10 分）</p>
+<div class="en-q" markdown="1">
+<p>4. (10 points) Which of the following are the eigenvalues of <span class="arithmatex">\(\mathbf A^7\)</span> ? Note that there may be <em>multiple</em> answers to this question.</p>
+<div class="arithmatex">\[\mathbf A=\begin{bmatrix}2&amp;0&amp;0&amp;0\\3&amp;-1&amp;0&amp;0\\8&amp;7&amp;0.5&amp;0\\-1&amp;9&amp;6&amp;0\end{bmatrix}\]</div>
+<p>(a) 1　(b) <span class="arithmatex">\(-1\)</span>　(c) 2　(d) 64　(e) 128</p>
 </div>
-<h4 id="_60">觀念小考</h4>
+<p><strong>這題在問什麼</strong>　複選題：<span class="arithmatex">\(A^7\)</span> 的特徵值有哪些。</p>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\(A\)</span> 是下三角，特徵值直接讀對角線；<span class="arithmatex">\(A^7\)</span> 的特徵值是 <span class="arithmatex">\(\lambda^7\)</span>。不用真的算 <span class="arithmatex">\(A^7\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(A\)</span> 的特徵值 <span class="arithmatex">\(2,-1,0.5,0\)</span>。<span class="arithmatex">\(A^7\)</span> 的特徵值是 <span class="arithmatex">\(2^7=128\)</span>、<span class="arithmatex">\((-1)^7=-1\)</span>、<span class="arithmatex">\(0.5^7=\frac1{128}\)</span>、<span class="arithmatex">\(0\)</span>。選項裡有的是 <span class="arithmatex">\(-1\)</span> 和 128，答案 <strong>(b)(e)</strong>。</p>
+<p><strong>驗算</strong>　陷阱選項：(a) 1 是 <span class="arithmatex">\((-1)\)</span> 的偶次方才會出現；(c) 2 是 <span class="arithmatex">\(A\)</span> 的特徵值，不是 <span class="arithmatex">\(A^7\)</span> 的；(d) 64 是 <span class="arithmatex">\(2^6\)</span>，次方算錯才會選。</p>
+</div>
+<h4 id="_61">觀念小考</h4>
 <div class="mcq" data-ans="3">
-<p><strong>C-1.</strong>（中正 112 Q1(d)）3×3 矩陣 <span class="arithmatex">\(A\)</span> 的特徵值是 <span class="arithmatex">\(-1,2,4\)</span>。哪一個<strong>錯</strong>？</p>
+<p><strong>C-1.</strong>（中正 112 Q1(d)，2 分）單選題：選出<strong>錯誤</strong>的敘述（incorrect）。</p>
+<div class="en-q">
+<p>1. (20 points) Multiple choices questions, gain two points for each correct answer.</p>
+<p>(d) Let <span class="arithmatex">\(A\)</span> be a 3 x 3 matrix with eigenvalues <span class="arithmatex">\(-1,2,4\)</span>. Which one of the following statemnts is incorrect?</p>
+</div>
 <ol>
-<li><span class="arithmatex">\(A\)</span> 可逆</li>
-<li><span class="arithmatex">\(A\)</span> 可以對角化</li>
-<li><span class="arithmatex">\(\operatorname{tr}A=7\)</span></li>
-<li><span class="arithmatex">\(\det A=-8\)</span></li>
+<li><span class="arithmatex">\(A\)</span> is invertible.</li>
+<li><span class="arithmatex">\(A\)</span> is diagonalizable.</li>
+<li>Trace of <span class="arithmatex">\(A\)</span> : tr(<span class="arithmatex">\(A\)</span>) = 7</li>
+<li>det(<span class="arithmatex">\(A\)</span>) = <span class="arithmatex">\(-8\)</span></li>
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>C</strong>。<span class="arithmatex">\(\operatorname{tr}A=-1+2+4=5\)</span>。(A) 沒有 0 特徵值所以可逆；(B) 三個不同特徵值，一定可以對角化；(D) <span class="arithmatex">\((-1)(2)(4)=-8\)</span>。</p>
+<p><strong>C</strong>（原題的 (3)）。<span class="arithmatex">\(\operatorname{tr}A=-1+2+4=5\)</span>，不是 7。</p>
+<ul>
+<li>(1) 對：沒有 0 特徵值，<span class="arithmatex">\(\det A=-8\ne0\)</span>，可逆。</li>
+<li>(2) 對：三個不同的特徵值，一定可以對角化（<a href="#u5-2">5.2</a>）。</li>
+<li>(4) 對：<span class="arithmatex">\((-1)\cdot2\cdot4=-8\)</span>。</li>
+</ul>
 </details>
 </div>
 <div class="mcq" data-ans="4">
-<p><strong>C-2.</strong>（中正 112 Q1(h)）3×3 矩陣 <span class="arithmatex">\(A\)</span> 的特徵值是 2、3、4。哪一個<strong>錯</strong>？</p>
+<p><strong>C-2.</strong>（中正 112 Q1(h)，2 分）單選題：選出<strong>錯誤</strong>的敘述（incorrect）。</p>
+<div class="en-q">
+<p>1. (20 points) Multiple choices questions, gain two points for each correct answer.</p>
+<p>(h) Let <span class="arithmatex">\(A\)</span> be a 3 x 3 matrix with eigenvalues : 2, 3, 4 which one of the following statements is incorrect?</p>
+</div>
 <ol>
-<li><span class="arithmatex">\(A^{-1}\)</span> 的特徵值是 <span class="arithmatex">\(\frac12,\frac13,\frac14\)</span></li>
-<li><span class="arithmatex">\(A^2\)</span> 的特徵值是 4、9、16</li>
-<li><span class="arithmatex">\(A^T\)</span> 的特徵值是 2、3、4</li>
-<li><span class="arithmatex">\(A+5I\)</span> 的特徵值是 2、3、4</li>
+<li><span class="arithmatex">\(A^{-1}\)</span> has eigenvalues 1/2, 1/3, 1/4.</li>
+<li><span class="arithmatex">\(A^2\)</span> has eigenvalues 4, 9, 16.</li>
+<li><span class="arithmatex">\(A^T\)</span> has eigenvalues 2, 3, 4.</li>
+<li><span class="arithmatex">\(A + 5I\)</span> has eigenvalues 2, 3, 4.</li>
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>D</strong>。<span class="arithmatex">\(A+5I\)</span> 的特徵值是 7、8、9。</p>
+<p><strong>D</strong>（原題的 (4)）。<span class="arithmatex">\(A+5I\)</span> 的特徵值是每個加 5：7、8、9。其他三個照 5.6 的表都對：<span class="arithmatex">\(A^{-1}\)</span> 取倒數、<span class="arithmatex">\(A^2\)</span> 取平方、<span class="arithmatex">\(A^T\)</span> 不變。</p>
 </details>
 </div>
 <div class="mcq" data-ans="2">
@@ -3792,7 +4187,7 @@ window.MathJax = {
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>B</strong>。(A) 反例：零矩陣、<span class="arithmatex">\(\operatorname{diag}(1,0)\)</span>。(C) 反例：<span class="arithmatex">\(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> 可逆但不能對角化。(D) 特徵值一樣，特徵向量不一定一樣。「可逆」和「可對角化」是兩件不相干的事，是非題很愛混在一起考。</p>
+<p><strong>B</strong>。(A) 反例：零矩陣、<span class="arithmatex">\(\operatorname{diag}{(1,0)}\)</span>。(C) 反例：<span class="arithmatex">\(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> 可逆但不能對角化。(D) 特徵值一樣，特徵向量不一定一樣。「可逆」和「可對角化」是兩件不相干的事，是非題很愛混在一起考。</p>
 </details>
 </div>
 <div class="mcq" data-ans="1">
@@ -3805,7 +4200,7 @@ window.MathJax = {
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>A</strong>。幾何重數 <span class="arithmatex">\(=3-2=1\)</span>，小於代數重數 2，所以不能對角化。</p>
+<p><strong>A</strong>。幾何重數 <span class="arithmatex">\(=3-\operatorname{rank}(A-2I)=3-2=1\)</span>，小於代數重數 2，所以不能對角化。</p>
 </details>
 </div>
 
@@ -3817,7 +4212,7 @@ window.MathJax = {
 <p>內積算長度和角度；<strong>投影</strong>是這個單元的核心：投影公式、Gram–Schmidt、最小平方，全部都是「扣掉在某個方向上的分量」。中正幾乎每年考。</p>
 </div>
 <h3 id="u6-0">6.0 觀念課：長度、角度、垂直</h3>
-<h4 id="_61">內積</h4>
+<h4 id="_62">內積</h4>
 <div class="arithmatex">\[\mathbf u\cdot\mathbf v=u_1v_1+u_2v_2+\cdots+u_nv_n\]</div>
 <ul>
 <li><strong>長度</strong>：<span class="arithmatex">\(\|\mathbf v\|=\sqrt{\mathbf v\cdot\mathbf v}\)</span>。例如 <span class="arithmatex">\(\|(1,2,2)\|=\sqrt{1+4+4}=3\)</span>。</li>
@@ -3825,7 +4220,7 @@ window.MathJax = {
 <li><strong>垂直（正交）</strong>：<span class="arithmatex">\(\mathbf u\cdot\mathbf v=0\)</span>。</li>
 <li><strong>單位向量</strong>：長度 1。把 <span class="arithmatex">\(\mathbf v\)</span> 除以自己的長度叫<strong>正規化</strong>。</li>
 </ul>
-<h4 id="_62">投影：一個向量在另一個方向上的影子</h4>
+<h4 id="_63">投影：一個向量在另一個方向上的影子</h4>
 <div class="arithmatex">\[\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\,\mathbf a\]</div>
 <p><span class="arithmatex">\(\mathbf u\)</span> 拆成兩塊：<strong>沿著 <span class="arithmatex">\(\mathbf a\)</span> 的分量</strong> <span class="arithmatex">\(\operatorname{proj}_{\mathbf a}\mathbf u\)</span>，加上<strong>垂直 <span class="arithmatex">\(\mathbf a\)</span> 的分量</strong> <span class="arithmatex">\(\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u\)</span>。驗算：第二塊和 <span class="arithmatex">\(\mathbf a\)</span> 的內積一定是 0。</p>
 <p>例：<span class="arithmatex">\(\mathbf u=(3,4)\)</span>、<span class="arithmatex">\(\mathbf a=(1,0)\)</span>，投影是 <span class="arithmatex">\(\frac31(1,0)=(3,0)\)</span>，垂直分量 <span class="arithmatex">\((0,4)\)</span>。就是把 <span class="arithmatex">\(\mathbf u\)</span> 拆成 <span class="arithmatex">\(x\)</span> 方向和 <span class="arithmatex">\(y\)</span> 方向。</p>
@@ -3837,9 +4232,9 @@ window.MathJax = {
 <li><span class="arithmatex">\(\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v\)</span>（順序換了變號）。</li>
 <li><strong>三重積</strong> <span class="arithmatex">\(\mathbf u\cdot(\mathbf v\times\mathbf w)=\det[\mathbf u\ \mathbf v\ \mathbf w]\)</span>，是平行六面體的體積。交換任兩個向量變號。</li>
 </ul>
-<h4 id="_63">平面方程式</h4>
+<h4 id="_64">平面方程式</h4>
 <p>法向量 <span class="arithmatex">\(\mathbf n=(a,b,c)\)</span>、通過點 <span class="arithmatex">\(P_0\)</span> 的平面：<span class="arithmatex">\(ax+by+cz=\mathbf n\cdot P_0\)</span>。</p>
-<h4 id="_64">正交補空間</h4>
+<h4 id="_65">正交補空間</h4>
 <p><span class="arithmatex">\(W^\perp\)</span> ＝ 和 <span class="arithmatex">\(W\)</span> 裡每個向量都垂直的所有向量。<span class="arithmatex">\(\dim W+\dim W^\perp=n\)</span>。例：<span class="arithmatex">\(W\)</span> 是 <span class="arithmatex">\(\mathbb R^3\)</span> 裡的一條直線，<span class="arithmatex">\(W^\perp\)</span> 是垂直它的平面。</p>
 <p><strong><span class="arithmatex">\(W^\perp\)</span> 的算法</strong>：<span class="arithmatex">\(W=\operatorname{span}\{\mathbf w_1,\dots\}\)</span>，把 <span class="arithmatex">\(\mathbf w_i\)</span> 當成矩陣的<strong>列</strong>，<span class="arithmatex">\(W^\perp\)</span> 就是這個矩陣的 null space。</p>
 <div class="admonition read">
@@ -3848,7 +4243,7 @@ window.MathJax = {
 <li><strong>影片</strong>：3Blue1Brown〈<a href="https://www.bilibili.com/video/av6731067/">線性代數的本質</a>〉第 9 集「內積與對偶性」、第 10–11 集「外積」。</li>
 </ul>
 </div>
-<h4 id="_65">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_66">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\mathbf u=(1,2,2)\)</span>、<span class="arithmatex">\(\mathbf v=(2,0,-1)\)</span>，求 <span class="arithmatex">\(\|\mathbf u\|\)</span>、<span class="arithmatex">\(\mathbf u\cdot\mathbf v\)</span>，兩者垂直嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3889,7 +4284,7 @@ window.MathJax = {
 <p>(e) 兩者相同：外積沒有結合律，(c)、(d) 一個在 <span class="arithmatex">\(\mathbf v\mathbf w\)</span> 平面、一個在 <span class="arithmatex">\(\mathbf u\mathbf v\)</span> 平面，一般不相等。<strong>錯</strong>。</p>
 <p>答案 <strong>(b)(c)(d)</strong>。</p>
 </div>
-<h4 id="_66">換你試試</h4>
+<h4 id="_67">換你試試</h4>
 <p><strong>T-1.</strong> 求通過 <span class="arithmatex">\((1,0,0)\)</span>、<span class="arithmatex">\((0,2,0)\)</span>、<span class="arithmatex">\((0,0,3)\)</span> 的平面。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3926,7 +4321,7 @@ window.MathJax = {
 <p class="admonition-title">投影到平面：基底要先正交</p>
 <p>「投影 ＝ 各方向的投影相加」只有在基底<strong>互相垂直</strong>時才對。基底不垂直時，先用 Gram–Schmidt 變垂直，或改用最小平方的正規方程式（<a href="#u6-4">6.4</a>）。</p>
 </div>
-<h4 id="_67">換你試試</h4>
+<h4 id="_68">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\((3,4)\)</span> 投影到 <span class="arithmatex">\((1,2)\)</span> 方向的向量，以及垂直的分量。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3973,7 +4368,7 @@ window.MathJax = {
 <div class="arithmatex">\[\varphi_3=x^2-\frac{2/3}{2}\cdot1-0\cdot x=x^2-\frac13\]</div>
 <p>答案 <span class="arithmatex">\(\{1,\ x,\ x^2-\frac13\}\)</span>。驗算：<span class="arithmatex">\(\int_{-1}^1(x^2-\frac13)\,dx=\frac23-\frac23=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
-<h4 id="_68">換你試試</h4>
+<h4 id="_69">換你試試</h4>
 <p><strong>T-1.</strong> 對 <span class="arithmatex">\(\mathbf a_1=(1,1,0)\)</span>、<span class="arithmatex">\(\mathbf a_2=(1,0,1)\)</span> 做 Gram–Schmidt。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4002,7 +4397,7 @@ window.MathJax = {
 <div class="arithmatex">\[y=2x-5\]</div>
 <p>檢查：<span class="arithmatex">\(A^TA\)</span> 的右下角一定是資料點個數（3），左上角是 <span class="arithmatex">\(\sum x_i^2\)</span>（<span class="arithmatex">\(4+0+16=20\)</span>）。</p>
 </div>
-<h4 id="_69">換你試試</h4>
+<h4 id="_70">換你試試</h4>
 <p><strong>T-1.</strong> 求配合 <span class="arithmatex">\((0,1)\)</span>、<span class="arithmatex">\((1,3)\)</span>、<span class="arithmatex">\((2,4)\)</span> 的最小平方直線。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4057,7 +4452,7 @@ window.MathJax = {
 <p><strong>D</strong>。<span class="arithmatex">\(\int_{-1}^1x^3\,dx=0\)</span>（奇函數在對稱區間積分為 0）。其他：<span class="arithmatex">\(e-e^{-1}\)</span>、<span class="arithmatex">\(\frac23\)</span>、<span class="arithmatex">\(\int_{-1}^11\,dx=2\)</span>，都不是 0。</p>
 </details>
 </div>
-<h4 id="_70">觀念小考</h4>
+<h4 id="_71">觀念小考</h4>
 <div class="mcq" data-ans="2">
 <p><strong>C-3.</strong> <span class="arithmatex">\(W\)</span> 是 <span class="arithmatex">\(\mathbb R^5\)</span> 裡的 2 維子空間，<span class="arithmatex">\(W^\perp\)</span> 是幾維？</p>
 <ol>
@@ -4093,7 +4488,7 @@ window.MathJax = {
 <p><strong>對稱矩陣一定能用正交矩陣對角化</strong>：<span class="arithmatex">\(A=QDQ^T\)</span>。<strong>任何矩陣都有 SVD</strong>：<span class="arithmatex">\(A=U\Sigma V^T\)</span>，算法是先對角化 <span class="arithmatex">\(A^TA\)</span>。兩個都是單元 5 加上單元 6 的 Gram–Schmidt。</p>
 </div>
 <h3 id="u7-0">7.0 觀念課：正交矩陣、對稱矩陣、SVD 是什麼</h3>
-<h4 id="_71">正交矩陣：不改變長度和角度</h4>
+<h4 id="_72">正交矩陣：不改變長度和角度</h4>
 <p>方陣 <span class="arithmatex">\(Q\)</span> 的各欄是<strong>單位正交</strong>的（兩兩垂直、長度 1），叫做正交矩陣。等價的說法：</p>
 <div class="arithmatex">\[Q^TQ=I\qquad\Longleftrightarrow\qquad Q^{-1}=Q^T\]</div>
 <ul>
@@ -4102,7 +4497,7 @@ window.MathJax = {
 <li><span class="arithmatex">\(\det Q=\pm1\)</span>。</li>
 <li>正交矩陣<strong>不一定對稱</strong>（旋轉矩陣就不對稱）。</li>
 </ul>
-<h4 id="_72">對稱矩陣的三個好性質（譜定理）</h4>
+<h4 id="_73">對稱矩陣的三個好性質（譜定理）</h4>
 <p><span class="arithmatex">\(A=A^T\)</span> 的實矩陣：</p>
 <ol>
 <li>特徵值<strong>全部是實數</strong>。</li>
@@ -4129,7 +4524,7 @@ window.MathJax = {
 <li>這個單元的課本章節：Anton《Elementary Linear Algebra》的 Orthogonal Diagonalization 和 Singular Value Decomposition 兩節。中山、中正的題目都很接近它的例題。</li>
 </ul>
 </div>
-<h4 id="_73">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_74">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\begin{bmatrix}\frac35&amp;-\frac45\\\frac45&amp;\frac35\end{bmatrix}\)</span> 是正交矩陣嗎？反矩陣是什麼？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4178,7 +4573,7 @@ window.MathJax = {
 <p><strong>沒有</strong>。對稱矩陣不同特徵值的特徵向量一定互相垂直，但 <span class="arithmatex">\((0,1,-1)\cdot(-3,2,-2)=0+2+2=4\ne0\)</span>。</p>
 <p>（這三個向量獨立，所以「非對稱」的矩陣是存在的，用 <span class="arithmatex">\(PDP^{-1}\)</span> 就做得出來，只是不會對稱。）</p>
 </div>
-<h4 id="_74">換你試試</h4>
+<h4 id="_75">換你試試</h4>
 <p><strong>T-1.</strong> 正交對角化 <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4226,7 +4621,7 @@ window.MathJax = {
 <p><span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(C\)</span> 都不是零矩陣，而且只有一欄非零，rank 都是 1。按列拆也可以：<span class="arithmatex">\(\begin{bmatrix}1&amp;-1\\0&amp;0\end{bmatrix}+\begin{bmatrix}0&amp;0\\1&amp;1\end{bmatrix}\)</span>。</p>
 <p><strong>用 SVD 的看法</strong>：<span class="arithmatex">\(M^TM=2I\)</span>，<span class="arithmatex">\(\sigma_1=\sigma_2=\sqrt2\)</span>，<span class="arithmatex">\(M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T\)</span>，兩項各是 rank 1。取 <span class="arithmatex">\(\mathbf v_1=\mathbf e_1\)</span>、<span class="arithmatex">\(\mathbf v_2=\mathbf e_2\)</span> 時，得到的正好就是按欄拆的答案。</p>
 </div>
-<h4 id="_75">換你試試</h4>
+<h4 id="_76">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0\\1&amp;1\\0&amp;1\end{bmatrix}\)</span> 的奇異值和 reduced SVD。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4295,7 +4690,7 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<h4 id="_76">觀念小考</h4>
+<h4 id="_77">觀念小考</h4>
 <div class="mcq" data-ans="2">
 <p><strong>C-1.</strong> <span class="arithmatex">\(Q\)</span> 是正交矩陣。哪一個<strong>不一定</strong>對？</p>
 <ol>
@@ -4392,7 +4787,7 @@ window.MathJax = {
 </tbody>
 </table>
 <p><strong>答題格式</strong>：錯的題目寫「錯，反例：……，因為……」；對的題目寫「對，由某某定理」或兩三行證明。中山的是非題只要選 A/B，但新考卷不確定題型，<strong>練習時一律寫理由</strong>。</p>
-<h4 id="_77">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_78">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> 「若 <span class="arithmatex">\(AB=O\)</span>，則 <span class="arithmatex">\(A=O\)</span> 或 <span class="arithmatex">\(B=O\)</span>」對嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
