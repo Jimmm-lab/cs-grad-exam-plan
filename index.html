@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: answer-sheet notebook — a sticky header with the D-day counter, tabbed views, one column of day rows; subject colours mark the three exam papers. */
+/* Layout: answer-sheet notebook — a sticky header with the D-day counter, tabbed views, one column of day rows; subject colours mark the exam subjects (discrete, linear algebra, OS／DS; retired 計結 in grey). */
 :root {
   --paper: #f5f6f9;
   --card: #ffffff;
@@ -22,7 +22,7 @@
   --accent: #c42f3d;        /* answer-card red */
   --accent-soft: #fbe8ea;
   --dm: #4450b5;  --dm-soft: #e8eafa;
-  --ca: #0d7a74;  --ca-soft: #e0f3f1;
+  --la: #0d7a74;  --la-soft: #e0f3f1;
   --os: #a86300;  --os-soft: #fbf0df;
   --ok: #2f7d3b;  --ok-soft: #e4f3e6;
   --warn: #9a5b00;
@@ -35,7 +35,7 @@
   :root:not([data-theme="light"]) {
     --paper: #11141a; --card: #191d25; --ink: #e5e8ef; --muted: #98a0b0; --line: #2a303b;
     --accent: #ff6d7a; --accent-soft: #3a1d23;
-    --dm: #9aa2ff; --dm-soft: #23264a; --ca: #4fc6be; --ca-soft: #143331; --os: #f0aa47; --os-soft: #3a2a12;
+    --dm: #9aa2ff; --dm-soft: #23264a; --la: #4fc6be; --la-soft: #143331; --os: #f0aa47; --os-soft: #3a2a12;
     --ok: #6fcf7d; --ok-soft: #173320; --warn: #f0aa47;
     color-scheme: dark;
   }
@@ -43,7 +43,7 @@
 :root[data-theme="dark"] {
   --paper: #11141a; --card: #191d25; --ink: #e5e8ef; --muted: #98a0b0; --line: #2a303b;
   --accent: #ff6d7a; --accent-soft: #3a1d23;
-  --dm: #9aa2ff; --dm-soft: #23264a; --ca: #4fc6be; --ca-soft: #143331; --os: #f0aa47; --os-soft: #3a2a12;
+  --dm: #9aa2ff; --dm-soft: #23264a; --la: #4fc6be; --la-soft: #143331; --os: #f0aa47; --os-soft: #3a2a12;
   --ok: #6fcf7d; --ok-soft: #173320; --warn: #f0aa47;
   color-scheme: dark;
 }
@@ -84,7 +84,8 @@ section.view { display: grid; gap: 28px; }
 /* subject chips */
 .subj { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .subj[data-s="dm"] { color: var(--dm); background: var(--dm-soft); }
-.subj[data-s="ca"] { color: var(--ca); background: var(--ca-soft); }
+.subj[data-s="la"] { color: var(--la); background: var(--la-soft); }
+.subj[data-s="ca"] { color: var(--muted); background: var(--line); }  /* 116 年不考的計結（舊行程才會出現） */
 .subj[data-s="osds"] { color: var(--os); background: var(--os-soft); }
 .weak-mark { font-size: 10px; border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; line-height: 1.4; }
 
@@ -141,6 +142,7 @@ section.view { display: grid; gap: 28px; }
 .btn { font: 500 13px/1 var(--font-body); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 .btn:hover { border-color: var(--muted); }
 .tb-msg { font-size: 13px; color: var(--warn); }
+.lane-left { margin: 0; font-size: 13px; line-height: 1.6; color: var(--warn); }
 
 .week { display: grid; gap: 0; }
 .week-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 0 2px 6px; flex-wrap: wrap; }
@@ -336,7 +338,7 @@ main.wrap { padding-bottom: 140px; }
 </div>
 
 <!-- 考試資料：每個考試一個檔案，新增考試就在這裡多加一行 -->
-<script src="data/nsysu-cse-116.js?v=a62a422b"></script>
+<script src="data/nsysu-cse-116.js?v=bff3882d"></script>
 
 <script>
 (function () {
@@ -368,7 +370,9 @@ main.wrap { padding-bottom: 140px; }
   var exam = EXAMS.filter(function (e) { return e.id === (params.get("exam") || load("cgep:exam", "")); })[0] || EXAMS[EXAMS.length - 1];
   if (!exam) { document.querySelector("main").innerHTML = "<p>找不到考試資料（data/*.js）。</p>"; return; }
   var K = "cgep:" + exam.id + ":";
-  var subjMap = {}; exam.subjects.forEach(function (s) { subjMap[s.key] = s; });
+  var subjMap = {}; exam.subjects.concat(exam.retired || []).forEach(function (s) { subjMap[s.key] = s; });
+  // 筆試的節次（116 年起兩節：OS＋資結、離散＋線代）；沒寫的考試就列科目
+  var paperNames = exam.sessions || exam.subjects.map(function (s) { return s.name; });
   var srcList = exam.sources || [];
 
   var state = {};
@@ -407,24 +411,38 @@ main.wrap { padding-bottom: 140px; }
     return out.join("＋");
   }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
-  // 幾天併成一天：每科的區塊合在一起。group（打底期）用「先做小考、錯了才讀」的讀法
+  // 同一科的幾個區塊併成一個。group（打底期併天）用「先做小考、錯了才讀」的讀法；n 是併了幾天
+  function mergeBlocks(sj, bs, opt, n) {
+    var b0 = bs[0], link = (bs.filter(function (b) { return b.link; })[0] || {}).link;
+    var reads = bs.map(function (b) { return b.read; }).filter(Boolean), pr = bs.map(function (b) { return b.practice; }).filter(Boolean);
+    if (!opt.group) return { subject: sj, time: b0.time, title: joinTitles(bs.map(function (b) { return b.title; })), read: reads.join("；"), practice: pr.join("；"), link: link };
+    if (n <= 2) return { subject: sj, time: b0.time, title: joinTitles(bs.map(function (b) { return b.title; })), read: "先做這 " + n + " 節的小考（限時），錯了才讀：" + reads.join("；"), practice: pr.join("；"), link: link };
+    var tp = uniq(bs.map(function (b) { return topicOf(b.title); }));
+    return { subject: sj, time: b0.time, title: (tp.length > 4 ? tp.slice(0, 4).join("、") + " 等 " + tp.length + " 個主題" : tp.join("、")) + "（速讀）", read: "只讀 ★★★ 主題：先做各小節的小考（限時），錯的才回去讀觀念課；★ 主題先跳過", practice: "每個小節的小考", link: link };
+  }
+  // 幾天併成一天：每科的區塊合在一起。線代的 lane 區塊（還沒決定是哪一節）先記下是哪幾天的，排線代時再填（fillLanes）
   function mergeTasks(list, opt) {
     var order = [], by = {}, parts = [], n = 0;
     list.forEach(function (t) {
       parts = parts.concat(partsOf(t));
-      t.blocks.forEach(function (b) { if (!by[b.subject]) { by[b.subject] = []; order.push(b.subject); } by[b.subject].push(b); });
+      t.blocks.forEach(function (b) {
+        if (b.lane || b.spill) b = Object.assign({}, b, { ids: b.ids || [t.id] });
+        if (!by[b.subject]) { by[b.subject] = []; order.push(b.subject); }
+        by[b.subject].push(b);
+      });
     });
     n = parts.length;
-    var blocks = order.map(function (sj) {
-      var bs = by[sj], b0 = bs[0], link = (bs.filter(function (b) { return b.link; })[0] || {}).link;
-      var reads = bs.map(function (b) { return b.read; }).filter(Boolean), pr = bs.map(function (b) { return b.practice; }).filter(Boolean);
-      if (!opt.group) return { subject: sj, time: b0.time, title: joinTitles(bs.map(function (b) { return b.title; })), read: reads.join("；"), practice: pr.join("；"), link: link };
-      if (n <= 2) return { subject: sj, time: b0.time, title: joinTitles(bs.map(function (b) { return b.title; })), read: "先做這 " + n + " 節的小考（限時），錯了才讀：" + reads.join("；"), practice: pr.join("；"), link: link };
-      var tp = uniq(bs.map(function (b) { return topicOf(b.title); }));
-      return { subject: sj, time: b0.time, title: (tp.length > 4 ? tp.slice(0, 4).join("、") + " 等 " + tp.length + " 個主題" : tp.join("、")) + "（速讀）", read: "只讀 ★★★ 主題：先做各小節的小考（限時），錯的才回去讀觀念課；★ 主題先跳過", practice: "每個小節的小考", link: link };
+    var blocks = [];
+    order.forEach(function (sj) {
+      var bs = by[sj], lane = bs.filter(function (b) { return b.lane; }), rest = bs.filter(function (b) { return !b.lane; });
+      if (lane.length) blocks.push({ subject: sj, time: lane[0].time, lane: lane[0].lane, group: !!opt.group, title: "{" + lane[0].lane + "}", ids: [].concat.apply([], lane.map(function (b) { return b.ids; })) });
+      if (!rest.length) return;
+      var mb = mergeBlocks(sj, rest, opt, n), sp = rest.filter(function (b) { return b.spill; });
+      if (sp.length) { mb.spill = sp[0].spill; mb.ids = [].concat.apply([], sp.map(function (b) { return b.ids; })); }
+      blocks.push(mb);
     });
     return {
-      id: "m-" + parts.join("-"), parts: parts, phase: list[0].phase,
+      id: "m-" + parts.join("-"), parts: parts, phase: list[0].phase, auto: !opt.title,
       title: opt.title || blocks.map(function (b) { return b.title; }).join("｜"),
       tag: opt.tag || "併 " + n + " 天", blocks: blocks, review: list[0].review,
       note: opt.group ? (n <= 2 ? "兩天的內容併成一天：先做小考，寫錯的小節才回去讀。" : n + " 天的內容併成一天：只讀 ★★★ 主題，其他的考古題期遇到再回頭看。") : ""
@@ -463,6 +481,86 @@ main.wrap { padding-bottom: 140px; }
     while (tasks.length < N) { extra++; tasks.splice(Math.max(0, tasks.length - 3), 0, bufferDay(extra)); }
     return { tasks: tasks, applied: applied, extra: extra, overflow: Math.max(0, tasks.length - N) };
   }
+
+  /* ---------- 線代的排法 ---------- */
+  // 116 年簡章把計結換成線代（2026/12）。之前用舊行程打的勾存的是 1（取消後存 0），那天下午讀的是計結：
+  // 那天照舊顯示當時的內容（legacy），也不排線代。之後打的勾存 2。
+  function isOld(id) { var v = state.done[id]; return (v === 1 || v === 0) && !!(baseById[id] && baseById[id].legacy); }
+  // 打底期下午的線代（lane）照順序一天一節，從第一個不是舊行程的讀書天開始排；
+  // 排到考古題期還沒讀完，考古題期下午的線代題（spill）先讓給還沒讀的單元，原本的題目寫進那天的說明
+  function fillLanes(tasks) {
+    var cfg = exam.lanes || {}, pos = {};
+    Object.keys(cfg).forEach(function (k) { pos[k] = 0; });
+    function take(k, n) { var it = cfg[k].items.slice(pos[k], pos[k] + n); pos[k] += it.length; return it; }
+    function item(b, it) { return { subject: b.subject, time: b.time, title: it.title, read: it.read, practice: it.practice, link: it.link }; }
+    function plain(b) { var c = Object.assign({}, b); delete c.lane; delete c.spill; delete c.ids; delete c.group; return c; }
+    function joinB(bs, sj, group) { return bs.length === 1 ? bs[0] : mergeBlocks(sj, bs, { group: group }, bs.length); }
+    var out = tasks.map(function (t) {
+      var parts = partsOf(t), allOld = parts.every(isOld);
+      var touch = allOld || t.blocks.some(function (b) { return b.lane || b.spill; }) || (t.review || []).some(function (r) { return r.lane; });
+      if (!touch) return t;
+      var nt = Object.assign({}, t), blocks = [], start = {}, notes = [];
+      t.blocks.forEach(function (b) {
+        var k = b.lane || b.spill, ids = b.ids || [t.id];
+        if (allOld) {
+          // 整天都是舊行程：這一格換回當時的內容（舊行程沒有這一格就拿掉佔位）
+          var lb = parts.map(function (x) { return (baseById[x].legacy.blocks || {})[b.subject]; }).filter(Boolean);
+          if (lb.length) blocks.push(joinB(lb, lb[0].subject, !!b.group));
+          else if (!b.lane) blocks.push(plain(b));
+          return;
+        }
+        if (b.lane) {
+          var olds = [], news = [];
+          ids.forEach(function (x) {
+            if (isOld(x)) { var o = (baseById[x].legacy.blocks || {})[b.subject]; if (o) olds.push(o); return; }
+            var got = take(k, 1);
+            if (got.length) { if (start[k] == null) start[k] = pos[k] - 1; news.push(item(b, got[0])); }
+          });
+          if (olds.length) blocks.push(joinB(olds, olds[0].subject, !!b.group));
+          if (news.length) blocks.push(joinB(news, b.subject, !!b.group));
+          else if (!olds.length) blocks.push(item(b, cfg[k].fallback));
+          return;
+        }
+        if (b.spill && pos[k] < cfg[k].items.length) {
+          var got2 = take(k, ids.filter(function (x) { return !isOld(x); }).length || 1);
+          if (start[k] == null) start[k] = pos[k] - got2.length;
+          blocks.push(joinB(got2.map(function (it) { return item(b, it); }), b.subject, false));
+          notes.push(cfg[k].spill.replace("{title}", b.title));
+          return;
+        }
+        blocks.push(plain(b));
+      });
+      nt.blocks = blocks;
+      // 標題：舊行程用當時的標題；「{la}」換成排到的那一節；自動產生的標題重新組
+      if (allOld && parts.length === 1) nt.title = baseById[t.id].legacy.title || t.title;
+      else if (t.auto) nt.title = blocks.map(function (b) { return b.title; }).join("｜");
+      else nt.title = t.title.replace(/\{(\w+)\}/g, function (m0, k) {
+        var b = blocks.filter(function (x) { return x.subject === k; })[0] || blocks.filter(function (x) { return x.subject === "ca"; })[0];
+        return b ? b.title : "";
+      });
+      // 間隔複習：佔位換成約 3 天前（或昨天）排到的那一節；考古題期改讀單元的天也加一條
+      var rv = [];
+      (t.review || []).forEach(function (r) { if (!r.lane) rv.push(r); else if (!allOld) rv.push.apply(rv, laneReview(r.lane)); });
+      Object.keys(start).forEach(function (k) {
+        if (!(t.review || []).some(function (r) { return r.lane === k; })) rv = laneReview(k).concat(rv);
+      });
+      function laneReview(k) {
+        var i = start[k];
+        if (i == null || i < 1) return [];
+        var j = i >= 2 ? i - 2 : i - 1, it = cfg[k].items[j];
+        return [{ subject: k, text: cfg[k].review.replace("{title}", it.title).replace("{when}", i >= 2 ? "約 3 天前" : "昨天"), link: it.link }];
+      }
+      nt.review = rv;
+      if (notes.length) nt.note = (t.note || "") + notes.join("");  // 每句都以「。」結尾，中文不用空格
+      return nt;
+    });
+    var left = [];
+    Object.keys(cfg).forEach(function (k) {
+      var n = cfg[k].items.length - pos[k];
+      if (n > 0) left.push(cfg[k].left.replace("{n}", n).replace("{title}", cfg[k].items[pos[k]].title));
+    });
+    return { tasks: out, left: left };
+  }
   function build() {
     var start = parse(state.start), examD = parse(exam.examDate);
     var R = Math.max(0, diff(start, examD)), track = trackFor(R);
@@ -476,17 +574,22 @@ main.wrap { padding-bottom: 140px; }
       else slots.push({ date: new Date(d), open: true });
     }
     var open = slots.filter(function (s) { return s.open; });
-    var fit = fitTasks(open.length);
+    var fit = fitTasks(open.length), lanes = fillLanes(fit.tasks);
+    fit.tasks = lanes.tasks;
     open.forEach(function (s, j) { s.task = fit.tasks[j]; delete s.open; });
     slots = slots.filter(function (s) { return !s.open || s.task; });
     slots.push({ date: examD, exam: true });
     var byId = {}; slots.forEach(function (s) { if (s.task) byId[s.task.id] = s.task; });
-    return { slots: slots, R: R, track: track, rest: rest, applied: fit.applied, extra: fit.extra, overflow: fit.overflow, tasks: fit.tasks, byId: byId };
+    return { slots: slots, R: R, track: track, rest: rest, applied: fit.applied, extra: fit.extra, overflow: fit.overflow, tasks: fit.tasks, byId: byId, laneLeft: lanes.left };
   }
   // 併起來的天：自己打勾，或原本的每一天都打過勾，都算完成（換開始日期、計畫重排後紀錄不會不見）
   function isDone(t) { return !!state.done[t.id] || !!(t.parts && t.parts.every(function (x) { return state.done[x]; })); }
+  // 打勾存 2；舊行程的勾（1）取消時存 0，再打勾回到 1，那天一直算舊行程，線代的排法不會跟著變
   function setDone(t, on) {
-    [t.id].concat(t.parts || []).forEach(function (x) { if (on) state.done[x] = 1; else delete state.done[x]; });
+    [t.id].concat(t.parts || []).forEach(function (x) {
+      var old = state.done[x] === 1 || state.done[x] === 0;
+      if (on) state.done[x] = old ? 1 : 2; else if (old) state.done[x] = 0; else delete state.done[x];
+    });
     save(K + "done", state.done);
   }
 
@@ -498,7 +601,7 @@ main.wrap { padding-bottom: 140px; }
   var T = todayDate(), examD = parse(exam.examDate);
   document.getElementById("dday").textContent = Math.max(0, diff(T, examD));
   document.getElementById("exam-title").textContent = exam.label;
-  document.getElementById("exam-sub").textContent = "筆試 " + exam.examDate.replace(/-/g, "/") + "（" + WD[examD.getDay()] + "）・" + exam.subjects.map(function (s) { return s.name; }).join("、");
+  document.getElementById("exam-sub").textContent = "筆試 " + exam.examDate.replace(/-/g, "/") + "（" + WD[examD.getDay()] + "）・" + paperNames.join("、");
   document.title = exam.label.split("・")[0] + "備考計畫";
   if (EXAMS.length > 1) {
     var sel = document.getElementById("exam-select");
@@ -675,7 +778,8 @@ main.wrap { padding-bottom: 140px; }
     html += '<div class="toolbar"><span class="lbl">休息日</span><div class="wd-pick" role="group" aria-label="選擇每週休息日">' +
       WD.map(function (w, i) { return '<button type="button" data-wd="' + i + '" aria-pressed="' + (plan.rest.indexOf(i) >= 0) + '" aria-label="星期' + w + '">' + w + "</button>"; }).join("") +
       '</div><button type="button" class="btn" id="jump-today">跳到今天</button>' +
-      '<span class="tb-msg">' + (plan.overflow ? "天數不夠，有 " + plan.overflow + " 天行程排不進去，建議減少休息日。" : plan.extra ? "多出 " + plan.extra + " 天彈性日。" : "") + "</span></div>";
+      '<span class="tb-msg">' + (plan.overflow ? "天數不夠，有 " + plan.overflow + " 天行程排不進去，建議減少休息日。" : plan.extra ? "多出 " + plan.extra + " 天彈性日。" : "") + "</span></div>" +
+      (plan.laneLeft && plan.laneLeft.length ? '<p class="lane-left">' + plan.laneLeft.map(esc).join("<br>") + "</p>" : "");
 
     // group by week (Mon-start)
     var weeks = [], cur = null;
@@ -694,7 +798,7 @@ main.wrap { padding-bottom: 140px; }
         var dt = '<div class="dt">' + md(s.date) + "<small>星期" + WD[s.date.getDay()] + "</small></div>";
         var isToday = k === iso(T) ? " is-today" : "";
         if (s.exam) {
-          html += '<div class="day exam" id="day-' + k + '"><span></span>' + dt + '<div class="main"><div class="t">筆試日</div><div>' + esc(exam.subjects.map(function (x) { return x.name; }).join("・")) + "</div></div></div>";
+          html += '<div class="day exam" id="day-' + k + '"><span></span>' + dt + '<div class="main"><div class="t">筆試日</div><div>' + esc(paperNames.join("・")) + "</div></div></div>";
         } else if (s.rest) {
           html += '<div class="day rest' + isToday + '" id="day-' + k + '"><span></span>' + dt + '<div class="main">休息' + (msTags ? " " + msTags : "") + "</div></div>";
         } else {

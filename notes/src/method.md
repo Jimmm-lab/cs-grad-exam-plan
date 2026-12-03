@@ -1,21 +1,28 @@
-# 學習方法：怎麼用這四份教材
+# 學習方法：怎麼用這些教材
 
-這頁講三件事：中山這三科到底怎麼考、有研究支持的讀書方法、每天照什麼流程讀。四份教材（離散數學、計算機結構、作業系統、資料結構）都是從 **111–115 學年度中山資工碩甲組考古題**逐題拆出來的，每個觀念旁邊都標了它出現在哪一年第幾題。100–110 年以前常考、近年沒考的題型（磁碟排程、運算式、datapath、圖論、群論、紅黑樹與 B-tree、MIPS 組合語言、偏序與布林代數等）也補進去了；108、109 年留作模考，教材不用。
+這頁講三件事：中山的兩節筆試到底怎麼考、有研究支持的讀書方法、每天照什麼流程讀。
+
+116 學年度起，甲組筆試改成兩節：第一節「**作業系統與資料結構**」、第二節「**離散數學與線性代數**」，**計算機結構不考了**。四份必讀教材裡，離散數學、作業系統、資料結構是從 **111–115 學年度中山資工碩甲組考古題**逐題拆出來的，每個觀念旁邊都標了它出現在哪一年第幾題；100–110 年以前常考、近年沒考的題型（磁碟排程、運算式、圖論、群論、紅黑樹與 B-tree、偏序與布林代數等）也補進去了。線性代數甲組沒考過，教材改用中山乙組「工程數學」的線代題和中正資工「數學」的線代部分。計算機結構的教材留著當選讀。108、109 年留作模考，教材不用。
 
 ## 先看結論：中山怎麼考 {#exam}
 
+116 年的簡章寫明：總成績是兩節相加，同分時先比「作業系統與資料結構」；兩節都**不能用計算機**。
+
 | 科目 | 題型 | 出題來源（從考古題看出來的） | 你該怎麼準備 |
 |---|---|---|---|
-| 離散數學 | 8–10 題計算／證明，每題 10%；115 年改成 10 題簡答（70 分）＋ 3 題計算（30 分） | 很像 Grimaldi《Discrete and Combinatorial Mathematics》的習題風格：計數、生成函數、遞迴、數論 | 每年都考的是**計數、生成函數、遞迴關係**，這三塊先拿穩就有一半以上分數 |
-| 計算機結構 | 5–7 大題，計算為主、夾觀念解釋 | 113 年幾乎全是 Patterson & Hennessy《Computer Organization and Design》課本習題；112、114 年是 Onur Mutlu（ETH／CMU）計算機結構課的考題風格；115 年改成「概念＋簡單計算」 | **效能（CPI／Amdahl／AMAT）、cache、虛擬記憶體、pipeline 與分支**每年都有；再加 Mutlu 的 DRAM refresh、多執行緒 |
-| 作業系統與資料結構 | OS：名詞填空 20%（113–115 每年都有）＋觀念解釋；資結：C 程式輸出、排序、樹、雜湊、圖 | OS 名詞幾乎都是恐龍書（Silberschatz《Operating System Concepts》）原文；111 年 OS 計算題是 Tanenbaum《Modern Operating Systems》的習題 | OS 背恐龍書名詞＋幾個計算模板；資結練「手動追蹤」：C 程式、排序過程、樹的插入刪除 |
+| 作業系統與資料結構（第一節） | OS：名詞填空 20%（113–115 每年都有）＋觀念解釋；資結：C 程式輸出、排序、樹、雜湊、圖 | OS 名詞幾乎都是恐龍書（Silberschatz《Operating System Concepts》）原文；111 年 OS 計算題是 Tanenbaum《Modern Operating Systems》的習題 | OS 背恐龍書名詞＋幾個計算模板；資結練「手動追蹤」：C 程式、排序過程、樹的插入刪除 |
+| 離散數學（第二節） | 8–10 題計算／證明，每題 10%；115 年改成 10 題簡答（70 分）＋ 3 題計算（30 分） | 很像 Grimaldi《Discrete and Combinatorial Mathematics》的習題風格：計數、生成函數、遞迴、數論 | 每年都考的是**計數、生成函數、遞迴關係**，這三塊先拿穩就有一半以上分數 |
+| 線性代數（第二節，新科目） | 甲組沒考過。中山乙組工數每年 2–3 題線代，幾乎都是計算；中正資工數學前 50 分是線代，計算加是非題、選擇題 | 兩校都大量用 Anton《Elementary Linear Algebra》的例題（中山乙組 103 Q4 和中正 111 Q4 是同一個矩陣） | 先練計算模板：**解方程組、反矩陣與行列式、特徵值與對角化**；再補向量空間、基底、rank 的觀念和是非題 |
+
+第二節是兩科合成一張考卷，各佔幾分還沒公布。行程表先假設各半：離散和線代各約 50 分、50 分鐘，所以離散每題能用的時間大約是以前的一半，模考時要照這個時間練。
 
 !!! key "這代表什麼"
-    你的兩個弱科（離散、計結）其實是**題型最固定**的兩科：離散每年都在考同一批計數技巧，計結每年都在算 CPI、AMAT、cache 位元數、pipeline stall。把這些模板練熟，弱科也能穩定拿分。
+    - 第二節兩科都是弱科：離散你本來就弱，線代是新科目、要從頭學。但兩科都是**題型最固定**的科目：離散每年都在考同一批計數技巧；中山乙組的線代 16 年裡有 13 年考特徵值或對角化，其餘多半是解方程組、反矩陣、行列式。把這些模板練熟，弱科也能穩定拿分。
+    - 第一節「作業系統與資料結構」一節就佔總分一半，同分時還先比這一節，所以晚上的 OS／資結一天都不要停。
 
 !!! trap "兩個要注意的地方"
-    - **不能用計算機**，三科都是。$2^{10}=1024$、$3^5=243$ 這種要熟，答案可以留成 $\frac{3^{26}+3}{4}$ 這種形式。
-    - 離散題目寫明「沒有 detailed steps 不給分」，計結和 OS 寫明「不清楚的地方請先寫出你的假設」。**過程和假設本身就是分數。**
+    - **不能用計算機**，兩節都是。$2^{10}=1024$、$3^5=243$ 這種要熟，答案可以留成 $\frac{3^{26}+3}{4}$ 這種形式；線代的 3×3 行列式、反矩陣也都是手算，算完一定要代回去驗算。
+    - 離散題目寫明「沒有 detailed steps 不給分」，OS 寫明「不清楚的地方請先寫出你的假設」；線代的計算題也一樣，**每一步列運算都寫出來**。**過程和假設本身就是分數。**
 
 ## 五個有研究支持的方法 {#methods}
 
@@ -55,7 +62,7 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 
 **怎麼用**：
 
-- 教材的每個「例題」框都是完整詳解。弱科（離散、計結）第一次讀時，**先看懂例題的每一步**，再做小考。
+- 教材的每個「例題」框都是完整詳解。弱科（離散、線代）第一次讀時，**先看懂例題的每一步**，再做小考。
 - 第二次遇到同類題：遮住詳解，只看第一行提示自己做。
 - 第三次：完全獨立做，限時。
 
@@ -75,7 +82,7 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 
 ## 每天的讀書流程 {#daily}
 
-行程表每天分三個區塊（上午離散、下午計結、晚上 OS／資結）。每個區塊都照這個流程：
+行程表每天分三個區塊（上午離散、下午線代、晚上 OS／資結）。每個區塊都照這個流程：
 
 | 時間 | 做什麼 | 對應方法 |
 |---|---|---|
@@ -102,6 +109,8 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 
 改開始日期或休息日時，行程會重新排，已經打勾的進度不會不見（併起來的天，原本的每一天都打過勾就算完成）。
 
+**116 年簡章公告以前就開始讀的人**：以前打過勾的天照舊顯示當時讀的計結，進度不會不見。線代從下一個還沒打勾的讀書天開始，24 節照順序一天一節；打底期排不完的節數，會先佔用考古題期下午的線代練習（那天會註明原本的練習「有空再做」）。連考古題期都排不完的話，「每日行程」最上面會寫還剩幾節，用休息日或晚上補，先讀觀念課和例題。
+
 ## 進度落後怎麼補 {#catchup}
 
 首頁「今日」會列出今天以前還沒打勾的讀書天，並且自動排好補的時段。背後的規則是這樣：
@@ -123,7 +132,7 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 
 | 優先 | 補什麼 | 原因 |
 |---|---|---|
-| 1 | 弱科（離散、計結）的 ★★★ 主題 | 每年都考、配分高，弱科進步的空間也最大 |
+| 1 | 弱科的必考主題：離散的 ★★★、線代的單元 1、2、5（解方程組、反矩陣與行列式、特徵值與對角化） | 每年都考、配分高，弱科進步的空間也最大 |
 | 2 | OS／資結的 ★★★ 主題 | 每年都考 |
 | 3 | ★★ 主題的小考 | 先求會做，詳解之後在考古題期再補 |
 | 4 | ★ 主題、補充讀物、他校題 | 可以先跳過，考古題期遇到再回頭看 |
@@ -274,12 +283,12 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 
 ### 手動模擬的題目有動畫
 
-資料結構、計結、OS 很多題目要你「一步一步模擬」。教材裡標著 **動畫** 的方塊，每一步都會說明在做什麼，可以按「下一步」慢慢看，也可以拉下面的滑桿跳到某一步。**數字都可以改**，把考古題或他校題目的數字填進去，就能檢查自己手算的每一步。
+資料結構、OS（還有選讀的計結）很多題目要你「一步一步模擬」。教材裡標著 **動畫** 的方塊，每一步都會說明在做什麼，可以按「下一步」慢慢看，也可以拉下面的滑桿跳到某一步。**數字都可以改**，把考古題或他校題目的數字填進去，就能檢查自己手算的每一步。
 
 | 科目 | 有動畫的主題 |
 |---|---|
 | 資料結構 | insertion sort、heap（建 heap、heap sort）、radix sort、樹的走訪、由走訪重建樹、BST 插入刪除、AVL 旋轉、雜湊探測、Prim／Kruskal／Dijkstra、stack 輸出順序、遞迴呼叫樹 |
-| 計算機結構 | cache 位址切割與 hit／miss（direct-mapped、set-associative、LRU／FIFO） |
+| 計算機結構（選讀） | cache 位址切割與 hit／miss（direct-mapped、set-associative、LRU／FIFO） |
 | 作業系統 | CPU 排程 Gantt chart（FCFS、SJF、SRTF、Priority、RR）、page 置換（FIFO、LRU、OPT） |
 
 **用法建議**：**先自己在紙上（或手寫板上）算完，再用動畫對答案**，看到哪一步開始不一樣，就知道自己錯在哪個觀念。直接看動畫會覺得「好像懂了」，但考試時還是畫不出來。
@@ -289,7 +298,7 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 **建議用手寫**（活頁紙或活頁本，按科目、單元分隔），理由：
 
 - **考試是手寫**，而且不能用計算機。錯題本上重做的過程，就是在練考試時的寫法和速度。
-- 這三科的錯題大多是**算式、表格、樹、Gantt chart、pipeline 時序圖**，手寫比在 Notion 打字快很多，打數學式和畫圖會花掉不少時間。
+- 這幾科的錯題大多是**算式、矩陣、表格、樹、Gantt chart**，手寫比在 Notion 打字快很多，打數學式和畫圖會花掉不少時間。
 - 重做錯題本來就要**拿紙筆重算**，題目和重算寫在同一頁最方便。
 - 只剩不到 3 個月，花時間設定 Notion 的資料庫、排版，很容易變成另一種拖延。
 
@@ -313,7 +322,8 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 | 科目 | 主教材（擇一） | 免費輔助 |
 |---|---|---|
 | 離散數學 | Grimaldi《Discrete and Combinatorial Mathematics》（中山題目風格最接近） | [MIT 6.042J Mathematics for Computer Science（免費課本與影片）](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) |
-| 計算機結構 | Patterson & Hennessy《Computer Organization and Design》（RISC-V 版） | [Onur Mutlu 的計算機結構考古題與詳解（ETH）](https://safari.ethz.ch/architecture/fall2022/doku.php?id=exams)、[Digital Design & Computer Architecture 考古題](https://safari.ethz.ch/digitaltechnik/spring2020/doku.php?id=exams)、[MIT 6.823 多執行緒習題](https://csg.csail.mit.edu/6.823S21/StudyMaterials/quiz4/pset10.pdf)、[清大 OCW 黃婷婷計算機結構](https://ocw.nthu.edu.tw/courses/13) |
+| 線性代數 | Anton《Elementary Linear Algebra》（中山乙組和中正都大量用它的例題） | [PrepareCSEMaster 線性代數筆記（中文）](https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter01/)、中正資工「數學」108–115 年考古題（[中正資工系考古題頁](https://cs.ccu.edu.tw/p/404-1094-6488.php?Lang=zh-tw)） |
+| 計算機結構（選讀） | Patterson & Hennessy《Computer Organization and Design》（RISC-V 版） | [Onur Mutlu 的計算機結構考古題與詳解（ETH）](https://safari.ethz.ch/architecture/fall2022/doku.php?id=exams)、[Digital Design & Computer Architecture 考古題](https://safari.ethz.ch/digitaltechnik/spring2020/doku.php?id=exams)、[MIT 6.823 多執行緒習題](https://csg.csail.mit.edu/6.823S21/StudyMaterials/quiz4/pset10.pdf)、[清大 OCW 黃婷婷計算機結構](https://ocw.nthu.edu.tw/courses/13) |
 | 作業系統 | Silberschatz《Operating System Concepts》（恐龍書） | 恐龍書每章最後的名詞列表和 Practice Exercises |
 | 資料結構 | Horowitz《Fundamentals of Data Structures in C》 | 自己用 C 編譯考古題的程式驗證答案 |
 
@@ -323,12 +333,20 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 |---|---|---|
 | 離散數學 | 計數、生成函數、遞迴第一次學、需要有人從頭講 | [清大 OCW 趙啟超：離散數學](https://ocw.nthu.edu.tw/courses/288) |
 | 離散數學 | 生成函數、遞迴的中文文章 | 數學傳播：[〈一般生成函數之應用〉](https://web.math.sinica.edu.tw/media/pdf/d323/32302.pdf)、[〈遞迴關係〉](https://www.math.sinica.edu.tw/mathmedia/journals/4174) |
-| 計算機結構 | 中文從頭講 | [清大 OCW 黃婷婷：計算機結構](https://ocw.nthu.edu.tw/courses/13) |
-| 計算機結構 | 112、114 年那種 Mutlu 風格的題目（英文） | [Onur Mutlu DDCA 2020 講課影片](https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_FRrloMa2fUYWPGiZUBQo2) |
+| 線性代數 | 第一次學，想先「看到」矩陣在做什麼（每集十幾分鐘） | [3Blue1Brown：線性代數的本質](https://3blue1brown.com/topics/linear-algebra)（[B 站中文字幕版](https://www.bilibili.com/video/av6731067/)） |
+| 線性代數 | 中文從頭講、照課本順序 | [清大 OCW 趙啟超：線性代數](https://ocw.nthu.edu.tw/courses/89) |
+| 計算機結構（選讀） | 中文從頭講 | [清大 OCW 黃婷婷：計算機結構](https://ocw.nthu.edu.tw/courses/13) |
+| 計算機結構（選讀） | 112、114 年那種 Mutlu 風格的題目（英文） | [Onur Mutlu DDCA 2020 講課影片](https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_FRrloMa2fUYWPGiZUBQo2) |
 | 作業系統 | 中文、照恐龍書的順序講 | [清大周志遠：作業系統（YouTube 播放清單）](https://www.youtube.com/playlist?list=PLS0SUwlYe8cxj8FCPRoPHAehIiN9Vo6VZ)、[講義下載頁](https://ocw.nthu.edu.tw/ocw/index.php?page=course_news_content&cid=141&id=999) |
-| 全部 | 資工所考生整理的中文筆記（離散、計組、部分 OS） | [PrepareCSEMaster](https://saberliou.github.io/PrepareCSEMaster/) |
+| 全部 | 資工所考生整理的中文筆記（離散、線代、計組、部分 OS） | [PrepareCSEMaster](https://saberliou.github.io/PrepareCSEMaster/) |
 
 **看影片的方法**：用 1.25–1.5 倍速，只看你卡住的那一段；看完一定要做教材那個單元的小考，不要只看不做。
 
-!!! key "計結特別建議"
-    中山 112、114 年的計結題目和 Onur Mutlu 課程考題非常像：DRAM refresh、多執行緒切換、dual-path execution、VLIW 對比 superscalar 對比 array processor。上面兩個 ETH 考古題頁面都附詳解，衝刺期可以當額外模考。
+!!! key "線代特別建議"
+    線代沒有甲組考古題可以猜，最可靠的練習照這個順序：
+
+    1. 中山乙組工數 100–115 年的線代題：教材每題都有詳解，是中山老師自己出的，最接近新考卷的難度。
+    2. 中正資工「數學」108–115 年的前 50 分：格式跟新考卷一樣，衝刺期當模考。
+    3. Anton 課本的例題：兩校都直接拿課本例題改數字。
+
+    計結的 Mutlu 考古題不用再做了；計結教材留著當選讀，讀 OS 的分頁、TLB、cache 卡住時可以回去翻。

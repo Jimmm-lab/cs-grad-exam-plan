@@ -20,9 +20,10 @@ OUT = ROOT / "notes"
 PAGES = [
     ("method", "學習方法"),
     ("discrete", "離散數學"),
-    ("arch", "計算機結構"),
+    ("la", "線性代數"),
     ("os", "作業系統"),
     ("ds", "資料結構"),
+    ("arch", "計結（選讀）"),  # 116 年起甲組不考，教材留著
 ]
 
 TEMPLATE = (ROOT / "tools" / "notes_template.html").read_text(encoding="utf-8")
@@ -41,7 +42,7 @@ def bust(text, base):
 
 
 # 一次只顯示一個單元的頁面（學習方法頁不用切）
-SPLIT = {"discrete", "arch", "os", "ds"}
+SPLIT = {"discrete", "la", "arch", "os", "ds"}
 
 # 內文裡的 ✓ ✗ ★ 換成自己畫的 SVG 圖示（手機上 emoji 字型長得不一樣）
 _SVG = ('<svg class="ico {cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '

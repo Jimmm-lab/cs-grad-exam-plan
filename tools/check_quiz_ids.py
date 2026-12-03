@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NOTES = ROOT / "notes"
 SNAP = ROOT / "tools" / "quiz_ids.json"
-PAGES = ["discrete", "arch", "os", "ds", "method"]
+PAGES = ["discrete", "la", "arch", "os", "ds", "method"]
 
 
 def closest(tag, test):

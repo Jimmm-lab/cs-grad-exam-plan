@@ -20,9 +20,9 @@ window.EXAMS.push({
    "weak": true
   },
   {
-   "key": "ca",
-   "name": "計算機結構",
-   "short": "計結",
+   "key": "la",
+   "name": "線性代數",
+   "short": "線代",
    "weak": true
   },
   {
@@ -32,7 +32,18 @@ window.EXAMS.push({
    "weak": false
   }
  ],
- "weights": "三科成績直接相加、各科等權。同分時依序比較「作業系統與資料結構」、「離散數學」。",
+ "retired": [
+  {
+   "key": "ca",
+   "name": "計算機結構（116 年不考）",
+   "short": "計結"
+  }
+ ],
+ "sessions": [
+  "作業系統與資料結構",
+  "離散數學與線性代數"
+ ],
+ "weights": "筆試兩節：第一節「作業系統與資料結構」、第二節「離散數學與線性代數」（同一張考卷），總成績是兩節相加；同分時比「作業系統與資料結構」。兩節都不能用計算機。",
  "phases": [
   {
    "id": "diagnose",
@@ -42,17 +53,17 @@ window.EXAMS.push({
   {
    "id": "foundation",
    "name": "打底",
-   "desc": "照教材單元讀：上午離散、下午計結、晚上 OS／資結；每 5 天一次週考"
+   "desc": "照教材單元讀：上午離散、下午線代、晚上 OS／資結；每 5 天一次週考"
   },
   {
    "id": "papers",
    "name": "考古題",
-   "desc": "中山 100–107 逐年做，111–114 整份限時重做"
+   "desc": "中山 100–107 逐年做（線代用乙組工數的線代題＋中正數學），111–114 整份限時重做"
   },
   {
    "id": "sprint",
    "name": "衝刺",
-   "desc": "109、108、115 全真模考，二刷錯題，背公式"
+   "desc": "109、108、115 全真模考（照新的兩節考），二刷錯題，背公式"
   },
   {
    "id": "final",
@@ -63,27 +74,31 @@ window.EXAMS.push({
  "milestones": [
   {
    "date": "2026-11-11",
-   "label": "116 碩士班考試入學簡章預定公告：確認考科與考試時程"
+   "label": "116 碩士班考試入學簡章公告：甲組第二節改考離散數學與線性代數，計結不考"
   },
   {
    "date": "2026-12-01",
-   "label": "報名開始（預定 12/1–12/16），建議前幾天就報完"
+   "label": "報名開始（12/1 中午 12:00 到 12/16 下午 5:00）"
   },
   {
    "date": "2026-12-16",
-   "label": "報名截止（預定）"
+   "label": "報名截止（下午 5:00）"
   },
   {
-   "date": "2027-01-20",
-   "label": "約這段時間公告試場與准考證下載（以簡章為準）"
+   "date": "2026-12-28",
+   "label": "應考證開放列印（預定，下午 5:00 起，不另寄發）"
+  },
+  {
+   "date": "2027-01-31",
+   "label": "試場資訊最晚這天開放查詢（考前 3 天）"
   },
   {
    "date": "2027-02-03",
-   "label": "筆試（預定）"
+   "label": "筆試"
   },
   {
    "date": "2027-03-05",
-   "label": "放榜（預定，以簡章為準）"
+   "label": "放榜（中午 12:00，預定）"
   }
  ],
  "days": [
@@ -99,11 +114,12 @@ window.EXAMS.push({
      "practice": "寫不出來的題目也要寫下想法，標記 ?"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 110 年（計時）",
-     "read": "不看書，照正式考試時間作答",
-     "practice": "標記完全不會 / 會但算錯 / 會"
+     "title": "線代：中山乙組 110 年工數的線代題（計時）",
+     "read": "還沒學過也先寫：不看書、40 分鐘，卡住就寫下卡在哪一步",
+     "practice": "標記完全不會 / 會但算錯 / 會",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -113,8 +129,19 @@ window.EXAMS.push({
      "practice": "標記完全不會 / 會但算錯 / 會"
     }
    ],
-   "note": "分數不重要，目的是知道題型、難度和自己差多少。11/11 左右簡章公告，記得確認考科有沒有改。",
+   "note": "分數不重要，目的是知道題型、難度和自己差多少。116 年起第二節考「離散數學與線性代數」；線代甲組沒考過，先用乙組工程數學的線代題摸底。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 110 年（計時）",
+      "read": "不看書，照正式考試時間作答",
+      "practice": "標記完全不會 / 會但算錯 / 會"
+     }
+    }
+   },
    "id": "d01"
   },
   {
@@ -124,16 +151,16 @@ window.EXAMS.push({
     {
      "subject": "dm",
      "time": "上午",
-     "title": "訂正 110 年三科＋建立錯題本",
+     "title": "訂正 110 年三份＋建立錯題本",
      "read": "每題寫錯誤原因（觀念／計算／沒讀到／看錯題）",
      "practice": "錯題本格式見「學習方法」頁",
      "link": "notes/method.html#errlog"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "讀「學習方法」與四份教材的第 0 節",
-     "read": "111–115 年的考題分布，加上 100–110 年還常考的題型，都已經整理好（108、109 留作模考，不列）",
+     "title": "讀「學習方法」與各教材的第 0 節",
+     "read": "111–115 年的考題分布，加上 100–110 年還常考的題型，都已經整理好（108、109 留作模考，不列）；線代看第 0 節的中山乙組、中正考題分布",
      "practice": "圈出出現 3 年以上的主題，當作讀書的優先順序",
      "link": "notes/method.html"
     },
@@ -147,11 +174,23 @@ window.EXAMS.push({
     }
    ],
    "tag": "規劃",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "讀「學習方法」與四份教材的第 0 節",
+      "read": "111–115 年的考題分布，加上 100–110 年還常考的題型，都已經整理好（108、109 留作模考，不列）",
+      "practice": "圈出出現 3 年以上的主題，當作讀書的優先順序",
+      "link": "notes/method.html"
+     }
+    }
+   },
    "id": "d02"
   },
   {
    "phase": "foundation",
-   "title": "計數：四個基本模型、球放箱子｜效能：CPU time 與加權 CPI｜C 程式：運算子優先順序與位元運算",
+   "title": "計數：四個基本模型、球放箱子｜{la}｜C 程式：運算子優先順序與位元運算",
    "blocks": [
     {
      "subject": "dm",
@@ -162,12 +201,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u1-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "效能：CPU time 與加權 CPI",
-     "read": "先讀觀念課 1.0，再讀教材 1.1",
-     "practice": "例題 115 Q1.2、Q2.1",
-     "link": "notes/arch.html#u1-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -180,16 +216,32 @@ window.EXAMS.push({
    ],
    "review": [
     {
+     "lane": "la"
+    },
+    {
      "subject": "osds",
      "text": "OS 名詞閃卡 10 分鐘",
      "link": "notes/os.html#u7"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "效能：CPU time 與加權 CPI",
+      "read": "先讀觀念課 1.0，再讀教材 1.1",
+      "practice": "例題 115 Q1.2、Q2.1",
+      "link": "notes/arch.html#u1-0"
+     }
+    },
+    "title": "計數：四個基本模型、球放箱子｜效能：CPU time 與加權 CPI｜C 程式：運算子優先順序與位元運算"
+   },
    "id": "d03"
   },
   {
    "phase": "foundation",
-   "title": "計數：插空法、不相鄰、格子路徑｜效能：Amdahl 定律｜行程、PCB、IPC、fork 程式追蹤",
+   "title": "計數：插空法、不相鄰、格子路徑｜{la}｜行程、PCB、IPC、fork 程式追蹤",
    "blocks": [
     {
      "subject": "dm",
@@ -200,12 +252,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u1-3"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "效能：Amdahl 定律",
-     "read": "教材 1.2：記得「不可能」也是答案",
-     "practice": "例題 115 Q2.2、111 P4.2、113 Q1",
-     "link": "notes/arch.html#u1-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -223,9 +272,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u1-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈效能：CPU time 與加權 CPI〉的小考（昨天學的）",
-     "link": "notes/arch.html#u1-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -238,11 +285,24 @@ window.EXAMS.push({
      "link": "notes/os.html#u7"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "效能：Amdahl 定律",
+      "read": "教材 1.2：記得「不可能」也是答案",
+      "practice": "例題 115 Q2.2、111 P4.2、113 Q1",
+      "link": "notes/arch.html#u1-2"
+     }
+    },
+    "title": "計數：插空法、不相鄰、格子路徑｜效能：Amdahl 定律｜行程、PCB、IPC、fork 程式追蹤"
+   },
    "id": "d04"
   },
   {
    "phase": "foundation",
-   "title": "計數：多項式係數、字串、二項式恆等式｜效能：時脈的限制、MIPS 值、功耗、平均數｜C 程式：指標與遞迴追蹤",
+   "title": "計數：多項式係數、字串、二項式恆等式｜{la}｜C 程式：指標與遞迴追蹤",
    "blocks": [
     {
      "subject": "dm",
@@ -253,12 +313,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u1-4"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "效能：時脈的限制、MIPS 值、功耗、平均數",
-     "read": "教材 1.3–1.4：比快慢只看執行時間",
-     "practice": "例題 115 Q1.1、Q1.3、100 Q3、102 Q1、101 Q2、105 Q5；做單元 1 小考",
-     "link": "notes/arch.html#u1-3"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -276,9 +333,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u1-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈效能：CPU time 與加權 CPI〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u1-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -294,11 +349,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "效能：時脈的限制、MIPS 值、功耗、平均數",
+      "read": "教材 1.3–1.4：比快慢只看執行時間",
+      "practice": "例題 115 Q1.1、Q1.3、100 Q3、102 Q1、101 Q2、105 Q5；做單元 1 小考",
+      "link": "notes/arch.html#u1-3"
+     }
+    },
+    "title": "計數：多項式係數、字串、二項式恆等式｜效能：時脈的限制、MIPS 值、功耗、平均數｜C 程式：指標與遞迴追蹤"
+   },
    "id": "d05"
   },
   {
    "phase": "foundation",
-   "title": "排容：公式與倍數問題｜Cache：位址切割｜CPU 排程計算",
+   "title": "排容：公式與倍數問題｜{la}｜CPU 排程計算",
    "blocks": [
     {
      "subject": "dm",
@@ -309,12 +377,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u2-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "Cache：位址切割",
-     "read": "先讀觀念課 2.0，再讀教材 2.1：offset、index、tag 三步驟",
-     "practice": "COD 第 5 章位址切割習題 6 題",
-     "link": "notes/arch.html#u2-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -332,9 +397,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u1-3"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈效能：Amdahl 定律〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u1-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -350,6 +413,19 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "Cache：位址切割",
+      "read": "先讀觀念課 2.0，再讀教材 2.1：offset、index、tag 三步驟",
+      "practice": "COD 第 5 章位址切割習題 6 題",
+      "link": "notes/arch.html#u2-0"
+     }
+    },
+    "title": "排容：公式與倍數問題｜Cache：位址切割｜CPU 排程計算"
+   },
    "id": "d06"
   },
   {
@@ -365,12 +441,12 @@ window.EXAMS.push({
      "link": "notes/method.html#quiz"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：本輪計算題蓋住答案重算",
-     "read": "寫一頁公式卡",
-     "practice": "再做一次這 4 天的單元小考",
-     "link": "notes/method.html#quiz"
+     "title": "線代：本輪例題蓋住答案重算",
+     "read": "寫一頁步驟卡：這輪學的每種題型各寫一個模板",
+     "practice": "再做一次這幾天的觀念小考和「換你試試」",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -388,11 +464,23 @@ window.EXAMS.push({
    ],
    "note": "複習日不學新東西，目標是把這輪的錯題清掉。這一天重做的是約 1 週前學的單元，正好是第二次間隔複習。",
    "tag": "週考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：本輪計算題蓋住答案重算",
+      "read": "寫一頁公式卡",
+      "practice": "再做一次這 4 天的單元小考",
+      "link": "notes/method.html#quiz"
+     }
+    }
+   },
    "id": "d07"
   },
   {
    "phase": "foundation",
-   "title": "排容：上限整數解、錯排｜Cache：總位元數｜C 程式：static 與迴圈",
+   "title": "排容：上限整數解、錯排｜{la}｜C 程式：static 與迴圈",
    "blocks": [
     {
      "subject": "dm",
@@ -403,12 +491,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u2-3"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "Cache：總位元數",
-     "read": "教材 2.2：別忘了 valid、dirty、LRU",
-     "practice": "例題 111 P3、113 Q5.2",
-     "link": "notes/arch.html#u2-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -426,9 +511,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u1-4"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈效能：時脈的限制、MIPS 值、功耗、平均數〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u1-3"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -444,11 +527,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "Cache：總位元數",
+      "read": "教材 2.2：別忘了 valid、dirty、LRU",
+      "practice": "例題 111 P3、113 Q5.2",
+      "link": "notes/arch.html#u2-2"
+     }
+    },
+    "title": "排容：上限整數解、錯排｜Cache：總位元數｜C 程式：static 與迴圈"
+   },
    "id": "d08"
   },
   {
    "phase": "foundation",
-   "title": "生成函數：OGF 建模與卷積｜Cache：hit／miss 追蹤｜同步",
+   "title": "生成函數：OGF 建模與卷積｜{la}｜同步",
    "blocks": [
     {
      "subject": "dm",
@@ -459,12 +555,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u3-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "Cache：hit／miss 追蹤",
-     "read": "教材 2.3",
-     "practice": "例題 113 Q5.1（自己畫表）",
-     "link": "notes/arch.html#u2-3"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -482,9 +575,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u2-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈Cache：位址切割〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u2-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -500,11 +591,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "Cache：hit／miss 追蹤",
+      "read": "教材 2.3",
+      "practice": "例題 113 Q5.1（自己畫表）",
+      "link": "notes/arch.html#u2-3"
+     }
+    },
+    "title": "生成函數：OGF 建模與卷積｜Cache：hit／miss 追蹤｜同步"
+   },
    "id": "d09"
   },
   {
    "phase": "foundation",
-   "title": "生成函數：EGF 與奇偶限制｜Cache：AMAT 與記憶體停頓｜排序：比較表與逆序數",
+   "title": "生成函數：EGF 與奇偶限制｜{la}｜排序：比較表與逆序數",
    "blocks": [
     {
      "subject": "dm",
@@ -515,12 +619,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u3-2"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "Cache：AMAT 與記憶體停頓",
-     "read": "教材 2.4",
-     "practice": "例題 112 Q1.1–1.2、113 Q6、115 Q6",
-     "link": "notes/arch.html#u2-4"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -538,9 +639,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u2-3"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈Cache：總位元數〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u2-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -556,11 +655,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "Cache：AMAT 與記憶體停頓",
+      "read": "教材 2.4",
+      "practice": "例題 112 Q1.1–1.2、113 Q6、115 Q6",
+      "link": "notes/arch.html#u2-4"
+     }
+    },
+    "title": "生成函數：EGF 與奇偶限制｜Cache：AMAT 與記憶體停頓｜排序：比較表與逆序數"
+   },
    "id": "d10"
   },
   {
    "phase": "foundation",
-   "title": "生成函數：解遞迴、整數分割｜Cache：觀念題、逆向工程、進階方法｜死結",
+   "title": "生成函數：解遞迴、整數分割｜{la}｜死結",
    "blocks": [
     {
      "subject": "dm",
@@ -571,12 +683,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u3-3"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "Cache：觀念題、逆向工程、進階方法",
-     "read": "教材 2.7、2.9",
-     "practice": "例題 111 P1、112 Q6、105 Q2、110 Q1、Q4；做單元 2 小考",
-     "link": "notes/arch.html#u2-5"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -594,9 +703,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u3-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈Cache：hit／miss 追蹤〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u2-3"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -612,6 +719,19 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "Cache：觀念題、逆向工程、進階方法",
+      "read": "教材 2.7、2.9",
+      "practice": "例題 111 P1、112 Q6、105 Q2、110 Q1、Q4；做單元 2 小考",
+      "link": "notes/arch.html#u2-5"
+     }
+    },
+    "title": "生成函數：解遞迴、整數分割｜Cache：觀念題、逆向工程、進階方法｜死結"
+   },
    "id": "d11"
   },
   {
@@ -627,12 +747,12 @@ window.EXAMS.push({
      "link": "notes/method.html#quiz"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：本輪計算題蓋住答案重算",
-     "read": "寫一頁公式卡",
-     "practice": "再做一次這 4 天的單元小考",
-     "link": "notes/method.html#quiz"
+     "title": "線代：本輪例題蓋住答案重算",
+     "read": "寫一頁步驟卡：這輪學的每種題型各寫一個模板",
+     "practice": "再做一次這幾天的觀念小考和「換你試試」",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -650,11 +770,23 @@ window.EXAMS.push({
    ],
    "note": "複習日不學新東西，目標是把這輪的錯題清掉。這一天重做的是約 1 週前學的單元，正好是第二次間隔複習。",
    "tag": "週考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：本輪計算題蓋住答案重算",
+      "read": "寫一頁公式卡",
+      "practice": "再做一次這 4 天的單元小考",
+      "link": "notes/method.html#quiz"
+     }
+    }
+   },
    "id": "d12"
   },
   {
    "phase": "foundation",
-   "title": "生成函數：OGF／EGF 混合練習｜虛擬記憶體：位元切割、page table 大小｜heap sort、radix sort、排序的下界",
+   "title": "生成函數：OGF／EGF 混合練習｜{la}｜heap sort、radix sort、排序的下界",
    "blocks": [
     {
      "subject": "dm",
@@ -665,12 +797,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u3"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "虛擬記憶體：位元切割、page table 大小",
-     "read": "先讀觀念課 3.0，再讀教材 3.1",
-     "practice": "例題 114 Q2、113 Q7.1、111 P2",
-     "link": "notes/arch.html#u3-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -688,9 +817,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u3-2"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈Cache：AMAT 與記憶體停頓〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u2-4"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -706,11 +833,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "虛擬記憶體：位元切割、page table 大小",
+      "read": "先讀觀念課 3.0，再讀教材 3.1",
+      "practice": "例題 114 Q2、113 Q7.1、111 P2",
+      "link": "notes/arch.html#u3-0"
+     }
+    },
+    "title": "生成函數：OGF／EGF 混合練習｜虛擬記憶體：位元切割、page table 大小｜heap sort、radix sort、排序的下界"
+   },
    "id": "d13"
   },
   {
    "phase": "foundation",
-   "title": "遞迴：最後一步分類法｜TLB 與 page table 模擬｜位址繫結、TLB、記憶體配置",
+   "title": "遞迴：最後一步分類法｜{la}｜位址繫結、TLB、記憶體配置",
    "blocks": [
     {
      "subject": "dm",
@@ -721,12 +861,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u4-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "TLB 與 page table 模擬",
-     "read": "教材 3.2",
-     "practice": "例題 113 Q7.2；做單元 3 小考",
-     "link": "notes/arch.html#u3-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -744,9 +881,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u3-3"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈Cache：觀念題、逆向工程、進階方法〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u2-5"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -762,11 +897,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "TLB 與 page table 模擬",
+      "read": "教材 3.2",
+      "practice": "例題 113 Q7.2；做單元 3 小考",
+      "link": "notes/arch.html#u3-2"
+     }
+    },
+    "title": "遞迴：最後一步分類法｜TLB 與 page table 模擬｜位址繫結、TLB、記憶體配置"
+   },
    "id": "d14"
   },
   {
    "phase": "foundation",
-   "title": "遞迴：特徵方程（相異、重根、複數根）｜單週期與多週期 datapath｜樹：走訪重建、運算式、BST",
+   "title": "遞迴：特徵方程（相異、重根、複數根）｜{la}｜樹：走訪重建、運算式、BST",
    "blocks": [
     {
      "subject": "dm",
@@ -777,12 +925,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u4-2"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "單週期與多週期 datapath",
-     "read": "先讀觀念課 4.0，再讀教材 4.3：每種指令經過哪些元件、控制訊號",
-     "practice": "例題 106 Q6、102 Q4、101 Q5、103 Q5",
-     "link": "notes/arch.html#u4-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -800,9 +945,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u3"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈虛擬記憶體：位元切割、page table 大小〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u3-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -818,11 +961,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "單週期與多週期 datapath",
+      "read": "先讀觀念課 4.0，再讀教材 4.3：每種指令經過哪些元件、控制訊號",
+      "practice": "例題 106 Q6、102 Q4、101 Q5、103 Q5",
+      "link": "notes/arch.html#u4-0"
+     }
+    },
+    "title": "遞迴：特徵方程（相異、重根、複數根）｜單週期與多週期 datapath｜樹：走訪重建、運算式、BST"
+   },
    "id": "d15"
   },
   {
    "phase": "foundation",
-   "title": "遞迴：非齊次、換元、分治｜Pipeline：時間計算，跟單週期、多週期比較｜記憶體計算模板",
+   "title": "遞迴：非齊次、換元、分治｜{la}｜記憶體計算模板",
    "blocks": [
     {
      "subject": "dm",
@@ -833,12 +989,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u4-3"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "Pipeline：時間計算，跟單週期、多週期比較",
-     "read": "教材 4.1，再看 4.3 的 100 Q4、106 Q3",
-     "practice": "例題 113 Q3、100 Q4、106 Q3",
-     "link": "notes/arch.html#u4-1"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -856,9 +1009,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u4-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈TLB 與 page table 模擬〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u3-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -874,6 +1025,19 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "Pipeline：時間計算，跟單週期、多週期比較",
+      "read": "教材 4.1，再看 4.3 的 100 Q4、106 Q3",
+      "practice": "例題 113 Q3、100 Q4、106 Q3",
+      "link": "notes/arch.html#u4-1"
+     }
+    },
+    "title": "遞迴：非齊次、換元、分治｜Pipeline：時間計算，跟單週期、多週期比較｜記憶體計算模板"
+   },
    "id": "d16"
   },
   {
@@ -889,12 +1053,12 @@ window.EXAMS.push({
      "link": "notes/method.html#quiz"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：本輪計算題蓋住答案重算",
-     "read": "寫一頁公式卡",
-     "practice": "再做一次這 4 天的單元小考",
-     "link": "notes/method.html#quiz"
+     "title": "線代：本輪例題蓋住答案重算",
+     "read": "寫一頁步驟卡：這輪學的每種題型各寫一個模板",
+     "practice": "再做一次這幾天的觀念小考和「換你試試」",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -912,11 +1076,23 @@ window.EXAMS.push({
    ],
    "note": "複習日不學新東西，目標是把這輪的錯題清掉。這一天重做的是約 1 週前學的單元，正好是第二次間隔複習。",
    "tag": "週考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：本輪計算題蓋住答案重算",
+      "read": "寫一頁公式卡",
+      "practice": "再做一次這 4 天的單元小考",
+      "link": "notes/method.html#quiz"
+     }
+    }
+   },
    "id": "d17"
   },
   {
    "phase": "foundation",
-   "title": "遞迴：混合練習｜Pipeline：hazard、forwarding 值不值得｜AVL tree 與紅黑樹",
+   "title": "遞迴：混合練習｜{la}｜AVL tree 與紅黑樹",
    "blocks": [
     {
      "subject": "dm",
@@ -927,12 +1103,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u4"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "Pipeline：hazard、forwarding 值不值得",
-     "read": "教材 4.2：load-use 一定要 stall 1",
-     "practice": "例題 115 Q5.1、111 P5、114 Q4；做單元 4 小考",
-     "link": "notes/arch.html#u4-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -950,9 +1123,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u4-2"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈單週期與多週期 datapath〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u4-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -968,11 +1139,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "Pipeline：hazard、forwarding 值不值得",
+      "read": "教材 4.2：load-use 一定要 stall 1",
+      "practice": "例題 115 Q5.1、111 P5、114 Q4；做單元 4 小考",
+      "link": "notes/arch.html#u4-2"
+     }
+    },
+    "title": "遞迴：混合練習｜Pipeline：hazard、forwarding 值不值得｜AVL tree 與紅黑樹"
+   },
    "id": "d18"
   },
   {
    "phase": "foundation",
-   "title": "數論：gcd 與線性組合｜分支：penalty 與額外 CPI｜置換、thrashing、二維陣列的 page fault",
+   "title": "數論：gcd 與線性組合｜{la}｜置換、thrashing、二維陣列的 page fault",
    "blocks": [
     {
      "subject": "dm",
@@ -983,12 +1167,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u5-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "分支：penalty 與額外 CPI",
-     "read": "先讀觀念課 5.0，再讀教材 5.1",
-     "practice": "例題 113 Q4、112 Q1.3–1.4",
-     "link": "notes/arch.html#u5-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1006,9 +1187,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u4-3"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈Pipeline：時間計算，跟單週期、多週期比較〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u4-1"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1024,11 +1203,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "分支：penalty 與額外 CPI",
+      "read": "先讀觀念課 5.0，再讀教材 5.1",
+      "practice": "例題 113 Q4、112 Q1.3–1.4",
+      "link": "notes/arch.html#u5-0"
+     }
+    },
+    "title": "數論：gcd 與線性組合｜分支：penalty 與額外 CPI｜置換、thrashing、二維陣列的 page fault"
+   },
    "id": "d19"
   },
   {
    "phase": "foundation",
-   "title": "數論：歐幾里得演算法與模反元素｜分支：深 pipeline、dual-path、2-bit｜Optimal BST 與 Huffman 編碼",
+   "title": "數論：歐幾里得演算法與模反元素｜{la}｜Optimal BST 與 Huffman 編碼",
    "blocks": [
     {
      "subject": "dm",
@@ -1039,12 +1231,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u5-2"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "分支：深 pipeline、dual-path、2-bit",
-     "read": "教材 5.1–5.2",
-     "practice": "例題 115 Q5.2、114 Q3；做單元 5 小考",
-     "link": "notes/arch.html#u5"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1062,9 +1251,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u4"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈Pipeline：hazard、forwarding 值不值得〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u4-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1080,11 +1267,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "分支：深 pipeline、dual-path、2-bit",
+      "read": "教材 5.1–5.2",
+      "practice": "例題 115 Q5.2、114 Q3；做單元 5 小考",
+      "link": "notes/arch.html#u5"
+     }
+    },
+    "title": "數論：歐幾里得演算法與模反元素｜分支：深 pipeline、dual-path、2-bit｜Optimal BST 與 Huffman 編碼"
+   },
    "id": "d20"
   },
   {
    "phase": "foundation",
-   "title": "數論：質數、同餘、Fermat｜多執行緒：fixed 與 data-dependent 切換｜檔案系統、目錄、開檔表、I/O 方式",
+   "title": "數論：質數、同餘、Fermat｜{la}｜檔案系統、目錄、開檔表、I/O 方式",
    "blocks": [
     {
      "subject": "dm",
@@ -1095,12 +1295,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u5-3"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "多執行緒：fixed 與 data-dependent 切換",
-     "read": "先讀觀念課 6.0，再讀教材 6.1",
-     "practice": "例題 114 Q5",
-     "link": "notes/arch.html#u6-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1118,9 +1315,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u5-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈分支：penalty 與額外 CPI〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u5-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1136,6 +1331,19 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "多執行緒：fixed 與 data-dependent 切換",
+      "read": "先讀觀念課 6.0，再讀教材 6.1",
+      "practice": "例題 114 Q5",
+      "link": "notes/arch.html#u6-0"
+     }
+    },
+    "title": "數論：質數、同餘、Fermat｜多執行緒：fixed 與 data-dependent 切換｜檔案系統、目錄、開檔表、I/O 方式"
+   },
    "id": "d21"
   },
   {
@@ -1151,12 +1359,12 @@ window.EXAMS.push({
      "link": "notes/method.html#quiz"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：本輪計算題蓋住答案重算",
-     "read": "寫一頁公式卡",
-     "practice": "再做一次這 4 天的單元小考",
-     "link": "notes/method.html#quiz"
+     "title": "線代：本輪例題蓋住答案重算",
+     "read": "寫一頁步驟卡：這輪學的每種題型各寫一個模板",
+     "practice": "再做一次這幾天的觀念小考和「換你試試」",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -1174,11 +1382,23 @@ window.EXAMS.push({
    ],
    "note": "複習日不學新東西，目標是把這輪的錯題清掉。這一天重做的是約 1 週前學的單元，正好是第二次間隔複習。",
    "tag": "週考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：本輪計算題蓋住答案重算",
+      "read": "寫一頁公式卡",
+      "practice": "再做一次這 4 天的單元小考",
+      "link": "notes/method.html#quiz"
+     }
+    }
+   },
    "id": "d22"
   },
   {
    "phase": "foundation",
-   "title": "群、環、體：生成元、Euler 定理、同構｜多執行緒：linked list 題｜雜湊與雜湊的理論",
+   "title": "群、環、體：生成元、Euler 定理、同構｜{la}｜雜湊與雜湊的理論",
    "blocks": [
     {
      "subject": "dm",
@@ -1189,12 +1409,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u11-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "多執行緒：linked list 題",
-     "read": "教材 6.1",
-     "practice": "例題 112 Q3；MIT 6.823 PS10 一題；做單元 6 小考",
-     "link": "notes/arch.html#u6"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1212,9 +1429,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u5-2"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈分支：深 pipeline、dual-path、2-bit〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u5"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1230,11 +1445,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "多執行緒：linked list 題",
+      "read": "教材 6.1",
+      "practice": "例題 112 Q3；MIT 6.823 PS10 一題；做單元 6 小考",
+      "link": "notes/arch.html#u6"
+     }
+    },
+    "title": "群、環、體：生成元、Euler 定理、同構｜多執行緒：linked list 題｜雜湊與雜湊的理論"
+   },
    "id": "d23"
   },
   {
    "phase": "foundation",
-   "title": "鴿籠、Erdős–Szekeres、Ramsey｜DRAM refresh｜磁碟、磁碟排程與 I/O",
+   "title": "鴿籠、Erdős–Szekeres、Ramsey｜{la}｜磁碟、磁碟排程與 I/O",
    "blocks": [
     {
      "subject": "dm",
@@ -1245,12 +1473,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u6-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "DRAM refresh",
-     "read": "先讀觀念課 7.0，再讀教材 7.1",
-     "practice": "例題 114 Q1、112 Q2",
-     "link": "notes/arch.html#u7-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1268,9 +1493,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u5-3"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈多執行緒：fixed 與 data-dependent 切換〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u6-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1286,11 +1509,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "DRAM refresh",
+      "read": "先讀觀念課 7.0，再讀教材 7.1",
+      "practice": "例題 114 Q1、112 Q2",
+      "link": "notes/arch.html#u7-0"
+     }
+    },
+    "title": "鴿籠、Erdős–Szekeres、Ramsey｜DRAM refresh｜磁碟、磁碟排程與 I/O"
+   },
    "id": "d24"
   },
   {
    "phase": "foundation",
-   "title": "關係的計數、等價關係、偏序｜資料重用與迴圈順序｜圖：BFS／DFS 與 MST",
+   "title": "關係的計數、等價關係、偏序｜{la}｜圖：BFS／DFS 與 MST",
    "blocks": [
     {
      "subject": "dm",
@@ -1301,12 +1537,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u7-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "資料重用與迴圈順序",
-     "read": "教材 7.2",
-     "practice": "例題 112 Q4；做單元 7 小考",
-     "link": "notes/arch.html#u7-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1324,9 +1557,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u11-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈多執行緒：linked list 題〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u6"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1342,11 +1573,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "資料重用與迴圈順序",
+      "read": "教材 7.2",
+      "practice": "例題 112 Q4；做單元 7 小考",
+      "link": "notes/arch.html#u7-2"
+     }
+    },
+    "title": "關係的計數、等價關係、偏序｜資料重用與迴圈順序｜圖：BFS／DFS 與 MST"
+   },
    "id": "d25"
   },
   {
    "phase": "foundation",
-   "title": "函數、邏輯、布林代數、可數性｜GPU、VLIW、superscalar、Tomasulo｜保護、安全、分散式與網路",
+   "title": "函數、邏輯、布林代數、可數性｜{la}｜保護、安全、分散式與網路",
    "blocks": [
     {
      "subject": "dm",
@@ -1357,12 +1601,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u7-2"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "GPU、VLIW、superscalar、Tomasulo",
-     "read": "先讀觀念課 8.0，再讀教材 8.1–8.2、8.5",
-     "practice": "例題 113 Q2、114 Q6、107 Q6、105 Q1",
-     "link": "notes/arch.html#u8-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1380,9 +1621,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u6-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈DRAM refresh〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u7-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1398,6 +1637,19 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "GPU、VLIW、superscalar、Tomasulo",
+      "read": "先讀觀念課 8.0，再讀教材 8.1–8.2、8.5",
+      "practice": "例題 113 Q2、114 Q6、107 Q6、105 Q1",
+      "link": "notes/arch.html#u8-0"
+     }
+    },
+    "title": "函數、邏輯、布林代數、可數性｜GPU、VLIW、superscalar、Tomasulo｜保護、安全、分散式與網路"
+   },
    "id": "d26"
   },
   {
@@ -1413,12 +1665,12 @@ window.EXAMS.push({
      "link": "notes/method.html#quiz"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：本輪計算題蓋住答案重算",
-     "read": "寫一頁公式卡",
-     "practice": "再做一次這 4 天的單元小考",
-     "link": "notes/method.html#quiz"
+     "title": "線代：本輪例題蓋住答案重算",
+     "read": "寫一頁步驟卡：這輪學的每種題型各寫一個模板",
+     "practice": "再做一次這幾天的觀念小考和「換你試試」",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -1436,11 +1688,23 @@ window.EXAMS.push({
    ],
    "note": "複習日不學新東西，目標是把這輪的錯題清掉。這一天重做的是約 1 週前學的單元，正好是第二次間隔複習。",
    "tag": "週考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：本輪計算題蓋住答案重算",
+      "read": "寫一頁公式卡",
+      "practice": "再做一次這 4 天的單元小考",
+      "link": "notes/method.html#quiz"
+     }
+    }
+   },
    "id": "d27"
   },
   {
    "phase": "foundation",
-   "title": "有限狀態機｜記憶體一致性與多處理器｜B-tree、heap 家族、treap",
+   "title": "有限狀態機｜{la}｜B-tree、heap 家族、treap",
    "blocks": [
     {
      "subject": "dm",
@@ -1451,12 +1715,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u8-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "記憶體一致性與多處理器",
-     "read": "教材 8.3–8.4",
-     "practice": "例題 112 Q5、107 Q5、101 Q7；做單元 8 小考",
-     "link": "notes/arch.html#u8-3"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1474,9 +1735,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u7-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈資料重用與迴圈順序〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u7-2"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1492,11 +1751,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "記憶體一致性與多處理器",
+      "read": "教材 8.3–8.4",
+      "practice": "例題 112 Q5、107 Q5、101 Q7；做單元 8 小考",
+      "link": "notes/arch.html#u8-3"
+     }
+    },
+    "title": "有限狀態機｜記憶體一致性與多處理器｜B-tree、heap 家族、treap"
+   },
    "id": "d28"
   },
   {
    "phase": "foundation",
-   "title": "機率與期望值｜ISA 與算術：二補數、浮點數的編碼與解讀｜名詞填空總表（第一輪）",
+   "title": "機率與期望值｜{la}｜名詞填空總表（第一輪）",
    "blocks": [
     {
      "subject": "dm",
@@ -1507,12 +1779,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u9-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "ISA 與算術：二補數、浮點數的編碼與解讀",
-     "read": "先讀觀念課 9.0，再讀教材 9.0–9.2：數值轉位元、位元轉數值兩個方向都要會",
-     "practice": "例題 115 Q3、Q4、111 P1.1、100 Q2、103 Q2",
-     "link": "notes/arch.html#u9-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1530,9 +1799,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u7-2"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈GPU、VLIW、superscalar、Tomasulo〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u8-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1548,11 +1815,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "ISA 與算術：二補數、浮點數的編碼與解讀",
+      "read": "先讀觀念課 9.0，再讀教材 9.0–9.2：數值轉位元、位元轉數值兩個方向都要會",
+      "practice": "例題 115 Q3、Q4、111 P1.1、100 Q2、103 Q2",
+      "link": "notes/arch.html#u9-0"
+     }
+    },
+    "title": "機率與期望值｜ISA 與算術：二補數、浮點數的編碼與解讀｜名詞填空總表（第一輪）"
+   },
    "id": "d29"
   },
   {
    "phase": "foundation",
-   "title": "圖論基礎：度數、樹、二分圖、平面圖｜MIPS 組合語言、加法器與乘法器｜Catalan 數、遞迴式與 DP",
+   "title": "圖論基礎：度數、樹、二分圖、平面圖｜{la}｜Catalan 數、遞迴式與 DP",
    "blocks": [
     {
      "subject": "dm",
@@ -1563,12 +1843,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u10-0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "MIPS 組合語言、加法器與乘法器",
-     "read": "教材 9.3–9.4：陣列位址要乘 4；會寫 g、p 和進位式",
-     "practice": "例題 101 Q3、102 Q2、103 Q4、101 Q8、102 Q3、101 Q4；做單元 9 小考",
-     "link": "notes/arch.html#u9-mips"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1586,9 +1863,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u8-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈記憶體一致性與多處理器〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u8-3"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1604,11 +1879,24 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "MIPS 組合語言、加法器與乘法器",
+      "read": "教材 9.3–9.4：陣列位址要乘 4；會寫 g、p 和進位式",
+      "practice": "例題 101 Q3、102 Q2、103 Q4、101 Q8、102 Q3、101 Q4；做單元 9 小考",
+      "link": "notes/arch.html#u9-mips"
+     }
+    },
+    "title": "圖論基礎：度數、樹、二分圖、平面圖｜MIPS 組合語言、加法器與乘法器｜Catalan 數、遞迴式與 DP"
+   },
    "id": "d30"
   },
   {
    "phase": "foundation",
-   "title": "離散綜合小考與總回顧｜計結綜合小考與總回顧｜OS 綜合小考",
+   "title": "離散綜合小考與總回顧｜{la}｜OS 綜合小考",
    "blocks": [
     {
      "subject": "dm",
@@ -1619,12 +1907,9 @@ window.EXAMS.push({
      "link": "notes/discrete.html#mix"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結綜合小考與總回顧",
-     "read": "限時",
-     "practice": "教材「綜合小考」；錯題本最弱的 3 個單元",
-     "link": "notes/arch.html#mix"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1642,9 +1927,7 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u9-0"
     },
     {
-     "subject": "ca",
-     "text": "不看答案重做〈ISA 與算術：二補數、浮點數的編碼與解讀〉的小考（約 3 天前學的）",
-     "link": "notes/arch.html#u9-0"
+     "lane": "la"
     },
     {
      "subject": "osds",
@@ -1660,6 +1943,19 @@ window.EXAMS.push({
      "text": "錯題本：重做右上角日期是今天的題目"
     }
    ],
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結綜合小考與總回顧",
+      "read": "限時",
+      "practice": "教材「綜合小考」；錯題本最弱的 3 個單元",
+      "link": "notes/arch.html#mix"
+     }
+    },
+    "title": "離散綜合小考與總回顧｜計結綜合小考與總回顧｜OS 綜合小考"
+   },
    "id": "d31"
   },
   {
@@ -1675,12 +1971,12 @@ window.EXAMS.push({
      "link": "notes/method.html#quiz"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：本輪計算題蓋住答案重算",
-     "read": "寫一頁公式卡",
-     "practice": "再做一次這 4 天的單元小考",
-     "link": "notes/method.html#quiz"
+     "title": "線代：本輪例題蓋住答案重算",
+     "read": "寫一頁步驟卡：這輪學的每種題型各寫一個模板",
+     "practice": "再做一次這幾天的觀念小考和「換你試試」",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -1698,6 +1994,18 @@ window.EXAMS.push({
    ],
    "note": "複習日不學新東西，目標是把這輪的錯題清掉。這一天重做的是約 1 週前學的單元，正好是第二次間隔複習。",
    "tag": "週考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：本輪計算題蓋住答案重算",
+      "read": "寫一頁公式卡",
+      "practice": "再做一次這 4 天的單元小考",
+      "link": "notes/method.html#quiz"
+     }
+    }
+   },
    "id": "d32"
   },
   {
@@ -1712,11 +2020,13 @@ window.EXAMS.push({
      "practice": "每題標出對應教材的單元"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 107 年",
-     "read": "計時作答，然後立刻訂正",
-     "practice": "計算題錯誤要重算到對"
+     "title": "線代：中山乙組 107 年＋中正 115 年",
+     "read": "乙組 107 年工程數學裡的線代題（約 30 分鐘）和中正 115 年數學的前 50 分線代（50 分鐘），計時作答再訂正",
+     "practice": "算錯的重算到對，再做教材對應單元的「換你試試」",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -1738,6 +2048,17 @@ window.EXAMS.push({
    ],
    "note": "如果網站上沒有這一年，改做他校同科考古題。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 107 年",
+      "read": "計時作答，然後立刻訂正",
+      "practice": "計算題錯誤要重算到對"
+     }
+    }
+   },
    "id": "d33"
   },
   {
@@ -1752,11 +2073,13 @@ window.EXAMS.push({
      "practice": "每題標出對應教材的單元"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 106 年",
-     "read": "計時作答，然後立刻訂正",
-     "practice": "計算題錯誤要重算到對"
+     "title": "線代：中山乙組 106 年＋中正 114 年",
+     "read": "乙組 106 年工程數學裡的線代題（約 30 分鐘）和中正 114 年數學的前 50 分線代（50 分鐘），計時作答再訂正",
+     "practice": "算錯的重算到對，再做教材對應單元的「換你試試」",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -1778,6 +2101,17 @@ window.EXAMS.push({
    ],
    "note": "如果網站上沒有這一年，改做他校同科考古題。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 106 年",
+      "read": "計時作答，然後立刻訂正",
+      "practice": "計算題錯誤要重算到對"
+     }
+    }
+   },
    "id": "d34"
   },
   {
@@ -1792,11 +2126,13 @@ window.EXAMS.push({
      "practice": "每題標出對應教材的單元"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 105 年",
-     "read": "計時作答，然後立刻訂正",
-     "practice": "計算題錯誤要重算到對"
+     "title": "線代：中山乙組 105 年＋中正 113 年",
+     "read": "乙組 105 年工程數學裡的線代題（約 30 分鐘）和中正 113 年數學的前 50 分線代（50 分鐘），計時作答再訂正",
+     "practice": "算錯的重算到對，再做教材對應單元的「換你試試」",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -1818,6 +2154,17 @@ window.EXAMS.push({
    ],
    "note": "如果網站上沒有這一年，改做他校同科考古題。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 105 年",
+      "read": "計時作答，然後立刻訂正",
+      "practice": "計算題錯誤要重算到對"
+     }
+    }
+   },
    "id": "d35"
   },
   {
@@ -1833,12 +2180,13 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：cache／pipeline／分支計算特訓",
-     "read": "這三類是計算大題主力",
-     "practice": "Mutlu 或 COD 習題 8 題，計時",
-     "link": "notes/arch.html#u0"
+     "title": "線代：錯最多的單元",
+     "read": "回教材重讀那個單元的觀念課和例題",
+     "practice": "那個單元的「換你試試」和觀念小考全部重做（限時）",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -1860,6 +2208,18 @@ window.EXAMS.push({
     }
    ],
    "tag": "補強",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：cache／pipeline／分支計算特訓",
+      "read": "這三類是計算大題主力",
+      "practice": "Mutlu 或 COD 習題 8 題，計時",
+      "link": "notes/arch.html#u0"
+     }
+    }
+   },
    "id": "d36"
   },
   {
@@ -1874,11 +2234,13 @@ window.EXAMS.push({
      "practice": "每題標出對應教材的單元"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 104 年",
-     "read": "計時作答，然後立刻訂正",
-     "practice": "計算題錯誤要重算到對"
+     "title": "線代：中山乙組 104 年＋中正 112 年",
+     "read": "乙組 104 年工程數學裡的線代題（約 30 分鐘）和中正 112 年數學的前 50 分線代（50 分鐘），計時作答再訂正",
+     "practice": "算錯的重算到對，再做教材對應單元的「換你試試」",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -1900,6 +2262,17 @@ window.EXAMS.push({
    ],
    "note": "如果網站上沒有這一年，改做他校同科考古題。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 104 年",
+      "read": "計時作答，然後立刻訂正",
+      "practice": "計算題錯誤要重算到對"
+     }
+    }
+   },
    "id": "d37"
   },
   {
@@ -1914,11 +2287,13 @@ window.EXAMS.push({
      "practice": "每題標出對應教材的單元"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 103 年",
-     "read": "計時作答，然後立刻訂正",
-     "practice": "計算題錯誤要重算到對"
+     "title": "線代：中山乙組 103 年＋中正 111 年",
+     "read": "乙組 103 年工程數學裡的線代題（約 30 分鐘）和中正 111 年數學的前 50 分線代（50 分鐘），計時作答再訂正",
+     "practice": "算錯的重算到對，再做教材對應單元的「換你試試」",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -1940,6 +2315,17 @@ window.EXAMS.push({
    ],
    "note": "如果網站上沒有這一年，改做他校同科考古題。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 103 年",
+      "read": "計時作答，然後立刻訂正",
+      "practice": "計算題錯誤要重算到對"
+     }
+    }
+   },
    "id": "d38"
   },
   {
@@ -1954,11 +2340,13 @@ window.EXAMS.push({
      "practice": "每題標出對應教材的單元"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 102 年",
-     "read": "計時作答，然後立刻訂正",
-     "practice": "計算題錯誤要重算到對"
+     "title": "線代：中山乙組 102 年＋中正 110 年",
+     "read": "乙組 102 年工程數學裡的線代題（約 30 分鐘）和中正 110 年數學的前 50 分線代（50 分鐘），計時作答再訂正",
+     "practice": "算錯的重算到對，再做教材對應單元的「換你試試」",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -1980,6 +2368,17 @@ window.EXAMS.push({
    ],
    "note": "如果網站上沒有這一年，改做他校同科考古題。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 102 年",
+      "read": "計時作答，然後立刻訂正",
+      "practice": "計算題錯誤要重算到對"
+     }
+    }
+   },
    "id": "d39"
   },
   {
@@ -1995,12 +2394,13 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：cache／pipeline／分支計算特訓",
-     "read": "這三類是計算大題主力",
-     "practice": "Mutlu 或 COD 習題 8 題，計時",
-     "link": "notes/arch.html#u0"
+     "title": "線代：錯最多的單元",
+     "read": "回教材重讀那個單元的觀念課和例題",
+     "practice": "那個單元的「換你試試」和觀念小考全部重做（限時）",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -2022,6 +2422,18 @@ window.EXAMS.push({
     }
    ],
    "tag": "補強",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：cache／pipeline／分支計算特訓",
+      "read": "這三類是計算大題主力",
+      "practice": "Mutlu 或 COD 習題 8 題，計時",
+      "link": "notes/arch.html#u0"
+     }
+    }
+   },
    "id": "d40"
   },
   {
@@ -2036,11 +2448,13 @@ window.EXAMS.push({
      "practice": "每題標出對應教材的單元"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 101 年",
-     "read": "計時作答，然後立刻訂正",
-     "practice": "計算題錯誤要重算到對"
+     "title": "線代：中山乙組 101 年＋中正 109 年",
+     "read": "乙組 101 年工程數學裡的線代題（約 30 分鐘）和中正 109 年數學的前 50 分線代（50 分鐘），計時作答再訂正",
+     "practice": "算錯的重算到對，再做教材對應單元的「換你試試」",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -2062,6 +2476,17 @@ window.EXAMS.push({
    ],
    "note": "如果網站上沒有這一年，改做他校同科考古題。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 101 年",
+      "read": "計時作答，然後立刻訂正",
+      "practice": "計算題錯誤要重算到對"
+     }
+    }
+   },
    "id": "d41"
   },
   {
@@ -2076,11 +2501,13 @@ window.EXAMS.push({
      "practice": "每題標出對應教材的單元"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 100 年",
-     "read": "計時作答，然後立刻訂正",
-     "practice": "計算題錯誤要重算到對"
+     "title": "線代：中山乙組 100 年＋中正 108 年",
+     "read": "乙組 100 年工程數學裡的線代題（約 30 分鐘）和中正 108 年數學的前 50 分線代（50 分鐘），計時作答再訂正",
+     "practice": "算錯的重算到對，再做教材對應單元的「換你試試」",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -2102,6 +2529,17 @@ window.EXAMS.push({
    ],
    "note": "如果網站上沒有這一年，改做他校同科考古題。",
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 100 年",
+      "read": "計時作答，然後立刻訂正",
+      "practice": "計算題錯誤要重算到對"
+     }
+    }
+   },
    "id": "d42"
   },
   {
@@ -2112,21 +2550,23 @@ window.EXAMS.push({
      "subject": "dm",
      "time": "上午",
      "title": "他校離散數學一份（計時）",
-     "read": "選題型接近的學校（如中正、中興）",
+     "read": "選題型接近的學校（如中興）",
      "practice": "訂正並記入錯題本"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "他校計組／計結一份（計時）",
-     "read": "同上",
-     "practice": "訂正並記入錯題本"
+     "title": "線代：中正數學整份（離散＋線代）",
+     "read": "跟新考卷第二節同格式：前 50 分線代、後 50 分離散，限時 100 分鐘",
+     "practice": "訂正並記入錯題本",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
      "time": "晚上",
      "title": "他校 OS＋資結一份（計時）",
-     "read": "同上",
+     "read": "選題型接近的學校（如中正、中興）",
      "practice": "訂正並記入錯題本"
     }
    ],
@@ -2142,6 +2582,17 @@ window.EXAMS.push({
    ],
    "optional": true,
    "tag": "考古題",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "他校計組／計結一份（計時）",
+      "read": "同上",
+      "practice": "訂正並記入錯題本"
+     }
+    }
+   },
    "id": "d43"
   },
   {
@@ -2157,12 +2608,13 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：cache／pipeline／分支計算特訓",
-     "read": "這三類是計算大題主力",
-     "practice": "Mutlu 或 COD 習題 8 題，計時",
-     "link": "notes/arch.html#u0"
+     "title": "線代：錯最多的單元",
+     "read": "回教材重讀那個單元的觀念課和例題",
+     "practice": "那個單元的「換你試試」和觀念小考全部重做（限時）",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -2184,6 +2636,18 @@ window.EXAMS.push({
     }
    ],
    "tag": "補強",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：cache／pipeline／分支計算特訓",
+      "read": "這三類是計算大題主力",
+      "practice": "Mutlu 或 COD 習題 8 題，計時",
+      "link": "notes/arch.html#u0"
+     }
+    }
+   },
    "id": "d44"
   },
   {
@@ -2199,19 +2663,20 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 111 年（整份限時）",
-     "read": "同上",
-     "practice": "同上",
-     "link": "notes/arch.html#u0"
+     "title": "線代：中山乙組 111 年（限時重做）",
+     "read": "教材讀過的題目，測的是隔了幾週還能不能獨立寫出來",
+     "practice": "對照教材詳解；再挑同單元的「換你試試」2 題",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
      "time": "晚上",
      "title": "作業系統與資料結構 111 年（整份限時）",
-     "read": "同上",
-     "practice": "同上",
+     "read": "這份已經在教材讀過，測的是能不能獨立寫出來",
+     "practice": "對照教材詳解，記錄還寫不出來的題目",
      "link": "notes/os.html#u0"
     }
    ],
@@ -2227,6 +2692,18 @@ window.EXAMS.push({
    ],
    "note": "隔了 5 週以上再做，是在練間隔複習：寫得出來才是真的會。",
    "tag": "重做",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 111 年（整份限時）",
+      "read": "同上",
+      "practice": "同上",
+      "link": "notes/arch.html#u0"
+     }
+    }
+   },
    "id": "d45"
   },
   {
@@ -2242,19 +2719,20 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 112 年（整份限時）",
-     "read": "同上",
-     "practice": "同上",
-     "link": "notes/arch.html#u0"
+     "title": "線代：中山乙組 112 年（限時重做）",
+     "read": "教材讀過的題目，測的是隔了幾週還能不能獨立寫出來",
+     "practice": "對照教材詳解；再挑同單元的「換你試試」2 題",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
      "time": "晚上",
      "title": "作業系統與資料結構 112 年（整份限時）",
-     "read": "同上",
-     "practice": "同上",
+     "read": "這份已經在教材讀過，測的是能不能獨立寫出來",
+     "practice": "對照教材詳解，記錄還寫不出來的題目",
      "link": "notes/os.html#u0"
     }
    ],
@@ -2270,6 +2748,18 @@ window.EXAMS.push({
    ],
    "note": "隔了 5 週以上再做，是在練間隔複習：寫得出來才是真的會。",
    "tag": "重做",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 112 年（整份限時）",
+      "read": "同上",
+      "practice": "同上",
+      "link": "notes/arch.html#u0"
+     }
+    }
+   },
    "id": "d46"
   },
   {
@@ -2285,19 +2775,20 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 113 年（整份限時）",
-     "read": "同上",
-     "practice": "同上",
-     "link": "notes/arch.html#u0"
+     "title": "線代：中山乙組 113 年（限時重做）",
+     "read": "教材讀過的題目，測的是隔了幾週還能不能獨立寫出來",
+     "practice": "對照教材詳解；再挑同單元的「換你試試」2 題",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
      "time": "晚上",
      "title": "作業系統與資料結構 113 年（整份限時）",
-     "read": "同上",
-     "practice": "同上",
+     "read": "這份已經在教材讀過，測的是能不能獨立寫出來",
+     "practice": "對照教材詳解，記錄還寫不出來的題目",
      "link": "notes/os.html#u0"
     }
    ],
@@ -2313,6 +2804,18 @@ window.EXAMS.push({
    ],
    "note": "隔了 5 週以上再做，是在練間隔複習：寫得出來才是真的會。",
    "tag": "重做",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 113 年（整份限時）",
+      "read": "同上",
+      "practice": "同上",
+      "link": "notes/arch.html#u0"
+     }
+    }
+   },
    "id": "d47"
   },
   {
@@ -2328,19 +2831,20 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u0"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計算機結構 114 年（整份限時）",
-     "read": "同上",
-     "practice": "同上",
-     "link": "notes/arch.html#u0"
+     "title": "線代：中山乙組 114 年（限時重做）",
+     "read": "教材讀過的題目，測的是隔了幾週還能不能獨立寫出來",
+     "practice": "對照教材詳解；再挑同單元的「換你試試」2 題",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
      "time": "晚上",
      "title": "作業系統與資料結構 114 年（整份限時）",
-     "read": "同上",
-     "practice": "同上",
+     "read": "這份已經在教材讀過，測的是能不能獨立寫出來",
+     "practice": "對照教材詳解，記錄還寫不出來的題目",
      "link": "notes/os.html#u0"
     }
    ],
@@ -2356,6 +2860,18 @@ window.EXAMS.push({
    ],
    "note": "隔了 5 週以上再做，是在練間隔複習：寫得出來才是真的會。",
    "tag": "重做",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計算機結構 114 年（整份限時）",
+      "read": "同上",
+      "practice": "同上",
+      "link": "notes/arch.html#u0"
+     }
+    }
+   },
    "id": "d48"
   },
   {
@@ -2370,11 +2886,13 @@ window.EXAMS.push({
      "practice": "還是錯的標 ★★"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結錯題全部重做",
+     "title": "線代錯題全部重做",
      "read": "只看題目重做",
-     "practice": "還是錯的標 ★★"
+     "practice": "還是錯的標 ★★",
+     "link": "notes/la.html#u0",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -2395,6 +2913,17 @@ window.EXAMS.push({
     }
    ],
    "tag": "複習",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結錯題全部重做",
+      "read": "只看題目重做",
+      "practice": "還是錯的標 ★★"
+     }
+    }
+   },
    "id": "d49"
   },
   {
@@ -2410,12 +2939,13 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u1-2"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結公式總表",
-     "read": "CPU time、Amdahl、AMAT、位址切割、penalty、多執行緒",
+     "title": "線代公式／定理總表",
+     "read": "行列式性質、可逆矩陣定理、特徵值性質、四大子空間、投影與最小平方",
      "practice": "★★ 題目再做一次",
-     "link": "notes/arch.html#u1"
+     "link": "notes/la.html#u8-3",
+     "spill": "la"
     },
     {
      "subject": "osds",
@@ -2437,6 +2967,18 @@ window.EXAMS.push({
     }
    ],
    "tag": "複習",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結公式總表",
+      "read": "CPU time、Amdahl、AMAT、位址切割、penalty、多執行緒",
+      "practice": "★★ 題目再做一次",
+      "link": "notes/arch.html#u1"
+     }
+    }
+   },
    "id": "d50"
   },
   {
@@ -2444,25 +2986,26 @@ window.EXAMS.push({
    "title": "全真模考 #1：中山 109 年",
    "blocks": [
     {
-     "subject": "dm",
-     "time": "依考試時程",
-     "title": "離散數學 109 年",
+     "subject": "osds",
+     "time": "第一節",
+     "title": "作業系統與資料結構 109 年",
      "read": "照簡章的考試節次與時間作答，不看書不查資料",
      "practice": "只對答案算分，不訂正"
     },
     {
-     "subject": "ca",
-     "time": "依考試時程",
-     "title": "計算機結構 109 年",
-     "read": "同上",
-     "practice": "記錄每科分數"
+     "subject": "dm",
+     "time": "第二節",
+     "title": "離散數學 109 年（挑一半）",
+     "read": "新考卷離散和線代在同一節：挑配分加起來約 50 分的題目，限時 50 分鐘",
+     "practice": "記錄分數；沒挑的題目檢討日再寫"
     },
     {
-     "subject": "osds",
-     "time": "依考試時程",
-     "title": "作業系統與資料結構 109 年",
-     "read": "同上",
-     "practice": "記錄每科分數"
+     "subject": "la",
+     "time": "第二節",
+     "title": "線代：教材 8.4 模擬考",
+     "read": "接著離散寫，限時 50 分鐘",
+     "practice": "記錄分數",
+     "link": "notes/la.html#u8-4"
     }
    ],
    "review": [
@@ -2475,8 +3018,19 @@ window.EXAMS.push({
      "link": "notes/os.html#u7"
     }
    ],
-   "note": "模考日就是考試日的預演，連午餐和休息時間都照考試那天安排。",
+   "note": "模考日就是考試日的預演：第一節 OS／資結，休息後第二節離散＋線代，連午餐和休息時間都照考試那天安排。",
    "tag": "模考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "依考試時程",
+      "title": "計算機結構 109 年",
+      "read": "同上",
+      "practice": "記錄每科分數"
+     }
+    }
+   },
    "id": "d51"
   },
   {
@@ -2488,14 +3042,15 @@ window.EXAMS.push({
      "time": "上午",
      "title": "離散：逐題檢討",
      "read": "每個錯題找出原因，回教材對應單元",
-     "practice": "同主題補 5 題"
+     "practice": "同主題補 5 題；模考沒挑的題目補寫"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：逐題檢討",
+     "title": "線代：逐題檢討",
      "read": "每個錯題找出原因，回教材對應單元",
-     "practice": "同主題補 5 題"
+     "practice": "同主題補 5 題（各單元的「換你試試」和變化題）",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -2516,6 +3071,17 @@ window.EXAMS.push({
     }
    ],
    "tag": "檢討",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：逐題檢討",
+      "read": "每個錯題找出原因，回教材對應單元",
+      "practice": "同主題補 5 題"
+     }
+    }
+   },
    "id": "d52"
   },
   {
@@ -2523,25 +3089,26 @@ window.EXAMS.push({
    "title": "全真模考 #2：中山 108 年",
    "blocks": [
     {
-     "subject": "dm",
-     "time": "依考試時程",
-     "title": "離散數學 108 年",
+     "subject": "osds",
+     "time": "第一節",
+     "title": "作業系統與資料結構 108 年",
      "read": "照簡章的考試節次與時間作答，不看書不查資料",
      "practice": "只對答案算分，不訂正"
     },
     {
-     "subject": "ca",
-     "time": "依考試時程",
-     "title": "計算機結構 108 年",
-     "read": "同上",
-     "practice": "記錄每科分數"
+     "subject": "dm",
+     "time": "第二節",
+     "title": "離散數學 108 年（挑一半）",
+     "read": "新考卷離散和線代在同一節：挑配分加起來約 50 分的題目，限時 50 分鐘",
+     "practice": "記錄分數；沒挑的題目檢討日再寫"
     },
     {
-     "subject": "osds",
-     "time": "依考試時程",
-     "title": "作業系統與資料結構 108 年",
-     "read": "同上",
-     "practice": "記錄每科分數"
+     "subject": "la",
+     "time": "第二節",
+     "title": "線代：中正 115 年數學的線代部分",
+     "read": "接著離散寫，限時 50 分鐘",
+     "practice": "記錄分數",
+     "link": "notes/la.html#u0"
     }
    ],
    "review": [
@@ -2554,8 +3121,19 @@ window.EXAMS.push({
      "link": "notes/os.html#u7"
     }
    ],
-   "note": "模考日就是考試日的預演，連午餐和休息時間都照考試那天安排。",
+   "note": "模考日就是考試日的預演：第一節 OS／資結，休息後第二節離散＋線代，連午餐和休息時間都照考試那天安排。",
    "tag": "模考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "依考試時程",
+      "title": "計算機結構 108 年",
+      "read": "同上",
+      "practice": "記錄每科分數"
+     }
+    }
+   },
    "id": "d53"
   },
   {
@@ -2567,14 +3145,15 @@ window.EXAMS.push({
      "time": "上午",
      "title": "離散：逐題檢討",
      "read": "每個錯題找出原因，回教材對應單元",
-     "practice": "同主題補 5 題"
+     "practice": "同主題補 5 題；模考沒挑的題目補寫"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：逐題檢討",
+     "title": "線代：逐題檢討",
      "read": "每個錯題找出原因，回教材對應單元",
-     "practice": "同主題補 5 題"
+     "practice": "同主題補 5 題（各單元的「換你試試」和變化題）",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -2595,6 +3174,17 @@ window.EXAMS.push({
     }
    ],
    "tag": "檢討",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：逐題檢討",
+      "read": "每個錯題找出原因，回教材對應單元",
+      "practice": "同主題補 5 題"
+     }
+    }
+   },
    "id": "d54"
   },
   {
@@ -2609,12 +3199,12 @@ window.EXAMS.push({
      "practice": "訂正"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "Mutlu 期末考一份（計時）",
-     "read": "ETH 考古題頁，附詳解",
+     "title": "線代：各單元抽 1 題（限時）",
+     "read": "從單元 1–7 的「換你試試」各抽 1 題（優先挑標「變化題」的），限時 50 分鐘",
      "practice": "訂正",
-     "link": "notes/arch.html#res"
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -2636,6 +3226,18 @@ window.EXAMS.push({
    ],
    "optional": true,
    "tag": "模考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "Mutlu 期末考一份（計時）",
+      "read": "ETH 考古題頁，附詳解",
+      "practice": "訂正",
+      "link": "notes/arch.html#res"
+     }
+    }
+   },
    "id": "d55"
   },
   {
@@ -2651,12 +3253,12 @@ window.EXAMS.push({
      "link": "notes/discrete.html#mix"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：cache＋pipeline＋分支 30 題",
-     "read": "每題限時 6 分鐘",
+     "title": "線代：計算題速刷 18 題",
+     "read": "RREF、反矩陣、行列式、特徵值、對角化、最小平方各 3 題，每題限時 6 分鐘，算完都要驗算",
      "practice": "錯的記入錯題本",
-     "link": "notes/arch.html#mix"
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -2678,6 +3280,18 @@ window.EXAMS.push({
     }
    ],
    "tag": "衝刺",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：cache＋pipeline＋分支 30 題",
+      "read": "每題限時 6 分鐘",
+      "practice": "錯的記入錯題本",
+      "link": "notes/arch.html#mix"
+     }
+    }
+   },
    "id": "d56"
   },
   {
@@ -2685,25 +3299,26 @@ window.EXAMS.push({
    "title": "全真模考 #3：中山 115 年",
    "blocks": [
     {
-     "subject": "dm",
-     "time": "依考試時程",
-     "title": "離散數學 115 年",
+     "subject": "osds",
+     "time": "第一節",
+     "title": "作業系統與資料結構 115 年",
      "read": "照簡章的考試節次與時間作答，不看書不查資料",
      "practice": "只對答案算分，不訂正"
     },
     {
-     "subject": "ca",
-     "time": "依考試時程",
-     "title": "計算機結構 115 年",
-     "read": "同上",
-     "practice": "記錄每科分數"
+     "subject": "dm",
+     "time": "第二節",
+     "title": "離散數學 115 年（挑一半）",
+     "read": "新考卷離散和線代在同一節：挑配分加起來約 50 分的題目，限時 50 分鐘",
+     "practice": "記錄分數；沒挑的題目檢討日再寫"
     },
     {
-     "subject": "osds",
-     "time": "依考試時程",
-     "title": "作業系統與資料結構 115 年",
-     "read": "同上",
-     "practice": "記錄每科分數"
+     "subject": "la",
+     "time": "第二節",
+     "title": "線代：中正 114 年數學的線代部分",
+     "read": "接著離散寫，限時 50 分鐘",
+     "practice": "記錄分數",
+     "link": "notes/la.html#u0"
     }
    ],
    "review": [
@@ -2716,8 +3331,19 @@ window.EXAMS.push({
      "link": "notes/os.html#u7"
     }
    ],
-   "note": "115 年是新格式（離散改成簡答＋計算、計結按章節出題），116 年很可能沿用。這份讀教材時看過，現在整份限時重考，練的是格式和速度。",
+   "note": "115 年離散改成簡答＋計算，116 年的離散部分很可能沿用。這份讀教材時看過，現在限時重考，練的是格式和速度。",
    "tag": "模考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "依考試時程",
+      "title": "計算機結構 115 年",
+      "read": "同上",
+      "practice": "記錄每科分數"
+     }
+    }
+   },
    "id": "d57"
   },
   {
@@ -2729,14 +3355,15 @@ window.EXAMS.push({
      "time": "上午",
      "title": "離散：逐題檢討",
      "read": "每個錯題找出原因，回教材對應單元",
-     "practice": "同主題補 5 題"
+     "practice": "同主題補 5 題；模考沒挑的題目補寫"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結：逐題檢討",
+     "title": "線代：逐題檢討",
      "read": "每個錯題找出原因，回教材對應單元",
-     "practice": "同主題補 5 題"
+     "practice": "同主題補 5 題（各單元的「換你試試」和變化題）",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -2757,6 +3384,17 @@ window.EXAMS.push({
     }
    ],
    "tag": "檢討",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結：逐題檢討",
+      "read": "每個錯題找出原因，回教材對應單元",
+      "practice": "同主題補 5 題"
+     }
+    }
+   },
    "id": "d58"
   },
   {
@@ -2771,11 +3409,12 @@ window.EXAMS.push({
      "practice": "仍然錯的抄到「考前小卡」"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結 ★★ 題目",
+     "title": "線代 ★★ 題目",
      "read": "只做標 ★★ 的",
-     "practice": "仍然錯的抄到「考前小卡」"
+     "practice": "仍然錯的抄到「考前小卡」",
+     "link": "notes/la.html#u0"
     },
     {
      "subject": "osds",
@@ -2796,6 +3435,17 @@ window.EXAMS.push({
     }
    ],
    "tag": "複習",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結 ★★ 題目",
+      "read": "只做標 ★★ 的",
+      "practice": "仍然錯的抄到「考前小卡」"
+     }
+    }
+   },
    "id": "d59"
   },
   {
@@ -2811,12 +3461,12 @@ window.EXAMS.push({
      "link": "notes/discrete.html#u5"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結公式總表默寫",
-     "read": "默寫後對照，漏掉的重背",
-     "practice": "多執行緒、DRAM refresh 各再算一題",
-     "link": "notes/arch.html#u6"
+     "title": "線代公式與定理默寫",
+     "read": "默寫後對照，漏掉的重背：行列式性質、可逆矩陣定理、特徵值性質、常見陷阱",
+     "practice": "3×3 的行列式、反矩陣、特徵值各手算一題（不用計算機）",
+     "link": "notes/la.html#u8-3"
     },
     {
      "subject": "osds",
@@ -2838,6 +3488,18 @@ window.EXAMS.push({
     }
    ],
    "tag": "衝刺",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結公式總表默寫",
+      "read": "默寫後對照，漏掉的重背",
+      "practice": "多執行緒、DRAM refresh 各再算一題",
+      "link": "notes/arch.html#u6"
+     }
+    }
+   },
    "id": "d60"
   },
   {
@@ -2852,17 +3514,18 @@ window.EXAMS.push({
      "practice": "檢討"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "計結 10 題限時",
-     "read": "同上",
-     "practice": "檢討"
+     "title": "線代 10 題限時",
+     "read": "是非題、選擇題、計算題都要有：從單元 8 和各單元例題挑沒做過或錯過的",
+     "practice": "檢討",
+     "link": "notes/la.html#u8"
     },
     {
      "subject": "osds",
      "time": "晚上",
      "title": "OS／資結 10 題限時",
-     "read": "同上",
+     "read": "從各年考古題挑沒做過或錯過的",
      "practice": "檢討"
     }
    ],
@@ -2878,6 +3541,17 @@ window.EXAMS.push({
    ],
    "optional": true,
    "tag": "模考",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "計結 10 題限時",
+      "read": "同上",
+      "practice": "檢討"
+     }
+    }
+   },
    "id": "d61"
   },
   {
@@ -2892,18 +3566,19 @@ window.EXAMS.push({
      "practice": "考前兩天只看這些"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "考前小卡：計結",
-     "read": "整理成 1–2 頁",
-     "practice": "確認簡章規定：不可用計算機"
+     "title": "考前小卡：線代",
+     "read": "整理成 1–2 頁：步驟模板＋常見陷阱",
+     "practice": "確認簡章規定：兩節都不能用計算機",
+     "link": "notes/la.html#u8-3"
     },
     {
      "subject": "osds",
      "time": "晚上",
      "title": "考前小卡：OS／資結",
      "read": "整理成 1–2 頁",
-     "practice": "準備准考證、身分證、文具"
+     "practice": "準備應考證、身分證、文具"
     }
    ],
    "review": [
@@ -2917,6 +3592,17 @@ window.EXAMS.push({
     }
    ],
    "tag": "衝刺",
+   "legacy": {
+    "blocks": {
+     "la": {
+      "subject": "ca",
+      "time": "下午",
+      "title": "考前小卡：計結",
+      "read": "整理成 1–2 頁",
+      "practice": "確認簡章規定：不可用計算機"
+     }
+    }
+   },
    "id": "d62"
   }
  ],
@@ -2935,11 +3621,12 @@ window.EXAMS.push({
      "practice": "保持手感：挑 3 題簡單的計數題"
     },
     {
-     "subject": "ca",
+     "subject": "la",
      "time": "下午",
-     "title": "看計結考前小卡",
+     "title": "看線代考前小卡",
      "read": "不做新題",
-     "practice": "挑 3 題 cache／pipeline 練手"
+     "practice": "保持手感：3×3 的行列式、反矩陣、特徵值各算一題",
+     "link": "notes/la.html#u8-3"
     },
     {
      "subject": "osds",
@@ -2960,22 +3647,22 @@ window.EXAMS.push({
     {
      "subject": "dm",
      "time": "上午",
-     "title": "翻一遍三科小卡",
-     "read": "",
+     "title": "翻一遍考前小卡",
+     "read": "離散、線代、OS／資結",
      "practice": ""
     },
     {
-     "subject": "ca",
+     "subject": "",
      "time": "下午",
-     "title": "確認試場、交通、准考證",
-     "read": "看試場分配公告，必要時先去看考場",
+     "title": "確認試場、交通、應考證",
+     "read": "試場資訊最晚考前 3 天開放查詢，必要時先去看考場",
      "practice": ""
     },
     {
      "subject": "osds",
      "time": "晚上",
      "title": "整理考試用品後休息",
-     "read": "准考證、身分證、文具、手錶",
+     "read": "應考證、身分證、文具、手錶",
      "practice": "最晚 23:00 睡"
     }
    ],
@@ -3009,7 +3696,7 @@ window.EXAMS.push({
    "rest": [
     0
    ],
-   "desc": "打底期照單元讀，但週考減半；考古題從 104 年做起，100–103 年有空再做。每個單元先做小考再讀，寫得出來的小節快速帶過。"
+   "desc": "打底期照單元讀，但週考減半；考古題從 104 年做起，100–103 年有空再做。每個單元先做小考再讀，寫得出來的小節快速帶過（線代沒學過，照順序讀）。"
   },
   {
    "min": 40,
@@ -3036,7 +3723,7 @@ window.EXAMS.push({
    "rest": [
     0
    ],
-   "desc": "不讀新單元。每天一份近年考古題（限時），寫完把錯的題目對應的教材小節讀懂；睡前背公式、翻錯題本。"
+   "desc": "不讀新單元。每天一份近年考古題（限時），寫完把錯的題目對應的教材小節讀懂；睡前背公式、翻錯題本。線代例外：還沒讀的單元照順序排在下午。"
   }
  ],
  "compress": [
@@ -3336,6 +4023,165 @@ window.EXAMS.push({
    ]
   }
  ],
+ "lanes": {
+  "la": {
+   "items": [
+    {
+     "title": "方程組：觀念課、列運算與 RREF",
+     "read": "先讀第 0 節（怎麼考、怎麼準備），再讀觀念課 1.0：三種列運算、pivot、自由變數",
+     "practice": "1.0 的「換你試試」T-1～T-3 自己寫完再看答案",
+     "link": "notes/la.html#u1-0"
+    },
+    {
+     "title": "方程組：解的個數、LU 分解",
+     "read": "教材 1.1–1.2：先看 rank 判斷有幾個解再寫通解；LU 是把消去用的倍數存起來",
+     "practice": "例題 110 Q1、101 Q6 先遮詳解自己做；換你試試 114 Q1 和 k、m 變化題",
+     "link": "notes/la.html#u1-1"
+    },
+    {
+     "title": "方程組：Cramer、從通解推回矩陣",
+     "read": "教材 1.3–1.4",
+     "practice": "例題 104 Q4、中正 115 Q5；做單元 1 觀念小考",
+     "link": "notes/la.html#u1-3"
+    },
+    {
+     "title": "矩陣：乘法的意義、反矩陣",
+     "read": "觀念課 2.0（欄的組合、AB 不一定等於 BA）＋教材 2.1 的 [A | I] 列運算法",
+     "practice": "例題 111 Q1；換你試試 113 Q2，算完一定要乘回去驗算",
+     "link": "notes/la.html#u2-0"
+    },
+    {
+     "title": "矩陣：伴隨矩陣、證明題",
+     "read": "教材 2.2：伴隨矩陣、(AB) 反矩陣的順序、idempotent 的證明寫法",
+     "practice": "例題 100 Q3.2、102 Q3(a)、106 Q1；換你試試 T-1、T-2",
+     "link": "notes/la.html#u2-2"
+    },
+    {
+     "title": "行列式：計算與性質",
+     "read": "教材 2.3：先背性質表，再練降階、化上三角、分區塊三種算法",
+     "practice": "例題中正 109 Q1、114 Q2.1、112 Q1、114 Q2.2；換你試試 T-1～T-3",
+     "link": "notes/la.html#u2-3"
+    },
+    {
+     "title": "行列式：可逆矩陣定理",
+     "read": "教材 2.4：一張表串起行列式、rank、解的個數、特徵值",
+     "practice": "例題中正 115 Q1、109 #17；做單元 2 觀念小考",
+     "link": "notes/la.html#u2-4"
+    },
+    {
+     "title": "向量空間：觀念課、判斷子空間",
+     "read": "觀念課 3.0（span、獨立、基底、維度）＋教材 3.1 的三個條件",
+     "practice": "例題中正 113 Q2、112 Q1(b)、109 #23；換你試試 3.1 T-1",
+     "link": "notes/la.html#u3-0"
+    },
+    {
+     "title": "向量空間：獨立、基底與維度",
+     "read": "教材 3.2–3.3：都是「排成矩陣、化簡、看 pivot」",
+     "practice": "例題 108 Q5、中正 115 Q3、112 Q1(e)、中正 109 Q2、110 Q2、114 Q2",
+     "link": "notes/la.html#u3-2"
+    },
+    {
+     "title": "向量空間：四大子空間、rank–nullity",
+     "read": "教材 3.4：從 RREF 讀出四個子空間的基底",
+     "practice": "例題中正 110 Q1、114 Q3、100 Q3.3、109 #11–#15；換你試試 T-1、T-2",
+     "link": "notes/la.html#u3-4"
+    },
+    {
+     "title": "向量空間：座標與換底",
+     "read": "教材 3.5：換底矩陣的方向最容易寫反，寫完代一個向量檢查",
+     "practice": "例題中正 111 Q3、108 Q1；做單元 3 觀念小考",
+     "link": "notes/la.html#u3-5"
+    },
+    {
+     "title": "線性轉換：觀念課、標準矩陣",
+     "read": "觀念課 4.0＋教材 4.1：基底送到哪裡，矩陣的欄就是什麼",
+     "practice": "例題 102 Q3(d)、中正 114 Q1、112 Q4、109 #22",
+     "link": "notes/la.html#u4-0"
+    },
+    {
+     "title": "線性轉換：旋轉、kernel 與一對一",
+     "read": "教材 4.2–4.3：旋轉的次方只要看角度；一對一就是 kernel 只有零向量",
+     "practice": "例題 111 Q2、105 Q4、109 #19、中正 115 Q2",
+     "link": "notes/la.html#u4-2"
+    },
+    {
+     "title": "線性轉換：基底下的矩陣、相似",
+     "read": "教材 4.4：同一個轉換換一組基底，矩陣就變成相似的矩陣",
+     "practice": "例題中正 110 Q4（＝109 Q4）；做單元 4 觀念小考",
+     "link": "notes/la.html#u4-4"
+    },
+    {
+     "title": "特徵值：觀念課、3×3 的特徵值與特徵向量",
+     "read": "觀念課 5.0＋教材 5.1：3×3 特徵多項式的公式要背",
+     "practice": "例題 106 Q3、113 Q1、110 Q2；換你試試 105 Q1 和 T-2",
+     "link": "notes/la.html#u5-0"
+    },
+    {
+     "title": "特徵值：對角化、A 的 n 次方",
+     "read": "教材 5.2–5.3：重根時數特徵向量夠不夠；A 的 n 次方用 P、D、P 的反矩陣來算",
+     "practice": "例題 108 Q2、107 Q5、103 Q4、中正 114 Q4、100 Q4",
+     "link": "notes/la.html#u5-2"
+    },
+    {
+     "title": "特徵值：反推矩陣、馬可夫鏈",
+     "read": "教材 5.4–5.5",
+     "practice": "例題 115 Q4、中正 109 Q5、102 Q4",
+     "link": "notes/la.html#u5-4"
+    },
+    {
+     "title": "特徵值：性質總表",
+     "read": "教材 5.6：行列式＝特徵值相乘、trace＝特徵值相加，是非題最常考",
+     "practice": "例題 109 #6–#10、108 Q3、中正 113 Q4；做單元 5 觀念小考",
+     "link": "notes/la.html#u5-6"
+    },
+    {
+     "title": "內積：觀念課、角度、平面、投影",
+     "read": "觀念課 6.0＋教材 6.1–6.2",
+     "practice": "例題 103 Q2、103 Q3、中正 111 Q2、113 Q1、中正 108 Q2、108 Q5、110 Q3",
+     "link": "notes/la.html#u6-0"
+    },
+    {
+     "title": "內積：Gram–Schmidt、QR、最小平方",
+     "read": "教材 6.3–6.4：最小平方就是解正規方程（normal equation）",
+     "practice": "例題 103 Q5、中正 112 Q3、111 Q5、112 Q2、中正 108 Q3",
+     "link": "notes/la.html#u6-3"
+    },
+    {
+     "title": "內積：一般的內積空間",
+     "read": "教材 6.5：一條一條檢查內積的條件；函數的內積是積分",
+     "practice": "例題 100 Q3.1、中正 115 Q6、113 Q5；做單元 6 觀念小考",
+     "link": "notes/la.html#u6-5"
+    },
+    {
+     "title": "對稱矩陣：觀念課、正交對角化",
+     "read": "觀念課 7.0＋教材 7.1–7.2：對稱矩陣不同特徵值的特徵向量互相垂直",
+     "practice": "例題 100 Q3.4、中正 109 Q3、104 Q5、中正 108 Q4、115 Q4",
+     "link": "notes/la.html#u7-0"
+    },
+    {
+     "title": "對稱矩陣：SVD、說明題範本",
+     "read": "教材 7.3–7.4：SVD 從 A 轉置乘 A 開始；英文說明題照範本寫",
+     "practice": "例題 107 Q6、中正 115 Q7、115 Q3、中正 110 Q5、112 Q2；做單元 7 觀念小考",
+     "link": "notes/la.html#u7-3"
+    },
+    {
+     "title": "綜合：反例工具箱、是非題、選擇題",
+     "read": "教材 8.0–8.3：先記住幾個反例矩陣，是非題就判斷得快",
+     "practice": "8.1 中山 109 是非題、8.2 選擇題先自己做再看答案；8.4 模擬考留到模考日",
+     "link": "notes/la.html#u8-0"
+    }
+   ],
+   "review": "不看答案重做〈{title}〉的例題（{when}學的）",
+   "spill": "線代的單元還沒讀完，今天下午先讀單元；原本的「{title}」有空再做。",
+   "left": "線代還有 {n} 節排不進行程（從〈{title}〉開始）：用休息日或晚上補，先讀觀念課和例題。",
+   "fallback": {
+    "title": "線代：錯題與觀念小考重做",
+    "read": "線代的單元都排完了：重做錯題本上線代的題目",
+    "practice": "各單元的觀念小考再做一次",
+    "link": "notes/la.html#u8"
+   }
+  }
+ },
  "notes": [
   {
    "slug": "method",
@@ -3351,11 +4197,11 @@ window.EXAMS.push({
    "url": "notes/discrete.html"
   },
   {
-   "slug": "arch",
-   "subject": "ca",
-   "title": "計算機結構",
-   "desc": "9 個單元各有觀念課：效能（含 MIPS 值、功耗）、cache（含進階方法）、虛擬記憶體、pipeline（含單週期、多週期 datapath）、分支、多執行緒、DRAM、平行（含多處理器、Tomasulo）、ISA 與算術（含 MIPS 組合語言、加法器與乘法器）",
-   "url": "notes/arch.html"
+   "slug": "la",
+   "subject": "la",
+   "title": "線性代數",
+   "desc": "116 年新考科，從頭教起：8 個單元各有觀念課，中山乙組工數 100–115 年的線代題、中正數學 108–115 年的線代部分全部有詳解：方程組、反矩陣與行列式、向量空間、線性轉換、特徵值與對角化、內積與最小平方、對稱矩陣與 SVD、是非題與模擬考",
+   "url": "notes/la.html"
   },
   {
    "slug": "os",
@@ -3370,26 +4216,53 @@ window.EXAMS.push({
    "title": "資料結構",
    "desc": "7 個單元各有觀念課：C 程式追蹤、排序（含下界）、樹（含運算式、Huffman）、雜湊（含理論）、圖（含 BFS／DFS）、遞迴計數與 DP、進階資料結構（紅黑樹、B-tree、heap、treap）",
    "url": "notes/ds.html"
+  },
+  {
+   "slug": "arch",
+   "subject": "ca",
+   "title": "計算機結構（選讀）",
+   "desc": "116 年甲組不考，留著當參考：OS 的分頁、TLB、cache 跟這裡重疊。9 個單元：效能、cache、虛擬記憶體、pipeline 與 datapath、分支、多執行緒、DRAM、平行、ISA 與算術",
+   "url": "notes/arch.html"
   }
  ],
  "strategy": [
   {
-   "title": "你的兩個弱科就是總分的 2/3",
-   "body": "中山資工甲組考計算機結構、作業系統與資料結構、離散數學三科，成績直接相加。離散和計結占了三分之二，所以不能放棄任何一科。計畫把精神最好的上午和下午留給這兩科，OS/資結放在晚上。",
+   "title": "116 年起考兩節，計結換成線代",
+   "body": "簡章寫明甲組筆試兩節：第一節「作業系統與資料結構」、第二節「離散數學與線性代數」，總成績是兩節相加，同分時比「作業系統與資料結構」，兩節都不能用計算機。計算機結構不考了，教材留著當選讀（OS 的分頁、TLB 跟它重疊）。",
    "src": [
     0
    ]
   },
   {
-   "title": "弱科其實是題型最固定的科目",
-   "body": "111–115 年的離散，計數、生成函數、遞迴每年都佔一半以上；圖論、群論 111–115 年幾乎沒考，100–107 年卻常考，教材已補上；計結每年都在算 CPI、Amdahl、AMAT、cache 位元數、pipeline 與分支。教材把這五年的題目全部拆成單元，照單元把模板練熟，弱科也能穩定拿分。",
+   "title": "OS／資結一節就占一半",
+   "body": "以前三科各占三分之一，現在 OS／資結自己就是一半，同分還先比它。這是你比較強的一節，計畫每天晚上都排，考古題期每天一份；重點是穩定、不失分，名詞閃卡每天 10 分鐘不要斷。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "title": "線代沒有甲組考古題：用中山乙組和中正準備",
+   "body": "中山乙組「工程數學」100–115 年每年都有 2–3 題線代，是資工系自己出的；中正資工「數學」前 50 分線代、後 50 分離散，跟新考卷同格式。教材把兩校的線代題全部拆成單元：中山偏計算（特徵值、對角化、反矩陣、行列式），中正偏觀念（向量空間、基底、rank）。離散和線代各占多少分簡章沒寫，先當各半。",
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "title": "線代從頭學：照順序、每天下午一節",
+   "body": "下午改讀線代，24 節照單元順序排，前面的單元是後面的工具（求特徵向量就是解方程組）。已經照舊行程讀過計結的天照舊顯示，線代從你下一個還沒做的讀書天開始排；單元讀完以前，考古題期下午的線代考古題先讓給還沒讀的單元。",
+   "src": []
+  },
+  {
+   "title": "離散的題型最固定",
+   "body": "111–115 年的離散，計數、生成函數、遞迴每年都佔一半以上；圖論、群論 111–115 年幾乎沒考，100–107 年卻常考，教材已補上。新考卷離散只剩大約一半的時間，這三塊更要寫得又快又準。",
    "src": [
     7
    ]
   },
   {
    "title": "知道出題來源，就知道去哪裡找練習題",
-   "body": "計結 113 年幾乎全是 Patterson & Hennessy 課本習題，112、114 年是 Onur Mutlu（ETH／CMU）課程考題的風格；OS 的填空和觀念題幾乎都是恐龍書原文。所以計結多做 COD 習題和 Mutlu 附詳解的考古題，OS 把恐龍書名詞做成閃卡。",
+   "body": "OS 的填空和觀念題幾乎都是恐龍書原文，所以把恐龍書名詞做成閃卡。線代的中山乙組 103 年和中正 111 年考了同一個 Anton《Elementary Linear Algebra》的例題矩陣，兩校都大量用課本例題，所以多做 Anton 的例題。",
    "src": [
     7,
     8
@@ -3397,7 +4270,7 @@ window.EXAMS.push({
   },
   {
    "title": "111–115 拆成教材，108–109 留做模考",
-   "body": "最近五年的題目用來學（每題都有詳解），100–110 年近年沒考但以前常考的題型（磁碟排程、運算式、datapath、圖論、群論、紅黑樹與 B-tree、MIPS 組合語言等）也挑進教材；108、109 年先不要碰，留到一月當全真模考。110 年第一天已用來診斷。115 年是新格式，衝刺期再整份重考一次。",
+   "body": "最近五年的題目用來學（每題都有詳解），100–110 年近年沒考但以前常考的題型（磁碟排程、運算式、圖論、群論、紅黑樹與 B-tree 等）也挑進教材；108、109 年先不要碰，留到一月當全真模考。110 年第一天已用來診斷。115 年離散是新格式，衝刺期再整份重考一次。",
    "src": [
     7
    ]
@@ -3406,33 +4279,28 @@ window.EXAMS.push({
    "title": "主動回想＋間隔複習，不要重讀",
    "body": "研究評價最高的讀書方法是練習測驗和分散練習，重讀和畫重點效果最差。所以每個單元都先做小考再看答案、錯題在 3、7、14 天後各重做一次、每 5 天一次週考。",
    "src": [
-    9
+    11
    ]
   },
   {
    "title": "弱科先看範例，再逐步自己做",
-   "body": "新手先研究完整的解題範例學得最快，熟練後要改成自己解。離散、計結第一次讀時先看懂例題每一步，第二次遮住詳解，第三次限時獨立做。",
+   "body": "新手先研究完整的解題範例學得最快，熟練後要改成自己解。離散、線代第一次讀時先看懂例題每一步，第二次遮住詳解，第三次限時獨立做。",
    "src": [
-    10
-   ]
-  },
-  {
-   "title": "115 年格式改了，116 很可能沿用",
-   "body": "115 年離散改成 10 題簡答（只寫答案）＋ 3 題計算，計結改成按章節出題、概念與簡單計算為主。答案正確和速度變得更重要，衝刺期要用這個格式練限時。",
-   "src": [
-    7
+    12
    ]
   },
   {
    "title": "多報幾間當保險",
-   "body": "中山資工甲組近年錄取率很低（113 學年度報名 1386 人、招 28 人，約 2%；實際到考人數通常比報名少）。同時報考考科相近的學校（例如中正、中興、中央），注意考試日期不要撞期。",
+   "body": "中山資工甲組近年錄取率很低（113 學年度報名 1386 人、招 28 人，約 2%；實際到考人數通常比報名少）。中興資工甲組也考「離散數學與線性代數」，中正資工的「數學」也是線代＋離散，這次準備的線代可以一起用；注意考試日期不要撞期。",
    "src": [
-    1
+    1,
+    9,
+    8
    ]
   },
   {
    "title": "照時數調整份量",
-   "body": "這份計畫假設每天讀 8 小時左右（上午 3、下午 3、晚上 2.5）。如果白天要上課或上班，就把每天的三個區塊拆成兩天做，並優先保留離散和計結的部分。",
+   "body": "這份計畫假設每天讀 8 小時左右（上午 3、下午 3、晚上 2.5）。如果白天要上課或上班，就把每天的三個區塊拆成兩天做，並優先保留線代和離散的部分。",
    "src": []
   }
  ],
@@ -3446,11 +4314,12 @@ window.EXAMS.push({
    ]
   },
   {
-   "subject": "ca",
+   "subject": "la",
    "items": [
-    "Patterson & Hennessy《Computer Organization and Design》（RISC-V 版）：第 1、4、5 章習題",
-    "Onur Mutlu（ETH）計算機結構考古題與詳解；MIT 6.823 多執行緒習題",
-    "清大 OCW 黃婷婷計算機結構：中文講解"
+    "Anton《Elementary Linear Algebra》：中山、中正都常直接用它的例題",
+    "3Blue1Brown《線性代數的本質》：用動畫建立直覺（B 站有中文字幕版）",
+    "PrepareCSEMaster：資工所考生整理的中文線代筆記",
+    "本站教材：線性代數（中山乙組、中正的線代題全部詳解）"
    ]
   },
   {
@@ -3464,8 +4333,8 @@ window.EXAMS.push({
  ],
  "sources": [
   {
-   "label": "中山資工系：資訊工程碩士班（考科與計分方式）",
-   "url": "https://cse.nsysu.edu.tw/p/412-1205-19722.php?Lang=zh-tw"
+   "label": "中山 116 學年度碩士班考試入學簡章（PDF；資工系在第 33 頁）",
+   "url": "https://exam-acad.nsysu.edu.tw/exam_netlist/pdf_file/aca_master/TXpNME1URXhObVZzWlY5aWNtbGxabDloWTJGZmJXRnpkR1Z5TWpBeU5qRXhNakE9.pdf"
   },
   {
    "label": "聯合報：中山大學碩士班招考錄取率（113 學年度）",
@@ -3488,16 +4357,24 @@ window.EXAMS.push({
    "url": "https://oaa.nsysu.edu.tw/static/file/3/1003/attach/28/pta_246397_7587552_11872.pdf"
   },
   {
-   "label": "中山 110 學年度碩士班考試入學簡章（計分方式）",
-   "url": "https://exam-acad.nsysu.edu.tw/exam_netlist/pdf_file/aca_master/110ele_brief_41.pdf"
+   "label": "中山資工系：資訊工程碩士班（網頁上的考科還沒改成 116 年的，以簡章為準）",
+   "url": "https://cse.nsysu.edu.tw/p/412-1205-19722.php?Lang=zh-tw"
   },
   {
-   "label": "中山圖資處：碩士班歷屆考古題（資工系 111–115 年）",
+   "label": "中山圖資處：碩士班歷屆考古題（資工系甲組、乙組 100–115 年）",
    "url": "https://lis.nsysu.edu.tw/p/412-1001-6014.php?Lang=zh-tw"
   },
   {
-   "label": "Onur Mutlu 計算機結構考古題（ETH）",
-   "url": "https://safari.ethz.ch/architecture/fall2022/doku.php?id=exams"
+   "label": "中正資工系：碩士班歷屆考古題（「數學」＝線代＋離散）",
+   "url": "https://cs.ccu.edu.tw/p/404-1094-6488.php?Lang=zh-tw"
+  },
+  {
+   "label": "中興 116 學年度碩士班考試入學簡章（資工甲組也考離散數學與線性代數）",
+   "url": "https://recruit.nchu.edu.tw/grade-exam/master/116/116M_PAPER1031.pdf"
+  },
+  {
+   "label": "中興歷屆試題使用說明（要到圖書館查）",
+   "url": "https://recruit.nchu.edu.tw/grade-exam/GradeExamQuest.aspx"
   },
   {
    "label": "Dunlosky et al. (2013) 讀書方法研究摘要",
@@ -3537,13 +4414,21 @@ window.EXAMS.push({
    "109": "模考 #1",
    "108": "模考 #2"
   },
-  "note": "111–115 已拆進教材當例題，100–107、110 年近年沒考的題型也挑了一些進教材；108、109 先不要碰，留到一月當全真模考。資工系的 PDF 在圖資處考古題頁，檔名是 infoe_年度.pdf。下載時看試題上的「科目名稱」：要寫【資工系碩士班甲組】（計算機結構是甲組、乙組共用）。111–113 年考卷最上面印著「碩士班暨碩士在職專班招生考試試題」，那是整場考試的名稱（碩士班和在職專班同一次考），不代表這份是在職專班的題目。",
+  "note": "111–115 已拆進教材當例題，100–107、110 年近年沒考的題型也挑了一些進教材；108、109 先不要碰，留到一月當全真模考。資工系的 PDF 在圖資處考古題頁，檔名是 infoe_年度.pdf。下載時看試題上的「科目名稱」：離散、OS＋資結要寫【資工系碩士班甲組】；線代那一欄記的是【乙組】「工程數學」裡的線代題（乙組的線代題全部已經拆進線代教材），中正的「數學」在中正資工系的考古題頁。111–113 年考卷最上面印著「碩士班暨碩士在職專班招生考試試題」，那是整場考試的名稱（碩士班和在職專班同一次考），不代表這份是在職專班的題目。",
   "url": "https://lis.nsysu.edu.tw/p/412-1001-6014.php?Lang=zh-tw"
  },
  "links": [
   {
+   "label": "中山 116 學年度碩士班考試入學簡章（PDF）",
+   "url": "https://exam-acad.nsysu.edu.tw/exam_netlist/pdf_file/aca_master/TXpNME1URXhObVZzWlY5aWNtbGxabDloWTJGZmJXRnpkR1Z5TWpBeU5qRXhNakE9.pdf"
+  },
+  {
    "label": "中山圖資處：碩士班歷屆考古題",
    "url": "https://lis.nsysu.edu.tw/p/412-1001-6014.php?Lang=zh-tw"
+  },
+  {
+   "label": "中正資工系：碩士班歷屆考古題（數學＝線代＋離散）",
+   "url": "https://cs.ccu.edu.tw/p/404-1094-6488.php?Lang=zh-tw"
   },
   {
    "label": "中山資工系・資訊工程碩士班",

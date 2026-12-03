@@ -6,12 +6,12 @@
 <!-- 沒登入的話先把頁面藏起來（登入畫面在 assets/sync.js） -->
 <script>(function(){var d=document.documentElement;try{if(!localStorage.getItem("cgep-sb-auth")||/[?&]code=/.test(location.search))d.classList.add("gate")}catch(e){d.classList.add("gate")}})();</script>
 <link rel="stylesheet" href="assets/account.css?v=a79cf0f2">
-<title>學習方法：怎麼用這四份教材</title>
+<title>學習方法：怎麼用這些教材</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: textbook pages — sticky nav across the 5 notes, a table of contents beside one reading column; example / key / trap boxes and quiz answers set off by subject-neutral tints. */
+/* Layout: textbook pages — sticky nav across the 6 notes, a table of contents beside one reading column; example / key / trap boxes and quiz answers set off by subject-neutral tints. */
 :root {
   --paper: #f5f6f9; --card: #ffffff; --ink: #1a2130; --muted: #5a6376; --line: #dde1e9;
   --accent: #c42f3d; --accent-soft: #fbe8ea;
@@ -534,7 +534,7 @@ window.MathJax = {
 <body data-slug="method" data-split="0">
 <header class="top"><div class="wrap top-row">
   <a class="home" href="../index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>備考計畫</a>
-  <nav class="notes" aria-label="教材"><a href="method.html" aria-current="page">學習方法</a><a href="discrete.html">離散數學</a><a href="arch.html">計算機結構</a><a href="os.html">作業系統</a><a href="ds.html">資料結構</a></nav>
+  <nav class="notes" aria-label="教材"><a href="method.html" aria-current="page">學習方法</a><a href="discrete.html">離散數學</a><a href="la.html">線性代數</a><a href="os.html">作業系統</a><a href="ds.html">資料結構</a><a href="arch.html">計結（選讀）</a></nav>
 </div></header>
 <div class="wrap layout">
   <aside class="toc">
@@ -563,9 +563,11 @@ window.MathJax = {
     </div>
   </aside>
   <article>
-<h1 id="_1">學習方法：怎麼用這四份教材</h1>
-<p>這頁講三件事：中山這三科到底怎麼考、有研究支持的讀書方法、每天照什麼流程讀。四份教材（離散數學、計算機結構、作業系統、資料結構）都是從 <strong>111–115 學年度中山資工碩甲組考古題</strong>逐題拆出來的，每個觀念旁邊都標了它出現在哪一年第幾題。100–110 年以前常考、近年沒考的題型（磁碟排程、運算式、datapath、圖論、群論、紅黑樹與 B-tree、MIPS 組合語言、偏序與布林代數等）也補進去了；108、109 年留作模考，教材不用。</p>
+<h1 id="_1">學習方法：怎麼用這些教材</h1>
+<p>這頁講三件事：中山的兩節筆試到底怎麼考、有研究支持的讀書方法、每天照什麼流程讀。</p>
+<p>116 學年度起，甲組筆試改成兩節：第一節「<strong>作業系統與資料結構</strong>」、第二節「<strong>離散數學與線性代數</strong>」，<strong>計算機結構不考了</strong>。四份必讀教材裡，離散數學、作業系統、資料結構是從 <strong>111–115 學年度中山資工碩甲組考古題</strong>逐題拆出來的，每個觀念旁邊都標了它出現在哪一年第幾題；100–110 年以前常考、近年沒考的題型（磁碟排程、運算式、圖論、群論、紅黑樹與 B-tree、偏序與布林代數等）也補進去了。線性代數甲組沒考過，教材改用中山乙組「工程數學」的線代題和中正資工「數學」的線代部分。計算機結構的教材留著當選讀。108、109 年留作模考，教材不用。</p>
 <h2 id="exam">先看結論：中山怎麼考</h2>
+<p>116 年的簡章寫明：總成績是兩節相加，同分時先比「作業系統與資料結構」；兩節都<strong>不能用計算機</strong>。</p>
 <table>
 <thead>
 <tr>
@@ -577,34 +579,38 @@ window.MathJax = {
 </thead>
 <tbody>
 <tr>
-<td>離散數學</td>
+<td>作業系統與資料結構（第一節）</td>
+<td>OS：名詞填空 20%（113–115 每年都有）＋觀念解釋；資結：C 程式輸出、排序、樹、雜湊、圖</td>
+<td>OS 名詞幾乎都是恐龍書（Silberschatz《Operating System Concepts》）原文；111 年 OS 計算題是 Tanenbaum《Modern Operating Systems》的習題</td>
+<td>OS 背恐龍書名詞＋幾個計算模板；資結練「手動追蹤」：C 程式、排序過程、樹的插入刪除</td>
+</tr>
+<tr>
+<td>離散數學（第二節）</td>
 <td>8–10 題計算／證明，每題 10%；115 年改成 10 題簡答（70 分）＋ 3 題計算（30 分）</td>
 <td>很像 Grimaldi《Discrete and Combinatorial Mathematics》的習題風格：計數、生成函數、遞迴、數論</td>
 <td>每年都考的是<strong>計數、生成函數、遞迴關係</strong>，這三塊先拿穩就有一半以上分數</td>
 </tr>
 <tr>
-<td>計算機結構</td>
-<td>5–7 大題，計算為主、夾觀念解釋</td>
-<td>113 年幾乎全是 Patterson &amp; Hennessy《Computer Organization and Design》課本習題；112、114 年是 Onur Mutlu（ETH／CMU）計算機結構課的考題風格；115 年改成「概念＋簡單計算」</td>
-<td><strong>效能（CPI／Amdahl／AMAT）、cache、虛擬記憶體、pipeline 與分支</strong>每年都有；再加 Mutlu 的 DRAM refresh、多執行緒</td>
-</tr>
-<tr>
-<td>作業系統與資料結構</td>
-<td>OS：名詞填空 20%（113–115 每年都有）＋觀念解釋；資結：C 程式輸出、排序、樹、雜湊、圖</td>
-<td>OS 名詞幾乎都是恐龍書（Silberschatz《Operating System Concepts》）原文；111 年 OS 計算題是 Tanenbaum《Modern Operating Systems》的習題</td>
-<td>OS 背恐龍書名詞＋幾個計算模板；資結練「手動追蹤」：C 程式、排序過程、樹的插入刪除</td>
+<td>線性代數（第二節，新科目）</td>
+<td>甲組沒考過。中山乙組工數每年 2–3 題線代，幾乎都是計算；中正資工數學前 50 分是線代，計算加是非題、選擇題</td>
+<td>兩校都大量用 Anton《Elementary Linear Algebra》的例題（中山乙組 103 Q4 和中正 111 Q4 是同一個矩陣）</td>
+<td>先練計算模板：<strong>解方程組、反矩陣與行列式、特徵值與對角化</strong>；再補向量空間、基底、rank 的觀念和是非題</td>
 </tr>
 </tbody>
 </table>
+<p>第二節是兩科合成一張考卷，各佔幾分還沒公布。行程表先假設各半：離散和線代各約 50 分、50 分鐘，所以離散每題能用的時間大約是以前的一半，模考時要照這個時間練。</p>
 <div class="admonition key">
 <p class="admonition-title">這代表什麼</p>
-<p>你的兩個弱科（離散、計結）其實是<strong>題型最固定</strong>的兩科：離散每年都在考同一批計數技巧，計結每年都在算 CPI、AMAT、cache 位元數、pipeline stall。把這些模板練熟，弱科也能穩定拿分。</p>
+<ul>
+<li>第二節兩科都是弱科：離散你本來就弱，線代是新科目、要從頭學。但兩科都是<strong>題型最固定</strong>的科目：離散每年都在考同一批計數技巧；中山乙組的線代 16 年裡有 13 年考特徵值或對角化，其餘多半是解方程組、反矩陣、行列式。把這些模板練熟，弱科也能穩定拿分。</li>
+<li>第一節「作業系統與資料結構」一節就佔總分一半，同分時還先比這一節，所以晚上的 OS／資結一天都不要停。</li>
+</ul>
 </div>
 <div class="admonition trap">
 <p class="admonition-title">兩個要注意的地方</p>
 <ul>
-<li><strong>不能用計算機</strong>，三科都是。<span class="arithmatex">\(2^{10}=1024\)</span>、<span class="arithmatex">\(3^5=243\)</span> 這種要熟，答案可以留成 <span class="arithmatex">\(\frac{3^{26}+3}{4}\)</span> 這種形式。</li>
-<li>離散題目寫明「沒有 detailed steps 不給分」，計結和 OS 寫明「不清楚的地方請先寫出你的假設」。<strong>過程和假設本身就是分數。</strong></li>
+<li><strong>不能用計算機</strong>，兩節都是。<span class="arithmatex">\(2^{10}=1024\)</span>、<span class="arithmatex">\(3^5=243\)</span> 這種要熟，答案可以留成 <span class="arithmatex">\(\frac{3^{26}+3}{4}\)</span> 這種形式；線代的 3×3 行列式、反矩陣也都是手算，算完一定要代回去驗算。</li>
+<li>離散題目寫明「沒有 detailed steps 不給分」，OS 寫明「不清楚的地方請先寫出你的假設」；線代的計算題也一樣，<strong>每一步列運算都寫出來</strong>。<strong>過程和假設本身就是分數。</strong></li>
 </ul>
 </div>
 <h2 id="methods">五個有研究支持的方法</h2>
@@ -635,7 +641,7 @@ window.MathJax = {
 <p><strong>是什麼</strong>：新手先研究完整的解題範例，比直接硬做題學得快（worked-example effect）；接著把範例的步驟一步步遮掉讓自己補（fading）。但熟練以後，範例就沒那麼有效了，這叫 expertise reversal（<a href="https://en.wikipedia.org/wiki/Worked-example_effect">Worked-example effect</a>）。</p>
 <p><strong>怎麼用</strong>：</p>
 <ul>
-<li>教材的每個「例題」框都是完整詳解。弱科（離散、計結）第一次讀時，<strong>先看懂例題的每一步</strong>，再做小考。</li>
+<li>教材的每個「例題」框都是完整詳解。弱科（離散、線代）第一次讀時，<strong>先看懂例題的每一步</strong>，再做小考。</li>
 <li>第二次遇到同類題：遮住詳解，只看第一行提示自己做。</li>
 <li>第三次：完全獨立做，限時。</li>
 </ul>
@@ -655,7 +661,7 @@ window.MathJax = {
 </ul>
 </div>
 <h2 id="daily">每天的讀書流程</h2>
-<p>行程表每天分三個區塊（上午離散、下午計結、晚上 OS／資結）。每個區塊都照這個流程：</p>
+<p>行程表每天分三個區塊（上午離散、下午線代、晚上 OS／資結）。每個區塊都照這個流程：</p>
 <table>
 <thead>
 <tr>
@@ -737,6 +743,7 @@ window.MathJax = {
 </table>
 <p>實際的行程是照「讀書天夠不夠」一層一層壓縮出來的：先拿掉選做日，再合併、減少週考，再從比較舊的考古題年份開始改成「有空再做」，最後才把打底期的天數併起來。每一層調整都會列在「每日行程」的「這份計畫做了哪些調整」裡。被拿掉的內容不是不重要，而是<strong>時間不夠時，寫考古題比讀新單元更能拿分</strong>。</p>
 <p>改開始日期或休息日時，行程會重新排，已經打勾的進度不會不見（併起來的天，原本的每一天都打過勾就算完成）。</p>
+<p><strong>116 年簡章公告以前就開始讀的人</strong>：以前打過勾的天照舊顯示當時讀的計結，進度不會不見。線代從下一個還沒打勾的讀書天開始，24 節照順序一天一節；打底期排不完的節數，會先佔用考古題期下午的線代練習（那天會註明原本的練習「有空再做」）。連考古題期都排不完的話，「每日行程」最上面會寫還剩幾節，用休息日或晚上補，先讀觀念課和例題。</p>
 <h2 id="catchup">進度落後怎麼補</h2>
 <p>首頁「今日」會列出今天以前還沒打勾的讀書天，並且自動排好補的時段。背後的規則是這樣：</p>
 <p><strong>1. 不要把整個行程往後推。</strong> 後面是考古題期和衝刺期，考前最有效的就是寫考古題；整個往後推，等於把最後的練習時間吃掉。<strong>今天的進度照常做</strong>，落後的另外找時間補。</p>
@@ -761,7 +768,7 @@ window.MathJax = {
 <tbody>
 <tr>
 <td>1</td>
-<td>弱科（離散、計結）的 <svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z" fill="currentColor" stroke-width="1.2"/></svg><svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z" fill="currentColor" stroke-width="1.2"/></svg><svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z" fill="currentColor" stroke-width="1.2"/></svg> 主題</td>
+<td>弱科的必考主題：離散的 <svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z" fill="currentColor" stroke-width="1.2"/></svg><svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z" fill="currentColor" stroke-width="1.2"/></svg><svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z" fill="currentColor" stroke-width="1.2"/></svg>、線代的單元 1、2、5（解方程組、反矩陣與行列式、特徵值與對角化）</td>
 <td>每年都考、配分高，弱科進步的空間也最大</td>
 </tr>
 <tr>
@@ -905,7 +912,7 @@ window.MathJax = {
 <p>教材內容本身是公開的（放在 GitHub 上）；登入是為了讓每個人的進度和筆跡分開保存。</p>
 <p><strong>注意</strong>：Supabase 免費專案如果一個禮拜都沒有人使用會被暫停，回 Supabase 網站按 Restore 就會恢復，資料不會不見。每天讀書都會同步的話，通常不會遇到。</p>
 <h3 id="_3">手動模擬的題目有動畫</h3>
-<p>資料結構、計結、OS 很多題目要你「一步一步模擬」。教材裡標著 <strong>動畫</strong> 的方塊，每一步都會說明在做什麼，可以按「下一步」慢慢看，也可以拉下面的滑桿跳到某一步。<strong>數字都可以改</strong>，把考古題或他校題目的數字填進去，就能檢查自己手算的每一步。</p>
+<p>資料結構、OS（還有選讀的計結）很多題目要你「一步一步模擬」。教材裡標著 <strong>動畫</strong> 的方塊，每一步都會說明在做什麼，可以按「下一步」慢慢看，也可以拉下面的滑桿跳到某一步。<strong>數字都可以改</strong>，把考古題或他校題目的數字填進去，就能檢查自己手算的每一步。</p>
 <table>
 <thead>
 <tr>
@@ -919,7 +926,7 @@ window.MathJax = {
 <td>insertion sort、heap（建 heap、heap sort）、radix sort、樹的走訪、由走訪重建樹、BST 插入刪除、AVL 旋轉、雜湊探測、Prim／Kruskal／Dijkstra、stack 輸出順序、遞迴呼叫樹</td>
 </tr>
 <tr>
-<td>計算機結構</td>
+<td>計算機結構（選讀）</td>
 <td>cache 位址切割與 hit／miss（direct-mapped、set-associative、LRU／FIFO）</td>
 </tr>
 <tr>
@@ -933,7 +940,7 @@ window.MathJax = {
 <p><strong>建議用手寫</strong>（活頁紙或活頁本，按科目、單元分隔），理由：</p>
 <ul>
 <li><strong>考試是手寫</strong>，而且不能用計算機。錯題本上重做的過程，就是在練考試時的寫法和速度。</li>
-<li>這三科的錯題大多是<strong>算式、表格、樹、Gantt chart、pipeline 時序圖</strong>，手寫比在 Notion 打字快很多，打數學式和畫圖會花掉不少時間。</li>
+<li>這幾科的錯題大多是<strong>算式、矩陣、表格、樹、Gantt chart</strong>，手寫比在 Notion 打字快很多，打數學式和畫圖會花掉不少時間。</li>
 <li>重做錯題本來就要<strong>拿紙筆重算</strong>，題目和重算寫在同一頁最方便。</li>
 <li>只剩不到 3 個月，花時間設定 Notion 的資料庫、排版，很容易變成另一種拖延。</li>
 </ul>
@@ -980,7 +987,12 @@ window.MathJax = {
 <td><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">MIT 6.042J Mathematics for Computer Science（免費課本與影片）</a></td>
 </tr>
 <tr>
-<td>計算機結構</td>
+<td>線性代數</td>
+<td>Anton《Elementary Linear Algebra》（中山乙組和中正都大量用它的例題）</td>
+<td><a href="https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter01/">PrepareCSEMaster 線性代數筆記（中文）</a>、中正資工「數學」108–115 年考古題（<a href="https://cs.ccu.edu.tw/p/404-1094-6488.php?Lang=zh-tw">中正資工系考古題頁</a>）</td>
+</tr>
+<tr>
+<td>計算機結構（選讀）</td>
 <td>Patterson &amp; Hennessy《Computer Organization and Design》（RISC-V 版）</td>
 <td><a href="https://safari.ethz.ch/architecture/fall2022/doku.php?id=exams">Onur Mutlu 的計算機結構考古題與詳解（ETH）</a>、<a href="https://safari.ethz.ch/digitaltechnik/spring2020/doku.php?id=exams">Digital Design &amp; Computer Architecture 考古題</a>、<a href="https://csg.csail.mit.edu/6.823S21/StudyMaterials/quiz4/pset10.pdf">MIT 6.823 多執行緒習題</a>、<a href="https://ocw.nthu.edu.tw/courses/13">清大 OCW 黃婷婷計算機結構</a></td>
 </tr>
@@ -1017,12 +1029,22 @@ window.MathJax = {
 <td>數學傳播：<a href="https://web.math.sinica.edu.tw/media/pdf/d323/32302.pdf">〈一般生成函數之應用〉</a>、<a href="https://www.math.sinica.edu.tw/mathmedia/journals/4174">〈遞迴關係〉</a></td>
 </tr>
 <tr>
-<td>計算機結構</td>
+<td>線性代數</td>
+<td>第一次學，想先「看到」矩陣在做什麼（每集十幾分鐘）</td>
+<td><a href="https://3blue1brown.com/topics/linear-algebra">3Blue1Brown：線性代數的本質</a>（<a href="https://www.bilibili.com/video/av6731067/">B 站中文字幕版</a>）</td>
+</tr>
+<tr>
+<td>線性代數</td>
+<td>中文從頭講、照課本順序</td>
+<td><a href="https://ocw.nthu.edu.tw/courses/89">清大 OCW 趙啟超：線性代數</a></td>
+</tr>
+<tr>
+<td>計算機結構（選讀）</td>
 <td>中文從頭講</td>
 <td><a href="https://ocw.nthu.edu.tw/courses/13">清大 OCW 黃婷婷：計算機結構</a></td>
 </tr>
 <tr>
-<td>計算機結構</td>
+<td>計算機結構（選讀）</td>
 <td>112、114 年那種 Mutlu 風格的題目（英文）</td>
 <td><a href="https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_FRrloMa2fUYWPGiZUBQo2">Onur Mutlu DDCA 2020 講課影片</a></td>
 </tr>
@@ -1033,15 +1055,21 @@ window.MathJax = {
 </tr>
 <tr>
 <td>全部</td>
-<td>資工所考生整理的中文筆記（離散、計組、部分 OS）</td>
+<td>資工所考生整理的中文筆記（離散、線代、計組、部分 OS）</td>
 <td><a href="https://saberliou.github.io/PrepareCSEMaster/">PrepareCSEMaster</a></td>
 </tr>
 </tbody>
 </table>
 <p><strong>看影片的方法</strong>：用 1.25–1.5 倍速，只看你卡住的那一段；看完一定要做教材那個單元的小考，不要只看不做。</p>
 <div class="admonition key">
-<p class="admonition-title">計結特別建議</p>
-<p>中山 112、114 年的計結題目和 Onur Mutlu 課程考題非常像：DRAM refresh、多執行緒切換、dual-path execution、VLIW 對比 superscalar 對比 array processor。上面兩個 ETH 考古題頁面都附詳解，衝刺期可以當額外模考。</p>
+<p class="admonition-title">線代特別建議</p>
+<p>線代沒有甲組考古題可以猜，最可靠的練習照這個順序：</p>
+<ol>
+<li>中山乙組工數 100–115 年的線代題：教材每題都有詳解，是中山老師自己出的，最接近新考卷的難度。</li>
+<li>中正資工「數學」108–115 年的前 50 分：格式跟新考卷一樣，衝刺期當模考。</li>
+<li>Anton 課本的例題：兩校都直接拿課本例題改數字。</li>
+</ol>
+<p>計結的 Mutlu 考古題不用再做了；計結教材留著當選讀，讀 OS 的分頁、TLB、cache 卡住時可以回去翻。</p>
 </div>
   </article>
 </div>
