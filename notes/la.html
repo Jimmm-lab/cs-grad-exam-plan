@@ -1450,12 +1450,8 @@ window.MathJax = {
 <p><strong>怎麼解</strong>　「對所有矩陣都成立」的敘述，要推翻只需要<strong>一個反例</strong>。拿上面的 <span class="arithmatex">\(H\)</span>、<span class="arithmatex">\(W\)</span> 試。</p>
 <p><strong>詳解</strong></p>
 <ul>
-<li>
-<h1 id="20-bhwne-wh">20 <strong>錯（B）</strong>：<span class="arithmatex">\(HW\ne WH\)</span>。</h1>
-</li>
-<li>
-<h1 id="16-b-ab-1b-1a-1-hw-hw-1beginbmatrix1-1-12endbmatrixw-1h-1-h-1w-1beginbmatrix2-1-11endbmatrix">16 <strong>錯（B）</strong>：正確的是 <span class="arithmatex">\((AB)^{-1}=B^{-1}A^{-1}\)</span>。用 <span class="arithmatex">\(H\)</span>、<span class="arithmatex">\(W\)</span> 驗證：<span class="arithmatex">\((HW)^{-1}=\begin{bmatrix}1&amp;-1\\-1&amp;2\end{bmatrix}=W^{-1}H^{-1}\)</span>，但 <span class="arithmatex">\(H^{-1}W^{-1}=\begin{bmatrix}2&amp;-1\\-1&amp;1\end{bmatrix}\)</span>，不一樣。</h1>
-</li>
+<li><strong>#20 錯（B）</strong>：<span class="arithmatex">\(HW\ne WH\)</span>。</li>
+<li><strong>#16 錯（B）</strong>：正確的是 <span class="arithmatex">\((AB)^{-1}=B^{-1}A^{-1}\)</span>。用 <span class="arithmatex">\(H\)</span>、<span class="arithmatex">\(W\)</span> 驗證：<span class="arithmatex">\((HW)^{-1}=\begin{bmatrix}1&amp;-1\\-1&amp;2\end{bmatrix}=W^{-1}H^{-1}\)</span>，但 <span class="arithmatex">\(H^{-1}W^{-1}=\begin{bmatrix}2&amp;-1\\-1&amp;1\end{bmatrix}\)</span>，不一樣。</li>
 </ul>
 <p><strong>小心</strong>：有些矩陣剛好可以交換（例如 <span class="arithmatex">\(B=A\)</span> 或 <span class="arithmatex">\(B=I\)</span>），所以舉一個「成立的例子」不能證明它對；但舉一個「不成立的例子」就能證明它錯。</p>
 </div>
@@ -5463,9 +5459,90 @@ window.MathJax = {
 <h2 id="u8">單元 8：是非題、選擇題、模擬考</h2>
 <div class="admonition key">
 <p class="admonition-title">一句話重點</p>
-<p>是非題不是靠背，是靠<strong>反例</strong>：手邊備好六、七個小矩陣，看到「一定」「所有」就拿出來試。要證明是對的，就指出用到哪一個定理。</p>
+<p>是非題、選擇題不是靠背，是靠<strong>反例</strong>：手邊備好幾個 2×2 小矩陣，看到「如果……就……」「任何」「所有」（If … then …、any、every、all）就拿出來試，<strong>一個反例就能判錯</strong>。試不出反例，才說出用到哪一個定理來判對。中山 108 有選擇題、109 的線代全部是是非題；中正 112、113 都有選擇題，113 還有複選。</p>
 </div>
+<h4 id="_81">考卷上的英文</h4>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>意思</th>
+<th>考卷上的句子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>True/False questions</td>
+<td>是非題</td>
+<td>All the following questions are True/False questions.（中山 109）</td>
+</tr>
+<tr>
+<td>select "A" for "True"</td>
+<td>對的選 A，錯的選 B</td>
+<td>Please select "A" for "True" and "B" for "False."（中山 109）</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>對不對</td>
+<td>determine the correctness of each description（中山 109）</td>
+</tr>
+<tr>
+<td>multiple-choice questions</td>
+<td>選擇題</td>
+<td>All the following questions are multiple-choice questions.（中山 108）</td>
+</tr>
+<tr>
+<td>incorrect</td>
+<td>錯的：選出錯的那一個</td>
+<td>Which one of the following statement is incorrect?（中正 112）</td>
+</tr>
+<tr>
+<td>multiple answers</td>
+<td>可能不只一個答案（複選）</td>
+<td>Note that there may be <em>multiple</em> answers to this question.（中正 113）</td>
+</tr>
+<tr>
+<td>any</td>
+<td>任意的：不管哪一個都要成立</td>
+<td>If <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> are any 2×2 matrices, then <span class="arithmatex">\(AB = BA\)</span>.（中山 109）</td>
+</tr>
+<tr>
+<td>whenever</td>
+<td>只要……就……</td>
+<td>whenever <span class="arithmatex">\(\mathbf u\)</span> and <span class="arithmatex">\(\mathbf v\)</span> are in <span class="arithmatex">\(V\)</span>, then <span class="arithmatex">\(\mathbf u + \mathbf v\)</span> is in <span class="arithmatex">\(V\)</span>（中山 109）</td>
+</tr>
+<tr>
+<td>square matrices</td>
+<td>方陣</td>
+<td>If A and B are square matrices, then …（中山 109）</td>
+</tr>
+<tr>
+<td>lower triangular</td>
+<td>下三角：對角線上方全是 0</td>
+<td>Let <span class="arithmatex">\(L\)</span> be a lower triangular matrix.（中正 112）</td>
+</tr>
+<tr>
+<td>unique solution</td>
+<td>唯一解</td>
+<td><span class="arithmatex">\(A\mathbf x = \mathbf b\)</span> has a unique solution.（中正 112）</td>
+</tr>
+</tbody>
+</table>
 <h3 id="u8-0">8.0 觀念課：反例工具箱</h3>
+<h4 id="_82">是非題在問什麼</h4>
+<p>是非題的敘述幾乎都長這樣：「<strong>如果</strong>（條件），<strong>那麼</strong>（結論）」，英文是 If …, then …。中山 109 第 IV 部分的 10 題裡，有 8 題是這個句型。判斷的意思是：<strong>只要條件成立，結論是不是每一次都成立？</strong></p>
+<ul>
+<li><strong>判錯</strong>：找<strong>一個</strong>例子，條件成立、結論卻不成立。這個例子叫<strong>反例</strong>（counterexample），一個就夠。</li>
+<li><strong>判對</strong>：要說明<strong>每一個</strong>滿足條件的例子都成立。試了三、四個例子都成立<strong>不算</strong>證明，要用定理或兩三行推導。</li>
+</ul>
+<p>例如「任何 2×2 的 <span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span> 都有 <span class="arithmatex">\(AB=BA\)</span>」：取 <span class="arithmatex">\(A=I\)</span> 時 <span class="arithmatex">\(AB=BA\)</span> 成立，但那只是剛好；拿下面工具箱的 <span class="arithmatex">\(S\)</span> 和 <span class="arithmatex">\(S^T\)</span> 一乘就不相等，所以這個敘述是錯的。</p>
+<h4 id="_83">三個步驟</h4>
+<ol>
+<li><strong>翻成中文，圈出條件和結論。</strong> 例如「If A and B are square matrices, then <span class="arithmatex">\((A+B)^{-1}=A^{-1}+B^{-1}\)</span>」：條件只有「<span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span> 是方陣」，連可逆都沒說。條件越少，越容易找到反例。</li>
+<li><strong>拿工具箱裡的矩陣試。</strong> 先試最簡單的 <span class="arithmatex">\(O\)</span>、<span class="arithmatex">\(I\)</span>、<span class="arithmatex">\(2I\)</span>，再試下面的 <span class="arithmatex">\(N\)</span>、<span class="arithmatex">\(E\)</span>、<span class="arithmatex">\(R\)</span>、<span class="arithmatex">\(S\)</span>。2×2 就夠，算得快。</li>
+<li><strong>試不出反例，就找定理。</strong> 最常用的四個：可逆矩陣定理（<a href="#u2-4">2.4</a>）、<span class="arithmatex">\(\det(AB)=\det A\det B\)</span>（<a href="#u2-3">2.3</a>）、rank ＋ nullity ＝ 欄數（<a href="#u3-4">3.4</a>）、特徵值性質總表（<a href="#u5-6">5.6</a>）。</li>
+</ol>
+<h4 id="_84">反例工具箱</h4>
 <p>下面這幾個 2×2 矩陣可以推翻大部分的錯誤敘述，<strong>全部背起來</strong>：</p>
 <table>
 <thead>
@@ -5483,8 +5560,8 @@ window.MathJax = {
 </tr>
 <tr>
 <td><span class="arithmatex">\(N=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\)</span></td>
-<td><span class="arithmatex">\({N^2=0}\)</span>，特徵值全 0，不能對角化</td>
-<td>「<span class="arithmatex">\({A^2=0\Rightarrow A=0}\)</span>」「特徵值全 0 ⇒ <span class="arithmatex">\({A=0}\)</span>」</td>
+<td><span class="arithmatex">\({N^2=O}\)</span>，特徵值全 0，不能對角化</td>
+<td>「<span class="arithmatex">\({A^2=O\Rightarrow A=O}\)</span>」「特徵值全 0 ⇒ <span class="arithmatex">\({A=O}\)</span>」</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(E=\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}\)</span></td>
@@ -5513,20 +5590,129 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<p><strong>答題格式</strong>：錯的題目寫「錯，反例：……，因為……」；對的題目寫「對，由某某定理」或兩三行證明。中山的是非題只要選 A/B，但新考卷不確定題型，<strong>練習時一律寫理由</strong>。</p>
-<h4 id="_81">換你試試（答案就在下面，先遮住）</h4>
+<figure class="fig">
+<svg viewBox="0 0 300 240" style="max-width:380px" role="img" aria-label="四個小圖，虛線是單位正方形。N 把 e1 送到 0、把 e2 送到 e1，整個平面壓到 x 軸上。E 保留 e1、把 e2 送到 0，也是壓到 x 軸上。R 把正方形逆時針轉 90 度，翻到 y 軸左邊。S 把正方形往右推成平行四邊形，e1 不動，e2 變成 (1,1)。">
+<text x="75" y="18" text-anchor="middle">N：壓成一條線</text>
+<path class="ax" d="M30,85 H90 M50,97 V31"/>
+<path class="dash" d="M50,85 L84,85 L84,51 L50,51 Z"/>
+<path class="arw-b" d="M50,85 L76,85"/>
+<path class="ah-b" d="M84,85 L74,90 L74,80 Z"/>
+<circle class="dot" cx="50" cy="85" r="3.2"/>
+<text x="94" y="90" class="tb">Ne₂</text>
+<text x="50" y="105" class="ta" text-anchor="middle">Ne₁ = 0</text>
+<text x="225" y="18" text-anchor="middle">E：投影到 x 軸</text>
+<path class="ax" d="M180,85 H240 M200,97 V31"/>
+<path class="dash" d="M200,85 L234,85 L234,51 L200,51 Z"/>
+<path class="arw-a" d="M200,85 L226,85"/>
+<path class="ah-a" d="M234,85 L224,90 L224,80 Z"/>
+<circle class="dot" cx="200" cy="85" r="3.2"/>
+<text x="244" y="90" class="ta">Ee₁</text>
+<text x="200" y="105" class="tb" text-anchor="middle">Ee₂ = 0</text>
+<text x="75" y="143" text-anchor="middle">R：轉 90°</text>
+<path class="ax" d="M55,210 H140 M95,222 V156"/>
+<path class="dash" d="M95,210 L129,210 L129,176 L95,176 Z"/>
+<path class="fb" d="M95,210 L95,176 L61,176 L61,210 Z"/>
+<path class="arw-a" d="M95,210 L95,184"/>
+<path class="ah-a" d="M95,176 L100,186 L90,186 Z"/>
+<path class="arw-b" d="M95,210 L69,210"/>
+<path class="ah-b" d="M61,210 L71,205 L71,215 Z"/>
+<text x="99" y="170" class="ta">Re₁</text>
+<text x="61" y="230" class="tb" text-anchor="middle">Re₂</text>
+<text x="225" y="143" text-anchor="middle">S：往右推斜</text>
+<path class="ax" d="M160,210 H265 M175,222 V156"/>
+<path class="dash" d="M175,210 L209,210 L209,176 L175,176 Z"/>
+<path class="fb" d="M175,210 L209,210 L243,176 L209,176 Z"/>
+<path class="arw-a" d="M175,210 L201,210"/>
+<path class="ah-a" d="M209,210 L199,215 L199,205 Z"/>
+<path class="arw-b" d="M175,210 L203.3,181.7"/>
+<path class="ah-b" d="M209,176 L205.5,186.6 L198.4,179.5 Z"/>
+<text x="192" y="230" class="ta" text-anchor="middle">Se₁</text>
+<text x="213" y="170" class="tb">Se₂</text>
+</svg>
+<figcaption>四個工具箱矩陣把單位正方形（虛線）送到哪裡。紅色是 e₁ 的像，藍色是 e₂ 的像。N、E 把整個平面壓成一條線，所以不可逆；R 把每個方向都轉了 90°，沒有方向不變，所以沒有實特徵值；S 只有 x 軸的方向不變，特徵向量只有一個方向，所以不能對角化。</figcaption>
+</figure>
+
+<p><strong>每個矩陣自己算一次，就記得住</strong></p>
+<ul>
+<li><strong><span class="arithmatex">\(N\)</span></strong>：<span class="arithmatex">\(N^2=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}=\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}\)</span>。它把 <span class="arithmatex">\(\mathbf e_2\)</span> 送到 <span class="arithmatex">\(\mathbf e_1\)</span>、把 <span class="arithmatex">\(\mathbf e_1\)</span> 送到 <span class="arithmatex">\(\mathbf 0\)</span>，做兩次全部變成 <span class="arithmatex">\(\mathbf 0\)</span>。<span class="arithmatex">\(N\)</span> 是上三角，特徵值讀對角線：0、0。<span class="arithmatex">\(N-0I=N\)</span> 的 rank 是 1，特徵向量只有 <span class="arithmatex">\({(1,0)}\)</span> 一個方向，湊不出 2 個獨立的特徵向量，所以不能對角化（<a href="#u5-2">5.2</a>）。</li>
+<li><strong><span class="arithmatex">\(E\)</span></strong>：投影到 <span class="arithmatex">\(x\)</span> 軸。投影兩次和投影一次一樣，所以 <span class="arithmatex">\(E^2=E\)</span>。<span class="arithmatex">\(\det E=0\)</span>，不可逆；<span class="arithmatex">\(I-E=\begin{bmatrix}0&amp;0\\0&amp;1\end{bmatrix}\)</span> 也不可逆，但兩個相加是 <span class="arithmatex">\(I\)</span>。另外 <span class="arithmatex">\(E(I-E)=E-E^2=O\)</span>：兩個都不是 <span class="arithmatex">\(O\)</span>，乘起來卻是 <span class="arithmatex">\(O\)</span>。</li>
+<li><strong><span class="arithmatex">\(R\)</span></strong>：逆時針轉 90°。每個非零向量都被轉了方向，沒有「方向不變」的向量。代數上，<span class="arithmatex">\(\det(R-\lambda I)=\lambda^2+1=0\)</span> 沒有實數解。<span class="arithmatex">\(R^TR=I\)</span>，是正交矩陣；但 <span class="arithmatex">\(R^T=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\ne R\)</span>，不對稱。</li>
+<li><strong><span class="arithmatex">\(S\)</span></strong>：往右推斜（shear）。<span class="arithmatex">\(\det S=1\)</span>，可逆。<span class="arithmatex">\(S\)</span> 是上三角，特徵值 1、1；但 <span class="arithmatex">\(S-I=N\)</span> 的 rank 是 1，特徵向量只有 <span class="arithmatex">\({(1,0)}\)</span> 一個方向（圖上只有 <span class="arithmatex">\(x\)</span> 軸的方向沒變），不能對角化。它的特徵值全是 1，卻不是 <span class="arithmatex">\(I\)</span>。</li>
+<li><strong><span class="arithmatex">\(I\)</span> 和 <span class="arithmatex">\(I\)</span></strong>：<span class="arithmatex">\(\det(I+I)=\det(2I)=2\cdot2=4\)</span>，但 <span class="arithmatex">\(\det I+\det I=2\)</span>。<span class="arithmatex">\((I+I)^{-1}=\frac12I\)</span>，但 <span class="arithmatex">\(I^{-1}+I^{-1}=2I\)</span>。</li>
+<li><strong><span class="arithmatex">\(S\)</span> 和 <span class="arithmatex">\(S^T\)</span></strong>：<span class="arithmatex">\(SS^T=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}=\begin{bmatrix}2&amp;1\\1&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(S^TS=\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}=\begin{bmatrix}1&amp;1\\1&amp;2\end{bmatrix}\)</span>，兩個不一樣。</li>
+</ul>
+<p><strong>答題格式</strong>（題目要寫理由時）</p>
+<ul>
+<li>錯：寫 False，給反例，<strong>把兩邊都算出來</strong>給閱卷的人看。例如 False. Counterexample: <span class="arithmatex">\(A=B=I_2\)</span>. Then <span class="arithmatex">\(\det(A+B)=4\ne2=\det A+\det B\)</span>.</li>
+<li>對：寫 True，再寫用到的定理或兩三行推導。例如 True. <span class="arithmatex">\(\det(PDP^{-1})=\det P\det D\frac{1}{\det P}=\det D\)</span>.</li>
+</ul>
+<p>中山 108、109 只要選答案，但新考卷的題型還不確定，<strong>練習時一律寫理由</strong>：寫得出理由，才是真的會。</p>
+<h4 id="_85">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> 「若 <span class="arithmatex">\(AB=O\)</span>，則 <span class="arithmatex">\(A=O\)</span> 或 <span class="arithmatex">\(B=O\)</span>」對嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><strong>錯</strong>。<span class="arithmatex">\(N\cdot N=O\)</span>，但 <span class="arithmatex">\(N\ne O\)</span>。或 <span class="arithmatex">\(E(I-E)=O\)</span>。</p>
+<p><strong>錯</strong>。反例 <span class="arithmatex">\(N\)</span>：<span class="arithmatex">\(N\cdot N=O\)</span>，但 <span class="arithmatex">\(N\ne O\)</span>。另一個反例：<span class="arithmatex">\(E(I-E)=O\)</span>，但 <span class="arithmatex">\(E\)</span> 和 <span class="arithmatex">\(I-E\)</span> 都不是 <span class="arithmatex">\(O\)</span>。</p>
+<p>數字的世界裡，<span class="arithmatex">\(ab=0\)</span> 一定有一個是 0；矩陣不一定。要 <span class="arithmatex">\(A\)</span> <strong>可逆</strong>才成立：兩邊左乘 <span class="arithmatex">\(A^{-1}\)</span>，得到 <span class="arithmatex">\(B=O\)</span>。</p>
+<p>答案卷可以寫：False. Counterexample: <span class="arithmatex">\(A=B=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\)</span>. Then <span class="arithmatex">\(AB=O\)</span>, but <span class="arithmatex">\(A\ne O\)</span> and <span class="arithmatex">\(B\ne O\)</span>.</p>
 </details>
 <p><strong>T-2.</strong> 「若 <span class="arithmatex">\(A\)</span> 可逆，則 <span class="arithmatex">\(A^2\)</span> 可逆」對嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><strong>對</strong>。<span class="arithmatex">\(\det(A^2)=(\det A)^2\ne0\)</span>。或直接寫出反矩陣 <span class="arithmatex">\((A^{-1})^2\)</span>。</p>
+<p><strong>對</strong>。直接寫出 <span class="arithmatex">\(A^2\)</span> 的反矩陣：<span class="arithmatex">\((A^{-1})^2\)</span>。驗證：<span class="arithmatex">\(A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I\)</span>。也可以用行列式：<span class="arithmatex">\(\det(A^2)=(\det A)^2\ne0\)</span>。</p>
+<p>答案卷可以寫：True. <span class="arithmatex">\((A^{-1})^2\)</span> is the inverse of <span class="arithmatex">\(A^2\)</span>, because <span class="arithmatex">\(A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I\)</span>.</p>
 </details>
+<div class="admonition read">
+<p class="admonition-title">還不懂？看別人怎麼講</p>
+<ul>
+<li><strong>互動教科書（英文）</strong>：〈Interactive Linear Algebra〉的 <a href="https://textbooks.math.gatech.edu/ila/invertible-matrix-thm.html">The Invertible Matrix Theorem</a> 把十幾個「和可逆等價」的敘述排成一張清單，是非題、選擇題最常用（<a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/03%3A_Linear_Transformations_and_Matrix_Algebra/3.06%3A_The_Invertible_Matrix_Theorem">LibreTexts 版</a>）；<a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/04%3A_Determinants/4.01%3A_Determinants-_Definition">Determinants: Definition</a> 一節證明 <span class="arithmatex">\(\det(AB)=\det A\det B\)</span> 和 <span class="arithmatex">\(\det A^T=\det A\)</span>。</li>
+<li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/">第 18 講 Properties of Determinants</a> 從三個基本性質推出行列式的其他性質，包括 <span class="arithmatex">\(\det(AB)=\det A\det B\)</span>。</li>
+<li><strong>影片</strong>：3Blue1Brown〈<a href="https://www.bilibili.com/video/av6731067/">線性代數的本質</a>〉第 6 集「行列式」：行列式是面積放大的倍數。所以 <span class="arithmatex">\(\det(AB)=\det A\det B\)</span>（連續放大兩次）；<span class="arithmatex">\(\det(2I)=4\)</span>（2×2 時長、寬各放大 2 倍，面積放大 4 倍），不是 2。英文原版在 <a href="https://3blue1brown.com/topics/linear-algebra">3Blue1Brown 網站</a>。</li>
+</ul>
+</div>
 <h3 id="u8-1">8.1 中山 109 是非題第 IV 部分全解</h3>
-<p>前面單元已經講過的題號標在旁邊。</p>
+<p>中山 109 的線代題目全部是是非題（第 I–IV 部分，共 25 題，每題 2%）。第 II 部分（#6–#10）在 <a href="#u5-6">5.6</a>，第 III 部分（#11–#15）在 <a href="#u3-4">3.4</a>，第 I 部分（#1–#5）考 DFT 矩陣，放在本節最後。</p>
+<p>第 IV 部分的 10 題，前面單元已經講過 7 題（淡色），這裡把剩下的 #21、#24、#25 講完，最後整理成一張答案表。<strong>先自己寫下 10 個 A 或 B，再往下對答案。</strong></p>
+<div class="admonition example">
+<p class="admonition-title">中山乙組 109 第 IV 部分（20%，是非題）</p>
+<div class="en-q" markdown="1">
+<p>※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."</p>
+<p>IV. (20%) Please read the following True/False questions and determine the correctness of each description.</p>
+<div class="dim" markdown="1">
+<p>16. (2%) If <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> are invertible 2×2 matrices, then <span class="arithmatex">\((AB)^{-1}=A^{-1}B^{-1}\)</span>.</p>
+<p>17. (2%) If <span class="arithmatex">\(A\)</span> is a 3×3 matrix such that the system <span class="arithmatex">\(A\mathbf x = \mathbf 0\)</span> has only the trivial solution, then the equation <span class="arithmatex">\(A\mathbf x = \mathbf b\)</span> is consistent for every <span class="arithmatex">\(\mathbf b\)</span> in <span class="arithmatex">\(\mathbb R^3\)</span>.</p>
+<p>18. (2%) If <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(D\)</span> are <span class="arithmatex">\(n\times n\)</span> matrices, then <span class="arithmatex">\(\det(PDP^{-1}) = \det(D)\)</span>.</p>
+<p>19. (2%) If <span class="arithmatex">\(T\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}x\\0\end{bmatrix}\)</span>, then <span class="arithmatex">\(\text{Null}(T)=\text{span}\left\{\begin{bmatrix}1\\0\end{bmatrix}\right\}\)</span>.</p>
+<p>20. (2%) If <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> are any 2×2 matrices, then <span class="arithmatex">\(AB = BA\)</span>.</p>
+</div>
+<p>21. (2%) The matrix <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0&amp;1\\1&amp;2&amp;1\\0&amp;3&amp;0\end{bmatrix}\)</span> is not invertible.</p>
+<div class="dim" markdown="1">
+<p>22. (2%) The matrix of the linear transformation <span class="arithmatex">\(T\)</span> which reflects points about the <span class="arithmatex">\(x\)</span>-axis and then about the <span class="arithmatex">\(y\)</span>-axis is the same as the matrix of the linear transformation <span class="arithmatex">\(S\)</span> which rotates points about the origin by 180 degrees counterclockwise.</p>
+<p>23. (2%) If <span class="arithmatex">\(V\)</span> is a set that contains the 0-vector, and such that whenever <span class="arithmatex">\(\mathbf u\)</span> and <span class="arithmatex">\(\mathbf v\)</span> are in <span class="arithmatex">\(V\)</span>, then <span class="arithmatex">\(\mathbf u + \mathbf v\)</span> is in <span class="arithmatex">\(V\)</span>, then <span class="arithmatex">\(V\)</span> is a vector space.</p>
+</div>
+<p>24. (2%) If A and B are square matrices, then <span class="arithmatex">\((A + B)^{-1} = A^{-1} + B^{-1}\)</span>.</p>
+<p>25. (2%) If A and B are square matrices, then <span class="arithmatex">\(\det(A + B) = \det(A) + \det(B)\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　10 個敘述，對的選 A（True），錯的選 B（False）。#21 問這個 3×3 矩陣是不是「不可逆」（not invertible）；#24、#25 問任意兩個方陣相加以後，反矩陣、行列式能不能拆成兩個分開算再相加。</p>
+<p><strong>怎麼解</strong>　照 8.0 的三個步驟。#21 是一個具體的矩陣，直接看欄或算行列式。#24、#25 都是「所有方陣都成立」的敘述，先拿最簡單的 <span class="arithmatex">\(A=B=I\)</span> 試。</p>
+<p><strong>詳解</strong></p>
+<p><strong>#21 對（A）</strong>。先看欄：第 1 欄 <span class="arithmatex">\({(1,1,0)}\)</span> 和第 3 欄 <span class="arithmatex">\({(1,1,0)}\)</span> 一模一樣，各欄線性相依，所以不可逆。用行列式確認，沿第 3 列展開（只有中間的 3 不是 0）：</p>
+<div class="arithmatex">\[\det A=3\cdot(-1)^{3+2}\det\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}=-3\cdot0=0\]</div>
+<p><span class="arithmatex">\(\det A=0\)</span>，<span class="arithmatex">\(A\)</span> 不可逆，和敘述說的一樣，所以敘述<strong>對</strong>。小心題目裡的 <strong>not</strong>：算出「不可逆」以後，要對回敘述「is not invertible」，敘述成立，選 A。</p>
+<p><strong>#24 錯（B）</strong>。條件只說 <span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span> 是方陣，連可逆都沒說。</p>
+<ul>
+<li>取 <span class="arithmatex">\(A=B=I_2\)</span>：左邊 <span class="arithmatex">\((I+I)^{-1}=(2I)^{-1}=\frac12I\)</span>，右邊 <span class="arithmatex">\(I^{-1}+I^{-1}=2I\)</span>，不相等。</li>
+<li>更直接的反例：<span class="arithmatex">\(A=I\)</span>、<span class="arithmatex">\(B=-I\)</span>。<span class="arithmatex">\(A+B=O\)</span> 根本沒有反矩陣，左邊不存在。</li>
+</ul>
+<p><strong>#25 錯（B）</strong>。取 <span class="arithmatex">\(A=B=I_2\)</span>：<span class="arithmatex">\(\det(A+B)=\det(2I)=2\cdot2=4\)</span>，但 <span class="arithmatex">\(\det A+\det B=1+1=2\)</span>。行列式對<strong>乘法</strong>可以拆（<span class="arithmatex">\(\det(AB)=\det A\det B\)</span>），對<strong>加法</strong>不行。</p>
+<p>答案卷可以寫（要寫理由的話）：</p>
+<ul>
+<li><strong>#21</strong>　True. Columns 1 and 3 are equal, so <span class="arithmatex">\(\det A=0\)</span> and <span class="arithmatex">\(A\)</span> is not invertible.</li>
+<li><strong>#24</strong>　False. Counterexample: <span class="arithmatex">\(A=B=I_2\)</span>. Then <span class="arithmatex">\((A+B)^{-1}=\frac12I\ne2I=A^{-1}+B^{-1}\)</span>.</li>
+<li><strong>#25</strong>　False. Counterexample: <span class="arithmatex">\(A=B=I_2\)</span>. Then <span class="arithmatex">\(\det(A+B)=4\ne2=\det A+\det B\)</span>.</li>
+</ul>
+<p><strong>驗算</strong>　#21：<span class="arithmatex">\(A\begin{bmatrix}1\\0\\-1\end{bmatrix}=\begin{bmatrix}1-1\\1-1\\0\end{bmatrix}=\mathbf 0\)</span>，有非零解，確實不可逆 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。#24：<span class="arithmatex">\(2I\cdot\frac12I=I\)</span>，所以 <span class="arithmatex">\((2I)^{-1}=\frac12I\)</span> 沒有算錯 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<p><strong>第 IV 部分答案總表</strong>（淡色的題目點連結看完整解法）</p>
 <table>
 <thead>
 <tr>
@@ -5539,105 +5725,202 @@ window.MathJax = {
 <tbody>
 <tr>
 <td>16</td>
-<td><span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span> 是可逆的 2×2，則 <span class="arithmatex">\({(AB)^{-1}=A^{-1}B^{-1}}\)</span></td>
-<td><strong>錯</strong></td>
-<td>應為 <span class="arithmatex">\({B^{-1}A^{-1}}\)</span>（<a href="#u2-0">2.0</a>）</td>
+<td>可逆的 2×2 <span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span>：<span class="arithmatex">\({(AB)^{-1}=A^{-1}B^{-1}}\)</span></td>
+<td><strong>B</strong></td>
+<td>順序要反過來：<span class="arithmatex">\({B^{-1}A^{-1}}\)</span>（<a href="#u2-0">2.0</a>）</td>
 </tr>
 <tr>
 <td>17</td>
-<td>3×3 的 <span class="arithmatex">\({A\mathbf x=\mathbf 0}\)</span> 只有零解，則 <span class="arithmatex">\({A\mathbf x=\mathbf b}\)</span> 對每個 <span class="arithmatex">\(\mathbf b\)</span> 都有解</td>
-<td><strong>對</strong></td>
-<td>可逆矩陣定理（<a href="#u2-4">2.4</a>）</td>
+<td>3×3 的 <span class="arithmatex">\({A\mathbf x=\mathbf 0}\)</span> 只有零解 ⇒ 每個 <span class="arithmatex">\(\mathbf b\)</span> 都有解</td>
+<td><strong>A</strong></td>
+<td>方陣，可逆矩陣定理（<a href="#u2-4">2.4</a>）</td>
 </tr>
 <tr>
 <td>18</td>
 <td><span class="arithmatex">\({\det(PDP^{-1})=\det D}\)</span></td>
-<td><strong>對</strong></td>
-<td><span class="arithmatex">\(\det P\cdot\det D\cdot\frac1{\det P}\)</span></td>
+<td><strong>A</strong></td>
+<td><span class="arithmatex">\({\det P\cdot\det D\cdot\frac1{\det P}}\)</span>（<a href="#u4-4">4.4</a>）</td>
 </tr>
 <tr>
 <td>19</td>
-<td><span class="arithmatex">\({T(x,y)=(x,0)}\)</span>，則 <span class="arithmatex">\(\operatorname{Null}(T)=\operatorname{span}\{(1,0)\}\)</span></td>
-<td><strong>錯</strong></td>
-<td>kernel 是 <span class="arithmatex">\(\operatorname{span}\{(0,1)\}\)</span>（<a href="#u4-3">4.3</a>）</td>
+<td><span class="arithmatex">\({T(x,y)=(x,0)}\)</span> 的 <span class="arithmatex">\(\operatorname{Null}(T)=\operatorname{span}\{(1,0)\}\)</span></td>
+<td><strong>B</strong></td>
+<td>被送到 <span class="arithmatex">\(\mathbf 0\)</span> 的是 <span class="arithmatex">\({(0,y)}\)</span>，應為 <span class="arithmatex">\(\operatorname{span}\{(0,1)\}\)</span>（<a href="#u4-3">4.3</a>）</td>
 </tr>
 <tr>
 <td>20</td>
 <td>任何 2×2 的 <span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span> 都有 <span class="arithmatex">\({AB=BA}\)</span></td>
-<td><strong>錯</strong></td>
-<td>反例 <span class="arithmatex">\(S\)</span> 和 <span class="arithmatex">\(S^T\)</span></td>
+<td><strong>B</strong></td>
+<td>反例 <span class="arithmatex">\(S\)</span> 和 <span class="arithmatex">\(S^T\)</span>（<a href="#u2-0">2.0</a>）</td>
 </tr>
 <tr>
 <td>21</td>
-<td><span class="arithmatex">\(\begin{bmatrix}1&amp;0&amp;1\\1&amp;2&amp;1\\0&amp;3&amp;0\end{bmatrix}\)</span> 不可逆</td>
-<td><strong>對</strong></td>
-<td>第 1 欄 ＝ 第 3 欄，<span class="arithmatex">\({\det=0}\)</span></td>
+<td>這個 3×3 矩陣不可逆</td>
+<td><strong>A</strong></td>
+<td>第 1 欄 ＝ 第 3 欄，<span class="arithmatex">\({\det A=0}\)</span>（上面）</td>
 </tr>
 <tr>
 <td>22</td>
-<td>對 <span class="arithmatex">\(x\)</span> 軸鏡射再對 <span class="arithmatex">\(y\)</span> 軸鏡射 ＝ 轉 180°</td>
-<td><strong>對</strong></td>
-<td>兩個矩陣相乘是 <span class="arithmatex">\({-I}\)</span>（<a href="#u4-1">4.1</a>）</td>
+<td>對 <span class="arithmatex">\(x\)</span> 軸、再對 <span class="arithmatex">\(y\)</span> 軸鏡射 ＝ 轉 180°</td>
+<td><strong>A</strong></td>
+<td>兩個矩陣都是 <span class="arithmatex">\({-I}\)</span>（<a href="#u4-1">4.1</a>）</td>
 </tr>
 <tr>
 <td>23</td>
-<td><span class="arithmatex">\(V\)</span> 含零向量且加法封閉，則 <span class="arithmatex">\(V\)</span> 是向量空間</td>
-<td><strong>錯</strong></td>
-<td>缺純量乘法，反例第一象限（<a href="#u3-1">3.1</a>）</td>
+<td>含 <span class="arithmatex">\(\mathbf 0\)</span>、加法封閉 ⇒ 向量空間</td>
+<td><strong>B</strong></td>
+<td>缺乘倍數封閉，反例第一象限（<a href="#u3-1">3.1</a>）</td>
 </tr>
 <tr>
 <td>24</td>
 <td><span class="arithmatex">\({(A+B)^{-1}=A^{-1}+B^{-1}}\)</span></td>
-<td><strong>錯</strong></td>
-<td><span class="arithmatex">\({A=B=I}\)</span>：<span class="arithmatex">\({(2I)^{-1}=\frac12I\ne2I}\)</span></td>
+<td><strong>B</strong></td>
+<td><span class="arithmatex">\({A=B=I}\)</span>：<span class="arithmatex">\({\frac12I\ne2I}\)</span>（上面）</td>
 </tr>
 <tr>
 <td>25</td>
 <td><span class="arithmatex">\({\det(A+B)=\det A+\det B}\)</span></td>
-<td><strong>錯</strong></td>
-<td><span class="arithmatex">\({A=B=I_2}\)</span>：<span class="arithmatex">\({\det(2I)=4\ne2}\)</span></td>
+<td><strong>B</strong></td>
+<td><span class="arithmatex">\({A=B=I_2}\)</span>：<span class="arithmatex">\({4\ne2}\)</span>（上面）</td>
 </tr>
 </tbody>
 </table>
+<h4 id="i-dft">第 I 部分：DFT 矩陣（課本外）</h4>
+<p>中山 109 第 I 部分考離散傅立葉轉換（DFT）的矩陣。這是訊號處理的內容，一般線代課本不講，或只放在最後一章；看懂這 5 題的答案就好，不用多花時間。</p>
+<div class="admonition example">
+<p class="admonition-title">中山乙組 109 第 I 部分（10%，是非題）</p>
+<div class="en-q" markdown="1">
+<p>※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."</p>
+<p>I. (10%) Discrete Fourier Transform (DFT) is a widely used transformation method in signal processing. According to DFT matrix, please determine the correctness of the following descriptions.</p>
+<p>1. (2%) All circulant matrices are made diagonal by the Discrete Fourier Transform (DFT), regardless of the generating vector x.</p>
+<p>2. (2%) DFT matrix is not a kind of symmetric matrix.</p>
+<p>3. (2%) DFT matrix is an unitary matrix.</p>
+<p>4. (2%) The DFT is a linear transform.</p>
+<p>5. (2%) The orthogonality is not the property of the DFT matrix.</p>
+</div>
+<p><strong>這題在問什麼</strong>　五個關於 DFT 矩陣的敘述，判斷對錯。先認識三個名詞：</p>
+<ul>
+<li><strong>DFT 矩陣</strong> <span class="arithmatex">\(F\)</span>：<span class="arithmatex">\(n\times n\)</span>，第 <span class="arithmatex">\(j\)</span> 列第 <span class="arithmatex">\(k\)</span> 欄是 <span class="arithmatex">\(\omega^{jk}\)</span>，其中 <span class="arithmatex">\(\omega=e^{-2\pi i/n}\)</span>（<span class="arithmatex">\(j\)</span>、<span class="arithmatex">\(k\)</span> 從 0 數起）。<span class="arithmatex">\(n=2\)</span> 時 <span class="arithmatex">\(\omega=-1\)</span>，<span class="arithmatex">\(F=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span>。</li>
+<li><strong>circulant matrix</strong>（循環矩陣）：每一列都是上一列往右循環移一格，例如 <span class="arithmatex">\(\begin{bmatrix}a&amp;b&amp;c\\c&amp;a&amp;b\\b&amp;c&amp;a\end{bmatrix}\)</span>。整個矩陣由一個向量決定，這個向量就是 generating vector。</li>
+<li><strong>unitary matrix</strong>：複數版的正交矩陣，轉置再取共軛（複數的 <span class="arithmatex">\(i\)</span> 變 <span class="arithmatex">\(-i\)</span>）以後乘回去是 <span class="arithmatex">\(I\)</span>：<span class="arithmatex">\(\bar F^TF=I\)</span>。</li>
+</ul>
+<p><strong>怎麼解</strong>　用 <span class="arithmatex">\(n=2\)</span> 的 <span class="arithmatex">\(F\)</span> 檢查每一個敘述，再記住一般的結論。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>敘述</th>
+<th>答案</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 所有循環矩陣都被 DFT 對角化</td>
+<td><strong>對（A）</strong></td>
+<td>不管 generating vector 是什麼，循環矩陣的特徵向量都是 <span class="arithmatex">\(F\)</span> 的欄，所以 <span class="arithmatex">\({C=F\Lambda F^{-1}}\)</span>，<span class="arithmatex">\(\Lambda\)</span> 是對角矩陣</td>
+</tr>
+<tr>
+<td>2. DFT 矩陣不對稱</td>
+<td><strong>錯（B）</strong></td>
+<td>第 <span class="arithmatex">\({(j,k)}\)</span> 格 <span class="arithmatex">\(\omega^{jk}\)</span> 等於第 <span class="arithmatex">\({(k,j)}\)</span> 格 <span class="arithmatex">\(\omega^{kj}\)</span>，<span class="arithmatex">\({F^T=F}\)</span></td>
+</tr>
+<tr>
+<td>3. DFT 矩陣是 unitary</td>
+<td><strong>對（A）</strong></td>
+<td>各欄長度都是 <span class="arithmatex">\(\sqrt n\)</span>、兩兩垂直：<span class="arithmatex">\({\bar F^TF=nI}\)</span>。除以 <span class="arithmatex">\(\sqrt n\)</span> 就是 unitary（出題者的意思）</td>
+</tr>
+<tr>
+<td>4. DFT 是線性轉換</td>
+<td><strong>對（A）</strong></td>
+<td>DFT 就是乘一個矩陣：<span class="arithmatex">\({\mathbf x\mapsto F\mathbf x}\)</span></td>
+</tr>
+<tr>
+<td>5. 正交性不是 DFT 矩陣的性質</td>
+<td><strong>錯（B）</strong></td>
+<td>各欄兩兩垂直，就是第 3 題的理由</td>
+</tr>
+</tbody>
+</table>
+<p><strong>驗算</strong>　<span class="arithmatex">\(n=2\)</span>：<span class="arithmatex">\(F^TF=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\begin{bmatrix}2&amp;0\\0&amp;2\end{bmatrix}=2I\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>（都是實數，取共軛不變）。循環矩陣 <span class="arithmatex">\(C=\begin{bmatrix}a&amp;b\\b&amp;a\end{bmatrix}\)</span>：<span class="arithmatex">\(C\begin{bmatrix}1\\1\end{bmatrix}=(a+b)\begin{bmatrix}1\\1\end{bmatrix}\)</span>、<span class="arithmatex">\(C\begin{bmatrix}1\\-1\end{bmatrix}=(a-b)\begin{bmatrix}1\\-1\end{bmatrix}\)</span>，特徵向量正好是 <span class="arithmatex">\(F\)</span> 的兩欄 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+</div>
+<p>想多看一點：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/">第 26 講 Complex Matrices; Fast Fourier Transform</a> 講 DFT 矩陣（他叫 Fourier matrix）為什麼各欄互相垂直。</p>
 <h3 id="u8-2">8.2 選擇題練習（中正 112、113）</h3>
-<p>中正 112 Q1 的 (a)(b)(d)(e)(f)(h)(i)(j) 已經放在單元 3、5、6，這裡是剩下的題目。</p>
+<p>中正 112 Q1 是 10 小題的單選題，每題 2 分：(a)(f) 在 <a href="#u3-4">3.4</a>，(b) 在 <a href="#u3-1">3.1</a>，(e) 在 <a href="#u3-2">3.2</a>，(d)(h) 在 <a href="#u5-6">5.6</a>，(j) 在 <a href="#u6-4">6.4</a>，(i) 在 <a href="#u6-5">6.5</a>。這裡是剩下的 (c)、(g)，再加上中正 113 Q3。C-4、C-5 是同一類的練習題。</p>
+<p>點選項會馬上對答案。選項前面的 A、B、C……依序對應原題的 (1)(2)(3)… 或 (a)(b)(c)…。</p>
 <div class="mcq" data-ans="2">
-<p><strong>C-1.</strong>（中正 112 Q1(c)）<span class="arithmatex">\(A\)</span> 是 4×4 可逆矩陣。哪一個<strong>錯</strong>？</p>
+<p><strong>C-1.</strong>（中正 112 Q1(c)，2 分）單選題：選出<strong>錯誤</strong>的敘述（incorrect）。</p>
+<div class="en-q">
+<p>1. (20 points) Multiple choices questions, gain two points for each correct answer.</p>
+<p>(c) Let <span class="arithmatex">\(A\)</span> be a 4×4 invertible matrix. Which one of the following statement is incorrect?</p>
+</div>
 <ol>
-<li><span class="arithmatex">\(A=E_1E_2\cdots E_k\)</span>，每個 <span class="arithmatex">\(E_i\)</span> 是 4×4 基本矩陣</li>
-<li><span class="arithmatex">\(\det A=0\)</span></li>
-<li><span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> 有唯一解</li>
-<li><span class="arithmatex">\((A^{-1})^T=(A^T)^{-1}\)</span></li>
+<li><span class="arithmatex">\(A = E_1E_2\cdots E_k\)</span> where each <span class="arithmatex">\(E_i\)</span> is a 4 × 4 elementary matrix.</li>
+<li>det(<span class="arithmatex">\(A\)</span>) = 0.</li>
+<li><span class="arithmatex">\(A\mathbf x = \mathbf b\)</span> has a unique solution.</li>
+<li><span class="arithmatex">\((A^{-1})^T = (A^T)^{-1}\)</span>.</li>
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>B</strong>。可逆 ⟺ <span class="arithmatex">\(\det A\ne0\)</span>。(A) 是可逆矩陣定理的一條；(D) 對 <span class="arithmatex">\(AA^{-1}=I\)</span> 兩邊轉置得 <span class="arithmatex">\((A^{-1})^TA^T=I\)</span>。</p>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(A\)</span> 是 4×4 的<strong>可逆</strong>矩陣，四個敘述裡挑出<strong>錯的</strong>那一個。elementary matrix 是基本矩陣（單位矩陣做一次列運算得到的矩陣），unique solution 是唯一解。</p>
+<p><strong>怎麼解</strong>　四個敘述都在講「可逆」的等價說法或性質，對照可逆矩陣定理（<a href="#u2-4">2.4</a>）一條一條檢查。</p>
+<p><strong>詳解</strong>　答案 <strong>B</strong>（原題的 (2)）。可逆 ⟺ <span class="arithmatex">\(\det A\ne0\)</span>，所以「<span class="arithmatex">\(\det A=0\)</span>」是錯的。</p>
+<ul>
+<li>(1) 對：可逆 ⟺ 可以化簡成 <span class="arithmatex">\(I\)</span>。每一步列運算都是左乘一個基本矩陣，化簡完是 <span class="arithmatex">\(G_k\cdots G_2G_1A=I\)</span>，所以 <span class="arithmatex">\(A=G_1^{-1}G_2^{-1}\cdots G_k^{-1}\)</span>。基本矩陣的反矩陣還是基本矩陣（把那一步列運算倒回去），這就是 (1) 的 <span class="arithmatex">\(E_1E_2\cdots E_k\)</span>。</li>
+<li>(3) 對：<span class="arithmatex">\(\mathbf x=A^{-1}\mathbf b\)</span>，而且只有這一個解。</li>
+<li>(4) 對：把 <span class="arithmatex">\(AA^{-1}=I\)</span> 兩邊轉置，得到 <span class="arithmatex">\((A^{-1})^TA^T=I\)</span>，所以 <span class="arithmatex">\(A^T\)</span> 的反矩陣就是 <span class="arithmatex">\((A^{-1})^T\)</span>。</li>
+</ul>
+<p><strong>驗算</strong>　用最簡單的可逆矩陣 <span class="arithmatex">\(A=2I_4\)</span>：<span class="arithmatex">\(\det A=2^4=16\ne0\)</span>，(2) 果然不成立；<span class="arithmatex">\((A^{-1})^T=\frac12I=(A^T)^{-1}\)</span>，(4) 成立 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 </div>
 <div class="mcq" data-ans="1">
-<p><strong>C-2.</strong>（中正 112 Q1(g)）<span class="arithmatex">\(L\)</span> 是下三角矩陣。哪一個<strong>錯</strong>？</p>
+<p><strong>C-2.</strong>（中正 112 Q1(g)，2 分）單選題：選出<strong>錯誤</strong>的敘述（incorrect）。</p>
+<div class="en-q">
+<p>1. (20 points) Multiple choices questions, gain two points for each correct answer.</p>
+<p>(g) Let <span class="arithmatex">\(L\)</span> be a lower triangular matrix. Which one of the following is incorrect?</p>
+</div>
 <ol>
-<li><span class="arithmatex">\(L\)</span> 可逆時，<span class="arithmatex">\(L^{-1}\)</span> 是上三角</li>
-<li><span class="arithmatex">\(\det L\)</span> 是對角線的乘積</li>
-<li><span class="arithmatex">\(L\)</span> 是方陣時，<span class="arithmatex">\(L^2\)</span> 是下三角</li>
-<li><span class="arithmatex">\(L^T\)</span> 是上三角</li>
+<li>If <span class="arithmatex">\(L\)</span> is invertible, then <span class="arithmatex">\(L^{-1}\)</span> is an upper triangular matrix.</li>
+<li>det(<span class="arithmatex">\(L\)</span>) is the product of diagonal elements in <span class="arithmatex">\(L\)</span>.</li>
+<li>If <span class="arithmatex">\(L\)</span> is a square matrix then <span class="arithmatex">\(L^2\)</span> is a lower triangular matrix.</li>
+<li><span class="arithmatex">\(L^T\)</span> is an upper triangular matrix.</li>
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>A</strong>。下三角矩陣的反矩陣還是<strong>下</strong>三角。想一下 <span class="arithmatex">\([L\mid I]\)</span> 的化簡：只需要用上面的列去消下面的列，右邊的 <span class="arithmatex">\(I\)</span> 上半部一直保持 0。</p>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(L\)</span> 是下三角矩陣（lower triangular：對角線<strong>上方</strong>全是 0）。四個敘述裡挑出<strong>錯的</strong>。product of diagonal elements 是「對角線元素的乘積」。</p>
+<p><strong>怎麼解</strong>　拿一般的 2×2 下三角矩陣 <span class="arithmatex">\(L=\begin{bmatrix}a&amp;0\\c&amp;d\end{bmatrix}\)</span>，每個選項都直接算。</p>
+<p><strong>詳解</strong>　答案 <strong>A</strong>（原題的 (1)）。用 2×2 反矩陣公式（<span class="arithmatex">\(ad\ne0\)</span> 時可逆）：</p>
+<div class="arithmatex">\[L^{-1}=\frac1{ad}\begin{bmatrix}d&amp;0\\-c&amp;a\end{bmatrix}\]</div>
+<p>右上角還是 0，仍然是<strong>下</strong>三角，不是上三角。<span class="arithmatex">\(n\times n\)</span> 也一樣：化簡 <span class="arithmatex">\([L\mid I]\)</span> 時只要用上面的列往下消，右半邊對角線上方的 0 一直不會被動到。</p>
+<ul>
+<li>(2) 對：<span class="arithmatex">\(\det L=ad-0\cdot c=ad\)</span>，就是對角線乘積。一般 <span class="arithmatex">\(n\times n\)</span> 沿第一列展開，每次只剩對角線那一項（<a href="#u2-3">2.3</a>）。</li>
+<li>(3) 對：<span class="arithmatex">\(L^2=\begin{bmatrix}a^2&amp;0\\ca+dc&amp;d^2\end{bmatrix}\)</span>，右上角還是 0。兩個下三角相乘一定還是下三角。</li>
+<li>(4) 對：轉置把對角線下方的數字翻到上方、上方的 0 翻到下方，變成上三角。</li>
+</ul>
+<p><strong>驗算</strong>　<span class="arithmatex">\(L=\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\)</span>：<span class="arithmatex">\(L^{-1}=\begin{bmatrix}1&amp;0\\-1&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(LL^{-1}=\begin{bmatrix}1&amp;0\\1-1&amp;1\end{bmatrix}=I\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(L^{-1}\)</span> 確實是下三角。</p>
 </details>
 </div>
 <div class="mcq" data-ans="1">
-<p><strong>C-3.</strong>（中正 113 Q3）<span class="arithmatex">\(\mathbf u=(1,3,5,7,9)\)</span>、<span class="arithmatex">\(\mathbf v=(11,13,15,17,19)\)</span>，<span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的 rank 是？</p>
+<p><strong>C-3.</strong>（中正 113 Q3，10 分）單選題：求 <span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的 rank。</p>
+<div class="en-q">
+<p>3. (10 points) Let <span class="arithmatex">\(\mathbf u=\begin{bmatrix}1\\3\\5\\7\\9\end{bmatrix}\)</span> and <span class="arithmatex">\(\mathbf v=\begin{bmatrix}11\\13\\15\\17\\19\end{bmatrix}\)</span>. Which of the following is the rank of <span class="arithmatex">\(\mathbf{uv}^T\)</span> ?</p>
+</div>
 <ol>
 <li>1</li>
 <li>2</li>
 <li>3</li>
+<li>4</li>
 <li>5</li>
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>A</strong>。<span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的第 <span class="arithmatex">\(j\)</span> 欄是 <span class="arithmatex">\(v_j\mathbf u\)</span>，每一欄都是 <span class="arithmatex">\(\mathbf u\)</span> 的倍數，column space 是 <span class="arithmatex">\(\operatorname{span}\{\mathbf u\}\)</span>，rank 1。<strong>非零向量的外積矩陣 <span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 一定是 rank 1</strong>，數字是用來嚇人的。</p>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 都是 5 維的直行向量（5×1），<span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 是 (5×1)(1×5)，得到 5×5 的矩陣。問這個矩陣的 rank。原題的選項 (a)–(e) 就是上面的 A–E。</p>
+<p><strong>怎麼解</strong>　不用急著化簡 5×5。先看 <span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的每一欄長什麼樣子。</p>
+<p><strong>詳解</strong>　答案 <strong>A</strong>（原題的 (a)，rank 是 1）。<span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的第 <span class="arithmatex">\(j\)</span> 欄是 <span class="arithmatex">\(v_j\mathbf u\)</span>（<span class="arithmatex">\(\mathbf u\)</span> 乘上 <span class="arithmatex">\(\mathbf v\)</span> 的第 <span class="arithmatex">\(j\)</span> 個數）：</p>
+<div class="arithmatex">\[\mathbf u\mathbf v^T=\begin{bmatrix}11&amp;13&amp;15&amp;17&amp;19\\33&amp;39&amp;45&amp;51&amp;57\\55&amp;65&amp;75&amp;85&amp;95\\77&amp;91&amp;105&amp;119&amp;133\\99&amp;117&amp;135&amp;153&amp;171\end{bmatrix}\]</div>
+<p>第 1 欄是 <span class="arithmatex">\(11\mathbf u\)</span>，第 2 欄是 <span class="arithmatex">\(13\mathbf u\)</span>……每一欄都是 <span class="arithmatex">\(\mathbf u\)</span> 的倍數，column space 就是 <span class="arithmatex">\(\operatorname{span}\{\mathbf u\}\)</span>，一條直線，1 維。rank ＝ column space 的維度 ＝ 1。</p>
+<p><strong>通則</strong>：<span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 都不是零向量時，<span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的 rank 一定是 1。題目的數字是用來嚇人的。</p>
+<p><strong>驗算</strong>　改看列：第 <span class="arithmatex">\(i\)</span> 列是 <span class="arithmatex">\(u_i\mathbf v^T\)</span>。第 2 列 <span class="arithmatex">\({(33,39,45,51,57)}\)</span> 是第 1 列 <span class="arithmatex">\({(11,13,15,17,19)}\)</span> 的 3 倍，第 3 列是 5 倍……化簡後只剩一列不是 0，rank 是 1 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 </div>
 <div class="mcq" data-ans="3">
@@ -5650,7 +5933,12 @@ window.MathJax = {
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>C</strong>。<span class="arithmatex">\(S=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> 可逆但不能對角化，<span class="arithmatex">\(O\)</span> 可以對角化但不可逆。</p>
+<p><strong>C</strong>。「不等價」要兩個方向都檢查：</p>
+<ul>
+<li>可逆，但不能對角化：<span class="arithmatex">\(S=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span>。</li>
+<li>可以對角化，但不可逆：<span class="arithmatex">\(O\)</span>（本來就是對角矩陣）。</li>
+</ul>
+<p>兩個方向都有反例，所以「可以對角化」和「可逆」沒有關係。其他三個都和可逆等價：(A) <span class="arithmatex">\(\det A^T=\det A\)</span>；(B) <span class="arithmatex">\(\det(A^TA)=(\det A)^2\)</span>，不是 0 ⟺ <span class="arithmatex">\(\det A\)</span> 不是 0；(D) rank 是 <span class="arithmatex">\(n\)</span> ⟺ 每一欄都有 pivot ⟺ 可逆（<a href="#u2-4">2.4</a>）。</p>
 </details>
 </div>
 <div class="mcq" data-ans="4">
@@ -5663,147 +5951,184 @@ window.MathJax = {
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>D</strong>。有某個 <span class="arithmatex">\(\mathbf b\)</span> 無解，表示 <span class="arithmatex">\(A\)</span> 不可逆（可逆矩陣定理第 6 條不成立），其他條也全部不成立：<span class="arithmatex">\(\det A=0\)</span>、欄不 span <span class="arithmatex">\(\mathbb R^3\)</span>、<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 有非零解（所以有無限多解）。</p>
+<p><strong>D</strong>。「有某個 <span class="arithmatex">\(\mathbf b\)</span> 無解」表示可逆矩陣定理裡「每個 <span class="arithmatex">\(\mathbf b\)</span> 都有解」那一條不成立，所以 <span class="arithmatex">\(A\)</span> 不可逆，定理裡的每一條也全部不成立：</p>
+<ul>
+<li>(A) 錯：<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 有非零解。</li>
+<li>(B) 錯：<span class="arithmatex">\(\det A=0\)</span>。</li>
+<li>(C) 錯：各欄 span 不到 <span class="arithmatex">\(\mathbb R^3\)</span>（span 得到的話，每個 <span class="arithmatex">\(\mathbf b\)</span> 都有解）。</li>
+<li>(D) 對：有一個非零解 <span class="arithmatex">\(\mathbf x\)</span>，它的任何倍數 <span class="arithmatex">\(c\mathbf x\)</span> 也是解，所以有無限多解。</li>
+</ul>
+<p>這題和中山 109 #17 用的是同一個定理，方向反過來而已。</p>
 </details>
 </div>
 <h3 id="u8-3">8.3 常見陷阱總整理</h3>
-<p><strong>看起來對、其實錯的</strong>：</p>
+<p><strong>看起來對、其實錯的</strong>（每一條都附上反例，考試時直接拿來用）：</p>
 <table>
 <thead>
 <tr>
 <th>錯誤敘述</th>
 <th>正確的版本</th>
+<th>反例</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><span class="arithmatex">\({(AB)^{-1}=A^{-1}B^{-1}}\)</span></td>
 <td><span class="arithmatex">\({B^{-1}A^{-1}}\)</span></td>
+<td>不能交換的 <span class="arithmatex">\(S\)</span>、<span class="arithmatex">\(S^T\)</span></td>
 </tr>
 <tr>
 <td><span class="arithmatex">\({\det(kA)=k\det A}\)</span></td>
-<td><span class="arithmatex">\(k^n\det A\)</span></td>
+<td><span class="arithmatex">\({k^n\det A}\)</span></td>
+<td><span class="arithmatex">\({\det(2I_2)=4\ne2}\)</span></td>
 </tr>
 <tr>
 <td><span class="arithmatex">\({\det(A+B)=\det A+\det B}\)</span></td>
 <td>沒有公式</td>
+<td><span class="arithmatex">\({A=B=I_2}\)</span>：<span class="arithmatex">\({4\ne2}\)</span></td>
 </tr>
 <tr>
 <td><span class="arithmatex">\({AB=AC\Rightarrow B=C}\)</span></td>
 <td>要 <span class="arithmatex">\(A\)</span> 可逆</td>
+<td><span class="arithmatex">\({EO=E(I-E)=O}\)</span>，但 <span class="arithmatex">\({O\ne I-E}\)</span></td>
 </tr>
 <tr>
 <td>列運算不改變 column space</td>
 <td>只保證 row space、null space、rank 不變</td>
+<td><span class="arithmatex">\(\begin{bmatrix}0\\1\end{bmatrix}\)</span> 換列變成 <span class="arithmatex">\(\begin{bmatrix}1\\0\end{bmatrix}\)</span>，column space 從 <span class="arithmatex">\(y\)</span> 軸變成 <span class="arithmatex">\(x\)</span> 軸</td>
 </tr>
 <tr>
 <td>可對角化 ⟺ 可逆</td>
 <td>兩件事無關</td>
+<td><span class="arithmatex">\(O\)</span> 可對角化、不可逆；<span class="arithmatex">\(S\)</span> 可逆、不可對角化</td>
 </tr>
 <tr>
 <td>正交矩陣是對稱的</td>
-<td>不一定（旋轉）</td>
+<td>不一定</td>
+<td>旋轉 <span class="arithmatex">\(R\)</span></td>
 </tr>
 <tr>
 <td>正交集合一定獨立</td>
 <td>要「非零向量」</td>
+<td><span class="arithmatex">\(\{(1,0),{(0,0)}\}\)</span></td>
 </tr>
 <tr>
 <td>不同特徵值的特徵向量互相垂直</td>
 <td>只有<strong>對稱</strong>矩陣才保證</td>
+<td><span class="arithmatex">\(\begin{bmatrix}1&amp;1\\0&amp;2\end{bmatrix}\)</span> 的 <span class="arithmatex">\({(1,0)}\)</span>、<span class="arithmatex">\({(1,1)}\)</span> 不垂直</td>
 </tr>
 <tr>
 <td>最小平方解唯一</td>
 <td>要 <span class="arithmatex">\(A\)</span> 的欄獨立</td>
+<td><span class="arithmatex">\(A\)</span> 有兩欄相同時有無限多個</td>
 </tr>
 <tr>
 <td>含 <span class="arithmatex">\(\mathbf 0\)</span>、加法封閉就是子空間</td>
-<td>還要純量乘法封閉</td>
+<td>還要乘倍數封閉</td>
+<td>第一象限</td>
 </tr>
 <tr>
 <td>相似矩陣有相同的特徵向量</td>
 <td>只有特徵值、det、trace、rank 相同</td>
+<td><span class="arithmatex">\(\operatorname{diag}{(1,2)}\)</span> 和 <span class="arithmatex">\(\operatorname{diag}{(2,1)}\)</span></td>
 </tr>
 </tbody>
 </table>
-<p><strong>看起來可疑、其實對的</strong>：</p>
+<p><strong>看起來可疑、其實對的</strong>（附一句理由）：</p>
 <ul>
-<li><span class="arithmatex">\(\operatorname{rank}A=\operatorname{rank}A^T\)</span>（row rank ＝ column rank）。</li>
-<li><span class="arithmatex">\(\det(AB)=\det(BA)\)</span>，就算 <span class="arithmatex">\(AB\ne BA\)</span>。</li>
-<li><span class="arithmatex">\(A\)</span> 和 <span class="arithmatex">\(A^T\)</span> 有相同的特徵值。</li>
-<li>實對稱矩陣一定可以（正交）對角化。</li>
-<li><strong>每個</strong>矩陣都有 SVD，不管是不是方陣。</li>
-<li><span class="arithmatex">\(n\)</span> 個相異特徵值 ⇒ 可以對角化。</li>
-<li>未知數比方程式多的齊次方程組一定有無限多解。</li>
+<li><span class="arithmatex">\(\operatorname{rank}A=\operatorname{rank}A^T\)</span>：row space 和 column space 的維度都等於 pivot 的個數（<a href="#u3-4">3.4</a>）。</li>
+<li><span class="arithmatex">\(\det(AB)=\det(BA)\)</span>，就算 <span class="arithmatex">\(AB\ne BA\)</span>：兩邊都等於 <span class="arithmatex">\(\det A\det B\)</span>。</li>
+<li><span class="arithmatex">\(A\)</span> 和 <span class="arithmatex">\(A^T\)</span> 有相同的特徵值：<span class="arithmatex">\(\det(A^T-\lambda I)=\det((A-\lambda I)^T)=\det(A-\lambda I)\)</span>。</li>
+<li>實對稱矩陣一定可以（正交）對角化：譜定理（<a href="#u7-0">7.0</a>）。</li>
+<li><strong>每個</strong>矩陣都有 SVD，不管是不是方陣（<a href="#u7-3">7.3</a>）。</li>
+<li><span class="arithmatex">\(n\)</span> 個相異特徵值 ⇒ 可以對角化（<a href="#u5-2">5.2</a>）。</li>
+<li>未知數比方程式多的齊次方程組一定有無限多解：pivot 最多和方程式一樣多，一定有自由變數。</li>
 </ul>
 <h3 id="u8-4">8.4 模擬考：50 分、50 分鐘</h3>
-<p>照新考卷的格式出的線代部分（中山計算題 ＋ 中正觀念題），<strong>計時、不看答案、不用計算機</strong>寫完再對。每一題都要寫過程。</p>
-<p><strong>第 1 題（8 分）</strong> 用 Gauss–Jordan 消去法求通解：</p>
+<p>照新考卷的格式出的線代部分（中山計算題 ＋ 中正觀念題）。<strong>題目用英文，和考卷一樣</strong>；<strong>計時、不看答案、不用計算機</strong>，寫完再對。每一題都要寫過程。參考答案開頭有中文題意和對應的單元。</p>
+<p><strong>第 1 題（8 分）</strong> Use Gauss–Jordan elimination to find the general solution of the following linear system.</p>
 <div class="arithmatex">\[\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end{cases}\]</div>
 <details class="quiz">
 <summary>看參考答案</summary>
-<p><span class="arithmatex">\(R_2-2R_1=(0,0,1,1\mid2)\)</span>，<span class="arithmatex">\(R_3-R_1=(0,0,2,2\mid4)\)</span>，<span class="arithmatex">\(R_3-2R_2=\mathbf 0\)</span>，<span class="arithmatex">\(R_1+R_2=(1,2,0,2\mid5)\)</span>：</p>
+<p><strong>題意</strong>　用 Gauss–Jordan 消去法（化簡到 RREF）求這個方程組的通解。考點在 <a href="#u1-1">1.1</a>。</p>
+<p><span class="arithmatex">\(R_2-2R_1={(0,0,1,1\mid2)}\)</span>，<span class="arithmatex">\(R_3-R_1={(0,0,2,2\mid4)}\)</span>，<span class="arithmatex">\(R_3-2R_2=\mathbf 0\)</span>，<span class="arithmatex">\(R_1+R_2={(1,2,0,2\mid5)}\)</span>：</p>
 <div class="arithmatex">\[\left[\begin{array}{cccc|c}1&amp;2&amp;0&amp;2&amp;5\\0&amp;0&amp;1&amp;1&amp;2\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
-<p><span class="arithmatex">\(x_2=s\)</span>、<span class="arithmatex">\(x_4=t\)</span> 自由：</p>
+<p>pivot 在第 1、3 欄，沒有 pivot 的 <span class="arithmatex">\(x_2=s\)</span>、<span class="arithmatex">\(x_4=t\)</span> 是自由變數。第 1 列：<span class="arithmatex">\(x_1=5-2s-2t\)</span>；第 2 列：<span class="arithmatex">\(x_3=2-t\)</span>。</p>
 <div class="arithmatex">\[\mathbf x=\begin{bmatrix}5\\0\\2\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}-2\\0\\-1\\1\end{bmatrix}\]</div>
-<p>驗算（<span class="arithmatex">\(s=t=1\)</span>，得 <span class="arithmatex">\((1,1,1,1)\)</span>）：<span class="arithmatex">\(1+2-1+1=3\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(2+4-1+3=8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(1+2+1+3=7\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>答案卷可以寫：The general solution is <span class="arithmatex">\(\mathbf x={(5,0,2,0)}+s{(-2,1,0,0)}+t{(-2,0,-1,1)}\)</span>, where <span class="arithmatex">\(s,t\in\mathbb R\)</span>.</p>
+<p>驗算（<span class="arithmatex">\(s=t=1\)</span>，得 <span class="arithmatex">\({(1,1,1,1)}\)</span>）：<span class="arithmatex">\(1+2-1+1=3\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(2+4-1+3=8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(1+2+1+3=7\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
-<p><strong>第 2 題（8 分）</strong> <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;0\\1&amp;1&amp;1\\0&amp;1&amp;3\end{bmatrix}\)</span>。(a) 求 <span class="arithmatex">\(\det A\)</span> 和 <span class="arithmatex">\(A^{-1}\)</span>；(b) 用 (a) 解 <span class="arithmatex">\(A\mathbf x=(1,0,2)\)</span>。</p>
+<p><strong>第 2 題（8 分）</strong> Let <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;0\\1&amp;1&amp;1\\0&amp;1&amp;3\end{bmatrix}\)</span>. (a) Find <span class="arithmatex">\(\det A\)</span> and <span class="arithmatex">\(A^{-1}\)</span>. (b) Use (a) to solve <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span>, where <span class="arithmatex">\(\mathbf b={(1,0,2)}^T\)</span>.</p>
 <details class="quiz">
 <summary>看參考答案</summary>
-<p>(a) <span class="arithmatex">\({\det A=2(3-1)-1(3-0)+0=1}\)</span>。餘因子矩陣（<span class="arithmatex">\(A\)</span> 對稱，所以它也對稱）：</p>
+<p><strong>題意</strong>　(a) 求 <span class="arithmatex">\(\det A\)</span> 和 <span class="arithmatex">\(A^{-1}\)</span>；(b) 用 (a) 的反矩陣解 <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span>。考點在 <a href="#u2-2">2.2</a>、<a href="#u2-3">2.3</a>。</p>
+<p>(a) 沿第 1 列展開：<span class="arithmatex">\({\det A=2(3-1)-1(3-0)+0=1}\)</span>。<span class="arithmatex">\(A^{-1}=\frac1{\det A}\operatorname{adj}A\)</span>，餘因子矩陣（<span class="arithmatex">\(A\)</span> 對稱，所以它也對稱）：</p>
 <div class="arithmatex">\[A^{-1}=\operatorname{adj}A=\begin{bmatrix}2&amp;-3&amp;1\\-3&amp;6&amp;-2\\1&amp;-2&amp;1\end{bmatrix}\]</div>
-<p>驗算：第 2 列 <span class="arithmatex">\((1,1,1)\)</span> 乘第 2 欄 <span class="arithmatex">\((-3,6,-2)\)</span>：<span class="arithmatex">\(1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<p>(b) <span class="arithmatex">\(\mathbf x=A^{-1}(1,0,2)=(2+2,\ -3-4,\ 1+2)=(4,-7,3)\)</span>。驗算：<span class="arithmatex">\(A(4,-7,3)=(8-7,\ 4-7+3,\ -7+9)=(1,0,2)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>驗算：<span class="arithmatex">\(A\)</span> 的第 2 列 <span class="arithmatex">\({(1,1,1)}\)</span> 乘 <span class="arithmatex">\(A^{-1}\)</span> 的第 2 欄 <span class="arithmatex">\({(-3,6,-2)}\)</span>：<span class="arithmatex">\(-3+6-2=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>(b) <span class="arithmatex">\(\mathbf x=A^{-1}{(1,0,2)}={(2+2,\ -3-4,\ 1+2)}={(4,-7,3)}\)</span>。驗算：<span class="arithmatex">\(A{(4,-7,3)}={(8-7,\ 4-7+3,\ -7+9)}={(1,0,2)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
-<p><strong>第 3 題（10 分）</strong> <span class="arithmatex">\(A=\begin{bmatrix}3&amp;0&amp;1\\0&amp;2&amp;0\\1&amp;0&amp;3\end{bmatrix}\)</span>。(a) 求特徵值和特徵向量；(b) 求正交矩陣 <span class="arithmatex">\(Q\)</span> 和對角矩陣 <span class="arithmatex">\(D\)</span> 使 <span class="arithmatex">\(A=QDQ^T\)</span>；(c) 求 <span class="arithmatex">\(A^n\)</span>。</p>
+<p><strong>第 3 題（10 分）</strong> Let <span class="arithmatex">\(A=\begin{bmatrix}3&amp;0&amp;1\\0&amp;2&amp;0\\1&amp;0&amp;3\end{bmatrix}\)</span>. (a) Find the eigenvalues and eigenvectors of <span class="arithmatex">\(A\)</span>. (b) Find an orthogonal matrix <span class="arithmatex">\(Q\)</span> and a diagonal matrix <span class="arithmatex">\(D\)</span> such that <span class="arithmatex">\(A=QDQ^T\)</span>. (c) Compute <span class="arithmatex">\(A^n\)</span>.</p>
 <details class="quiz">
 <summary>看參考答案</summary>
+<p><strong>題意</strong>　(a) 求特徵值和特徵向量；(b) 找正交矩陣 <span class="arithmatex">\(Q\)</span>、對角矩陣 <span class="arithmatex">\(D\)</span> 使 <span class="arithmatex">\(A=QDQ^T\)</span>（正交對角化）；(c) 求 <span class="arithmatex">\(A^n\)</span>。考點在 <a href="#u5-1">5.1</a>、<a href="#u7-2">7.2</a>、<a href="#u5-3">5.3</a>。</p>
 <p>(a) 沿第 2 列展開：<span class="arithmatex">\((2-\lambda)[(3-\lambda)^2-1]=(2-\lambda)(\lambda-2)(\lambda-4)\)</span>，特徵值 <span class="arithmatex">\(4,2,2\)</span>。</p>
-<p><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\((1,0,1)\)</span>。<span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(x_1+x_3=0\)</span>，<span class="arithmatex">\((0,1,0)\)</span>、<span class="arithmatex">\((1,0,-1)\)</span>（已經互相垂直）。</p>
-<p>(b) <span class="arithmatex">\(Q=\begin{bmatrix}\frac1{\sqrt2}&amp;0&amp;\frac1{\sqrt2}\\0&amp;1&amp;0\\\frac1{\sqrt2}&amp;0&amp;-\frac1{\sqrt2}\end{bmatrix}\)</span>，<span class="arithmatex">\(D=\operatorname{diag}(4,2,2)\)</span>。</p>
+<p><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\({(1,0,1)}\)</span>。<span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(x_1+x_3=0\)</span>，<span class="arithmatex">\({(0,1,0)}\)</span>、<span class="arithmatex">\({(1,0,-1)}\)</span>（已經互相垂直）。</p>
+<p>(b) 每個特徵向量除以自己的長度，排成 <span class="arithmatex">\(Q\)</span>：</p>
+<div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt2}&amp;0&amp;\frac1{\sqrt2}\\0&amp;1&amp;0\\\frac1{\sqrt2}&amp;0&amp;-\frac1{\sqrt2}\end{bmatrix},\quad D=\operatorname{diag}(4,2,2)\]</div>
 <p>(c) <span class="arithmatex">\(A^n=QD^nQ^T\)</span>：</p>
 <div class="arithmatex">\[A^n=\begin{bmatrix}\frac{4^n+2^n}2&amp;0&amp;\frac{4^n-2^n}2\\0&amp;2^n&amp;0\\\frac{4^n-2^n}2&amp;0&amp;\frac{4^n+2^n}2\end{bmatrix}\]</div>
 <p>驗算 <span class="arithmatex">\(n=1\)</span>：<span class="arithmatex">\(\frac{6}2=3\)</span>、<span class="arithmatex">\(\frac22=1\)</span>、<span class="arithmatex">\(2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
-<p><strong>第 4 題（8 分）</strong> <span class="arithmatex">\(A=\begin{bmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;4\\1&amp;2&amp;1&amp;3\end{bmatrix}\)</span>。求 null space、row space、column space 的基底，以及 rank、nullity。</p>
+<p><strong>第 4 題（8 分）</strong> Let <span class="arithmatex">\(A=\begin{bmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;4\\1&amp;2&amp;1&amp;3\end{bmatrix}\)</span>. Find a basis for the null space, a basis for the row space and a basis for the column space of <span class="arithmatex">\(A\)</span>. Also find the rank and the nullity of <span class="arithmatex">\(A\)</span>.</p>
 <details class="quiz">
 <summary>看參考答案</summary>
-<p><span class="arithmatex">\(R_2-2R_1=(0,0,1,2)\)</span>，<span class="arithmatex">\(R_3-R_1=(0,0,1,2)\)</span>，再相減得 <span class="arithmatex">\(\mathbf 0\)</span>：</p>
+<p><strong>題意</strong>　求 null space、row space、column space 的基底，以及 rank 和 nullity。考點在 <a href="#u3-4">3.4</a>。</p>
+<p><span class="arithmatex">\(R_2-2R_1={(0,0,1,2)}\)</span>，<span class="arithmatex">\(R_3-R_1={(0,0,1,2)}\)</span>，再相減得 <span class="arithmatex">\(\mathbf 0\)</span>：</p>
 <div class="arithmatex">\[R=\begin{bmatrix}1&amp;2&amp;0&amp;1\\0&amp;0&amp;1&amp;2\\0&amp;0&amp;0&amp;0\end{bmatrix}\]</div>
 <p>pivot 在第 1、3 欄。</p>
 <ul>
-<li>null space：<span class="arithmatex">\(x_2=s\)</span>、<span class="arithmatex">\(x_4=t\)</span>，<span class="arithmatex">\(x_1=-2s-t\)</span>、<span class="arithmatex">\(x_3=-2t\)</span>。基底 <span class="arithmatex">\((-2,1,0,0)\)</span>、<span class="arithmatex">\((-1,0,-2,1)\)</span>。</li>
-<li>row space：<span class="arithmatex">\((1,2,0,1)\)</span>、<span class="arithmatex">\((0,0,1,2)\)</span>。</li>
-<li>column space：<span class="arithmatex">\(A\)</span> 的第 1、3 欄 <span class="arithmatex">\((1,2,1)\)</span>、<span class="arithmatex">\((0,1,1)\)</span>。</li>
-<li>rank 2、nullity 2，<span class="arithmatex">\(2+2=4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
+<li>null space：<span class="arithmatex">\(x_2=s\)</span>、<span class="arithmatex">\(x_4=t\)</span>，<span class="arithmatex">\(x_1=-2s-t\)</span>、<span class="arithmatex">\(x_3=-2t\)</span>。基底 <span class="arithmatex">\({(-2,1,0,0)}\)</span>、<span class="arithmatex">\({(-1,0,-2,1)}\)</span>。</li>
+<li>row space：<span class="arithmatex">\(R\)</span> 的非零列 <span class="arithmatex">\({(1,2,0,1)}\)</span>、<span class="arithmatex">\({(0,0,1,2)}\)</span>。</li>
+<li>column space：<strong><span class="arithmatex">\(A\)</span> 的</strong>第 1、3 欄 <span class="arithmatex">\({(1,2,1)}\)</span>、<span class="arithmatex">\({(0,1,1)}\)</span>（不是 <span class="arithmatex">\(R\)</span> 的欄）。</li>
+<li>rank 2、nullity 2，<span class="arithmatex">\(2+2=4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>（欄數）。</li>
 </ul>
 </details>
-<p><strong>第 5 題（8 分）</strong> 求配合 <span class="arithmatex">\((-1,0)\)</span>、<span class="arithmatex">\((0,1)\)</span>、<span class="arithmatex">\((1,3)\)</span>、<span class="arithmatex">\((2,4)\)</span> 的最小平方直線 <span class="arithmatex">\(y=ax+b\)</span>。</p>
+<p><strong>第 5 題（8 分）</strong> Find the least squares line <span class="arithmatex">\(y=ax+b\)</span> that best fits the data points <span class="arithmatex">\({(-1,0)}\)</span>, <span class="arithmatex">\({(0,1)}\)</span>, <span class="arithmatex">\({(1,3)}\)</span>, <span class="arithmatex">\({(2,4)}\)</span>.</p>
 <details class="quiz">
 <summary>看參考答案</summary>
-<p><span class="arithmatex">\(\sum x_i^2=6\)</span>、<span class="arithmatex">\(\sum x_i=2\)</span>、<span class="arithmatex">\(n=4\)</span>、<span class="arithmatex">\({\sum x_iy_i=0+0+3+8=11}\)</span>、<span class="arithmatex">\(\sum y_i=8\)</span>：</p>
+<p><strong>題意</strong>　找最能配合這四個資料點的最小平方直線 <span class="arithmatex">\(y=ax+b\)</span>。考點在 <a href="#u6-4">6.4</a>。</p>
+<p>每個點代入 <span class="arithmatex">\(y=ax+b\)</span>，得到 4 條方程式、2 個未知數 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span>：<span class="arithmatex">\(A\)</span> 的第一欄是 <span class="arithmatex">\(x_i\)</span>、第二欄全是 1，右邊是 <span class="arithmatex">\(y_i\)</span>。正規方程 <span class="arithmatex">\(A^TA\begin{bmatrix}a\\b\end{bmatrix}=A^T\mathbf y\)</span> 展開，需要的五個和是 <span class="arithmatex">\(\sum x_i^2=6\)</span>、<span class="arithmatex">\(\sum x_i=2\)</span>、<span class="arithmatex">\(n=4\)</span>、<span class="arithmatex">\({\sum x_iy_i=0+0+3+8=11}\)</span>、<span class="arithmatex">\(\sum y_i=8\)</span>：</p>
 <div class="arithmatex">\[\begin{bmatrix}6&amp;2\\2&amp;4\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}11\\8\end{bmatrix}\]</div>
-<p>第一式乘 2 減第二式：<span class="arithmatex">\(10a=14\)</span>，<span class="arithmatex">\(a=\frac75\)</span>；<span class="arithmatex">\(b=\frac{8-\frac{14}5}4=\frac{13}{10}\)</span>。<span class="arithmatex">\(y=\frac75x+\frac{13}{10}\)</span>。</p>
+<p>第一式乘 2 減第二式：<span class="arithmatex">\(10a=14\)</span>，<span class="arithmatex">\(a=\frac75\)</span>；<span class="arithmatex">\(b=\frac{8-\frac{14}5}4=\frac{13}{10}\)</span>。答案 <span class="arithmatex">\(y=\frac75x+\frac{13}{10}\)</span>。</p>
+<p>驗算：四個點的誤差（實際 <span class="arithmatex">\(y\)</span> 減直線的值）是 <span class="arithmatex">\(0.1,\ -0.3,\ 0.3,\ -0.1\)</span>。加起來是 0，乘上 <span class="arithmatex">\(x_i\)</span> 再加起來 <span class="arithmatex">\({-0.1+0+0.3-0.2=0}\)</span> 也是 0：誤差向量和 <span class="arithmatex">\(A\)</span> 的兩欄都垂直，正是最小平方解的條件 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
-<p><strong>第 6 題（8 分）</strong> 是非題，每題 2 分，要寫理由：<br>
-(a) <span class="arithmatex">\(A\)</span> 是 3×3 且 <span class="arithmatex">\(A^2=O\)</span>，則 <span class="arithmatex">\(A=O\)</span>。<br>
-(b) 相似矩陣有相同的特徵值。<br>
-(c) <span class="arithmatex">\(A^TA\)</span> 可逆，則 <span class="arithmatex">\(A\)</span> 的各欄線性獨立。<br>
-(d) <span class="arithmatex">\(A\)</span> 的特徵值全部是 1，則 <span class="arithmatex">\(A=I\)</span>。</p>
+<p><strong>第 6 題（8 分）</strong> True or false? Justify each answer. (2 points each)<br>
+(a) If <span class="arithmatex">\(A\)</span> is a <span class="arithmatex">\(3\times3\)</span> matrix with <span class="arithmatex">\(A^2=O\)</span>, then <span class="arithmatex">\(A=O\)</span>.<br>
+(b) Similar matrices have the same eigenvalues.<br>
+(c) If <span class="arithmatex">\(A^TA\)</span> is invertible, then the columns of <span class="arithmatex">\(A\)</span> are linearly independent.<br>
+(d) If every eigenvalue of <span class="arithmatex">\(A\)</span> is 1, then <span class="arithmatex">\(A=I\)</span>.</p>
 <details class="quiz">
 <summary>看參考答案</summary>
-<p>(a) <strong>錯</strong>。<span class="arithmatex">\(\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}^2=O\)</span>。</p>
-<p>(b) <strong>對</strong>。<span class="arithmatex">\(A=PBP^{-1}\)</span>，<span class="arithmatex">\(\det(A-\lambda I)=\det(P(B-\lambda I)P^{-1})=\det(B-\lambda I)\)</span>，特徵多項式相同。</p>
-<p>(c) <strong>對</strong>。若 <span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span>，則 <span class="arithmatex">\(A^TA\mathbf x=\mathbf 0\)</span>，<span class="arithmatex">\(A^TA\)</span> 可逆所以 <span class="arithmatex">\(\mathbf x=\mathbf 0\)</span>。<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 只有零解，就是各欄獨立。</p>
-<p>(d) <strong>錯</strong>。<span class="arithmatex">\(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> 的特徵值是 1、1，但不是 <span class="arithmatex">\(I\)</span>。（如果再加上「可以對角化」，就會變成對的：<span class="arithmatex">\(A=PIP^{-1}=I\)</span>。）</p>
+<p><strong>題意</strong>　是非題，每小題 2 分，要寫理由（justify）。(a) 3×3 的 <span class="arithmatex">\(A\)</span> 滿足 <span class="arithmatex">\(A^2=O\)</span>，則 <span class="arithmatex">\(A=O\)</span>；(b) 相似矩陣有相同的特徵值；(c) <span class="arithmatex">\(A^TA\)</span> 可逆，則 <span class="arithmatex">\(A\)</span> 的各欄線性獨立；(d) <span class="arithmatex">\(A\)</span> 的特徵值全部是 1，則 <span class="arithmatex">\(A=I\)</span>。考點在本單元 8.0、<a href="#u5-6">5.6</a>。</p>
+<p>(a) <strong>錯</strong>。3×3 版的 <span class="arithmatex">\(N\)</span>：<span class="arithmatex">\(\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}^2=O\)</span>，但它不是 <span class="arithmatex">\(O\)</span>。</p>
+<p>(b) <strong>對</strong>。<span class="arithmatex">\(A=PBP^{-1}\)</span>，而 <span class="arithmatex">\(\lambda I=P(\lambda I)P^{-1}\)</span>，所以 <span class="arithmatex">\(A-\lambda I=P(B-\lambda I)P^{-1}\)</span>。取行列式：<span class="arithmatex">\(\det(A-\lambda I)=\det(B-\lambda I)\)</span>，特徵多項式相同。</p>
+<p>(c) <strong>對</strong>。若 <span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span>，則 <span class="arithmatex">\(A^TA\mathbf x=\mathbf 0\)</span>；<span class="arithmatex">\(A^TA\)</span> 可逆，所以 <span class="arithmatex">\(\mathbf x=\mathbf 0\)</span>。<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 只有零解，就是各欄獨立。</p>
+<p>(d) <strong>錯</strong>。<span class="arithmatex">\(S=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> 的特徵值是 1、1，但不是 <span class="arithmatex">\(I\)</span>。（如果再加上「可以對角化」，就會變成對的：<span class="arithmatex">\(A=PIP^{-1}=I\)</span>。）</p>
+<p>答案卷可以寫：</p>
+<ul>
+<li>(a) False. Counterexample: <span class="arithmatex">\(A=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\)</span>. Then <span class="arithmatex">\(A^2=O\)</span> but <span class="arithmatex">\(A\ne O\)</span>.</li>
+<li>(b) True. If <span class="arithmatex">\(A=PBP^{-1}\)</span>, then <span class="arithmatex">\(\det(A-\lambda I)=\det(P(B-\lambda I)P^{-1})=\det(B-\lambda I)\)</span>, so <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> have the same characteristic polynomial.</li>
+<li>(c) True. If <span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span>, then <span class="arithmatex">\(A^TA\mathbf x=\mathbf 0\)</span>, so <span class="arithmatex">\(\mathbf x=\mathbf 0\)</span> because <span class="arithmatex">\(A^TA\)</span> is invertible. Hence the columns of <span class="arithmatex">\(A\)</span> are linearly independent.</li>
+<li>(d) False. Counterexample: <span class="arithmatex">\(A=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> has eigenvalues 1, 1, but <span class="arithmatex">\(A\ne I\)</span>.</li>
+</ul>
 </details>
 <div class="admonition key">
 <p class="admonition-title">對完答案以後</p>
 <ul>
-<li>錯的題目回到對應的單元，把那一節的「換你試試」重做一次。</li>
+<li>錯的題目回到對應的單元（每題參考答案開頭都有連結），把那一節的「換你試試」重做一次。</li>
 <li>計算錯（不是觀念錯）的，記下錯在哪一步：分數、正負號、轉置、順序。下次寫到那一步特別小心。</li>
 <li>這份模擬考 50 分鐘寫不完，表示 3×3 的基本運算還不夠快，回去多練單元 1、2、5。</li>
+<li>英文題目有看不懂的字，回到那個單元開頭的「考卷上的英文」表，把整張表再唸一次。</li>
 </ul>
 </div>
 </section>

@@ -788,8 +788,8 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
 
     **詳解**
 
-    - #20 **錯（B）**：$HW\ne WH$。
-    - #16 **錯（B）**：正確的是 $(AB)^{-1}=B^{-1}A^{-1}$。用 $H$、$W$ 驗證：$(HW)^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}=W^{-1}H^{-1}$，但 $H^{-1}W^{-1}=\begin{bmatrix}2&-1\\-1&1\end{bmatrix}$，不一樣。
+    - **#20 錯（B）**：$HW\ne WH$。
+    - **#16 錯（B）**：正確的是 $(AB)^{-1}=B^{-1}A^{-1}$。用 $H$、$W$ 驗證：$(HW)^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}=W^{-1}H^{-1}$，但 $H^{-1}W^{-1}=\begin{bmatrix}2&-1\\-1&1\end{bmatrix}$，不一樣。
 
     **小心**：有些矩陣剛好可以交換（例如 $B=A$ 或 $B=I$），所以舉一個「成立的例子」不能證明它對；但舉一個「不成立的例子」就能證明它錯。
 
@@ -5310,96 +5310,370 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 ## 單元 8：是非題、選擇題、模擬考 {#u8}
 
 !!! key "一句話重點"
-    是非題不是靠背，是靠**反例**：手邊備好六、七個小矩陣，看到「一定」「所有」就拿出來試。要證明是對的，就指出用到哪一個定理。
+    是非題、選擇題不是靠背，是靠**反例**：手邊備好幾個 2×2 小矩陣，看到「如果……就……」「任何」「所有」（If … then …、any、every、all）就拿出來試，**一個反例就能判錯**。試不出反例，才說出用到哪一個定理來判對。中山 108 有選擇題、109 的線代全部是是非題；中正 112、113 都有選擇題，113 還有複選。
+
+#### 考卷上的英文
+
+| 英文 | 意思 | 考卷上的句子 |
+|---|---|---|
+| True/False questions | 是非題 | All the following questions are True/False questions.（中山 109） |
+| select "A" for "True" | 對的選 A，錯的選 B | Please select "A" for "True" and "B" for "False."（中山 109） |
+| correctness | 對不對 | determine the correctness of each description（中山 109） |
+| multiple-choice questions | 選擇題 | All the following questions are multiple-choice questions.（中山 108） |
+| incorrect | 錯的：選出錯的那一個 | Which one of the following statement is incorrect?（中正 112） |
+| multiple answers | 可能不只一個答案（複選） | Note that there may be *multiple* answers to this question.（中正 113） |
+| any | 任意的：不管哪一個都要成立 | If $A$ and $B$ are any 2×2 matrices, then $AB = BA$.（中山 109） |
+| whenever | 只要……就…… | whenever $\mathbf u$ and $\mathbf v$ are in $V$, then $\mathbf u + \mathbf v$ is in $V$（中山 109） |
+| square matrices | 方陣 | If A and B are square matrices, then …（中山 109） |
+| lower triangular | 下三角：對角線上方全是 0 | Let $L$ be a lower triangular matrix.（中正 112） |
+| unique solution | 唯一解 | $A\mathbf x = \mathbf b$ has a unique solution.（中正 112） |
 
 ### 8.0 觀念課：反例工具箱 {#u8-0}
+
+#### 是非題在問什麼
+
+是非題的敘述幾乎都長這樣：「**如果**（條件），**那麼**（結論）」，英文是 If …, then …。中山 109 第 IV 部分的 10 題裡，有 8 題是這個句型。判斷的意思是：**只要條件成立，結論是不是每一次都成立？**
+
+- **判錯**：找**一個**例子，條件成立、結論卻不成立。這個例子叫**反例**（counterexample），一個就夠。
+- **判對**：要說明**每一個**滿足條件的例子都成立。試了三、四個例子都成立**不算**證明，要用定理或兩三行推導。
+
+例如「任何 2×2 的 $A$、$B$ 都有 $AB=BA$」：取 $A=I$ 時 $AB=BA$ 成立，但那只是剛好；拿下面工具箱的 $S$ 和 $S^T$ 一乘就不相等，所以這個敘述是錯的。
+
+#### 三個步驟
+
+1. **翻成中文，圈出條件和結論。** 例如「If A and B are square matrices, then $(A+B)^{-1}=A^{-1}+B^{-1}$」：條件只有「$A$、$B$ 是方陣」，連可逆都沒說。條件越少，越容易找到反例。
+2. **拿工具箱裡的矩陣試。** 先試最簡單的 $O$、$I$、$2I$，再試下面的 $N$、$E$、$R$、$S$。2×2 就夠，算得快。
+3. **試不出反例，就找定理。** 最常用的四個：可逆矩陣定理（[2.4](#u2-4)）、$\det(AB)=\det A\det B$（[2.3](#u2-3)）、rank ＋ nullity ＝ 欄數（[3.4](#u3-4)）、特徵值性質總表（[5.6](#u5-6)）。
+
+#### 反例工具箱
 
 下面這幾個 2×2 矩陣可以推翻大部分的錯誤敘述，**全部背起來**：
 
 | 矩陣 | 特色 | 可以推翻 |
 |---|---|---|
 | $O=\begin{bmatrix}0&0\\0&0\end{bmatrix}$ | 什麼都是 0 | 「可對角化 ⇒ 可逆」「可對角化 ⇒ 各欄獨立」 |
-| $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ | ${N^2=0}$，特徵值全 0，不能對角化 | 「${A^2=0\Rightarrow A=0}$」「特徵值全 0 ⇒ ${A=0}$」 |
+| $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ | ${N^2=O}$，特徵值全 0，不能對角化 | 「${A^2=O\Rightarrow A=O}$」「特徵值全 0 ⇒ ${A=O}$」 |
 | $E=\begin{bmatrix}1&0\\0&0\end{bmatrix}$ | ${E^2=E}$，不可逆 | 「${A^2=A\Rightarrow A=I}$ 或 $O$」「兩個不可逆相加還是不可逆」（${E+(I-E)=I}$） |
 | $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ | 轉 90°，正交，沒有實特徵值 | 「正交 ⇒ 對稱」「實矩陣一定有實特徵值」 |
 | $S=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ | 可逆，但不能對角化 | 「可逆 ⇒ 可對角化」「特徵值全是 1 ⇒ ${A=I}$」 |
 | $I$ 和 $I$ | | 「${\det(A+B)=\det A+\det B}$」（${4\ne2}$）「${(A+B)^{-1}=A^{-1}+B^{-1}}$」 |
 | $S$ 和 $S^T$ | | 「${AB=BA}$」：$SS^T=\begin{bmatrix}2&1\\1&1\end{bmatrix}$、$S^TS=\begin{bmatrix}1&1\\1&2\end{bmatrix}$ |
 
-**答題格式**：錯的題目寫「錯，反例：……，因為……」；對的題目寫「對，由某某定理」或兩三行證明。中山的是非題只要選 A/B，但新考卷不確定題型，**練習時一律寫理由**。
+<figure class="fig">
+<svg viewBox="0 0 300 240" style="max-width:380px" role="img" aria-label="四個小圖，虛線是單位正方形。N 把 e1 送到 0、把 e2 送到 e1，整個平面壓到 x 軸上。E 保留 e1、把 e2 送到 0，也是壓到 x 軸上。R 把正方形逆時針轉 90 度，翻到 y 軸左邊。S 把正方形往右推成平行四邊形，e1 不動，e2 變成 (1,1)。">
+<text x="75" y="18" text-anchor="middle">N：壓成一條線</text>
+<path class="ax" d="M30,85 H90 M50,97 V31"/>
+<path class="dash" d="M50,85 L84,85 L84,51 L50,51 Z"/>
+<path class="arw-b" d="M50,85 L76,85"/>
+<path class="ah-b" d="M84,85 L74,90 L74,80 Z"/>
+<circle class="dot" cx="50" cy="85" r="3.2"/>
+<text x="94" y="90" class="tb">Ne₂</text>
+<text x="50" y="105" class="ta" text-anchor="middle">Ne₁ = 0</text>
+<text x="225" y="18" text-anchor="middle">E：投影到 x 軸</text>
+<path class="ax" d="M180,85 H240 M200,97 V31"/>
+<path class="dash" d="M200,85 L234,85 L234,51 L200,51 Z"/>
+<path class="arw-a" d="M200,85 L226,85"/>
+<path class="ah-a" d="M234,85 L224,90 L224,80 Z"/>
+<circle class="dot" cx="200" cy="85" r="3.2"/>
+<text x="244" y="90" class="ta">Ee₁</text>
+<text x="200" y="105" class="tb" text-anchor="middle">Ee₂ = 0</text>
+<text x="75" y="143" text-anchor="middle">R：轉 90°</text>
+<path class="ax" d="M55,210 H140 M95,222 V156"/>
+<path class="dash" d="M95,210 L129,210 L129,176 L95,176 Z"/>
+<path class="fb" d="M95,210 L95,176 L61,176 L61,210 Z"/>
+<path class="arw-a" d="M95,210 L95,184"/>
+<path class="ah-a" d="M95,176 L100,186 L90,186 Z"/>
+<path class="arw-b" d="M95,210 L69,210"/>
+<path class="ah-b" d="M61,210 L71,205 L71,215 Z"/>
+<text x="99" y="170" class="ta">Re₁</text>
+<text x="61" y="230" class="tb" text-anchor="middle">Re₂</text>
+<text x="225" y="143" text-anchor="middle">S：往右推斜</text>
+<path class="ax" d="M160,210 H265 M175,222 V156"/>
+<path class="dash" d="M175,210 L209,210 L209,176 L175,176 Z"/>
+<path class="fb" d="M175,210 L209,210 L243,176 L209,176 Z"/>
+<path class="arw-a" d="M175,210 L201,210"/>
+<path class="ah-a" d="M209,210 L199,215 L199,205 Z"/>
+<path class="arw-b" d="M175,210 L203.3,181.7"/>
+<path class="ah-b" d="M209,176 L205.5,186.6 L198.4,179.5 Z"/>
+<text x="192" y="230" class="ta" text-anchor="middle">Se₁</text>
+<text x="213" y="170" class="tb">Se₂</text>
+</svg>
+<figcaption>四個工具箱矩陣把單位正方形（虛線）送到哪裡。紅色是 e₁ 的像，藍色是 e₂ 的像。N、E 把整個平面壓成一條線，所以不可逆；R 把每個方向都轉了 90°，沒有方向不變，所以沒有實特徵值；S 只有 x 軸的方向不變，特徵向量只有一個方向，所以不能對角化。</figcaption>
+</figure>
+
+**每個矩陣自己算一次，就記得住**
+
+- **$N$**：$N^2=\begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}0&1\\0&0\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix}$。它把 $\mathbf e_2$ 送到 $\mathbf e_1$、把 $\mathbf e_1$ 送到 $\mathbf 0$，做兩次全部變成 $\mathbf 0$。$N$ 是上三角，特徵值讀對角線：0、0。$N-0I=N$ 的 rank 是 1，特徵向量只有 ${(1,0)}$ 一個方向，湊不出 2 個獨立的特徵向量，所以不能對角化（[5.2](#u5-2)）。
+- **$E$**：投影到 $x$ 軸。投影兩次和投影一次一樣，所以 $E^2=E$。$\det E=0$，不可逆；$I-E=\begin{bmatrix}0&0\\0&1\end{bmatrix}$ 也不可逆，但兩個相加是 $I$。另外 $E(I-E)=E-E^2=O$：兩個都不是 $O$，乘起來卻是 $O$。
+- **$R$**：逆時針轉 90°。每個非零向量都被轉了方向，沒有「方向不變」的向量。代數上，$\det(R-\lambda I)=\lambda^2+1=0$ 沒有實數解。$R^TR=I$，是正交矩陣；但 $R^T=\begin{bmatrix}0&1\\-1&0\end{bmatrix}\ne R$，不對稱。
+- **$S$**：往右推斜（shear）。$\det S=1$，可逆。$S$ 是上三角，特徵值 1、1；但 $S-I=N$ 的 rank 是 1，特徵向量只有 ${(1,0)}$ 一個方向（圖上只有 $x$ 軸的方向沒變），不能對角化。它的特徵值全是 1，卻不是 $I$。
+- **$I$ 和 $I$**：$\det(I+I)=\det(2I)=2\cdot2=4$，但 $\det I+\det I=2$。$(I+I)^{-1}=\frac12I$，但 $I^{-1}+I^{-1}=2I$。
+- **$S$ 和 $S^T$**：$SS^T=\begin{bmatrix}1&1\\0&1\end{bmatrix}\begin{bmatrix}1&0\\1&1\end{bmatrix}=\begin{bmatrix}2&1\\1&1\end{bmatrix}$，$S^TS=\begin{bmatrix}1&0\\1&1\end{bmatrix}\begin{bmatrix}1&1\\0&1\end{bmatrix}=\begin{bmatrix}1&1\\1&2\end{bmatrix}$，兩個不一樣。
+
+**答題格式**（題目要寫理由時）
+
+- 錯：寫 False，給反例，**把兩邊都算出來**給閱卷的人看。例如 False. Counterexample: $A=B=I_2$. Then $\det(A+B)=4\ne2=\det A+\det B$.
+- 對：寫 True，再寫用到的定理或兩三行推導。例如 True. $\det(PDP^{-1})=\det P\det D\frac{1}{\det P}=\det D$.
+
+中山 108、109 只要選答案，但新考卷的題型還不確定，**練習時一律寫理由**：寫得出理由，才是真的會。
 
 #### 換你試試（答案就在下面，先遮住）
 
 **T-1.** 「若 $AB=O$，則 $A=O$ 或 $B=O$」對嗎？
 
 ??? quiz "看答案"
-    **錯**。$N\cdot N=O$，但 $N\ne O$。或 $E(I-E)=O$。
+    **錯**。反例 $N$：$N\cdot N=O$，但 $N\ne O$。另一個反例：$E(I-E)=O$，但 $E$ 和 $I-E$ 都不是 $O$。
+
+    數字的世界裡，$ab=0$ 一定有一個是 0；矩陣不一定。要 $A$ **可逆**才成立：兩邊左乘 $A^{-1}$，得到 $B=O$。
+
+    答案卷可以寫：False. Counterexample: $A=B=\begin{bmatrix}0&1\\0&0\end{bmatrix}$. Then $AB=O$, but $A\ne O$ and $B\ne O$.
 
 **T-2.** 「若 $A$ 可逆，則 $A^2$ 可逆」對嗎？
 
 ??? quiz "看答案"
-    **對**。$\det(A^2)=(\det A)^2\ne0$。或直接寫出反矩陣 $(A^{-1})^2$。
+    **對**。直接寫出 $A^2$ 的反矩陣：$(A^{-1})^2$。驗證：$A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I$。也可以用行列式：$\det(A^2)=(\det A)^2\ne0$。
+
+    答案卷可以寫：True. $(A^{-1})^2$ is the inverse of $A^2$, because $A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I$.
+
+!!! read "還不懂？看別人怎麼講"
+    - **互動教科書（英文）**：〈Interactive Linear Algebra〉的 [The Invertible Matrix Theorem](https://textbooks.math.gatech.edu/ila/invertible-matrix-thm.html) 把十幾個「和可逆等價」的敘述排成一張清單，是非題、選擇題最常用（[LibreTexts 版](https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/03%3A_Linear_Transformations_and_Matrix_Algebra/3.06%3A_The_Invertible_Matrix_Theorem)）；[Determinants: Definition](https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/04%3A_Determinants/4.01%3A_Determinants-_Definition) 一節證明 $\det(AB)=\det A\det B$ 和 $\det A^T=\det A$。
+    - **MIT 公開課（英文）**：Strang〈18.06〉[第 18 講 Properties of Determinants](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/) 從三個基本性質推出行列式的其他性質，包括 $\det(AB)=\det A\det B$。
+    - **影片**：3Blue1Brown〈[線性代數的本質](https://www.bilibili.com/video/av6731067/)〉第 6 集「行列式」：行列式是面積放大的倍數。所以 $\det(AB)=\det A\det B$（連續放大兩次）；$\det(2I)=4$（2×2 時長、寬各放大 2 倍，面積放大 4 倍），不是 2。英文原版在 [3Blue1Brown 網站](https://3blue1brown.com/topics/linear-algebra)。
 
 ### 8.1 中山 109 是非題第 IV 部分全解 {#u8-1}
 
-前面單元已經講過的題號標在旁邊。
+中山 109 的線代題目全部是是非題（第 I–IV 部分，共 25 題，每題 2%）。第 II 部分（#6–#10）在 [5.6](#u5-6)，第 III 部分（#11–#15）在 [3.4](#u3-4)，第 I 部分（#1–#5）考 DFT 矩陣，放在本節最後。
+
+第 IV 部分的 10 題，前面單元已經講過 7 題（淡色），這裡把剩下的 #21、#24、#25 講完，最後整理成一張答案表。**先自己寫下 10 個 A 或 B，再往下對答案。**
+
+!!! example "中山乙組 109 第 IV 部分（20%，是非題）"
+    <div class="en-q" markdown="1">
+
+    ※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."
+
+    IV\. (20%) Please read the following True/False questions and determine the correctness of each description.
+
+    <div class="dim" markdown="1">
+
+    16\. (2%) If $A$ and $B$ are invertible 2×2 matrices, then $(AB)^{-1}=A^{-1}B^{-1}$.
+
+    17\. (2%) If $A$ is a 3×3 matrix such that the system $A\mathbf x = \mathbf 0$ has only the trivial solution, then the equation $A\mathbf x = \mathbf b$ is consistent for every $\mathbf b$ in $\mathbb R^3$.
+
+    18\. (2%) If $P$ and $D$ are $n\times n$ matrices, then $\det(PDP^{-1}) = \det(D)$.
+
+    19\. (2%) If $T\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}x\\0\end{bmatrix}$, then $\text{Null}(T)=\text{span}\left\{\begin{bmatrix}1\\0\end{bmatrix}\right\}$.
+
+    20\. (2%) If $A$ and $B$ are any 2×2 matrices, then $AB = BA$.
+
+    </div>
+
+    21\. (2%) The matrix $A=\begin{bmatrix}1&0&1\\1&2&1\\0&3&0\end{bmatrix}$ is not invertible.
+
+    <div class="dim" markdown="1">
+
+    22\. (2%) The matrix of the linear transformation $T$ which reflects points about the $x$-axis and then about the $y$-axis is the same as the matrix of the linear transformation $S$ which rotates points about the origin by 180 degrees counterclockwise.
+
+    23\. (2%) If $V$ is a set that contains the 0-vector, and such that whenever $\mathbf u$ and $\mathbf v$ are in $V$, then $\mathbf u + \mathbf v$ is in $V$, then $V$ is a vector space.
+
+    </div>
+
+    24\. (2%) If A and B are square matrices, then $(A + B)^{-1} = A^{-1} + B^{-1}$.
+
+    25\. (2%) If A and B are square matrices, then $\det(A + B) = \det(A) + \det(B)$.
+
+    </div>
+
+    **這題在問什麼**　10 個敘述，對的選 A（True），錯的選 B（False）。#21 問這個 3×3 矩陣是不是「不可逆」（not invertible）；#24、#25 問任意兩個方陣相加以後，反矩陣、行列式能不能拆成兩個分開算再相加。
+
+    **怎麼解**　照 8.0 的三個步驟。#21 是一個具體的矩陣，直接看欄或算行列式。#24、#25 都是「所有方陣都成立」的敘述，先拿最簡單的 $A=B=I$ 試。
+
+    **詳解**
+
+    **#21 對（A）**。先看欄：第 1 欄 ${(1,1,0)}$ 和第 3 欄 ${(1,1,0)}$ 一模一樣，各欄線性相依，所以不可逆。用行列式確認，沿第 3 列展開（只有中間的 3 不是 0）：
+
+    $$\det A=3\cdot(-1)^{3+2}\det\begin{bmatrix}1&1\\1&1\end{bmatrix}=-3\cdot0=0$$
+
+    $\det A=0$，$A$ 不可逆，和敘述說的一樣，所以敘述**對**。小心題目裡的 **not**：算出「不可逆」以後，要對回敘述「is not invertible」，敘述成立，選 A。
+
+    **#24 錯（B）**。條件只說 $A$、$B$ 是方陣，連可逆都沒說。
+
+    - 取 $A=B=I_2$：左邊 $(I+I)^{-1}=(2I)^{-1}=\frac12I$，右邊 $I^{-1}+I^{-1}=2I$，不相等。
+    - 更直接的反例：$A=I$、$B=-I$。$A+B=O$ 根本沒有反矩陣，左邊不存在。
+
+    **#25 錯（B）**。取 $A=B=I_2$：$\det(A+B)=\det(2I)=2\cdot2=4$，但 $\det A+\det B=1+1=2$。行列式對**乘法**可以拆（$\det(AB)=\det A\det B$），對**加法**不行。
+
+    答案卷可以寫（要寫理由的話）：
+
+    - **#21**　True. Columns 1 and 3 are equal, so $\det A=0$ and $A$ is not invertible.
+    - **#24**　False. Counterexample: $A=B=I_2$. Then $(A+B)^{-1}=\frac12I\ne2I=A^{-1}+B^{-1}$.
+    - **#25**　False. Counterexample: $A=B=I_2$. Then $\det(A+B)=4\ne2=\det A+\det B$.
+
+    **驗算**　#21：$A\begin{bmatrix}1\\0\\-1\end{bmatrix}=\begin{bmatrix}1-1\\1-1\\0\end{bmatrix}=\mathbf 0$，有非零解，確實不可逆 ✓。#24：$2I\cdot\frac12I=I$，所以 $(2I)^{-1}=\frac12I$ 沒有算錯 ✓。
+
+**第 IV 部分答案總表**（淡色的題目點連結看完整解法）
 
 | 題號 | 敘述 | 答案 | 理由 |
 |---|---|---|---|
-| 16 | $A$、$B$ 是可逆的 2×2，則 ${(AB)^{-1}=A^{-1}B^{-1}}$ | **錯** | 應為 ${B^{-1}A^{-1}}$（[2.0](#u2-0)） |
-| 17 | 3×3 的 ${A\mathbf x=\mathbf 0}$ 只有零解，則 ${A\mathbf x=\mathbf b}$ 對每個 $\mathbf b$ 都有解 | **對** | 可逆矩陣定理（[2.4](#u2-4)） |
-| 18 | ${\det(PDP^{-1})=\det D}$ | **對** | $\det P\cdot\det D\cdot\frac1{\det P}$ |
-| 19 | ${T(x,y)=(x,0)}$，則 $\operatorname{Null}(T)=\operatorname{span}\{(1,0)\}$ | **錯** | kernel 是 $\operatorname{span}\{(0,1)\}$（[4.3](#u4-3)） |
-| 20 | 任何 2×2 的 $A$、$B$ 都有 ${AB=BA}$ | **錯** | 反例 $S$ 和 $S^T$ |
-| 21 | $\begin{bmatrix}1&0&1\\1&2&1\\0&3&0\end{bmatrix}$ 不可逆 | **對** | 第 1 欄 ＝ 第 3 欄，${\det=0}$ |
-| 22 | 對 $x$ 軸鏡射再對 $y$ 軸鏡射 ＝ 轉 180° | **對** | 兩個矩陣相乘是 ${-I}$（[4.1](#u4-1)） |
-| 23 | $V$ 含零向量且加法封閉，則 $V$ 是向量空間 | **錯** | 缺純量乘法，反例第一象限（[3.1](#u3-1)） |
-| 24 | ${(A+B)^{-1}=A^{-1}+B^{-1}}$ | **錯** | ${A=B=I}$：${(2I)^{-1}=\frac12I\ne2I}$ |
-| 25 | ${\det(A+B)=\det A+\det B}$ | **錯** | ${A=B=I_2}$：${\det(2I)=4\ne2}$ |
+| 16 | 可逆的 2×2 $A$、$B$：${(AB)^{-1}=A^{-1}B^{-1}}$ | **B** | 順序要反過來：${B^{-1}A^{-1}}$（[2.0](#u2-0)） |
+| 17 | 3×3 的 ${A\mathbf x=\mathbf 0}$ 只有零解 ⇒ 每個 $\mathbf b$ 都有解 | **A** | 方陣，可逆矩陣定理（[2.4](#u2-4)） |
+| 18 | ${\det(PDP^{-1})=\det D}$ | **A** | ${\det P\cdot\det D\cdot\frac1{\det P}}$（[4.4](#u4-4)） |
+| 19 | ${T(x,y)=(x,0)}$ 的 $\operatorname{Null}(T)=\operatorname{span}\{(1,0)\}$ | **B** | 被送到 $\mathbf 0$ 的是 ${(0,y)}$，應為 $\operatorname{span}\{(0,1)\}$（[4.3](#u4-3)） |
+| 20 | 任何 2×2 的 $A$、$B$ 都有 ${AB=BA}$ | **B** | 反例 $S$ 和 $S^T$（[2.0](#u2-0)） |
+| 21 | 這個 3×3 矩陣不可逆 | **A** | 第 1 欄 ＝ 第 3 欄，${\det A=0}$（上面） |
+| 22 | 對 $x$ 軸、再對 $y$ 軸鏡射 ＝ 轉 180° | **A** | 兩個矩陣都是 ${-I}$（[4.1](#u4-1)） |
+| 23 | 含 $\mathbf 0$、加法封閉 ⇒ 向量空間 | **B** | 缺乘倍數封閉，反例第一象限（[3.1](#u3-1)） |
+| 24 | ${(A+B)^{-1}=A^{-1}+B^{-1}}$ | **B** | ${A=B=I}$：${\frac12I\ne2I}$（上面） |
+| 25 | ${\det(A+B)=\det A+\det B}$ | **B** | ${A=B=I_2}$：${4\ne2}$（上面） |
+
+#### 第 I 部分：DFT 矩陣（課本外）
+
+中山 109 第 I 部分考離散傅立葉轉換（DFT）的矩陣。這是訊號處理的內容，一般線代課本不講，或只放在最後一章；看懂這 5 題的答案就好，不用多花時間。
+
+!!! example "中山乙組 109 第 I 部分（10%，是非題）"
+    <div class="en-q" markdown="1">
+
+    ※All the following questions are True/False questions. Please select "A" for "True" and "B" for "False."
+
+    I\. (10%) Discrete Fourier Transform (DFT) is a widely used transformation method in signal processing. According to DFT matrix, please determine the correctness of the following descriptions.
+
+    1\. (2%) All circulant matrices are made diagonal by the Discrete Fourier Transform (DFT), regardless of the generating vector x.
+
+    2\. (2%) DFT matrix is not a kind of symmetric matrix.
+
+    3\. (2%) DFT matrix is an unitary matrix.
+
+    4\. (2%) The DFT is a linear transform.
+
+    5\. (2%) The orthogonality is not the property of the DFT matrix.
+
+    </div>
+
+    **這題在問什麼**　五個關於 DFT 矩陣的敘述，判斷對錯。先認識三個名詞：
+
+    - **DFT 矩陣** $F$：$n\times n$，第 $j$ 列第 $k$ 欄是 $\omega^{jk}$，其中 $\omega=e^{-2\pi i/n}$（$j$、$k$ 從 0 數起）。$n=2$ 時 $\omega=-1$，$F=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$。
+    - **circulant matrix**（循環矩陣）：每一列都是上一列往右循環移一格，例如 $\begin{bmatrix}a&b&c\\c&a&b\\b&c&a\end{bmatrix}$。整個矩陣由一個向量決定，這個向量就是 generating vector。
+    - **unitary matrix**：複數版的正交矩陣，轉置再取共軛（複數的 $i$ 變 $-i$）以後乘回去是 $I$：$\bar F^TF=I$。
+
+    **怎麼解**　用 $n=2$ 的 $F$ 檢查每一個敘述，再記住一般的結論。
+
+    **詳解**
+
+    | 敘述 | 答案 | 理由 |
+    |---|---|---|
+    | 1. 所有循環矩陣都被 DFT 對角化 | **對（A）** | 不管 generating vector 是什麼，循環矩陣的特徵向量都是 $F$ 的欄，所以 ${C=F\Lambda F^{-1}}$，$\Lambda$ 是對角矩陣 |
+    | 2. DFT 矩陣不對稱 | **錯（B）** | 第 ${(j,k)}$ 格 $\omega^{jk}$ 等於第 ${(k,j)}$ 格 $\omega^{kj}$，${F^T=F}$ |
+    | 3. DFT 矩陣是 unitary | **對（A）** | 各欄長度都是 $\sqrt n$、兩兩垂直：${\bar F^TF=nI}$。除以 $\sqrt n$ 就是 unitary（出題者的意思） |
+    | 4. DFT 是線性轉換 | **對（A）** | DFT 就是乘一個矩陣：${\mathbf x\mapsto F\mathbf x}$ |
+    | 5. 正交性不是 DFT 矩陣的性質 | **錯（B）** | 各欄兩兩垂直，就是第 3 題的理由 |
+
+    **驗算**　$n=2$：$F^TF=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\begin{bmatrix}2&0\\0&2\end{bmatrix}=2I$ ✓（都是實數，取共軛不變）。循環矩陣 $C=\begin{bmatrix}a&b\\b&a\end{bmatrix}$：$C\begin{bmatrix}1\\1\end{bmatrix}=(a+b)\begin{bmatrix}1\\1\end{bmatrix}$、$C\begin{bmatrix}1\\-1\end{bmatrix}=(a-b)\begin{bmatrix}1\\-1\end{bmatrix}$，特徵向量正好是 $F$ 的兩欄 ✓。
+
+想多看一點：Strang〈18.06〉[第 26 講 Complex Matrices; Fast Fourier Transform](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/) 講 DFT 矩陣（他叫 Fourier matrix）為什麼各欄互相垂直。
 
 ### 8.2 選擇題練習（中正 112、113） {#u8-2}
 
-中正 112 Q1 的 (a)(b)(d)(e)(f)(h)(i)(j) 已經放在單元 3、5、6，這裡是剩下的題目。
+中正 112 Q1 是 10 小題的單選題，每題 2 分：(a)(f) 在 [3.4](#u3-4)，(b) 在 [3.1](#u3-1)，(e) 在 [3.2](#u3-2)，(d)(h) 在 [5.6](#u5-6)，(j) 在 [6.4](#u6-4)，(i) 在 [6.5](#u6-5)。這裡是剩下的 (c)、(g)，再加上中正 113 Q3。C-4、C-5 是同一類的練習題。
+
+點選項會馬上對答案。選項前面的 A、B、C……依序對應原題的 (1)(2)(3)… 或 (a)(b)(c)…。
 
 <div class="mcq" data-ans="2" markdown="1">
 
-**C-1.**（中正 112 Q1(c)）$A$ 是 4×4 可逆矩陣。哪一個**錯**？
+**C-1.**（中正 112 Q1(c)，2 分）單選題：選出**錯誤**的敘述（incorrect）。
 
-1. $A=E_1E_2\cdots E_k$，每個 $E_i$ 是 4×4 基本矩陣
-2. $\det A=0$
-3. $A\mathbf x=\mathbf b$ 有唯一解
-4. $(A^{-1})^T=(A^T)^{-1}$
+<div class="en-q" markdown="1">
+
+1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+(c) Let $A$ be a 4×4 invertible matrix. Which one of the following statement is incorrect?
+
+</div>
+
+1. $A = E_1E_2\cdots E_k$ where each $E_i$ is a 4 × 4 elementary matrix.
+2. det($A$) = 0.
+3. $A\mathbf x = \mathbf b$ has a unique solution.
+4. $(A^{-1})^T = (A^T)^{-1}$.
 
 ??? quiz "看解析"
-    **B**。可逆 ⟺ $\det A\ne0$。(A) 是可逆矩陣定理的一條；(D) 對 $AA^{-1}=I$ 兩邊轉置得 $(A^{-1})^TA^T=I$。
+    **這題在問什麼**　$A$ 是 4×4 的**可逆**矩陣，四個敘述裡挑出**錯的**那一個。elementary matrix 是基本矩陣（單位矩陣做一次列運算得到的矩陣），unique solution 是唯一解。
+
+    **怎麼解**　四個敘述都在講「可逆」的等價說法或性質，對照可逆矩陣定理（[2.4](#u2-4)）一條一條檢查。
+
+    **詳解**　答案 **B**（原題的 (2)）。可逆 ⟺ $\det A\ne0$，所以「$\det A=0$」是錯的。
+
+    - (1) 對：可逆 ⟺ 可以化簡成 $I$。每一步列運算都是左乘一個基本矩陣，化簡完是 $G_k\cdots G_2G_1A=I$，所以 $A=G_1^{-1}G_2^{-1}\cdots G_k^{-1}$。基本矩陣的反矩陣還是基本矩陣（把那一步列運算倒回去），這就是 (1) 的 $E_1E_2\cdots E_k$。
+    - (3) 對：$\mathbf x=A^{-1}\mathbf b$，而且只有這一個解。
+    - (4) 對：把 $AA^{-1}=I$ 兩邊轉置，得到 $(A^{-1})^TA^T=I$，所以 $A^T$ 的反矩陣就是 $(A^{-1})^T$。
+
+    **驗算**　用最簡單的可逆矩陣 $A=2I_4$：$\det A=2^4=16\ne0$，(2) 果然不成立；$(A^{-1})^T=\frac12I=(A^T)^{-1}$，(4) 成立 ✓。
 
 </div>
 
 <div class="mcq" data-ans="1" markdown="1">
 
-**C-2.**（中正 112 Q1(g)）$L$ 是下三角矩陣。哪一個**錯**？
+**C-2.**（中正 112 Q1(g)，2 分）單選題：選出**錯誤**的敘述（incorrect）。
 
-1. $L$ 可逆時，$L^{-1}$ 是上三角
-2. $\det L$ 是對角線的乘積
-3. $L$ 是方陣時，$L^2$ 是下三角
-4. $L^T$ 是上三角
+<div class="en-q" markdown="1">
+
+1\. (20 points) Multiple choices questions, gain two points for each correct answer.
+
+(g) Let $L$ be a lower triangular matrix. Which one of the following is incorrect?
+
+</div>
+
+1. If $L$ is invertible, then $L^{-1}$ is an upper triangular matrix.
+2. det($L$) is the product of diagonal elements in $L$.
+3. If $L$ is a square matrix then $L^2$ is a lower triangular matrix.
+4. $L^T$ is an upper triangular matrix.
 
 ??? quiz "看解析"
-    **A**。下三角矩陣的反矩陣還是**下**三角。想一下 $[L\mid I]$ 的化簡：只需要用上面的列去消下面的列，右邊的 $I$ 上半部一直保持 0。
+    **這題在問什麼**　$L$ 是下三角矩陣（lower triangular：對角線**上方**全是 0）。四個敘述裡挑出**錯的**。product of diagonal elements 是「對角線元素的乘積」。
+
+    **怎麼解**　拿一般的 2×2 下三角矩陣 $L=\begin{bmatrix}a&0\\c&d\end{bmatrix}$，每個選項都直接算。
+
+    **詳解**　答案 **A**（原題的 (1)）。用 2×2 反矩陣公式（$ad\ne0$ 時可逆）：
+
+    $$L^{-1}=\frac1{ad}\begin{bmatrix}d&0\\-c&a\end{bmatrix}$$
+
+    右上角還是 0，仍然是**下**三角，不是上三角。$n\times n$ 也一樣：化簡 $[L\mid I]$ 時只要用上面的列往下消，右半邊對角線上方的 0 一直不會被動到。
+
+    - (2) 對：$\det L=ad-0\cdot c=ad$，就是對角線乘積。一般 $n\times n$ 沿第一列展開，每次只剩對角線那一項（[2.3](#u2-3)）。
+    - (3) 對：$L^2=\begin{bmatrix}a^2&0\\ca+dc&d^2\end{bmatrix}$，右上角還是 0。兩個下三角相乘一定還是下三角。
+    - (4) 對：轉置把對角線下方的數字翻到上方、上方的 0 翻到下方，變成上三角。
+
+    **驗算**　$L=\begin{bmatrix}1&0\\1&1\end{bmatrix}$：$L^{-1}=\begin{bmatrix}1&0\\-1&1\end{bmatrix}$，$LL^{-1}=\begin{bmatrix}1&0\\1-1&1\end{bmatrix}=I$ ✓，$L^{-1}$ 確實是下三角。
 
 </div>
 
 <div class="mcq" data-ans="1" markdown="1">
 
-**C-3.**（中正 113 Q3）$\mathbf u=(1,3,5,7,9)$、$\mathbf v=(11,13,15,17,19)$，$\mathbf u\mathbf v^T$ 的 rank 是？
+**C-3.**（中正 113 Q3，10 分）單選題：求 $\mathbf u\mathbf v^T$ 的 rank。
+
+<div class="en-q" markdown="1">
+
+3\. (10 points) Let $\mathbf u=\begin{bmatrix}1\\3\\5\\7\\9\end{bmatrix}$ and $\mathbf v=\begin{bmatrix}11\\13\\15\\17\\19\end{bmatrix}$. Which of the following is the rank of $\mathbf{uv}^T$ ?
+
+</div>
 
 1. 1
 2. 2
 3. 3
-4. 5
+4. 4
+5. 5
 
 ??? quiz "看解析"
-    **A**。$\mathbf u\mathbf v^T$ 的第 $j$ 欄是 $v_j\mathbf u$，每一欄都是 $\mathbf u$ 的倍數，column space 是 $\operatorname{span}\{\mathbf u\}$，rank 1。**非零向量的外積矩陣 $\mathbf u\mathbf v^T$ 一定是 rank 1**，數字是用來嚇人的。
+    **這題在問什麼**　$\mathbf u$、$\mathbf v$ 都是 5 維的直行向量（5×1），$\mathbf u\mathbf v^T$ 是 (5×1)(1×5)，得到 5×5 的矩陣。問這個矩陣的 rank。原題的選項 (a)–(e) 就是上面的 A–E。
+
+    **怎麼解**　不用急著化簡 5×5。先看 $\mathbf u\mathbf v^T$ 的每一欄長什麼樣子。
+
+    **詳解**　答案 **A**（原題的 (a)，rank 是 1）。$\mathbf u\mathbf v^T$ 的第 $j$ 欄是 $v_j\mathbf u$（$\mathbf u$ 乘上 $\mathbf v$ 的第 $j$ 個數）：
+
+    $$\mathbf u\mathbf v^T=\begin{bmatrix}11&13&15&17&19\\33&39&45&51&57\\55&65&75&85&95\\77&91&105&119&133\\99&117&135&153&171\end{bmatrix}$$
+
+    第 1 欄是 $11\mathbf u$，第 2 欄是 $13\mathbf u$……每一欄都是 $\mathbf u$ 的倍數，column space 就是 $\operatorname{span}\{\mathbf u\}$，一條直線，1 維。rank ＝ column space 的維度 ＝ 1。
+
+    **通則**：$\mathbf u$、$\mathbf v$ 都不是零向量時，$\mathbf u\mathbf v^T$ 的 rank 一定是 1。題目的數字是用來嚇人的。
+
+    **驗算**　改看列：第 $i$ 列是 $u_i\mathbf v^T$。第 2 列 ${(33,39,45,51,57)}$ 是第 1 列 ${(11,13,15,17,19)}$ 的 3 倍，第 3 列是 5 倍……化簡後只剩一列不是 0，rank 是 1 ✓。
 
 </div>
 
@@ -5413,7 +5687,12 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 4. $\operatorname{rank}A=n$
 
 ??? quiz "看解析"
-    **C**。$S=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ 可逆但不能對角化，$O$ 可以對角化但不可逆。
+    **C**。「不等價」要兩個方向都檢查：
+
+    - 可逆，但不能對角化：$S=\begin{bmatrix}1&1\\0&1\end{bmatrix}$。
+    - 可以對角化，但不可逆：$O$（本來就是對角矩陣）。
+
+    兩個方向都有反例，所以「可以對角化」和「可逆」沒有關係。其他三個都和可逆等價：(A) $\det A^T=\det A$；(B) $\det(A^TA)=(\det A)^2$，不是 0 ⟺ $\det A$ 不是 0；(D) rank 是 $n$ ⟺ 每一欄都有 pivot ⟺ 可逆（[2.4](#u2-4)）。
 
 </div>
 
@@ -5427,77 +5706,94 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 4. $A\mathbf x=\mathbf 0$ 有無限多解
 
 ??? quiz "看解析"
-    **D**。有某個 $\mathbf b$ 無解，表示 $A$ 不可逆（可逆矩陣定理第 6 條不成立），其他條也全部不成立：$\det A=0$、欄不 span $\mathbb R^3$、$A\mathbf x=\mathbf 0$ 有非零解（所以有無限多解）。
+    **D**。「有某個 $\mathbf b$ 無解」表示可逆矩陣定理裡「每個 $\mathbf b$ 都有解」那一條不成立，所以 $A$ 不可逆，定理裡的每一條也全部不成立：
+
+    - (A) 錯：$A\mathbf x=\mathbf 0$ 有非零解。
+    - (B) 錯：$\det A=0$。
+    - (C) 錯：各欄 span 不到 $\mathbb R^3$（span 得到的話，每個 $\mathbf b$ 都有解）。
+    - (D) 對：有一個非零解 $\mathbf x$，它的任何倍數 $c\mathbf x$ 也是解，所以有無限多解。
+
+    這題和中山 109 #17 用的是同一個定理，方向反過來而已。
 
 </div>
 
 ### 8.3 常見陷阱總整理 {#u8-3}
 
-**看起來對、其實錯的**：
+**看起來對、其實錯的**（每一條都附上反例，考試時直接拿來用）：
 
-| 錯誤敘述 | 正確的版本 |
-|---|---|
-| ${(AB)^{-1}=A^{-1}B^{-1}}$ | ${B^{-1}A^{-1}}$ |
-| ${\det(kA)=k\det A}$ | $k^n\det A$ |
-| ${\det(A+B)=\det A+\det B}$ | 沒有公式 |
-| ${AB=AC\Rightarrow B=C}$ | 要 $A$ 可逆 |
-| 列運算不改變 column space | 只保證 row space、null space、rank 不變 |
-| 可對角化 ⟺ 可逆 | 兩件事無關 |
-| 正交矩陣是對稱的 | 不一定（旋轉） |
-| 正交集合一定獨立 | 要「非零向量」 |
-| 不同特徵值的特徵向量互相垂直 | 只有**對稱**矩陣才保證 |
-| 最小平方解唯一 | 要 $A$ 的欄獨立 |
-| 含 $\mathbf 0$、加法封閉就是子空間 | 還要純量乘法封閉 |
-| 相似矩陣有相同的特徵向量 | 只有特徵值、det、trace、rank 相同 |
+| 錯誤敘述 | 正確的版本 | 反例 |
+|---|---|---|
+| ${(AB)^{-1}=A^{-1}B^{-1}}$ | ${B^{-1}A^{-1}}$ | 不能交換的 $S$、$S^T$ |
+| ${\det(kA)=k\det A}$ | ${k^n\det A}$ | ${\det(2I_2)=4\ne2}$ |
+| ${\det(A+B)=\det A+\det B}$ | 沒有公式 | ${A=B=I_2}$：${4\ne2}$ |
+| ${AB=AC\Rightarrow B=C}$ | 要 $A$ 可逆 | ${EO=E(I-E)=O}$，但 ${O\ne I-E}$ |
+| 列運算不改變 column space | 只保證 row space、null space、rank 不變 | $\begin{bmatrix}0\\1\end{bmatrix}$ 換列變成 $\begin{bmatrix}1\\0\end{bmatrix}$，column space 從 $y$ 軸變成 $x$ 軸 |
+| 可對角化 ⟺ 可逆 | 兩件事無關 | $O$ 可對角化、不可逆；$S$ 可逆、不可對角化 |
+| 正交矩陣是對稱的 | 不一定 | 旋轉 $R$ |
+| 正交集合一定獨立 | 要「非零向量」 | $\{(1,0),{(0,0)}\}$ |
+| 不同特徵值的特徵向量互相垂直 | 只有**對稱**矩陣才保證 | $\begin{bmatrix}1&1\\0&2\end{bmatrix}$ 的 ${(1,0)}$、${(1,1)}$ 不垂直 |
+| 最小平方解唯一 | 要 $A$ 的欄獨立 | $A$ 有兩欄相同時有無限多個 |
+| 含 $\mathbf 0$、加法封閉就是子空間 | 還要乘倍數封閉 | 第一象限 |
+| 相似矩陣有相同的特徵向量 | 只有特徵值、det、trace、rank 相同 | $\operatorname{diag}{(1,2)}$ 和 $\operatorname{diag}{(2,1)}$ |
 
-**看起來可疑、其實對的**：
+**看起來可疑、其實對的**（附一句理由）：
 
-- $\operatorname{rank}A=\operatorname{rank}A^T$（row rank ＝ column rank）。
-- $\det(AB)=\det(BA)$，就算 $AB\ne BA$。
-- $A$ 和 $A^T$ 有相同的特徵值。
-- 實對稱矩陣一定可以（正交）對角化。
-- **每個**矩陣都有 SVD，不管是不是方陣。
-- $n$ 個相異特徵值 ⇒ 可以對角化。
-- 未知數比方程式多的齊次方程組一定有無限多解。
+- $\operatorname{rank}A=\operatorname{rank}A^T$：row space 和 column space 的維度都等於 pivot 的個數（[3.4](#u3-4)）。
+- $\det(AB)=\det(BA)$，就算 $AB\ne BA$：兩邊都等於 $\det A\det B$。
+- $A$ 和 $A^T$ 有相同的特徵值：$\det(A^T-\lambda I)=\det((A-\lambda I)^T)=\det(A-\lambda I)$。
+- 實對稱矩陣一定可以（正交）對角化：譜定理（[7.0](#u7-0)）。
+- **每個**矩陣都有 SVD，不管是不是方陣（[7.3](#u7-3)）。
+- $n$ 個相異特徵值 ⇒ 可以對角化（[5.2](#u5-2)）。
+- 未知數比方程式多的齊次方程組一定有無限多解：pivot 最多和方程式一樣多，一定有自由變數。
 
 ### 8.4 模擬考：50 分、50 分鐘 {#u8-4}
 
-照新考卷的格式出的線代部分（中山計算題 ＋ 中正觀念題），**計時、不看答案、不用計算機**寫完再對。每一題都要寫過程。
+照新考卷的格式出的線代部分（中山計算題 ＋ 中正觀念題）。**題目用英文，和考卷一樣**；**計時、不看答案、不用計算機**，寫完再對。每一題都要寫過程。參考答案開頭有中文題意和對應的單元。
 
-**第 1 題（8 分）** 用 Gauss–Jordan 消去法求通解：
+**第 1 題（8 分）** Use Gauss–Jordan elimination to find the general solution of the following linear system.
 
 $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end{cases}$$
 
 ??? quiz "看參考答案"
-    $R_2-2R_1=(0,0,1,1\mid2)$，$R_3-R_1=(0,0,2,2\mid4)$，$R_3-2R_2=\mathbf 0$，$R_1+R_2=(1,2,0,2\mid5)$：
+    **題意**　用 Gauss–Jordan 消去法（化簡到 RREF）求這個方程組的通解。考點在 [1.1](#u1-1)。
+
+    $R_2-2R_1={(0,0,1,1\mid2)}$，$R_3-R_1={(0,0,2,2\mid4)}$，$R_3-2R_2=\mathbf 0$，$R_1+R_2={(1,2,0,2\mid5)}$：
 
     $$\left[\begin{array}{cccc|c}1&2&0&2&5\\0&0&1&1&2\\0&0&0&0&0\end{array}\right]$$
 
-    $x_2=s$、$x_4=t$ 自由：
+    pivot 在第 1、3 欄，沒有 pivot 的 $x_2=s$、$x_4=t$ 是自由變數。第 1 列：$x_1=5-2s-2t$；第 2 列：$x_3=2-t$。
 
     $$\mathbf x=\begin{bmatrix}5\\0\\2\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}-2\\0\\-1\\1\end{bmatrix}$$
 
-    驗算（$s=t=1$，得 $(1,1,1,1)$）：$1+2-1+1=3$ ✓，$2+4-1+3=8$ ✓，$1+2+1+3=7$ ✓。
+    答案卷可以寫：The general solution is $\mathbf x={(5,0,2,0)}+s{(-2,1,0,0)}+t{(-2,0,-1,1)}$, where $s,t\in\mathbb R$.
 
-**第 2 題（8 分）** $A=\begin{bmatrix}2&1&0\\1&1&1\\0&1&3\end{bmatrix}$。(a) 求 $\det A$ 和 $A^{-1}$；(b) 用 (a) 解 $A\mathbf x=(1,0,2)$。
+    驗算（$s=t=1$，得 ${(1,1,1,1)}$）：$1+2-1+1=3$ ✓，$2+4-1+3=8$ ✓，$1+2+1+3=7$ ✓。
+
+**第 2 題（8 分）** Let $A=\begin{bmatrix}2&1&0\\1&1&1\\0&1&3\end{bmatrix}$. (a) Find $\det A$ and $A^{-1}$. (b) Use (a) to solve $A\mathbf x=\mathbf b$, where $\mathbf b={(1,0,2)}^T$.
 
 ??? quiz "看參考答案"
-    (a) ${\det A=2(3-1)-1(3-0)+0=1}$。餘因子矩陣（$A$ 對稱，所以它也對稱）：
+    **題意**　(a) 求 $\det A$ 和 $A^{-1}$；(b) 用 (a) 的反矩陣解 $A\mathbf x=\mathbf b$。考點在 [2.2](#u2-2)、[2.3](#u2-3)。
+
+    (a) 沿第 1 列展開：${\det A=2(3-1)-1(3-0)+0=1}$。$A^{-1}=\frac1{\det A}\operatorname{adj}A$，餘因子矩陣（$A$ 對稱，所以它也對稱）：
 
     $$A^{-1}=\operatorname{adj}A=\begin{bmatrix}2&-3&1\\-3&6&-2\\1&-2&1\end{bmatrix}$$
 
-    驗算：第 2 列 $(1,1,1)$ 乘第 2 欄 $(-3,6,-2)$：$1$ ✓。
+    驗算：$A$ 的第 2 列 ${(1,1,1)}$ 乘 $A^{-1}$ 的第 2 欄 ${(-3,6,-2)}$：$-3+6-2=1$ ✓。
 
-    (b) $\mathbf x=A^{-1}(1,0,2)=(2+2,\ -3-4,\ 1+2)=(4,-7,3)$。驗算：$A(4,-7,3)=(8-7,\ 4-7+3,\ -7+9)=(1,0,2)$ ✓。
+    (b) $\mathbf x=A^{-1}{(1,0,2)}={(2+2,\ -3-4,\ 1+2)}={(4,-7,3)}$。驗算：$A{(4,-7,3)}={(8-7,\ 4-7+3,\ -7+9)}={(1,0,2)}$ ✓。
 
-**第 3 題（10 分）** $A=\begin{bmatrix}3&0&1\\0&2&0\\1&0&3\end{bmatrix}$。(a) 求特徵值和特徵向量；(b) 求正交矩陣 $Q$ 和對角矩陣 $D$ 使 $A=QDQ^T$；(c) 求 $A^n$。
+**第 3 題（10 分）** Let $A=\begin{bmatrix}3&0&1\\0&2&0\\1&0&3\end{bmatrix}$. (a) Find the eigenvalues and eigenvectors of $A$. (b) Find an orthogonal matrix $Q$ and a diagonal matrix $D$ such that $A=QDQ^T$. (c) Compute $A^n$.
 
 ??? quiz "看參考答案"
+    **題意**　(a) 求特徵值和特徵向量；(b) 找正交矩陣 $Q$、對角矩陣 $D$ 使 $A=QDQ^T$（正交對角化）；(c) 求 $A^n$。考點在 [5.1](#u5-1)、[7.2](#u7-2)、[5.3](#u5-3)。
+
     (a) 沿第 2 列展開：$(2-\lambda)[(3-\lambda)^2-1]=(2-\lambda)(\lambda-2)(\lambda-4)$，特徵值 $4,2,2$。
 
-    $\lambda=4$：$(1,0,1)$。$\lambda=2$：$A-2I=\begin{bmatrix}1&0&1\\0&0&0\\1&0&1\end{bmatrix}$，$x_1+x_3=0$，$(0,1,0)$、$(1,0,-1)$（已經互相垂直）。
+    $\lambda=4$：${(1,0,1)}$。$\lambda=2$：$A-2I=\begin{bmatrix}1&0&1\\0&0&0\\1&0&1\end{bmatrix}$，$x_1+x_3=0$，${(0,1,0)}$、${(1,0,-1)}$（已經互相垂直）。
 
-    (b) $Q=\begin{bmatrix}\frac1{\sqrt2}&0&\frac1{\sqrt2}\\0&1&0\\\frac1{\sqrt2}&0&-\frac1{\sqrt2}\end{bmatrix}$，$D=\operatorname{diag}(4,2,2)$。
+    (b) 每個特徵向量除以自己的長度，排成 $Q$：
+
+    $$Q=\begin{bmatrix}\frac1{\sqrt2}&0&\frac1{\sqrt2}\\0&1&0\\\frac1{\sqrt2}&0&-\frac1{\sqrt2}\end{bmatrix},\quad D=\operatorname{diag}(4,2,2)$$
 
     (c) $A^n=QD^nQ^T$：
 
@@ -5505,45 +5801,61 @@ $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end
 
     驗算 $n=1$：$\frac{6}2=3$、$\frac22=1$、$2$ ✓。
 
-**第 4 題（8 分）** $A=\begin{bmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{bmatrix}$。求 null space、row space、column space 的基底，以及 rank、nullity。
+**第 4 題（8 分）** Let $A=\begin{bmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{bmatrix}$. Find a basis for the null space, a basis for the row space and a basis for the column space of $A$. Also find the rank and the nullity of $A$.
 
 ??? quiz "看參考答案"
-    $R_2-2R_1=(0,0,1,2)$，$R_3-R_1=(0,0,1,2)$，再相減得 $\mathbf 0$：
+    **題意**　求 null space、row space、column space 的基底，以及 rank 和 nullity。考點在 [3.4](#u3-4)。
+
+    $R_2-2R_1={(0,0,1,2)}$，$R_3-R_1={(0,0,1,2)}$，再相減得 $\mathbf 0$：
 
     $$R=\begin{bmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{bmatrix}$$
 
     pivot 在第 1、3 欄。
 
-    - null space：$x_2=s$、$x_4=t$，$x_1=-2s-t$、$x_3=-2t$。基底 $(-2,1,0,0)$、$(-1,0,-2,1)$。
-    - row space：$(1,2,0,1)$、$(0,0,1,2)$。
-    - column space：$A$ 的第 1、3 欄 $(1,2,1)$、$(0,1,1)$。
-    - rank 2、nullity 2，$2+2=4$ ✓。
+    - null space：$x_2=s$、$x_4=t$，$x_1=-2s-t$、$x_3=-2t$。基底 ${(-2,1,0,0)}$、${(-1,0,-2,1)}$。
+    - row space：$R$ 的非零列 ${(1,2,0,1)}$、${(0,0,1,2)}$。
+    - column space：**$A$ 的**第 1、3 欄 ${(1,2,1)}$、${(0,1,1)}$（不是 $R$ 的欄）。
+    - rank 2、nullity 2，$2+2=4$ ✓（欄數）。
 
-**第 5 題（8 分）** 求配合 $(-1,0)$、$(0,1)$、$(1,3)$、$(2,4)$ 的最小平方直線 $y=ax+b$。
+**第 5 題（8 分）** Find the least squares line $y=ax+b$ that best fits the data points ${(-1,0)}$, ${(0,1)}$, ${(1,3)}$, ${(2,4)}$.
 
 ??? quiz "看參考答案"
-    $\sum x_i^2=6$、$\sum x_i=2$、$n=4$、${\sum x_iy_i=0+0+3+8=11}$、$\sum y_i=8$：
+    **題意**　找最能配合這四個資料點的最小平方直線 $y=ax+b$。考點在 [6.4](#u6-4)。
+
+    每個點代入 $y=ax+b$，得到 4 條方程式、2 個未知數 $a$、$b$：$A$ 的第一欄是 $x_i$、第二欄全是 1，右邊是 $y_i$。正規方程 $A^TA\begin{bmatrix}a\\b\end{bmatrix}=A^T\mathbf y$ 展開，需要的五個和是 $\sum x_i^2=6$、$\sum x_i=2$、$n=4$、${\sum x_iy_i=0+0+3+8=11}$、$\sum y_i=8$：
 
     $$\begin{bmatrix}6&2\\2&4\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}11\\8\end{bmatrix}$$
 
-    第一式乘 2 減第二式：$10a=14$，$a=\frac75$；$b=\frac{8-\frac{14}5}4=\frac{13}{10}$。$y=\frac75x+\frac{13}{10}$。
+    第一式乘 2 減第二式：$10a=14$，$a=\frac75$；$b=\frac{8-\frac{14}5}4=\frac{13}{10}$。答案 $y=\frac75x+\frac{13}{10}$。
 
-**第 6 題（8 分）** 是非題，每題 2 分，要寫理由：<br>
-(a) $A$ 是 3×3 且 $A^2=O$，則 $A=O$。<br>
-(b) 相似矩陣有相同的特徵值。<br>
-(c) $A^TA$ 可逆，則 $A$ 的各欄線性獨立。<br>
-(d) $A$ 的特徵值全部是 1，則 $A=I$。
+    驗算：四個點的誤差（實際 $y$ 減直線的值）是 $0.1,\ -0.3,\ 0.3,\ -0.1$。加起來是 0，乘上 $x_i$ 再加起來 ${-0.1+0+0.3-0.2=0}$ 也是 0：誤差向量和 $A$ 的兩欄都垂直，正是最小平方解的條件 ✓。
+
+**第 6 題（8 分）** True or false? Justify each answer. (2 points each)<br>
+(a) If $A$ is a $3\times3$ matrix with $A^2=O$, then $A=O$.<br>
+(b) Similar matrices have the same eigenvalues.<br>
+(c) If $A^TA$ is invertible, then the columns of $A$ are linearly independent.<br>
+(d) If every eigenvalue of $A$ is 1, then $A=I$.
 
 ??? quiz "看參考答案"
-    (a) **錯**。$\begin{bmatrix}0&1&0\\0&0&0\\0&0&0\end{bmatrix}^2=O$。
+    **題意**　是非題，每小題 2 分，要寫理由（justify）。(a) 3×3 的 $A$ 滿足 $A^2=O$，則 $A=O$；(b) 相似矩陣有相同的特徵值；(c) $A^TA$ 可逆，則 $A$ 的各欄線性獨立；(d) $A$ 的特徵值全部是 1，則 $A=I$。考點在本單元 8.0、[5.6](#u5-6)。
 
-    (b) **對**。$A=PBP^{-1}$，$\det(A-\lambda I)=\det(P(B-\lambda I)P^{-1})=\det(B-\lambda I)$，特徵多項式相同。
+    (a) **錯**。3×3 版的 $N$：$\begin{bmatrix}0&1&0\\0&0&0\\0&0&0\end{bmatrix}^2=O$，但它不是 $O$。
 
-    (c) **對**。若 $A\mathbf x=\mathbf 0$，則 $A^TA\mathbf x=\mathbf 0$，$A^TA$ 可逆所以 $\mathbf x=\mathbf 0$。$A\mathbf x=\mathbf 0$ 只有零解，就是各欄獨立。
+    (b) **對**。$A=PBP^{-1}$，而 $\lambda I=P(\lambda I)P^{-1}$，所以 $A-\lambda I=P(B-\lambda I)P^{-1}$。取行列式：$\det(A-\lambda I)=\det(B-\lambda I)$，特徵多項式相同。
 
-    (d) **錯**。$\begin{bmatrix}1&1\\0&1\end{bmatrix}$ 的特徵值是 1、1，但不是 $I$。（如果再加上「可以對角化」，就會變成對的：$A=PIP^{-1}=I$。）
+    (c) **對**。若 $A\mathbf x=\mathbf 0$，則 $A^TA\mathbf x=\mathbf 0$；$A^TA$ 可逆，所以 $\mathbf x=\mathbf 0$。$A\mathbf x=\mathbf 0$ 只有零解，就是各欄獨立。
+
+    (d) **錯**。$S=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ 的特徵值是 1、1，但不是 $I$。（如果再加上「可以對角化」，就會變成對的：$A=PIP^{-1}=I$。）
+
+    答案卷可以寫：
+
+    - (a) False. Counterexample: $A=\begin{bmatrix}0&1&0\\0&0&0\\0&0&0\end{bmatrix}$. Then $A^2=O$ but $A\ne O$.
+    - (b) True. If $A=PBP^{-1}$, then $\det(A-\lambda I)=\det(P(B-\lambda I)P^{-1})=\det(B-\lambda I)$, so $A$ and $B$ have the same characteristic polynomial.
+    - (c) True. If $A\mathbf x=\mathbf 0$, then $A^TA\mathbf x=\mathbf 0$, so $\mathbf x=\mathbf 0$ because $A^TA$ is invertible. Hence the columns of $A$ are linearly independent.
+    - (d) False. Counterexample: $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has eigenvalues 1, 1, but $A\ne I$.
 
 !!! key "對完答案以後"
-    - 錯的題目回到對應的單元，把那一節的「換你試試」重做一次。
+    - 錯的題目回到對應的單元（每題參考答案開頭都有連結），把那一節的「換你試試」重做一次。
     - 計算錯（不是觀念錯）的，記下錯在哪一步：分數、正負號、轉置、順序。下次寫到那一步特別小心。
     - 這份模擬考 50 分鐘寫不完，表示 3×3 的基本運算還不夠快，回去多練單元 1、2、5。
+    - 英文題目有看不懂的字，回到那個單元開頭的「考卷上的英文」表，把整張表再唸一次。
