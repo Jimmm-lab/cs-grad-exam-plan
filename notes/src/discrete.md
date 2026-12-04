@@ -6560,7 +6560,7 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     </div>
 
-    **這題在問什麼**　解釋名詞（terminologies）。(a) 問 partial ordering relation（偏序關係）是什麼。淡色的 (b) 平面圖在 [10.3](#u10-3)，(c) 左陪集在 [11.1](#u11-1)。
+    **這題在問什麼**　解釋名詞（terminologies）。(a) 問 partial ordering relation（偏序關係）是什麼。淡色的 (b) 平面圖在 [10.3](#u10-3)，(c) 左陪集在 [11.1](#ex-104-q1c)。
 
     解釋名詞要寫三樣：**定義**（精確的條件）、**例子**，最好再加**一個容易搞混的地方**。
 
@@ -9273,7 +9273,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
 - 質數：$\varphi(p)=p-1$
 - 質數的次方：$\varphi(p^k)=p^k-p^{k-1}$（1～$p^k$ 裡跟 $p^k$ 不互質的，就是 p 的倍數 $p,2p,\dots,p^{k-1}\cdot p$，共 $p^{k-1}$ 個，扣掉）
-- 互質的兩數相乘：$\varphi(mn)=\varphi(m)\varphi(n)$（理由是中國剩餘定理：跟 mn 互質的數，剛好對應到「除以 m 的餘數跟 m 互質、除以 n 的餘數跟 n 互質」的一組餘數，見 [11.1](#u11-1) 的 103 Q8）
+- 互質的兩數相乘：$\varphi(mn)=\varphi(m)\varphi(n)$（理由是中國剩餘定理：跟 mn 互質的數，剛好對應到「除以 m 的餘數跟 m 互質、除以 n 的餘數跟 n 互質」的一組餘數，見 [11.1](#u11-1) 的 [103 Q8](#ex-103-q8)）
 
 合起來：$\varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right)$（每個質因數那一塊 $p^k-p^{k-1}=p^k\left(1-\frac1p\right)$，再全部乘起來）。例：$\varphi(8)=4$（1、3、5、7）；$\varphi(196)=196\cdot\frac12\cdot\frac67=84$；$\varphi(385)=\varphi(5)\varphi(7)\varphi(11)=4\cdot6\cdot10=240$。
 
@@ -9462,8 +9462,38 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
 ### 11.1 考古題 {#u11-1}
 
-!!! example "102 Q8（11%）：(a) $(\mathbb Z_8,+)$ 的所有生成元 (b) $(\mathbb Z_5-\{0\},\times)$ 的所有生成元 (c) n 個元素的循環群有幾個生成元？"
-    - **(a)（1、3、5、7）**：$(\mathbb Z_n,+)$ 裡 a 是生成元 ⇔ $\gcd(a,8)=1$。例如 3：3、6、1、4、7、2、5、0。
+<div id="ex-102-q8"></div>
+
+!!! example "102 Q8（11%）"
+    <div class="en-q" markdown="1">
+
+    8\. [11%] Please answer the following questions.
+
+    (a) [4%] Find all generators of the cyclic group ${(Z_8,+)}$.
+
+    (b) [4%] Find all generators of the cyclic group ${(Z_5-\{0\},*)}$.
+
+    (c) [3%] If $G$ is a cyclic group of order $n$, how many distinct generators does it have?
+
+    </div>
+
+    **這題在問什麼**　循環群（cyclic group）是「整個群都能由某一個元素一直做運算得到」的群，那個元素叫生成元（generator，見 [11.0](#u11-0)）。
+
+    - (a) ${(Z_8,+)}$ 是 $\{0,1,\dots,7\}$ 做加法 mod 8，找出所有生成元。
+    - (b) ${(Z_5-\{0\},*)}$ 是 $\{1,2,3,4\}$ 做乘法 mod 5，找出所有生成元。
+    - (c) 有 $n$ 個元素的循環群（order $n$），有幾個不同的生成元？
+
+    例：在 ${(Z_8,+)}$ 裡從 2 開始一直加 2，只得到 2、4、6、0，到不了 1，所以 2 不是生成元。
+
+    **怎麼解**
+
+    1. (a) 加法群 $Z_n$ 裡，$a$ 是生成元 ⇔ $\gcd{(a,n)}=1$。也可以直接一直加 $a$，看會不會經過全部 8 個數。
+    2. (b) 乘法要一個一個算次方：$a,a^2,a^3,a^4$（mod 5），4 個值都出現就是生成元。
+    3. (c) 設 $G=\langle g\rangle$，看 $g^k$ 的 order 什麼時候等於 $n$：剛好是 $\gcd{(k,n)}=1$ 的時候，共 $\varphi(n)$ 個。
+
+    **詳解**
+
+    - **(a)（1、3、5、7）**：${(\mathbb Z_n,+)}$ 裡 a 是生成元 ⇔ $\gcd{(a,8)}=1$。例如 3：3、6、1、4、7、2、5、0。
     - **(b)（2、3）**：一個一個算次方。
 
     | a | 次方（mod 5） | order | 生成元？ |
@@ -9473,85 +9503,287 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     | 3 | 3、4、2、1 | 4 | **是** |
     | 4 | 4、1 | 2 | 否 |
 
-    - **(c)（$\varphi(n)$ 個）**：設 $G=\langle g\rangle$。$g^k$ 的 order 是 $\frac{n}{\gcd(k,n)}$，等於 n ⇔ $\gcd(k,n)=1$。$0\le k\lt n$ 裡跟 n 互質的有 $\varphi(n)$ 個。
+    - **(c)（$\varphi(n)$ 個）**：設 $G=\langle g\rangle$。$g^k$ 的 order 是 $\frac{n}{\gcd{(k,n)}}$，等於 n ⇔ $\gcd{(k,n)}=1$。$0\le k\lt n$ 裡跟 n 互質的有 $\varphi(n)$ 個。
 
-!!! example "107 Q4、Q5（各 10%）：$(\mathbb Z_8,+)$ 中 6 的 order、所有生成元；$(\mathbb Z_{196}^*,\cdot)$ 的大小、25 的反元素"
-    - **Q4(a) 6 的 order（4）**：6、12≡4、18≡2、24≡0，加 4 次才回到 0；也可以用 $\frac{8}{\gcd(6,8)}=4$。
-    - **Q4(b) 生成元（1、3、5、7）**：同 102 Q8(a)。
-    - **Q5(a) 大小（84）**：$|\mathbb Z_{196}^*|=\varphi(196)$。$196=2^2\cdot7^2$，$\varphi(196)=(4-2)(49-7)=2\cdot42=84$。
+    答案卷可以寫：(a) In ${(Z_8,+)}$ the order of $a$ is $\frac{8}{\gcd{(a,8)}}$, so $a$ is a generator if and only if $\gcd{(a,8)}=1$. The generators are 1, 3, 5, 7; for example, the multiples of 3 are 3, 6, 1, 4, 7, 2, 5, 0. (b) Modulo 5, the powers of 2 are 2, 4, 3, 1 and the powers of 3 are 3, 4, 2, 1, so 2 and 3 have order 4 and generate the group, while 1 has order 1 and 4 has order 2 ($4^2=16\equiv1$). The generators are 2 and 3. (c) Let $G=\langle g\rangle$ with $|G|=n$. Every element of $G$ is $g^k$ for some $0\le k\lt n$, and the order of $g^k$ is $\frac{n}{\gcd{(k,n)}}$. So $g^k$ is a generator if and only if $\gcd{(k,n)}=1$, and $G$ has exactly $\varphi(n)$ generators, where $\varphi$ is Euler's phi function.
+
+    **驗算**　我用程式對每個元素一直做運算，數它能產生幾個元素：(a) 只有 1、3、5、7 會產生全部 8 個，(b) 只有 2、3 會產生全部 4 個。(c) 對 $n=1$ 到 60 的 $Z_n$ 都數過生成元，個數都等於 $\varphi(n)$。
+
+<div id="ex-107-q4"></div>
+
+!!! example "107 Q4、Q5（各 10%）"
+    **107 Q4**
+
+    <div class="en-q" markdown="1">
+
+    4\. Consider the additive group ${(Z_8,+)}$.
+
+    (a) [5%] What is the order of 6? Why?
+
+    (b) [5%] Find all generators of the group.
+
+    </div>
+
+    **107 Q5**
+
+    <div class="en-q" markdown="1">
+
+    5\. Consider the multiplicative group ${(Z^*_{196},\cdot)}$.
+
+    (a) [5%] What is the order of the group? Why?
+
+    (b) [5%] Find the inverse of 25.
+
+    </div>
+
+    **這題在問什麼**　兩題都是基本的群計算，每小題都要寫理由（Why?）。
+
+    - **Q4**：${(Z_8,+)}$ 是 $\{0,1,\dots,7\}$ 做加法 mod 8。(a) 6 的 order：一直加 6，第一次回到單位元素 0 要加幾次。(b) 找出所有生成元（跟 [102 Q8](#ex-102-q8)(a) 一樣）。
+    - **Q5**：$Z^*_{196}$ 是 1 到 195 裡跟 196 互質的數，做乘法 mod 196。(a) 群的 order 是**群有幾個元素**，跟 Q4 問的「元素的 order」是兩件事。(b) 25 的反元素：找 $x$ 讓 $25x\equiv1\pmod{196}$。
+
+    **怎麼解**
+
+    1. Q4(a) 直接一直加 6（mod 8），或用公式 $\frac{8}{\gcd{(6,8)}}$。
+    2. Q5(a) 群的大小是 $\varphi(196)$：先質因數分解 $196={2^2\cdot7^2}$。
+    3. Q5(b) 用歐幾里得演算法算 $\gcd{(196,25)}=1$，再倒回去把 1 寫成「196 的倍數 ＋ 25 的倍數」，25 的係數就是反元素（[5.2](#u5-2)）。
+
+    **詳解**
+
+    - **Q4(a) 6 的 order（4）**：6、12≡4、18≡2、24≡0，加 4 次才回到 0；也可以用 $\frac{8}{\gcd{(6,8)}}=4$。
+    - **Q4(b) 生成元（1、3、5、7）**：同 [102 Q8](#ex-102-q8)(a)。
+    - **Q5(a) 大小（84）**：$|\mathbb Z_{196}^*|=\varphi(196)$。$196={2^2\cdot7^2}$，$\varphi(196)={(4-2)}{(49-7)}={2\cdot42}=84$。
     - **Q5(b) 25 的反元素（149）**：用歐幾里得演算法：
 
-        $196=7\cdot25+21$，$25=1\cdot21+4$，$21=5\cdot4+1$。
+        $196={7\cdot25+21}$，$25={1\cdot21+4}$，$21={5\cdot4+1}$。
 
-        倒回去：$1=21-5\cdot4=21-5(25-21)=6\cdot21-5\cdot25=6(196-7\cdot25)-5\cdot25=6\cdot196-47\cdot25$。
+        倒回去：$1={21-5\cdot4}={21-5{(25-21)}}={6\cdot21-5\cdot25}={6{(196-7\cdot25)}-5\cdot25}={6\cdot196-47\cdot25}$。
 
-        所以 $25\cdot(-47)\equiv1$，反元素是 $-47+196=149$。驗算：$25\times149=3725=19\times196+1$ ✓。
+        所以 ${25\cdot{(-47)}}\equiv1$，反元素是 ${-47+196}=149$。驗算：${25\times149}=3725={19\times196+1}$ ✓。
 
-!!! example "103 Q7（10%）：算 $w=995^{1010}\bmod97$、$x=3866^{2402}\bmod385$、$y=(w-x)\bmod17$，輸出 (w, x, y)"
-    **w（43）**：97 是質數，$995\equiv25\pmod{97}$（$995-10\times97=25$）。Fermat：$25^{96}\equiv1$，$1010=96\times10+50$，所以只要算 $25^{50}$。重複平方（mod 97）：
+    答案卷可以寫：Q4 (a) The multiples of 6 modulo 8 are $6$, $12\equiv4$, $18\equiv2$, $24\equiv0$, so 4 is the smallest positive integer $k$ with $6k\equiv0\pmod8$, and the order of 6 is 4. Equivalently, the order of $a$ in ${(Z_8,+)}$ is $\frac{8}{\gcd{(a,8)}}$, and $\frac{8}{\gcd{(6,8)}}=4$. (b) An element $a$ generates ${(Z_8,+)}$ if and only if its order $\frac{8}{\gcd{(a,8)}}$ is 8, that is, $\gcd{(a,8)}=1$; the generators are 1, 3, 5, 7. Q5 (a) $Z^*_{196}$ consists of the integers in $\{1,\dots,195\}$ that are relatively prime to 196, so its order is $\varphi(196)$. Since $196={2^2\cdot7^2}$, $\varphi(196)=196\left(1-\frac12\right)\left(1-\frac17\right)=84$. (b) By the Euclidean algorithm, $196={7\cdot25+21}$, $25={1\cdot21+4}$ and $21={5\cdot4+1}$. Back-substituting, $1={21-5\cdot4}={6\cdot21-5\cdot25}={6\cdot196-47\cdot25}$. Hence ${25\cdot{(-47)}}\equiv1\pmod{196}$, and the inverse of 25 is ${-47+196}=149$; indeed ${25\cdot149}=3725={19\cdot196+1}$.
+
+    **驗算**　我用程式算過：6 在 $Z_8$ 裡的 order 是 4；直接數 1 到 195 裡跟 196 互質的數，剛好 84 個；${25\times149\bmod196}=1$，歐幾里得演算法的每一步也都重算過。
+
+<div id="ex-103-q7"></div>
+
+!!! example "103 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. [10%] Please compute $w={(995^{1010}\bmod97)}$, $x={(3866^{2402}\bmod385)}$, and $y={({(w-x)}\bmod17)}$, and then output ${(w,x,y)}$.
+
+    </div>
+
+    **這題在問什麼**　算三個數：$w$ 是 $995^{1010}$ 除以 97 的餘數，$x$ 是 $3866^{2402}$ 除以 385 的餘數，$y$ 是 $w-x$ 除以 17 的餘數（負數要調成 0 到 16 之間），最後寫成 ${(w,x,y)}$。次方太大不能直接算，要用 Fermat 小定理（[5.0](#u5-0)）或 Euler 定理（[11.0](#u11-0)）把次方縮小。
+
+    **怎麼解**
+
+    1. 先把底數縮小：算 $995\bmod97$、$3866\bmod385$。
+    2. 再把次方縮小：97 是質數，用 Fermat（$a^{96}\equiv1$）；$385={5\cdot7\cdot11}$ 不是質數，用 Euler（$a^{\varphi(385)}\equiv1$，要先確定底數跟 385 互質）。
+    3. 剩下的次方用重複平方算；最後 $y$ 記得把負數調成正的餘數。
+
+    **詳解**　**w（43）**：97 是質數，$995\equiv25\pmod{97}$（${995-10\times97}=25$）。Fermat：$25^{96}\equiv1$，$1010={96\times10+50}$，所以只要算 $25^{50}$。重複平方（mod 97）：
 
     | 次方 | $25^1$ | $25^2$ | $25^4$ | $25^8$ | $25^{16}$ | $25^{32}$ |
     |---|---|---|---|---|---|---|
     | 值 | 25 | 625≡43 | 43²≡6 | 36 | 1296≡35 | 35²≡61 |
 
-    （每一格是前一格平方再除以 97 取餘數：$625=6\times97+43$、$43^2=1849=19\times97+6$、$6^2=36$、$36^2=1296=13\times97+35$、$35^2=1225=12\times97+61$。）
+    （每一格是前一格平方再除以 97 取餘數：$625={6\times97+43}$、$43^2=1849={19\times97+6}$、$6^2=36$、$36^2=1296={13\times97+35}$、$35^2=1225={12\times97+61}$。）
 
-    $50=32+16+2$：$25^{50}=25^{32}\cdot25^{16}\cdot25^2\equiv61\times35\times43$。$61\times35=2135=22\times97+1\equiv1$，所以 $w=43$。
+    $50={32+16+2}$：$25^{50}={25^{32}\cdot25^{16}\cdot25^2}\equiv{61\times35\times43}$。${61\times35}=2135={22\times97+1}\equiv1$，所以 $w=43$。
 
-    **x（256）**：$385=5\cdot7\cdot11$，$3866\equiv16\pmod{385}$（$3866-10\times385=16$），$\gcd(16,385)=1$。$\varphi(385)=240$，$2402=240\times10+2$，所以 $x=16^2=256$。
+    **x（256）**：$385={5\cdot7\cdot11}$，$3866\equiv16\pmod{385}$（${3866-10\times385}=16$），$\gcd{(16,385)}=1$。$\varphi(385)=240$，$2402={240\times10+2}$，所以 $x=16^2=256$。
 
-    **y（8）**：$43-256=-213=-13\times17+8$，$y=8$。
+    **y（8）**：${43-256}=-213={-13\times17+8}$，$y=8$。
 
-    **答案 (w, x, y) ＝ (43, 256, 8)**。用程式直接算大次方驗算過。
+    **答案 (w, x, y) ＝ (43, 256, 8)**。
 
-!!! example "103 Q8（20%）：p、q 是相異質數，$n=pq$。在 $\mathbb Z_p^*\times\mathbb Z_q^*$ 上定義 $(u_1,v_1)*(u_2,v_2)=(u_1u_2\bmod p,\ v_1v_2\bmod q)$。(a) 證明它是交換群 (b) 證明它和 $(\mathbb Z_n^*,\times)$ 同構"
-    **(a)** 每個分量各自在 $\mathbb Z_p^*$、$\mathbb Z_q^*$ 裡運算，所以：
+    答案卷可以寫：$w$: 97 is prime and $995={10\cdot97+25}$, so $995\equiv25\pmod{97}$. By Fermat's little theorem $25^{96}\equiv1\pmod{97}$, and $1010={10\cdot96+50}$, so $w\equiv25^{50}$. By repeated squaring modulo 97, $25^2\equiv43$, $25^4\equiv6$, $25^8\equiv36$, $25^{16}\equiv35$, $25^{32}\equiv61$. Since $50={32+16+2}$, $25^{50}\equiv{61\cdot35\cdot43}$, and ${61\cdot35}=2135={22\cdot97+1}\equiv1$; so $w=43$. $x$: $385={5\cdot7\cdot11}$ and $3866={10\cdot385+16}$, so $3866\equiv16\pmod{385}$, and $\gcd{(16,385)}=1$. By Euler's theorem $16^{\varphi(385)}\equiv1$, where $\varphi(385)={4\cdot6\cdot10}=240$. Since $2402={10\cdot240+2}$, $x=16^2=256$. $y$: ${w-x}=-213={-13\cdot17+8}$, so $y=8$. Output: ${(w,x,y)}={(43,256,8)}$.
+
+    **驗算**　我用程式直接算 $995^{1010}\bmod97$ 和 $3866^{2402}\bmod385$（程式的整數可以算到這麼大），得到 43 和 256；${ {(43-256)}\bmod17}=8$。重複平方表裡的每一格也都重算過。
+
+<div id="ex-103-q8"></div>
+
+!!! example "103 Q8（20%）"
+    <div class="en-q" markdown="1">
+
+    8\. [20%] Let $p$ and $q$ be two distinct prime numbers and $n=p*q$ be the product of $p$ and $q$. For any $u_1,u_2$ in $Z^*_p$ and any $v_1,v_2$ in $Z^*_q$, define ${(u_1,v_1)*{(u_2,v_2)}}={(u_1*u_2\bmod p,\ v_1*v_2\bmod q)}$.
+
+    (a) [5%] Please show that ${(Z^*_p\times Z^*_q,*)}$ is a commutative group.
+
+    (b) [15%] Prove that ${(Z^*_p\times Z^*_q,*)}$ is isomorphic to ${(Z^*_n,*)}$.
+
+    </div>
+
+    **這題在問什麼**　$Z^*_p$ 是 1 到 $p-1$ 做乘法 mod $p$。把 $Z^*_p$ 和 $Z^*_q$ 的元素配成數對 ${(u,v)}$，運算是兩個分量各自相乘、各自取餘數。例：$p=3$、$q=5$ 時，${(2,3)*{(2,4)}}={(4\bmod3,\ 12\bmod5)}={(1,2)}$。
+
+    - (a) 證明這是交換群（commutative group）：封閉、結合律、單位元素、反元素，再加上交換律。
+    - (b) 證明它跟 ${(Z^*_n,*)}$ 同構（isomorphic）：要找一個一對一、映成，而且保持運算的函數（[11.0](#u11-0) 的「同態與同構」）。
+
+    **怎麼解**
+
+    1. (a) 每個分量都只是 $Z^*_p$ 或 $Z^*_q$ 裡的乘法，每個條件都分量各自檢查。
+    2. (b) 最自然的函數：$f(a)={(a\bmod p,\ a\bmod q)}$，也就是一個數除以 $p$、除以 $q$ 的餘數。
+    3. 依序證明 $f$ 對應得過去（值真的在 ${Z^*_p\times Z^*_q}$ 裡）、保持乘法、一對一、映成（兩邊一樣大）。
+
+    **詳解**　**(a)** 每個分量各自在 $\mathbb Z_p^*$、$\mathbb Z_q^*$ 裡運算，所以：
 
     - 封閉：兩個跟 p 互質的數相乘還是跟 p 互質（q 同理）。
     - 結合律、交換律：整數乘法本來就有，取餘數不影響。
-    - 單位元素 $(1,1)$；反元素 $(u^{-1}\bmod p,\ v^{-1}\bmod q)$，模反元素存在因為 u 跟 p 互質。∎
+    - 單位元素 ${(1,1)}$；反元素 ${(u^{-1}\bmod p,\ v^{-1}\bmod q)}$，模反元素存在因為 u 跟 p 互質。∎
 
-    **(b)** 令 $f:\mathbb Z_n^*\to\mathbb Z_p^*\times\mathbb Z_q^*$，$f(a)=(a\bmod p,\ a\bmod q)$。
+    **(b)** 令 $f:\mathbb Z_n^*\to{\mathbb Z_p^*\times\mathbb Z_q^*}$，$f(a)={(a\bmod p,\ a\bmod q)}$。
 
-    1. **對應得過去**：$\gcd(a,n)=1$，所以 p、q 都不整除 a，$a\bmod p\in\mathbb Z_p^*$、$a\bmod q\in\mathbb Z_q^*$。
-    2. **同態**：$f(ab\bmod n)=(ab\bmod p,\ ab\bmod q)=f(a)*f(b)$（p 整除 n，先 mod n 再 mod p 跟直接 mod p 一樣）。
-    3. **一對一**：$f(a)=f(b)$ ⇒ $p\mid a-b$ 且 $q\mid a-b$ ⇒ $pq\mid a-b$（p、q 是相異質數）⇒ 在 $\mathbb Z_n$ 裡 $a=b$。
-    4. **映成**：兩邊一樣大，$|\mathbb Z_n^*|=\varphi(pq)=(p-1)(q-1)=|\mathbb Z_p^*|\cdot|\mathbb Z_q^*|$，有限集合之間一對一就是映成。
+    1. **對應得過去**：$\gcd{(a,n)}=1$，所以 p、q 都不整除 a，${a\bmod p}\in\mathbb Z_p^*$、${a\bmod q}\in\mathbb Z_q^*$。
+    2. **同態**：$f{(ab\bmod n)}={(ab\bmod p,\ ab\bmod q)}={f(a)*f(b)}$（p 整除 n，先 mod n 再 mod p 跟直接 mod p 一樣）。
+    3. **一對一**：$f(a)=f(b)$ ⇒ $p\mid {a-b}$ 且 $q\mid {a-b}$ ⇒ $pq\mid {a-b}$（p、q 是相異質數）⇒ 在 $\mathbb Z_n$ 裡 $a=b$。
+    4. **映成**：兩邊一樣大，$|\mathbb Z_n^*|=\varphi(pq)={(p-1)}{(q-1)}=|\mathbb Z_p^*|\cdot|\mathbb Z_q^*|$，有限集合之間一對一就是映成。
 
     所以 f 是同構。∎ 這就是**中國剩餘定理**：知道一個數除以 p、除以 q 的餘數，就能唯一決定它除以 pq 的餘數。
 
-!!! example "107 Q6（20%）：$(\mathbb Z\times\mathbb Z,\oplus)$，$(a,b)\oplus(c,d)=(a+c+2,\ b+d-2)$。(a) $3(4,5)$ (b) 單位元素 (c) $(a,b)$ 的反元素 (d) 同態 h 滿足 $h(3,2)=u$、$h(-2,6)=v$，用 u、v 表示 $h(18,22)$"
-    - **(a)（16, 11）**：$(4,5)\oplus(4,5)=(10,8)$，再 $\oplus(4,5)=(16,11)$。
-    - **(b)（−2, 2）**：要 $(a+e_1+2,\ b+e_2-2)=(a,b)$，得 $e_1=-2$、$e_2=2$。
-    - **(c)（−a−4, 4−b）**：要 $(a+c+2,\ b+d-2)=(-2,2)$，得 $c=-a-4$、$d=4-b$。
-    - **(d)（4u＋5v）**：**換座標**讓 ⊕ 變成普通的加法：令 $\phi(a,b)=(a+2,\ b-2)$，則 $\phi((a,b)\oplus(c,d))=(a+c+4,\ b+d-4)=\phi(a,b)+\phi(c,d)$。
+    答案卷可以寫：(a) Closure: if $u_1,u_2$ are relatively prime to the prime $p$, so is $u_1u_2$, hence ${u_1u_2\bmod p}\in Z^*_p$; similarly for $q$. Associativity and commutativity hold in each coordinate, because multiplication of integers is associative and commutative, and reducing modulo $p$ (or $q$) is compatible with multiplication. The identity is ${(1,1)}$. For ${(u,v)}$, since $\gcd{(u,p)}=1$ there is $u'\in Z^*_p$ with $uu'\equiv1\pmod p$, and similarly $v'\in Z^*_q$ with $vv'\equiv1\pmod q$; then ${(u',v')}$ is the inverse of ${(u,v)}$. Hence ${(Z^*_p\times Z^*_q,*)}$ is a commutative group. ∎ (b) Define $f:Z^*_n\to {Z^*_p\times Z^*_q}$ by $f(a)={(a\bmod p,\ a\bmod q)}$. Well defined: $\gcd{(a,n)}=1$, so $p\nmid a$ and $q\nmid a$, and the coordinates lie in $Z^*_p$ and $Z^*_q$. Homomorphism: since $p\mid n$, ${(ab\bmod n)\bmod p}={ab\bmod p}$, and similarly for $q$; hence $f{(ab\bmod n)}={f(a)*f(b)}$. One-to-one: if $f(a)=f(b)$, then $p\mid {a-b}$ and $q\mid {a-b}$; since $p$ and $q$ are distinct primes, $n=pq\mid {a-b}$, so $a=b$ in $Z^*_n$. Onto: $|Z^*_n|=\varphi(pq)={(p-1)}{(q-1)}=|Z^*_p|\cdot|Z^*_q|$, and a one-to-one map between two finite sets of the same size is onto. Hence $f$ is an isomorphism. ∎
 
-        $\phi(3,2)=(5,0)$、$\phi(-2,6)=(0,4)$、$\phi(18,22)=(20,20)=4\cdot(5,0)+5\cdot(0,4)$。
+    **驗算**　我用程式對 20 以內的所有相異質數 $p,q$ 檢查過：(a) 的封閉、結合律、單位元素、反元素、交換律都成立；(b) 的 $f$ 在 $Z^*_n$ 上一對一、映成，而且對所有 $a,b$ 都有 $f{(ab\bmod n)}={f(a)*f(b)}$。例子裡的 ${(2,3)}*{(2,4)}={(1,2)}$ 也驗過。
 
-        所以 $(18,22)=4(3,2)\oplus5(-2,6)$。同態保持運算：$h(18,22)=4u+5v$（G 是加法群，$h(4(3,2))=4h(3,2)=4u$）。
+<div id="ex-107-q6"></div>
 
-        **驗算**：$4(3,2)=(18,2)$、$5(-2,6)=(-2,22)$，$(18,2)\oplus(-2,22)=(18-2+2,\ 2+22-2)=(18,22)$ ✓。
+!!! example "107 Q6（20%）"
+    <div class="en-q" markdown="1">
 
-!!! example "102 Q9（10%）：找加密函數 $E:\{1,\dots,26\}\to\mathbb Z$，對所有 $m_1,m_2$ 都有 $E(m_1)+E(m_2)=E(m_1+m_2)$；也找出解密函數"
-    E 要保持加法（同態），所以 $E(m)=E(1+1+\cdots+1)=m\cdot E(1)$，一定是 $E(m)=km$ 的形式。
+    6\. Let ${(Z\times Z,\oplus)}$ be the group with ${ {(a,b)}\oplus{(c,d)}}={(a+c+2,\ b+d-2)}$ for any ${(a,b)},{(c,d)}\in {Z\times Z}$ where $a+c+2$ and $b+d-2$ are computed using ordinary addition and subtraction in $Z$.
+
+    (a) [2%] $3{(4,5)}={ {(4,5)}\oplus{(4,5)}\oplus{(4,5)}}=$ ?
+
+    (b) [5%] What is the identity of the group?
+
+    (c) [5%] What is the inverse of ${(a,b)}$?
+
+    (d) [8%] Let ${(G,+)}$ be an additive group and let $h:{Z\times Z}\to G$ be a group homomorphism where $h{(3,2)}=u$ and $h{(-2,6)}=v$. Please express $h{(18,22)}$ in terms of $u$ and $v$.
+
+    </div>
+
+    **這題在問什麼**　在整數數對的集合 ${Z\times Z}$ 上定義一個新的運算 ⊕：兩個分量各自相加，第一個分量再加 2、第二個分量再減 2。例：${ {(1,1)}\oplus{(0,0)}}={(3,-1)}$。題目告訴你這是一個群。
+
+    - (a) $3{(4,5)}$ 是三個 ${(4,5)}$ 用 ⊕ 加起來，不是普通的乘 3。
+    - (b) 單位元素（identity）$e$：對每個 ${(a,b)}$ 都有 ${ {(a,b)}\oplus e}={(a,b)}$。
+    - (c) ${(a,b)}$ 的反元素（inverse）：跟 ${(a,b)}$ 做 ⊕ 會得到單位元素的那個數對。
+    - (d) ${(G,+)}$ 是加法群，$h$ 是群同態（homomorphism）：$h{(P\oplus Q)}={h(P)+h(Q)}$。已知 $h{(3,2)}=u$、$h{(-2,6)}=v$，用 $u$、$v$ 表示 $h{(18,22)}$。
+
+    **怎麼解**
+
+    1. (a) 照定義一次加一個：先算 ${(4,5)}\oplus{(4,5)}$，再 ⊕ 一次。
+    2. (b)(c) 列方程式：${(a+e_1+2,\ b+e_2-2)}={(a,b)}$ 解出 $e$；反元素一樣列方程式，右邊換成單位元素。
+    3. (d) 要把 ${(18,22)}$ 寫成「幾個 ${(3,2)}$ ⊕ 幾個 ${(-2,6)}$」。⊕ 不好直接算，先換座標 $\phi{(a,b)}={(a+2,\ b-2)}$，把 ⊕ 變成普通的加法，再解聯立方程式。
+
+    **詳解**
+
+    - **(a)（16, 11）**：${ {(4,5)}\oplus{(4,5)}}={(10,8)}$，再 $\oplus{(4,5)}={(16,11)}$。
+    - **(b)（−2, 2）**：要 ${(a+e_1+2,\ b+e_2-2)}={(a,b)}$，得 $e_1=-2$、$e_2=2$。
+    - **(c)（−a−4, 4−b）**：要 ${(a+c+2,\ b+d-2)}={(-2,2)}$，得 $c={-a-4}$、$d={4-b}$。
+    - **(d)（4u＋5v）**：**換座標**讓 ⊕ 變成普通的加法：令 $\phi{(a,b)}={(a+2,\ b-2)}$，則 $\phi{({(a,b)}\oplus{(c,d)})}={(a+c+4,\ b+d-4)}={\phi{(a,b)}+\phi{(c,d)}}$。
+
+        $\phi{(3,2)}={(5,0)}$、$\phi{(-2,6)}={(0,4)}$、$\phi{(18,22)}={(20,20)}={4\cdot{(5,0)}+5\cdot{(0,4)}}$。
+
+        所以 ${(18,22)}={4{(3,2)}\oplus5{(-2,6)}}$。同態保持運算：$h{(18,22)}={4u+5v}$（G 是加法群，$h(4{(3,2)})=4h{(3,2)}=4u$）。
+
+        **驗算**：$4{(3,2)}={(18,2)}$、$5{(-2,6)}={(-2,22)}$，${ {(18,2)}\oplus{(-2,22)}}={(18-2+2,\ 2+22-2)}={(18,22)}$ ✓。
+
+    答案卷可以寫：(a) ${ {(4,5)}\oplus{(4,5)}}={(4+4+2,\ 5+5-2)}={(10,8)}$ and ${ {(10,8)}\oplus{(4,5)}}={(16,11)}$, so $3{(4,5)}={(16,11)}$. (b) We need ${ {(a,b)}\oplus{(e_1,e_2)}}={(a+e_1+2,\ b+e_2-2)}={(a,b)}$ for all ${(a,b)}$, so $e_1=-2$ and $e_2=2$; the identity is ${(-2,2)}$. (c) We need ${(a+c+2,\ b+d-2)}={(-2,2)}$, so $c={-a-4}$ and $d={4-b}$; the inverse of ${(a,b)}$ is ${(-a-4,\ 4-b)}$. (d) Let $\phi{(a,b)}={(a+2,\ b-2)}$. Then $\phi{({(a,b)}\oplus{(c,d)})}={(a+c+4,\ b+d-4)}={\phi{(a,b)}+\phi{(c,d)}}$, so $\phi$ is an isomorphism from ${(Z\times Z,\oplus)}$ onto ${(Z\times Z,+)}$. Since $\phi{(3,2)}={(5,0)}$, $\phi{(-2,6)}={(0,4)}$ and $\phi{(18,22)}={(20,20)}={4{(5,0)}+5{(0,4)}}$, we get ${(18,22)}={4{(3,2)}\oplus5{(-2,6)}}$; indeed $4{(3,2)}={(18,2)}$, $5{(-2,6)}={(-2,22)}$ and ${ {(18,2)}\oplus{(-2,22)}}={(18,22)}$. Since $h$ is a homomorphism into the additive group $G$, $h{(18,22)}={4h{(3,2)}+5h{(-2,6)}}={4u+5v}$.
+
+    **驗算**　我用程式照 ⊕ 的定義算過 (a)(b)(c)；(d) 隨機造了 2000 個同態（先換座標成普通的加法，再接一個到 $Z$ 的線性函數），每一個都滿足 $h{(18,22)}={4u+5v}$。
+
+<div id="ex-102-q9"></div>
+
+!!! example "102 Q9（10%）"
+    <div class="en-q" markdown="1">
+
+    9\. [10%] Please find an encryption function $E$: $\{1,2,3,\dots,26\}$ −> $Z$ such that ${E(m_1)+E(m_2)}=E{(m_1+m_2)}$ for every $m_1,m_2$ in $\{1,2,3,\dots,26\}$ and please also find the decryption function corresponding to $E$.
+
+    </div>
+
+    **這題在問什麼**　把 26 個字母編成 1 到 26。要找一個加密函數（encryption function）$E$，把每個數對應到一個整數，而且「先相加再加密」和「先加密再相加」結果一樣：${E(m_1)+E(m_2)}=E{(m_1+m_2)}$。還要找出對應的解密函數（decryption function）$D$，把 $E(m)$ 變回 $m$。題目沒說清楚 $m_1+m_2$ 超過 26 時怎麼辦，答案要寫出你的解讀。
+
+    **怎麼解**
+
+    1. 條件就是「保持加法」（同態）。把 $m$ 拆成 $1+1+\cdots+1$，推出 $E(m)={m\cdot E(1)}$，只能是 $E(m)=km$ 的形式。
+    2. 選一個 $k$ 寫出解密：在整數上就是除以 $k$；在 $Z_{26}$ 上要乘 $k$ 的模反元素，所以 $k$ 要跟 26 互質。
+
+    **詳解**　E 要保持加法（同態），所以 $E(m)=E{(1+1+\cdots+1)}={m\cdot E(1)}$，一定是 $E(m)=km$ 的形式。
 
     - **直接在整數上**：取任何 $k\ne0$，例如 $E(m)=3m$，解密 $D(c)=c/3$。
-    - **把 26 個字母當成 $\mathbb Z_{26}$**（$m_1+m_2$ 超過 26 時取餘數，比較符合加密的用法）：$E(m)=km\bmod26$，k 必須跟 26 互質才解得回來。例如 $k=3$：$3\times9=27\equiv1$，解密 $D(c)=9c\bmod26$。
+    - **把 26 個字母當成 $\mathbb Z_{26}$**（$m_1+m_2$ 超過 26 時取餘數，比較符合加密的用法）：$E(m)={km\bmod26}$，k 必須跟 26 互質才解得回來。例如 $k=3$：${3\times9}=27\equiv1$，解密 $D(c)={9c\bmod26}$。
 
     答案寫出一組 E、D，並說明 k 為什麼要跟 26 互質（k 有模反元素才能解密）。
 
-!!! example "104 Q1(c)（4%）：什麼是左陪集（left coset）？"
-    H 是群 G 的子群、$a\in G$，**左陪集** $aH=\{a*h: h\in H\}$。同一個 H 的左陪集兩兩**不是完全一樣就是完全不相交**，而且大小都是 $|H|$，所以它們把 G 分成大小相同的幾塊（Lagrange 定理的證明就靠這個）。例：$\mathbb Z_8$、$H=\{0,4\}$：$1+H=\{1,5\}$。
+    答案卷可以寫：Let $k=E(1)$. If ${E(m_1)+E(m_2)}=E{(m_1+m_2)}$ whenever $m_1,m_2,m_1+m_2\in\{1,\dots,26\}$, then by induction $E(m)={E{(m-1)}+E(1)}=\cdots=km$. So take $E(m)=3m$: then ${E(m_1)+E(m_2)}={3m_1+3m_2}=E{(m_1+m_2)}$, and the decryption function is $D(c)=c/3$, since $D(E(m))=m$. If the letters are regarded as elements of $Z_{26}$ (26 is identified with 0, and $m_1+m_2$ is computed modulo 26), take $E(m)={3m\bmod26}$; then ${E(m_1)+E(m_2)}\equiv E{(m_1+m_2)}\pmod{26}$. Since ${3\cdot9}=27\equiv1\pmod{26}$, the decryption function is $D(c)={9c\bmod26}$, and $D(E(m))\equiv27m\equiv m\pmod{26}$. In general $E(m)={km\bmod26}$ can be decrypted exactly when $\gcd{(k,26)}=1$, because then $k$ has an inverse modulo 26.
 
-!!! example "104 Q7（10%）：證明有限的整環一定是體"
-    D 是有限整環，取任何 $a\ne0$，要找到 a 的乘法反元素。
+    **驗算**　我用程式檢查：$E(m)=3m$ 對所有 ${m_1+m_2}\le26$ 都滿足條件，$D(E(m))=m$；在 $Z_{26}$ 裡，$E(m)={3m\bmod26}$、$D(c)={9c\bmod26}$ 對 26 個字母都解得回來。$k$ 從 1 到 25 一個一個試，$E(m)={km\bmod26}$ 一對一（解得回來）的剛好是跟 26 互質的那 12 個 $k$。
+
+<div id="ex-104-q1c"></div>
+
+!!! example "104 Q1(c)（4%）"
+    <div class="en-q" markdown="1">
+
+    1\. Explain the following terminologies.
+
+    <div class="dim" markdown="1">
+
+    (a) [3%] Partial ordering relation
+
+    (b) [3%] Planar graph
+
+    </div>
+
+    (c) [4%] Left coset
+
+    </div>
+
+    **這題在問什麼**　解釋名詞（terminologies）。(c) 問 left coset（左陪集）是什麼。淡色的 (a) 偏序在 [7.4](#ex-104-q1a)，(b) 平面圖在 [10.3](#u10-3)。
+
+    解釋名詞要寫三樣：**定義**、**例子**，最好再加一個**重要的性質**。
+
+    **怎麼解**
+
+    1. 寫出定義：$H$ 是群 $G$ 的子群、$a\in G$，$aH={\{a*h: h\in H\}}$。
+    2. 舉一個小例子，把左陪集全部列出來：$Z_8$、$H=\{0,4\}$。
+    3. 補一句最重要的性質：左陪集兩兩不是一樣就是不相交，大小都是 $|H|$，所以把 $G$ 分成一樣大的幾塊（Lagrange 定理）。
+
+    **詳解**　H 是群 G 的子群、$a\in G$，**左陪集** $aH={\{a*h: h\in H\}}$。同一個 H 的左陪集兩兩**不是完全一樣就是完全不相交**，而且大小都是 $|H|$，所以它們把 G 分成大小相同的幾塊（Lagrange 定理的證明就靠這個）。例：$\mathbb Z_8$、$H=\{0,4\}$：${1+H}=\{1,5\}$。
+
+    全部列出來：${0+H}=\{0,4\}$、${1+H}=\{1,5\}$、${2+H}=\{2,6\}$、${3+H}=\{3,7\}$（$4+H$ 又是 $\{0,4\}$，以此類推）。8 個元素剛好分成 4 塊、每塊 2 個，$8={4\times2}$。
+
+    答案卷可以寫：(c) Let $H$ be a subgroup of a group ${(G,*)}$ and let $a\in G$. The left coset of $H$ determined by $a$ is $aH={\{a*h: h\in H\}}$. Any two left cosets of $H$ are either equal or disjoint, and each has $|H|$ elements, so the left cosets partition $G$ into blocks of the same size; for a finite group this proves Lagrange's theorem, $|H|$ divides $|G|$. Example: in ${(Z_8,+)}$ with $H=\{0,4\}$, the left cosets are $\{0,4\}$, $\{1,5\}$, $\{2,6\}$ and $\{3,7\}$.
+
+    **驗算**　我用程式對 $n=1$ 到 30 的每個 $Z_n$、每個子群 $H$ 都把左陪集列出來：它們兩兩不是一樣就是不相交，大小都是 $|H|$，而且剛好蓋滿 $Z_n$。
+
+<div id="ex-104-q7"></div>
+
+!!! example "104 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. [10%] Prove that an integral domain ${(T,+,\cdot)}$ is a field if it is finite.
+
+    </div>
+
+    **這題在問什麼**　整環（integral domain）是有乘法單位元素 1 的交換環，而且**沒有零因子**（$ab=0$ 就一定 $a=0$ 或 $b=0$）；體（field）是每個不是 0 的元素都有乘法反元素（[11.0](#u11-0) 的「環與體」）。要證明：整環 $T$ 如果只有有限個元素，它一定是體。原題把整環記作 $T$，下面的詳解寫成 $D$。
+
+    **怎麼解**
+
+    1. 任取 $a\ne0$，要找 $x$ 讓 $ax=1$。
+    2. 看函數 $f(x)=ax$：用「沒有零因子」證明它一對一。
+    3. 有限集合到自己的一對一函數一定映成，所以 1 也會被對到。
+
+    **詳解**　D 是有限整環，取任何 $a\ne0$，要找到 a 的乘法反元素。
 
     看函數 $f(x)=ax$（$x\in D$）：
 
-    - **一對一**：$ax=ay$ ⇒ $a(x-y)=0$。整環沒有零因子、$a\ne0$，所以 $x-y=0$，$x=y$。
+    - **一對一**：$ax=ay$ ⇒ $a{(x-y)}=0$。整環沒有零因子、$a\ne0$，所以 ${x-y}=0$，$x=y$。
     - **D 是有限集合**，一對一的 $f:D\to D$ 一定是映成。所以存在 x 使得 $ax=1$，x 就是 a 的反元素。
 
     每個不是 0 的元素都有反元素，D 是體。∎ 推論：$\mathbb Z_p$（p 是質數）沒有零因子，又是有限的，所以是體。
+
+    答案卷可以寫：Let $T$ be a finite integral domain and let $a\in T$ with $a\ne0$. Define $f:T\to T$ by $f(x)=ax$. If $f(x)=f(y)$, then $a{(x-y)}=0$; since $T$ has no zero divisors and $a\ne0$, ${x-y}=0$, so $x=y$. Thus $f$ is one-to-one. Since $T$ is finite, a one-to-one function from $T$ to $T$ is also onto, so there is $x\in T$ with $ax=1$; as $T$ is commutative, also $xa=1$. Hence every nonzero element of $T$ has a multiplicative inverse, and $T$ is a field. ∎
+
+    **驗算**　我用程式檢查 $Z_n$（$n=2$ 到 60）：沒有零因子的剛好是 $n$ 是質數的那些，而它們每個不是 0 的元素都有反元素，跟定理一致。也檢查了兩個不是 $Z_n$ 的例子：$Z_2$ 係數的多項式 mod $x^2+x+1$（4 個元素）、$Z_3$ 係數的多項式 mod $x^2+1$（9 個元素），它們都沒有零因子，乘 $a$ 的函數都一對一，每個不是 0 的元素也都有反元素。
 
 ### 11.2 觀念小考 {#u11-concept}
 
@@ -9645,9 +9877,9 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
 ### 11.3 考古題變化題 {#u11-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 102 Q8・換數字）(a) $(\mathbb Z_{12},+)$ 的所有生成元 (b) $(\mathbb Z_7-\{0\},\times)$ 的所有生成元 (c) 12 個元素的循環群有幾個生成元？
+**考古變化 1.**（改自 [102 Q8](#ex-102-q8)・換數字）(a) $(\mathbb Z_{12},+)$ 的所有生成元 (b) $(\mathbb Z_7-\{0\},\times)$ 的所有生成元 (c) 12 個元素的循環群有幾個生成元？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：群的大小換了。(b) 的 7 是質數，乘法群有 6 個元素，要一個一個算次方。
@@ -9663,7 +9895,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式把每個元素的次方都算過，答案一樣。
 
 
-**考古變化 2.**（改自 107 Q4、Q5・換數字）(a) $(\mathbb Z_{12},+)$ 中 8 的 order (b) $|\mathbb Z_{100}^*|$ (c) 37 在 $\mathbb Z_{100}^*$ 裡的反元素
+**考古變化 2.**（改自 [107 Q4、Q5](#ex-107-q4)・換數字）(a) $(\mathbb Z_{12},+)$ 中 8 的 order (b) $|\mathbb Z_{100}^*|$ (c) 37 在 $\mathbb Z_{100}^*$ 裡的反元素
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：數字換了，三小題的方法都一樣。
@@ -9679,7 +9911,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式算過，答案一樣。
 
 
-**考古變化 3.**（改自 103 Q7・換數字）算 (a) $7^{2023}\bmod13$ (b) $11^{100}\bmod35$
+**考古變化 3.**（改自 [103 Q7](#ex-103-q7)・換數字）算 (a) $7^{2023}\bmod13$ (b) $11^{100}\bmod35$
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：(a) 跟原題一樣用 Fermat；(b) 的 35 不是質數，要改用 Euler 定理 $a^{\varphi(n)}\equiv1$（$\gcd(a,n)=1$）。
@@ -9694,7 +9926,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式直接算過這兩個次方的餘數，答案一樣。
 
 
-**考古變化 4.**（改自 103 Q8・換數字）$p=3$、$q=5$。寫出 $\mathbb Z_3^*\times\mathbb Z_5^*$ 和 $\mathbb Z_{15}^*$ 之間的同構對應，並驗證一組乘法。
+**考古變化 4.**（改自 [103 Q8](#ex-103-q8)・換數字）$p=3$、$q=5$。寫出 $\mathbb Z_3^*\times\mathbb Z_5^*$ 和 $\mathbb Z_{15}^*$ 之間的同構對應，並驗證一組乘法。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題證明一般的 $p,q$；這題代具體的數字，把對應表真的寫出來，看懂同構在做什麼。
@@ -9717,7 +9949,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式把 8 × 8 種乘法全部對照過，兩邊都一樣。
 
 
-**考古變化 5.**（改自 107 Q6・換運算）在 $\mathbb Z\times\mathbb Z$ 上定義 $(a,b)\oplus(c,d)=(a+c-1,\ b+d+3)$。求 (a) $3(2,1)$（三個 $(2,1)$ 相加）(b) 單位元素 (c) $(a,b)$ 的反元素
+**考古變化 5.**（改自 [107 Q6](#ex-107-q6)・換運算）在 $\mathbb Z\times\mathbb Z$ 上定義 $(a,b)\oplus(c,d)=(a+c-1,\ b+d+3)$。求 (a) $3(2,1)$（三個 $(2,1)$ 相加）(b) 單位元素 (c) $(a,b)$ 的反元素
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：常數換了（$-1$、$+3$），單位元素和反元素要重新解，不能背原題的答案。
@@ -9729,7 +9961,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式在小範圍內檢查過單位元素和反元素，答案一樣。
 
 
-**考古變化 6.**（改自 102 Q9・換數字）把 26 個字母當成 $\mathbb Z_{26}$，加密函數 $E(m)=7m\bmod26$。(a) 找出解密函數 (b) 為什麼不能用 $E(m)=13m\bmod26$？
+**考古變化 6.**（改自 [102 Q9](#ex-102-q9)・換數字）把 26 個字母當成 $\mathbb Z_{26}$，加密函數 $E(m)=7m\bmod26$。(a) 找出解密函數 (b) 為什麼不能用 $E(m)=13m\bmod26$？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要你自己找 $k$；這題給了 $k=7$，要算出模反元素，再說明「$k$ 跟 26 不互質」會出什麼事。
@@ -9739,7 +9971,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式把 26 個字母加密再解密過，都回到原本的字母。
 
 
-**考古變化 7.**（改自 104 Q1(c)・換群）$G=(\mathbb Z_{12},+)$、$H=\{0,4,8\}$。寫出 $H$ 的所有左陪集，並用它們說明 Lagrange 定理。
+**考古變化 7.**（改自 [104 Q1(c)](#ex-104-q1c)・換群）$G=(\mathbb Z_{12},+)$、$H=\{0,4,8\}$。寫出 $H$ 的所有左陪集，並用它們說明 Lagrange 定理。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只問定義；這題實際算出陪集，看「大小相同、互不相交、剛好分完」。
@@ -9755,7 +9987,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式把 12 個元素各自加上 $H$，答案一樣。
 
 
-**考古變化 8.**（改自 104 Q7・反過來問）原題證明「有限的整環一定是體」。(a) 拿掉「有限」，整環還一定是體嗎？(b) $\mathbb Z_6$ 是整環嗎？
+**考古變化 8.**（改自 [104 Q7](#ex-104-q7)・反過來問）原題證明「有限的整環一定是體」。(a) 拿掉「有限」，整環還一定是體嗎？(b) $\mathbb Z_6$ 是整環嗎？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：看證明裡哪個條件不能少。原題用到「有限集合上一對一的函數一定映成」，無限集合不一定。

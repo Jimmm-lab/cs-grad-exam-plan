@@ -8288,7 +8288,7 @@ for i = 1 to 12
 <p>(c) [4%] Left coset</p>
 </div>
 </div>
-<p><strong>這題在問什麼</strong>　解釋名詞（terminologies）。(a) 問 partial ordering relation（偏序關係）是什麼。淡色的 (b) 平面圖在 <a href="#u10-3">10.3</a>，(c) 左陪集在 <a href="#u11-1">11.1</a>。</p>
+<p><strong>這題在問什麼</strong>　解釋名詞（terminologies）。(a) 問 partial ordering relation（偏序關係）是什麼。淡色的 (b) 平面圖在 <a href="#u10-3">10.3</a>，(c) 左陪集在 <a href="#ex-104-q1c">11.1</a>。</p>
 <p>解釋名詞要寫三樣：<strong>定義</strong>（精確的條件）、<strong>例子</strong>，最好再加<strong>一個容易搞混的地方</strong>。</p>
 <p><strong>怎麼解</strong></p>
 <ol>
@@ -11502,7 +11502,7 @@ for i = 1 to 12
 <ul>
 <li>質數：<span class="arithmatex">\(\varphi(p)=p-1\)</span></li>
 <li>質數的次方：<span class="arithmatex">\(\varphi(p^k)=p^k-p^{k-1}\)</span>（1～<span class="arithmatex">\(p^k\)</span> 裡跟 <span class="arithmatex">\(p^k\)</span> 不互質的，就是 p 的倍數 <span class="arithmatex">\(p,2p,\dots,p^{k-1}\cdot p\)</span>，共 <span class="arithmatex">\(p^{k-1}\)</span> 個，扣掉）</li>
-<li>互質的兩數相乘：<span class="arithmatex">\(\varphi(mn)=\varphi(m)\varphi(n)\)</span>（理由是中國剩餘定理：跟 mn 互質的數，剛好對應到「除以 m 的餘數跟 m 互質、除以 n 的餘數跟 n 互質」的一組餘數，見 <a href="#u11-1">11.1</a> 的 103 Q8）</li>
+<li>互質的兩數相乘：<span class="arithmatex">\(\varphi(mn)=\varphi(m)\varphi(n)\)</span>（理由是中國剩餘定理：跟 mn 互質的數，剛好對應到「除以 m 的餘數跟 m 互質、除以 n 的餘數跟 n 互質」的一組餘數，見 <a href="#u11-1">11.1</a> 的 <a href="#ex-103-q8">103 Q8</a>）</li>
 </ul>
 <p>合起來：<span class="arithmatex">\(\varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right)\)</span>（每個質因數那一塊 <span class="arithmatex">\(p^k-p^{k-1}=p^k\left(1-\frac1p\right)\)</span>，再全部乘起來）。例：<span class="arithmatex">\(\varphi(8)=4\)</span>（1、3、5、7）；<span class="arithmatex">\(\varphi(196)=196\cdot\frac12\cdot\frac67=84\)</span>；<span class="arithmatex">\(\varphi(385)=\varphi(5)\varphi(7)\varphi(11)=4\cdot6\cdot10=240\)</span>。</p>
 <h4 id="order-generator">元素的 order 和生成元（generator）</h4>
@@ -11721,10 +11721,32 @@ for i = 1 to 12
 <p><span class="arithmatex">\(3\times5=15\equiv1\)</span>，反元素是 <strong>5</strong>。3 的次方：3、2、6、4、5、1，第 6 次才回到 1，order 是 <strong>6</strong>（等於 <span class="arithmatex">\(|\mathbb Z_7^*|\)</span>），所以 3 是 <span class="arithmatex">\(\mathbb Z_7^*\)</span> 的生成元。</p>
 </details>
 <h3 id="u11-1">11.1 考古題</h3>
+<div id="ex-102-q8"></div>
+
 <div class="admonition example">
-<p class="admonition-title">102 Q8（11%）：(a) <span class="arithmatex">\((\mathbb Z_8,+)\)</span> 的所有生成元 (b) <span class="arithmatex">\((\mathbb Z_5-\{0\},\times)\)</span> 的所有生成元 (c) n 個元素的循環群有幾個生成元？</p>
+<p class="admonition-title">102 Q8（11%）</p>
+<div class="en-q" markdown="1">
+<p>8. [11%] Please answer the following questions.</p>
+<p>(a) [4%] Find all generators of the cyclic group <span class="arithmatex">\({(Z_8,+)}\)</span>.</p>
+<p>(b) [4%] Find all generators of the cyclic group <span class="arithmatex">\({(Z_5-\{0\},*)}\)</span>.</p>
+<p>(c) [3%] If <span class="arithmatex">\(G\)</span> is a cyclic group of order <span class="arithmatex">\(n\)</span>, how many distinct generators does it have?</p>
+</div>
+<p><strong>這題在問什麼</strong>　循環群（cyclic group）是「整個群都能由某一個元素一直做運算得到」的群，那個元素叫生成元（generator，見 <a href="#u11-0">11.0</a>）。</p>
 <ul>
-<li><strong>(a)（1、3、5、7）</strong>：<span class="arithmatex">\((\mathbb Z_n,+)\)</span> 裡 a 是生成元 ⇔ <span class="arithmatex">\(\gcd(a,8)=1\)</span>。例如 3：3、6、1、4、7、2、5、0。</li>
+<li>(a) <span class="arithmatex">\({(Z_8,+)}\)</span> 是 <span class="arithmatex">\(\{0,1,\dots,7\}\)</span> 做加法 mod 8，找出所有生成元。</li>
+<li>(b) <span class="arithmatex">\({(Z_5-\{0\},*)}\)</span> 是 <span class="arithmatex">\(\{1,2,3,4\}\)</span> 做乘法 mod 5，找出所有生成元。</li>
+<li>(c) 有 <span class="arithmatex">\(n\)</span> 個元素的循環群（order <span class="arithmatex">\(n\)</span>），有幾個不同的生成元？</li>
+</ul>
+<p>例：在 <span class="arithmatex">\({(Z_8,+)}\)</span> 裡從 2 開始一直加 2，只得到 2、4、6、0，到不了 1，所以 2 不是生成元。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>(a) 加法群 <span class="arithmatex">\(Z_n\)</span> 裡，<span class="arithmatex">\(a\)</span> 是生成元 ⇔ <span class="arithmatex">\(\gcd{(a,n)}=1\)</span>。也可以直接一直加 <span class="arithmatex">\(a\)</span>，看會不會經過全部 8 個數。</li>
+<li>(b) 乘法要一個一個算次方：<span class="arithmatex">\(a,a^2,a^3,a^4\)</span>（mod 5），4 個值都出現就是生成元。</li>
+<li>(c) 設 <span class="arithmatex">\(G=\langle g\rangle\)</span>，看 <span class="arithmatex">\(g^k\)</span> 的 order 什麼時候等於 <span class="arithmatex">\(n\)</span>：剛好是 <span class="arithmatex">\(\gcd{(k,n)}=1\)</span> 的時候，共 <span class="arithmatex">\(\varphi(n)\)</span> 個。</li>
+</ol>
+<p><strong>詳解</strong></p>
+<ul>
+<li><strong>(a)（1、3、5、7）</strong>：<span class="arithmatex">\({(\mathbb Z_n,+)}\)</span> 裡 a 是生成元 ⇔ <span class="arithmatex">\(\gcd{(a,8)}=1\)</span>。例如 3：3、6、1、4、7、2、5、0。</li>
 <li><strong>(b)（2、3）</strong>：一個一個算次方。</li>
 </ul>
 <table>
@@ -11764,26 +11786,68 @@ for i = 1 to 12
 </tbody>
 </table>
 <ul>
-<li><strong>(c)（<span class="arithmatex">\(\varphi(n)\)</span> 個）</strong>：設 <span class="arithmatex">\(G=\langle g\rangle\)</span>。<span class="arithmatex">\(g^k\)</span> 的 order 是 <span class="arithmatex">\(\frac{n}{\gcd(k,n)}\)</span>，等於 n ⇔ <span class="arithmatex">\(\gcd(k,n)=1\)</span>。<span class="arithmatex">\(0\le k\lt n\)</span> 裡跟 n 互質的有 <span class="arithmatex">\(\varphi(n)\)</span> 個。</li>
+<li><strong>(c)（<span class="arithmatex">\(\varphi(n)\)</span> 個）</strong>：設 <span class="arithmatex">\(G=\langle g\rangle\)</span>。<span class="arithmatex">\(g^k\)</span> 的 order 是 <span class="arithmatex">\(\frac{n}{\gcd{(k,n)}}\)</span>，等於 n ⇔ <span class="arithmatex">\(\gcd{(k,n)}=1\)</span>。<span class="arithmatex">\(0\le k\lt n\)</span> 裡跟 n 互質的有 <span class="arithmatex">\(\varphi(n)\)</span> 個。</li>
 </ul>
+<p>答案卷可以寫：(a) In <span class="arithmatex">\({(Z_8,+)}\)</span> the order of <span class="arithmatex">\(a\)</span> is <span class="arithmatex">\(\frac{8}{\gcd{(a,8)}}\)</span>, so <span class="arithmatex">\(a\)</span> is a generator if and only if <span class="arithmatex">\(\gcd{(a,8)}=1\)</span>. The generators are 1, 3, 5, 7; for example, the multiples of 3 are 3, 6, 1, 4, 7, 2, 5, 0. (b) Modulo 5, the powers of 2 are 2, 4, 3, 1 and the powers of 3 are 3, 4, 2, 1, so 2 and 3 have order 4 and generate the group, while 1 has order 1 and 4 has order 2 (<span class="arithmatex">\(4^2=16\equiv1\)</span>). The generators are 2 and 3. (c) Let <span class="arithmatex">\(G=\langle g\rangle\)</span> with <span class="arithmatex">\(|G|=n\)</span>. Every element of <span class="arithmatex">\(G\)</span> is <span class="arithmatex">\(g^k\)</span> for some <span class="arithmatex">\(0\le k\lt n\)</span>, and the order of <span class="arithmatex">\(g^k\)</span> is <span class="arithmatex">\(\frac{n}{\gcd{(k,n)}}\)</span>. So <span class="arithmatex">\(g^k\)</span> is a generator if and only if <span class="arithmatex">\(\gcd{(k,n)}=1\)</span>, and <span class="arithmatex">\(G\)</span> has exactly <span class="arithmatex">\(\varphi(n)\)</span> generators, where <span class="arithmatex">\(\varphi\)</span> is Euler's phi function.</p>
+<p><strong>驗算</strong>　我用程式對每個元素一直做運算，數它能產生幾個元素：(a) 只有 1、3、5、7 會產生全部 8 個，(b) 只有 2、3 會產生全部 4 個。(c) 對 <span class="arithmatex">\(n=1\)</span> 到 60 的 <span class="arithmatex">\(Z_n\)</span> 都數過生成元，個數都等於 <span class="arithmatex">\(\varphi(n)\)</span>。</p>
 </div>
+<div id="ex-107-q4"></div>
+
 <div class="admonition example">
-<p class="admonition-title">107 Q4、Q5（各 10%）：<span class="arithmatex">\((\mathbb Z_8,+)\)</span> 中 6 的 order、所有生成元；<span class="arithmatex">\((\mathbb Z_{196}^*,\cdot)\)</span> 的大小、25 的反元素</p>
+<p class="admonition-title">107 Q4、Q5（各 10%）</p>
+<p><strong>107 Q4</strong></p>
+<div class="en-q" markdown="1">
+<p>4. Consider the additive group <span class="arithmatex">\({(Z_8,+)}\)</span>.</p>
+<p>(a) [5%] What is the order of 6? Why?</p>
+<p>(b) [5%] Find all generators of the group.</p>
+</div>
+<p><strong>107 Q5</strong></p>
+<div class="en-q" markdown="1">
+<p>5. Consider the multiplicative group <span class="arithmatex">\({(Z^*_{196},\cdot)}\)</span>.</p>
+<p>(a) [5%] What is the order of the group? Why?</p>
+<p>(b) [5%] Find the inverse of 25.</p>
+</div>
+<p><strong>這題在問什麼</strong>　兩題都是基本的群計算，每小題都要寫理由（Why?）。</p>
 <ul>
-<li><strong>Q4(a) 6 的 order（4）</strong>：6、12≡4、18≡2、24≡0，加 4 次才回到 0；也可以用 <span class="arithmatex">\(\frac{8}{\gcd(6,8)}=4\)</span>。</li>
-<li><strong>Q4(b) 生成元（1、3、5、7）</strong>：同 102 Q8(a)。</li>
-<li><strong>Q5(a) 大小（84）</strong>：<span class="arithmatex">\(|\mathbb Z_{196}^*|=\varphi(196)\)</span>。<span class="arithmatex">\(196=2^2\cdot7^2\)</span>，<span class="arithmatex">\(\varphi(196)=(4-2)(49-7)=2\cdot42=84\)</span>。</li>
+<li><strong>Q4</strong>：<span class="arithmatex">\({(Z_8,+)}\)</span> 是 <span class="arithmatex">\(\{0,1,\dots,7\}\)</span> 做加法 mod 8。(a) 6 的 order：一直加 6，第一次回到單位元素 0 要加幾次。(b) 找出所有生成元（跟 <a href="#ex-102-q8">102 Q8</a>(a) 一樣）。</li>
+<li><strong>Q5</strong>：<span class="arithmatex">\(Z^*_{196}\)</span> 是 1 到 195 裡跟 196 互質的數，做乘法 mod 196。(a) 群的 order 是<strong>群有幾個元素</strong>，跟 Q4 問的「元素的 order」是兩件事。(b) 25 的反元素：找 <span class="arithmatex">\(x\)</span> 讓 <span class="arithmatex">\(25x\equiv1\pmod{196}\)</span>。</li>
+</ul>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>Q4(a) 直接一直加 6（mod 8），或用公式 <span class="arithmatex">\(\frac{8}{\gcd{(6,8)}}\)</span>。</li>
+<li>Q5(a) 群的大小是 <span class="arithmatex">\(\varphi(196)\)</span>：先質因數分解 <span class="arithmatex">\(196={2^2\cdot7^2}\)</span>。</li>
+<li>Q5(b) 用歐幾里得演算法算 <span class="arithmatex">\(\gcd{(196,25)}=1\)</span>，再倒回去把 1 寫成「196 的倍數 ＋ 25 的倍數」，25 的係數就是反元素（<a href="#u5-2">5.2</a>）。</li>
+</ol>
+<p><strong>詳解</strong></p>
+<ul>
+<li><strong>Q4(a) 6 的 order（4）</strong>：6、12≡4、18≡2、24≡0，加 4 次才回到 0；也可以用 <span class="arithmatex">\(\frac{8}{\gcd{(6,8)}}=4\)</span>。</li>
+<li><strong>Q4(b) 生成元（1、3、5、7）</strong>：同 <a href="#ex-102-q8">102 Q8</a>(a)。</li>
+<li><strong>Q5(a) 大小（84）</strong>：<span class="arithmatex">\(|\mathbb Z_{196}^*|=\varphi(196)\)</span>。<span class="arithmatex">\(196={2^2\cdot7^2}\)</span>，<span class="arithmatex">\(\varphi(196)={(4-2)}{(49-7)}={2\cdot42}=84\)</span>。</li>
 <li>
 <p><strong>Q5(b) 25 的反元素（149）</strong>：用歐幾里得演算法：</p>
-<p><span class="arithmatex">\(196=7\cdot25+21\)</span>，<span class="arithmatex">\(25=1\cdot21+4\)</span>，<span class="arithmatex">\(21=5\cdot4+1\)</span>。</p>
-<p>倒回去：<span class="arithmatex">\(1=21-5\cdot4=21-5(25-21)=6\cdot21-5\cdot25=6(196-7\cdot25)-5\cdot25=6\cdot196-47\cdot25\)</span>。</p>
-<p>所以 <span class="arithmatex">\(25\cdot(-47)\equiv1\)</span>，反元素是 <span class="arithmatex">\(-47+196=149\)</span>。驗算：<span class="arithmatex">\(25\times149=3725=19\times196+1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><span class="arithmatex">\(196={7\cdot25+21}\)</span>，<span class="arithmatex">\(25={1\cdot21+4}\)</span>，<span class="arithmatex">\(21={5\cdot4+1}\)</span>。</p>
+<p>倒回去：<span class="arithmatex">\(1={21-5\cdot4}={21-5{(25-21)}}={6\cdot21-5\cdot25}={6{(196-7\cdot25)}-5\cdot25}={6\cdot196-47\cdot25}\)</span>。</p>
+<p>所以 <span class="arithmatex">\({25\cdot{(-47)}}\equiv1\)</span>，反元素是 <span class="arithmatex">\({-47+196}=149\)</span>。驗算：<span class="arithmatex">\({25\times149}=3725={19\times196+1}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </li>
 </ul>
+<p>答案卷可以寫：Q4 (a) The multiples of 6 modulo 8 are <span class="arithmatex">\(6\)</span>, <span class="arithmatex">\(12\equiv4\)</span>, <span class="arithmatex">\(18\equiv2\)</span>, <span class="arithmatex">\(24\equiv0\)</span>, so 4 is the smallest positive integer <span class="arithmatex">\(k\)</span> with <span class="arithmatex">\(6k\equiv0\pmod8\)</span>, and the order of 6 is 4. Equivalently, the order of <span class="arithmatex">\(a\)</span> in <span class="arithmatex">\({(Z_8,+)}\)</span> is <span class="arithmatex">\(\frac{8}{\gcd{(a,8)}}\)</span>, and <span class="arithmatex">\(\frac{8}{\gcd{(6,8)}}=4\)</span>. (b) An element <span class="arithmatex">\(a\)</span> generates <span class="arithmatex">\({(Z_8,+)}\)</span> if and only if its order <span class="arithmatex">\(\frac{8}{\gcd{(a,8)}}\)</span> is 8, that is, <span class="arithmatex">\(\gcd{(a,8)}=1\)</span>; the generators are 1, 3, 5, 7. Q5 (a) <span class="arithmatex">\(Z^*_{196}\)</span> consists of the integers in <span class="arithmatex">\(\{1,\dots,195\}\)</span> that are relatively prime to 196, so its order is <span class="arithmatex">\(\varphi(196)\)</span>. Since <span class="arithmatex">\(196={2^2\cdot7^2}\)</span>, <span class="arithmatex">\(\varphi(196)=196\left(1-\frac12\right)\left(1-\frac17\right)=84\)</span>. (b) By the Euclidean algorithm, <span class="arithmatex">\(196={7\cdot25+21}\)</span>, <span class="arithmatex">\(25={1\cdot21+4}\)</span> and <span class="arithmatex">\(21={5\cdot4+1}\)</span>. Back-substituting, <span class="arithmatex">\(1={21-5\cdot4}={6\cdot21-5\cdot25}={6\cdot196-47\cdot25}\)</span>. Hence <span class="arithmatex">\({25\cdot{(-47)}}\equiv1\pmod{196}\)</span>, and the inverse of 25 is <span class="arithmatex">\({-47+196}=149\)</span>; indeed <span class="arithmatex">\({25\cdot149}=3725={19\cdot196+1}\)</span>.</p>
+<p><strong>驗算</strong>　我用程式算過：6 在 <span class="arithmatex">\(Z_8\)</span> 裡的 order 是 4；直接數 1 到 195 裡跟 196 互質的數，剛好 84 個；<span class="arithmatex">\({25\times149\bmod196}=1\)</span>，歐幾里得演算法的每一步也都重算過。</p>
 </div>
+<div id="ex-103-q7"></div>
+
 <div class="admonition example">
-<p class="admonition-title">103 Q7（10%）：算 <span class="arithmatex">\(w=995^{1010}\bmod97\)</span>、<span class="arithmatex">\(x=3866^{2402}\bmod385\)</span>、<span class="arithmatex">\(y=(w-x)\bmod17\)</span>，輸出 (w, x, y)</p>
-<p><strong>w（43）</strong>：97 是質數，<span class="arithmatex">\(995\equiv25\pmod{97}\)</span>（<span class="arithmatex">\(995-10\times97=25\)</span>）。Fermat：<span class="arithmatex">\(25^{96}\equiv1\)</span>，<span class="arithmatex">\(1010=96\times10+50\)</span>，所以只要算 <span class="arithmatex">\(25^{50}\)</span>。重複平方（mod 97）：</p>
+<p class="admonition-title">103 Q7（10%）</p>
+<div class="en-q" markdown="1">
+<p>7. [10%] Please compute <span class="arithmatex">\(w={(995^{1010}\bmod97)}\)</span>, <span class="arithmatex">\(x={(3866^{2402}\bmod385)}\)</span>, and <span class="arithmatex">\(y={({(w-x)}\bmod17)}\)</span>, and then output <span class="arithmatex">\({(w,x,y)}\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　算三個數：<span class="arithmatex">\(w\)</span> 是 <span class="arithmatex">\(995^{1010}\)</span> 除以 97 的餘數，<span class="arithmatex">\(x\)</span> 是 <span class="arithmatex">\(3866^{2402}\)</span> 除以 385 的餘數，<span class="arithmatex">\(y\)</span> 是 <span class="arithmatex">\(w-x\)</span> 除以 17 的餘數（負數要調成 0 到 16 之間），最後寫成 <span class="arithmatex">\({(w,x,y)}\)</span>。次方太大不能直接算，要用 Fermat 小定理（<a href="#u5-0">5.0</a>）或 Euler 定理（<a href="#u11-0">11.0</a>）把次方縮小。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>先把底數縮小：算 <span class="arithmatex">\(995\bmod97\)</span>、<span class="arithmatex">\(3866\bmod385\)</span>。</li>
+<li>再把次方縮小：97 是質數，用 Fermat（<span class="arithmatex">\(a^{96}\equiv1\)</span>）；<span class="arithmatex">\(385={5\cdot7\cdot11}\)</span> 不是質數，用 Euler（<span class="arithmatex">\(a^{\varphi(385)}\equiv1\)</span>，要先確定底數跟 385 互質）。</li>
+<li>剩下的次方用重複平方算；最後 <span class="arithmatex">\(y\)</span> 記得把負數調成正的餘數。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>w（43）</strong>：97 是質數，<span class="arithmatex">\(995\equiv25\pmod{97}\)</span>（<span class="arithmatex">\({995-10\times97}=25\)</span>）。Fermat：<span class="arithmatex">\(25^{96}\equiv1\)</span>，<span class="arithmatex">\(1010={96\times10+50}\)</span>，所以只要算 <span class="arithmatex">\(25^{50}\)</span>。重複平方（mod 97）：</p>
 <table>
 <thead>
 <tr>
@@ -11808,65 +11872,160 @@ for i = 1 to 12
 </tr>
 </tbody>
 </table>
-<p>（每一格是前一格平方再除以 97 取餘數：<span class="arithmatex">\(625=6\times97+43\)</span>、<span class="arithmatex">\(43^2=1849=19\times97+6\)</span>、<span class="arithmatex">\(6^2=36\)</span>、<span class="arithmatex">\(36^2=1296=13\times97+35\)</span>、<span class="arithmatex">\(35^2=1225=12\times97+61\)</span>。）</p>
-<p><span class="arithmatex">\(50=32+16+2\)</span>：<span class="arithmatex">\(25^{50}=25^{32}\cdot25^{16}\cdot25^2\equiv61\times35\times43\)</span>。<span class="arithmatex">\(61\times35=2135=22\times97+1\equiv1\)</span>，所以 <span class="arithmatex">\(w=43\)</span>。</p>
-<p><strong>x（256）</strong>：<span class="arithmatex">\(385=5\cdot7\cdot11\)</span>，<span class="arithmatex">\(3866\equiv16\pmod{385}\)</span>（<span class="arithmatex">\(3866-10\times385=16\)</span>），<span class="arithmatex">\(\gcd(16,385)=1\)</span>。<span class="arithmatex">\(\varphi(385)=240\)</span>，<span class="arithmatex">\(2402=240\times10+2\)</span>，所以 <span class="arithmatex">\(x=16^2=256\)</span>。</p>
-<p><strong>y（8）</strong>：<span class="arithmatex">\(43-256=-213=-13\times17+8\)</span>，<span class="arithmatex">\(y=8\)</span>。</p>
-<p><strong>答案 (w, x, y) ＝ (43, 256, 8)</strong>。用程式直接算大次方驗算過。</p>
+<p>（每一格是前一格平方再除以 97 取餘數：<span class="arithmatex">\(625={6\times97+43}\)</span>、<span class="arithmatex">\(43^2=1849={19\times97+6}\)</span>、<span class="arithmatex">\(6^2=36\)</span>、<span class="arithmatex">\(36^2=1296={13\times97+35}\)</span>、<span class="arithmatex">\(35^2=1225={12\times97+61}\)</span>。）</p>
+<p><span class="arithmatex">\(50={32+16+2}\)</span>：<span class="arithmatex">\(25^{50}={25^{32}\cdot25^{16}\cdot25^2}\equiv{61\times35\times43}\)</span>。<span class="arithmatex">\({61\times35}=2135={22\times97+1}\equiv1\)</span>，所以 <span class="arithmatex">\(w=43\)</span>。</p>
+<p><strong>x（256）</strong>：<span class="arithmatex">\(385={5\cdot7\cdot11}\)</span>，<span class="arithmatex">\(3866\equiv16\pmod{385}\)</span>（<span class="arithmatex">\({3866-10\times385}=16\)</span>），<span class="arithmatex">\(\gcd{(16,385)}=1\)</span>。<span class="arithmatex">\(\varphi(385)=240\)</span>，<span class="arithmatex">\(2402={240\times10+2}\)</span>，所以 <span class="arithmatex">\(x=16^2=256\)</span>。</p>
+<p><strong>y（8）</strong>：<span class="arithmatex">\({43-256}=-213={-13\times17+8}\)</span>，<span class="arithmatex">\(y=8\)</span>。</p>
+<p><strong>答案 (w, x, y) ＝ (43, 256, 8)</strong>。</p>
+<p>答案卷可以寫：<span class="arithmatex">\(w\)</span>: 97 is prime and <span class="arithmatex">\(995={10\cdot97+25}\)</span>, so <span class="arithmatex">\(995\equiv25\pmod{97}\)</span>. By Fermat's little theorem <span class="arithmatex">\(25^{96}\equiv1\pmod{97}\)</span>, and <span class="arithmatex">\(1010={10\cdot96+50}\)</span>, so <span class="arithmatex">\(w\equiv25^{50}\)</span>. By repeated squaring modulo 97, <span class="arithmatex">\(25^2\equiv43\)</span>, <span class="arithmatex">\(25^4\equiv6\)</span>, <span class="arithmatex">\(25^8\equiv36\)</span>, <span class="arithmatex">\(25^{16}\equiv35\)</span>, <span class="arithmatex">\(25^{32}\equiv61\)</span>. Since <span class="arithmatex">\(50={32+16+2}\)</span>, <span class="arithmatex">\(25^{50}\equiv{61\cdot35\cdot43}\)</span>, and <span class="arithmatex">\({61\cdot35}=2135={22\cdot97+1}\equiv1\)</span>; so <span class="arithmatex">\(w=43\)</span>. <span class="arithmatex">\(x\)</span>: <span class="arithmatex">\(385={5\cdot7\cdot11}\)</span> and <span class="arithmatex">\(3866={10\cdot385+16}\)</span>, so <span class="arithmatex">\(3866\equiv16\pmod{385}\)</span>, and <span class="arithmatex">\(\gcd{(16,385)}=1\)</span>. By Euler's theorem <span class="arithmatex">\(16^{\varphi(385)}\equiv1\)</span>, where <span class="arithmatex">\(\varphi(385)={4\cdot6\cdot10}=240\)</span>. Since <span class="arithmatex">\(2402={10\cdot240+2}\)</span>, <span class="arithmatex">\(x=16^2=256\)</span>. <span class="arithmatex">\(y\)</span>: <span class="arithmatex">\({w-x}=-213={-13\cdot17+8}\)</span>, so <span class="arithmatex">\(y=8\)</span>. Output: <span class="arithmatex">\({(w,x,y)}={(43,256,8)}\)</span>.</p>
+<p><strong>驗算</strong>　我用程式直接算 <span class="arithmatex">\(995^{1010}\bmod97\)</span> 和 <span class="arithmatex">\(3866^{2402}\bmod385\)</span>（程式的整數可以算到這麼大），得到 43 和 256；<span class="arithmatex">\({ {(43-256)}\bmod17}=8\)</span>。重複平方表裡的每一格也都重算過。</p>
 </div>
+<div id="ex-103-q8"></div>
+
 <div class="admonition example">
-<p class="admonition-title">103 Q8（20%）：p、q 是相異質數，<span class="arithmatex">\(n=pq\)</span>。在 <span class="arithmatex">\(\mathbb Z_p^*\times\mathbb Z_q^*\)</span> 上定義 <span class="arithmatex">\((u_1,v_1)*(u_2,v_2)=(u_1u_2\bmod p,\ v_1v_2\bmod q)\)</span>。(a) 證明它是交換群 (b) 證明它和 <span class="arithmatex">\((\mathbb Z_n^*,\times)\)</span> 同構</p>
-<p><strong>(a)</strong> 每個分量各自在 <span class="arithmatex">\(\mathbb Z_p^*\)</span>、<span class="arithmatex">\(\mathbb Z_q^*\)</span> 裡運算，所以：</p>
+<p class="admonition-title">103 Q8（20%）</p>
+<div class="en-q" markdown="1">
+<p>8. [20%] Let <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(q\)</span> be two distinct prime numbers and <span class="arithmatex">\(n=p*q\)</span> be the product of <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(q\)</span>. For any <span class="arithmatex">\(u_1,u_2\)</span> in <span class="arithmatex">\(Z^*_p\)</span> and any <span class="arithmatex">\(v_1,v_2\)</span> in <span class="arithmatex">\(Z^*_q\)</span>, define <span class="arithmatex">\({(u_1,v_1)*{(u_2,v_2)}}={(u_1*u_2\bmod p,\ v_1*v_2\bmod q)}\)</span>.</p>
+<p>(a) [5%] Please show that <span class="arithmatex">\({(Z^*_p\times Z^*_q,*)}\)</span> is a commutative group.</p>
+<p>(b) [15%] Prove that <span class="arithmatex">\({(Z^*_p\times Z^*_q,*)}\)</span> is isomorphic to <span class="arithmatex">\({(Z^*_n,*)}\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(Z^*_p\)</span> 是 1 到 <span class="arithmatex">\(p-1\)</span> 做乘法 mod <span class="arithmatex">\(p\)</span>。把 <span class="arithmatex">\(Z^*_p\)</span> 和 <span class="arithmatex">\(Z^*_q\)</span> 的元素配成數對 <span class="arithmatex">\({(u,v)}\)</span>，運算是兩個分量各自相乘、各自取餘數。例：<span class="arithmatex">\(p=3\)</span>、<span class="arithmatex">\(q=5\)</span> 時，<span class="arithmatex">\({(2,3)*{(2,4)}}={(4\bmod3,\ 12\bmod5)}={(1,2)}\)</span>。</p>
+<ul>
+<li>(a) 證明這是交換群（commutative group）：封閉、結合律、單位元素、反元素，再加上交換律。</li>
+<li>(b) 證明它跟 <span class="arithmatex">\({(Z^*_n,*)}\)</span> 同構（isomorphic）：要找一個一對一、映成，而且保持運算的函數（<a href="#u11-0">11.0</a> 的「同態與同構」）。</li>
+</ul>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>(a) 每個分量都只是 <span class="arithmatex">\(Z^*_p\)</span> 或 <span class="arithmatex">\(Z^*_q\)</span> 裡的乘法，每個條件都分量各自檢查。</li>
+<li>(b) 最自然的函數：<span class="arithmatex">\(f(a)={(a\bmod p,\ a\bmod q)}\)</span>，也就是一個數除以 <span class="arithmatex">\(p\)</span>、除以 <span class="arithmatex">\(q\)</span> 的餘數。</li>
+<li>依序證明 <span class="arithmatex">\(f\)</span> 對應得過去（值真的在 <span class="arithmatex">\({Z^*_p\times Z^*_q}\)</span> 裡）、保持乘法、一對一、映成（兩邊一樣大）。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>(a)</strong> 每個分量各自在 <span class="arithmatex">\(\mathbb Z_p^*\)</span>、<span class="arithmatex">\(\mathbb Z_q^*\)</span> 裡運算，所以：</p>
 <ul>
 <li>封閉：兩個跟 p 互質的數相乘還是跟 p 互質（q 同理）。</li>
 <li>結合律、交換律：整數乘法本來就有，取餘數不影響。</li>
-<li>單位元素 <span class="arithmatex">\((1,1)\)</span>；反元素 <span class="arithmatex">\((u^{-1}\bmod p,\ v^{-1}\bmod q)\)</span>，模反元素存在因為 u 跟 p 互質。∎</li>
+<li>單位元素 <span class="arithmatex">\({(1,1)}\)</span>；反元素 <span class="arithmatex">\({(u^{-1}\bmod p,\ v^{-1}\bmod q)}\)</span>，模反元素存在因為 u 跟 p 互質。∎</li>
 </ul>
-<p><strong>(b)</strong> 令 <span class="arithmatex">\(f:\mathbb Z_n^*\to\mathbb Z_p^*\times\mathbb Z_q^*\)</span>，<span class="arithmatex">\(f(a)=(a\bmod p,\ a\bmod q)\)</span>。</p>
+<p><strong>(b)</strong> 令 <span class="arithmatex">\(f:\mathbb Z_n^*\to{\mathbb Z_p^*\times\mathbb Z_q^*}\)</span>，<span class="arithmatex">\(f(a)={(a\bmod p,\ a\bmod q)}\)</span>。</p>
 <ol>
-<li><strong>對應得過去</strong>：<span class="arithmatex">\(\gcd(a,n)=1\)</span>，所以 p、q 都不整除 a，<span class="arithmatex">\(a\bmod p\in\mathbb Z_p^*\)</span>、<span class="arithmatex">\(a\bmod q\in\mathbb Z_q^*\)</span>。</li>
-<li><strong>同態</strong>：<span class="arithmatex">\(f(ab\bmod n)=(ab\bmod p,\ ab\bmod q)=f(a)*f(b)\)</span>（p 整除 n，先 mod n 再 mod p 跟直接 mod p 一樣）。</li>
-<li><strong>一對一</strong>：<span class="arithmatex">\(f(a)=f(b)\)</span> ⇒ <span class="arithmatex">\(p\mid a-b\)</span> 且 <span class="arithmatex">\(q\mid a-b\)</span> ⇒ <span class="arithmatex">\(pq\mid a-b\)</span>（p、q 是相異質數）⇒ 在 <span class="arithmatex">\(\mathbb Z_n\)</span> 裡 <span class="arithmatex">\(a=b\)</span>。</li>
-<li><strong>映成</strong>：兩邊一樣大，<span class="arithmatex">\(|\mathbb Z_n^*|=\varphi(pq)=(p-1)(q-1)=|\mathbb Z_p^*|\cdot|\mathbb Z_q^*|\)</span>，有限集合之間一對一就是映成。</li>
+<li><strong>對應得過去</strong>：<span class="arithmatex">\(\gcd{(a,n)}=1\)</span>，所以 p、q 都不整除 a，<span class="arithmatex">\({a\bmod p}\in\mathbb Z_p^*\)</span>、<span class="arithmatex">\({a\bmod q}\in\mathbb Z_q^*\)</span>。</li>
+<li><strong>同態</strong>：<span class="arithmatex">\(f{(ab\bmod n)}={(ab\bmod p,\ ab\bmod q)}={f(a)*f(b)}\)</span>（p 整除 n，先 mod n 再 mod p 跟直接 mod p 一樣）。</li>
+<li><strong>一對一</strong>：<span class="arithmatex">\(f(a)=f(b)\)</span> ⇒ <span class="arithmatex">\(p\mid {a-b}\)</span> 且 <span class="arithmatex">\(q\mid {a-b}\)</span> ⇒ <span class="arithmatex">\(pq\mid {a-b}\)</span>（p、q 是相異質數）⇒ 在 <span class="arithmatex">\(\mathbb Z_n\)</span> 裡 <span class="arithmatex">\(a=b\)</span>。</li>
+<li><strong>映成</strong>：兩邊一樣大，<span class="arithmatex">\(|\mathbb Z_n^*|=\varphi(pq)={(p-1)}{(q-1)}=|\mathbb Z_p^*|\cdot|\mathbb Z_q^*|\)</span>，有限集合之間一對一就是映成。</li>
 </ol>
 <p>所以 f 是同構。∎ 這就是<strong>中國剩餘定理</strong>：知道一個數除以 p、除以 q 的餘數，就能唯一決定它除以 pq 的餘數。</p>
+<p>答案卷可以寫：(a) Closure: if <span class="arithmatex">\(u_1,u_2\)</span> are relatively prime to the prime <span class="arithmatex">\(p\)</span>, so is <span class="arithmatex">\(u_1u_2\)</span>, hence <span class="arithmatex">\({u_1u_2\bmod p}\in Z^*_p\)</span>; similarly for <span class="arithmatex">\(q\)</span>. Associativity and commutativity hold in each coordinate, because multiplication of integers is associative and commutative, and reducing modulo <span class="arithmatex">\(p\)</span> (or <span class="arithmatex">\(q\)</span>) is compatible with multiplication. The identity is <span class="arithmatex">\({(1,1)}\)</span>. For <span class="arithmatex">\({(u,v)}\)</span>, since <span class="arithmatex">\(\gcd{(u,p)}=1\)</span> there is <span class="arithmatex">\(u'\in Z^*_p\)</span> with <span class="arithmatex">\(uu'\equiv1\pmod p\)</span>, and similarly <span class="arithmatex">\(v'\in Z^*_q\)</span> with <span class="arithmatex">\(vv'\equiv1\pmod q\)</span>; then <span class="arithmatex">\({(u',v')}\)</span> is the inverse of <span class="arithmatex">\({(u,v)}\)</span>. Hence <span class="arithmatex">\({(Z^*_p\times Z^*_q,*)}\)</span> is a commutative group. ∎ (b) Define <span class="arithmatex">\(f:Z^*_n\to {Z^*_p\times Z^*_q}\)</span> by <span class="arithmatex">\(f(a)={(a\bmod p,\ a\bmod q)}\)</span>. Well defined: <span class="arithmatex">\(\gcd{(a,n)}=1\)</span>, so <span class="arithmatex">\(p\nmid a\)</span> and <span class="arithmatex">\(q\nmid a\)</span>, and the coordinates lie in <span class="arithmatex">\(Z^*_p\)</span> and <span class="arithmatex">\(Z^*_q\)</span>. Homomorphism: since <span class="arithmatex">\(p\mid n\)</span>, <span class="arithmatex">\({(ab\bmod n)\bmod p}={ab\bmod p}\)</span>, and similarly for <span class="arithmatex">\(q\)</span>; hence <span class="arithmatex">\(f{(ab\bmod n)}={f(a)*f(b)}\)</span>. One-to-one: if <span class="arithmatex">\(f(a)=f(b)\)</span>, then <span class="arithmatex">\(p\mid {a-b}\)</span> and <span class="arithmatex">\(q\mid {a-b}\)</span>; since <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(q\)</span> are distinct primes, <span class="arithmatex">\(n=pq\mid {a-b}\)</span>, so <span class="arithmatex">\(a=b\)</span> in <span class="arithmatex">\(Z^*_n\)</span>. Onto: <span class="arithmatex">\(|Z^*_n|=\varphi(pq)={(p-1)}{(q-1)}=|Z^*_p|\cdot|Z^*_q|\)</span>, and a one-to-one map between two finite sets of the same size is onto. Hence <span class="arithmatex">\(f\)</span> is an isomorphism. ∎</p>
+<p><strong>驗算</strong>　我用程式對 20 以內的所有相異質數 <span class="arithmatex">\(p,q\)</span> 檢查過：(a) 的封閉、結合律、單位元素、反元素、交換律都成立；(b) 的 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\(Z^*_n\)</span> 上一對一、映成，而且對所有 <span class="arithmatex">\(a,b\)</span> 都有 <span class="arithmatex">\(f{(ab\bmod n)}={f(a)*f(b)}\)</span>。例子裡的 <span class="arithmatex">\({(2,3)}*{(2,4)}={(1,2)}\)</span> 也驗過。</p>
 </div>
+<div id="ex-107-q6"></div>
+
 <div class="admonition example">
-<p class="admonition-title">107 Q6（20%）：<span class="arithmatex">\((\mathbb Z\times\mathbb Z,\oplus)\)</span>，<span class="arithmatex">\((a,b)\oplus(c,d)=(a+c+2,\ b+d-2)\)</span>。(a) <span class="arithmatex">\(3(4,5)\)</span> (b) 單位元素 (c) <span class="arithmatex">\((a,b)\)</span> 的反元素 (d) 同態 h 滿足 <span class="arithmatex">\(h(3,2)=u\)</span>、<span class="arithmatex">\(h(-2,6)=v\)</span>，用 u、v 表示 <span class="arithmatex">\(h(18,22)\)</span></p>
+<p class="admonition-title">107 Q6（20%）</p>
+<div class="en-q" markdown="1">
+<p>6. Let <span class="arithmatex">\({(Z\times Z,\oplus)}\)</span> be the group with <span class="arithmatex">\({ {(a,b)}\oplus{(c,d)}}={(a+c+2,\ b+d-2)}\)</span> for any <span class="arithmatex">\({(a,b)},{(c,d)}\in {Z\times Z}\)</span> where <span class="arithmatex">\(a+c+2\)</span> and <span class="arithmatex">\(b+d-2\)</span> are computed using ordinary addition and subtraction in <span class="arithmatex">\(Z\)</span>.</p>
+<p>(a) [2%] <span class="arithmatex">\(3{(4,5)}={ {(4,5)}\oplus{(4,5)}\oplus{(4,5)}}=\)</span> ?</p>
+<p>(b) [5%] What is the identity of the group?</p>
+<p>(c) [5%] What is the inverse of <span class="arithmatex">\({(a,b)}\)</span>?</p>
+<p>(d) [8%] Let <span class="arithmatex">\({(G,+)}\)</span> be an additive group and let <span class="arithmatex">\(h:{Z\times Z}\to G\)</span> be a group homomorphism where <span class="arithmatex">\(h{(3,2)}=u\)</span> and <span class="arithmatex">\(h{(-2,6)}=v\)</span>. Please express <span class="arithmatex">\(h{(18,22)}\)</span> in terms of <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　在整數數對的集合 <span class="arithmatex">\({Z\times Z}\)</span> 上定義一個新的運算 ⊕：兩個分量各自相加，第一個分量再加 2、第二個分量再減 2。例：<span class="arithmatex">\({ {(1,1)}\oplus{(0,0)}}={(3,-1)}\)</span>。題目告訴你這是一個群。</p>
 <ul>
-<li><strong>(a)（16, 11）</strong>：<span class="arithmatex">\((4,5)\oplus(4,5)=(10,8)\)</span>，再 <span class="arithmatex">\(\oplus(4,5)=(16,11)\)</span>。</li>
-<li><strong>(b)（−2, 2）</strong>：要 <span class="arithmatex">\((a+e_1+2,\ b+e_2-2)=(a,b)\)</span>，得 <span class="arithmatex">\(e_1=-2\)</span>、<span class="arithmatex">\(e_2=2\)</span>。</li>
-<li><strong>(c)（−a−4, 4−b）</strong>：要 <span class="arithmatex">\((a+c+2,\ b+d-2)=(-2,2)\)</span>，得 <span class="arithmatex">\(c=-a-4\)</span>、<span class="arithmatex">\(d=4-b\)</span>。</li>
+<li>(a) <span class="arithmatex">\(3{(4,5)}\)</span> 是三個 <span class="arithmatex">\({(4,5)}\)</span> 用 ⊕ 加起來，不是普通的乘 3。</li>
+<li>(b) 單位元素（identity）<span class="arithmatex">\(e\)</span>：對每個 <span class="arithmatex">\({(a,b)}\)</span> 都有 <span class="arithmatex">\({ {(a,b)}\oplus e}={(a,b)}\)</span>。</li>
+<li>(c) <span class="arithmatex">\({(a,b)}\)</span> 的反元素（inverse）：跟 <span class="arithmatex">\({(a,b)}\)</span> 做 ⊕ 會得到單位元素的那個數對。</li>
+<li>(d) <span class="arithmatex">\({(G,+)}\)</span> 是加法群，<span class="arithmatex">\(h\)</span> 是群同態（homomorphism）：<span class="arithmatex">\(h{(P\oplus Q)}={h(P)+h(Q)}\)</span>。已知 <span class="arithmatex">\(h{(3,2)}=u\)</span>、<span class="arithmatex">\(h{(-2,6)}=v\)</span>，用 <span class="arithmatex">\(u\)</span>、<span class="arithmatex">\(v\)</span> 表示 <span class="arithmatex">\(h{(18,22)}\)</span>。</li>
+</ul>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>(a) 照定義一次加一個：先算 <span class="arithmatex">\({(4,5)}\oplus{(4,5)}\)</span>，再 ⊕ 一次。</li>
+<li>(b)(c) 列方程式：<span class="arithmatex">\({(a+e_1+2,\ b+e_2-2)}={(a,b)}\)</span> 解出 <span class="arithmatex">\(e\)</span>；反元素一樣列方程式，右邊換成單位元素。</li>
+<li>(d) 要把 <span class="arithmatex">\({(18,22)}\)</span> 寫成「幾個 <span class="arithmatex">\({(3,2)}\)</span> ⊕ 幾個 <span class="arithmatex">\({(-2,6)}\)</span>」。⊕ 不好直接算，先換座標 <span class="arithmatex">\(\phi{(a,b)}={(a+2,\ b-2)}\)</span>，把 ⊕ 變成普通的加法，再解聯立方程式。</li>
+</ol>
+<p><strong>詳解</strong></p>
+<ul>
+<li><strong>(a)（16, 11）</strong>：<span class="arithmatex">\({ {(4,5)}\oplus{(4,5)}}={(10,8)}\)</span>，再 <span class="arithmatex">\(\oplus{(4,5)}={(16,11)}\)</span>。</li>
+<li><strong>(b)（−2, 2）</strong>：要 <span class="arithmatex">\({(a+e_1+2,\ b+e_2-2)}={(a,b)}\)</span>，得 <span class="arithmatex">\(e_1=-2\)</span>、<span class="arithmatex">\(e_2=2\)</span>。</li>
+<li><strong>(c)（−a−4, 4−b）</strong>：要 <span class="arithmatex">\({(a+c+2,\ b+d-2)}={(-2,2)}\)</span>，得 <span class="arithmatex">\(c={-a-4}\)</span>、<span class="arithmatex">\(d={4-b}\)</span>。</li>
 <li>
-<p><strong>(d)（4u＋5v）</strong>：<strong>換座標</strong>讓 ⊕ 變成普通的加法：令 <span class="arithmatex">\(\phi(a,b)=(a+2,\ b-2)\)</span>，則 <span class="arithmatex">\(\phi((a,b)\oplus(c,d))=(a+c+4,\ b+d-4)=\phi(a,b)+\phi(c,d)\)</span>。</p>
-<p><span class="arithmatex">\(\phi(3,2)=(5,0)\)</span>、<span class="arithmatex">\(\phi(-2,6)=(0,4)\)</span>、<span class="arithmatex">\(\phi(18,22)=(20,20)=4\cdot(5,0)+5\cdot(0,4)\)</span>。</p>
-<p>所以 <span class="arithmatex">\((18,22)=4(3,2)\oplus5(-2,6)\)</span>。同態保持運算：<span class="arithmatex">\(h(18,22)=4u+5v\)</span>（G 是加法群，<span class="arithmatex">\(h(4(3,2))=4h(3,2)=4u\)</span>）。</p>
-<p><strong>驗算</strong>：<span class="arithmatex">\(4(3,2)=(18,2)\)</span>、<span class="arithmatex">\(5(-2,6)=(-2,22)\)</span>，<span class="arithmatex">\((18,2)\oplus(-2,22)=(18-2+2,\ 2+22-2)=(18,22)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><strong>(d)（4u＋5v）</strong>：<strong>換座標</strong>讓 ⊕ 變成普通的加法：令 <span class="arithmatex">\(\phi{(a,b)}={(a+2,\ b-2)}\)</span>，則 <span class="arithmatex">\(\phi{({(a,b)}\oplus{(c,d)})}={(a+c+4,\ b+d-4)}={\phi{(a,b)}+\phi{(c,d)}}\)</span>。</p>
+<p><span class="arithmatex">\(\phi{(3,2)}={(5,0)}\)</span>、<span class="arithmatex">\(\phi{(-2,6)}={(0,4)}\)</span>、<span class="arithmatex">\(\phi{(18,22)}={(20,20)}={4\cdot{(5,0)}+5\cdot{(0,4)}}\)</span>。</p>
+<p>所以 <span class="arithmatex">\({(18,22)}={4{(3,2)}\oplus5{(-2,6)}}\)</span>。同態保持運算：<span class="arithmatex">\(h{(18,22)}={4u+5v}\)</span>（G 是加法群，<span class="arithmatex">\(h(4{(3,2)})=4h{(3,2)}=4u\)</span>）。</p>
+<p><strong>驗算</strong>：<span class="arithmatex">\(4{(3,2)}={(18,2)}\)</span>、<span class="arithmatex">\(5{(-2,6)}={(-2,22)}\)</span>，<span class="arithmatex">\({ {(18,2)}\oplus{(-2,22)}}={(18-2+2,\ 2+22-2)}={(18,22)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </li>
 </ul>
+<p>答案卷可以寫：(a) <span class="arithmatex">\({ {(4,5)}\oplus{(4,5)}}={(4+4+2,\ 5+5-2)}={(10,8)}\)</span> and <span class="arithmatex">\({ {(10,8)}\oplus{(4,5)}}={(16,11)}\)</span>, so <span class="arithmatex">\(3{(4,5)}={(16,11)}\)</span>. (b) We need <span class="arithmatex">\({ {(a,b)}\oplus{(e_1,e_2)}}={(a+e_1+2,\ b+e_2-2)}={(a,b)}\)</span> for all <span class="arithmatex">\({(a,b)}\)</span>, so <span class="arithmatex">\(e_1=-2\)</span> and <span class="arithmatex">\(e_2=2\)</span>; the identity is <span class="arithmatex">\({(-2,2)}\)</span>. (c) We need <span class="arithmatex">\({(a+c+2,\ b+d-2)}={(-2,2)}\)</span>, so <span class="arithmatex">\(c={-a-4}\)</span> and <span class="arithmatex">\(d={4-b}\)</span>; the inverse of <span class="arithmatex">\({(a,b)}\)</span> is <span class="arithmatex">\({(-a-4,\ 4-b)}\)</span>. (d) Let <span class="arithmatex">\(\phi{(a,b)}={(a+2,\ b-2)}\)</span>. Then <span class="arithmatex">\(\phi{({(a,b)}\oplus{(c,d)})}={(a+c+4,\ b+d-4)}={\phi{(a,b)}+\phi{(c,d)}}\)</span>, so <span class="arithmatex">\(\phi\)</span> is an isomorphism from <span class="arithmatex">\({(Z\times Z,\oplus)}\)</span> onto <span class="arithmatex">\({(Z\times Z,+)}\)</span>. Since <span class="arithmatex">\(\phi{(3,2)}={(5,0)}\)</span>, <span class="arithmatex">\(\phi{(-2,6)}={(0,4)}\)</span> and <span class="arithmatex">\(\phi{(18,22)}={(20,20)}={4{(5,0)}+5{(0,4)}}\)</span>, we get <span class="arithmatex">\({(18,22)}={4{(3,2)}\oplus5{(-2,6)}}\)</span>; indeed <span class="arithmatex">\(4{(3,2)}={(18,2)}\)</span>, <span class="arithmatex">\(5{(-2,6)}={(-2,22)}\)</span> and <span class="arithmatex">\({ {(18,2)}\oplus{(-2,22)}}={(18,22)}\)</span>. Since <span class="arithmatex">\(h\)</span> is a homomorphism into the additive group <span class="arithmatex">\(G\)</span>, <span class="arithmatex">\(h{(18,22)}={4h{(3,2)}+5h{(-2,6)}}={4u+5v}\)</span>.</p>
+<p><strong>驗算</strong>　我用程式照 ⊕ 的定義算過 (a)(b)(c)；(d) 隨機造了 2000 個同態（先換座標成普通的加法，再接一個到 <span class="arithmatex">\(Z\)</span> 的線性函數），每一個都滿足 <span class="arithmatex">\(h{(18,22)}={4u+5v}\)</span>。</p>
 </div>
+<div id="ex-102-q9"></div>
+
 <div class="admonition example">
-<p class="admonition-title">102 Q9（10%）：找加密函數 <span class="arithmatex">\(E:\{1,\dots,26\}\to\mathbb Z\)</span>，對所有 <span class="arithmatex">\(m_1,m_2\)</span> 都有 <span class="arithmatex">\(E(m_1)+E(m_2)=E(m_1+m_2)\)</span>；也找出解密函數</p>
-<p>E 要保持加法（同態），所以 <span class="arithmatex">\(E(m)=E(1+1+\cdots+1)=m\cdot E(1)\)</span>，一定是 <span class="arithmatex">\(E(m)=km\)</span> 的形式。</p>
+<p class="admonition-title">102 Q9（10%）</p>
+<div class="en-q" markdown="1">
+<p>9. [10%] Please find an encryption function <span class="arithmatex">\(E\)</span>: <span class="arithmatex">\(\{1,2,3,\dots,26\}\)</span> −&gt; <span class="arithmatex">\(Z\)</span> such that <span class="arithmatex">\({E(m_1)+E(m_2)}=E{(m_1+m_2)}\)</span> for every <span class="arithmatex">\(m_1,m_2\)</span> in <span class="arithmatex">\(\{1,2,3,\dots,26\}\)</span> and please also find the decryption function corresponding to <span class="arithmatex">\(E\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　把 26 個字母編成 1 到 26。要找一個加密函數（encryption function）<span class="arithmatex">\(E\)</span>，把每個數對應到一個整數，而且「先相加再加密」和「先加密再相加」結果一樣：<span class="arithmatex">\({E(m_1)+E(m_2)}=E{(m_1+m_2)}\)</span>。還要找出對應的解密函數（decryption function）<span class="arithmatex">\(D\)</span>，把 <span class="arithmatex">\(E(m)\)</span> 變回 <span class="arithmatex">\(m\)</span>。題目沒說清楚 <span class="arithmatex">\(m_1+m_2\)</span> 超過 26 時怎麼辦，答案要寫出你的解讀。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>條件就是「保持加法」（同態）。把 <span class="arithmatex">\(m\)</span> 拆成 <span class="arithmatex">\(1+1+\cdots+1\)</span>，推出 <span class="arithmatex">\(E(m)={m\cdot E(1)}\)</span>，只能是 <span class="arithmatex">\(E(m)=km\)</span> 的形式。</li>
+<li>選一個 <span class="arithmatex">\(k\)</span> 寫出解密：在整數上就是除以 <span class="arithmatex">\(k\)</span>；在 <span class="arithmatex">\(Z_{26}\)</span> 上要乘 <span class="arithmatex">\(k\)</span> 的模反元素，所以 <span class="arithmatex">\(k\)</span> 要跟 26 互質。</li>
+</ol>
+<p><strong>詳解</strong>　E 要保持加法（同態），所以 <span class="arithmatex">\(E(m)=E{(1+1+\cdots+1)}={m\cdot E(1)}\)</span>，一定是 <span class="arithmatex">\(E(m)=km\)</span> 的形式。</p>
 <ul>
 <li><strong>直接在整數上</strong>：取任何 <span class="arithmatex">\(k\ne0\)</span>，例如 <span class="arithmatex">\(E(m)=3m\)</span>，解密 <span class="arithmatex">\(D(c)=c/3\)</span>。</li>
-<li><strong>把 26 個字母當成 <span class="arithmatex">\(\mathbb Z_{26}\)</span></strong>（<span class="arithmatex">\(m_1+m_2\)</span> 超過 26 時取餘數，比較符合加密的用法）：<span class="arithmatex">\(E(m)=km\bmod26\)</span>，k 必須跟 26 互質才解得回來。例如 <span class="arithmatex">\(k=3\)</span>：<span class="arithmatex">\(3\times9=27\equiv1\)</span>，解密 <span class="arithmatex">\(D(c)=9c\bmod26\)</span>。</li>
+<li><strong>把 26 個字母當成 <span class="arithmatex">\(\mathbb Z_{26}\)</span></strong>（<span class="arithmatex">\(m_1+m_2\)</span> 超過 26 時取餘數，比較符合加密的用法）：<span class="arithmatex">\(E(m)={km\bmod26}\)</span>，k 必須跟 26 互質才解得回來。例如 <span class="arithmatex">\(k=3\)</span>：<span class="arithmatex">\({3\times9}=27\equiv1\)</span>，解密 <span class="arithmatex">\(D(c)={9c\bmod26}\)</span>。</li>
 </ul>
 <p>答案寫出一組 E、D，並說明 k 為什麼要跟 26 互質（k 有模反元素才能解密）。</p>
+<p>答案卷可以寫：Let <span class="arithmatex">\(k=E(1)\)</span>. If <span class="arithmatex">\({E(m_1)+E(m_2)}=E{(m_1+m_2)}\)</span> whenever <span class="arithmatex">\(m_1,m_2,m_1+m_2\in\{1,\dots,26\}\)</span>, then by induction <span class="arithmatex">\(E(m)={E{(m-1)}+E(1)}=\cdots=km\)</span>. So take <span class="arithmatex">\(E(m)=3m\)</span>: then <span class="arithmatex">\({E(m_1)+E(m_2)}={3m_1+3m_2}=E{(m_1+m_2)}\)</span>, and the decryption function is <span class="arithmatex">\(D(c)=c/3\)</span>, since <span class="arithmatex">\(D(E(m))=m\)</span>. If the letters are regarded as elements of <span class="arithmatex">\(Z_{26}\)</span> (26 is identified with 0, and <span class="arithmatex">\(m_1+m_2\)</span> is computed modulo 26), take <span class="arithmatex">\(E(m)={3m\bmod26}\)</span>; then <span class="arithmatex">\({E(m_1)+E(m_2)}\equiv E{(m_1+m_2)}\pmod{26}\)</span>. Since <span class="arithmatex">\({3\cdot9}=27\equiv1\pmod{26}\)</span>, the decryption function is <span class="arithmatex">\(D(c)={9c\bmod26}\)</span>, and <span class="arithmatex">\(D(E(m))\equiv27m\equiv m\pmod{26}\)</span>. In general <span class="arithmatex">\(E(m)={km\bmod26}\)</span> can be decrypted exactly when <span class="arithmatex">\(\gcd{(k,26)}=1\)</span>, because then <span class="arithmatex">\(k\)</span> has an inverse modulo 26.</p>
+<p><strong>驗算</strong>　我用程式檢查：<span class="arithmatex">\(E(m)=3m\)</span> 對所有 <span class="arithmatex">\({m_1+m_2}\le26\)</span> 都滿足條件，<span class="arithmatex">\(D(E(m))=m\)</span>；在 <span class="arithmatex">\(Z_{26}\)</span> 裡，<span class="arithmatex">\(E(m)={3m\bmod26}\)</span>、<span class="arithmatex">\(D(c)={9c\bmod26}\)</span> 對 26 個字母都解得回來。<span class="arithmatex">\(k\)</span> 從 1 到 25 一個一個試，<span class="arithmatex">\(E(m)={km\bmod26}\)</span> 一對一（解得回來）的剛好是跟 26 互質的那 12 個 <span class="arithmatex">\(k\)</span>。</p>
 </div>
+<div id="ex-104-q1c"></div>
+
 <div class="admonition example">
-<p class="admonition-title">104 Q1(c)（4%）：什麼是左陪集（left coset）？</p>
-<p>H 是群 G 的子群、<span class="arithmatex">\(a\in G\)</span>，<strong>左陪集</strong> <span class="arithmatex">\(aH=\{a*h: h\in H\}\)</span>。同一個 H 的左陪集兩兩<strong>不是完全一樣就是完全不相交</strong>，而且大小都是 <span class="arithmatex">\(|H|\)</span>，所以它們把 G 分成大小相同的幾塊（Lagrange 定理的證明就靠這個）。例：<span class="arithmatex">\(\mathbb Z_8\)</span>、<span class="arithmatex">\(H=\{0,4\}\)</span>：<span class="arithmatex">\(1+H=\{1,5\}\)</span>。</p>
+<p class="admonition-title">104 Q1(c)（4%）</p>
+<div class="en-q" markdown="1">
+<p>1. Explain the following terminologies.</p>
+<div class="dim" markdown="1">
+<p>(a) [3%] Partial ordering relation</p>
+<p>(b) [3%] Planar graph</p>
 </div>
+<p>(c) [4%] Left coset</p>
+</div>
+<p><strong>這題在問什麼</strong>　解釋名詞（terminologies）。(c) 問 left coset（左陪集）是什麼。淡色的 (a) 偏序在 <a href="#ex-104-q1a">7.4</a>，(b) 平面圖在 <a href="#u10-3">10.3</a>。</p>
+<p>解釋名詞要寫三樣：<strong>定義</strong>、<strong>例子</strong>，最好再加一個<strong>重要的性質</strong>。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>寫出定義：<span class="arithmatex">\(H\)</span> 是群 <span class="arithmatex">\(G\)</span> 的子群、<span class="arithmatex">\(a\in G\)</span>，<span class="arithmatex">\(aH={\{a*h: h\in H\}}\)</span>。</li>
+<li>舉一個小例子，把左陪集全部列出來：<span class="arithmatex">\(Z_8\)</span>、<span class="arithmatex">\(H=\{0,4\}\)</span>。</li>
+<li>補一句最重要的性質：左陪集兩兩不是一樣就是不相交，大小都是 <span class="arithmatex">\(|H|\)</span>，所以把 <span class="arithmatex">\(G\)</span> 分成一樣大的幾塊（Lagrange 定理）。</li>
+</ol>
+<p><strong>詳解</strong>　H 是群 G 的子群、<span class="arithmatex">\(a\in G\)</span>，<strong>左陪集</strong> <span class="arithmatex">\(aH={\{a*h: h\in H\}}\)</span>。同一個 H 的左陪集兩兩<strong>不是完全一樣就是完全不相交</strong>，而且大小都是 <span class="arithmatex">\(|H|\)</span>，所以它們把 G 分成大小相同的幾塊（Lagrange 定理的證明就靠這個）。例：<span class="arithmatex">\(\mathbb Z_8\)</span>、<span class="arithmatex">\(H=\{0,4\}\)</span>：<span class="arithmatex">\({1+H}=\{1,5\}\)</span>。</p>
+<p>全部列出來：<span class="arithmatex">\({0+H}=\{0,4\}\)</span>、<span class="arithmatex">\({1+H}=\{1,5\}\)</span>、<span class="arithmatex">\({2+H}=\{2,6\}\)</span>、<span class="arithmatex">\({3+H}=\{3,7\}\)</span>（<span class="arithmatex">\(4+H\)</span> 又是 <span class="arithmatex">\(\{0,4\}\)</span>，以此類推）。8 個元素剛好分成 4 塊、每塊 2 個，<span class="arithmatex">\(8={4\times2}\)</span>。</p>
+<p>答案卷可以寫：(c) Let <span class="arithmatex">\(H\)</span> be a subgroup of a group <span class="arithmatex">\({(G,*)}\)</span> and let <span class="arithmatex">\(a\in G\)</span>. The left coset of <span class="arithmatex">\(H\)</span> determined by <span class="arithmatex">\(a\)</span> is <span class="arithmatex">\(aH={\{a*h: h\in H\}}\)</span>. Any two left cosets of <span class="arithmatex">\(H\)</span> are either equal or disjoint, and each has <span class="arithmatex">\(|H|\)</span> elements, so the left cosets partition <span class="arithmatex">\(G\)</span> into blocks of the same size; for a finite group this proves Lagrange's theorem, <span class="arithmatex">\(|H|\)</span> divides <span class="arithmatex">\(|G|\)</span>. Example: in <span class="arithmatex">\({(Z_8,+)}\)</span> with <span class="arithmatex">\(H=\{0,4\}\)</span>, the left cosets are <span class="arithmatex">\(\{0,4\}\)</span>, <span class="arithmatex">\(\{1,5\}\)</span>, <span class="arithmatex">\(\{2,6\}\)</span> and <span class="arithmatex">\(\{3,7\}\)</span>.</p>
+<p><strong>驗算</strong>　我用程式對 <span class="arithmatex">\(n=1\)</span> 到 30 的每個 <span class="arithmatex">\(Z_n\)</span>、每個子群 <span class="arithmatex">\(H\)</span> 都把左陪集列出來：它們兩兩不是一樣就是不相交，大小都是 <span class="arithmatex">\(|H|\)</span>，而且剛好蓋滿 <span class="arithmatex">\(Z_n\)</span>。</p>
+</div>
+<div id="ex-104-q7"></div>
+
 <div class="admonition example">
-<p class="admonition-title">104 Q7（10%）：證明有限的整環一定是體</p>
-<p>D 是有限整環，取任何 <span class="arithmatex">\(a\ne0\)</span>，要找到 a 的乘法反元素。</p>
+<p class="admonition-title">104 Q7（10%）</p>
+<div class="en-q" markdown="1">
+<p>7. [10%] Prove that an integral domain <span class="arithmatex">\({(T,+,\cdot)}\)</span> is a field if it is finite.</p>
+</div>
+<p><strong>這題在問什麼</strong>　整環（integral domain）是有乘法單位元素 1 的交換環，而且<strong>沒有零因子</strong>（<span class="arithmatex">\(ab=0\)</span> 就一定 <span class="arithmatex">\(a=0\)</span> 或 <span class="arithmatex">\(b=0\)</span>）；體（field）是每個不是 0 的元素都有乘法反元素（<a href="#u11-0">11.0</a> 的「環與體」）。要證明：整環 <span class="arithmatex">\(T\)</span> 如果只有有限個元素，它一定是體。原題把整環記作 <span class="arithmatex">\(T\)</span>，下面的詳解寫成 <span class="arithmatex">\(D\)</span>。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>任取 <span class="arithmatex">\(a\ne0\)</span>，要找 <span class="arithmatex">\(x\)</span> 讓 <span class="arithmatex">\(ax=1\)</span>。</li>
+<li>看函數 <span class="arithmatex">\(f(x)=ax\)</span>：用「沒有零因子」證明它一對一。</li>
+<li>有限集合到自己的一對一函數一定映成，所以 1 也會被對到。</li>
+</ol>
+<p><strong>詳解</strong>　D 是有限整環，取任何 <span class="arithmatex">\(a\ne0\)</span>，要找到 a 的乘法反元素。</p>
 <p>看函數 <span class="arithmatex">\(f(x)=ax\)</span>（<span class="arithmatex">\(x\in D\)</span>）：</p>
 <ul>
-<li><strong>一對一</strong>：<span class="arithmatex">\(ax=ay\)</span> ⇒ <span class="arithmatex">\(a(x-y)=0\)</span>。整環沒有零因子、<span class="arithmatex">\(a\ne0\)</span>，所以 <span class="arithmatex">\(x-y=0\)</span>，<span class="arithmatex">\(x=y\)</span>。</li>
+<li><strong>一對一</strong>：<span class="arithmatex">\(ax=ay\)</span> ⇒ <span class="arithmatex">\(a{(x-y)}=0\)</span>。整環沒有零因子、<span class="arithmatex">\(a\ne0\)</span>，所以 <span class="arithmatex">\({x-y}=0\)</span>，<span class="arithmatex">\(x=y\)</span>。</li>
 <li><strong>D 是有限集合</strong>，一對一的 <span class="arithmatex">\(f:D\to D\)</span> 一定是映成。所以存在 x 使得 <span class="arithmatex">\(ax=1\)</span>，x 就是 a 的反元素。</li>
 </ul>
 <p>每個不是 0 的元素都有反元素，D 是體。∎ 推論：<span class="arithmatex">\(\mathbb Z_p\)</span>（p 是質數）沒有零因子，又是有限的，所以是體。</p>
+<p>答案卷可以寫：Let <span class="arithmatex">\(T\)</span> be a finite integral domain and let <span class="arithmatex">\(a\in T\)</span> with <span class="arithmatex">\(a\ne0\)</span>. Define <span class="arithmatex">\(f:T\to T\)</span> by <span class="arithmatex">\(f(x)=ax\)</span>. If <span class="arithmatex">\(f(x)=f(y)\)</span>, then <span class="arithmatex">\(a{(x-y)}=0\)</span>; since <span class="arithmatex">\(T\)</span> has no zero divisors and <span class="arithmatex">\(a\ne0\)</span>, <span class="arithmatex">\({x-y}=0\)</span>, so <span class="arithmatex">\(x=y\)</span>. Thus <span class="arithmatex">\(f\)</span> is one-to-one. Since <span class="arithmatex">\(T\)</span> is finite, a one-to-one function from <span class="arithmatex">\(T\)</span> to <span class="arithmatex">\(T\)</span> is also onto, so there is <span class="arithmatex">\(x\in T\)</span> with <span class="arithmatex">\(ax=1\)</span>; as <span class="arithmatex">\(T\)</span> is commutative, also <span class="arithmatex">\(xa=1\)</span>. Hence every nonzero element of <span class="arithmatex">\(T\)</span> has a multiplicative inverse, and <span class="arithmatex">\(T\)</span> is a field. ∎</p>
+<p><strong>驗算</strong>　我用程式檢查 <span class="arithmatex">\(Z_n\)</span>（<span class="arithmatex">\(n=2\)</span> 到 60）：沒有零因子的剛好是 <span class="arithmatex">\(n\)</span> 是質數的那些，而它們每個不是 0 的元素都有反元素，跟定理一致。也檢查了兩個不是 <span class="arithmatex">\(Z_n\)</span> 的例子：<span class="arithmatex">\(Z_2\)</span> 係數的多項式 mod <span class="arithmatex">\(x^2+x+1\)</span>（4 個元素）、<span class="arithmatex">\(Z_3\)</span> 係數的多項式 mod <span class="arithmatex">\(x^2+1\)</span>（9 個元素），它們都沒有零因子，乘 <span class="arithmatex">\(a\)</span> 的函數都一對一，每個不是 0 的元素也都有反元素。</p>
 </div>
 <h3 id="u11-concept">11.2 觀念小考</h3>
 <p>選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。</p>
@@ -11955,8 +12114,8 @@ for i = 1 to 12
 <p>我用程式直接算 <span class="arithmatex">\(3^{2027}\bmod20\)</span>，也是 7。</p>
 </details>
 <h3 id="u11-exam">11.3 考古題變化題</h3>
-<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
-<p><strong>考古變化 1.</strong>（改自 102 Q8・換數字）(a) <span class="arithmatex">\((\mathbb Z_{12},+)\)</span> 的所有生成元 (b) <span class="arithmatex">\((\mathbb Z_7-\{0\},\times)\)</span> 的所有生成元 (c) 12 個元素的循環群有幾個生成元？</p>
+<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
+<p><strong>考古變化 1.</strong>（改自 <a href="#ex-102-q8">102 Q8</a>・換數字）(a) <span class="arithmatex">\((\mathbb Z_{12},+)\)</span> 的所有生成元 (b) <span class="arithmatex">\((\mathbb Z_7-\{0\},\times)\)</span> 的所有生成元 (c) 12 個元素的循環群有幾個生成元？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11974,7 +12133,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式把每個元素的次方都算過，答案一樣。</p>
 </details>
-<p><strong>考古變化 2.</strong>（改自 107 Q4、Q5・換數字）(a) <span class="arithmatex">\((\mathbb Z_{12},+)\)</span> 中 8 的 order (b) <span class="arithmatex">\(|\mathbb Z_{100}^*|\)</span> (c) 37 在 <span class="arithmatex">\(\mathbb Z_{100}^*\)</span> 裡的反元素</p>
+<p><strong>考古變化 2.</strong>（改自 <a href="#ex-107-q4">107 Q4、Q5</a>・換數字）(a) <span class="arithmatex">\((\mathbb Z_{12},+)\)</span> 中 8 的 order (b) <span class="arithmatex">\(|\mathbb Z_{100}^*|\)</span> (c) 37 在 <span class="arithmatex">\(\mathbb Z_{100}^*\)</span> 裡的反元素</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11992,7 +12151,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式算過，答案一樣。</p>
 </details>
-<p><strong>考古變化 3.</strong>（改自 103 Q7・換數字）算 (a) <span class="arithmatex">\(7^{2023}\bmod13\)</span> (b) <span class="arithmatex">\(11^{100}\bmod35\)</span></p>
+<p><strong>考古變化 3.</strong>（改自 <a href="#ex-103-q7">103 Q7</a>・換數字）算 (a) <span class="arithmatex">\(7^{2023}\bmod13\)</span> (b) <span class="arithmatex">\(11^{100}\bmod35\)</span></p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -12011,7 +12170,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式直接算過這兩個次方的餘數，答案一樣。</p>
 </details>
-<p><strong>考古變化 4.</strong>（改自 103 Q8・換數字）<span class="arithmatex">\(p=3\)</span>、<span class="arithmatex">\(q=5\)</span>。寫出 <span class="arithmatex">\(\mathbb Z_3^*\times\mathbb Z_5^*\)</span> 和 <span class="arithmatex">\(\mathbb Z_{15}^*\)</span> 之間的同構對應，並驗證一組乘法。</p>
+<p><strong>考古變化 4.</strong>（改自 <a href="#ex-103-q8">103 Q8</a>・換數字）<span class="arithmatex">\(p=3\)</span>、<span class="arithmatex">\(q=5\)</span>。寫出 <span class="arithmatex">\(\mathbb Z_3^*\times\mathbb Z_5^*\)</span> 和 <span class="arithmatex">\(\mathbb Z_{15}^*\)</span> 之間的同構對應，並驗證一組乘法。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -12068,7 +12227,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式把 8 × 8 種乘法全部對照過，兩邊都一樣。</p>
 </details>
-<p><strong>考古變化 5.</strong>（改自 107 Q6・換運算）在 <span class="arithmatex">\(\mathbb Z\times\mathbb Z\)</span> 上定義 <span class="arithmatex">\((a,b)\oplus(c,d)=(a+c-1,\ b+d+3)\)</span>。求 (a) <span class="arithmatex">\(3(2,1)\)</span>（三個 <span class="arithmatex">\((2,1)\)</span> 相加）(b) 單位元素 (c) <span class="arithmatex">\((a,b)\)</span> 的反元素</p>
+<p><strong>考古變化 5.</strong>（改自 <a href="#ex-107-q6">107 Q6</a>・換運算）在 <span class="arithmatex">\(\mathbb Z\times\mathbb Z\)</span> 上定義 <span class="arithmatex">\((a,b)\oplus(c,d)=(a+c-1,\ b+d+3)\)</span>。求 (a) <span class="arithmatex">\(3(2,1)\)</span>（三個 <span class="arithmatex">\((2,1)\)</span> 相加）(b) 單位元素 (c) <span class="arithmatex">\((a,b)\)</span> 的反元素</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -12080,7 +12239,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式在小範圍內檢查過單位元素和反元素，答案一樣。</p>
 </details>
-<p><strong>考古變化 6.</strong>（改自 102 Q9・換數字）把 26 個字母當成 <span class="arithmatex">\(\mathbb Z_{26}\)</span>，加密函數 <span class="arithmatex">\(E(m)=7m\bmod26\)</span>。(a) 找出解密函數 (b) 為什麼不能用 <span class="arithmatex">\(E(m)=13m\bmod26\)</span>？</p>
+<p><strong>考古變化 6.</strong>（改自 <a href="#ex-102-q9">102 Q9</a>・換數字）把 26 個字母當成 <span class="arithmatex">\(\mathbb Z_{26}\)</span>，加密函數 <span class="arithmatex">\(E(m)=7m\bmod26\)</span>。(a) 找出解密函數 (b) 為什麼不能用 <span class="arithmatex">\(E(m)=13m\bmod26\)</span>？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -12090,7 +12249,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式把 26 個字母加密再解密過，都回到原本的字母。</p>
 </details>
-<p><strong>考古變化 7.</strong>（改自 104 Q1(c)・換群）<span class="arithmatex">\(G=(\mathbb Z_{12},+)\)</span>、<span class="arithmatex">\(H=\{0,4,8\}\)</span>。寫出 <span class="arithmatex">\(H\)</span> 的所有左陪集，並用它們說明 Lagrange 定理。</p>
+<p><strong>考古變化 7.</strong>（改自 <a href="#ex-104-q1c">104 Q1(c)</a>・換群）<span class="arithmatex">\(G=(\mathbb Z_{12},+)\)</span>、<span class="arithmatex">\(H=\{0,4,8\}\)</span>。寫出 <span class="arithmatex">\(H\)</span> 的所有左陪集，並用它們說明 Lagrange 定理。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -12108,7 +12267,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式把 12 個元素各自加上 <span class="arithmatex">\(H\)</span>，答案一樣。</p>
 </details>
-<p><strong>考古變化 8.</strong>（改自 104 Q7・反過來問）原題證明「有限的整環一定是體」。(a) 拿掉「有限」，整環還一定是體嗎？(b) <span class="arithmatex">\(\mathbb Z_6\)</span> 是整環嗎？</p>
+<p><strong>考古變化 8.</strong>（改自 <a href="#ex-104-q7">104 Q7</a>・反過來問）原題證明「有限的整環一定是體」。(a) 拿掉「有限」，整環還一定是體嗎？(b) <span class="arithmatex">\(\mathbb Z_6\)</span> 是整環嗎？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
