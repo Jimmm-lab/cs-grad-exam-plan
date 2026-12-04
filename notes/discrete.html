@@ -4660,7 +4660,7 @@ for i = 1 to 12
 <p><strong>另一種寫法（直接數，不用解特徵方程）</strong>：如果停了 <span class="arithmatex">\(k\)</span> 台汽車，就有 <span class="arithmatex">\(n-3k\)</span> 台機車，一共 <span class="arithmatex">\(n-2k\)</span> 台車；從這 <span class="arithmatex">\(n-2k\)</span> 個位置挑 <span class="arithmatex">\(k\)</span> 個停汽車，有 <span class="arithmatex">\(\binom{n-2k}{k}\)</span> 種。所以 <span class="arithmatex">\(a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}\)</span>，(b) 每台汽車再乘 4 種顏色，<span class="arithmatex">\(b_n=\sum_{k=0}^{\lfloor n/3\rfloor}4^k\binom{n-2k}{k}\)</span>。特徵根不好算時，這也是一個完整的答案。</p>
 <p>答案卷可以寫：We assume that the <span class="arithmatex">\(n\)</span> spaces must be filled.</p>
 <p>(a) Let <span class="arithmatex">\(a_n\)</span> be the number of ways. Consider the last vehicle in the row. If it is a motorcycle, the first <span class="arithmatex">\(n-1\)</span> spaces can be filled in <span class="arithmatex">\(a_{n-1}\)</span> ways; if it is a car, the first <span class="arithmatex">\(n-3\)</span> spaces can be filled in <span class="arithmatex">\(a_{n-3}\)</span> ways. Hence <span class="arithmatex">\(a_n={a_{n-1}+a_{n-3}}\)</span> for <span class="arithmatex">\(n\ge3\)</span>, with <span class="arithmatex">\(a_0=a_1=a_2=1\)</span>. The characteristic equation is <span class="arithmatex">\({r^3-r^2-1}=0\)</span>; if its roots are <span class="arithmatex">\(r_1,r_2,r_3\)</span>, then <span class="arithmatex">\(a_n={c_1r_1^n+c_2r_2^n+c_3r_3^n}\)</span>, where <span class="arithmatex">\(c_1,c_2,c_3\)</span> are determined by <span class="arithmatex">\(a_0=a_1=a_2=1\)</span>. Equivalently, <span class="arithmatex">\(a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}\)</span>, where <span class="arithmatex">\(k\)</span> is the number of cars.</p>
-<p>(b) Now a car in the last three spaces can have any of 4 colors, so <span class="arithmatex">\(b_n={b_{n-1}+4b_{n-3}}\)</span> for <span class="arithmatex">\(n\ge3\)</span>, with <span class="arithmatex">\(b_0=b_1=b_2=1\)</span>. The characteristic equation <span class="arithmatex">\({r^3-r^2-4}={(r-2)}{(r^2+r+2)}=0\)</span> has roots <span class="arithmatex">\(2\)</span> and <span class="arithmatex">\(\frac{-1\pm\sqrt7i}2=\sqrt2(\cos\theta\pm i\sin\theta)\)</span>, where <span class="arithmatex">\(\cos\theta=-\frac{\sqrt2}4\)</span>. So <span class="arithmatex">\(b_n={c\cdot2^n}+(\sqrt2)^n{(A\cos n\theta+B\sin n\theta)}\)</span>, and <span class="arithmatex">\(b_0=b_1=b_2=1\)</span> give <span class="arithmatex">\(c=A=\frac12\)</span>, <span class="arithmatex">\(B=\frac{\sqrt7}{14}\)</span>. Therefore <span class="arithmatex">\(b_n=2^{n-1}+(\sqrt2)^n\left(\frac12\cos n\theta+\frac{\sqrt7}{14}\sin n\theta\right)\)</span>.</p>
+<p>(b) Now a car in the last three spaces can have any of 4 colors, so <span class="arithmatex">\(b_n={b_{n-1}+4b_{n-3}}\)</span> for <span class="arithmatex">\(n\ge3\)</span>, with <span class="arithmatex">\(b_0=b_1=b_2=1\)</span>. The characteristic equation <span class="arithmatex">\({r^3-r^2-4}={(r-2)}{(r^2+r+2)}=0\)</span> has roots <span class="arithmatex">\(2\)</span> and <span class="arithmatex">\(\frac{-1\pm\sqrt7i}2=\sqrt2{(\cos\theta\pm i\sin\theta)}\)</span>, where <span class="arithmatex">\(\cos\theta=-\frac{\sqrt2}4\)</span>. So <span class="arithmatex">\(b_n={c\cdot2^n}+(\sqrt2)^n{(A\cos n\theta+B\sin n\theta)}\)</span>, and <span class="arithmatex">\(b_0=b_1=b_2=1\)</span> give <span class="arithmatex">\(c=A=\frac12\)</span>, <span class="arithmatex">\(B=\frac{\sqrt7}{14}\)</span>. Therefore <span class="arithmatex">\(b_n=2^{n-1}+(\sqrt2)^n\left(\frac12\cos n\theta+\frac{\sqrt7}{14}\sin n\theta\right)\)</span>.</p>
 <p><strong>驗算</strong>　(a) 遞迴給 <span class="arithmatex">\(a_3=2\)</span>（3 台機車，或 1 台汽車）、<span class="arithmatex">\(a_4=3\)</span>（4 台機車；或 1 台汽車停在左邊、右邊），直接數也一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。(b) 遞迴給 <span class="arithmatex">\(b_3=5\)</span>（3 台機車，或 1 台汽車有 4 色）；公式 <span class="arithmatex">\(n=3\)</span>：<span class="arithmatex">\(\cos3\theta=\frac{5\sqrt2}8\)</span>、<span class="arithmatex">\(\sin3\theta=-\frac{\sqrt{14}}8\)</span>，<span class="arithmatex">\({4+2\sqrt2\left(\frac{5\sqrt2}{16}-\frac{\sqrt2}{16}\right)}={4+1}=5\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。我也用程式把 <span class="arithmatex">\(n\le20\)</span> 的停法全部列出來數過，並用公式和求和式算到 <span class="arithmatex">\(n=30\)</span>，都跟遞迴一樣。</p>
 </div>
 <div id="ex-114-q6"></div>
@@ -6827,34 +6827,99 @@ for i = 1 to 12
 <h3 id="u6-1">6.1 基本鴿籠</h3>
 <p><span class="arithmatex">\(n+1\)</span> 隻鴿子放進 <span class="arithmatex">\(n\)</span> 個籠子，至少一個籠子有 2 隻。推廣：<span class="arithmatex">\(kn+1\)</span> 隻 → 至少一個籠子有 <span class="arithmatex">\(k+1\)</span> 隻。</p>
 <p><strong>推廣版為什麼對</strong>：如果每個籠子最多 <span class="arithmatex">\(k\)</span> 隻，<span class="arithmatex">\(n\)</span> 個籠子最多 <span class="arithmatex">\(kn\)</span> 隻，裝不下 <span class="arithmatex">\(kn+1\)</span> 隻。一般寫法：<span class="arithmatex">\(m\)</span> 隻鴿子、<span class="arithmatex">\(n\)</span> 個籠子，一定有一個籠子至少 <span class="arithmatex">\(\lceil m/n\rceil\)</span> 隻。理由一樣：如果每個籠子都少於 <span class="arithmatex">\(\frac mn\)</span> 隻，加起來就少於 <span class="arithmatex">\(n\times\frac mn=m\)</span> 隻，不夠放；所以至少有一個籠子 <span class="arithmatex">\(\ge\frac mn\)</span> 隻，而隻數是整數，就是 <span class="arithmatex">\(\ge\lceil m/n\rceil\)</span>。</p>
+<div id="ex-111-q1"></div>
+
 <div class="admonition example">
-<p class="admonition-title">111 Q1（10%）：7 個正整數、最大不超過 21，證明所有非空子集的和不可能全部相異</p>
+<p class="admonition-title">111 Q1（10%）</p>
+<div class="en-q" markdown="1">
+<p>1. [10%] Let <span class="arithmatex">\(S\)</span> be a set of seven positive integers the maximum of which is at most 21. Prove that the sums of the elements in all the nonempty subsets of <span class="arithmatex">\(S\)</span> cannot all be distinct.</p>
+</div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(S\)</span> 是 7 個<strong>不同</strong>的正整數（set 裡沒有重複），最大的不超過 21（the maximum of which is at most 21）。<span class="arithmatex">\(S\)</span> 的每個非空子集合（nonempty subset）都可以算一個「元素和」。要證明：這些和<strong>不可能全部不一樣</strong>（cannot all be distinct），也就是一定有兩個不同的子集合，和相同。例：<span class="arithmatex">\(S=\{1,2,3,4,5,6,7\}\)</span> 時，<span class="arithmatex">\(\{1,2\}\)</span> 和 <span class="arithmatex">\(\{3\}\)</span> 的和都是 3。題目要的是對每一種 <span class="arithmatex">\(S\)</span> 都成立的證明。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>鴿子：非空子集合，數一數有幾個。</li>
+<li>籠子：子集合的和可能是哪些值，算出最小和最大。</li>
+<li>鴿子比籠子多，就有兩個子集合的和相同。</li>
+</ol>
+<p><strong>詳解</strong></p>
 <ul>
-<li><strong>鴿子</strong>：非空子集，共 <span class="arithmatex">\(2^7-1=127\)</span> 個。</li>
-<li><strong>籠子</strong>：可能的和。最小是 1（都是正整數，子集合又不是空的），最大不超過 <span class="arithmatex">\(21+20+\cdots+15=\frac{(21+15)\times7}{2}=126\)</span>（7 個相異且 <span class="arithmatex">\(\le21\)</span> 的數，和最大就是取最大的 7 個；連續整數的和 ＝（頭＋尾）× 個數 ÷ 2，見 <a href="#u3-1">3.1</a>）。所以和只有 1 到 126 共 126 種可能。</li>
+<li><strong>鴿子</strong>：非空子集，共 <span class="arithmatex">\({2^7-1}=127\)</span> 個。</li>
+<li><strong>籠子</strong>：可能的和。最小是 1（都是正整數，子集合又不是空的），最大不超過 <span class="arithmatex">\({21+20+\cdots+15}=\frac{ {(21+15)}\times7}{2}=126\)</span>（7 個相異且 <span class="arithmatex">\(\le21\)</span> 的數，和最大就是取最大的 7 個；連續整數的和 ＝（頭＋尾）× 個數 ÷ 2，見 <a href="#u3-1">3.1</a>）。所以和只有 1 到 126 共 126 種可能。</li>
 </ul>
 <p>127 個子集、126 種和 → 一定有兩個子集的和相同。∎</p>
+<p>答案卷可以寫：<span class="arithmatex">\(S\)</span> has <span class="arithmatex">\({2^7-1}=127\)</span> nonempty subsets. Every subset sum is a positive integer. Since the seven elements of <span class="arithmatex">\(S\)</span> are distinct positive integers that are at most 21, every subset sum is at most <span class="arithmatex">\({21+20+\cdots+15}=126\)</span>. So the 127 nonempty subsets have at most 126 possible sums, and by the pigeonhole principle two different nonempty subsets have the same sum. Hence the sums cannot all be distinct. ∎</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(S=\{15,16,\dots,21\}\)</span> 時全部加起來剛好 126，最大的和真的可以到 126。我也用程式把 1 到 21 裡選 7 個數的 <span class="arithmatex">\(\binom{21}7=116280\)</span> 種 <span class="arithmatex">\(S\)</span> 全部試過，每一種都有兩個子集合的和相同。</p>
 </div>
 <h3 id="u6-2">6.2 Erdős–Szekeres 定理</h3>
 <p><strong>任何 <span class="arithmatex">\(n^2+1\)</span> 個相異實數組成的序列，都含有長度 <span class="arithmatex">\(n+1\)</span> 的遞增或遞減子序列。</strong> 而且 <span class="arithmatex">\(n^2\)</span> 個是「剛好做不到」的界線。</p>
+<div id="ex-114-q4"></div>
+
 <div class="admonition example">
-<p class="admonition-title">114 Q4（10%）：找 10 個相異實數，沒有長度 3 的遞增或遞減子序列</p>
-<p><strong>陷阱題</strong>：<span class="arithmatex">\(n=2\)</span> 時，任何 <span class="arithmatex">\(2^2+1=5\)</span> 個相異數就一定有長度 3 的單調子序列。10 個更不可能，<strong>答案是不存在</strong>，要寫出證明。</p>
-<p><strong>證明</strong>：對每個位置 <span class="arithmatex">\(i\)</span> 記 <span class="arithmatex">\((x_i,y_i)\)</span>＝以它結尾的最長遞增、最長遞減子序列長度。若都 <span class="arithmatex">\(\le2\)</span>，只有 <span class="arithmatex">\(2\times2=4\)</span> 種組合，5 個以上的位置必有 <span class="arithmatex">\(i\lt j\)</span> 的組合相同。但若 <span class="arithmatex">\(a_i\lt a_j\)</span>，則 <span class="arithmatex">\(x_j\ge x_i+1\)</span>；若 <span class="arithmatex">\(a_i\gt a_j\)</span>，則 <span class="arithmatex">\(y_j\ge y_i+1\)</span>，矛盾。∎</p>
+<p class="admonition-title">114 Q4（10%）</p>
+<div class="en-q" markdown="1">
+<p>4. [10%] Find a sequence of ten distinct real numbers with no decreasing or increasing subsequence of length 3.</p>
 </div>
+<p><strong>這題在問什麼</strong>　要找 10 個不同的實數排成一列，裡面<strong>挑不出</strong>長度 3 的遞增子序列，也挑不出長度 3 的遞減子序列。子序列（subsequence）是照原來的順序挑幾個數，不一定相鄰。例：3, 1, 4, 2 這 4 個數就做得到，最長的遞增、遞減都只有 2。</p>
+<p><strong>陷阱題</strong>：題目叫你「找」，但其實找不到。<span class="arithmatex">\(n=2\)</span> 時，任何 <span class="arithmatex">\({2^2+1}=5\)</span> 個相異數就一定有長度 3 的單調子序列，10 個更不可能。<strong>答案是不存在</strong>，要寫出證明。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>想到 Erdős–Szekeres（<a href="#u6-2">6.2</a>）：<span class="arithmatex">\(n^2+1\)</span> 個相異數一定有長度 <span class="arithmatex">\(n+1\)</span> 的遞增或遞減子序列。長度 3 是 <span class="arithmatex">\(n=2\)</span>，5 個數就夠。</li>
+<li>回答「不存在」，再用 <a href="#u6-0">6.0</a> 的標籤證明：每個位置貼（以它結尾的最長遞增長度, 最長遞減長度），用鴿籠推出矛盾。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>證明</strong>：對每個位置 <span class="arithmatex">\(i\)</span> 記 <span class="arithmatex">\({(x_i,y_i)}\)</span>＝以它結尾的最長遞增、最長遞減子序列長度。若都 <span class="arithmatex">\(\le2\)</span>，只有 <span class="arithmatex">\({2\times2}=4\)</span> 種組合，5 個以上的位置必有 <span class="arithmatex">\(i\lt j\)</span> 的組合相同。但若 <span class="arithmatex">\(a_i\lt a_j\)</span>，則 <span class="arithmatex">\(x_j\ge {x_i+1}\)</span>；若 <span class="arithmatex">\(a_i\gt a_j\)</span>，則 <span class="arithmatex">\(y_j\ge {y_i+1}\)</span>，矛盾。∎</p>
+<p><strong>為什麼 <span class="arithmatex">\(a_i\lt a_j\)</span> 推得到 <span class="arithmatex">\(x_j\ge {x_i+1}\)</span></strong>：以 <span class="arithmatex">\(a_i\)</span> 結尾的最長遞增子序列有 <span class="arithmatex">\(x_i\)</span> 個數，後面接上 <span class="arithmatex">\(a_j\)</span>（位置在後面、又比 <span class="arithmatex">\(a_i\)</span> 大）還是遞增，長度變成 <span class="arithmatex">\(x_i+1\)</span>。所以以 <span class="arithmatex">\(a_j\)</span> 結尾的最長遞增至少是 <span class="arithmatex">\(x_i+1\)</span>。<span class="arithmatex">\(a_i\gt a_j\)</span> 時看遞減，道理一樣。</p>
+<p>答案卷可以寫：No such sequence exists. Let <span class="arithmatex">\(a_1,a_2,\dots,a_{10}\)</span> be any ten distinct real numbers. For each <span class="arithmatex">\(i\)</span>, let <span class="arithmatex">\(x_i\)</span> and <span class="arithmatex">\(y_i\)</span> be the lengths of the longest increasing and the longest decreasing subsequences ending at <span class="arithmatex">\(a_i\)</span>. Suppose there is no monotone subsequence of length 3. Then <span class="arithmatex">\(x_i,y_i\in\{1,2\}\)</span>, so the pair <span class="arithmatex">\({(x_i,y_i)}\)</span> takes at most 4 values. There are 10 indices, so by the pigeonhole principle there are <span class="arithmatex">\(i\lt j\)</span> with <span class="arithmatex">\({(x_i,y_i)}={(x_j,y_j)}\)</span>. If <span class="arithmatex">\(a_i\lt a_j\)</span>, appending <span class="arithmatex">\(a_j\)</span> to a longest increasing subsequence ending at <span class="arithmatex">\(a_i\)</span> shows <span class="arithmatex">\(x_j\ge {x_i+1}\)</span>; if <span class="arithmatex">\(a_i\gt a_j\)</span>, in the same way <span class="arithmatex">\(y_j\ge {y_i+1}\)</span>. Either way <span class="arithmatex">\({(x_i,y_i)}\ne{(x_j,y_j)}\)</span>, a contradiction. So every sequence of ten distinct real numbers has an increasing or a decreasing subsequence of length 3. (By the Erdős–Szekeres theorem, any 5 distinct numbers already have one.) ∎</p>
+<p><strong>驗算</strong>　5 個相異數的排法只有 <span class="arithmatex">\(5!=120\)</span> 種，我用程式全部檢查過，每一種都有長度 3 的遞增或遞減子序列；4 個數的 3, 1, 4, 2 則沒有，所以 5 剛好是界線。</p>
+</div>
+<div id="ex-112-q3"></div>
+
 <div class="admonition example">
-<p class="admonition-title">112 Q3（10%）：25 個大小都不同的倉庫，至少能找到幾個形成「前一個比後一個大」的連續收集點</p>
-<p>題意是保證存在的單調子序列長度。<span class="arithmatex">\(25\ge4^2+1=17\)</span>，所以一定有長度 5 的遞增或遞減子序列；但 <span class="arithmatex">\(25\lt 5^2+1=26\)</span>，不保證長度 6。</p>
+<p class="admonition-title">112 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. [10%] There are 25 warehouses in a company for storing the products and the space of each warehouse is different. Assume that no two warehouses have the same size. How many warehouses at least can be used to consist of a sequence of consecutive logistics collection points, where a previous collection point need to have a larger space than the next one?</p>
+</div>
+<p><strong>這題在問什麼</strong>　公司有 25 個倉庫，大小都不一樣（no two warehouses have the same size）。要挑一些倉庫，當一條路線上依序經過的物流收集點（logistics collection points），條件是<strong>前一個收集點的空間比下一個大</strong>。問：不管倉庫怎麼排，<strong>至少一定挑得出幾個</strong>（how many ... at least）。</p>
+<ul>
+<li>換成數學：25 個相異的數排成一列，一定挑得出多長的遞減子序列（照順序挑、不必相鄰）。</li>
+<li>題目的英文不太通順。如果路線只能照固定方向走，倉庫剛好由小排到大時，一個「前大後小」的配對都沒有，答案會是 1，題目就沒有意義。所以要解釋成<strong>路線可以反著走</strong>：遞增的倒過來走就是遞減。這樣問的就是「一定存在的單調（遞增或遞減）子序列有多長」。寫答案時要先寫出這個詮釋。</li>
+</ul>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>套 Erdős–Szekeres（<a href="#u6-2">6.2</a>）：<span class="arithmatex">\(n^2+1\)</span> 個相異數一定有長度 <span class="arithmatex">\(n+1\)</span> 的單調子序列。</li>
+<li>找最大的 <span class="arithmatex">\(n\)</span> 使 <span class="arithmatex">\({n^2+1}\le25\)</span>：<span class="arithmatex">\(n=4\)</span>，保證長度 5。</li>
+<li>再說明不保證 6：舉一個 25 個數、最長單調子序列只有 5 的排法。</li>
+</ol>
+<p><strong>詳解</strong>　題意是保證存在的單調子序列長度。<span class="arithmatex">\(25\ge{4^2+1}=17\)</span>，所以一定有長度 5 的遞增或遞減子序列；但 <span class="arithmatex">\(25\lt {5^2+1}=26\)</span>，不保證長度 6。</p>
 <p>路線可以反著走（遞增反過來就是遞減），所以<strong>答案是 5</strong>。寫答案時要說明這個詮釋。</p>
+<p><strong>不保證 6 的排法</strong>：把 1 到 25 分成 5 組，組內遞增、組和組之間遞減：<span class="arithmatex">\(21,\dots,25\)</span>，<span class="arithmatex">\(16,\dots,20\)</span>，<span class="arithmatex">\(11,\dots,15\)</span>，<span class="arithmatex">\(6,\dots,10\)</span>，<span class="arithmatex">\(1,\dots,5\)</span>。遞增的只能在同一組裡挑（後面的組都比較小），最長 5；遞減的每組最多挑一個，最長也是 5。</p>
+<p>答案卷可以寫：Answer: 5. List the warehouses in their fixed order as 25 distinct numbers (their sizes). A route may be walked in either direction, so the collection points can be taken from an increasing or a decreasing subsequence. By the Erdős–Szekeres theorem, any <span class="arithmatex">\(n^2+1\)</span> distinct numbers contain a monotone subsequence of length <span class="arithmatex">\(n+1\)</span>. Since <span class="arithmatex">\(25\ge{4^2+1}\)</span>, there is always a monotone subsequence of length 5; walking it in the right direction gives 5 collection points, each larger than the next. Six cannot be guaranteed: the order <span class="arithmatex">\(21,\dots,25\)</span>, <span class="arithmatex">\(16,\dots,20\)</span>, <span class="arithmatex">\(11,\dots,15\)</span>, <span class="arithmatex">\(6,\dots,10\)</span>, <span class="arithmatex">\(1,\dots,5\)</span> (five increasing blocks, each block smaller than the one before) has no monotone subsequence of length 6.</p>
+<p><strong>驗算</strong>　我用程式算過上面那個排法，最長遞增、最長遞減都剛好是 5；也把 25 個數隨機排了十萬次，每一次都有長度至少 5 的單調子序列。</p>
 </div>
 <h3 id="u6-3">6.3 Ramsey：R(3,3)=6</h3>
+<div id="ex-115-b3"></div>
+
 <div class="admonition example">
-<p class="admonition-title">115 B3（10 分）：6 個人中，一定有 3 人互相認識或 3 人互不認識</p>
-<p>任取一人 A，其他 5 人跟 A 的關係只有「認識」和「不認識」兩種（2 個籠子）。5 個人放進 2 個籠子，由推廣的鴿籠，至少 <span class="arithmatex">\(\lceil5/2\rceil=3\)</span> 人跟 A 同一種關係。假設是認識，叫他們 B、C、D（如果是不認識，把下面的「認識」和「不認識」全部對調，論證一模一樣，所以只寫一種）。</p>
+<p class="admonition-title">115 B3（10 分）</p>
+<div class="en-q" markdown="1">
+<p><strong>Computation Questions</strong></p>
+<p>Write down the answer and the inference/deduction process, e.g. (B1) Answer. Inference/deduction process, for each question attempted. 10 points per question for a subtotal of 30 points.</p>
+<p>(B3) (Proof question) In PleasantVille, every pair of people <em>either</em> know each other <em>or</em> are strangers. Adam, Bill, Chad, Dan, Elon, and Fred live in PleasantVille. In this group of 6 people, prove that there is a subgroup of 3 people such that <em>either</em> they totally know each other <em>or</em> they are totally strangers.</p>
+</div>
+<p><strong>這題在問什麼</strong>　前兩行是 115 年 B 部分的說明：<strong>計算題</strong>，答案卷上每題要寫答案和推導過程（inference/deduction process），每題 10 分，共 30 分。B3 是證明題（proof question）。</p>
+<p>題目：PleasantVille 鎮上任兩個人不是互相認識（know each other），就是陌生人（strangers）。Adam、Bill、Chad、Dan、Elon、Fred 六個人住在這裡。要證明：這 6 個人裡一定挑得出 3 個人，<strong>兩兩都認識</strong>（totally know each other），或<strong>兩兩都是陌生人</strong>（totally strangers）。這就是 Ramsey 數 <span class="arithmatex">\(R{(3,3)}\le6\)</span>。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>任取一個人 A，看他跟其他 5 個人的關係：只有「認識」「不認識」兩種（2 個籠子）。</li>
+<li>推廣的鴿籠（<a href="#u6-1">6.1</a>）：5 個人放進 2 個籠子，至少 3 個人在同一個籠子。</li>
+<li>看這 3 個人彼此之間的關係，不管怎樣都會出現要的三人組。</li>
+</ol>
+<p><strong>詳解</strong>　任取一人 A，其他 5 人跟 A 的關係只有「認識」和「不認識」兩種（2 個籠子）。5 個人放進 2 個籠子，由推廣的鴿籠，至少 <span class="arithmatex">\(\lceil5/2\rceil=3\)</span> 人跟 A 同一種關係。假設是認識，叫他們 B、C、D（如果是不認識，把下面的「認識」和「不認識」全部對調，論證一模一樣，所以只寫一種）。</p>
 <ul>
 <li>如果 B、C、D 中有任兩人認識，這兩人加上 A 就是互相認識的三人組。</li>
 <li>如果 B、C、D 兩兩都不認識，他們就是互不認識的三人組。∎</li>
 </ul>
+<p>答案卷可以寫：(B3) Take any one of the six people, say Adam. Each of the other five people either knows Adam or is a stranger to him. Five people fall into these two groups, so by the pigeonhole principle at least <span class="arithmatex">\(\lceil5/2\rceil=3\)</span> of them are in the same group. Suppose three of them, <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(y\)</span>, <span class="arithmatex">\(z\)</span>, all know Adam (if all three are strangers to Adam, the same argument works with "know each other" and "strangers" swapped). If two of <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(y\)</span>, <span class="arithmatex">\(z\)</span> know each other, these two and Adam are 3 people who totally know each other. Otherwise <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(y\)</span>, <span class="arithmatex">\(z\)</span> are pairwise strangers, so they are 3 people who are totally strangers. In both cases the required subgroup of 3 people exists. ∎</p>
+<p><strong>驗算</strong>　6 個人兩兩之間有 <span class="arithmatex">\(\binom62=15\)</span> 對，每對是認識或不認識，共 <span class="arithmatex">\(2^{15}=32768\)</span> 種情況。我用程式全部檢查過，每一種都有這樣的三人組；5 個人圍成一圈（相鄰的認識、不相鄰的不認識）則沒有，所以 6 是最少的人數。</p>
 </div>
 <p>用圖看這個證明（實線是認識、虛線是不認識）：</p>
 <figure class="fig">
@@ -6956,31 +7021,31 @@ for i = 1 to 12
 <td>有一段連續的數，和是 k 的倍數</td>
 <td>前綴和 <span class="arithmatex">\(S_0=0,S_1,\dots,S_k\)</span>（k＋1 個）</td>
 <td>除以 k 的餘數（k 種）</td>
-<td>100 Q2、106 Q1</td>
+<td><a href="#ex-100-q2">100 Q2、106 Q1</a></td>
 </tr>
 <tr>
 <td>選夠多個數，一定有一個整除另一個</td>
 <td>選出來的數</td>
 <td><strong>奇數部分</strong>（<span class="arithmatex">\(2^k\cdot m\)</span> 的 m）</td>
-<td>100 Q7(c)、110 Q3</td>
+<td><a href="#ex-100-q7c">100 Q7(c)、110 Q3</a></td>
 </tr>
 <tr>
 <td>選夠多個數，一定有兩個加起來是 n＋1</td>
 <td>選出來的數</td>
 <td>配對 {1, n}、{2, n−1}……</td>
-<td>101 Q7</td>
+<td><a href="#ex-101-q7">101 Q7</a></td>
 </tr>
 <tr>
 <td>存在只由 0、1 組成的 n 的倍數</td>
 <td>1、11、111…（n＋1 個）</td>
 <td>除以 n 的餘數（n 種）</td>
-<td>105 Q1</td>
+<td><a href="#ex-105-q1">105 Q1</a></td>
 </tr>
 <tr>
 <td>正方形裡的點，有兩點很近</td>
 <td>點</td>
 <td>切成小正方形</td>
-<td>106 Q5</td>
+<td><a href="#ex-106-q5">106 Q5</a></td>
 </tr>
 <tr>
 <td>一群人裡有兩人朋友數一樣</td>
@@ -6991,17 +7056,62 @@ for i = 1 to 12
 </tbody>
 </table>
 <p><strong>一個規律</strong>：要證明「兩個數的差（或和）有某種性質」，籠子通常是<strong>餘數</strong>；把兩個同籠的相減，就得到要的東西。</p>
+<div id="ex-100-q2"></div>
+
 <div class="admonition example">
-<p class="admonition-title">100 Q2、106 Q1（各 10%）：整數數列 <span class="arithmatex">\(x_1,\dots,x_n\)</span>。證明對任何 <span class="arithmatex">\(1\le k\le n\)</span>，都有一段連續的子數列，和是 k 的倍數</p>
-<p>令 <span class="arithmatex">\(S_0=0\)</span>、<span class="arithmatex">\(S_j=x_1+x_2+\cdots+x_j\)</span>。<span class="arithmatex">\(S_0,S_1,\dots,S_k\)</span> 共 <span class="arithmatex">\(k+1\)</span> 個（<span class="arithmatex">\(k\le n\)</span>，所以 <span class="arithmatex">\(S_k\)</span> 存在），除以 k 的餘數只有 k 種。由鴿籠，有 <span class="arithmatex">\(i\lt j\)</span> 使 <span class="arithmatex">\(S_i\equiv S_j\pmod k\)</span>，相減：</p>
+<p class="admonition-title">100 Q2（10%）、106 Q1（10%）</p>
+<p>兩年考的是同一題。下面是 100 Q2 的原文；106 Q1 只把 for some <span class="arithmatex">\(1\le i\le j\le n\)</span> 寫成 for some <span class="arithmatex">\(i,j\)</span>, <span class="arithmatex">\(1\le i\le j\le n\)</span>，配分寫成 (10)。</p>
+<div class="en-q" markdown="1">
+<p>2. (10%) Let <span class="arithmatex">\(x_1,x_2,\dots,x_n\)</span> be a sequence of <span class="arithmatex">\(n\)</span> integers. A consecutive subsequence of <span class="arithmatex">\(x_1,x_2,\dots,x_n\)</span> is a subsequence <span class="arithmatex">\(x_i,x_{i+1},\dots,x_j\)</span> for some <span class="arithmatex">\(1\le i\le j\le n\)</span>. Show that for any <span class="arithmatex">\(k\)</span>, <span class="arithmatex">\(1\le k\le n\)</span>, there is a consecutive subsequence whose sum is divisible by <span class="arithmatex">\(k\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　給 <span class="arithmatex">\(n\)</span> 個整數排成一列。consecutive subsequence（連續子數列）是中間不跳過的一段 <span class="arithmatex">\(x_i,x_{i+1},\dots,x_j\)</span>，可以只有一個數。要證明：不管 <span class="arithmatex">\(k\)</span> 是 1 到 <span class="arithmatex">\(n\)</span> 的哪一個，都找得到一段連續的數，和是 <span class="arithmatex">\(k\)</span> 的倍數（divisible by <span class="arithmatex">\(k\)</span>）。例：3, 5, 2, 7、<span class="arithmatex">\(k=4\)</span>，<span class="arithmatex">\({3+5}=8\)</span> 是 4 的倍數。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>鴿子：前綴和 <span class="arithmatex">\(S_0=0,S_1,\dots,S_k\)</span>，共 <span class="arithmatex">\(k+1\)</span> 個。</li>
+<li>籠子：除以 <span class="arithmatex">\(k\)</span> 的餘數，<span class="arithmatex">\(k\)</span> 種。</li>
+<li>兩個前綴和同餘，相減就是一段連續的數的和，而且是 <span class="arithmatex">\(k\)</span> 的倍數。</li>
+</ol>
+<p><strong>詳解</strong>　令 <span class="arithmatex">\(S_0=0\)</span>、<span class="arithmatex">\(S_j={x_1+x_2+\cdots+x_j}\)</span>。<span class="arithmatex">\(S_0,S_1,\dots,S_k\)</span> 共 <span class="arithmatex">\(k+1\)</span> 個（<span class="arithmatex">\(k\le n\)</span>，所以 <span class="arithmatex">\(S_k\)</span> 存在），除以 k 的餘數只有 k 種。由鴿籠，有 <span class="arithmatex">\(i\lt j\)</span> 使 <span class="arithmatex">\(S_i\equiv S_j\pmod k\)</span>，相減：</p>
 <div class="arithmatex">\[\begin{aligned}S_j-S_i&amp;=x_{i+1}+x_{i+2}+\cdots+x_j\\&amp;\equiv0\pmod k\end{aligned}\]</div>
 <p>這段連續的子數列就是答案。∎</p>
 <p><strong>為什麼要加 <span class="arithmatex">\(S_0=0\)</span></strong>：只有 <span class="arithmatex">\(S_1,\dots,S_k\)</span> 的話是 k 個數、k 種餘數，不一定重複。加了 <span class="arithmatex">\(S_0\)</span> 才有 <span class="arithmatex">\(k+1\)</span> 個；而且如果某個 <span class="arithmatex">\(S_j\)</span> 本身就是 k 的倍數，它就跟 <span class="arithmatex">\(S_0\)</span> 同餘，答案是從頭到 <span class="arithmatex">\(x_j\)</span>。</p>
-<p><strong>小例子</strong>：3, 5, 2, 7、<span class="arithmatex">\(k=4\)</span>。前綴和 0, 3, 8, 10, 17，除以 4 的餘數 0, 3, 0, 2, 1。<span class="arithmatex">\(S_0\equiv S_2\)</span>，所以 <span class="arithmatex">\(x_1+x_2=8\)</span> 是 4 的倍數。</p>
+<p><strong>小例子</strong>：3, 5, 2, 7、<span class="arithmatex">\(k=4\)</span>。前綴和 0, 3, 8, 10, 17，除以 4 的餘數 0, 3, 0, 2, 1。<span class="arithmatex">\(S_0\equiv S_2\)</span>，所以 <span class="arithmatex">\({x_1+x_2}=8\)</span> 是 4 的倍數。</p>
+<p>答案卷可以寫：Let <span class="arithmatex">\(S_0=0\)</span> and <span class="arithmatex">\(S_j={x_1+x_2+\cdots+x_j}\)</span> for <span class="arithmatex">\(1\le j\le n\)</span>. Fix <span class="arithmatex">\(k\)</span> with <span class="arithmatex">\(1\le k\le n\)</span> and consider the <span class="arithmatex">\(k+1\)</span> numbers <span class="arithmatex">\(S_0,S_1,\dots,S_k\)</span>. Each of them leaves one of the <span class="arithmatex">\(k\)</span> remainders <span class="arithmatex">\(0,1,\dots,k-1\)</span> when divided by <span class="arithmatex">\(k\)</span>, so by the pigeonhole principle there are <span class="arithmatex">\(0\le i\lt j\le k\)</span> with <span class="arithmatex">\(S_i\equiv S_j\pmod k\)</span>. Then <span class="arithmatex">\({S_j-S_i}={x_{i+1}+x_{i+2}+\cdots+x_j}\)</span> is divisible by <span class="arithmatex">\(k\)</span>, and <span class="arithmatex">\(x_{i+1},x_{i+2},\dots,x_j\)</span> is a consecutive subsequence (it is not empty, since <span class="arithmatex">\(i\lt j\)</span>). ∎</p>
+<p><strong>驗算</strong>　小例子：<span class="arithmatex">\({S_2-S_0}={3+5}=8\)</span>，是 4 的倍數 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。我也用程式隨機產生一萬組整數數列，對每一個 <span class="arithmatex">\(k\)</span> 照這個方法找，都找得到和是 <span class="arithmatex">\(k\)</span> 的倍數的一段。</p>
 </div>
+<div id="ex-100-q7c"></div>
+
 <div class="admonition example">
-<p class="admonition-title">100 Q7(c)（10%）、110 Q3（20%）：選出夠多的數，一定有一個整除另一個</p>
-<p>每個正整數都能寫成 <span class="arithmatex">\(2^k\cdot m\)</span>（m 是奇數，把 2 一直除到除不盡為止），m 叫它的<strong>奇數部分</strong>。例：<span class="arithmatex">\(24=2^3\times3\)</span>、<span class="arithmatex">\(12=2^2\times3\)</span>，奇數部分都是 3。</p>
+<p class="admonition-title">100 Q7(c)（10%）、110 Q3（20%）</p>
+<p>兩題都是「選夠多個數，一定有一個整除另一個」，下面依序是兩題的原文。</p>
+<p><strong>100 Q7</strong></p>
+<div class="en-q" markdown="1">
+<p>7. (20%) Let <span class="arithmatex">\(S=\{1,2,\dots,n\}\)</span>. Define a relation <span class="arithmatex">\(\sim\)</span> on <span class="arithmatex">\(S\)</span>, such that <span class="arithmatex">\(x\sim y\)</span> if and only if <span class="arithmatex">\(x=2^ky\)</span> for some integer <span class="arithmatex">\(k\)</span>.</p>
+<div class="dim" markdown="1">
+<p>(a) (5%) Show that the relation <span class="arithmatex">\(\sim\)</span> is an equivalence relation.</p>
+<p>(b) (5%) Show the equivalence classes for <span class="arithmatex">\(n=20\)</span> and <span class="arithmatex">\(n=25\)</span>, respectively.</p>
+</div>
+<p>(c) (10%) Let <span class="arithmatex">\(\lfloor x\rfloor\)</span> be the largest integer less than or equal to <span class="arithmatex">\(x\)</span>. Show that if <span class="arithmatex">\(\lfloor{(n+1)}/2\rfloor+1\)</span> numbers are chosen from the set <span class="arithmatex">\(S\)</span>, then there must be two numbers <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> such that <span class="arithmatex">\(a\)</span> is divisible by <span class="arithmatex">\(b\)</span>.</p>
+</div>
+<p><strong>110 Q3</strong></p>
+<div class="en-q" markdown="1">
+<p>3. (a) [10%] Prove that if 169 integers are selected from <span class="arithmatex">\(\{1,2,3,\cdots,336\}\)</span>, then the selection must include two integers <span class="arithmatex">\(x,y\)</span>, where <span class="arithmatex">\(x\mid y\)</span> or <span class="arithmatex">\(y\mid x\)</span>.</p>
+<p>(b) [10%] Write a statement that generalizes the results of part (a).</p>
+</div>
+<p><strong>這題在問什麼</strong></p>
+<ul>
+<li><strong>100 Q7</strong>：<span class="arithmatex">\(S=\{1,2,\dots,n\}\)</span>。<span class="arithmatex">\(x\sim y\)</span> 是「<span class="arithmatex">\(x\)</span> 等於 <span class="arithmatex">\(y\)</span> 乘上 2 的某個次方」（<span class="arithmatex">\(k\)</span> 可以是負的，所以 <span class="arithmatex">\(6\sim3\)</span>、<span class="arithmatex">\(3\sim6\)</span> 都成立）。淡色的 (a)(b) 問這是不是等價關係、寫出等價類，在 <a href="#u7-4">7.4</a> 詳解。(c) 的 <span class="arithmatex">\(\lfloor x\rfloor\)</span> 是無條件捨去；要證明：從 <span class="arithmatex">\(S\)</span> 任選 <span class="arithmatex">\(\lfloor\frac{n+1}2\rfloor+1\)</span> 個數，一定有兩個數 <span class="arithmatex">\(a,b\)</span>，<span class="arithmatex">\(a\)</span> 是 <span class="arithmatex">\(b\)</span> 的倍數（<span class="arithmatex">\(a\)</span> is divisible by <span class="arithmatex">\(b\)</span>）。</li>
+<li><strong>110 Q3</strong>：(a) 從 1 到 336 選 169 個整數，證明一定有兩個數 <span class="arithmatex">\(x,y\)</span>，一個整除另一個（<span class="arithmatex">\(x\mid y\)</span> 讀作「<span class="arithmatex">\(x\)</span> 整除 <span class="arithmatex">\(y\)</span>」，<span class="arithmatex">\(y\)</span> 是 <span class="arithmatex">\(x\)</span> 的倍數）。(b) 寫一個把 (a) 推廣的敘述（generalizes）：把 336、169 換成一般的數，而且要說明為什麼對。</li>
+<li>兩題是同一個想法：<span class="arithmatex">\(336={2\times168}\)</span>、<span class="arithmatex">\(169={168+1}\)</span>，110 Q3(a) 就是 100 Q7(c) 的 <span class="arithmatex">\(n=336\)</span>。</li>
+</ul>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>每個數寫成 <span class="arithmatex">\({2^k\cdot m}\)</span>（<span class="arithmatex">\(m\)</span> 是奇數），<span class="arithmatex">\(m\)</span> 叫奇數部分。籠子是奇數部分。</li>
+<li>數籠子：1 到 <span class="arithmatex">\(n\)</span> 的數，奇數部分只能是 1 到 <span class="arithmatex">\(n\)</span> 裡的奇數，共 <span class="arithmatex">\(\lfloor\frac{n+1}2\rfloor\)</span> 個。</li>
+<li>選的數比籠子多，就有兩個奇數部分相同，小的整除大的。</li>
+<li>推廣要附上「少一個就不行」的例子，敘述才完整。</li>
+</ol>
+<p><strong>詳解</strong>　每個正整數都能寫成 <span class="arithmatex">\({2^k\cdot m}\)</span>（m 是奇數，把 2 一直除到除不盡為止），m 叫它的<strong>奇數部分</strong>。例：<span class="arithmatex">\(24={2^3\times3}\)</span>、<span class="arithmatex">\(12={2^2\times3}\)</span>，奇數部分都是 3。</p>
 <p><strong>為什麼奇數部分一樣就會整除</strong>：設 <span class="arithmatex">\(a=2^im\)</span>、<span class="arithmatex">\(b=2^jm\)</span>、<span class="arithmatex">\(i\lt j\)</span>，則 <span class="arithmatex">\(\frac ba=2^{j-i}\)</span> 是整數，所以 <span class="arithmatex">\(a\mid b\)</span>（例：<span class="arithmatex">\(12\mid24\)</span>）。</p>
 <ul>
 <li><strong>100 Q7(c)</strong>：<span class="arithmatex">\(1\sim n\)</span> 裡每個數的奇數部分都是 <span class="arithmatex">\(\le n\)</span> 的奇數，只有 <span class="arithmatex">\(\lfloor\frac{n+1}2\rfloor\)</span> 種（就是 <span class="arithmatex">\(1\sim n\)</span> 裡奇數的個數，例如 <span class="arithmatex">\(n=10\)</span> 有 1、3、5、7、9 五個，<span class="arithmatex">\(\lfloor\frac{11}2\rfloor=5\)</span>）。選 <span class="arithmatex">\(\lfloor\frac{n+1}2\rfloor+1\)</span> 個，一定有兩個奇數部分相同。∎</li>
@@ -7009,17 +7119,56 @@ for i = 1 to 12
 <li><strong>110 Q3(b) 推廣</strong>：從 <span class="arithmatex">\(\{1,2,\dots,2n\}\)</span> 任選 <span class="arithmatex">\(n+1\)</span> 個數，一定有一個整除另一個。而且 n 個不夠：選 <span class="arithmatex">\(n+1,n+2,\dots,2n\)</span>，最小的兩倍已經超過 2n，誰都不整除誰。</li>
 </ul>
 <p>這也是 <a href="#u7-4">7.4</a> 的等價關係：「奇數部分相同」把 <span class="arithmatex">\(1\sim n\)</span> 分成幾類，每一類裡任兩個數都有整除關係。</p>
+<p>答案卷可以寫：</p>
+<p>100 Q7(c)：Every <span class="arithmatex">\(x\in S\)</span> can be written as <span class="arithmatex">\(x=2^km\)</span> with <span class="arithmatex">\(k\ge0\)</span> and <span class="arithmatex">\(m\)</span> odd; call <span class="arithmatex">\(m\)</span> the odd part of <span class="arithmatex">\(x\)</span>. The odd part of a number in <span class="arithmatex">\(S\)</span> is an odd number in <span class="arithmatex">\(\{1,2,\dots,n\}\)</span>, and there are exactly <span class="arithmatex">\(\lfloor{(n+1)}/2\rfloor\)</span> such odd numbers. If <span class="arithmatex">\(\lfloor{(n+1)}/2\rfloor+1\)</span> numbers are chosen from <span class="arithmatex">\(S\)</span>, then by the pigeonhole principle two of them, say <span class="arithmatex">\(a\gt b\)</span>, have the same odd part <span class="arithmatex">\(m\)</span>: <span class="arithmatex">\(a=2^im\)</span> and <span class="arithmatex">\(b=2^jm\)</span> with <span class="arithmatex">\(i\gt j\)</span>. Then <span class="arithmatex">\(a=2^{i-j}b\)</span>, so <span class="arithmatex">\(a\)</span> is divisible by <span class="arithmatex">\(b\)</span>. ∎</p>
+<p>110 Q3：(a) Write each selected integer as <span class="arithmatex">\(2^km\)</span> with <span class="arithmatex">\(k\ge0\)</span> and <span class="arithmatex">\(m\)</span> odd. The odd part <span class="arithmatex">\(m\)</span> is one of the 168 odd numbers <span class="arithmatex">\(1,3,\dots,335\)</span>. Since 169 integers are selected, by the pigeonhole principle two of them, <span class="arithmatex">\(x\lt y\)</span>, have the same odd part, so <span class="arithmatex">\(y=2^tx\)</span> for some <span class="arithmatex">\(t\ge1\)</span>; that is, <span class="arithmatex">\(x\mid y\)</span>. ∎ (b) For every positive integer <span class="arithmatex">\(n\)</span>, if <span class="arithmatex">\(n+1\)</span> integers are selected from <span class="arithmatex">\(\{1,2,\dots,2n\}\)</span>, then the selection includes two integers <span class="arithmatex">\(x,y\)</span> with <span class="arithmatex">\(x\mid y\)</span> or <span class="arithmatex">\(y\mid x\)</span>. The proof is the same as in (a), because <span class="arithmatex">\(\{1,2,\dots,2n\}\)</span> contains only <span class="arithmatex">\(n\)</span> odd numbers. The number <span class="arithmatex">\(n+1\)</span> cannot be lowered: the <span class="arithmatex">\(n\)</span> integers <span class="arithmatex">\(n+1,n+2,\dots,2n\)</span> contain no such pair, since twice the smallest is already larger than <span class="arithmatex">\(2n\)</span>.</p>
+<p><strong>驗算</strong>　我用程式對 <span class="arithmatex">\(n=1\)</span> 到 22 找出「1 到 <span class="arithmatex">\(n\)</span> 裡沒有整除關係的數，最多能選幾個」，都剛好是 <span class="arithmatex">\(\lfloor\frac{n+1}2\rfloor\)</span>；也檢查過 1 到 336 的奇數部分剛好 168 種，而 169 到 336 這 168 個數裡沒有誰整除誰。</p>
 </div>
+<div id="ex-101-q7"></div>
+
 <div class="admonition example">
-<p class="admonition-title">101 Q7（10%）：<span class="arithmatex">\(S=\{1,\dots,n\}\)</span>。(a) n 是偶數時，任選 <span class="arithmatex">\(\frac n2+1\)</span> 個數，一定有兩個加起來是 <span class="arithmatex">\(n+1\)</span> (b) 一般的 n，要選幾個才保證？</p>
-<p><strong>(a)</strong> 配對 <span class="arithmatex">\(\{1,n\},\{2,n-1\},\dots,\{\frac n2,\frac n2+1\}\)</span>，每對加起來都是 <span class="arithmatex">\(n+1\)</span>，共 <span class="arithmatex">\(\frac n2\)</span> 對（籠子）。選 <span class="arithmatex">\(\frac n2+1\)</span> 個，一定有兩個落在同一對。∎</p>
+<p class="admonition-title">101 Q7（10%）</p>
+<div class="en-q" markdown="1">
+<p>7. (10%) Let <span class="arithmatex">\(S=\{1,2,\dots,n\}\)</span>.</p>
+<p>(a) Prove that if <span class="arithmatex">\(n\)</span> is even then any <span class="arithmatex">\(n/2+1\)</span> subset of <span class="arithmatex">\(S\)</span> contains two numbers whose sum is <span class="arithmatex">\(n+1\)</span>.</p>
+<p>(b) In general, determine the value <span class="arithmatex">\(k\)</span> such that any <span class="arithmatex">\(k\)</span> subset of <span class="arithmatex">\(S\)</span> contains two numbers whose sum is <span class="arithmatex">\(n+1\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　「<span class="arithmatex">\(n/2+1\)</span> subset」是「有 <span class="arithmatex">\(n/2+1\)</span> 個元素的子集合」，「<span class="arithmatex">\(k\)</span> subset」同理。</p>
+<ul>
+<li>(a) <span class="arithmatex">\(n\)</span> 是偶數時，從 1 到 <span class="arithmatex">\(n\)</span> 任選 <span class="arithmatex">\(\frac n2+1\)</span> 個不同的數，證明一定有兩個加起來是 <span class="arithmatex">\(n+1\)</span>。例：<span class="arithmatex">\(n=6\)</span> 選 4 個，像 <span class="arithmatex">\(\{1,2,3,4\}\)</span> 裡有 <span class="arithmatex">\({3+4}=7\)</span>。</li>
+<li>(b) 一般的 <span class="arithmatex">\(n\)</span>（奇數也要算），選幾個（<span class="arithmatex">\(k\)</span>）才保證有兩個加起來是 <span class="arithmatex">\(n+1\)</span>？要的是<strong>最小</strong>的 <span class="arithmatex">\(k\)</span>，所以除了證明 <span class="arithmatex">\(k\)</span> 個夠，還要說明 <span class="arithmatex">\(k-1\)</span> 個不夠。</li>
+</ul>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>籠子：加起來是 <span class="arithmatex">\(n+1\)</span> 的配對 <span class="arithmatex">\(\{1,n\},{\{2,n-1\}},\dots\)</span>。</li>
+<li><span class="arithmatex">\(n\)</span> 是奇數時，中間的 <span class="arithmatex">\(\frac{n+1}2\)</span> 配不到別人（自己加自己不算，要兩個不同的數），自己一個籠子。</li>
+<li>選的數比籠子多，就有兩個落在同一對。</li>
+<li>再舉一個少一個就沒有的例子。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>(a)</strong> 配對 <span class="arithmatex">\(\{1,n\},{\{2,n-1\}},\dots,{\{\frac n2,\frac n2+1\}}\)</span>，每對加起來都是 <span class="arithmatex">\(n+1\)</span>，共 <span class="arithmatex">\(\frac n2\)</span> 對（籠子）。選 <span class="arithmatex">\(\frac n2+1\)</span> 個，一定有兩個落在同一對。∎</p>
 <p><strong>(b)</strong> n 是奇數時，中間的 <span class="arithmatex">\(\frac{n+1}2\)</span> 沒有伴（要兩個<strong>不同</strong>的數），自己一個籠子，共 <span class="arithmatex">\(\frac{n-1}2\)</span> 對加 1 個 → <span class="arithmatex">\(\frac{n+1}2\)</span> 個籠子。合起來：</p>
 <div class="arithmatex">\[k=\left\lfloor\frac{n+1}2\right\rfloor+1\]</div>
 <p>而且少一個不行：選 <span class="arithmatex">\(1,2,\dots,\lfloor\frac{n+1}2\rfloor\)</span>，任兩個加起來最多 n，不會是 <span class="arithmatex">\(n+1\)</span>。</p>
+<p><strong>答案</strong>：(b) <span class="arithmatex">\(k={\lfloor\frac{n+1}2\rfloor+1}\)</span>（<span class="arithmatex">\(n\)</span> 是偶數時是 <span class="arithmatex">\(\frac n2+1\)</span>，奇數時是 <span class="arithmatex">\(\frac{n+3}2\)</span>）。</p>
+<p>答案卷可以寫：(a) Let <span class="arithmatex">\(n=2m\)</span>. Partition <span class="arithmatex">\(S\)</span> into the <span class="arithmatex">\(m\)</span> pairs <span class="arithmatex">\(\{1,n\},{\{2,n-1\}},\dots,{\{m,m+1\}}\)</span>; the two numbers in each pair sum to <span class="arithmatex">\(n+1\)</span>. A subset of <span class="arithmatex">\(S\)</span> with <span class="arithmatex">\(m+1\)</span> elements has, by the pigeonhole principle, two elements in the same pair, and these two numbers sum to <span class="arithmatex">\(n+1\)</span>. ∎ (b) <span class="arithmatex">\(k={\lfloor{(n+1)}/2\rfloor+1}\)</span>. For even <span class="arithmatex">\(n\)</span> this is (a). For odd <span class="arithmatex">\(n={2m+1}\)</span>, partition <span class="arithmatex">\(S\)</span> into the <span class="arithmatex">\(m\)</span> pairs <span class="arithmatex">\(\{1,n\},{\{2,n-1\}},\dots,{\{m,m+2\}}\)</span> and the single set <span class="arithmatex">\({\{m+1\}}\)</span>, which is <span class="arithmatex">\({m+1}=\lfloor{(n+1)}/2\rfloor\)</span> classes. A subset with <span class="arithmatex">\(m+2\)</span> elements has at most one element in <span class="arithmatex">\({\{m+1\}}\)</span>, so two of its elements lie in the same pair, and they sum to <span class="arithmatex">\(n+1\)</span>. This <span class="arithmatex">\(k\)</span> is the smallest possible: the subset <span class="arithmatex">\(\{1,2,\dots,\lfloor{(n+1)}/2\rfloor\}\)</span> has <span class="arithmatex">\(k-1\)</span> elements, and any two of its elements sum to at most <span class="arithmatex">\(n\)</span>.</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(n=6\)</span>：<span class="arithmatex">\(\{1,2,3\}\)</span> 裡沒有兩個加起來是 7，再加 4、5、6 任何一個都會配到（<span class="arithmatex">\(4+3\)</span>、<span class="arithmatex">\(5+2\)</span>、<span class="arithmatex">\(6+1\)</span>）。我也用程式對 <span class="arithmatex">\(n=2\)</span> 到 14 列出所有子集合，找到的最小 <span class="arithmatex">\(k\)</span> 都跟公式一樣。</p>
 </div>
+<div id="ex-105-q1"></div>
+
 <div class="admonition example">
-<p class="admonition-title">105 Q1（15 分）：證明對任何正整數 n，都有一個只由 0 和 1 組成的 n 的倍數；用 <span class="arithmatex">\(n=7\)</span>、<span class="arithmatex">\(n=12\)</span> 說明怎麼找</p>
-<p><strong>鴿子</strong>：<span class="arithmatex">\(1, 11, 111,\dots,\underbrace{11\cdots1}_{n+1}\)</span>，共 <span class="arithmatex">\(n+1\)</span> 個。<strong>籠子</strong>：除以 n 的餘數，n 種。有兩個餘數相同，大的減小的 <span class="arithmatex">\(=11\cdots100\cdots0\)</span>，只有 0 和 1，而且是 n 的倍數。∎</p>
+<p class="admonition-title">105 Q1（15%）</p>
+<div class="en-q" markdown="1">
+<p>1. (15) Show that for any positive integer <span class="arithmatex">\(n\)</span>, there exists a <em>positive integer</em> <span class="arithmatex">\(m\)</span> such that <span class="arithmatex">\(n\)</span> divides <span class="arithmatex">\(m\)</span> (namely, <span class="arithmatex">\(m=kn\)</span> for some integer <span class="arithmatex">\(k\)</span>), and the decimal digits of <span class="arithmatex">\(m\)</span> are only 0 and 1. For example, <span class="arithmatex">\(n=7\)</span>, <span class="arithmatex">\(m=1001\)</span>. In addition to show that this is true in general, use <span class="arithmatex">\(n=7\)</span> and <span class="arithmatex">\(n=12\)</span> to show how to find such <span class="arithmatex">\(m\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　要證明：任何正整數 <span class="arithmatex">\(n\)</span>，都有一個 <span class="arithmatex">\(n\)</span> 的倍數 <span class="arithmatex">\(m\)</span>（<span class="arithmatex">\(m\)</span> 是正整數），十進位寫出來<strong>只有 0 和 1</strong>（the decimal digits of <span class="arithmatex">\(m\)</span> are only 0 and 1）。例：<span class="arithmatex">\(n=7\)</span> 時 <span class="arithmatex">\(m=1001={7\times143}\)</span>。除了證明一般的情形，還要用 <span class="arithmatex">\(n=7\)</span>、<span class="arithmatex">\(n=12\)</span> 示範怎麼找到 <span class="arithmatex">\(m\)</span>（照你的證明一步一步算）。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>鴿子：<span class="arithmatex">\(1,11,111,\dots\)</span>（1 個 1 到 <span class="arithmatex">\(n+1\)</span> 個 1），共 <span class="arithmatex">\(n+1\)</span> 個。</li>
+<li>籠子：除以 <span class="arithmatex">\(n\)</span> 的餘數，<span class="arithmatex">\(n\)</span> 種。</li>
+<li>有兩個餘數相同，大的減小的就是 <span class="arithmatex">\(n\)</span> 的倍數，寫出來是一串 1 接一串 0。</li>
+<li>示範時一個一個算餘數：餘數 0 直接就是答案；遇到重複的餘數就相減。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>鴿子</strong>：<span class="arithmatex">\(1, 11, 111,\dots,\underbrace{11\cdots1}_{n+1}\)</span>，共 <span class="arithmatex">\(n+1\)</span> 個。<strong>籠子</strong>：除以 n 的餘數，n 種。有兩個餘數相同，大的減小的 <span class="arithmatex">\(=11\cdots100\cdots0\)</span>，只有 0 和 1，而且是 n 的倍數。∎</p>
 <table>
 <thead>
 <tr>
@@ -7054,13 +7203,32 @@ for i = 1 to 12
 </tbody>
 </table>
 <ul>
-<li><strong>n＝7</strong>：111111 的餘數直接是 0，<span class="arithmatex">\(111111=7\times15873\)</span>。</li>
-<li><strong>n＝12</strong>：11 和 11111 的餘數都是 11，<span class="arithmatex">\(11111-11=11100=12\times925\)</span>。</li>
+<li><strong>n＝7</strong>：111111 的餘數直接是 0，<span class="arithmatex">\(111111={7\times15873}\)</span>。</li>
+<li><strong>n＝12</strong>：11 和 11111 的餘數都是 11，<span class="arithmatex">\({11111-11}=11100={12\times925}\)</span>。</li>
 </ul>
+<p><strong>餘數怎麼算比較快</strong>：下一個數是「上一個 ×10＋1」，所以餘數也這樣算：新餘數 ＝（舊餘數 ×10＋1）除以 <span class="arithmatex">\(n\)</span> 的餘數。例如除以 7：1 → <span class="arithmatex">\({1\times10+1}=11\)</span>，餘 4 → <span class="arithmatex">\({4\times10+1}=41\)</span>，餘 6……不用除大數。</p>
+<p>答案卷可以寫：For <span class="arithmatex">\(i=1,2,\dots,n+1\)</span>, let <span class="arithmatex">\(a_i\)</span> be the number whose decimal digits are <span class="arithmatex">\(i\)</span> ones, that is, <span class="arithmatex">\(a_i=11\cdots1\)</span> (<span class="arithmatex">\(i\)</span> digits). Each <span class="arithmatex">\(a_i\)</span> leaves one of the <span class="arithmatex">\(n\)</span> remainders <span class="arithmatex">\(0,1,\dots,n-1\)</span> when divided by <span class="arithmatex">\(n\)</span>. There are <span class="arithmatex">\(n+1\)</span> numbers, so by the pigeonhole principle there are <span class="arithmatex">\(i\lt j\)</span> with <span class="arithmatex">\(a_i\equiv a_j\pmod n\)</span>. Then <span class="arithmatex">\(m={a_j-a_i}\)</span> is a positive multiple of <span class="arithmatex">\(n\)</span>, and its decimal digits are <span class="arithmatex">\(j-i\)</span> ones followed by <span class="arithmatex">\(i\)</span> zeros, so they are only 0 and 1. ∎ For <span class="arithmatex">\(n=7\)</span>: the remainders of <span class="arithmatex">\(1,11,111,1111,11111,111111\)</span> are <span class="arithmatex">\(1,4,6,5,2,0\)</span>, so <span class="arithmatex">\(111111\)</span> itself is divisible by 7, and <span class="arithmatex">\(m=111111={7\times15873}\)</span>. For <span class="arithmatex">\(n=12\)</span>: the remainders of <span class="arithmatex">\(1,11,111,1111,11111\)</span> are <span class="arithmatex">\(1,11,3,7,11\)</span>; <span class="arithmatex">\(11\)</span> and <span class="arithmatex">\(11111\)</span> have the same remainder, so <span class="arithmatex">\(m={11111-11}=11100={12\times925}\)</span>.</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\({7\times15873}=111111\)</span>、<span class="arithmatex">\({12\times925}=11100\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。我也用程式對 <span class="arithmatex">\(n=1\)</span> 到 500 照這個方法找 <span class="arithmatex">\(m\)</span>，每一個都找得到，而且只有 0 和 1。</p>
 </div>
+<div id="ex-106-q5"></div>
+
 <div class="admonition example">
-<p class="admonition-title">106 Q5（10 分）：邊長 2 的正方形裡有 5 個點，證明有兩點的距離不超過 <span class="arithmatex">\(\sqrt2\)</span></p>
-<p>把正方形切成 4 個邊長 1 的小正方形（籠子），5 個點（鴿子）裡一定有兩個在同一個小正方形（含邊界）。小正方形裡最遠的兩點是對角，距離 <span class="arithmatex">\(\sqrt{1^2+1^2}=\sqrt2\)</span>。∎</p>
+<p class="admonition-title">106 Q5（10%）</p>
+<div class="en-q" markdown="1">
+<p>5. (10) Suppose that 5 points are chosen in a square whose sides have length 2. Show that there must be at least two points <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(q\)</span> such that the distance between them is no more than <span class="arithmatex">\(\sqrt2\)</span>.</p>
+</div>
+<p><strong>這題在問什麼</strong>　邊長 2 的正方形裡（含邊界）任意放 5 個點，要證明一定有兩個點 <span class="arithmatex">\(p,q\)</span>，距離<strong>不超過</strong> <span class="arithmatex">\(\sqrt2\)</span>（no more than，也就是 <span class="arithmatex">\(\le\sqrt2\)</span>）。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>籠子：把正方形切成 4 個邊長 1 的小正方形。</li>
+<li>鴿子：5 個點，一定有兩個在同一個小正方形裡。</li>
+<li>同一個小正方形裡的兩點，距離最多是對角線長 <span class="arithmatex">\(\sqrt2\)</span>。</li>
+</ol>
+<p><strong>詳解</strong>　把正方形切成 4 個邊長 1 的小正方形（籠子），5 個點（鴿子）裡一定有兩個在同一個小正方形（含邊界）。小正方形裡最遠的兩點是對角，距離 <span class="arithmatex">\(\sqrt{1^2+1^2}=\sqrt2\)</span>。∎</p>
+<p><strong>點剛好在切線上怎麼辦</strong>：這個點同時屬於兩個（或四個）小正方形，隨便算進其中一個就好。每個小正方形都含邊界，「同一個小正方形裡的兩點距離 <span class="arithmatex">\(\le\sqrt2\)</span>」照樣成立。</p>
+<p><strong><span class="arithmatex">\(\sqrt2\)</span> 不能再小</strong>：4 個角各放一點、中心放一點。中心到每個角剛好 <span class="arithmatex">\(\sqrt2\)</span>，角和角之間至少 2，所以最近的兩點剛好是 <span class="arithmatex">\(\sqrt2\)</span>。</p>
+<p>答案卷可以寫：Join the midpoints of opposite sides to divide the square into four unit squares, each including its boundary. Assign each of the 5 points to one unit square that contains it. There are 5 points and 4 unit squares, so by the pigeonhole principle some unit square contains two of the points, <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(q\)</span>. Any two points of a unit square are at distance at most its diagonal, <span class="arithmatex">\(\sqrt{1^2+1^2}=\sqrt2\)</span>. Hence the distance between <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(q\)</span> is no more than <span class="arithmatex">\(\sqrt2\)</span>. ∎</p>
+<p><strong>驗算</strong>　我用程式在邊長 2 的正方形裡隨機放了十萬次 5 個點，每一次最近的兩點距離都 <span class="arithmatex">\(\le\sqrt2\)</span>；「4 個角加中心」那組剛好等於 <span class="arithmatex">\(\sqrt2\)</span>。</p>
 </div>
 <h4 id="_51">觀念小考</h4>
 <div class="mcq" data-ans="3">
@@ -7254,8 +7422,8 @@ for i = 1 to 12
 </ul>
 </details>
 <h3 id="u6-exam">6.7 考古題變化題</h3>
-<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
-<p><strong>考古變化 1.</strong>（改自 111 Q1・換數字・反過來問）(a) 8 個相異正整數、最大不超過 32，證明一定有兩個不同的非空子集合，元素和相同。(b) 如果改成「6 個相異正整數、最大不超過 14」，同樣的鴿籠論證還能用嗎？</p>
+<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
+<p><strong>考古變化 1.</strong>（改自 <a href="#ex-111-q1">111 Q1</a>・換數字・反過來問）(a) 8 個相異正整數、最大不超過 32，證明一定有兩個不同的非空子集合，元素和相同。(b) 如果改成「6 個相異正整數、最大不超過 14」，同樣的鴿籠論證還能用嗎？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -7267,7 +7435,7 @@ for i = 1 to 12
 <li><strong>注意</strong>：推不出來不代表結論是錯的。我用程式檢查過，1 到 14 裡任選 6 個數，其實都會有兩個子集合的和相同，只是要用別的方法證明。</li>
 </ul>
 </details>
-<p><strong>考古變化 2.</strong>（改自 114 Q4・改條件）(a) 找 9 個相異實數排成一列，沒有長度 4 的遞增子序列，也沒有長度 4 的遞減子序列。(b) 10 個相異實數做得到嗎？</p>
+<p><strong>考古變化 2.</strong>（改自 <a href="#ex-114-q4">114 Q4</a>・改條件）(a) 找 9 個相異實數排成一列，沒有長度 4 的遞增子序列，也沒有長度 4 的遞減子序列。(b) 10 個相異實數做得到嗎？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -7282,7 +7450,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式算過這個數列最長的遞增、遞減子序列都是 3。</p>
 </details>
-<p><strong>考古變化 3.</strong>（改自 112 Q3・換數字・反過來問）(a) 50 個大小都不同的倉庫排成一列，一定找得到多長的單調（遞增或遞減）子序列？(b) 至少要幾個倉庫，才保證有長度 10 的單調子序列？</p>
+<p><strong>考古變化 3.</strong>（改自 <a href="#ex-112-q3">112 Q3</a>・換數字・反過來問）(a) 50 個大小都不同的倉庫排成一列，一定找得到多長的單調（遞增或遞減）子序列？(b) 至少要幾個倉庫，才保證有長度 10 的單調子序列？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -7293,7 +7461,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式建了那個 81 個數的反例，最長的單調子序列確實只有 9。</p>
 </details>
-<p><strong>考古變化 4.</strong>（改自 115 B3・改條件）(a) 5 個人時，「一定有 3 人互相認識或 3 人互不認識」還成立嗎？證明或舉反例。(b) 17 個人，每兩人之間的關係是「朋友、敵人、陌生人」三種之一。證明一定有 3 個人，兩兩之間的關係都一樣。</p>
+<p><strong>考古變化 4.</strong>（改自 <a href="#ex-115-b3">115 B3</a>・改條件）(a) 5 個人時，「一定有 3 人互相認識或 3 人互不認識」還成立嗎？證明或舉反例。(b) 17 個人，每兩人之間的關係是「朋友、敵人、陌生人」三種之一。證明一定有 3 個人，兩兩之間的關係都一樣。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -7311,7 +7479,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式檢查過五邊形的例子，任 3 個人都不會兩兩認識或兩兩不認識。</p>
 </details>
-<p><strong>考古變化 5.</strong>（改自 100 Q2、106 Q1・實際操作）數列 <span class="arithmatex">\(3,5,7,2,9,4\)</span>（6 個數），照原題的證明方法，找出一段連續的子數列，和是 6 的倍數。</p>
+<p><strong>考古變化 5.</strong>（改自 <a href="#ex-100-q2">100 Q2、106 Q1</a>・實際操作）數列 <span class="arithmatex">\(3,5,7,2,9,4\)</span>（6 個數），照原題的證明方法，找出一段連續的子數列，和是 6 的倍數。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -7328,7 +7496,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式算過所有前綴和，這三段的和都是 6 的倍數。</p>
 </details>
-<p><strong>考古變化 6.</strong>（改自 100 Q7(c)、110 Q3・換數字）從 <span class="arithmatex">\(\{1,2,\dots,300\}\)</span> 裡至少要選幾個數，才保證一定有一個數整除另一個？並說明少一個為什麼不行。</p>
+<p><strong>考古變化 6.</strong>（改自 <a href="#ex-100-q7c">100 Q7(c)、110 Q3</a>・換數字）從 <span class="arithmatex">\(\{1,2,\dots,300\}\)</span> 裡至少要選幾個數，才保證一定有一個數整除另一個？並說明少一個為什麼不行。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -7340,7 +7508,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式數過奇數部分剛好 150 種，也檢查過 151 到 300 裡沒有誰整除誰。</p>
 </details>
-<p><strong>考古變化 7.</strong>（改自 101 Q7・換數字）<span class="arithmatex">\(S=\{1,2,\dots,15\}\)</span>。至少要選幾個數，才保證有兩個數加起來是 16？</p>
+<p><strong>考古變化 7.</strong>（改自 <a href="#ex-101-q7">101 Q7</a>・換數字）<span class="arithmatex">\(S=\{1,2,\dots,15\}\)</span>。至少要選幾個數，才保證有兩個數加起來是 16？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -7352,7 +7520,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式檢查過所有 9 個數的選法都有一對加起來是 16，而 1 到 8 沒有。</p>
 </details>
-<p><strong>考古變化 8.</strong>（改自 105 Q1・換數字）照原題的鴿籠方法，找出只由 0 和 1 組成的 (a) 13 的倍數 (b) 6 的倍數。</p>
+<p><strong>考古變化 8.</strong>（改自 <a href="#ex-105-q1">105 Q1</a>・換數字）照原題的鴿籠方法，找出只由 0 和 1 組成的 (a) 13 的倍數 (b) 6 的倍數。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -7363,7 +7531,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式算過每個餘數，答案一樣。</p>
 </details>
-<p><strong>考古變化 9.</strong>（改自 106 Q5・改形狀）邊長 2 的正三角形裡（含邊界）放 5 個點，證明一定有兩點的距離不超過 1。</p>
+<p><strong>考古變化 9.</strong>（改自 <a href="#ex-106-q5">106 Q5</a>・改形狀）邊長 2 的正三角形裡（含邊界）放 5 個點，證明一定有兩點的距離不超過 1。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>

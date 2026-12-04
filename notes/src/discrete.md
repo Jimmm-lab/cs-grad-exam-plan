@@ -3546,7 +3546,7 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     (a) Let $a_n$ be the number of ways. Consider the last vehicle in the row. If it is a motorcycle, the first $n-1$ spaces can be filled in $a_{n-1}$ ways; if it is a car, the first $n-3$ spaces can be filled in $a_{n-3}$ ways. Hence $a_n={a_{n-1}+a_{n-3}}$ for $n\ge3$, with $a_0=a_1=a_2=1$. The characteristic equation is ${r^3-r^2-1}=0$; if its roots are $r_1,r_2,r_3$, then $a_n={c_1r_1^n+c_2r_2^n+c_3r_3^n}$, where $c_1,c_2,c_3$ are determined by $a_0=a_1=a_2=1$. Equivalently, $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$, where $k$ is the number of cars.
 
-    (b) Now a car in the last three spaces can have any of 4 colors, so $b_n={b_{n-1}+4b_{n-3}}$ for $n\ge3$, with $b_0=b_1=b_2=1$. The characteristic equation ${r^3-r^2-4}={(r-2)}{(r^2+r+2)}=0$ has roots $2$ and $\frac{-1\pm\sqrt7i}2=\sqrt2(\cos\theta\pm i\sin\theta)$, where $\cos\theta=-\frac{\sqrt2}4$. So $b_n={c\cdot2^n}+(\sqrt2)^n{(A\cos n\theta+B\sin n\theta)}$, and $b_0=b_1=b_2=1$ give $c=A=\frac12$, $B=\frac{\sqrt7}{14}$. Therefore $b_n=2^{n-1}+(\sqrt2)^n\left(\frac12\cos n\theta+\frac{\sqrt7}{14}\sin n\theta\right)$.
+    (b) Now a car in the last three spaces can have any of 4 colors, so $b_n={b_{n-1}+4b_{n-3}}$ for $n\ge3$, with $b_0=b_1=b_2=1$. The characteristic equation ${r^3-r^2-4}={(r-2)}{(r^2+r+2)}=0$ has roots $2$ and $\frac{-1\pm\sqrt7i}2=\sqrt2{(\cos\theta\pm i\sin\theta)}$, where $\cos\theta=-\frac{\sqrt2}4$. So $b_n={c\cdot2^n}+(\sqrt2)^n{(A\cos n\theta+B\sin n\theta)}$, and $b_0=b_1=b_2=1$ give $c=A=\frac12$, $B=\frac{\sqrt7}{14}$. Therefore $b_n=2^{n-1}+(\sqrt2)^n\left(\frac12\cos n\theta+\frac{\sqrt7}{14}\sin n\theta\right)$.
 
     **驗算**　(a) 遞迴給 $a_3=2$（3 台機車，或 1 台汽車）、$a_4=3$（4 台機車；或 1 台汽車停在左邊、右邊），直接數也一樣 ✓。(b) 遞迴給 $b_3=5$（3 台機車，或 1 台汽車有 4 色）；公式 $n=3$：$\cos3\theta=\frac{5\sqrt2}8$、$\sin3\theta=-\frac{\sqrt{14}}8$，${4+2\sqrt2\left(\frac{5\sqrt2}{16}-\frac{\sqrt2}{16}\right)}={4+1}=5$ ✓。我也用程式把 $n\le20$ 的停法全部列出來數過，並用公式和求和式算到 $n=30$，都跟遞迴一樣。
 
@@ -5243,33 +5243,127 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
 **推廣版為什麼對**：如果每個籠子最多 $k$ 隻，$n$ 個籠子最多 $kn$ 隻，裝不下 $kn+1$ 隻。一般寫法：$m$ 隻鴿子、$n$ 個籠子，一定有一個籠子至少 $\lceil m/n\rceil$ 隻。理由一樣：如果每個籠子都少於 $\frac mn$ 隻，加起來就少於 $n\times\frac mn=m$ 隻，不夠放；所以至少有一個籠子 $\ge\frac mn$ 隻，而隻數是整數，就是 $\ge\lceil m/n\rceil$。
 
-!!! example "111 Q1（10%）：7 個正整數、最大不超過 21，證明所有非空子集的和不可能全部相異"
-    - **鴿子**：非空子集，共 $2^7-1=127$ 個。
-    - **籠子**：可能的和。最小是 1（都是正整數，子集合又不是空的），最大不超過 $21+20+\cdots+15=\frac{(21+15)\times7}{2}=126$（7 個相異且 $\le21$ 的數，和最大就是取最大的 7 個；連續整數的和 ＝（頭＋尾）× 個數 ÷ 2，見 [3.1](#u3-1)）。所以和只有 1 到 126 共 126 種可能。
+<div id="ex-111-q1"></div>
+
+!!! example "111 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. [10%] Let $S$ be a set of seven positive integers the maximum of which is at most 21. Prove that the sums of the elements in all the nonempty subsets of $S$ cannot all be distinct.
+
+    </div>
+
+    **這題在問什麼**　$S$ 是 7 個**不同**的正整數（set 裡沒有重複），最大的不超過 21（the maximum of which is at most 21）。$S$ 的每個非空子集合（nonempty subset）都可以算一個「元素和」。要證明：這些和**不可能全部不一樣**（cannot all be distinct），也就是一定有兩個不同的子集合，和相同。例：$S=\{1,2,3,4,5,6,7\}$ 時，$\{1,2\}$ 和 $\{3\}$ 的和都是 3。題目要的是對每一種 $S$ 都成立的證明。
+
+    **怎麼解**
+
+    1. 鴿子：非空子集合，數一數有幾個。
+    2. 籠子：子集合的和可能是哪些值，算出最小和最大。
+    3. 鴿子比籠子多，就有兩個子集合的和相同。
+
+    **詳解**
+
+    - **鴿子**：非空子集，共 ${2^7-1}=127$ 個。
+    - **籠子**：可能的和。最小是 1（都是正整數，子集合又不是空的），最大不超過 ${21+20+\cdots+15}=\frac{ {(21+15)}\times7}{2}=126$（7 個相異且 $\le21$ 的數，和最大就是取最大的 7 個；連續整數的和 ＝（頭＋尾）× 個數 ÷ 2，見 [3.1](#u3-1)）。所以和只有 1 到 126 共 126 種可能。
 
     127 個子集、126 種和 → 一定有兩個子集的和相同。∎
+
+    答案卷可以寫：$S$ has ${2^7-1}=127$ nonempty subsets. Every subset sum is a positive integer. Since the seven elements of $S$ are distinct positive integers that are at most 21, every subset sum is at most ${21+20+\cdots+15}=126$. So the 127 nonempty subsets have at most 126 possible sums, and by the pigeonhole principle two different nonempty subsets have the same sum. Hence the sums cannot all be distinct. ∎
+
+    **驗算**　$S=\{15,16,\dots,21\}$ 時全部加起來剛好 126，最大的和真的可以到 126。我也用程式把 1 到 21 裡選 7 個數的 $\binom{21}7=116280$ 種 $S$ 全部試過，每一種都有兩個子集合的和相同。
 
 ### 6.2 Erdős–Szekeres 定理 {#u6-2}
 
 **任何 $n^2+1$ 個相異實數組成的序列，都含有長度 $n+1$ 的遞增或遞減子序列。** 而且 $n^2$ 個是「剛好做不到」的界線。
 
-!!! example "114 Q4（10%）：找 10 個相異實數，沒有長度 3 的遞增或遞減子序列"
-    **陷阱題**：$n=2$ 時，任何 $2^2+1=5$ 個相異數就一定有長度 3 的單調子序列。10 個更不可能，**答案是不存在**，要寫出證明。
+<div id="ex-114-q4"></div>
 
-    **證明**：對每個位置 $i$ 記 $(x_i,y_i)$＝以它結尾的最長遞增、最長遞減子序列長度。若都 $\le2$，只有 $2\times2=4$ 種組合，5 個以上的位置必有 $i\lt j$ 的組合相同。但若 $a_i\lt a_j$，則 $x_j\ge x_i+1$；若 $a_i\gt a_j$，則 $y_j\ge y_i+1$，矛盾。∎
+!!! example "114 Q4（10%）"
+    <div class="en-q" markdown="1">
 
-!!! example "112 Q3（10%）：25 個大小都不同的倉庫，至少能找到幾個形成「前一個比後一個大」的連續收集點"
-    題意是保證存在的單調子序列長度。$25\ge4^2+1=17$，所以一定有長度 5 的遞增或遞減子序列；但 $25\lt 5^2+1=26$，不保證長度 6。
+    4\. [10%] Find a sequence of ten distinct real numbers with no decreasing or increasing subsequence of length 3.
+
+    </div>
+
+    **這題在問什麼**　要找 10 個不同的實數排成一列，裡面**挑不出**長度 3 的遞增子序列，也挑不出長度 3 的遞減子序列。子序列（subsequence）是照原來的順序挑幾個數，不一定相鄰。例：3, 1, 4, 2 這 4 個數就做得到，最長的遞增、遞減都只有 2。
+
+    **陷阱題**：題目叫你「找」，但其實找不到。$n=2$ 時，任何 ${2^2+1}=5$ 個相異數就一定有長度 3 的單調子序列，10 個更不可能。**答案是不存在**，要寫出證明。
+
+    **怎麼解**
+
+    1. 想到 Erdős–Szekeres（[6.2](#u6-2)）：$n^2+1$ 個相異數一定有長度 $n+1$ 的遞增或遞減子序列。長度 3 是 $n=2$，5 個數就夠。
+    2. 回答「不存在」，再用 [6.0](#u6-0) 的標籤證明：每個位置貼（以它結尾的最長遞增長度, 最長遞減長度），用鴿籠推出矛盾。
+
+    **詳解**　**證明**：對每個位置 $i$ 記 ${(x_i,y_i)}$＝以它結尾的最長遞增、最長遞減子序列長度。若都 $\le2$，只有 ${2\times2}=4$ 種組合，5 個以上的位置必有 $i\lt j$ 的組合相同。但若 $a_i\lt a_j$，則 $x_j\ge {x_i+1}$；若 $a_i\gt a_j$，則 $y_j\ge {y_i+1}$，矛盾。∎
+
+    **為什麼 $a_i\lt a_j$ 推得到 $x_j\ge {x_i+1}$**：以 $a_i$ 結尾的最長遞增子序列有 $x_i$ 個數，後面接上 $a_j$（位置在後面、又比 $a_i$ 大）還是遞增，長度變成 $x_i+1$。所以以 $a_j$ 結尾的最長遞增至少是 $x_i+1$。$a_i\gt a_j$ 時看遞減，道理一樣。
+
+    答案卷可以寫：No such sequence exists. Let $a_1,a_2,\dots,a_{10}$ be any ten distinct real numbers. For each $i$, let $x_i$ and $y_i$ be the lengths of the longest increasing and the longest decreasing subsequences ending at $a_i$. Suppose there is no monotone subsequence of length 3. Then $x_i,y_i\in\{1,2\}$, so the pair ${(x_i,y_i)}$ takes at most 4 values. There are 10 indices, so by the pigeonhole principle there are $i\lt j$ with ${(x_i,y_i)}={(x_j,y_j)}$. If $a_i\lt a_j$, appending $a_j$ to a longest increasing subsequence ending at $a_i$ shows $x_j\ge {x_i+1}$; if $a_i\gt a_j$, in the same way $y_j\ge {y_i+1}$. Either way ${(x_i,y_i)}\ne{(x_j,y_j)}$, a contradiction. So every sequence of ten distinct real numbers has an increasing or a decreasing subsequence of length 3. (By the Erdős–Szekeres theorem, any 5 distinct numbers already have one.) ∎
+
+    **驗算**　5 個相異數的排法只有 $5!=120$ 種，我用程式全部檢查過，每一種都有長度 3 的遞增或遞減子序列；4 個數的 3, 1, 4, 2 則沒有，所以 5 剛好是界線。
+
+<div id="ex-112-q3"></div>
+
+!!! example "112 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. [10%] There are 25 warehouses in a company for storing the products and the space of each warehouse is different. Assume that no two warehouses have the same size. How many warehouses at least can be used to consist of a sequence of consecutive logistics collection points, where a previous collection point need to have a larger space than the next one?
+
+    </div>
+
+    **這題在問什麼**　公司有 25 個倉庫，大小都不一樣（no two warehouses have the same size）。要挑一些倉庫，當一條路線上依序經過的物流收集點（logistics collection points），條件是**前一個收集點的空間比下一個大**。問：不管倉庫怎麼排，**至少一定挑得出幾個**（how many ... at least）。
+
+    - 換成數學：25 個相異的數排成一列，一定挑得出多長的遞減子序列（照順序挑、不必相鄰）。
+    - 題目的英文不太通順。如果路線只能照固定方向走，倉庫剛好由小排到大時，一個「前大後小」的配對都沒有，答案會是 1，題目就沒有意義。所以要解釋成**路線可以反著走**：遞增的倒過來走就是遞減。這樣問的就是「一定存在的單調（遞增或遞減）子序列有多長」。寫答案時要先寫出這個詮釋。
+
+    **怎麼解**
+
+    1. 套 Erdős–Szekeres（[6.2](#u6-2)）：$n^2+1$ 個相異數一定有長度 $n+1$ 的單調子序列。
+    2. 找最大的 $n$ 使 ${n^2+1}\le25$：$n=4$，保證長度 5。
+    3. 再說明不保證 6：舉一個 25 個數、最長單調子序列只有 5 的排法。
+
+    **詳解**　題意是保證存在的單調子序列長度。$25\ge{4^2+1}=17$，所以一定有長度 5 的遞增或遞減子序列；但 $25\lt {5^2+1}=26$，不保證長度 6。
 
     路線可以反著走（遞增反過來就是遞減），所以**答案是 5**。寫答案時要說明這個詮釋。
 
+    **不保證 6 的排法**：把 1 到 25 分成 5 組，組內遞增、組和組之間遞減：$21,\dots,25$，$16,\dots,20$，$11,\dots,15$，$6,\dots,10$，$1,\dots,5$。遞增的只能在同一組裡挑（後面的組都比較小），最長 5；遞減的每組最多挑一個，最長也是 5。
+
+    答案卷可以寫：Answer: 5. List the warehouses in their fixed order as 25 distinct numbers (their sizes). A route may be walked in either direction, so the collection points can be taken from an increasing or a decreasing subsequence. By the Erdős–Szekeres theorem, any $n^2+1$ distinct numbers contain a monotone subsequence of length $n+1$. Since $25\ge{4^2+1}$, there is always a monotone subsequence of length 5; walking it in the right direction gives 5 collection points, each larger than the next. Six cannot be guaranteed: the order $21,\dots,25$, $16,\dots,20$, $11,\dots,15$, $6,\dots,10$, $1,\dots,5$ (five increasing blocks, each block smaller than the one before) has no monotone subsequence of length 6.
+
+    **驗算**　我用程式算過上面那個排法，最長遞增、最長遞減都剛好是 5；也把 25 個數隨機排了十萬次，每一次都有長度至少 5 的單調子序列。
+
 ### 6.3 Ramsey：R(3,3)=6 {#u6-3}
 
-!!! example "115 B3（10 分）：6 個人中，一定有 3 人互相認識或 3 人互不認識"
-    任取一人 A，其他 5 人跟 A 的關係只有「認識」和「不認識」兩種（2 個籠子）。5 個人放進 2 個籠子，由推廣的鴿籠，至少 $\lceil5/2\rceil=3$ 人跟 A 同一種關係。假設是認識，叫他們 B、C、D（如果是不認識，把下面的「認識」和「不認識」全部對調，論證一模一樣，所以只寫一種）。
+<div id="ex-115-b3"></div>
+
+!!! example "115 B3（10 分）"
+    <div class="en-q" markdown="1">
+
+    **Computation Questions**
+
+    Write down the answer and the inference/deduction process, e.g. (B1) Answer. Inference/deduction process, for each question attempted. 10 points per question for a subtotal of 30 points.
+
+    (B3) (Proof question) In PleasantVille, every pair of people *either* know each other *or* are strangers. Adam, Bill, Chad, Dan, Elon, and Fred live in PleasantVille. In this group of 6 people, prove that there is a subgroup of 3 people such that *either* they totally know each other *or* they are totally strangers.
+
+    </div>
+
+    **這題在問什麼**　前兩行是 115 年 B 部分的說明：**計算題**，答案卷上每題要寫答案和推導過程（inference/deduction process），每題 10 分，共 30 分。B3 是證明題（proof question）。
+
+    題目：PleasantVille 鎮上任兩個人不是互相認識（know each other），就是陌生人（strangers）。Adam、Bill、Chad、Dan、Elon、Fred 六個人住在這裡。要證明：這 6 個人裡一定挑得出 3 個人，**兩兩都認識**（totally know each other），或**兩兩都是陌生人**（totally strangers）。這就是 Ramsey 數 $R{(3,3)}\le6$。
+
+    **怎麼解**
+
+    1. 任取一個人 A，看他跟其他 5 個人的關係：只有「認識」「不認識」兩種（2 個籠子）。
+    2. 推廣的鴿籠（[6.1](#u6-1)）：5 個人放進 2 個籠子，至少 3 個人在同一個籠子。
+    3. 看這 3 個人彼此之間的關係，不管怎樣都會出現要的三人組。
+
+    **詳解**　任取一人 A，其他 5 人跟 A 的關係只有「認識」和「不認識」兩種（2 個籠子）。5 個人放進 2 個籠子，由推廣的鴿籠，至少 $\lceil5/2\rceil=3$ 人跟 A 同一種關係。假設是認識，叫他們 B、C、D（如果是不認識，把下面的「認識」和「不認識」全部對調，論證一模一樣，所以只寫一種）。
 
     - 如果 B、C、D 中有任兩人認識，這兩人加上 A 就是互相認識的三人組。
     - 如果 B、C、D 兩兩都不認識，他們就是互不認識的三人組。∎
+
+    答案卷可以寫：(B3) Take any one of the six people, say Adam. Each of the other five people either knows Adam or is a stranger to him. Five people fall into these two groups, so by the pigeonhole principle at least $\lceil5/2\rceil=3$ of them are in the same group. Suppose three of them, $x$, $y$, $z$, all know Adam (if all three are strangers to Adam, the same argument works with "know each other" and "strangers" swapped). If two of $x$, $y$, $z$ know each other, these two and Adam are 3 people who totally know each other. Otherwise $x$, $y$, $z$ are pairwise strangers, so they are 3 people who are totally strangers. In both cases the required subgroup of 3 people exists. ∎
+
+    **驗算**　6 個人兩兩之間有 $\binom62=15$ 對，每對是認識或不認識，共 $2^{15}=32768$ 種情況。我用程式全部檢查過，每一種都有這樣的三人組；5 個人圍成一圈（相鄰的認識、不相鄰的不認識）則沒有，所以 6 是最少的人數。
 
 用圖看這個證明（實線是認識、虛線是不認識）：
 
@@ -5366,17 +5460,35 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
 | 要證明 | 鴿子 | 籠子 | 考過 |
 |---|---|---|---|
-| 有一段連續的數，和是 k 的倍數 | 前綴和 $S_0=0,S_1,\dots,S_k$（k＋1 個） | 除以 k 的餘數（k 種） | 100 Q2、106 Q1 |
-| 選夠多個數，一定有一個整除另一個 | 選出來的數 | **奇數部分**（$2^k\cdot m$ 的 m） | 100 Q7(c)、110 Q3 |
-| 選夠多個數，一定有兩個加起來是 n＋1 | 選出來的數 | 配對 {1, n}、{2, n−1}…… | 101 Q7 |
-| 存在只由 0、1 組成的 n 的倍數 | 1、11、111…（n＋1 個） | 除以 n 的餘數（n 種） | 105 Q1 |
-| 正方形裡的點，有兩點很近 | 點 | 切成小正方形 | 106 Q5 |
+| 有一段連續的數，和是 k 的倍數 | 前綴和 $S_0=0,S_1,\dots,S_k$（k＋1 個） | 除以 k 的餘數（k 種） | [100 Q2、106 Q1](#ex-100-q2) |
+| 選夠多個數，一定有一個整除另一個 | 選出來的數 | **奇數部分**（$2^k\cdot m$ 的 m） | [100 Q7(c)、110 Q3](#ex-100-q7c) |
+| 選夠多個數，一定有兩個加起來是 n＋1 | 選出來的數 | 配對 {1, n}、{2, n−1}…… | [101 Q7](#ex-101-q7) |
+| 存在只由 0、1 組成的 n 的倍數 | 1、11、111…（n＋1 個） | 除以 n 的餘數（n 種） | [105 Q1](#ex-105-q1) |
+| 正方形裡的點，有兩點很近 | 點 | 切成小正方形 | [106 Q5](#ex-106-q5) |
 | 一群人裡有兩人朋友數一樣 | 人 | 朋友數 | 101 Q3（見 [10.1](#u10-1)） |
 
 **一個規律**：要證明「兩個數的差（或和）有某種性質」，籠子通常是**餘數**；把兩個同籠的相減，就得到要的東西。
 
-!!! example "100 Q2、106 Q1（各 10%）：整數數列 $x_1,\dots,x_n$。證明對任何 $1\le k\le n$，都有一段連續的子數列，和是 k 的倍數"
-    令 $S_0=0$、$S_j=x_1+x_2+\cdots+x_j$。$S_0,S_1,\dots,S_k$ 共 $k+1$ 個（$k\le n$，所以 $S_k$ 存在），除以 k 的餘數只有 k 種。由鴿籠，有 $i\lt j$ 使 $S_i\equiv S_j\pmod k$，相減：
+<div id="ex-100-q2"></div>
+
+!!! example "100 Q2（10%）、106 Q1（10%）"
+    兩年考的是同一題。下面是 100 Q2 的原文；106 Q1 只把 for some $1\le i\le j\le n$ 寫成 for some $i,j$, $1\le i\le j\le n$，配分寫成 (10)。
+
+    <div class="en-q" markdown="1">
+
+    2\. (10%) Let $x_1,x_2,\dots,x_n$ be a sequence of $n$ integers. A consecutive subsequence of $x_1,x_2,\dots,x_n$ is a subsequence $x_i,x_{i+1},\dots,x_j$ for some $1\le i\le j\le n$. Show that for any $k$, $1\le k\le n$, there is a consecutive subsequence whose sum is divisible by $k$.
+
+    </div>
+
+    **這題在問什麼**　給 $n$ 個整數排成一列。consecutive subsequence（連續子數列）是中間不跳過的一段 $x_i,x_{i+1},\dots,x_j$，可以只有一個數。要證明：不管 $k$ 是 1 到 $n$ 的哪一個，都找得到一段連續的數，和是 $k$ 的倍數（divisible by $k$）。例：3, 5, 2, 7、$k=4$，${3+5}=8$ 是 4 的倍數。
+
+    **怎麼解**
+
+    1. 鴿子：前綴和 $S_0=0,S_1,\dots,S_k$，共 $k+1$ 個。
+    2. 籠子：除以 $k$ 的餘數，$k$ 種。
+    3. 兩個前綴和同餘，相減就是一段連續的數的和，而且是 $k$ 的倍數。
+
+    **詳解**　令 $S_0=0$、$S_j={x_1+x_2+\cdots+x_j}$。$S_0,S_1,\dots,S_k$ 共 $k+1$ 個（$k\le n$，所以 $S_k$ 存在），除以 k 的餘數只有 k 種。由鴿籠，有 $i\lt j$ 使 $S_i\equiv S_j\pmod k$，相減：
 
     $$\begin{aligned}S_j-S_i&=x_{i+1}+x_{i+2}+\cdots+x_j\\&\equiv0\pmod k\end{aligned}$$
 
@@ -5384,10 +5496,59 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **為什麼要加 $S_0=0$**：只有 $S_1,\dots,S_k$ 的話是 k 個數、k 種餘數，不一定重複。加了 $S_0$ 才有 $k+1$ 個；而且如果某個 $S_j$ 本身就是 k 的倍數，它就跟 $S_0$ 同餘，答案是從頭到 $x_j$。
 
-    **小例子**：3, 5, 2, 7、$k=4$。前綴和 0, 3, 8, 10, 17，除以 4 的餘數 0, 3, 0, 2, 1。$S_0\equiv S_2$，所以 $x_1+x_2=8$ 是 4 的倍數。
+    **小例子**：3, 5, 2, 7、$k=4$。前綴和 0, 3, 8, 10, 17，除以 4 的餘數 0, 3, 0, 2, 1。$S_0\equiv S_2$，所以 ${x_1+x_2}=8$ 是 4 的倍數。
 
-!!! example "100 Q7(c)（10%）、110 Q3（20%）：選出夠多的數，一定有一個整除另一個"
-    每個正整數都能寫成 $2^k\cdot m$（m 是奇數，把 2 一直除到除不盡為止），m 叫它的**奇數部分**。例：$24=2^3\times3$、$12=2^2\times3$，奇數部分都是 3。
+    答案卷可以寫：Let $S_0=0$ and $S_j={x_1+x_2+\cdots+x_j}$ for $1\le j\le n$. Fix $k$ with $1\le k\le n$ and consider the $k+1$ numbers $S_0,S_1,\dots,S_k$. Each of them leaves one of the $k$ remainders $0,1,\dots,k-1$ when divided by $k$, so by the pigeonhole principle there are $0\le i\lt j\le k$ with $S_i\equiv S_j\pmod k$. Then ${S_j-S_i}={x_{i+1}+x_{i+2}+\cdots+x_j}$ is divisible by $k$, and $x_{i+1},x_{i+2},\dots,x_j$ is a consecutive subsequence (it is not empty, since $i\lt j$). ∎
+
+    **驗算**　小例子：${S_2-S_0}={3+5}=8$，是 4 的倍數 ✓。我也用程式隨機產生一萬組整數數列，對每一個 $k$ 照這個方法找，都找得到和是 $k$ 的倍數的一段。
+
+<div id="ex-100-q7c"></div>
+
+!!! example "100 Q7(c)（10%）、110 Q3（20%）"
+    兩題都是「選夠多個數，一定有一個整除另一個」，下面依序是兩題的原文。
+
+    **100 Q7**
+
+    <div class="en-q" markdown="1">
+
+    7\. (20%) Let $S=\{1,2,\dots,n\}$. Define a relation $\sim$ on $S$, such that $x\sim y$ if and only if $x=2^ky$ for some integer $k$.
+
+    <div class="dim" markdown="1">
+
+    (a) (5%) Show that the relation $\sim$ is an equivalence relation.
+
+    (b) (5%) Show the equivalence classes for $n=20$ and $n=25$, respectively.
+
+    </div>
+
+    (c) (10%) Let $\lfloor x\rfloor$ be the largest integer less than or equal to $x$. Show that if $\lfloor{(n+1)}/2\rfloor+1$ numbers are chosen from the set $S$, then there must be two numbers $a$ and $b$ such that $a$ is divisible by $b$.
+
+    </div>
+
+    **110 Q3**
+
+    <div class="en-q" markdown="1">
+
+    3\. (a) [10%] Prove that if 169 integers are selected from $\{1,2,3,\cdots,336\}$, then the selection must include two integers $x,y$, where $x\mid y$ or $y\mid x$.
+
+    (b) [10%] Write a statement that generalizes the results of part (a).
+
+    </div>
+
+    **這題在問什麼**
+
+    - **100 Q7**：$S=\{1,2,\dots,n\}$。$x\sim y$ 是「$x$ 等於 $y$ 乘上 2 的某個次方」（$k$ 可以是負的，所以 $6\sim3$、$3\sim6$ 都成立）。淡色的 (a)(b) 問這是不是等價關係、寫出等價類，在 [7.4](#u7-4) 詳解。(c) 的 $\lfloor x\rfloor$ 是無條件捨去；要證明：從 $S$ 任選 $\lfloor\frac{n+1}2\rfloor+1$ 個數，一定有兩個數 $a,b$，$a$ 是 $b$ 的倍數（$a$ is divisible by $b$）。
+    - **110 Q3**：(a) 從 1 到 336 選 169 個整數，證明一定有兩個數 $x,y$，一個整除另一個（$x\mid y$ 讀作「$x$ 整除 $y$」，$y$ 是 $x$ 的倍數）。(b) 寫一個把 (a) 推廣的敘述（generalizes）：把 336、169 換成一般的數，而且要說明為什麼對。
+    - 兩題是同一個想法：$336={2\times168}$、$169={168+1}$，110 Q3(a) 就是 100 Q7(c) 的 $n=336$。
+
+    **怎麼解**
+
+    1. 每個數寫成 ${2^k\cdot m}$（$m$ 是奇數），$m$ 叫奇數部分。籠子是奇數部分。
+    2. 數籠子：1 到 $n$ 的數，奇數部分只能是 1 到 $n$ 裡的奇數，共 $\lfloor\frac{n+1}2\rfloor$ 個。
+    3. 選的數比籠子多，就有兩個奇數部分相同，小的整除大的。
+    4. 推廣要附上「少一個就不行」的例子，敘述才完整。
+
+    **詳解**　每個正整數都能寫成 ${2^k\cdot m}$（m 是奇數，把 2 一直除到除不盡為止），m 叫它的**奇數部分**。例：$24={2^3\times3}$、$12={2^2\times3}$，奇數部分都是 3。
 
     **為什麼奇數部分一樣就會整除**：設 $a=2^im$、$b=2^jm$、$i\lt j$，則 $\frac ba=2^{j-i}$ 是整數，所以 $a\mid b$（例：$12\mid24$）。
 
@@ -5397,8 +5558,40 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     這也是 [7.4](#u7-4) 的等價關係：「奇數部分相同」把 $1\sim n$ 分成幾類，每一類裡任兩個數都有整除關係。
 
-!!! example "101 Q7（10%）：$S=\{1,\dots,n\}$。(a) n 是偶數時，任選 $\frac n2+1$ 個數，一定有兩個加起來是 $n+1$ (b) 一般的 n，要選幾個才保證？"
-    **(a)** 配對 $\{1,n\},\{2,n-1\},\dots,\{\frac n2,\frac n2+1\}$，每對加起來都是 $n+1$，共 $\frac n2$ 對（籠子）。選 $\frac n2+1$ 個，一定有兩個落在同一對。∎
+    答案卷可以寫：
+
+    100 Q7(c)：Every $x\in S$ can be written as $x=2^km$ with $k\ge0$ and $m$ odd; call $m$ the odd part of $x$. The odd part of a number in $S$ is an odd number in $\{1,2,\dots,n\}$, and there are exactly $\lfloor{(n+1)}/2\rfloor$ such odd numbers. If $\lfloor{(n+1)}/2\rfloor+1$ numbers are chosen from $S$, then by the pigeonhole principle two of them, say $a\gt b$, have the same odd part $m$: $a=2^im$ and $b=2^jm$ with $i\gt j$. Then $a=2^{i-j}b$, so $a$ is divisible by $b$. ∎
+
+    110 Q3：(a) Write each selected integer as $2^km$ with $k\ge0$ and $m$ odd. The odd part $m$ is one of the 168 odd numbers $1,3,\dots,335$. Since 169 integers are selected, by the pigeonhole principle two of them, $x\lt y$, have the same odd part, so $y=2^tx$ for some $t\ge1$; that is, $x\mid y$. ∎ (b) For every positive integer $n$, if $n+1$ integers are selected from $\{1,2,\dots,2n\}$, then the selection includes two integers $x,y$ with $x\mid y$ or $y\mid x$. The proof is the same as in (a), because $\{1,2,\dots,2n\}$ contains only $n$ odd numbers. The number $n+1$ cannot be lowered: the $n$ integers $n+1,n+2,\dots,2n$ contain no such pair, since twice the smallest is already larger than $2n$.
+
+    **驗算**　我用程式對 $n=1$ 到 22 找出「1 到 $n$ 裡沒有整除關係的數，最多能選幾個」，都剛好是 $\lfloor\frac{n+1}2\rfloor$；也檢查過 1 到 336 的奇數部分剛好 168 種，而 169 到 336 這 168 個數裡沒有誰整除誰。
+
+<div id="ex-101-q7"></div>
+
+!!! example "101 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. (10%) Let $S=\{1,2,\dots,n\}$.
+
+    (a) Prove that if $n$ is even then any $n/2+1$ subset of $S$ contains two numbers whose sum is $n+1$.
+
+    (b) In general, determine the value $k$ such that any $k$ subset of $S$ contains two numbers whose sum is $n+1$.
+
+    </div>
+
+    **這題在問什麼**　「$n/2+1$ subset」是「有 $n/2+1$ 個元素的子集合」，「$k$ subset」同理。
+
+    - (a) $n$ 是偶數時，從 1 到 $n$ 任選 $\frac n2+1$ 個不同的數，證明一定有兩個加起來是 $n+1$。例：$n=6$ 選 4 個，像 $\{1,2,3,4\}$ 裡有 ${3+4}=7$。
+    - (b) 一般的 $n$（奇數也要算），選幾個（$k$）才保證有兩個加起來是 $n+1$？要的是**最小**的 $k$，所以除了證明 $k$ 個夠，還要說明 $k-1$ 個不夠。
+
+    **怎麼解**
+
+    1. 籠子：加起來是 $n+1$ 的配對 $\{1,n\},{\{2,n-1\}},\dots$。
+    2. $n$ 是奇數時，中間的 $\frac{n+1}2$ 配不到別人（自己加自己不算，要兩個不同的數），自己一個籠子。
+    3. 選的數比籠子多，就有兩個落在同一對。
+    4. 再舉一個少一個就沒有的例子。
+
+    **詳解**　**(a)** 配對 $\{1,n\},{\{2,n-1\}},\dots,{\{\frac n2,\frac n2+1\}}$，每對加起來都是 $n+1$，共 $\frac n2$ 對（籠子）。選 $\frac n2+1$ 個，一定有兩個落在同一對。∎
 
     **(b)** n 是奇數時，中間的 $\frac{n+1}2$ 沒有伴（要兩個**不同**的數），自己一個籠子，共 $\frac{n-1}2$ 對加 1 個 → $\frac{n+1}2$ 個籠子。合起來：
 
@@ -5406,19 +5599,72 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     而且少一個不行：選 $1,2,\dots,\lfloor\frac{n+1}2\rfloor$，任兩個加起來最多 n，不會是 $n+1$。
 
-!!! example "105 Q1（15 分）：證明對任何正整數 n，都有一個只由 0 和 1 組成的 n 的倍數；用 $n=7$、$n=12$ 說明怎麼找"
-    **鴿子**：$1, 11, 111,\dots,\underbrace{11\cdots1}_{n+1}$，共 $n+1$ 個。**籠子**：除以 n 的餘數，n 種。有兩個餘數相同，大的減小的 $=11\cdots100\cdots0$，只有 0 和 1，而且是 n 的倍數。∎
+    **答案**：(b) $k={\lfloor\frac{n+1}2\rfloor+1}$（$n$ 是偶數時是 $\frac n2+1$，奇數時是 $\frac{n+3}2$）。
+
+    答案卷可以寫：(a) Let $n=2m$. Partition $S$ into the $m$ pairs $\{1,n\},{\{2,n-1\}},\dots,{\{m,m+1\}}$; the two numbers in each pair sum to $n+1$. A subset of $S$ with $m+1$ elements has, by the pigeonhole principle, two elements in the same pair, and these two numbers sum to $n+1$. ∎ (b) $k={\lfloor{(n+1)}/2\rfloor+1}$. For even $n$ this is (a). For odd $n={2m+1}$, partition $S$ into the $m$ pairs $\{1,n\},{\{2,n-1\}},\dots,{\{m,m+2\}}$ and the single set ${\{m+1\}}$, which is ${m+1}=\lfloor{(n+1)}/2\rfloor$ classes. A subset with $m+2$ elements has at most one element in ${\{m+1\}}$, so two of its elements lie in the same pair, and they sum to $n+1$. This $k$ is the smallest possible: the subset $\{1,2,\dots,\lfloor{(n+1)}/2\rfloor\}$ has $k-1$ elements, and any two of its elements sum to at most $n$.
+
+    **驗算**　$n=6$：$\{1,2,3\}$ 裡沒有兩個加起來是 7，再加 4、5、6 任何一個都會配到（$4+3$、$5+2$、$6+1$）。我也用程式對 $n=2$ 到 14 列出所有子集合，找到的最小 $k$ 都跟公式一樣。
+
+<div id="ex-105-q1"></div>
+
+!!! example "105 Q1（15%）"
+    <div class="en-q" markdown="1">
+
+    1\. (15) Show that for any positive integer $n$, there exists a *positive integer* $m$ such that $n$ divides $m$ (namely, $m=kn$ for some integer $k$), and the decimal digits of $m$ are only 0 and 1. For example, $n=7$, $m=1001$. In addition to show that this is true in general, use $n=7$ and $n=12$ to show how to find such $m$.
+
+    </div>
+
+    **這題在問什麼**　要證明：任何正整數 $n$，都有一個 $n$ 的倍數 $m$（$m$ 是正整數），十進位寫出來**只有 0 和 1**（the decimal digits of $m$ are only 0 and 1）。例：$n=7$ 時 $m=1001={7\times143}$。除了證明一般的情形，還要用 $n=7$、$n=12$ 示範怎麼找到 $m$（照你的證明一步一步算）。
+
+    **怎麼解**
+
+    1. 鴿子：$1,11,111,\dots$（1 個 1 到 $n+1$ 個 1），共 $n+1$ 個。
+    2. 籠子：除以 $n$ 的餘數，$n$ 種。
+    3. 有兩個餘數相同，大的減小的就是 $n$ 的倍數，寫出來是一串 1 接一串 0。
+    4. 示範時一個一個算餘數：餘數 0 直接就是答案；遇到重複的餘數就相減。
+
+    **詳解**　**鴿子**：$1, 11, 111,\dots,\underbrace{11\cdots1}_{n+1}$，共 $n+1$ 個。**籠子**：除以 n 的餘數，n 種。有兩個餘數相同，大的減小的 $=11\cdots100\cdots0$，只有 0 和 1，而且是 n 的倍數。∎
 
     | 幾個 1 | 1 | 11 | 111 | 1111 | 11111 | 111111 |
     |---|---|---|---|---|---|---|
     | 除以 7 的餘數 | 1 | 4 | 6 | 5 | 2 | **0** |
     | 除以 12 的餘數 | 1 | **11** | 3 | 7 | **11** | |
 
-    - **n＝7**：111111 的餘數直接是 0，$111111=7\times15873$。
-    - **n＝12**：11 和 11111 的餘數都是 11，$11111-11=11100=12\times925$。
+    - **n＝7**：111111 的餘數直接是 0，$111111={7\times15873}$。
+    - **n＝12**：11 和 11111 的餘數都是 11，${11111-11}=11100={12\times925}$。
 
-!!! example "106 Q5（10 分）：邊長 2 的正方形裡有 5 個點，證明有兩點的距離不超過 $\sqrt2$"
-    把正方形切成 4 個邊長 1 的小正方形（籠子），5 個點（鴿子）裡一定有兩個在同一個小正方形（含邊界）。小正方形裡最遠的兩點是對角，距離 $\sqrt{1^2+1^2}=\sqrt2$。∎
+    **餘數怎麼算比較快**：下一個數是「上一個 ×10＋1」，所以餘數也這樣算：新餘數 ＝（舊餘數 ×10＋1）除以 $n$ 的餘數。例如除以 7：1 → ${1\times10+1}=11$，餘 4 → ${4\times10+1}=41$，餘 6……不用除大數。
+
+    答案卷可以寫：For $i=1,2,\dots,n+1$, let $a_i$ be the number whose decimal digits are $i$ ones, that is, $a_i=11\cdots1$ ($i$ digits). Each $a_i$ leaves one of the $n$ remainders $0,1,\dots,n-1$ when divided by $n$. There are $n+1$ numbers, so by the pigeonhole principle there are $i\lt j$ with $a_i\equiv a_j\pmod n$. Then $m={a_j-a_i}$ is a positive multiple of $n$, and its decimal digits are $j-i$ ones followed by $i$ zeros, so they are only 0 and 1. ∎ For $n=7$: the remainders of $1,11,111,1111,11111,111111$ are $1,4,6,5,2,0$, so $111111$ itself is divisible by 7, and $m=111111={7\times15873}$. For $n=12$: the remainders of $1,11,111,1111,11111$ are $1,11,3,7,11$; $11$ and $11111$ have the same remainder, so $m={11111-11}=11100={12\times925}$.
+
+    **驗算**　${7\times15873}=111111$、${12\times925}=11100$ ✓。我也用程式對 $n=1$ 到 500 照這個方法找 $m$，每一個都找得到，而且只有 0 和 1。
+
+<div id="ex-106-q5"></div>
+
+!!! example "106 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. (10) Suppose that 5 points are chosen in a square whose sides have length 2. Show that there must be at least two points $p$ and $q$ such that the distance between them is no more than $\sqrt2$.
+
+    </div>
+
+    **這題在問什麼**　邊長 2 的正方形裡（含邊界）任意放 5 個點，要證明一定有兩個點 $p,q$，距離**不超過** $\sqrt2$（no more than，也就是 $\le\sqrt2$）。
+
+    **怎麼解**
+
+    1. 籠子：把正方形切成 4 個邊長 1 的小正方形。
+    2. 鴿子：5 個點，一定有兩個在同一個小正方形裡。
+    3. 同一個小正方形裡的兩點，距離最多是對角線長 $\sqrt2$。
+
+    **詳解**　把正方形切成 4 個邊長 1 的小正方形（籠子），5 個點（鴿子）裡一定有兩個在同一個小正方形（含邊界）。小正方形裡最遠的兩點是對角，距離 $\sqrt{1^2+1^2}=\sqrt2$。∎
+
+    **點剛好在切線上怎麼辦**：這個點同時屬於兩個（或四個）小正方形，隨便算進其中一個就好。每個小正方形都含邊界，「同一個小正方形裡的兩點距離 $\le\sqrt2$」照樣成立。
+
+    **$\sqrt2$ 不能再小**：4 個角各放一點、中心放一點。中心到每個角剛好 $\sqrt2$，角和角之間至少 2，所以最近的兩點剛好是 $\sqrt2$。
+
+    答案卷可以寫：Join the midpoints of opposite sides to divide the square into four unit squares, each including its boundary. Assign each of the 5 points to one unit square that contains it. There are 5 points and 4 unit squares, so by the pigeonhole principle some unit square contains two of the points, $p$ and $q$. Any two points of a unit square are at distance at most its diagonal, $\sqrt{1^2+1^2}=\sqrt2$. Hence the distance between $p$ and $q$ is no more than $\sqrt2$. ∎
+
+    **驗算**　我用程式在邊長 2 的正方形裡隨機放了十萬次 5 個點，每一次最近的兩點距離都 $\le\sqrt2$；「4 個角加中心」那組剛好等於 $\sqrt2$。
 
 #### 觀念小考
 
@@ -5620,9 +5866,9 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
 ### 6.7 考古題變化題 {#u6-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 111 Q1・換數字・反過來問）(a) 8 個相異正整數、最大不超過 32，證明一定有兩個不同的非空子集合，元素和相同。(b) 如果改成「6 個相異正整數、最大不超過 14」，同樣的鴿籠論證還能用嗎？
+**考古變化 1.**（改自 [111 Q1](#ex-111-q1)・換數字・反過來問）(a) 8 個相異正整數、最大不超過 32，證明一定有兩個不同的非空子集合，元素和相同。(b) 如果改成「6 個相異正整數、最大不超過 14」，同樣的鴿籠論證還能用嗎？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：(a) 換數字，練習先數鴿子、再算籠子；(b) 故意讓籠子比鴿子多，看論證在哪裡斷掉。
@@ -5633,7 +5879,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     - **注意**：推不出來不代表結論是錯的。我用程式檢查過，1 到 14 裡任選 6 個數，其實都會有兩個子集合的和相同，只是要用別的方法證明。
 
 
-**考古變化 2.**（改自 114 Q4・改條件）(a) 找 9 個相異實數排成一列，沒有長度 4 的遞增子序列，也沒有長度 4 的遞減子序列。(b) 10 個相異實數做得到嗎？
+**考古變化 2.**（改自 [114 Q4](#ex-114-q4)・改條件）(a) 找 9 個相異實數排成一列，沒有長度 4 的遞增子序列，也沒有長度 4 的遞減子序列。(b) 10 個相異實數做得到嗎？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題的 10 個數超過 $2^2+1=5$，是陷阱（不存在）；這題 9 個剛好是 $3^2$，**做得到**，要會構造。
@@ -5646,7 +5892,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     我用程式算過這個數列最長的遞增、遞減子序列都是 3。
 
 
-**考古變化 3.**（改自 112 Q3・換數字・反過來問）(a) 50 個大小都不同的倉庫排成一列，一定找得到多長的單調（遞增或遞減）子序列？(b) 至少要幾個倉庫，才保證有長度 10 的單調子序列？
+**考古變化 3.**（改自 [112 Q3](#ex-112-q3)・換數字・反過來問）(a) 50 個大小都不同的倉庫排成一列，一定找得到多長的單調（遞增或遞減）子序列？(b) 至少要幾個倉庫，才保證有長度 10 的單調子序列？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：(a) 換數字；(b) 反過來，給長度問最少要幾個。
@@ -5657,7 +5903,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     我用程式建了那個 81 個數的反例，最長的單調子序列確實只有 9。
 
 
-**考古變化 4.**（改自 115 B3・改條件）(a) 5 個人時，「一定有 3 人互相認識或 3 人互不認識」還成立嗎？證明或舉反例。(b) 17 個人，每兩人之間的關係是「朋友、敵人、陌生人」三種之一。證明一定有 3 個人，兩兩之間的關係都一樣。
+**考古變化 4.**（改自 [115 B3](#ex-115-b3)・改條件）(a) 5 個人時，「一定有 3 人互相認識或 3 人互不認識」還成立嗎？證明或舉反例。(b) 17 個人，每兩人之間的關係是「朋友、敵人、陌生人」三種之一。證明一定有 3 個人，兩兩之間的關係都一樣。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：(a) 少一個人，結論就不成立，要會舉反例；(b) 關係從兩種變三種，要把原題的論證套兩層。
@@ -5671,7 +5917,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     我用程式檢查過五邊形的例子，任 3 個人都不會兩兩認識或兩兩不認識。
 
 
-**考古變化 5.**（改自 100 Q2、106 Q1・實際操作）數列 $3,5,7,2,9,4$（6 個數），照原題的證明方法，找出一段連續的子數列，和是 6 的倍數。
+**考古變化 5.**（改自 [100 Q2、106 Q1](#ex-100-q2)・實際操作）數列 $3,5,7,2,9,4$（6 個數），照原題的證明方法，找出一段連續的子數列，和是 6 的倍數。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只證明「一定存在」；這題要照證明的步驟真的找出來，確定自己懂證明在做什麼。
@@ -5686,7 +5932,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     我用程式算過所有前綴和，這三段的和都是 6 的倍數。
 
 
-**考古變化 6.**（改自 100 Q7(c)、110 Q3・換數字）從 $\{1,2,\dots,300\}$ 裡至少要選幾個數，才保證一定有一個數整除另一個？並說明少一個為什麼不行。
+**考古變化 6.**（改自 [100 Q7(c)、110 Q3](#ex-100-q7c)・換數字）從 $\{1,2,\dots,300\}$ 裡至少要選幾個數，才保證一定有一個數整除另一個？並說明少一個為什麼不行。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題給了選幾個要你證明；這題反過來，要自己算出「最少幾個」，還要舉反例說明少一個不夠。
@@ -5698,7 +5944,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     我用程式數過奇數部分剛好 150 種，也檢查過 151 到 300 裡沒有誰整除誰。
 
 
-**考古變化 7.**（改自 101 Q7・換數字）$S=\{1,2,\dots,15\}$。至少要選幾個數，才保證有兩個數加起來是 16？
+**考古變化 7.**（改自 [101 Q7](#ex-101-q7)・換數字）$S=\{1,2,\dots,15\}$。至少要選幾個數，才保證有兩個數加起來是 16？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題 (a) 是偶數的 $n$；這題 $n=15$ 是奇數，要處理「中間那個數沒有伴」。
@@ -5710,7 +5956,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     我用程式檢查過所有 9 個數的選法都有一對加起來是 16，而 1 到 8 沒有。
 
 
-**考古變化 8.**（改自 105 Q1・換數字）照原題的鴿籠方法，找出只由 0 和 1 組成的 (a) 13 的倍數 (b) 6 的倍數。
+**考古變化 8.**（改自 [105 Q1](#ex-105-q1)・換數字）照原題的鴿籠方法，找出只由 0 和 1 組成的 (a) 13 的倍數 (b) 6 的倍數。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：換數字，練習照著證明的步驟算；(b) 會遇到「沒有餘數 0、要用兩個餘數相同的相減」的情況。
@@ -5721,7 +5967,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     我用程式算過每個餘數，答案一樣。
 
 
-**考古變化 9.**（改自 106 Q5・改形狀）邊長 2 的正三角形裡（含邊界）放 5 個點，證明一定有兩點的距離不超過 1。
+**考古變化 9.**（改自 [106 Q5](#ex-106-q5)・改形狀）邊長 2 的正三角形裡（含邊界）放 5 個點，證明一定有兩點的距離不超過 1。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：正方形換成正三角形，切法要跟著換。
