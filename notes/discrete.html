@@ -1049,7 +1049,7 @@ window.MathJax = {
 <tbody>
 <tr>
 <td><strong>有順序</strong>（排列）</td>
-<td><span class="arithmatex">\(P(n,r)=\dfrac{n!}{{(n-r)}!}\)</span></td>
+<td><span class="arithmatex">\(P(n,r)=\dfrac{n!}{ {(n-r)}!}\)</span></td>
 <td><span class="arithmatex">\(n^r\)</span></td>
 </tr>
 <tr>
@@ -1061,7 +1061,7 @@ window.MathJax = {
 </table>
 <p><strong>每個公式怎麼來的</strong>：</p>
 <ul>
-<li><span class="arithmatex">\(P(n,r)=n{(n-1)}\cdots{(n-r+1)}\)</span>：第 1 個位置有 <span class="arithmatex">\(n\)</span> 種、第 2 個位置剩 <span class="arithmatex">\(n-1\)</span> 種……第 <span class="arithmatex">\(r\)</span> 個位置剩 <span class="arithmatex">\(n-r+1\)</span> 種，連乘。寫成 <span class="arithmatex">\(\frac{n!}{{(n-r)}!}\)</span> 只是把後面沒用到的 <span class="arithmatex">\({(n-r)}!\)</span> 約掉。</li>
+<li><span class="arithmatex">\(P(n,r)=n{(n-1)}\cdots{(n-r+1)}\)</span>：第 1 個位置有 <span class="arithmatex">\(n\)</span> 種、第 2 個位置剩 <span class="arithmatex">\(n-1\)</span> 種……第 <span class="arithmatex">\(r\)</span> 個位置剩 <span class="arithmatex">\(n-r+1\)</span> 種，連乘。寫成 <span class="arithmatex">\(\frac{n!}{ {(n-r)}!}\)</span> 只是把後面沒用到的 <span class="arithmatex">\({(n-r)}!\)</span> 約掉。</li>
 <li><span class="arithmatex">\(n^r\)</span>：每個位置都有 <span class="arithmatex">\(n\)</span> 種，互不影響。</li>
 <li><span class="arithmatex">\(\binom nr=\frac{P(n,r)}{r!}=\frac{n!}{r!\,{(n-r)}!}\)</span>：每一組選法在排列裡被數了 <span class="arithmatex">\(r!\)</span> 次（觀念課的「組合 ＝ 排列 ÷ <span class="arithmatex">\(r!\)</span>」）。</li>
 <li><span class="arithmatex">\(\binom{n+r-1}{r}\)</span>：星星與隔板，<span class="arithmatex">\(r\)</span> 顆星、<span class="arithmatex">\(n-1\)</span> 根隔板，共 <span class="arithmatex">\(n+r-1\)</span> 個位置選 <span class="arithmatex">\(r\)</span> 個放星。</li>
@@ -1115,7 +1115,7 @@ window.MathJax = {
 <ul>
 <li><strong>不同球、不同箱、可空</strong>：每顆球各自挑一個箱子，<span class="arithmatex">\(k\times k\times\cdots\times k=k^n\)</span>。</li>
 <li><strong>相同球、不同箱、可空</strong>：星星與隔板，<span class="arithmatex">\(n\)</span> 顆星、<span class="arithmatex">\(k-1\)</span> 根隔板 → <span class="arithmatex">\(\binom{n+k-1}{k-1}\)</span>。</li>
-<li><strong>相同球、不同箱、不可空</strong>：<strong>先每箱放一顆</strong>，剩下 <span class="arithmatex">\(n-k\)</span> 顆隨便放 → <span class="arithmatex">\(\binom{{(n-k)}+k-1}{k-1}=\binom{n-1}{k-1}\)</span>。也可以想成 <span class="arithmatex">\(n\)</span> 顆星排一列有 <span class="arithmatex">\(n-1\)</span> 個空隙，挑 <span class="arithmatex">\(k-1\)</span> 個空隙插隔板（同一個空隙不能插兩根，所以每箱至少一顆）。</li>
+<li><strong>相同球、不同箱、不可空</strong>：<strong>先每箱放一顆</strong>，剩下 <span class="arithmatex">\(n-k\)</span> 顆隨便放 → <span class="arithmatex">\(\binom{ {(n-k)}+k-1}{k-1}=\binom{n-1}{k-1}\)</span>。也可以想成 <span class="arithmatex">\(n\)</span> 顆星排一列有 <span class="arithmatex">\(n-1\)</span> 個空隙，挑 <span class="arithmatex">\(k-1\)</span> 個空隙插隔板（同一個空隙不能插兩根，所以每箱至少一顆）。</li>
 <li><strong>不同球、相同箱</strong>：就是下面的 Stirling 數 <span class="arithmatex">\(S(n,k)\)</span>，<a href="#u1-stirling">下一節</a>完整講。可以空箱時，依「實際用了幾個箱子」分類相加。</li>
 <li><strong>不同球、不同箱、不可空</strong>：先分成 <span class="arithmatex">\(k\)</span> 組（<span class="arithmatex">\(S(n,k)\)</span> 種），再把 <span class="arithmatex">\(k\)</span> 組分給 <span class="arithmatex">\(k\)</span> 個有編號的箱子（<span class="arithmatex">\(k!\)</span> 種）。</li>
 <li><strong>相同球、相同箱</strong>：只看「每箱幾顆」，就是整數分割，<a href="#u1-stirling">下一節最後</a>有。<span class="arithmatex">\(p(n,k)\)</span> 是把 <span class="arithmatex">\(n\)</span> 拆成剛好 <span class="arithmatex">\(k\)</span> 個正整數相加的方法數；可以空箱時，依「實際用了幾個箱子」把 <span class="arithmatex">\(p(n,1)\)</span> 到 <span class="arithmatex">\(p(n,k)\)</span> 加起來。</li>
@@ -2426,7 +2426,7 @@ for i = 1 to 12
 <summary>看完整解答</summary>
 <ul>
 <li><strong>跟原題差在哪</strong>：正方形換成長方形，往右和往上的格數不一樣多。</li>
-<li><strong>想法</strong>：要往右 3 格、往上 5 格。依「右上用了幾步 <span class="arithmatex">\(d\)</span>」分類，剩下右 <span class="arithmatex">\(3-d\)</span> 步、上 <span class="arithmatex">\(5-d\)</span> 步：<span class="arithmatex">\(\frac{{(8-d)}!}{{(3-d)}!\,{(5-d)}!\,d!}\)</span>。</li>
+<li><strong>想法</strong>：要往右 3 格、往上 5 格。依「右上用了幾步 <span class="arithmatex">\(d\)</span>」分類，剩下右 <span class="arithmatex">\(3-d\)</span> 步、上 <span class="arithmatex">\(5-d\)</span> 步：<span class="arithmatex">\(\frac{ {(8-d)}!}{ {(3-d)}!\,{(5-d)}!\,d!}\)</span>。</li>
 <li><strong>四種情況</strong>：<span class="arithmatex">\(d=0\)</span>：<span class="arithmatex">\(\frac{8!}{3!\,5!}=56\)</span>；<span class="arithmatex">\(d=1\)</span>：<span class="arithmatex">\(\frac{7!}{2!\,4!\,1!}=105\)</span>；<span class="arithmatex">\(d=2\)</span>：<span class="arithmatex">\(\frac{6!}{1!\,3!\,2!}=60\)</span>；<span class="arithmatex">\(d=3\)</span>：<span class="arithmatex">\(\frac{5!}{0!\,2!\,3!}=10\)</span>。</li>
 <li><strong>答案</strong>：<span class="arithmatex">\(56+105+60+10=\)</span> <strong>231</strong>。</li>
 <li><strong>用填表驗算</strong>：<span class="arithmatex">\(f(i,j)=f(i-1,j)+f(i,j-1)+f(i-1,j-1)\)</span>，第一列、第一行都是 1，填到 (4, 6) 也是 231。</li>
@@ -2449,7 +2449,7 @@ for i = 1 to 12
 <summary>看完整解答</summary>
 <ul>
 <li><strong>跟原題差在哪</strong>：原題是加法型的 Pascal 恆等式（某人選或不選）；這題是乘法型，組合解釋要用「先選一群人、再選代表」。</li>
-<li><strong>代數證明</strong>：<span class="arithmatex">\(k\binom nk=k\cdot\frac{n!}{k!\,{(n-k)}!}=\frac{n!}{{(k-1)}!\,{(n-k)}!}=n\cdot\frac{{(n-1)}!}{{(k-1)}!\,{(n-k)}!}=n\binom{n-1}{k-1}\)</span>。∎</li>
+<li><strong>代數證明</strong>：<span class="arithmatex">\(k\binom nk=k\cdot\frac{n!}{k!\,{(n-k)}!}=\frac{n!}{ {(k-1)}!\,{(n-k)}!}=n\cdot\frac{ {(n-1)}!}{ {(k-1)}!\,{(n-k)}!}=n\binom{n-1}{k-1}\)</span>。∎</li>
 <li><strong>組合解釋</strong>：從 <span class="arithmatex">\(n\)</span> 個人選出 <span class="arithmatex">\(k\)</span> 人的委員會，再從委員會裡選一位主席。<ul>
 <li>左邊：先選委員會 <span class="arithmatex">\(\binom nk\)</span> 種，再從 <span class="arithmatex">\(k\)</span> 人裡選主席 <span class="arithmatex">\(k\)</span> 種。</li>
 <li>右邊：先選主席 <span class="arithmatex">\(n\)</span> 種，再從剩下 <span class="arithmatex">\(n-1\)</span> 人選其他 <span class="arithmatex">\(k-1\)</span> 位委員 <span class="arithmatex">\(\binom{n-1}{k-1}\)</span> 種。</li>
@@ -3742,10 +3742,10 @@ for i = 1 to 12
 <p>要求 <span class="arithmatex">\([x^n]\)</span>。直接數比較快：牛肉買 <span class="arithmatex">\(2k\)</span> 盒，剩下 <span class="arithmatex">\(n-2k\)</span> 盒分給豬和雞，豬可以是 <span class="arithmatex">\(0,1,\dots,n-2k\)</span> 盒（雞就是剩下的），有 <span class="arithmatex">\(n-2k+1\)</span> 種。把 <span class="arithmatex">\(k=0,1,2,\dots\)</span> 全部加起來。</p>
 <ul>
 <li><strong><span class="arithmatex">\(n\)</span> 偶數</strong>（例如 <span class="arithmatex">\(n=4\)</span>：<span class="arithmatex">\(5+3+1\)</span>）：每一項 <span class="arithmatex">\(n-2k+1\)</span> 都是奇數，從 <span class="arithmatex">\(n+1\)</span> 一路減 2 到 1，也就是 <span class="arithmatex">\(1+3+\cdots+{(n+1)}\)</span>。最後一個奇數 <span class="arithmatex">\(n+1=2m-1\)</span>，所以一共 <span class="arithmatex">\(m=\frac n2+1\)</span> 個奇數，由上面的公式 2，和是 <span class="arithmatex">\(\left(\frac n2+1\right)^2\)</span>。</li>
-<li><strong><span class="arithmatex">\(n\)</span> 奇數</strong>（例如 <span class="arithmatex">\(n=5\)</span>：<span class="arithmatex">\(6+4+2\)</span>）：每一項都是偶數，從 <span class="arithmatex">\(n+1\)</span> 一路減 2 到 2。每一項提出一個 2，括號裡就是 <span class="arithmatex">\(1+2+\cdots+m\)</span>，<span class="arithmatex">\(m=\frac{n+1}{2}\)</span>。由公式 1 是 <span class="arithmatex">\(\frac{m{(m+1)}}2\)</span>，乘回 2 得 <span class="arithmatex">\(m{(m+1)}=\frac{n+1}{2}\cdot\frac{n+3}{2}=\frac{{(n+1)}{(n+3)}}{4}\)</span>。</li>
+<li><strong><span class="arithmatex">\(n\)</span> 奇數</strong>（例如 <span class="arithmatex">\(n=5\)</span>：<span class="arithmatex">\(6+4+2\)</span>）：每一項都是偶數，從 <span class="arithmatex">\(n+1\)</span> 一路減 2 到 2。每一項提出一個 2，括號裡就是 <span class="arithmatex">\(1+2+\cdots+m\)</span>，<span class="arithmatex">\(m=\frac{n+1}{2}\)</span>。由公式 1 是 <span class="arithmatex">\(\frac{m{(m+1)}}2\)</span>，乘回 2 得 <span class="arithmatex">\(m{(m+1)}=\frac{n+1}{2}\cdot\frac{n+3}{2}=\frac{ {(n+1)}{(n+3)}}{4}\)</span>。</li>
 </ul>
-<p><strong>兩種情況合起來</strong>：<span class="arithmatex">\(n\)</span> 偶數時 <span class="arithmatex">\(\left(\frac n2+1\right)^2=\frac{(n+2)^2}{4}\)</span>；<span class="arithmatex">\(n\)</span> 奇數時 <span class="arithmatex">\(\frac{{(n+1)}{(n+3)}}{4}=\frac{{(n+2)^2}-1}{4}\)</span>。所以也可以合寫成 <span class="arithmatex">\(\left\lfloor\frac{(n+2)^2}{4}\right\rfloor\)</span>。</p>
-<p>答案卷可以寫：The generating function is <span class="arithmatex">\(A(x)=\frac1{{(1-x)^2}{(1-x^2)}}\)</span>, where the two factors <span class="arithmatex">\(\frac1{1-x}\)</span> are for pork and chicken, and <span class="arithmatex">\(\frac1{1-x^2}=1+x^2+x^4+\cdots\)</span> is for beef. If Alice buys <span class="arithmatex">\(2k\)</span> boxes of beef, the remaining <span class="arithmatex">\(n-2k\)</span> boxes of pork and chicken can be chosen in <span class="arithmatex">\(n-2k+1\)</span> ways. Hence the answer is <span class="arithmatex">\(\sum_{k=0}^{\lfloor n/2\rfloor}{(n-2k+1)}\)</span>, which equals <span class="arithmatex">\(\left(\frac n2+1\right)^2\)</span> if <span class="arithmatex">\(n\)</span> is even and <span class="arithmatex">\(\frac{{(n+1)}{(n+3)}}4\)</span> if <span class="arithmatex">\(n\)</span> is odd.</p>
+<p><strong>兩種情況合起來</strong>：<span class="arithmatex">\(n\)</span> 偶數時 <span class="arithmatex">\(\left(\frac n2+1\right)^2=\frac{(n+2)^2}{4}\)</span>；<span class="arithmatex">\(n\)</span> 奇數時 <span class="arithmatex">\(\frac{ {(n+1)}{(n+3)}}{4}=\frac{ {(n+2)^2}-1}{4}\)</span>。所以也可以合寫成 <span class="arithmatex">\(\left\lfloor\frac{(n+2)^2}{4}\right\rfloor\)</span>。</p>
+<p>答案卷可以寫：The generating function is <span class="arithmatex">\(A(x)=\frac1{ {(1-x)^2}{(1-x^2)}}\)</span>, where the two factors <span class="arithmatex">\(\frac1{1-x}\)</span> are for pork and chicken, and <span class="arithmatex">\(\frac1{1-x^2}=1+x^2+x^4+\cdots\)</span> is for beef. If Alice buys <span class="arithmatex">\(2k\)</span> boxes of beef, the remaining <span class="arithmatex">\(n-2k\)</span> boxes of pork and chicken can be chosen in <span class="arithmatex">\(n-2k+1\)</span> ways. Hence the answer is <span class="arithmatex">\(\sum_{k=0}^{\lfloor n/2\rfloor}{(n-2k+1)}\)</span>, which equals <span class="arithmatex">\(\left(\frac n2+1\right)^2\)</span> if <span class="arithmatex">\(n\)</span> is even and <span class="arithmatex">\(\frac{ {(n+1)}{(n+3)}}4\)</span> if <span class="arithmatex">\(n\)</span> is odd.</p>
 <p><strong>驗算</strong>　<span class="arithmatex">\(n=4\)</span>：牛肉 0、2、4 盒時豬雞各有 5、3、1 種，共 <span class="arithmatex">\(9={(2+1)^2}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(n=5\)</span>：牛肉 0、2、4 盒時各有 6、4、2 種，共 <span class="arithmatex">\(12=\frac{6\times8}{4}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。合寫的公式也一樣：<span class="arithmatex">\(\lfloor36/4\rfloor=9\)</span>、<span class="arithmatex">\(\lfloor49/4\rfloor=12\)</span>。我也用程式把 <span class="arithmatex">\(n\le30\)</span> 的買法全部列過。</p>
 </div>
 <div id="ex-112-q5"></div>
@@ -3859,7 +3859,7 @@ for i = 1 to 12
 </ol>
 <p><strong>詳解</strong>　(a) 0、2 用 <span class="arithmatex">\(\cosh x\)</span>，1 用 <span class="arithmatex">\(e^x\)</span>：<span class="arithmatex">\(\cosh^2x\cdot e^x=\frac{e^{2x}+2+e^{-2x}}{4}\cdot e^x=\frac{e^{3x}+2e^x+e^{-x}}{4}\)</span></p>
 <p><span class="arithmatex">\(\frac{x^n}{n!}\)</span> 的係數是 <span class="arithmatex">\(\frac{3^n+2\cdot1^n+{(-1)^n}}{4}\)</span>；<span class="arithmatex">\(n=26\)</span> 是偶數，個數 <span class="arithmatex">\(\frac{3^{26}+2+1}{4}\)</span>，除以全部 <span class="arithmatex">\(3^{26}\)</span> 得機率 <span class="arithmatex">\(\frac{3^{26}+3}{4\cdot3^{26}}\)</span>。</p>
-<p>(b) <span class="arithmatex">\(\sinh^2x\cosh x=\frac{{(e^{2x}-2+e^{-2x})}{(e^x+e^{-x})}}{8}=\frac{e^{3x}-e^x-e^{-x}+e^{-3x}}{8}\)</span></p>
+<p>(b) <span class="arithmatex">\(\sinh^2x\cosh x=\frac{ {(e^{2x}-2+e^{-2x})}{(e^x+e^{-x})}}{8}=\frac{e^{3x}-e^x-e^{-x}+e^{-3x}}{8}\)</span></p>
 <p>（<span class="arithmatex">\(\sinh^2x=\frac{(e^x-e^{-x})^2}{4}=\frac{e^{2x}-2+e^{-2x}}{4}\)</span>，再乘 <span class="arithmatex">\(\cosh x\)</span> 展開：<span class="arithmatex">\(e^{3x}+e^{x}-2e^{x}-2e^{-x}+e^{-x}+e^{-3x}\)</span>。）</p>
 <p><span class="arithmatex">\(n=26\)</span>：係數 <span class="arithmatex">\(\frac{3^{26}-1-{(-1)^{26}}+{(-3)^{26}}}{8}=\frac{3^{26}-1-1+3^{26}}{8}=\frac{3^{26}-1}{4}\)</span>，機率 <span class="arithmatex">\(\frac{3^{26}-1}{4\cdot3^{26}}\)</span>。</p>
 <p>答案卷可以寫：</p>
@@ -3887,7 +3887,7 @@ for i = 1 to 12
 <li>乘開取 <span class="arithmatex">\(\frac{x^{15}}{15!}\)</span> 的係數。</li>
 </ol>
 <p><strong>詳解</strong>　黑用 <span class="arithmatex">\(\sinh x\)</span>、紅用 <span class="arithmatex">\(\cosh x\)</span>，另外兩色用 <span class="arithmatex">\(e^x\)</span>：</p>
-<p><span class="arithmatex">\(\sinh x\cosh x=\frac{{(e^x-e^{-x})}{(e^x+e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}\)</span>，再乘 <span class="arithmatex">\(e^{2x}\)</span>：<span class="arithmatex">\(\frac{e^{4x}-1}{4}\)</span></p>
+<p><span class="arithmatex">\(\sinh x\cosh x=\frac{ {(e^x-e^{-x})}{(e^x+e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}\)</span>，再乘 <span class="arithmatex">\(e^{2x}\)</span>：<span class="arithmatex">\(\frac{e^{4x}-1}{4}\)</span></p>
 <p><span class="arithmatex">\(e^{4x}\)</span> 貢獻 <span class="arithmatex">\(\frac{4^n}{4}\)</span>；常數 <span class="arithmatex">\(-\frac14\)</span> 只影響 <span class="arithmatex">\(n=0\)</span>。<span class="arithmatex">\(n=15\)</span>：<span class="arithmatex">\(\frac{4^{15}}{4}=\)</span> <strong><span class="arithmatex">\(4^{14}\)</span></strong>。</p>
 <p>答案卷可以寫：Since there are 15 flags of each color, a signal is any sequence of 15 colors. Use exponential generating functions: black (odd) gives <span class="arithmatex">\(\frac{e^x-e^{-x}}2\)</span>, red (even) gives <span class="arithmatex">\(\frac{e^x+e^{-x}}2\)</span>, and white and blue give <span class="arithmatex">\(e^x\)</span> each. So the EGF is <span class="arithmatex">\(\frac{e^x-e^{-x}}2\cdot\frac{e^x+e^{-x}}2\cdot e^{2x}=\frac{e^{4x}-1}4\)</span>. The coefficient of <span class="arithmatex">\(\frac{x^{15}}{15!}\)</span> is <span class="arithmatex">\(\frac{4^{15}}4=4^{14}\)</span>.</p>
 <p><strong>驗算</strong>　把旗子數改成 2：公式給 <span class="arithmatex">\(\frac{4^2}{4}=4\)</span>。直接數：黑旗要奇數面，只能 1 面；紅旗要偶數面，只能 0 面；另一面是白或藍。黑旗在上或在下 2 種，另一面 2 色，共 <span class="arithmatex">\(2\times2=4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。答案 <span class="arithmatex">\(4^{14}\)</span> 剛好是全部 <span class="arithmatex">\(4^{15}\)</span> 個信號的四分之一。</p>
@@ -3901,9 +3901,9 @@ for i = 1 to 12
 <p><span class="arithmatex">\(x^k\cdot F(x)\)</span> 的 <span class="arithmatex">\(x^n\)</span> 係數，就是 <span class="arithmatex">\(F(x)\)</span> 的 <span class="arithmatex">\(x^{n-k}\)</span> 係數（<span class="arithmatex">\(n\lt k\)</span> 時是 0）。例：<span class="arithmatex">\(\frac{x^2}{(1-x)^5}\)</span> 的 <span class="arithmatex">\(x^7\)</span> 係數 ＝ <span class="arithmatex">\(\frac1{(1-x)^5}\)</span> 的 <span class="arithmatex">\(x^5\)</span> 係數 ＝ <span class="arithmatex">\(\binom{5+4}{4}=126\)</span>。</p>
 <h4 id="_28">部分分式：把分母拆開，每一項都變成等比級數</h4>
 <p><strong>為什麼要拆</strong>：<span class="arithmatex">\(\frac1{1-ax}=1+ax+a^2x^2+\cdots\)</span> 的 <span class="arithmatex">\(x^n\)</span> 係數就是 <span class="arithmatex">\(a^n\)</span>。分母有兩個以上的因式時，先拆成 <span class="arithmatex">\(\frac{A}{1-ax}+\frac{B}{1-bx}\)</span>，係數就是 <span class="arithmatex">\(A\,a^n+B\,b^n\)</span>。</p>
-<p><strong>例：<span class="arithmatex">\(\frac{1}{{(1-2x)}{(1-3x)}}\)</span></strong></p>
+<p><strong>例：<span class="arithmatex">\(\frac{1}{ {(1-2x)}{(1-3x)}}\)</span></strong></p>
 <ol>
-<li><strong>寫成兩項</strong>：<span class="arithmatex">\(\frac{1}{{(1-2x)}{(1-3x)}}=\frac{A}{1-2x}+\frac{B}{1-3x}\)</span>，兩邊乘分母：<span class="arithmatex">\({1=A{(1-3x)}+B{(1-2x)}}\)</span>。</li>
+<li><strong>寫成兩項</strong>：<span class="arithmatex">\(\frac{1}{ {(1-2x)}{(1-3x)}}=\frac{A}{1-2x}+\frac{B}{1-3x}\)</span>，兩邊乘分母：<span class="arithmatex">\({1=A{(1-3x)}+B{(1-2x)}}\)</span>。</li>
 <li><strong>代讓某一項消失的 <span class="arithmatex">\(x\)</span>（蓋住法）</strong>。上一步乘開分母之後，是對<strong>所有</strong> <span class="arithmatex">\(x\)</span> 都成立的等式，所以代哪個 <span class="arithmatex">\(x\)</span> 都可以，挑讓其中一項變成 0 的最省事：<ul>
 <li><span class="arithmatex">\(x=\frac12\)</span>（讓 <span class="arithmatex">\(1-2x=0\)</span>）：<span class="arithmatex">\(1=A\left(1-\frac32\right)\)</span>，<span class="arithmatex">\(A=-2\)</span>。</li>
 <li><span class="arithmatex">\(x=\frac13\)</span>（讓 <span class="arithmatex">\(1-3x=0\)</span>）：<span class="arithmatex">\(1=B\left(1-\frac23\right)\)</span>，<span class="arithmatex">\(B=3\)</span>。</li>
@@ -3916,7 +3916,7 @@ for i = 1 to 12
 <div class="arithmatex">\[\begin{aligned}\frac1{x-a}&amp;=\frac{1}{-a\left(1-\frac xa\right)}\\&amp;=-\frac1a\cdot\frac1{1-\frac xa}\\&amp;=-\frac1a\left(1+\frac xa+\frac{x^2}{a^2}+\cdots\right)\end{aligned}\]</div>
 <p>所以 <span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(-\frac1{a^{n+1}}\)</span>。例：<span class="arithmatex">\(\frac1{x-2}=-\frac12-\frac x4-\frac{x^2}8-\cdots\)</span>。</p>
 <p><strong>重根</strong>：<span class="arithmatex">\(\frac1{(1-ax)^2}\)</span> 的 <span class="arithmatex">\(x^n\)</span> 係數是 <span class="arithmatex">\({(n+1)}a^n\)</span>；一般 <span class="arithmatex">\(\frac1{(1-ax)^k}\)</span> 是 <span class="arithmatex">\(\binom{n+k-1}{k-1}a^n\)</span>（星星與隔板再乘 <span class="arithmatex">\(a^n\)</span>，推導見 <a href="#u3-1">3.1 的必背展開</a>）。例：<span class="arithmatex">\(\frac1{(1-2x)^2}=1+4x+12x^2+32x^3+\cdots\)</span>。</p>
-<p><strong>分子的次方 ≥ 分母</strong>：先做多項式除法，把多項式的部分分出來（它只影響前幾項）。如果分子只是 <span class="arithmatex">\(x^m\)</span>，用平移更快：例如 <span class="arithmatex">\(\frac{x^2}{{(1-x)}{(1-2x)}}\)</span>，先算 <span class="arithmatex">\(\frac1{{(1-x)}{(1-2x)}}\)</span> 的係數 <span class="arithmatex">\(2^{n+1}-1\)</span>，再往後移 2 格，<span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(2^{n-1}-1\)</span>（<span class="arithmatex">\(n\ge2\)</span>；<span class="arithmatex">\(n\lt 2\)</span> 時是 0）。</p>
+<p><strong>分子的次方 ≥ 分母</strong>：先做多項式除法，把多項式的部分分出來（它只影響前幾項）。如果分子只是 <span class="arithmatex">\(x^m\)</span>，用平移更快：例如 <span class="arithmatex">\(\frac{x^2}{ {(1-x)}{(1-2x)}}\)</span>，先算 <span class="arithmatex">\(\frac1{ {(1-x)}{(1-2x)}}\)</span> 的係數 <span class="arithmatex">\(2^{n+1}-1\)</span>，再往後移 2 格，<span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(2^{n-1}-1\)</span>（<span class="arithmatex">\(n\ge2\)</span>；<span class="arithmatex">\(n\lt 2\)</span> 時是 0）。</p>
 <div id="ex-107-q1"></div>
 
 <div class="admonition example">
@@ -3926,7 +3926,7 @@ for i = 1 to 12
 <p>(a) [10%] <span class="arithmatex">\(({(x^2-3x)}/{(1-x)^5})+3x^7+5\)</span>.</p>
 <p>(b) [10%] <span class="arithmatex">\(-2/({(x-1)}{(x-2)})\)</span>.</p>
 </div>
-<p><strong>這題在問什麼</strong>　把每個式子展開成 <span class="arithmatex">\(x\)</span> 的冪級數 <span class="arithmatex">\(c_0+c_1x+c_2x^2+\cdots\)</span>，求 <span class="arithmatex">\(x^7\)</span> 那一項的係數 <span class="arithmatex">\(c_7\)</span>，答案是一個數。(a) 是 <span class="arithmatex">\(\frac{x^2-3x}{(1-x)^5}\)</span> 再加上 <span class="arithmatex">\(3x^7+5\)</span>；(b) 是 <span class="arithmatex">\(\frac{-2}{{(x-1)}{(x-2)}}\)</span>。</p>
+<p><strong>這題在問什麼</strong>　把每個式子展開成 <span class="arithmatex">\(x\)</span> 的冪級數 <span class="arithmatex">\(c_0+c_1x+c_2x^2+\cdots\)</span>，求 <span class="arithmatex">\(x^7\)</span> 那一項的係數 <span class="arithmatex">\(c_7\)</span>，答案是一個數。(a) 是 <span class="arithmatex">\(\frac{x^2-3x}{(1-x)^5}\)</span> 再加上 <span class="arithmatex">\(3x^7+5\)</span>；(b) 是 <span class="arithmatex">\(\frac{-2}{ {(x-1)}{(x-2)}}\)</span>。</p>
 <p><strong>怎麼解</strong></p>
 <ol>
 <li>(a) 拆成三部分：<span class="arithmatex">\(\frac{x^2}{(1-x)^5}\)</span>、<span class="arithmatex">\(\frac{-3x}{(1-x)^5}\)</span>、<span class="arithmatex">\(3x^7+5\)</span>。分子的 <span class="arithmatex">\(x^2\)</span>、<span class="arithmatex">\(x\)</span> 用平移；<span class="arithmatex">\(\frac1{(1-x)^5}\)</span> 的 <span class="arithmatex">\(x^m\)</span> 係數是 <span class="arithmatex">\(\binom{m+4}{4}\)</span>。</li>
@@ -3941,15 +3941,15 @@ for i = 1 to 12
 <p><span class="arithmatex">\(126-630+3=\)</span> <strong>−501</strong>。</p>
 <p><strong>(b)（<span class="arithmatex">\(-\frac{255}{128}\)</span>）</strong>：</p>
 <ol>
-<li><strong>部分分式</strong>：<span class="arithmatex">\(\frac{-2}{{(x-1)}{(x-2)}}=\frac{A}{x-1}+\frac{B}{x-2}\)</span>，<span class="arithmatex">\({-2=A{(x-2)}+B{(x-1)}}\)</span>。代 <span class="arithmatex">\(x=1\)</span>：<span class="arithmatex">\(A=2\)</span>；代 <span class="arithmatex">\(x=2\)</span>：<span class="arithmatex">\(B=-2\)</span>。</li>
+<li><strong>部分分式</strong>：<span class="arithmatex">\(\frac{-2}{ {(x-1)}{(x-2)}}=\frac{A}{x-1}+\frac{B}{x-2}\)</span>，<span class="arithmatex">\({-2=A{(x-2)}+B{(x-1)}}\)</span>。代 <span class="arithmatex">\(x=1\)</span>：<span class="arithmatex">\(A=2\)</span>；代 <span class="arithmatex">\(x=2\)</span>：<span class="arithmatex">\(B=-2\)</span>。</li>
 <li><strong>換成等比級數</strong>：<span class="arithmatex">\(\frac1{x-1}\)</span> 的 <span class="arithmatex">\(x^n\)</span> 係數是 <span class="arithmatex">\(-1\)</span>；<span class="arithmatex">\(\frac1{x-2}\)</span> 的是 <span class="arithmatex">\(-\frac1{2^{n+1}}\)</span>。</li>
 <li><strong>係數</strong>：<span class="arithmatex">\(2\cdot{(-1)}-2\cdot\left(-\frac1{2^{n+1}}\right)=-2+\frac1{2^n}\)</span>。</li>
 <li><strong><span class="arithmatex">\(n=7\)</span></strong>：<span class="arithmatex">\(-2+\frac1{128}=\)</span> <strong><span class="arithmatex">\(-\frac{255}{128}\)</span></strong>。</li>
 </ol>
 <p>答案卷可以寫：</p>
 <p>(a) Since <span class="arithmatex">\(\frac1{(1-x)^5}=\sum_{m\ge0}\binom{m+4}{4}x^m\)</span>, the coefficient of <span class="arithmatex">\(x^7\)</span> in <span class="arithmatex">\(\frac{x^2}{(1-x)^5}\)</span> is <span class="arithmatex">\(\binom94=126\)</span>, and in <span class="arithmatex">\(\frac{-3x}{(1-x)^5}\)</span> it is <span class="arithmatex">\(-3\binom{10}4=-630\)</span>. The term <span class="arithmatex">\(3x^7+5\)</span> contributes 3. Hence the coefficient is <span class="arithmatex">\(126-630+3=-501\)</span>.</p>
-<p>(b) By partial fractions, <span class="arithmatex">\(\frac{-2}{{(x-1)}{(x-2)}}=\frac2{x-1}-\frac2{x-2}=-\frac2{1-x}+\frac1{1-x/2}\)</span>. So the coefficient of <span class="arithmatex">\(x^n\)</span> is <span class="arithmatex">\(-2+\frac1{2^n}\)</span>, and for <span class="arithmatex">\(n=7\)</span> it is <span class="arithmatex">\(-2+\frac1{128}=-\frac{255}{128}\)</span>.</p>
-<p><strong>驗算</strong>　(b) 看 <span class="arithmatex">\(n=0\)</span>：原式在 <span class="arithmatex">\(x=0\)</span> 是 <span class="arithmatex">\(\frac{-2}{{(-1)}{(-2)}}=-1\)</span>，公式給 <span class="arithmatex">\(-2+1=-1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。我也用程式把兩個式子都展開到 <span class="arithmatex">\(x^7\)</span>，係數分別是 −501 和 <span class="arithmatex">\(-\frac{255}{128}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>(b) By partial fractions, <span class="arithmatex">\(\frac{-2}{ {(x-1)}{(x-2)}}=\frac2{x-1}-\frac2{x-2}=-\frac2{1-x}+\frac1{1-x/2}\)</span>. So the coefficient of <span class="arithmatex">\(x^n\)</span> is <span class="arithmatex">\(-2+\frac1{2^n}\)</span>, and for <span class="arithmatex">\(n=7\)</span> it is <span class="arithmatex">\(-2+\frac1{128}=-\frac{255}{128}\)</span>.</p>
+<p><strong>驗算</strong>　(b) 看 <span class="arithmatex">\(n=0\)</span>：原式在 <span class="arithmatex">\(x=0\)</span> 是 <span class="arithmatex">\(\frac{-2}{ {(-1)}{(-2)}}=-1\)</span>，公式給 <span class="arithmatex">\(-2+1=-1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。我也用程式把兩個式子都展開到 <span class="arithmatex">\(x^7\)</span>，係數分別是 −501 和 <span class="arithmatex">\(-\frac{255}{128}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div id="ex-103-q5"></div>
 
@@ -3974,11 +3974,11 @@ for i = 1 to 12
 <li>(c) 分母分解成 <span class="arithmatex">\({(x-3)}{(x-5)}\)</span>，部分分式，每一項換成等比級數。</li>
 </ol>
 <p><strong>詳解</strong>　<strong>(a)（二項式定理）</strong>：<span class="arithmatex">\({(2+3x)^{1000}}=\sum_k\binom{1000}{k}2^{1000-k}(3x)^k\)</span>，所以 <span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(\binom{1000}{n}2^{1000-n}3^n\)</span>（<span class="arithmatex">\(0\le n\le1000\)</span>，其他是 0）。</p>
-<p><strong>(b)（平移）</strong>：每個因子先提出 <span class="arithmatex">\(x^7\)</span>：<span class="arithmatex">\(x^7+x^8+\cdots=x^7{(1+x+x^2+\cdots)}=\frac{x^7}{1-x}\)</span>，九個相乘得 <span class="arithmatex">\({(x^7+x^8+\cdots)^9}=x^{63}\cdot\frac{1}{(1-x)^9}\)</span>。所以 <span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(\frac1{(1-x)^9}\)</span> 的 <span class="arithmatex">\(x^{n-63}\)</span> 係數 <span class="arithmatex">\(=\binom{{(n-63)}+8}{8}=\binom{n-55}{8}\)</span>（<span class="arithmatex">\(n\ge63\)</span>；<span class="arithmatex">\(n\lt 63\)</span> 時是 0）。白話：9 個變數各至少 7，總和 <span class="arithmatex">\(n\)</span> 的整數解數。</p>
+<p><strong>(b)（平移）</strong>：每個因子先提出 <span class="arithmatex">\(x^7\)</span>：<span class="arithmatex">\(x^7+x^8+\cdots=x^7{(1+x+x^2+\cdots)}=\frac{x^7}{1-x}\)</span>，九個相乘得 <span class="arithmatex">\({(x^7+x^8+\cdots)^9}=x^{63}\cdot\frac{1}{(1-x)^9}\)</span>。所以 <span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(\frac1{(1-x)^9}\)</span> 的 <span class="arithmatex">\(x^{n-63}\)</span> 係數 <span class="arithmatex">\(=\binom{ {(n-63)}+8}{8}=\binom{n-55}{8}\)</span>（<span class="arithmatex">\(n\ge63\)</span>；<span class="arithmatex">\(n\lt 63\)</span> 時是 0）。白話：9 個變數各至少 7，總和 <span class="arithmatex">\(n\)</span> 的整數解數。</p>
 <p><strong>(c)（部分分式）</strong>：</p>
 <ol>
 <li><strong>分解分母</strong>：<span class="arithmatex">\({x^2-8x+15={(x-3)}{(x-5)}}\)</span>。</li>
-<li><strong>拆開</strong>：<span class="arithmatex">\(\frac{4}{{(x-3)}{(x-5)}}=\frac{A}{x-3}+\frac{B}{x-5}\)</span>，代 <span class="arithmatex">\(x=3\)</span>：<span class="arithmatex">\(4=A{(-2)}\)</span>，<span class="arithmatex">\(A=-2\)</span>；代 <span class="arithmatex">\(x=5\)</span>：<span class="arithmatex">\(4=B(2)\)</span>，<span class="arithmatex">\(B=2\)</span>。</li>
+<li><strong>拆開</strong>：<span class="arithmatex">\(\frac{4}{ {(x-3)}{(x-5)}}=\frac{A}{x-3}+\frac{B}{x-5}\)</span>，代 <span class="arithmatex">\(x=3\)</span>：<span class="arithmatex">\(4=A{(-2)}\)</span>，<span class="arithmatex">\(A=-2\)</span>；代 <span class="arithmatex">\(x=5\)</span>：<span class="arithmatex">\(4=B(2)\)</span>，<span class="arithmatex">\(B=2\)</span>。</li>
 <li><strong>換成等比級數</strong>：<span class="arithmatex">\(\frac1{x-a}\)</span> 的 <span class="arithmatex">\(x^n\)</span> 係數是 <span class="arithmatex">\(-\frac1{a^{n+1}}\)</span>。</li>
 <li><strong>答案</strong>：<span class="arithmatex">\(-2\cdot\left(-\frac1{3^{n+1}}\right)+2\cdot\left(-\frac1{5^{n+1}}\right)=\frac{2}{3^{n+1}}-\frac{2}{5^{n+1}}\)</span>。</li>
 </ol>
@@ -4019,7 +4019,7 @@ for i = 1 to 12
 <div class="arithmatex">\[\begin{aligned}A&amp;=\frac{1-2x}{(1-3x)(1-5x)}\\&amp;=\frac{-1/2}{1-3x}+\frac{3/2}{1-5x}\end{aligned}\]</div>
 <p>部分分式的係數：令 <span class="arithmatex">\(1-2x=\alpha{(1-5x)}+\beta{(1-3x)}\)</span>，<span class="arithmatex">\(x=\frac13\)</span> 得 <span class="arithmatex">\(\alpha=-\frac12\)</span>，<span class="arithmatex">\(x=\frac15\)</span> 得 <span class="arithmatex">\(\beta=\frac32\)</span>。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\(a_n=\frac{3\cdot5^n-3^n}{2}\)</span>。</p>
-<p>答案卷可以寫：Let <span class="arithmatex">\(A(x)=\sum_{n\ge0}a_nx^n\)</span>. Multiplying the recurrence by <span class="arithmatex">\(x^{n+2}\)</span> and summing over <span class="arithmatex">\(n\ge0\)</span> gives <span class="arithmatex">\((A(x)-1-6x)-8x\,(A(x)-1)+15x^2A(x)=0\)</span>. So <span class="arithmatex">\({A(x){(1-8x+15x^2)}=1-2x}\)</span>, and <span class="arithmatex">\(A(x)=\frac{1-2x}{{(1-3x)}{(1-5x)}}=\frac{-1/2}{1-3x}+\frac{3/2}{1-5x}\)</span>. Therefore <span class="arithmatex">\(a_n=\frac32\cdot5^n-\frac12\cdot3^n\)</span> for <span class="arithmatex">\(n\ge0\)</span>.</p>
+<p>答案卷可以寫：Let <span class="arithmatex">\(A(x)=\sum_{n\ge0}a_nx^n\)</span>. Multiplying the recurrence by <span class="arithmatex">\(x^{n+2}\)</span> and summing over <span class="arithmatex">\(n\ge0\)</span> gives <span class="arithmatex">\((A(x)-1-6x)-8x\,(A(x)-1)+15x^2A(x)=0\)</span>. So <span class="arithmatex">\({A(x){(1-8x+15x^2)}=1-2x}\)</span>, and <span class="arithmatex">\(A(x)=\frac{1-2x}{ {(1-3x)}{(1-5x)}}=\frac{-1/2}{1-3x}+\frac{3/2}{1-5x}\)</span>. Therefore <span class="arithmatex">\(a_n=\frac32\cdot5^n-\frac12\cdot3^n\)</span> for <span class="arithmatex">\(n\ge0\)</span>.</p>
 <p><strong>驗算</strong>　<span class="arithmatex">\(a_0=\frac{3-1}{2}=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>、<span class="arithmatex">\(a_1=\frac{15-3}{2}=6\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。再用遞迴算 <span class="arithmatex">\({a_2=8a_1-15a_0=48-15=33}\)</span>，公式給 <span class="arithmatex">\(\frac{3\cdot25-9}{2}=33\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。也可以用特徵方程式對答案：<span class="arithmatex">\(r^2-8r+15=0\)</span> 的根是 3 和 5，跟分母 <span class="arithmatex">\({(1-3x)}{(1-5x)}\)</span> 對得上。</p>
 </div>
 <h3 id="u3-part">3.4 整數分割的生成函數</h3>
@@ -4182,7 +4182,7 @@ for i = 1 to 12
 <ol>
 <li><span class="arithmatex">\(\dfrac{1}{(1-x)^3}\)</span></li>
 <li><span class="arithmatex">\({(1+x)}{(1+x^2)}{(1+x^3)}\)</span></li>
-<li><span class="arithmatex">\(\dfrac{1}{{(1-x)}{(1-x^2)}{(1-x^3)}}\)</span></li>
+<li><span class="arithmatex">\(\dfrac{1}{ {(1-x)}{(1-x^2)}{(1-x^3)}}\)</span></li>
 <li><span class="arithmatex">\(\dfrac{1}{1-x^3}\)</span></li>
 </ol>
 <details class="quiz">
@@ -4244,7 +4244,7 @@ for i = 1 to 12
 </details>
 </div>
 <div class="mcq" data-ans="1">
-<p><strong>C-3.</strong> <span class="arithmatex">\(\frac{1}{{(1-x)}{(1-2x)}}\)</span> 的 <span class="arithmatex">\(x^5\)</span> 係數是多少？</p>
+<p><strong>C-3.</strong> <span class="arithmatex">\(\frac{1}{ {(1-x)}{(1-2x)}}\)</span> 的 <span class="arithmatex">\(x^5\)</span> 係數是多少？</p>
 <ol>
 <li>63</li>
 <li>31</li>
@@ -4261,7 +4261,7 @@ for i = 1 to 12
 </details>
 </div>
 <div class="mcq" data-ans="2">
-<p><strong>C-4.</strong> <span class="arithmatex">\(\frac{1}{{(1-2x)}{(1-3x)}}=\frac{A}{1-2x}+\frac{B}{1-3x}\)</span>，<span class="arithmatex">\(A\)</span> 是多少？</p>
+<p><strong>C-4.</strong> <span class="arithmatex">\(\frac{1}{ {(1-2x)}{(1-3x)}}=\frac{A}{1-2x}+\frac{B}{1-3x}\)</span>，<span class="arithmatex">\(A\)</span> 是多少？</p>
 <ol>
 <li>2</li>
 <li>−2</li>
@@ -4300,7 +4300,7 @@ for i = 1 to 12
 <summary>看參考答案</summary>
 <ol>
 <li><strong>列方程式</strong>：<span class="arithmatex">\(A(x)=\sum a_nx^n\)</span>。<span class="arithmatex">\(A-a_0-a_1x=5x{(A-a_0)}-6x^2A\)</span>，代入初始值：<span class="arithmatex">\(A{(1-5x+6x^2)}=1+4x-5x=1-x\)</span>。</li>
-<li><strong>分母分解</strong>：<span class="arithmatex">\({1-5x+6x^2={(1-2x)}{(1-3x)}}\)</span>，所以 <span class="arithmatex">\(A=\frac{1-x}{{(1-2x)}{(1-3x)}}\)</span>。</li>
+<li><strong>分母分解</strong>：<span class="arithmatex">\({1-5x+6x^2={(1-2x)}{(1-3x)}}\)</span>，所以 <span class="arithmatex">\(A=\frac{1-x}{ {(1-2x)}{(1-3x)}}\)</span>。</li>
 <li><strong>部分分式</strong>：<span class="arithmatex">\(1-x=\alpha{(1-3x)}+\beta{(1-2x)}\)</span>。<span class="arithmatex">\(x=\frac12\)</span>：<span class="arithmatex">\(\frac12=-\frac12\alpha\)</span>，<span class="arithmatex">\(\alpha=-1\)</span>；<span class="arithmatex">\(x=\frac13\)</span>：<span class="arithmatex">\(\frac23=\frac13\beta\)</span>，<span class="arithmatex">\(\beta=2\)</span>。</li>
 <li><strong>答案</strong>：<span class="arithmatex">\(a_n=2\cdot3^n-2^n\)</span>。驗算 <span class="arithmatex">\(a_0=1\)</span>、<span class="arithmatex">\(a_1=6-2=4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>、<span class="arithmatex">\(a_2=18-4=14=5\times4-6\times1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
 </ol>
@@ -4324,7 +4324,7 @@ for i = 1 to 12
 <ul>
 <li><strong>跟原題差在哪</strong>：原題三個數列相乘後化成前綴和；這題是兩個等比數列，用部分分式拆開最快。</li>
 <li><strong>生成函數相乘</strong>：<span class="arithmatex">\(C(x)=\frac{1}{1-2x}\cdot\frac{1}{1+x}\)</span>。</li>
-<li><strong>部分分式</strong>：<span class="arithmatex">\(\frac{1}{{(1-2x)}{(1+x)}}=\frac{\alpha}{1-2x}+\frac{\beta}{1+x}\)</span>，<span class="arithmatex">\(1=\alpha{(1+x)}+\beta{(1-2x)}\)</span>。代 <span class="arithmatex">\(x=-1\)</span>：<span class="arithmatex">\(1=3\beta\)</span>，<span class="arithmatex">\(\beta=\frac13\)</span>；代 <span class="arithmatex">\(x=\frac12\)</span>：<span class="arithmatex">\(1=\frac32\alpha\)</span>，<span class="arithmatex">\(\alpha=\frac23\)</span>。</li>
+<li><strong>部分分式</strong>：<span class="arithmatex">\(\frac{1}{ {(1-2x)}{(1+x)}}=\frac{\alpha}{1-2x}+\frac{\beta}{1+x}\)</span>，<span class="arithmatex">\(1=\alpha{(1+x)}+\beta{(1-2x)}\)</span>。代 <span class="arithmatex">\(x=-1\)</span>：<span class="arithmatex">\(1=3\beta\)</span>，<span class="arithmatex">\(\beta=\frac13\)</span>；代 <span class="arithmatex">\(x=\frac12\)</span>：<span class="arithmatex">\(1=\frac32\alpha\)</span>，<span class="arithmatex">\(\alpha=\frac23\)</span>。</li>
 <li><strong>答案</strong>：<span class="arithmatex">\(c_n=\frac23\cdot2^n+\frac13{(-1)^n}=\frac{2^{n+1}+{(-1)^n}}{3}\)</span>。</li>
 <li><strong>驗算</strong>：<span class="arithmatex">\(c_0=a_0b_0=1\)</span>，公式 <span class="arithmatex">\(\frac{2+1}{3}=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\({c_1=a_0b_1+a_1b_0=-1+2=1}\)</span>，公式 <span class="arithmatex">\(\frac{4-1}{3}=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
 </ul>
@@ -4351,7 +4351,7 @@ for i = 1 to 12
 <ul>
 <li><strong>跟原題差在哪</strong>：原題 (b) 三個數字都有限制；這題只限制兩個，沒有限制的 2 用 <span class="arithmatex">\(e^x\)</span>。</li>
 <li><strong>指數生成函數</strong>：<span class="arithmatex">\(\cosh x\cdot\sinh x\cdot e^x=\frac{e^{2x}-e^{-2x}}{4}\cdot e^x=\frac{e^{3x}-e^{-x}}{4}\)</span>。
-  （<span class="arithmatex">\(\cosh x\sinh x=\frac{{(e^x+e^{-x})}{(e^x-e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}\)</span>。）</li>
+  （<span class="arithmatex">\(\cosh x\sinh x=\frac{ {(e^x+e^{-x})}{(e^x-e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}\)</span>。）</li>
 <li><strong>一般式</strong>：<span class="arithmatex">\(\frac{3^n-{(-1)^n}}{4}\)</span>。</li>
 <li><strong><span class="arithmatex">\(n=26\)</span></strong>：<span class="arithmatex">\({(-1)^{26}}=1\)</span>，個數 <span class="arithmatex">\(\frac{3^{26}-1}{4}\)</span>，機率 <span class="arithmatex">\(\frac{3^{26}-1}{4\cdot3^{26}}\)</span>（差一點點就是 <span class="arithmatex">\(\frac14\)</span>）。</li>
 <li><strong>小例子</strong>：<span class="arithmatex">\(n=1\)</span>：只有「1」，公式 <span class="arithmatex">\(\frac{3+1}{4}=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
@@ -4369,7 +4369,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式（記錄黑旗、紅旗奇偶的動態規劃）算過 <span class="arithmatex">\(n=15\)</span>，答案一樣。</p>
 </details>
-<p><strong>考古變化 6.</strong>（改自 <a href="#ex-107-q1">107 Q1</a>・換數字）求 <span class="arithmatex">\(x^6\)</span> 的係數：(a) <span class="arithmatex">\(\frac{x^3-2x}{(1-x)^4}+2x^6-1\)</span> (b) <span class="arithmatex">\(\frac{3}{{(x-1)}{(x-4)}}\)</span></p>
+<p><strong>考古變化 6.</strong>（改自 <a href="#ex-107-q1">107 Q1</a>・換數字）求 <span class="arithmatex">\(x^6\)</span> 的係數：(a) <span class="arithmatex">\(\frac{x^3-2x}{(1-x)^4}+2x^6-1\)</span> (b) <span class="arithmatex">\(\frac{3}{ {(x-1)}{(x-4)}}\)</span></p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -4381,10 +4381,10 @@ for i = 1 to 12
 <li>合起來 <span class="arithmatex">\(20-112+2=\)</span> <strong>−90</strong>。</li>
 </ul>
 </li>
-<li><strong>(b) 部分分式</strong>：<span class="arithmatex">\(\frac{3}{{(x-1)}{(x-4)}}=\frac{A}{x-1}+\frac{B}{x-4}\)</span>，<span class="arithmatex">\(3=A{(x-4)}+B{(x-1)}\)</span>。代 <span class="arithmatex">\(x=1\)</span>：<span class="arithmatex">\(A=-1\)</span>；代 <span class="arithmatex">\(x=4\)</span>：<span class="arithmatex">\(B=1\)</span>。<ul>
+<li><strong>(b) 部分分式</strong>：<span class="arithmatex">\(\frac{3}{ {(x-1)}{(x-4)}}=\frac{A}{x-1}+\frac{B}{x-4}\)</span>，<span class="arithmatex">\(3=A{(x-4)}+B{(x-1)}\)</span>。代 <span class="arithmatex">\(x=1\)</span>：<span class="arithmatex">\(A=-1\)</span>；代 <span class="arithmatex">\(x=4\)</span>：<span class="arithmatex">\(B=1\)</span>。<ul>
 <li><span class="arithmatex">\(\frac{1}{x-a}\)</span> 的 <span class="arithmatex">\(x^n\)</span> 係數是 <span class="arithmatex">\(-\frac{1}{a^{n+1}}\)</span>，所以係數是 <span class="arithmatex">\({(-1)}\cdot{(-1)}+1\cdot\left(-\frac{1}{4^{n+1}}\right)=1-\frac{1}{4^{n+1}}\)</span>。</li>
 <li><span class="arithmatex">\(n=6\)</span>：<span class="arithmatex">\(1-\frac{1}{4^7}=\)</span> <strong><span class="arithmatex">\(\frac{16383}{16384}\)</span></strong>。</li>
-<li>驗算 <span class="arithmatex">\(n=0\)</span>：原式在 <span class="arithmatex">\(x=0\)</span> 是 <span class="arithmatex">\(\frac{3}{{(-1)}{(-4)}}=\frac34\)</span>，公式給 <span class="arithmatex">\(1-\frac14=\frac34\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
+<li>驗算 <span class="arithmatex">\(n=0\)</span>：原式在 <span class="arithmatex">\(x=0\)</span> 是 <span class="arithmatex">\(\frac{3}{ {(-1)}{(-4)}}=\frac34\)</span>，公式給 <span class="arithmatex">\(1-\frac14=\frac34\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
 </ul>
 </li>
 </ul>
@@ -4396,8 +4396,8 @@ for i = 1 to 12
 <ul>
 <li><strong>跟原題差在哪</strong>：三小題的技巧跟原題一樣（二項式定理、平移、部分分式），數字和符號換了；(a) 有負號要小心。</li>
 <li><strong>(a)</strong>：<span class="arithmatex">\({(1-2x)^{50}}=\sum_k\binom{50}{k}{(-2x)^k}\)</span>，所以係數是 <span class="arithmatex">\(\binom{50}{n}{(-2)^n}\)</span>（<span class="arithmatex">\(0\le n\le50\)</span>，其他是 0）。</li>
-<li><strong>(b)</strong>：每個因子提出 <span class="arithmatex">\(x^3\)</span>：<span class="arithmatex">\({(x^3+x^4+\cdots)^5}=x^{15}\cdot\frac{1}{(1-x)^5}\)</span>。<span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(\frac{1}{(1-x)^5}\)</span> 的 <span class="arithmatex">\(x^{n-15}\)</span> 係數 <span class="arithmatex">\(\binom{{(n-15)}+4}{4}=\binom{n-11}{4}\)</span>（<span class="arithmatex">\(n\ge15\)</span>；<span class="arithmatex">\(n\lt 15\)</span> 時是 0）。白話：5 個變數各至少 3、總和 <span class="arithmatex">\(n\)</span> 的整數解數。</li>
-<li><strong>(c)</strong>：<span class="arithmatex">\({x^2-5x+6={(x-2)}{(x-3)}}\)</span>。<span class="arithmatex">\(\frac{6}{{(x-2)}{(x-3)}}=\frac{A}{x-2}+\frac{B}{x-3}\)</span>，代 <span class="arithmatex">\(x=2\)</span>：<span class="arithmatex">\(6=-A\)</span>，<span class="arithmatex">\(A=-6\)</span>；代 <span class="arithmatex">\(x=3\)</span>：<span class="arithmatex">\(B=6\)</span>。係數是 <span class="arithmatex">\(-6\cdot\left(-\frac{1}{2^{n+1}}\right)+6\cdot\left(-\frac{1}{3^{n+1}}\right)=\frac{3}{2^n}-\frac{2}{3^n}\)</span>。</li>
+<li><strong>(b)</strong>：每個因子提出 <span class="arithmatex">\(x^3\)</span>：<span class="arithmatex">\({(x^3+x^4+\cdots)^5}=x^{15}\cdot\frac{1}{(1-x)^5}\)</span>。<span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(\frac{1}{(1-x)^5}\)</span> 的 <span class="arithmatex">\(x^{n-15}\)</span> 係數 <span class="arithmatex">\(\binom{ {(n-15)}+4}{4}=\binom{n-11}{4}\)</span>（<span class="arithmatex">\(n\ge15\)</span>；<span class="arithmatex">\(n\lt 15\)</span> 時是 0）。白話：5 個變數各至少 3、總和 <span class="arithmatex">\(n\)</span> 的整數解數。</li>
+<li><strong>(c)</strong>：<span class="arithmatex">\({x^2-5x+6={(x-2)}{(x-3)}}\)</span>。<span class="arithmatex">\(\frac{6}{ {(x-2)}{(x-3)}}=\frac{A}{x-2}+\frac{B}{x-3}\)</span>，代 <span class="arithmatex">\(x=2\)</span>：<span class="arithmatex">\(6=-A\)</span>，<span class="arithmatex">\(A=-6\)</span>；代 <span class="arithmatex">\(x=3\)</span>：<span class="arithmatex">\(B=6\)</span>。係數是 <span class="arithmatex">\(-6\cdot\left(-\frac{1}{2^{n+1}}\right)+6\cdot\left(-\frac{1}{3^{n+1}}\right)=\frac{3}{2^n}-\frac{2}{3^n}\)</span>。</li>
 <li><strong>驗算 (c) 的 <span class="arithmatex">\(n=0\)</span></strong>：原式在 <span class="arithmatex">\(x=0\)</span> 是 <span class="arithmatex">\(\frac66=1\)</span>，公式給 <span class="arithmatex">\(3-2=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
 </ul>
 <p>我用程式把三個式子都展開到 <span class="arithmatex">\(x^{30}\)</span> 比對過，答案一樣。</p>
@@ -4409,7 +4409,7 @@ for i = 1 to 12
 <li><strong>跟原題差在哪</strong>：特徵根換成 2 和 3，初始值也換了；步驟完全一樣。</li>
 <li><strong>兩邊乘 <span class="arithmatex">\(x^{n+2}\)</span> 再加總</strong>：<span class="arithmatex">\({(A-a_0-a_1x)}-5x{(A-a_0)}+6x^2A=0\)</span>。</li>
 <li><strong>代初始值</strong>：<span class="arithmatex">\({(A-2-5x)}-5x{(A-2)}+6x^2A=0\)</span>，整理成 <span class="arithmatex">\(A{(1-5x+6x^2)}=2+5x-10x=2-5x\)</span>。</li>
-<li><strong>部分分式</strong>：<span class="arithmatex">\(A=\frac{2-5x}{{(1-2x)}{(1-3x)}}=\frac{\alpha}{1-2x}+\frac{\beta}{1-3x}\)</span>，<span class="arithmatex">\(2-5x=\alpha{(1-3x)}+\beta{(1-2x)}\)</span>。代 <span class="arithmatex">\(x=\frac12\)</span>：<span class="arithmatex">\(-\frac12=-\frac12\alpha\)</span>，<span class="arithmatex">\(\alpha=1\)</span>；代 <span class="arithmatex">\(x=\frac13\)</span>：<span class="arithmatex">\(\frac13=\frac13\beta\)</span>，<span class="arithmatex">\(\beta=1\)</span>。</li>
+<li><strong>部分分式</strong>：<span class="arithmatex">\(A=\frac{2-5x}{ {(1-2x)}{(1-3x)}}=\frac{\alpha}{1-2x}+\frac{\beta}{1-3x}\)</span>，<span class="arithmatex">\(2-5x=\alpha{(1-3x)}+\beta{(1-2x)}\)</span>。代 <span class="arithmatex">\(x=\frac12\)</span>：<span class="arithmatex">\(-\frac12=-\frac12\alpha\)</span>，<span class="arithmatex">\(\alpha=1\)</span>；代 <span class="arithmatex">\(x=\frac13\)</span>：<span class="arithmatex">\(\frac13=\frac13\beta\)</span>，<span class="arithmatex">\(\beta=1\)</span>。</li>
 <li><strong>答案</strong>：<span class="arithmatex">\(a_n=2^n+3^n\)</span>。驗算 <span class="arithmatex">\(a_1=2+3=5\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>、<span class="arithmatex">\(a_2=5\cdot5-6\cdot2=13=4+9\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
 </ul>
 <p>我用程式把遞迴算到 <span class="arithmatex">\(n=24\)</span>，跟公式一樣。</p>

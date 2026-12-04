@@ -105,8 +105,22 @@ def pad_display_math(text):
     return "\n".join(out)
 
 
+LIQUID = re.compile(r"\{[{%]")
+
+
+def liquid_guard(slug, text):
+    """GitHub Pages 會用 Jekyll（Liquid）讀整個 repo，notes/src/*.md 也在內：
+    出現「{{」或「{%」整個網站就部署失敗。公式裡真的需要時，中間加空格寫成「{ {」。"""
+    bad = [str(i + 1) for i, line in enumerate(text.split("\n")) if LIQUID.search(line)]
+    if bad:
+        sys.exit("%s.md 第 %s 行有「{{」或「{%%」：GitHub Pages 的 Jekyll 會當成 Liquid 語法，部署會失敗。"
+                 "請在兩個大括號中間加空格，寫成「{ {」。" % (slug, "、".join(bad[:10])))
+
+
 def build(slug, label):
-    src = pad_display_math((SRC / f"{slug}.md").read_text(encoding="utf-8"))
+    raw = (SRC / f"{slug}.md").read_text(encoding="utf-8")
+    liquid_guard(slug, raw)
+    src = pad_display_math(raw)
     m = re.match(r"^#\s+(.+)\n", src)
     title = m.group(1).strip() if m else label
     md = markdown.Markdown(extensions=[
