@@ -7051,7 +7051,7 @@ for i = 1 to 12
 <td>一群人裡有兩人朋友數一樣</td>
 <td>人</td>
 <td>朋友數</td>
-<td>101 Q3（見 <a href="#u10-1">10.1</a>）</td>
+<td><a href="#ex-101-q3">101 Q3</a></td>
 </tr>
 </tbody>
 </table>
@@ -10775,9 +10775,9 @@ for i = 1 to 12
 <p><strong>為什麼剛好一條路徑</strong>：連通，所以至少有一條。如果 x 到 y 有兩條不同的路徑，它們會在某個點分開、之後又在某個點會合，中間這兩段接起來就是一個環，跟「沒有環」矛盾。</p>
 <h4 id="_87">證明的三種套路</h4>
 <ol>
-<li><strong>看最長的路徑</strong>：最長路徑的端點，鄰居一定都在這條路徑上，不然路徑還可以再延長。（100 Q6、101 Q4）</li>
-<li><strong>數度數</strong>：握手定理加上不等式。（100 Q6 的第二種證法）</li>
-<li><strong>反證法</strong>：假設不連通（或兩個都是平面圖），算出矛盾。（104 Q6、100 Q4）</li>
+<li><strong>看最長的路徑</strong>：最長路徑的端點，鄰居一定都在這條路徑上，不然路徑還可以再延長。（<a href="#ex-100-q6">100 Q6</a>、<a href="#ex-101-q4">101 Q4</a>）</li>
+<li><strong>數度數</strong>：握手定理加上不等式。（<a href="#ex-100-q6">100 Q6</a> 的第二種證法）</li>
+<li><strong>反證法</strong>：假設不連通（或兩個都是平面圖），算出矛盾。（<a href="#ex-104-q6">104 Q6</a>、<a href="#ex-100-q4">100 Q4</a>）</li>
 </ol>
 <figure class="fig">
 <svg viewBox="0 0 360 214" role="img" aria-label="最長路徑 v0、v1、…、v4。情況一：v0 的另一個鄰居 w 在路徑上，例如 v3，就會繞成一個環。情況二：w 不在路徑上，w 接在 v0 前面得到更長的路徑。兩種都不行，所以在樹裡 v0 的度數是 1。">
@@ -10822,7 +10822,7 @@ for i = 1 to 12
 <figcaption>套路 1 的兩種情況：最長路徑的端點如果還有別的鄰居，不是繞成環，就是路徑還能再變長</figcaption>
 </figure>
 
-<p>鴿籠也常出現：度數的可能值比點數少，就有兩點度數一樣（101 Q3）。</p>
+<p>鴿籠也常出現：度數的可能值比點數少，就有兩點度數一樣（<a href="#ex-101-q3">101 Q3</a>）。</p>
 <div class="admonition key">
 <p class="admonition-title">圖論題要做什麼</p>
 <table>
@@ -10873,32 +10873,101 @@ for i = 1 to 12
 <p><span class="arithmatex">\(K_{m,n}\)</span> 有 <span class="arithmatex">\(mn\)</span> 條邊：<span class="arithmatex">\(12m=72\)</span>，<strong>m ＝ 6</strong>。<span class="arithmatex">\(K_{3,4}\)</span> 有 <span class="arithmatex">\(3+4=\)</span> <strong>7 個點</strong>、<span class="arithmatex">\(3\times4=\)</span> <strong>12 條邊</strong>。</p>
 </details>
 <h3 id="u10-1">10.1 樹與連通</h3>
+<div id="ex-100-q6"></div>
+
 <div class="admonition example">
-<p class="admonition-title">100 Q6（10%）：(a) 樹至少有 2 個點時，至少有 2 個度數 1 的點 (b) 能不能有更強的定理：「點數超過 α 的樹，至少有 β（＞2）個度數 1 的點」？</p>
-<p><strong>(a) 證法一：看最長的路徑</strong>。在樹裡取一條最長的路徑 <span class="arithmatex">\(v_0,v_1,\dots,v_k\)</span>（樹連通、至少 2 個點，所以 <span class="arithmatex">\(k\ge1\)</span>）。假設 <span class="arithmatex">\(\deg(v_0)\ge2\)</span>，<span class="arithmatex">\(v_0\)</span> 除了 <span class="arithmatex">\(v_1\)</span> 還有另一個鄰居 w：</p>
+<p class="admonition-title">100 Q6（10%）</p>
+<div class="en-q" markdown="1">
+<p>6. (10%) A <em>tree</em> is a connected graph without cycles.</p>
+<p>(a) (5%) Show that if <span class="arithmatex">\(G\)</span> is a tree of more than 1 vertex, then <span class="arithmatex">\(G\)</span> has at least 2 vertices of degree 1.</p>
+<p>(b) (5%) Can there be a stronger theorem:</p>
+<p>If <span class="arithmatex">\(G\)</span> is a tree of more than <span class="arithmatex">\(\alpha\)</span> vertices, then <span class="arithmatex">\(G\)</span> has at least <span class="arithmatex">\(\beta\)</span> vertices of degree 1.</p>
+<p>for some <span class="arithmatex">\(\alpha\)</span> and <span class="arithmatex">\(\beta\gt2\)</span>. Justify your answer.</p>
+</div>
+<p><strong>這題在問什麼</strong>　樹（tree）是連通、沒有環的圖。度數 1 的點就是只連出一條邊的點（樹的葉子）。</p>
+<ul>
+<li>(a) 證明：超過 1 個點的樹，至少有 2 個度數 1 的點。</li>
+<li>(b) 問能不能把 (a) 加強成「點數超過 <span class="arithmatex">\(\alpha\)</span> 的樹，至少有 <span class="arithmatex">\(\beta\)</span> 個度數 1 的點」，而且 <span class="arithmatex">\(\beta\gt2\)</span>。例如「超過 100 個點的樹，至少有 3 個度數 1 的點」對不對？要回答能或不能，並說明理由（justify）。</li>
+</ul>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>(a) 兩種想法任選一種：看樹裡最長的路徑，它的兩個端點一定是度數 1；或用度數總和 <span class="arithmatex">\(2n-2\)</span> 反證。</li>
+<li>(b) 想想有沒有「點很多、度數 1 的點卻很少」的樹：把點排成一直線就是。一個反例就能說明「不能」。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>(a) 證法一：看最長的路徑</strong>。在樹裡取一條最長的路徑 <span class="arithmatex">\(v_0,v_1,\dots,v_k\)</span>（樹連通、至少 2 個點，所以 <span class="arithmatex">\(k\ge1\)</span>）。假設 <span class="arithmatex">\(\deg(v_0)\ge2\)</span>，<span class="arithmatex">\(v_0\)</span> 除了 <span class="arithmatex">\(v_1\)</span> 還有另一個鄰居 w：</p>
 <ul>
 <li>w 在路徑上：<span class="arithmatex">\(v_0\)</span> 經過路徑走到 w，再走邊 <span class="arithmatex">\(wv_0\)</span> 回來，形成環，但樹沒有環，矛盾。</li>
 <li>w 不在路徑上：<span class="arithmatex">\(w,v_0,\dots,v_k\)</span> 是更長的路徑，跟「最長」矛盾。</li>
 </ul>
 <p>所以 <span class="arithmatex">\(\deg(v_0)=1\)</span>；同理 <span class="arithmatex">\(\deg(v_k)=1\)</span>。<span class="arithmatex">\(v_0\ne v_k\)</span>，所以至少 2 個。∎</p>
-<p><strong>(a) 證法二：數度數</strong>。n 個點的樹有 <span class="arithmatex">\(n-1\)</span> 條邊，度數總和 <span class="arithmatex">\(2n-2\)</span>。樹連通、<span class="arithmatex">\(n\ge2\)</span>，每個點度數至少 1。如果度數 1 的點最多只有 1 個，其他 <span class="arithmatex">\(n-1\)</span> 個點度數都至少 2，總和至少 <span class="arithmatex">\(1+2(n-1)=2n-1\gt 2n-2\)</span>，矛盾。∎</p>
+<p><strong>(a) 證法二：數度數</strong>。n 個點的樹有 <span class="arithmatex">\(n-1\)</span> 條邊，度數總和 <span class="arithmatex">\(2n-2\)</span>。樹連通、<span class="arithmatex">\(n\ge2\)</span>，每個點度數至少 1。如果度數 1 的點最多只有 1 個，其他 <span class="arithmatex">\(n-1\)</span> 個點度數都至少 2，總和至少 <span class="arithmatex">\({1+2{(n-1)}}={2n-1}\gt {2n-2}\)</span>，矛盾。∎</p>
 <p><strong>(b) 不能</strong>。路徑 <span class="arithmatex">\(P_n\)</span>（n 個點排成一直線）是一棵樹，不管 n 多大都<strong>只有 2 個</strong>度數 1 的點（兩端）。所以不論 α 多大，「至少 β＞2 個」都有反例。</p>
+<p>答案卷可以寫：(a) Let <span class="arithmatex">\(G\)</span> be a tree with <span class="arithmatex">\(n\ge2\)</span> vertices, and take a longest path <span class="arithmatex">\(v_0,v_1,\dots,v_k\)</span> in <span class="arithmatex">\(G\)</span>; since <span class="arithmatex">\(G\)</span> is connected and <span class="arithmatex">\(n\ge2\)</span>, <span class="arithmatex">\(k\ge1\)</span>. Suppose <span class="arithmatex">\(\deg(v_0)\ge2\)</span>, and let <span class="arithmatex">\(w\ne v_1\)</span> be another neighbor of <span class="arithmatex">\(v_0\)</span>. If <span class="arithmatex">\(w=v_i\)</span> for some <span class="arithmatex">\(i\ge2\)</span>, then <span class="arithmatex">\(v_0,v_1,\dots,v_i,v_0\)</span> is a cycle, which is impossible in a tree. If <span class="arithmatex">\(w\)</span> is not on the path, then <span class="arithmatex">\(w,v_0,v_1,\dots,v_k\)</span> is a longer path, a contradiction. Hence <span class="arithmatex">\(\deg(v_0)=1\)</span>, and in the same way <span class="arithmatex">\(\deg(v_k)=1\)</span>. Since <span class="arithmatex">\(v_0\ne v_k\)</span>, <span class="arithmatex">\(G\)</span> has at least 2 vertices of degree 1. ∎ (b) No. Given any <span class="arithmatex">\(\alpha\)</span>, take an integer <span class="arithmatex">\(n\gt\alpha\)</span> and the path <span class="arithmatex">\(P_n\)</span> with vertices <span class="arithmatex">\(u_1,u_2,\dots,u_n\)</span> and edges <span class="arithmatex">\(u_iu_{i+1}\)</span> (<span class="arithmatex">\(1\le i\le {n-1}\)</span>). <span class="arithmatex">\(P_n\)</span> is a tree with more than <span class="arithmatex">\(\alpha\)</span> vertices, but only <span class="arithmatex">\(u_1\)</span> and <span class="arithmatex">\(u_n\)</span> have degree 1. So the stronger statement fails for every <span class="arithmatex">\(\beta\gt2\)</span>.</p>
+<p><strong>驗算</strong>　我用程式把 2 到 8 個點的所有樹都列出來（8 個點就有 <span class="arithmatex">\(8^6=262144\)</span> 棵），每一棵都至少有 2 個度數 1 的點，度數總和也都是 <span class="arithmatex">\(2n-2\)</span>。(b) 的反例：<span class="arithmatex">\(P_n\)</span> 不管 <span class="arithmatex">\(n\)</span> 多大，度數 1 的點都只有兩端 2 個。</p>
 </div>
+<div id="ex-101-q4"></div>
+
 <div class="admonition example">
-<p class="admonition-title">101 Q4（10%）：簡單圖 G 的最小度數 ≥ k，證明 G 有一條長度至少 k 的路徑</p>
-<p>取一條最長的路徑 <span class="arithmatex">\(v_0,v_1,\dots,v_\ell\)</span>。<span class="arithmatex">\(v_0\)</span> 的鄰居都在這條路徑上，不然可以接在前面變得更長。<span class="arithmatex">\(v_0\)</span> 至少有 k 個鄰居，簡單圖沒有 loop，鄰居不會是 <span class="arithmatex">\(v_0\)</span> 自己，所以這 k 個鄰居都在 <span class="arithmatex">\(\{v_1,\dots,v_\ell\}\)</span> 裡，因此 <span class="arithmatex">\(\ell\ge k\)</span>。∎</p>
+<p class="admonition-title">101 Q4（10%）</p>
+<div class="en-q" markdown="1">
+<p>4. (10%) Let <span class="arithmatex">\(G\)</span> be a simple graph. A <em>path</em> of <span class="arithmatex">\(G\)</span> is a sequence of distinct vertices <span class="arithmatex">\(v_0,v_1,\dots,v_k\)</span> such that <span class="arithmatex">\(v_{i-1}\)</span> and <span class="arithmatex">\(v_i\)</span> are adjacent for each <span class="arithmatex">\(i=1,2,\dots,k\)</span>. The <em>length</em> of the path <span class="arithmatex">\(v_0,v_1,\dots,v_k\)</span> is <span class="arithmatex">\(k\)</span>. The <em>degree</em> of a vertex is the number of edges incident to that vertex. Show that if the minimum degree of <span class="arithmatex">\(G\)</span> is greater than or equal to <span class="arithmatex">\(k\)</span>, then <span class="arithmatex">\(G\)</span> has a path whose length is at least <span class="arithmatex">\(k\)</span>.</p>
 </div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(G\)</span> 是簡單圖（simple graph：沒有 loop，兩點之間最多一條邊）。題目先定義三個名詞：</p>
+<ul>
+<li>路徑（path）：一串<strong>互不相同</strong>的點 <span class="arithmatex">\(v_0,v_1,\dots,v_k\)</span>，相鄰兩個之間有邊。</li>
+<li>路徑的長度（length）是 <span class="arithmatex">\(k\)</span>，也就是邊數，不是點數。</li>
+<li>度數（degree）：碰到這個點的邊數。</li>
+</ul>
+<p>要證明：如果每個點的度數都至少 <span class="arithmatex">\(k\)</span>（最小度數 ≥ k），圖裡一定有一條長度至少 <span class="arithmatex">\(k\)</span> 的路徑。例：<span class="arithmatex">\(k=2\)</span> 時，每個點至少連出 2 條邊，就一定找得到 3 個不同的點 <span class="arithmatex">\(v_0,v_1,v_2\)</span> 連成的路徑。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>取一條<strong>最長</strong>的路徑（點數有限，一定有最長的）。</li>
+<li>看路徑的起點 <span class="arithmatex">\(v_0\)</span>：它的鄰居都在路徑上，不然可以接在前面，得到更長的路徑。</li>
+<li><span class="arithmatex">\(v_0\)</span> 至少有 <span class="arithmatex">\(k\)</span> 個鄰居，都在 <span class="arithmatex">\(v_1,\dots,v_\ell\)</span> 裡面，所以 <span class="arithmatex">\(\ell\ge k\)</span>。</li>
+</ol>
+<p><strong>詳解</strong>　取一條最長的路徑 <span class="arithmatex">\(v_0,v_1,\dots,v_\ell\)</span>。<span class="arithmatex">\(v_0\)</span> 的鄰居都在這條路徑上，不然可以接在前面變得更長。<span class="arithmatex">\(v_0\)</span> 至少有 k 個鄰居，簡單圖沒有 loop，鄰居不會是 <span class="arithmatex">\(v_0\)</span> 自己，所以這 k 個鄰居都在 <span class="arithmatex">\(\{v_1,\dots,v_\ell\}\)</span> 裡，因此 <span class="arithmatex">\(\ell\ge k\)</span>。∎</p>
+<p>答案卷可以寫：Since <span class="arithmatex">\(G\)</span> has finitely many vertices, it has a longest path <span class="arithmatex">\(v_0,v_1,\dots,v_\ell\)</span>. Every neighbor of <span class="arithmatex">\(v_0\)</span> lies on this path: if <span class="arithmatex">\(w\)</span> were a neighbor of <span class="arithmatex">\(v_0\)</span> not on the path, then <span class="arithmatex">\(w,v_0,v_1,\dots,v_\ell\)</span> would be a longer path. Since <span class="arithmatex">\(G\)</span> is simple, <span class="arithmatex">\(v_0\)</span> is not adjacent to itself, and its neighbors are distinct vertices. So the at least <span class="arithmatex">\(k\)</span> neighbors of <span class="arithmatex">\(v_0\)</span> are among the <span class="arithmatex">\(\ell\)</span> vertices <span class="arithmatex">\(v_1,\dots,v_\ell\)</span>, which gives <span class="arithmatex">\(\ell\ge k\)</span>. Hence <span class="arithmatex">\(G\)</span> has a path of length at least <span class="arithmatex">\(k\)</span>. ∎</p>
+<p><strong>驗算</strong>　我用程式把 1 到 6 個點的所有簡單圖（6 個點就有 <span class="arithmatex">\(2^{15}=32768\)</span> 個）都找出最長的路徑，長度都不小於最小度數。<span class="arithmatex">\(K_{k+1}\)</span>（<span class="arithmatex">\(k+1\)</span> 個點兩兩相連）的最小度數是 <span class="arithmatex">\(k\)</span>，最長的路徑剛好是 <span class="arithmatex">\(k\)</span>，所以「至少 <span class="arithmatex">\(k\)</span>」不能再加強。</p>
+</div>
+<div id="ex-104-q6"></div>
+
 <div class="admonition example">
-<p class="admonition-title">104 Q6（10%）：loop-free 圖，<span class="arithmatex">\(|V|=n\ge2\)</span>，任兩個不同的點都有 <span class="arithmatex">\(\deg(x)+\deg(y)\ge n-1\)</span>。證明 G 連通</p>
-<p><strong>假設</strong>：題目只說沒有 loop，答案要補上「兩點之間最多一條邊」。不然一對點之間畫很多條邊，度數可以很大，圖卻不連通。</p>
-<p><strong>反證</strong>：假設 G 不連通，取 x、y 在不同的連通分量（connected component），兩個分量的點數是 a、b，<span class="arithmatex">\(a+b\le n\)</span>。x 的鄰居只能在自己的分量裡，最多 <span class="arithmatex">\(a-1\)</span> 個；y 最多 <span class="arithmatex">\(b-1\)</span> 個。</p>
+<p class="admonition-title">104 Q6（10%）</p>
+<div class="en-q" markdown="1">
+<p>6. [10%] Let <span class="arithmatex">\(G={(V,E)}\)</span> be a loop-free graph with <span class="arithmatex">\(|V|=n\ge2\)</span>. For all <span class="arithmatex">\(x,y\in V\)</span> and <span class="arithmatex">\(x\ne y\)</span>, <span class="arithmatex">\({\deg(x)+\deg(y)}\ge {n-1}\)</span>. Prove that <span class="arithmatex">\(G\)</span> is connected.</p>
+</div>
+<p><strong>這題在問什麼</strong>　<span class="arithmatex">\(G\)</span> 沒有 loop（自己連到自己的邊），有 <span class="arithmatex">\(n\ge2\)</span> 個點。條件是：任挑兩個不同的點，它們的度數加起來至少 <span class="arithmatex">\(n-1\)</span>。要證明 <span class="arithmatex">\(G\)</span> 連通（connected：任兩點之間都有路走得到）。例：<span class="arithmatex">\(n=4\)</span> 時，任兩點的度數和至少 3。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>反證：假設不連通，就有兩個點 x、y 在不同的連通分量（connected component，圖裡互相走得到的一塊）。</li>
+<li>x 的鄰居只能在 x 自己那一塊，y 也是，所以兩個度數都受「自己那一塊的點數 − 1」限制。</li>
+<li>兩塊加起來最多 n 個點，推出度數和最多 <span class="arithmatex">\(n-2\)</span>，跟條件矛盾。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>假設</strong>：題目只說沒有 loop，答案要補上「兩點之間最多一條邊」。不然一對點之間畫很多條邊，度數可以很大，圖卻不連通。</p>
+<p><strong>反證</strong>：假設 G 不連通，取 x、y 在不同的連通分量（connected component），兩個分量的點數是 a、b，<span class="arithmatex">\({a+b}\le n\)</span>。x 的鄰居只能在自己的分量裡，最多 <span class="arithmatex">\(a-1\)</span> 個；y 最多 <span class="arithmatex">\(b-1\)</span> 個。</p>
 <div class="arithmatex">\[\begin{aligned}&amp;\deg(x)+\deg(y)\\&amp;\le(a-1)+(b-1)\\&amp;\le n-2\lt n-1\end{aligned}\]</div>
 <p>跟題目矛盾，所以 G 連通。∎</p>
+<p>答案卷可以寫：We assume that there is at most one edge between any two vertices (with multiple edges the statement is false). Suppose, for a contradiction, that <span class="arithmatex">\(G\)</span> is not connected. Take vertices <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> in different components <span class="arithmatex">\(C_1\)</span> and <span class="arithmatex">\(C_2\)</span>, where <span class="arithmatex">\(|C_1|=a\)</span> and <span class="arithmatex">\(|C_2|=b\)</span>; then <span class="arithmatex">\({a+b}\le n\)</span>. Every neighbor of <span class="arithmatex">\(x\)</span> lies in <span class="arithmatex">\(C_1\)</span> and is different from <span class="arithmatex">\(x\)</span>, so <span class="arithmatex">\(\deg(x)\le {a-1}\)</span>; similarly <span class="arithmatex">\(\deg(y)\le {b-1}\)</span>. Hence <span class="arithmatex">\({\deg(x)+\deg(y)}\le {a+b-2}\le {n-2}\lt {n-1}\)</span>, which contradicts the hypothesis. Therefore <span class="arithmatex">\(G\)</span> is connected. ∎</p>
+<p><strong>驗算</strong>　我用程式把 2 到 6 個點的所有簡單圖都檢查過：符合條件的全部連通。條件不能再放寬：兩個分開的三角形（<span class="arithmatex">\(n=6\)</span>），不同三角形的兩點度數和是 <span class="arithmatex">\({2+2}=4={n-2}\)</span>，圖不連通。允許重邊就不成立：4 個點分成兩對，每對之間畫 3 條邊，每個點的度數都是 3，任兩點的度數和 <span class="arithmatex">\(6\ge3\)</span>，圖卻不連通。</p>
 </div>
+<div id="ex-101-q3"></div>
+
 <div class="admonition example">
-<p class="admonition-title">101 Q3（10%）：朋友關係是對稱的；證明兩人以上的團體裡，一定有兩個人的朋友數一樣</p>
-<p>人當點、朋友當邊，要證明：<strong>簡單圖至少 2 個點時，一定有兩個點度數相同</strong>。</p>
+<p class="admonition-title">101 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. (10%) Assume that, for any two people <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span>, <span class="arithmatex">\(x\)</span> is a friend of <span class="arithmatex">\(y\)</span> if and only if <span class="arithmatex">\(y\)</span> is a friend of <span class="arithmatex">\(x\)</span>. Show that, in any group of two or more people, there are always two people with exactly the same number of friends inside the group.</p>
+</div>
+<p><strong>這題在問什麼</strong>　朋友關係是對稱的：<span class="arithmatex">\(x\)</span> 是 <span class="arithmatex">\(y\)</span> 的朋友，若且唯若 <span class="arithmatex">\(y\)</span> 是 <span class="arithmatex">\(x\)</span> 的朋友。要證明：任何兩人以上的團體裡，一定有兩個人在團體裡的朋友數<strong>剛好一樣多</strong>。只算團體裡的朋友，自己不算自己的朋友。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>換成圖：人當點、朋友當邊，朋友數就是度數。要證明：簡單圖至少 2 個點時，一定有兩個點度數相同。</li>
+<li>n 個點的度數只能是 <span class="arithmatex">\(0,1,\dots,n-1\)</span>，共 n 種。</li>
+<li>0 和 <span class="arithmatex">\(n-1\)</span> 不會同時出現，所以實際上最多 <span class="arithmatex">\(n-1\)</span> 種；n 個點放進 <span class="arithmatex">\(n-1\)</span> 種度數，用鴿籠（<a href="#u6-1">6.1</a>）。</li>
+</ol>
+<p><strong>詳解</strong>　人當點、朋友當邊，要證明：<strong>簡單圖至少 2 個點時，一定有兩個點度數相同</strong>。</p>
 <p>n 個點，每個點的度數可能是 <span class="arithmatex">\(0,1,\dots,n-1\)</span>，共 n 種。但 0 和 <span class="arithmatex">\(n-1\)</span> <strong>不會同時出現</strong>：度數 <span class="arithmatex">\(n-1\)</span> 的人跟每個人都是朋友，就不會有人朋友數是 0。所以實際上最多 <span class="arithmatex">\(n-1\)</span> 種值。n 個人放進 <span class="arithmatex">\(n-1\)</span> 種度數，由鴿籠，一定有兩人一樣。∎</p>
+<p>答案卷可以寫：Let the group have <span class="arithmatex">\(n\ge2\)</span> people. Represent each person by a vertex, and join two people by an edge when they are friends; since friendship is symmetric and a person is not counted as their own friend, this is a simple graph, and the number of friends of a person is the degree of the vertex. Each degree is one of <span class="arithmatex">\(0,1,\dots,n-1\)</span>. The values <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(n-1\)</span> cannot both occur: a person with <span class="arithmatex">\(n-1\)</span> friends is a friend of everyone else, so nobody has 0 friends. Hence the <span class="arithmatex">\(n\)</span> degrees take at most <span class="arithmatex">\(n-1\)</span> different values, and by the pigeonhole principle two people have the same number of friends. ∎</p>
+<p><strong>驗算</strong>　我用程式把 2 到 6 個點的所有簡單圖都檢查過，每一個都有兩個點度數相同；另外隨機產生 2 萬個 7 到 14 個點的圖，也都一樣。</p>
 </div>
 <h3 id="u10-2">10.2 二分圖</h3>
 <p><strong>二分圖（bipartite graph）</strong>：點可以分成兩群 X、Y，<strong>每條邊都一端在 X、一端在 Y</strong>，同一群裡沒有邊。換個說法：點能塗兩種顏色，相鄰的點顏色不同。</p>
@@ -10906,19 +10975,42 @@ for i = 1 to 12
 <p><strong>怎麼檢查</strong>：從一點開始塗 X，它的鄰居塗 Y，鄰居的鄰居塗 X……（就是 BFS 一層一層往外，偶數層 X、奇數層 Y）。只要有一條邊兩端同色，就找得到奇數環，不是二分圖。</p>
 <div class="viz" data-viz="graph" data-edges="000-001, 000-010, 000-100, 001-011, 001-101, 010-011, 010-110, 100-101, 100-110, 011-111, 101-111, 110-111" data-algo="bip" data-start="000" data-pos="010:0,0 110:2.2,0 000:0,2.2 100:2.2,2.2 011:0.7,0.7 111:1.5,0.7 001:0.7,1.5 101:1.5,1.5" data-title="Q₃ 是二分圖（把邊改成 A-B, B-C, C-D, D-E, E-A 看看 5 個點的環）"></div>
 
+<div id="ex-106-q4"></div>
+
 <div class="admonition example">
-<p class="admonition-title">106 Q4（30%）：<span class="arithmatex">\(Q_k\)</span> 是 k-cube。(a) 證明 <span class="arithmatex">\(Q_k\)</span> 是二分圖 (b) 二分圖沒有奇數長度的環 (c) 沒有奇數長度的環的圖是二分圖</p>
-<p><strong>(a)</strong> 令 X ＝「1 的個數是偶數」的字串，Y ＝「1 的個數是奇數」的字串。相鄰的兩個字串剛好差一個位元，1 的個數差 1，奇偶性一定不同，所以每條邊都是一端在 X、一端在 Y。∎</p>
+<p class="admonition-title">106 Q4（30%）</p>
+<div class="en-q" markdown="1">
+<p>4. (30) A <em>bipartite graph</em> is a graph whose vertices can be partitioned into two subsets <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> so that each edge has one end in <span class="arithmatex">\(X\)</span> and the other end in <span class="arithmatex">\(Y\)</span>. A <em>cycle</em> of <span class="arithmatex">\(G\)</span> is a sequence of vertices <span class="arithmatex">\(v_0,v_1,\dots,v_l\)</span> such that each vertex <span class="arithmatex">\(v_i\)</span> is distinct, except <span class="arithmatex">\(v_0=v_l\)</span>, and <span class="arithmatex">\(v_{i-1}\)</span> and <span class="arithmatex">\(v_i\)</span> are adjacent for each <span class="arithmatex">\(i=1,2,\dots,l\)</span>. The <em>length of the cycle</em> is <span class="arithmatex">\(l\)</span>. A <em>k-cube</em> is a graph whose vertices are binary strings of length <span class="arithmatex">\(k\)</span>, for some integer <span class="arithmatex">\(k\gt0\)</span>. Two vertices are adjacent if and only if they differ in exactly one bit.</p>
+<p>(a) Show that every k-cube is bipartite by partitioning its vertexes into <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, and then show that every edge connects some vertex in <span class="arithmatex">\(X\)</span> and another vertex in <span class="arithmatex">\(Y\)</span>. (10)</p>
+<p>(b) Show that a bipartite graph has no cycles of odd length. (10)</p>
+<p>(c) Show that if a graph has no cycles of odd length then it is bipartite. (10)</p>
+</div>
+<p><strong>這題在問什麼</strong>　題目先定義三個名詞：</p>
+<ul>
+<li>二分圖（bipartite graph）：點可以分成兩群 X、Y，每條邊都一端在 X、一端在 Y。</li>
+<li>環（cycle）：<span class="arithmatex">\(v_0,v_1,\dots,v_l\)</span>，除了 <span class="arithmatex">\(v_0=v_l\)</span> 以外的點都不同，相鄰兩個之間有邊；長度是 <span class="arithmatex">\(l\)</span>。</li>
+<li>k-cube（記作 <span class="arithmatex">\(Q_k\)</span>）：點是長度 k 的 0/1 字串，兩個字串剛好差一個位元就相連。例：<span class="arithmatex">\(Q_2\)</span> 的點是 00、01、11、10，依序相連圍成一個正方形。</li>
+</ul>
+<p>要證三件事：(a) 每個 <span class="arithmatex">\(Q_k\)</span> 都是二分圖：要<strong>寫出</strong> X、Y 怎麼分，再證每條邊兩端在不同群。(b) 二分圖沒有奇數長度的環。(c) 反過來，沒有奇數長度的環的圖，一定是二分圖。(b)(c) 合起來就是 <a href="#u10-2">10.2</a> 的定理：G 是二分圖 ⇔ G 沒有奇數長度的環。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>(a) 用「1 的個數」的奇偶分群：改一個位元，1 的個數就加 1 或減 1，奇偶一定改變。</li>
+<li>(b) 沿著環走，每走一條邊就換一群；要回到起點那一群，步數一定是偶數。</li>
+<li>(c) 從一點 r 出發，依「到 r 的最短距離」是奇數還是偶數分群。如果有一條邊兩端奇偶相同，就湊得出奇數長度的環，矛盾。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>(a)</strong> 令 X ＝「1 的個數是偶數」的字串，Y ＝「1 的個數是奇數」的字串。相鄰的兩個字串剛好差一個位元，1 的個數差 1，奇偶性一定不同，所以每條邊都是一端在 X、一端在 Y。∎</p>
 <p><strong>(b)</strong> 設環是 <span class="arithmatex">\(v_0,v_1,\dots,v_\ell=v_0\)</span>。沿著環每走一條邊就換一群（X → Y → X → …），走了 ℓ 步回到起點那一群，所以 ℓ 一定是偶數。∎</p>
 <p><strong>(c)</strong> 不同的連通分量之間沒有邊，可以各自分好再合起來，所以假設 G 連通。選一點 r，令 <span class="arithmatex">\(d(v)\)</span> ＝ r 到 v 的最短距離（邊數）；X ＝ d 是偶數的點、Y ＝ d 是奇數的點。</p>
 <p>要證每條邊 uw 的兩端奇偶不同。假設 <span class="arithmatex">\(d(u)\)</span>、<span class="arithmatex">\(d(w)\)</span> 奇偶相同：r 到 u 的最短路徑、邊 uw、w 回到 r 的最短路徑，接起來是一條長度 <span class="arithmatex">\(d(u)+1+d(w)\)</span> 的<strong>封閉路線（closed walk）</strong>，長度是奇數。</p>
 <p><strong>奇數長度的封閉路線一定包含奇數環</strong>：如果路線上沒有重複的點，它本身就是奇數環；如果有重複的點，就在那裡切成兩條比較短的封閉路線，兩段長度加起來是奇數，其中一段一定是奇數，對它繼續切，直到沒有重複的點。這跟「沒有奇數環」矛盾，所以 X、Y 是一個二分的分法。∎</p>
+<p>答案卷可以寫：(a) Let <span class="arithmatex">\(X\)</span> be the set of binary strings of length <span class="arithmatex">\(k\)</span> with an even number of 1's, and <span class="arithmatex">\(Y\)</span> the set of those with an odd number of 1's. Two adjacent strings differ in exactly one bit, so their numbers of 1's differ by exactly 1 and have different parities. Hence every edge joins a vertex of <span class="arithmatex">\(X\)</span> and a vertex of <span class="arithmatex">\(Y\)</span>, and the k-cube is bipartite. ∎ (b) Let <span class="arithmatex">\(G\)</span> be bipartite with parts <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, and let <span class="arithmatex">\(v_0,v_1,\dots,v_l=v_0\)</span> be a cycle. Each edge <span class="arithmatex">\(v_{i-1}v_i\)</span> joins <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, so the vertices of the cycle alternate between <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, and <span class="arithmatex">\(v_i\)</span> is in the same part as <span class="arithmatex">\(v_0\)</span> if and only if <span class="arithmatex">\(i\)</span> is even. Since <span class="arithmatex">\(v_l=v_0\)</span>, <span class="arithmatex">\(l\)</span> is even. ∎ (c) Let <span class="arithmatex">\(G\)</span> have no cycle of odd length. It suffices to treat each connected component separately, so assume that <span class="arithmatex">\(G\)</span> is connected. Fix a vertex <span class="arithmatex">\(r\)</span>, let <span class="arithmatex">\(d(v)\)</span> be the length of a shortest path from <span class="arithmatex">\(r\)</span> to <span class="arithmatex">\(v\)</span>, and let <span class="arithmatex">\(X=\{v: d(v)\text{ is even}\}\)</span> and <span class="arithmatex">\(Y=\{v: d(v)\text{ is odd}\}\)</span>. Suppose that some edge <span class="arithmatex">\(uw\)</span> has <span class="arithmatex">\(d(u)\)</span> and <span class="arithmatex">\(d(w)\)</span> of the same parity. Then a shortest path from <span class="arithmatex">\(r\)</span> to <span class="arithmatex">\(u\)</span>, the edge <span class="arithmatex">\(uw\)</span>, and a shortest path from <span class="arithmatex">\(w\)</span> back to <span class="arithmatex">\(r\)</span> form a closed walk of odd length <span class="arithmatex">\(d(u)+1+d(w)\)</span>. A closed walk of odd length contains a cycle of odd length: if a vertex is repeated, split the walk there into two shorter closed walks, one of which has odd length, and repeat; a closed walk with no repeated vertex is a cycle. This contradicts the assumption, so every edge joins <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, and <span class="arithmatex">\(G\)</span> is bipartite. ∎</p>
+<p><strong>驗算</strong>　(a) 我用程式建出 <span class="arithmatex">\(Q_1\)</span> 到 <span class="arithmatex">\(Q_7\)</span>，每條邊兩端的「1 的個數」奇偶都不同。(b)(c) 我把 1 到 6 個點的所有簡單圖都檢查過：用 BFS 塗兩色塗得成功的圖，剛好就是直接搜尋找不到奇數長度的環的圖。</p>
 </div>
 <h3 id="u10-3">10.3 平面圖</h3>
 <p><strong>平面圖（planar graph）</strong>：<strong>能夠</strong>畫在平面上而且邊不交叉（只要找得到一種畫法就算）。<span class="arithmatex">\(K_4\)</span> 平常畫成正方形加兩條對角線會交叉，但把一個點畫到三角形中間就不交叉，所以 <span class="arithmatex">\(K_4\)</span> 是平面圖：</p>
 <div class="viz" data-viz="graph" data-edges="A-B, A-C, B-C, A-D, B-D, C-D" data-algo="show" data-static data-pos="A:1,0 B:0,1.7 C:2,1.7 D:1,1.1" data-title="K₄ 的平面畫法：4 個面（3 個三角形，加上外面）"></div>
 
-<p><strong>面（face）</strong>：平面圖把平面切成幾塊，<strong>外面那一大塊也算一個面</strong>。</p>
+<p><strong>面（face）</strong>：平面圖把平面切成幾塊，<strong>外面那一大塊也算一個面</strong>。能畫在平面上不交叉的圖，也能畫在球面上不交叉，反過來也對（<a href="#ex-101-q8">101 Q8</a>）；畫在球面上時，外面那一塊跟其他的面看起來沒有兩樣。</p>
 <h4 id="euler">Euler 公式</h4>
 <p>連通的平面圖：</p>
 <div class="arithmatex">\[v-e+f=2\]</div>
@@ -10930,7 +11022,7 @@ for i = 1 to 12
 <p>（中間那步：<span class="arithmatex">\(2\le v-\frac e3\)</span>，移項 <span class="arithmatex">\(\frac e3\le v-2\)</span>，乘 3 得 <span class="arithmatex">\(e\le3v-6\)</span>。）</p>
 <ul>
 <li><strong>沒有三角形</strong>（例如二分圖，最短的環至少 4）：每個面至少 4 條邊，<span class="arithmatex">\(4f\le2e\)</span>，得到 <span class="arithmatex">\(e\le2v-4\)</span>。</li>
-<li><strong>一般化</strong>：最短的環長度叫 <strong>girth</strong>，記作 g。每個面至少 g 條邊，<span class="arithmatex">\(gf\le2e\)</span>，<span class="arithmatex">\(f\le\frac{2e}g\)</span>；代進 Euler 公式 <span class="arithmatex">\(2\le v-e+\frac{2e}g\)</span>，整理成 <span class="arithmatex">\(e\left(1-\frac2g\right)\le v-2\)</span>，也就是 <span class="arithmatex">\(e\le\frac{g}{g-2}(v-2)\)</span>（105 Q6 直接給這個公式）。<span class="arithmatex">\(g=3\)</span> 就是 <span class="arithmatex">\(3v-6\)</span>，<span class="arithmatex">\(g=4\)</span> 就是 <span class="arithmatex">\(2v-4\)</span>。</li>
+<li><strong>一般化</strong>：最短的環長度叫 <strong>girth</strong>，記作 g。每個面至少 g 條邊，<span class="arithmatex">\(gf\le2e\)</span>，<span class="arithmatex">\(f\le\frac{2e}g\)</span>；代進 Euler 公式 <span class="arithmatex">\(2\le v-e+\frac{2e}g\)</span>，整理成 <span class="arithmatex">\(e\left(1-\frac2g\right)\le v-2\)</span>，也就是 <span class="arithmatex">\(e\le\frac{g}{g-2}(v-2)\)</span>（<a href="#ex-105-q6">105 Q6</a> 直接給這個公式）。<span class="arithmatex">\(g=3\)</span> 就是 <span class="arithmatex">\(3v-6\)</span>，<span class="arithmatex">\(g=4\)</span> 就是 <span class="arithmatex">\(2v-4\)</span>。</li>
 </ul>
 <h4 id="k_5-k_33"><span class="arithmatex">\(K_5\)</span> 和 <span class="arithmatex">\(K_{3,3}\)</span> 不是平面圖</h4>
 <div class="viz" data-viz="graph" data-edges="A-B, A-C, A-D, A-E, B-C, B-D, B-E, C-D, C-E, D-E" data-algo="show" data-static data-title="K₅：5 個點、10 條邊"></div>
@@ -10942,30 +11034,80 @@ for i = 1 to 12
 <li><span class="arithmatex">\(K_{3,3}\)</span>：<span class="arithmatex">\(v=6\)</span>、<span class="arithmatex">\(e=9\)</span>。<span class="arithmatex">\(3v-6=12\)</span> 判斷不出來；它是二分圖、沒有三角形，用 <span class="arithmatex">\(2v-4=8\lt 9\)</span>，不是平面圖。</li>
 </ul>
 <p><strong><span class="arithmatex">\(e\le3v-6\)</span> 只是必要條件</strong>：邊數超過一定不是平面圖；沒超過<strong>不代表</strong>是，<span class="arithmatex">\(K_{3,3}\)</span> 就是例子。（Kuratowski 定理：一個圖是平面圖，若且唯若它不含 <span class="arithmatex">\(K_5\)</span> 或 <span class="arithmatex">\(K_{3,3}\)</span> 的細分，知道名字就好。）</p>
+<div id="ex-100-q4"></div>
+
 <div class="admonition example">
-<p class="admonition-title">100 Q4（10%）：(a) 簡單平面圖、<span class="arithmatex">\(n\gt 2\)</span> 時 <span class="arithmatex">\(m\le3n-6\)</span> (b) G 是平面圖、<span class="arithmatex">\(n\gt 10\)</span> 時，補圖 <span class="arithmatex">\(\bar G\)</span> 不是平面圖</p>
-<p><strong>(a)</strong> 如果 <span class="arithmatex">\(m\lt 3\)</span>，<span class="arithmatex">\(3n-6\ge3\gt m\)</span>，直接成立。<span class="arithmatex">\(m\ge3\)</span> 時，先處理連通的情況：每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面，所以 <span class="arithmatex">\(3f\le2m\)</span>；代進 Euler 公式 <span class="arithmatex">\(n-m+f=2\)</span>，得 <span class="arithmatex">\(2\le n-m+\frac{2m}3\)</span>，也就是 <span class="arithmatex">\(m\le3n-6\)</span>。</p>
-<p>G 不連通時，在不同的連通分量之間加邊把它們連起來，仍然是簡單平面圖，邊只變多；加邊後的圖符合 <span class="arithmatex">\(m'\le3n-6\)</span>，原本的 <span class="arithmatex">\(m\le m'\)</span> 也符合。∎</p>
+<p class="admonition-title">100 Q4（10%）</p>
+<div class="en-q" markdown="1">
+<p>4. (10%) A <em>planar</em> graph is a graph which can be embedded in a plane without crossing edges. Let <span class="arithmatex">\(G={(V,E)}\)</span> be a simple graph with <span class="arithmatex">\(n\)</span> vertices and <span class="arithmatex">\(m\)</span> edges.</p>
+<p>(a) (5%) Show that if <span class="arithmatex">\(G\)</span> is planar with <span class="arithmatex">\(n\gt2\)</span>, then <span class="arithmatex">\(m\le{3n-6}\)</span>.</p>
+<p>(b) (5%) Define <span class="arithmatex">\(G^c\)</span>, the complement of <span class="arithmatex">\(G\)</span>, to be the graph with the vertex set <span class="arithmatex">\(V\)</span>. For every pair of vertices <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span>, the edge <span class="arithmatex">\(xy\)</span> is in <span class="arithmatex">\(G^c\)</span> if and only if <span class="arithmatex">\(xy\)</span> is not in <span class="arithmatex">\(G\)</span>. Show that if <span class="arithmatex">\(G\)</span> is planar with <span class="arithmatex">\(n\gt10\)</span>, then <span class="arithmatex">\(G^c\)</span> is not planar.</p>
+</div>
+<p><strong>這題在問什麼</strong>　平面圖（planar graph）是能畫在平面上、邊不交叉的圖（<a href="#u10-3">10.3</a>）。<span class="arithmatex">\(G\)</span> 是簡單圖，有 <span class="arithmatex">\(n\)</span> 個點、<span class="arithmatex">\(m\)</span> 條邊。</p>
+<ul>
+<li>(a) 證明：<span class="arithmatex">\(G\)</span> 是平面圖、<span class="arithmatex">\(n\gt2\)</span> 時，<span class="arithmatex">\(m\le{3n-6}\)</span>。</li>
+<li>(b) 補圖（complement）<span class="arithmatex">\(G^c\)</span>：點跟 <span class="arithmatex">\(G\)</span> 一樣；<span class="arithmatex">\(G\)</span> 裡沒有的邊，<span class="arithmatex">\(G^c\)</span> 都有，<span class="arithmatex">\(G\)</span> 裡有的邊，<span class="arithmatex">\(G^c\)</span> 都沒有（下面寫成 <span class="arithmatex">\(\bar G\)</span>）。例：<span class="arithmatex">\(G\)</span> 是 4 個點圍成的正方形，<span class="arithmatex">\(\bar G\)</span> 就是兩條對角線。要證明：<span class="arithmatex">\(n\gt10\)</span> 時，<span class="arithmatex">\(G\)</span> 是平面圖的話，<span class="arithmatex">\(\bar G\)</span> 一定不是平面圖。</li>
+</ul>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>(a) 用 Euler 公式 <span class="arithmatex">\({n-m+f}=2\)</span>，再用「每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面」得到 <span class="arithmatex">\(3f\le2m\)</span>；不連通的情況另外處理。</li>
+<li>(b) 反證：假設 <span class="arithmatex">\(G\)</span> 和 <span class="arithmatex">\(\bar G\)</span> 都是平面圖，兩個都符合 (a)，邊數加起來最多 <span class="arithmatex">\(2{(3n-6)}\)</span>。</li>
+<li>但 <span class="arithmatex">\(G\)</span> 和 <span class="arithmatex">\(\bar G\)</span> 的邊合起來剛好是所有的點對，共 <span class="arithmatex">\(\binom n2\)</span> 條。比較兩邊，<span class="arithmatex">\(n\ge11\)</span> 時不可能。</li>
+</ol>
+<p><strong>詳解</strong>　<strong>(a)</strong> 如果 <span class="arithmatex">\(m\lt 3\)</span>，<span class="arithmatex">\({3n-6}\ge3\gt m\)</span>，直接成立。<span class="arithmatex">\(m\ge3\)</span> 時，先處理連通的情況：每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面，所以 <span class="arithmatex">\(3f\le2m\)</span>；代進 Euler 公式 <span class="arithmatex">\({n-m+f}=2\)</span>，得 <span class="arithmatex">\(2\le {n-m+\frac{2m}3}\)</span>，也就是 <span class="arithmatex">\(m\le{3n-6}\)</span>。</p>
+<p>G 不連通時，在不同的連通分量之間加邊把它們連起來，仍然是簡單平面圖，邊只變多；加邊後的圖符合 <span class="arithmatex">\(m'\le{3n-6}\)</span>，原本的 <span class="arithmatex">\(m\le m'\)</span> 也符合。∎</p>
 <p><strong>(b)</strong> 反證：假設 G 和 <span class="arithmatex">\(\bar G\)</span> 都是平面圖。兩個的邊數加起來是 <span class="arithmatex">\(\binom n2\)</span>，各自又不超過 <span class="arithmatex">\(3n-6\)</span>：</p>
 <div class="arithmatex">\[\begin{aligned}&amp;\frac{n(n-1)}2=m+\bar m\le2(3n-6)\\&amp;\Rightarrow\ n^2-13n+24\le0\end{aligned}\]</div>
-<p>（兩邊乘 2：<span class="arithmatex">\(n^2-n\le12n-24\)</span>，移項得 <span class="arithmatex">\(n^2-13n+24\le0\)</span>。）</p>
-<p><span class="arithmatex">\(n=11\)</span> 時 <span class="arithmatex">\(121-143+24=2\gt 0\)</span>；這個二次式的對稱軸在 <span class="arithmatex">\(n=6.5\)</span>，<span class="arithmatex">\(n\ge11\)</span> 之後只會越來越大，一直大於 0。所以 <span class="arithmatex">\(n\ge11\)</span> 時不可能兩個都是平面圖，<span class="arithmatex">\(\bar G\)</span> 不是平面圖。∎</p>
+<p>（兩邊乘 2：<span class="arithmatex">\({n^2-n}\le{12n-24}\)</span>，移項得 <span class="arithmatex">\({n^2-13n+24}\le0\)</span>。）</p>
+<p><span class="arithmatex">\(n=11\)</span> 時 <span class="arithmatex">\({121-143+24}=2\gt 0\)</span>；這個二次式的對稱軸在 <span class="arithmatex">\(n=6.5\)</span>，<span class="arithmatex">\(n\ge11\)</span> 之後只會越來越大，一直大於 0。所以 <span class="arithmatex">\(n\ge11\)</span> 時不可能兩個都是平面圖，<span class="arithmatex">\(\bar G\)</span> 不是平面圖。∎</p>
+<p><strong>另一種寫法</strong>：<span class="arithmatex">\({n^2-13n+24}={ {(n-11)}{(n-2)}+2}\)</span>，<span class="arithmatex">\(n\ge11\)</span> 時 <span class="arithmatex">\({(n-11)}{(n-2)}\ge0\)</span>，整個式子至少是 2，一定大於 0。</p>
+<p>答案卷可以寫：(a) If <span class="arithmatex">\(m\lt3\)</span>, then <span class="arithmatex">\(m\lt3\le{3n-6}\)</span> because <span class="arithmatex">\(n\ge3\)</span>. Let <span class="arithmatex">\(m\ge3\)</span>, and suppose first that <span class="arithmatex">\(G\)</span> is connected, with a plane drawing that has <span class="arithmatex">\(f\)</span> faces. By Euler's formula, <span class="arithmatex">\({n-m+f}=2\)</span>. Since <span class="arithmatex">\(G\)</span> is simple and <span class="arithmatex">\(m\ge3\)</span>, every face is bounded by at least 3 edges, and every edge borders at most 2 faces; counting the pairs (face, edge on its boundary) gives <span class="arithmatex">\(3f\le2m\)</span>. Then <span class="arithmatex">\(2={n-m+f}\le {n-m+\frac{2m}3}\)</span>, so <span class="arithmatex">\(m\le{3n-6}\)</span>. If <span class="arithmatex">\(G\)</span> is not connected, add edges between the components until the graph is connected; the new graph is still simple and planar and has <span class="arithmatex">\(m'\ge m\)</span> edges, so <span class="arithmatex">\(m\le m'\le{3n-6}\)</span>. ∎ (b) Suppose that both <span class="arithmatex">\(G\)</span> and <span class="arithmatex">\(G^c\)</span> are planar, and let <span class="arithmatex">\(m^c\)</span> be the number of edges of <span class="arithmatex">\(G^c\)</span>. Every pair of vertices is an edge of exactly one of <span class="arithmatex">\(G\)</span> and <span class="arithmatex">\(G^c\)</span>, so <span class="arithmatex">\({m+m^c}=\binom n2\)</span>. By (a), <span class="arithmatex">\(m\le{3n-6}\)</span> and <span class="arithmatex">\(m^c\le{3n-6}\)</span>, so <span class="arithmatex">\(\frac{n{(n-1)}}2\le{6n-12}\)</span>, that is, <span class="arithmatex">\({n^2-13n+24}\le0\)</span>. But <span class="arithmatex">\({n^2-13n+24}={ {(n-11)}{(n-2)}+2}\ge2\)</span> for <span class="arithmatex">\(n\ge11\)</span>, a contradiction. Hence <span class="arithmatex">\(G^c\)</span> is not planar. ∎</p>
+<p><strong>驗算</strong>　(a) 我用程式（networkx 的平面圖檢查）把 3 到 7 個點的所有圖（不同構的共 1249 個）逐一檢查，是平面圖的邊數都 <span class="arithmatex">\(\le{3n-6}\)</span>。(b) <span class="arithmatex">\(n=11\)</span> 到 200 都有 <span class="arithmatex">\(\frac{n{(n-1)}}2\gt2{(3n-6)}\)</span>；另外隨機產生 300 個 11 到 14 個點的平面圖，補圖都不是平面圖。</p>
 </div>
+<div id="ex-105-q6"></div>
+
 <div class="admonition example">
-<p class="admonition-title">105 Q6（15%）：girth 是 g 的簡單平面圖滿足 <span class="arithmatex">\(\epsilon\le\frac{g}{g-2}(\nu-2)\)</span>（ν 是點數、ε 是邊數）。畫出 <span class="arithmatex">\(K_5\)</span>、<span class="arithmatex">\(K_{3,3}\)</span>，並證明它們不是平面圖</p>
+<p class="admonition-title">105 Q6（15%）</p>
+<div class="en-q" markdown="1">
+<p>6. (15) The girth of a graph <span class="arithmatex">\(G\)</span> is the length of the shortest cycle in <span class="arithmatex">\(G\)</span>. Let <span class="arithmatex">\(G\)</span> be a simple graph with <span class="arithmatex">\(\nu\)</span> vertices, <span class="arithmatex">\(\epsilon\)</span> edges, and girth <span class="arithmatex">\(g\)</span>. It is known that if <span class="arithmatex">\(G\)</span> is planar, then <span class="arithmatex">\(\epsilon\le\frac{g}{g-2}{(\nu-2)}\)</span>. Let <span class="arithmatex">\(K_5\)</span> be a complete graph with 5 vertices, and <span class="arithmatex">\(K_{3,3}\)</span> be a complete bipartite graph with 3 vertices in each partition. Draw <span class="arithmatex">\(K_5\)</span> and <span class="arithmatex">\(K_{3,3}\)</span>, and show that they are not planar.</p>
+</div>
+<p><strong>這題在問什麼</strong>　girth（圍長）<span class="arithmatex">\(g\)</span> 是圖裡最短的環的長度。題目直接給一個已知的結果：簡單平面圖如果有 <span class="arithmatex">\(\nu\)</span> 個點、<span class="arithmatex">\(\epsilon\)</span> 條邊、girth 是 <span class="arithmatex">\(g\)</span>，就有 <span class="arithmatex">\(\epsilon\le\frac{g}{g-2}{(\nu-2)}\)</span>（<a href="#u10-3">10.3</a> 有推導）。<span class="arithmatex">\(K_5\)</span> 是 5 個點的完全圖（complete graph，每兩點都相連）；<span class="arithmatex">\(K_{3,3}\)</span> 是完全二分圖（complete bipartite graph）：兩邊各 3 個點，一邊的每個點都連到另一邊的每個點。要畫出 <span class="arithmatex">\(K_5\)</span> 和 <span class="arithmatex">\(K_{3,3}\)</span>，再用這個不等式證明它們都不是平面圖。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>算每個圖的點數、邊數和 girth：<span class="arithmatex">\(K_5\)</span> 有三角形，<span class="arithmatex">\(g=3\)</span>；<span class="arithmatex">\(K_{3,3}\)</span> 是二分圖、沒有奇數環（<a href="#u10-2">10.2</a>），又有 4 個點的環，<span class="arithmatex">\(g=4\)</span>。</li>
+<li>代進不等式，算出平面圖最多能有幾條邊。</li>
+<li>實際的邊數比上限多，所以不是平面圖（反證）。</li>
+</ol>
+<p><strong>詳解</strong>　用題目給的不等式反證：</p>
 <ul>
-<li><strong><span class="arithmatex">\(K_5\)</span></strong>：最短的環是三角形，<span class="arithmatex">\(g=3\)</span>。如果是平面圖，<span class="arithmatex">\(\epsilon\le\frac31(5-2)=9\)</span>，但 <span class="arithmatex">\(K_5\)</span> 有 10 條邊，矛盾。</li>
-<li><strong><span class="arithmatex">\(K_{3,3}\)</span></strong>：二分圖沒有奇數環，最短的環是 4，<span class="arithmatex">\(g=4\)</span>。如果是平面圖，<span class="arithmatex">\(\epsilon\le\frac42(6-2)=8\)</span>，但 <span class="arithmatex">\(K_{3,3}\)</span> 有 9 條邊，矛盾。∎</li>
+<li><strong><span class="arithmatex">\(K_5\)</span></strong>：最短的環是三角形，<span class="arithmatex">\(g=3\)</span>。如果是平面圖，<span class="arithmatex">\(\epsilon\le\frac31{(5-2)}=9\)</span>，但 <span class="arithmatex">\(K_5\)</span> 有 10 條邊，矛盾。</li>
+<li><strong><span class="arithmatex">\(K_{3,3}\)</span></strong>：二分圖沒有奇數環，最短的環是 4，<span class="arithmatex">\(g=4\)</span>。如果是平面圖，<span class="arithmatex">\(\epsilon\le\frac42{(6-2)}=8\)</span>，但 <span class="arithmatex">\(K_{3,3}\)</span> 有 9 條邊，矛盾。∎</li>
 </ul>
 <p>圖就畫上面兩張。</p>
+<p>答案卷可以寫：先畫出 <span class="arithmatex">\(K_5\)</span>（5 個點、10 條邊）和 <span class="arithmatex">\(K_{3,3}\)</span>（<span class="arithmatex">\(a_1,a_2,a_3\)</span> 一排、<span class="arithmatex">\(b_1,b_2,b_3\)</span> 一排，9 條邊），再寫：<span class="arithmatex">\(K_5\)</span> has <span class="arithmatex">\(\nu=5\)</span> vertices and <span class="arithmatex">\(\epsilon=\binom52=10\)</span> edges, and it contains triangles, so <span class="arithmatex">\(g=3\)</span>. If <span class="arithmatex">\(K_5\)</span> were planar, then <span class="arithmatex">\(\epsilon\le\frac{3}{3-2}{(5-2)}=9\)</span>, which contradicts <span class="arithmatex">\(\epsilon=10\)</span>. <span class="arithmatex">\(K_{3,3}\)</span> has <span class="arithmatex">\(\nu=6\)</span> vertices and <span class="arithmatex">\(\epsilon=9\)</span> edges. It is bipartite, so it has no cycle of odd length, in particular no triangle, and <span class="arithmatex">\(a_1,b_1,a_2,b_2,a_1\)</span> is a cycle of length 4; so <span class="arithmatex">\(g=4\)</span>. If <span class="arithmatex">\(K_{3,3}\)</span> were planar, then <span class="arithmatex">\(\epsilon\le\frac{4}{4-2}{(6-2)}=8\)</span>, which contradicts <span class="arithmatex">\(\epsilon=9\)</span>. Hence neither <span class="arithmatex">\(K_5\)</span> nor <span class="arithmatex">\(K_{3,3}\)</span> is planar. ∎</p>
+<p><strong>驗算</strong>　<span class="arithmatex">\(K_5\)</span> 的 girth 是 3、<span class="arithmatex">\(K_{3,3}\)</span> 的 girth 是 4，我用程式算過；networkx 的平面圖檢查也判定兩個都不是平面圖。</p>
 </div>
+<div id="ex-101-q8"></div>
+
 <div class="admonition example">
-<p class="admonition-title">101 Q8（10%）：證明 G 能畫在平面上不交叉，若且唯若 G 能畫在球面上不交叉</p>
-<p>用<strong>球極投影（stereographic projection）</strong>：把球放在平面上，從球的最高點 N 往外照，球面上 N 以外的每一點，都對到平面上剛好一點；反過來也是。這個對應是一對一而且連續的，交不交叉不會改變。</p>
+<p class="admonition-title">101 Q8（10%）</p>
+<div class="en-q" markdown="1">
+<p>8. (10%) A graph <span class="arithmatex">\(G\)</span> can be embedded in a plane if it can be drawn in the plane in such a way that no edges intersect. Similarly, a graph <span class="arithmatex">\(G\)</span> can be embedded in the surface of a sphere if it can be drawn in the surface in such a way that no edges intersect. Show that, for any graph <span class="arithmatex">\(G\)</span>, <span class="arithmatex">\(G\)</span> can be embedded in a plane if and only if <span class="arithmatex">\(G\)</span> can be embedded in the surface of a sphere.</p>
+</div>
+<p><strong>這題在問什麼</strong>　「嵌入（embed）平面」是能畫在平面上、邊不相交；「嵌入球面」是能畫在球的表面上、邊不相交。要證明：任何圖能嵌入平面，若且唯若（if and only if）能嵌入球面。若且唯若要證兩個方向：平面 → 球面，球面 → 平面。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>找一個「球面少一點」和「平面」之間的一對一、連續的對應：球極投影（stereographic projection）。</li>
+<li>平面 → 球面：把平面上的畫法投影到球面上。</li>
+<li>球面 → 平面：先在球面上找一個圖沒經過的點，讓它當投影的頂點 N，再投影到平面上。</li>
+</ol>
+<p><strong>詳解</strong>　用<strong>球極投影（stereographic projection）</strong>：把球放在平面上，從球的最高點 N 往外照，球面上 N 以外的每一點，都對到平面上剛好一點；反過來也是。這個對應是一對一而且連續的，交不交叉不會改變。</p>
 <ul>
 <li><strong>平面 → 球面</strong>：把平面上的畫法投影到球面上，邊還是不交叉。</li>
 <li><strong>球面 → 平面</strong>：圖在球面上只佔有限的線條，一定找得到一點不在任何點或邊上。把球轉一下，讓這一點當 N，再投影到平面上。∎</li>
 </ul>
+<p>答案卷可以寫：Place a sphere <span class="arithmatex">\(S\)</span> on the plane so that it touches the plane at its south pole, and let <span class="arithmatex">\(N\)</span> be its north pole. For each point <span class="arithmatex">\(P\ne N\)</span> of <span class="arithmatex">\(S\)</span>, the line through <span class="arithmatex">\(N\)</span> and <span class="arithmatex">\(P\)</span> meets the plane at exactly one point <span class="arithmatex">\(\pi(P)\)</span>. This stereographic projection <span class="arithmatex">\(\pi\)</span> is a one-to-one map from <span class="arithmatex">\(S\setminus\{N\}\)</span> onto the plane, and both <span class="arithmatex">\(\pi\)</span> and its inverse are continuous. (⇒) Given a drawing of <span class="arithmatex">\(G\)</span> in the plane with no crossing edges, apply <span class="arithmatex">\(\pi^{-1}\)</span>. Vertices go to distinct points and edges go to curves on the sphere; since <span class="arithmatex">\(\pi^{-1}\)</span> is one-to-one, two edges meet on the sphere only where they met in the plane, that is, only at common end vertices. (⇐) Given a drawing of <span class="arithmatex">\(G\)</span> on the sphere with no crossing edges, the drawing consists of finitely many points and curves, which cannot cover the whole sphere, so some point of the sphere is not on the drawing. Rotate the sphere so that this point becomes <span class="arithmatex">\(N\)</span>, and apply <span class="arithmatex">\(\pi\)</span>; for the same reason, the image is a drawing of <span class="arithmatex">\(G\)</span> in the plane with no crossing edges. ∎</p>
+<p><strong>驗算</strong>　這題是證明，沒有數字可以算。檢查三件事：兩個方向都有寫；球面 → 平面那步有說明為什麼找得到 N（圖只有有限條線，蓋不滿整個球面）；投影是一對一的，所以本來不相交的邊投影之後也不會相交。</p>
 </div>
 <h3 id="u10-euler">10.4 一筆畫：Euler 路徑與 Hamilton 環</h3>
 <p><strong>Euler 迴路（Euler circuit）</strong>：從一點出發，<strong>每條邊剛好走一次</strong>，最後回到起點。<strong>Euler 路徑</strong>：每條邊剛好走一次，但不用回到起點。</p>
@@ -11095,7 +11237,7 @@ for i = 1 to 12
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>B</strong>。這一步不需要圖是樹，任何圖都成立（101 Q4 就是用這個）。是樹的時候，再加上「鄰居在路徑上就會繞成環」，才推得出 <span class="arithmatex">\(v_0\)</span> 的度數是 1。</p>
+<p><strong>B</strong>。這一步不需要圖是樹，任何圖都成立（<a href="#ex-101-q4">101 Q4</a> 就是用這個）。是樹的時候，再加上「鄰居在路徑上就會繞成環」，才推得出 <span class="arithmatex">\(v_0\)</span> 的度數是 1。</p>
 </details>
 </div>
 <p><strong>W-1.</strong> 圖的邊是 AB、AC、BC、BD、CD、CE、DE、DF、EF。能不能一筆畫（每條邊剛好一次）？能的話從哪裡開始、寫出一種畫法。</p>
@@ -11115,8 +11257,8 @@ for i = 1 to 12
 <p><span class="arithmatex">\(K_{3,3}\)</span> 的兩群是 <span class="arithmatex">\(\{a_1,a_2,a_3\}\)</span>、<span class="arithmatex">\(\{b_1,b_2,b_3\}\)</span>，每個點度數 3。Hamilton 環：<span class="arithmatex">\(a_1\to b_1\to a_2\to b_2\to a_3\to b_3\to a_1\)</span>，6 個點各一次、相鄰的都在不同群（都有邊）。注意 <span class="arithmatex">\(K_{3,3}\)</span> 每個點度數 3 是奇數，<strong>沒有</strong> Euler 迴路，兩件事沒有關係。</p>
 </details>
 <h3 id="u10-exam">10.6 考古題變化題</h3>
-<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
-<p><strong>考古變化 1.</strong>（改自 100 Q6・延伸）一棵樹有 3 個度數 3 的點、2 個度數 2 的點，其他的點度數都是 1。這棵樹一共有幾個點？</p>
+<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
+<p><strong>考古變化 1.</strong>（改自 <a href="#ex-100-q6">100 Q6</a>・延伸）一棵樹有 3 個度數 3 的點、2 個度數 2 的點，其他的點度數都是 1。這棵樹一共有幾個點？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11128,7 +11270,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式依這組度數真的建出一棵樹（10 個點、9 條邊），度數跟題目一樣。</p>
 </details>
-<p><strong>考古變化 2.</strong>（改自 101 Q4・延伸）簡單圖 <span class="arithmatex">\(G\)</span> 的最小度數 <span class="arithmatex">\(\delta\ge k\ge2\)</span>。證明 <span class="arithmatex">\(G\)</span> 有一個長度至少 <span class="arithmatex">\(k+1\)</span> 的環。</p>
+<p><strong>考古變化 2.</strong>（改自 <a href="#ex-101-q4">101 Q4</a>・延伸）簡單圖 <span class="arithmatex">\(G\)</span> 的最小度數 <span class="arithmatex">\(\delta\ge k\ge2\)</span>。證明 <span class="arithmatex">\(G\)</span> 有一個長度至少 <span class="arithmatex">\(k+1\)</span> 的環。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11139,7 +11281,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式隨機產生 300 個最小度數至少 2 的圖，找出最長的環，每一個都符合。</p>
 </details>
-<p><strong>考古變化 3.</strong>（改自 104 Q6・改條件）簡單圖 <span class="arithmatex">\(G\)</span> 有 <span class="arithmatex">\(n\ge2\)</span> 個點、<span class="arithmatex">\(m\)</span> 條邊。證明：如果 <span class="arithmatex">\(m\gt \binom{n-1}{2}\)</span>，<span class="arithmatex">\(G\)</span> 一定連通。再說明 <span class="arithmatex">\(m=\binom{n-1}{2}\)</span> 時為什麼不一定。</p>
+<p><strong>考古變化 3.</strong>（改自 <a href="#ex-104-q6">104 Q6</a>・改條件）簡單圖 <span class="arithmatex">\(G\)</span> 有 <span class="arithmatex">\(n\ge2\)</span> 個點、<span class="arithmatex">\(m\)</span> 條邊。證明：如果 <span class="arithmatex">\(m\gt \binom{n-1}{2}\)</span>，<span class="arithmatex">\(G\)</span> 一定連通。再說明 <span class="arithmatex">\(m=\binom{n-1}{2}\)</span> 時為什麼不一定。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11154,7 +11296,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式把 <span class="arithmatex">\(n\le6\)</span> 的所有簡單圖都檢查過，邊數超過 <span class="arithmatex">\(\binom{n-1}{2}\)</span> 的都連通。</p>
 </details>
-<p><strong>考古變化 4.</strong>（改自 101 Q3・反過來問）原題證明了「簡單圖至少 2 個點時，一定有兩個點度數相同」。如果允許兩點之間有很多條邊（多重圖，但沒有 loop），還成立嗎？</p>
+<p><strong>考古變化 4.</strong>（改自 <a href="#ex-101-q3">101 Q3</a>・反過來問）原題證明了「簡單圖至少 2 個點時，一定有兩個點度數相同」。如果允許兩點之間有很多條邊（多重圖，但沒有 loop），還成立嗎？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11164,7 +11306,7 @@ for i = 1 to 12
 <li><strong>哪一步壞掉</strong>：b 有 3 條邊，但只有 2 個鄰居，度數超過了 <span class="arithmatex">\(n-1=2\)</span>，可能的度數不再只有 <span class="arithmatex">\(n\)</span> 種。</li>
 </ul>
 </details>
-<p><strong>考古變化 5.</strong>（改自 106 Q4・換圖）下面哪些是二分圖？(a) <span class="arithmatex">\(C_6\)</span> (b) <span class="arithmatex">\(C_7\)</span> (c) <span class="arithmatex">\(K_{2,3}\)</span> (d) <span class="arithmatex">\(Q_3\)</span> 拿掉一個點 (e) Petersen 圖</p>
+<p><strong>考古變化 5.</strong>（改自 <a href="#ex-106-q4">106 Q4</a>・換圖）下面哪些是二分圖？(a) <span class="arithmatex">\(C_6\)</span> (b) <span class="arithmatex">\(C_7\)</span> (c) <span class="arithmatex">\(K_{2,3}\)</span> (d) <span class="arithmatex">\(Q_3\)</span> 拿掉一個點 (e) Petersen 圖</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11178,7 +11320,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式對每個圖做兩色塗色（BFS），結果一樣。</p>
 </details>
-<p><strong>考古變化 6.</strong>（改自 100 Q4・改條件）(a) 證明：簡單平面圖如果<strong>沒有三角形</strong>、點數 <span class="arithmatex">\(n\ge3\)</span>，則邊數 <span class="arithmatex">\(m\le2n-4\)</span>。(b) 用 (a) 證明 <span class="arithmatex">\(K_{3,3}\)</span> 不是平面圖。</p>
+<p><strong>考古變化 6.</strong>（改自 <a href="#ex-100-q4">100 Q4</a>・改條件）(a) 證明：簡單平面圖如果<strong>沒有三角形</strong>、點數 <span class="arithmatex">\(n\ge3\)</span>，則邊數 <span class="arithmatex">\(m\le2n-4\)</span>。(b) 用 (a) 證明 <span class="arithmatex">\(K_{3,3}\)</span> 不是平面圖。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11187,7 +11329,7 @@ for i = 1 to 12
 <li><strong>(b)</strong>：<span class="arithmatex">\(K_{3,3}\)</span> 是二分圖，沒有奇數環，當然沒有三角形；<span class="arithmatex">\(n=6\)</span>、<span class="arithmatex">\(m=9\)</span>。如果是平面圖，<span class="arithmatex">\(9\le2\times6-4=8\)</span>，矛盾。∎</li>
 </ul>
 </details>
-<p><strong>考古變化 7.</strong>（改自 105 Q6・換圖）用原題的不等式 <span class="arithmatex">\(\epsilon\le\frac{g}{g-2}(\nu-2)\)</span> 證明 Petersen 圖不是平面圖。（Petersen 圖：外圈 5 個點連成五邊形，內圈 5 個點連成五角星，內外對應的點相連。）</p>
+<p><strong>考古變化 7.</strong>（改自 <a href="#ex-105-q6">105 Q6</a>・換圖）用原題的不等式 <span class="arithmatex">\(\epsilon\le\frac{g}{g-2}(\nu-2)\)</span> 證明 Petersen 圖不是平面圖。（Petersen 圖：外圈 5 個點連成五邊形，內圈 5 個點連成五角星，內外對應的點相連。）</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -11272,7 +11414,7 @@ for i = 1 to 12
 <p><strong>10-7.</strong> 簡單圖有 n 個點，每個點的度數都至少 <span class="arithmatex">\(\frac n2\)</span>。證明 G 連通。</p>
 <details class="quiz">
 <summary>看參考答案</summary>
-<p>任兩點 x、y：<span class="arithmatex">\(\deg(x)+\deg(y)\ge\frac n2+\frac n2=n\gt n-1\)</span>，套 104 Q6 的結論就連通。</p>
+<p>任兩點 x、y：<span class="arithmatex">\(\deg(x)+\deg(y)\ge\frac n2+\frac n2=n\gt n-1\)</span>，套 <a href="#ex-104-q6">104 Q6</a> 的結論就連通。</p>
 <p>也可以直接證：如果 x、y 不相鄰，它們各自至少有 <span class="arithmatex">\(\frac n2\)</span> 個鄰居，都在其他 <span class="arithmatex">\(n-2\)</span> 個點裡。<span class="arithmatex">\(\frac n2+\frac n2=n\gt n-2\)</span>，由鴿籠一定有共同的鄰居，x、y 之間有長度 2 的路徑。∎</p>
 </details>
 <p><strong>10-8.</strong> 說明 <span class="arithmatex">\(K_{3,3}\)</span> 為什麼要用 <span class="arithmatex">\(e\le2v-4\)</span>，而不能用 <span class="arithmatex">\(e\le3v-6\)</span> 判斷它不是平面圖。</p>

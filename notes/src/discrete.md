@@ -5465,7 +5465,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 | 選夠多個數，一定有兩個加起來是 n＋1 | 選出來的數 | 配對 {1, n}、{2, n−1}…… | [101 Q7](#ex-101-q7) |
 | 存在只由 0、1 組成的 n 的倍數 | 1、11、111…（n＋1 個） | 除以 n 的餘數（n 種） | [105 Q1](#ex-105-q1) |
 | 正方形裡的點，有兩點很近 | 點 | 切成小正方形 | [106 Q5](#ex-106-q5) |
-| 一群人裡有兩人朋友數一樣 | 人 | 朋友數 | 101 Q3（見 [10.1](#u10-1)） |
+| 一群人裡有兩人朋友數一樣 | 人 | 朋友數 | [101 Q3](#ex-101-q3) |
 
 **一個規律**：要證明「兩個數的差（或和）有某種性質」，籠子通常是**餘數**；把兩個同籠的相減，就得到要的東西。
 
@@ -8534,9 +8534,9 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 
 #### 證明的三種套路
 
-1. **看最長的路徑**：最長路徑的端點，鄰居一定都在這條路徑上，不然路徑還可以再延長。（100 Q6、101 Q4）
-2. **數度數**：握手定理加上不等式。（100 Q6 的第二種證法）
-3. **反證法**：假設不連通（或兩個都是平面圖），算出矛盾。（104 Q6、100 Q4）
+1. **看最長的路徑**：最長路徑的端點，鄰居一定都在這條路徑上，不然路徑還可以再延長。（[100 Q6](#ex-100-q6)、[101 Q4](#ex-101-q4)）
+2. **數度數**：握手定理加上不等式。（[100 Q6](#ex-100-q6) 的第二種證法）
+3. **反證法**：假設不連通（或兩個都是平面圖），算出矛盾。（[104 Q6](#ex-104-q6)、[100 Q4](#ex-100-q4)）
 
 <figure class="fig">
 <svg viewBox="0 0 360 214" role="img" aria-label="最長路徑 v0、v1、…、v4。情況一：v0 的另一個鄰居 w 在路徑上，例如 v3，就會繞成一個環。情況二：w 不在路徑上，w 接在 v0 前面得到更長的路徑。兩種都不行，所以在樹裡 v0 的度數是 1。">
@@ -8581,7 +8581,7 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 <figcaption>套路 1 的兩種情況：最長路徑的端點如果還有別的鄰居，不是繞成環，就是路徑還能再變長</figcaption>
 </figure>
 
-鴿籠也常出現：度數的可能值比點數少，就有兩點度數一樣（101 Q3）。
+鴿籠也常出現：度數的可能值比點數少，就有兩點度數一樣（[101 Q3](#ex-101-q3)）。
 
 !!! key "圖論題要做什麼"
     | 題目問 | 怎麼做 |
@@ -8609,34 +8609,130 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 
 ### 10.1 樹與連通 {#u10-1}
 
-!!! example "100 Q6（10%）：(a) 樹至少有 2 個點時，至少有 2 個度數 1 的點 (b) 能不能有更強的定理：「點數超過 α 的樹，至少有 β（＞2）個度數 1 的點」？"
-    **(a) 證法一：看最長的路徑**。在樹裡取一條最長的路徑 $v_0,v_1,\dots,v_k$（樹連通、至少 2 個點，所以 $k\ge1$）。假設 $\deg(v_0)\ge2$，$v_0$ 除了 $v_1$ 還有另一個鄰居 w：
+<div id="ex-100-q6"></div>
+
+!!! example "100 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. (10%) A *tree* is a connected graph without cycles.
+
+    (a) (5%) Show that if $G$ is a tree of more than 1 vertex, then $G$ has at least 2 vertices of degree 1.
+
+    (b) (5%) Can there be a stronger theorem:
+
+    If $G$ is a tree of more than $\alpha$ vertices, then $G$ has at least $\beta$ vertices of degree 1.
+
+    for some $\alpha$ and $\beta\gt2$. Justify your answer.
+
+    </div>
+
+    **這題在問什麼**　樹（tree）是連通、沒有環的圖。度數 1 的點就是只連出一條邊的點（樹的葉子）。
+
+    - (a) 證明：超過 1 個點的樹，至少有 2 個度數 1 的點。
+    - (b) 問能不能把 (a) 加強成「點數超過 $\alpha$ 的樹，至少有 $\beta$ 個度數 1 的點」，而且 $\beta\gt2$。例如「超過 100 個點的樹，至少有 3 個度數 1 的點」對不對？要回答能或不能，並說明理由（justify）。
+
+    **怎麼解**
+
+    1. (a) 兩種想法任選一種：看樹裡最長的路徑，它的兩個端點一定是度數 1；或用度數總和 $2n-2$ 反證。
+    2. (b) 想想有沒有「點很多、度數 1 的點卻很少」的樹：把點排成一直線就是。一個反例就能說明「不能」。
+
+    **詳解**　**(a) 證法一：看最長的路徑**。在樹裡取一條最長的路徑 $v_0,v_1,\dots,v_k$（樹連通、至少 2 個點，所以 $k\ge1$）。假設 $\deg(v_0)\ge2$，$v_0$ 除了 $v_1$ 還有另一個鄰居 w：
 
     - w 在路徑上：$v_0$ 經過路徑走到 w，再走邊 $wv_0$ 回來，形成環，但樹沒有環，矛盾。
     - w 不在路徑上：$w,v_0,\dots,v_k$ 是更長的路徑，跟「最長」矛盾。
 
     所以 $\deg(v_0)=1$；同理 $\deg(v_k)=1$。$v_0\ne v_k$，所以至少 2 個。∎
 
-    **(a) 證法二：數度數**。n 個點的樹有 $n-1$ 條邊，度數總和 $2n-2$。樹連通、$n\ge2$，每個點度數至少 1。如果度數 1 的點最多只有 1 個，其他 $n-1$ 個點度數都至少 2，總和至少 $1+2(n-1)=2n-1\gt 2n-2$，矛盾。∎
+    **(a) 證法二：數度數**。n 個點的樹有 $n-1$ 條邊，度數總和 $2n-2$。樹連通、$n\ge2$，每個點度數至少 1。如果度數 1 的點最多只有 1 個，其他 $n-1$ 個點度數都至少 2，總和至少 ${1+2{(n-1)}}={2n-1}\gt {2n-2}$，矛盾。∎
 
     **(b) 不能**。路徑 $P_n$（n 個點排成一直線）是一棵樹，不管 n 多大都**只有 2 個**度數 1 的點（兩端）。所以不論 α 多大，「至少 β＞2 個」都有反例。
 
-!!! example "101 Q4（10%）：簡單圖 G 的最小度數 ≥ k，證明 G 有一條長度至少 k 的路徑"
-    取一條最長的路徑 $v_0,v_1,\dots,v_\ell$。$v_0$ 的鄰居都在這條路徑上，不然可以接在前面變得更長。$v_0$ 至少有 k 個鄰居，簡單圖沒有 loop，鄰居不會是 $v_0$ 自己，所以這 k 個鄰居都在 $\{v_1,\dots,v_\ell\}$ 裡，因此 $\ell\ge k$。∎
+    答案卷可以寫：(a) Let $G$ be a tree with $n\ge2$ vertices, and take a longest path $v_0,v_1,\dots,v_k$ in $G$; since $G$ is connected and $n\ge2$, $k\ge1$. Suppose $\deg(v_0)\ge2$, and let $w\ne v_1$ be another neighbor of $v_0$. If $w=v_i$ for some $i\ge2$, then $v_0,v_1,\dots,v_i,v_0$ is a cycle, which is impossible in a tree. If $w$ is not on the path, then $w,v_0,v_1,\dots,v_k$ is a longer path, a contradiction. Hence $\deg(v_0)=1$, and in the same way $\deg(v_k)=1$. Since $v_0\ne v_k$, $G$ has at least 2 vertices of degree 1. ∎ (b) No. Given any $\alpha$, take an integer $n\gt\alpha$ and the path $P_n$ with vertices $u_1,u_2,\dots,u_n$ and edges $u_iu_{i+1}$ ($1\le i\le {n-1}$). $P_n$ is a tree with more than $\alpha$ vertices, but only $u_1$ and $u_n$ have degree 1. So the stronger statement fails for every $\beta\gt2$.
 
-!!! example "104 Q6（10%）：loop-free 圖，$|V|=n\ge2$，任兩個不同的點都有 $\deg(x)+\deg(y)\ge n-1$。證明 G 連通"
-    **假設**：題目只說沒有 loop，答案要補上「兩點之間最多一條邊」。不然一對點之間畫很多條邊，度數可以很大，圖卻不連通。
+    **驗算**　我用程式把 2 到 8 個點的所有樹都列出來（8 個點就有 $8^6=262144$ 棵），每一棵都至少有 2 個度數 1 的點，度數總和也都是 $2n-2$。(b) 的反例：$P_n$ 不管 $n$ 多大，度數 1 的點都只有兩端 2 個。
 
-    **反證**：假設 G 不連通，取 x、y 在不同的連通分量（connected component），兩個分量的點數是 a、b，$a+b\le n$。x 的鄰居只能在自己的分量裡，最多 $a-1$ 個；y 最多 $b-1$ 個。
+<div id="ex-101-q4"></div>
+
+!!! example "101 Q4（10%）"
+    <div class="en-q" markdown="1">
+
+    4\. (10%) Let $G$ be a simple graph. A *path* of $G$ is a sequence of distinct vertices $v_0,v_1,\dots,v_k$ such that $v_{i-1}$ and $v_i$ are adjacent for each $i=1,2,\dots,k$. The *length* of the path $v_0,v_1,\dots,v_k$ is $k$. The *degree* of a vertex is the number of edges incident to that vertex. Show that if the minimum degree of $G$ is greater than or equal to $k$, then $G$ has a path whose length is at least $k$.
+
+    </div>
+
+    **這題在問什麼**　$G$ 是簡單圖（simple graph：沒有 loop，兩點之間最多一條邊）。題目先定義三個名詞：
+
+    - 路徑（path）：一串**互不相同**的點 $v_0,v_1,\dots,v_k$，相鄰兩個之間有邊。
+    - 路徑的長度（length）是 $k$，也就是邊數，不是點數。
+    - 度數（degree）：碰到這個點的邊數。
+
+    要證明：如果每個點的度數都至少 $k$（最小度數 ≥ k），圖裡一定有一條長度至少 $k$ 的路徑。例：$k=2$ 時，每個點至少連出 2 條邊，就一定找得到 3 個不同的點 $v_0,v_1,v_2$ 連成的路徑。
+
+    **怎麼解**
+
+    1. 取一條**最長**的路徑（點數有限，一定有最長的）。
+    2. 看路徑的起點 $v_0$：它的鄰居都在路徑上，不然可以接在前面，得到更長的路徑。
+    3. $v_0$ 至少有 $k$ 個鄰居，都在 $v_1,\dots,v_\ell$ 裡面，所以 $\ell\ge k$。
+
+    **詳解**　取一條最長的路徑 $v_0,v_1,\dots,v_\ell$。$v_0$ 的鄰居都在這條路徑上，不然可以接在前面變得更長。$v_0$ 至少有 k 個鄰居，簡單圖沒有 loop，鄰居不會是 $v_0$ 自己，所以這 k 個鄰居都在 $\{v_1,\dots,v_\ell\}$ 裡，因此 $\ell\ge k$。∎
+
+    答案卷可以寫：Since $G$ has finitely many vertices, it has a longest path $v_0,v_1,\dots,v_\ell$. Every neighbor of $v_0$ lies on this path: if $w$ were a neighbor of $v_0$ not on the path, then $w,v_0,v_1,\dots,v_\ell$ would be a longer path. Since $G$ is simple, $v_0$ is not adjacent to itself, and its neighbors are distinct vertices. So the at least $k$ neighbors of $v_0$ are among the $\ell$ vertices $v_1,\dots,v_\ell$, which gives $\ell\ge k$. Hence $G$ has a path of length at least $k$. ∎
+
+    **驗算**　我用程式把 1 到 6 個點的所有簡單圖（6 個點就有 $2^{15}=32768$ 個）都找出最長的路徑，長度都不小於最小度數。$K_{k+1}$（$k+1$ 個點兩兩相連）的最小度數是 $k$，最長的路徑剛好是 $k$，所以「至少 $k$」不能再加強。
+
+<div id="ex-104-q6"></div>
+
+!!! example "104 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. [10%] Let $G={(V,E)}$ be a loop-free graph with $|V|=n\ge2$. For all $x,y\in V$ and $x\ne y$, ${\deg(x)+\deg(y)}\ge {n-1}$. Prove that $G$ is connected.
+
+    </div>
+
+    **這題在問什麼**　$G$ 沒有 loop（自己連到自己的邊），有 $n\ge2$ 個點。條件是：任挑兩個不同的點，它們的度數加起來至少 $n-1$。要證明 $G$ 連通（connected：任兩點之間都有路走得到）。例：$n=4$ 時，任兩點的度數和至少 3。
+
+    **怎麼解**
+
+    1. 反證：假設不連通，就有兩個點 x、y 在不同的連通分量（connected component，圖裡互相走得到的一塊）。
+    2. x 的鄰居只能在 x 自己那一塊，y 也是，所以兩個度數都受「自己那一塊的點數 − 1」限制。
+    3. 兩塊加起來最多 n 個點，推出度數和最多 $n-2$，跟條件矛盾。
+
+    **詳解**　**假設**：題目只說沒有 loop，答案要補上「兩點之間最多一條邊」。不然一對點之間畫很多條邊，度數可以很大，圖卻不連通。
+
+    **反證**：假設 G 不連通，取 x、y 在不同的連通分量（connected component），兩個分量的點數是 a、b，${a+b}\le n$。x 的鄰居只能在自己的分量裡，最多 $a-1$ 個；y 最多 $b-1$ 個。
 
     $$\begin{aligned}&\deg(x)+\deg(y)\\&\le(a-1)+(b-1)\\&\le n-2\lt n-1\end{aligned}$$
 
     跟題目矛盾，所以 G 連通。∎
 
-!!! example "101 Q3（10%）：朋友關係是對稱的；證明兩人以上的團體裡，一定有兩個人的朋友數一樣"
-    人當點、朋友當邊，要證明：**簡單圖至少 2 個點時，一定有兩個點度數相同**。
+    答案卷可以寫：We assume that there is at most one edge between any two vertices (with multiple edges the statement is false). Suppose, for a contradiction, that $G$ is not connected. Take vertices $x$ and $y$ in different components $C_1$ and $C_2$, where $|C_1|=a$ and $|C_2|=b$; then ${a+b}\le n$. Every neighbor of $x$ lies in $C_1$ and is different from $x$, so $\deg(x)\le {a-1}$; similarly $\deg(y)\le {b-1}$. Hence ${\deg(x)+\deg(y)}\le {a+b-2}\le {n-2}\lt {n-1}$, which contradicts the hypothesis. Therefore $G$ is connected. ∎
+
+    **驗算**　我用程式把 2 到 6 個點的所有簡單圖都檢查過：符合條件的全部連通。條件不能再放寬：兩個分開的三角形（$n=6$），不同三角形的兩點度數和是 ${2+2}=4={n-2}$，圖不連通。允許重邊就不成立：4 個點分成兩對，每對之間畫 3 條邊，每個點的度數都是 3，任兩點的度數和 $6\ge3$，圖卻不連通。
+
+<div id="ex-101-q3"></div>
+
+!!! example "101 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. (10%) Assume that, for any two people $x$ and $y$, $x$ is a friend of $y$ if and only if $y$ is a friend of $x$. Show that, in any group of two or more people, there are always two people with exactly the same number of friends inside the group.
+
+    </div>
+
+    **這題在問什麼**　朋友關係是對稱的：$x$ 是 $y$ 的朋友，若且唯若 $y$ 是 $x$ 的朋友。要證明：任何兩人以上的團體裡，一定有兩個人在團體裡的朋友數**剛好一樣多**。只算團體裡的朋友，自己不算自己的朋友。
+
+    **怎麼解**
+
+    1. 換成圖：人當點、朋友當邊，朋友數就是度數。要證明：簡單圖至少 2 個點時，一定有兩個點度數相同。
+    2. n 個點的度數只能是 $0,1,\dots,n-1$，共 n 種。
+    3. 0 和 $n-1$ 不會同時出現，所以實際上最多 $n-1$ 種；n 個點放進 $n-1$ 種度數，用鴿籠（[6.1](#u6-1)）。
+
+    **詳解**　人當點、朋友當邊，要證明：**簡單圖至少 2 個點時，一定有兩個點度數相同**。
 
     n 個點，每個點的度數可能是 $0,1,\dots,n-1$，共 n 種。但 0 和 $n-1$ **不會同時出現**：度數 $n-1$ 的人跟每個人都是朋友，就不會有人朋友數是 0。所以實際上最多 $n-1$ 種值。n 個人放進 $n-1$ 種度數，由鴿籠，一定有兩人一樣。∎
+
+    答案卷可以寫：Let the group have $n\ge2$ people. Represent each person by a vertex, and join two people by an edge when they are friends; since friendship is symmetric and a person is not counted as their own friend, this is a simple graph, and the number of friends of a person is the degree of the vertex. Each degree is one of $0,1,\dots,n-1$. The values $0$ and $n-1$ cannot both occur: a person with $n-1$ friends is a friend of everyone else, so nobody has 0 friends. Hence the $n$ degrees take at most $n-1$ different values, and by the pigeonhole principle two people have the same number of friends. ∎
+
+    **驗算**　我用程式把 2 到 6 個點的所有簡單圖都檢查過，每一個都有兩個點度數相同；另外隨機產生 2 萬個 7 到 14 個點的圖，也都一樣。
 
 ### 10.2 二分圖 {#u10-2}
 
@@ -8648,8 +8744,36 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 
 <div class="viz" data-viz="graph" data-edges="000-001, 000-010, 000-100, 001-011, 001-101, 010-011, 010-110, 100-101, 100-110, 011-111, 101-111, 110-111" data-algo="bip" data-start="000" data-pos="010:0,0 110:2.2,0 000:0,2.2 100:2.2,2.2 011:0.7,0.7 111:1.5,0.7 001:0.7,1.5 101:1.5,1.5" data-title="Q₃ 是二分圖（把邊改成 A-B, B-C, C-D, D-E, E-A 看看 5 個點的環）"></div>
 
-!!! example "106 Q4（30%）：$Q_k$ 是 k-cube。(a) 證明 $Q_k$ 是二分圖 (b) 二分圖沒有奇數長度的環 (c) 沒有奇數長度的環的圖是二分圖"
-    **(a)** 令 X ＝「1 的個數是偶數」的字串，Y ＝「1 的個數是奇數」的字串。相鄰的兩個字串剛好差一個位元，1 的個數差 1，奇偶性一定不同，所以每條邊都是一端在 X、一端在 Y。∎
+<div id="ex-106-q4"></div>
+
+!!! example "106 Q4（30%）"
+    <div class="en-q" markdown="1">
+
+    4\. (30) A *bipartite graph* is a graph whose vertices can be partitioned into two subsets $X$ and $Y$ so that each edge has one end in $X$ and the other end in $Y$. A *cycle* of $G$ is a sequence of vertices $v_0,v_1,\dots,v_l$ such that each vertex $v_i$ is distinct, except $v_0=v_l$, and $v_{i-1}$ and $v_i$ are adjacent for each $i=1,2,\dots,l$. The *length of the cycle* is $l$. A *k-cube* is a graph whose vertices are binary strings of length $k$, for some integer $k\gt0$. Two vertices are adjacent if and only if they differ in exactly one bit.
+
+    (a) Show that every k-cube is bipartite by partitioning its vertexes into $X$ and $Y$, and then show that every edge connects some vertex in $X$ and another vertex in $Y$. (10)
+
+    (b) Show that a bipartite graph has no cycles of odd length. (10)
+
+    (c) Show that if a graph has no cycles of odd length then it is bipartite. (10)
+
+    </div>
+
+    **這題在問什麼**　題目先定義三個名詞：
+
+    - 二分圖（bipartite graph）：點可以分成兩群 X、Y，每條邊都一端在 X、一端在 Y。
+    - 環（cycle）：$v_0,v_1,\dots,v_l$，除了 $v_0=v_l$ 以外的點都不同，相鄰兩個之間有邊；長度是 $l$。
+    - k-cube（記作 $Q_k$）：點是長度 k 的 0/1 字串，兩個字串剛好差一個位元就相連。例：$Q_2$ 的點是 00、01、11、10，依序相連圍成一個正方形。
+
+    要證三件事：(a) 每個 $Q_k$ 都是二分圖：要**寫出** X、Y 怎麼分，再證每條邊兩端在不同群。(b) 二分圖沒有奇數長度的環。(c) 反過來，沒有奇數長度的環的圖，一定是二分圖。(b)(c) 合起來就是 [10.2](#u10-2) 的定理：G 是二分圖 ⇔ G 沒有奇數長度的環。
+
+    **怎麼解**
+
+    1. (a) 用「1 的個數」的奇偶分群：改一個位元，1 的個數就加 1 或減 1，奇偶一定改變。
+    2. (b) 沿著環走，每走一條邊就換一群；要回到起點那一群，步數一定是偶數。
+    3. (c) 從一點 r 出發，依「到 r 的最短距離」是奇數還是偶數分群。如果有一條邊兩端奇偶相同，就湊得出奇數長度的環，矛盾。
+
+    **詳解**　**(a)** 令 X ＝「1 的個數是偶數」的字串，Y ＝「1 的個數是奇數」的字串。相鄰的兩個字串剛好差一個位元，1 的個數差 1，奇偶性一定不同，所以每條邊都是一端在 X、一端在 Y。∎
 
     **(b)** 設環是 $v_0,v_1,\dots,v_\ell=v_0$。沿著環每走一條邊就換一群（X → Y → X → …），走了 ℓ 步回到起點那一群，所以 ℓ 一定是偶數。∎
 
@@ -8659,13 +8783,17 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 
     **奇數長度的封閉路線一定包含奇數環**：如果路線上沒有重複的點，它本身就是奇數環；如果有重複的點，就在那裡切成兩條比較短的封閉路線，兩段長度加起來是奇數，其中一段一定是奇數，對它繼續切，直到沒有重複的點。這跟「沒有奇數環」矛盾，所以 X、Y 是一個二分的分法。∎
 
+    答案卷可以寫：(a) Let $X$ be the set of binary strings of length $k$ with an even number of 1's, and $Y$ the set of those with an odd number of 1's. Two adjacent strings differ in exactly one bit, so their numbers of 1's differ by exactly 1 and have different parities. Hence every edge joins a vertex of $X$ and a vertex of $Y$, and the k-cube is bipartite. ∎ (b) Let $G$ be bipartite with parts $X$ and $Y$, and let $v_0,v_1,\dots,v_l=v_0$ be a cycle. Each edge $v_{i-1}v_i$ joins $X$ and $Y$, so the vertices of the cycle alternate between $X$ and $Y$, and $v_i$ is in the same part as $v_0$ if and only if $i$ is even. Since $v_l=v_0$, $l$ is even. ∎ (c) Let $G$ have no cycle of odd length. It suffices to treat each connected component separately, so assume that $G$ is connected. Fix a vertex $r$, let $d(v)$ be the length of a shortest path from $r$ to $v$, and let $X=\{v: d(v)\text{ is even}\}$ and $Y=\{v: d(v)\text{ is odd}\}$. Suppose that some edge $uw$ has $d(u)$ and $d(w)$ of the same parity. Then a shortest path from $r$ to $u$, the edge $uw$, and a shortest path from $w$ back to $r$ form a closed walk of odd length $d(u)+1+d(w)$. A closed walk of odd length contains a cycle of odd length: if a vertex is repeated, split the walk there into two shorter closed walks, one of which has odd length, and repeat; a closed walk with no repeated vertex is a cycle. This contradicts the assumption, so every edge joins $X$ and $Y$, and $G$ is bipartite. ∎
+
+    **驗算**　(a) 我用程式建出 $Q_1$ 到 $Q_7$，每條邊兩端的「1 的個數」奇偶都不同。(b)(c) 我把 1 到 6 個點的所有簡單圖都檢查過：用 BFS 塗兩色塗得成功的圖，剛好就是直接搜尋找不到奇數長度的環的圖。
+
 ### 10.3 平面圖 {#u10-3}
 
 **平面圖（planar graph）**：**能夠**畫在平面上而且邊不交叉（只要找得到一種畫法就算）。$K_4$ 平常畫成正方形加兩條對角線會交叉，但把一個點畫到三角形中間就不交叉，所以 $K_4$ 是平面圖：
 
 <div class="viz" data-viz="graph" data-edges="A-B, A-C, B-C, A-D, B-D, C-D" data-algo="show" data-static data-pos="A:1,0 B:0,1.7 C:2,1.7 D:1,1.1" data-title="K₄ 的平面畫法：4 個面（3 個三角形，加上外面）"></div>
 
-**面（face）**：平面圖把平面切成幾塊，**外面那一大塊也算一個面**。
+**面（face）**：平面圖把平面切成幾塊，**外面那一大塊也算一個面**。能畫在平面上不交叉的圖，也能畫在球面上不交叉，反過來也對（[101 Q8](#ex-101-q8)）；畫在球面上時，外面那一塊跟其他的面看起來沒有兩樣。
 
 #### Euler 公式
 
@@ -8686,7 +8814,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 （中間那步：$2\le v-\frac e3$，移項 $\frac e3\le v-2$，乘 3 得 $e\le3v-6$。）
 
 - **沒有三角形**（例如二分圖，最短的環至少 4）：每個面至少 4 條邊，$4f\le2e$，得到 $e\le2v-4$。
-- **一般化**：最短的環長度叫 **girth**，記作 g。每個面至少 g 條邊，$gf\le2e$，$f\le\frac{2e}g$；代進 Euler 公式 $2\le v-e+\frac{2e}g$，整理成 $e\left(1-\frac2g\right)\le v-2$，也就是 $e\le\frac{g}{g-2}(v-2)$（105 Q6 直接給這個公式）。$g=3$ 就是 $3v-6$，$g=4$ 就是 $2v-4$。
+- **一般化**：最短的環長度叫 **girth**，記作 g。每個面至少 g 條邊，$gf\le2e$，$f\le\frac{2e}g$；代進 Euler 公式 $2\le v-e+\frac{2e}g$，整理成 $e\left(1-\frac2g\right)\le v-2$，也就是 $e\le\frac{g}{g-2}(v-2)$（[105 Q6](#ex-105-q6) 直接給這個公式）。$g=3$ 就是 $3v-6$，$g=4$ 就是 $2v-4$。
 
 #### $K_5$ 和 $K_{3,3}$ 不是平面圖
 
@@ -8699,30 +8827,101 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
 **$e\le3v-6$ 只是必要條件**：邊數超過一定不是平面圖；沒超過**不代表**是，$K_{3,3}$ 就是例子。（Kuratowski 定理：一個圖是平面圖，若且唯若它不含 $K_5$ 或 $K_{3,3}$ 的細分，知道名字就好。）
 
-!!! example "100 Q4（10%）：(a) 簡單平面圖、$n\gt 2$ 時 $m\le3n-6$ (b) G 是平面圖、$n\gt 10$ 時，補圖 $\bar G$ 不是平面圖"
-    **(a)** 如果 $m\lt 3$，$3n-6\ge3\gt m$，直接成立。$m\ge3$ 時，先處理連通的情況：每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面，所以 $3f\le2m$；代進 Euler 公式 $n-m+f=2$，得 $2\le n-m+\frac{2m}3$，也就是 $m\le3n-6$。
+<div id="ex-100-q4"></div>
 
-    G 不連通時，在不同的連通分量之間加邊把它們連起來，仍然是簡單平面圖，邊只變多；加邊後的圖符合 $m'\le3n-6$，原本的 $m\le m'$ 也符合。∎
+!!! example "100 Q4（10%）"
+    <div class="en-q" markdown="1">
+
+    4\. (10%) A *planar* graph is a graph which can be embedded in a plane without crossing edges. Let $G={(V,E)}$ be a simple graph with $n$ vertices and $m$ edges.
+
+    (a) (5%) Show that if $G$ is planar with $n\gt2$, then $m\le{3n-6}$.
+
+    (b) (5%) Define $G^c$, the complement of $G$, to be the graph with the vertex set $V$. For every pair of vertices $x$ and $y$, the edge $xy$ is in $G^c$ if and only if $xy$ is not in $G$. Show that if $G$ is planar with $n\gt10$, then $G^c$ is not planar.
+
+    </div>
+
+    **這題在問什麼**　平面圖（planar graph）是能畫在平面上、邊不交叉的圖（[10.3](#u10-3)）。$G$ 是簡單圖，有 $n$ 個點、$m$ 條邊。
+
+    - (a) 證明：$G$ 是平面圖、$n\gt2$ 時，$m\le{3n-6}$。
+    - (b) 補圖（complement）$G^c$：點跟 $G$ 一樣；$G$ 裡沒有的邊，$G^c$ 都有，$G$ 裡有的邊，$G^c$ 都沒有（下面寫成 $\bar G$）。例：$G$ 是 4 個點圍成的正方形，$\bar G$ 就是兩條對角線。要證明：$n\gt10$ 時，$G$ 是平面圖的話，$\bar G$ 一定不是平面圖。
+
+    **怎麼解**
+
+    1. (a) 用 Euler 公式 ${n-m+f}=2$，再用「每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面」得到 $3f\le2m$；不連通的情況另外處理。
+    2. (b) 反證：假設 $G$ 和 $\bar G$ 都是平面圖，兩個都符合 (a)，邊數加起來最多 $2{(3n-6)}$。
+    3. 但 $G$ 和 $\bar G$ 的邊合起來剛好是所有的點對，共 $\binom n2$ 條。比較兩邊，$n\ge11$ 時不可能。
+
+    **詳解**　**(a)** 如果 $m\lt 3$，${3n-6}\ge3\gt m$，直接成立。$m\ge3$ 時，先處理連通的情況：每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面，所以 $3f\le2m$；代進 Euler 公式 ${n-m+f}=2$，得 $2\le {n-m+\frac{2m}3}$，也就是 $m\le{3n-6}$。
+
+    G 不連通時，在不同的連通分量之間加邊把它們連起來，仍然是簡單平面圖，邊只變多；加邊後的圖符合 $m'\le{3n-6}$，原本的 $m\le m'$ 也符合。∎
 
     **(b)** 反證：假設 G 和 $\bar G$ 都是平面圖。兩個的邊數加起來是 $\binom n2$，各自又不超過 $3n-6$：
 
     $$\begin{aligned}&\frac{n(n-1)}2=m+\bar m\le2(3n-6)\\&\Rightarrow\ n^2-13n+24\le0\end{aligned}$$
 
-    （兩邊乘 2：$n^2-n\le12n-24$，移項得 $n^2-13n+24\le0$。）
+    （兩邊乘 2：${n^2-n}\le{12n-24}$，移項得 ${n^2-13n+24}\le0$。）
 
-    $n=11$ 時 $121-143+24=2\gt 0$；這個二次式的對稱軸在 $n=6.5$，$n\ge11$ 之後只會越來越大，一直大於 0。所以 $n\ge11$ 時不可能兩個都是平面圖，$\bar G$ 不是平面圖。∎
+    $n=11$ 時 ${121-143+24}=2\gt 0$；這個二次式的對稱軸在 $n=6.5$，$n\ge11$ 之後只會越來越大，一直大於 0。所以 $n\ge11$ 時不可能兩個都是平面圖，$\bar G$ 不是平面圖。∎
 
-!!! example "105 Q6（15%）：girth 是 g 的簡單平面圖滿足 $\epsilon\le\frac{g}{g-2}(\nu-2)$（ν 是點數、ε 是邊數）。畫出 $K_5$、$K_{3,3}$，並證明它們不是平面圖"
-    - **$K_5$**：最短的環是三角形，$g=3$。如果是平面圖，$\epsilon\le\frac31(5-2)=9$，但 $K_5$ 有 10 條邊，矛盾。
-    - **$K_{3,3}$**：二分圖沒有奇數環，最短的環是 4，$g=4$。如果是平面圖，$\epsilon\le\frac42(6-2)=8$，但 $K_{3,3}$ 有 9 條邊，矛盾。∎
+    **另一種寫法**：${n^2-13n+24}={ {(n-11)}{(n-2)}+2}$，$n\ge11$ 時 ${(n-11)}{(n-2)}\ge0$，整個式子至少是 2，一定大於 0。
+
+    答案卷可以寫：(a) If $m\lt3$, then $m\lt3\le{3n-6}$ because $n\ge3$. Let $m\ge3$, and suppose first that $G$ is connected, with a plane drawing that has $f$ faces. By Euler's formula, ${n-m+f}=2$. Since $G$ is simple and $m\ge3$, every face is bounded by at least 3 edges, and every edge borders at most 2 faces; counting the pairs (face, edge on its boundary) gives $3f\le2m$. Then $2={n-m+f}\le {n-m+\frac{2m}3}$, so $m\le{3n-6}$. If $G$ is not connected, add edges between the components until the graph is connected; the new graph is still simple and planar and has $m'\ge m$ edges, so $m\le m'\le{3n-6}$. ∎ (b) Suppose that both $G$ and $G^c$ are planar, and let $m^c$ be the number of edges of $G^c$. Every pair of vertices is an edge of exactly one of $G$ and $G^c$, so ${m+m^c}=\binom n2$. By (a), $m\le{3n-6}$ and $m^c\le{3n-6}$, so $\frac{n{(n-1)}}2\le{6n-12}$, that is, ${n^2-13n+24}\le0$. But ${n^2-13n+24}={ {(n-11)}{(n-2)}+2}\ge2$ for $n\ge11$, a contradiction. Hence $G^c$ is not planar. ∎
+
+    **驗算**　(a) 我用程式（networkx 的平面圖檢查）把 3 到 7 個點的所有圖（不同構的共 1249 個）逐一檢查，是平面圖的邊數都 $\le{3n-6}$。(b) $n=11$ 到 200 都有 $\frac{n{(n-1)}}2\gt2{(3n-6)}$；另外隨機產生 300 個 11 到 14 個點的平面圖，補圖都不是平面圖。
+
+<div id="ex-105-q6"></div>
+
+!!! example "105 Q6（15%）"
+    <div class="en-q" markdown="1">
+
+    6\. (15) The girth of a graph $G$ is the length of the shortest cycle in $G$. Let $G$ be a simple graph with $\nu$ vertices, $\epsilon$ edges, and girth $g$. It is known that if $G$ is planar, then $\epsilon\le\frac{g}{g-2}{(\nu-2)}$. Let $K_5$ be a complete graph with 5 vertices, and $K_{3,3}$ be a complete bipartite graph with 3 vertices in each partition. Draw $K_5$ and $K_{3,3}$, and show that they are not planar.
+
+    </div>
+
+    **這題在問什麼**　girth（圍長）$g$ 是圖裡最短的環的長度。題目直接給一個已知的結果：簡單平面圖如果有 $\nu$ 個點、$\epsilon$ 條邊、girth 是 $g$，就有 $\epsilon\le\frac{g}{g-2}{(\nu-2)}$（[10.3](#u10-3) 有推導）。$K_5$ 是 5 個點的完全圖（complete graph，每兩點都相連）；$K_{3,3}$ 是完全二分圖（complete bipartite graph）：兩邊各 3 個點，一邊的每個點都連到另一邊的每個點。要畫出 $K_5$ 和 $K_{3,3}$，再用這個不等式證明它們都不是平面圖。
+
+    **怎麼解**
+
+    1. 算每個圖的點數、邊數和 girth：$K_5$ 有三角形，$g=3$；$K_{3,3}$ 是二分圖、沒有奇數環（[10.2](#u10-2)），又有 4 個點的環，$g=4$。
+    2. 代進不等式，算出平面圖最多能有幾條邊。
+    3. 實際的邊數比上限多，所以不是平面圖（反證）。
+
+    **詳解**　用題目給的不等式反證：
+
+    - **$K_5$**：最短的環是三角形，$g=3$。如果是平面圖，$\epsilon\le\frac31{(5-2)}=9$，但 $K_5$ 有 10 條邊，矛盾。
+    - **$K_{3,3}$**：二分圖沒有奇數環，最短的環是 4，$g=4$。如果是平面圖，$\epsilon\le\frac42{(6-2)}=8$，但 $K_{3,3}$ 有 9 條邊，矛盾。∎
 
     圖就畫上面兩張。
 
-!!! example "101 Q8（10%）：證明 G 能畫在平面上不交叉，若且唯若 G 能畫在球面上不交叉"
-    用**球極投影（stereographic projection）**：把球放在平面上，從球的最高點 N 往外照，球面上 N 以外的每一點，都對到平面上剛好一點；反過來也是。這個對應是一對一而且連續的，交不交叉不會改變。
+    答案卷可以寫：先畫出 $K_5$（5 個點、10 條邊）和 $K_{3,3}$（$a_1,a_2,a_3$ 一排、$b_1,b_2,b_3$ 一排，9 條邊），再寫：$K_5$ has $\nu=5$ vertices and $\epsilon=\binom52=10$ edges, and it contains triangles, so $g=3$. If $K_5$ were planar, then $\epsilon\le\frac{3}{3-2}{(5-2)}=9$, which contradicts $\epsilon=10$. $K_{3,3}$ has $\nu=6$ vertices and $\epsilon=9$ edges. It is bipartite, so it has no cycle of odd length, in particular no triangle, and $a_1,b_1,a_2,b_2,a_1$ is a cycle of length 4; so $g=4$. If $K_{3,3}$ were planar, then $\epsilon\le\frac{4}{4-2}{(6-2)}=8$, which contradicts $\epsilon=9$. Hence neither $K_5$ nor $K_{3,3}$ is planar. ∎
+
+    **驗算**　$K_5$ 的 girth 是 3、$K_{3,3}$ 的 girth 是 4，我用程式算過；networkx 的平面圖檢查也判定兩個都不是平面圖。
+
+<div id="ex-101-q8"></div>
+
+!!! example "101 Q8（10%）"
+    <div class="en-q" markdown="1">
+
+    8\. (10%) A graph $G$ can be embedded in a plane if it can be drawn in the plane in such a way that no edges intersect. Similarly, a graph $G$ can be embedded in the surface of a sphere if it can be drawn in the surface in such a way that no edges intersect. Show that, for any graph $G$, $G$ can be embedded in a plane if and only if $G$ can be embedded in the surface of a sphere.
+
+    </div>
+
+    **這題在問什麼**　「嵌入（embed）平面」是能畫在平面上、邊不相交；「嵌入球面」是能畫在球的表面上、邊不相交。要證明：任何圖能嵌入平面，若且唯若（if and only if）能嵌入球面。若且唯若要證兩個方向：平面 → 球面，球面 → 平面。
+
+    **怎麼解**
+
+    1. 找一個「球面少一點」和「平面」之間的一對一、連續的對應：球極投影（stereographic projection）。
+    2. 平面 → 球面：把平面上的畫法投影到球面上。
+    3. 球面 → 平面：先在球面上找一個圖沒經過的點，讓它當投影的頂點 N，再投影到平面上。
+
+    **詳解**　用**球極投影（stereographic projection）**：把球放在平面上，從球的最高點 N 往外照，球面上 N 以外的每一點，都對到平面上剛好一點；反過來也是。這個對應是一對一而且連續的，交不交叉不會改變。
 
     - **平面 → 球面**：把平面上的畫法投影到球面上，邊還是不交叉。
     - **球面 → 平面**：圖在球面上只佔有限的線條，一定找得到一點不在任何點或邊上。把球轉一下，讓這一點當 N，再投影到平面上。∎
+
+    答案卷可以寫：Place a sphere $S$ on the plane so that it touches the plane at its south pole, and let $N$ be its north pole. For each point $P\ne N$ of $S$, the line through $N$ and $P$ meets the plane at exactly one point $\pi(P)$. This stereographic projection $\pi$ is a one-to-one map from $S\setminus\{N\}$ onto the plane, and both $\pi$ and its inverse are continuous. (⇒) Given a drawing of $G$ in the plane with no crossing edges, apply $\pi^{-1}$. Vertices go to distinct points and edges go to curves on the sphere; since $\pi^{-1}$ is one-to-one, two edges meet on the sphere only where they met in the plane, that is, only at common end vertices. (⇐) Given a drawing of $G$ on the sphere with no crossing edges, the drawing consists of finitely many points and curves, which cannot cover the whole sphere, so some point of the sphere is not on the drawing. Rotate the sphere so that this point becomes $N$, and apply $\pi$; for the same reason, the image is a drawing of $G$ in the plane with no crossing edges. ∎
+
+    **驗算**　這題是證明，沒有數字可以算。檢查三件事：兩個方向都有寫；球面 → 平面那步有說明為什麼找得到 N（圖只有有限條線，蓋不滿整個球面）；投影是一對一的，所以本來不相交的邊投影之後也不會相交。
 
 ### 10.4 一筆畫：Euler 路徑與 Hamilton 環 {#u10-euler}
 
@@ -8848,7 +9047,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 4. 因為最長的路徑一定是環
 
 ??? quiz "看解析"
-    **B**。這一步不需要圖是樹，任何圖都成立（101 Q4 就是用這個）。是樹的時候，再加上「鄰居在路徑上就會繞成環」，才推得出 $v_0$ 的度數是 1。
+    **B**。這一步不需要圖是樹，任何圖都成立（[101 Q4](#ex-101-q4) 就是用這個）。是樹的時候，再加上「鄰居在路徑上就會繞成環」，才推得出 $v_0$ 的度數是 1。
 
 </div>
 
@@ -8870,9 +9069,9 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
 ### 10.6 考古題變化題 {#u10-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 100 Q6・延伸）一棵樹有 3 個度數 3 的點、2 個度數 2 的點，其他的點度數都是 1。這棵樹一共有幾個點？
+**考古變化 1.**（改自 [100 Q6](#ex-100-q6)・延伸）一棵樹有 3 個度數 3 的點、2 個度數 2 的點，其他的點度數都是 1。這棵樹一共有幾個點？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題證明「至少 2 個葉子」；這題用同樣的工具（握手定理＋樹的邊數）把葉子數精確算出來。
@@ -8884,7 +9083,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式依這組度數真的建出一棵樹（10 個點、9 條邊），度數跟題目一樣。
 
 
-**考古變化 2.**（改自 101 Q4・延伸）簡單圖 $G$ 的最小度數 $\delta\ge k\ge2$。證明 $G$ 有一個長度至少 $k+1$ 的環。
+**考古變化 2.**（改自 [101 Q4](#ex-101-q4)・延伸）簡單圖 $G$ 的最小度數 $\delta\ge k\ge2$。證明 $G$ 有一個長度至少 $k+1$ 的環。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題證明有長度 $\ge k$ 的**路徑**；這題用同一條最長路徑，再多走一步把它接成**環**。
@@ -8895,7 +9094,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式隨機產生 300 個最小度數至少 2 的圖，找出最長的環，每一個都符合。
 
 
-**考古變化 3.**（改自 104 Q6・改條件）簡單圖 $G$ 有 $n\ge2$ 個點、$m$ 條邊。證明：如果 $m\gt \binom{n-1}{2}$，$G$ 一定連通。再說明 $m=\binom{n-1}{2}$ 時為什麼不一定。
+**考古變化 3.**（改自 [104 Q6](#ex-104-q6)・改條件）簡單圖 $G$ 有 $n\ge2$ 個點、$m$ 條邊。證明：如果 $m\gt \binom{n-1}{2}$，$G$ 一定連通。再說明 $m=\binom{n-1}{2}$ 時為什麼不一定。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題用「度數和」當條件；這題改用「邊數」，一樣用反證法：不連通時邊數最多能有多少。
@@ -8908,7 +9107,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式把 $n\le6$ 的所有簡單圖都檢查過，邊數超過 $\binom{n-1}{2}$ 的都連通。
 
 
-**考古變化 4.**（改自 101 Q3・反過來問）原題證明了「簡單圖至少 2 個點時，一定有兩個點度數相同」。如果允許兩點之間有很多條邊（多重圖，但沒有 loop），還成立嗎？
+**考古變化 4.**（改自 [101 Q3](#ex-101-q3)・反過來問）原題證明了「簡單圖至少 2 個點時，一定有兩個點度數相同」。如果允許兩點之間有很多條邊（多重圖，但沒有 loop），還成立嗎？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題的證明用到「度數最多 $n-1$」和「0 和 $n-1$ 不會同時出現」，兩件事都靠「兩點之間最多一條邊」。拿掉這個條件，證明就斷了。
@@ -8917,7 +9116,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     - **哪一步壞掉**：b 有 3 條邊，但只有 2 個鄰居，度數超過了 $n-1=2$，可能的度數不再只有 $n$ 種。
 
 
-**考古變化 5.**（改自 106 Q4・換圖）下面哪些是二分圖？(a) $C_6$ (b) $C_7$ (c) $K_{2,3}$ (d) $Q_3$ 拿掉一個點 (e) Petersen 圖
+**考古變化 5.**（改自 [106 Q4](#ex-106-q4)・換圖）下面哪些是二分圖？(a) $C_6$ (b) $C_7$ (c) $K_{2,3}$ (d) $Q_3$ 拿掉一個點 (e) Petersen 圖
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題證明「二分圖 ⇔ 沒有奇數環」；這題拿這個定理去判斷具體的圖：找到奇數環就不是，找到分法就是。
@@ -8931,7 +9130,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式對每個圖做兩色塗色（BFS），結果一樣。
 
 
-**考古變化 6.**（改自 100 Q4・改條件）(a) 證明：簡單平面圖如果**沒有三角形**、點數 $n\ge3$，則邊數 $m\le2n-4$。(b) 用 (a) 證明 $K_{3,3}$ 不是平面圖。
+**考古變化 6.**（改自 [100 Q4](#ex-100-q4)・改條件）(a) 證明：簡單平面圖如果**沒有三角形**、點數 $n\ge3$，則邊數 $m\le2n-4$。(b) 用 (a) 證明 $K_{3,3}$ 不是平面圖。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題是 $m\le3n-6$（每個面至少 3 條邊）；沒有三角形時，每個面至少 4 條邊，界線更緊。
@@ -8939,7 +9138,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     - **(b)**：$K_{3,3}$ 是二分圖，沒有奇數環，當然沒有三角形；$n=6$、$m=9$。如果是平面圖，$9\le2\times6-4=8$，矛盾。∎
 
 
-**考古變化 7.**（改自 105 Q6・換圖）用原題的不等式 $\epsilon\le\frac{g}{g-2}(\nu-2)$ 證明 Petersen 圖不是平面圖。（Petersen 圖：外圈 5 個點連成五邊形，內圈 5 個點連成五角星，內外對應的點相連。）
+**考古變化 7.**（改自 [105 Q6](#ex-105-q6)・換圖）用原題的不等式 $\epsilon\le\frac{g}{g-2}(\nu-2)$ 證明 Petersen 圖不是平面圖。（Petersen 圖：外圈 5 個點連成五邊形，內圈 5 個點連成五角星，內外對應的點相連。）
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題的 $K_5$、$K_{3,3}$ 的 girth 一看就知道；Petersen 圖要自己說明最短的環是 5。
@@ -9030,7 +9229,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 **10-7.** 簡單圖有 n 個點，每個點的度數都至少 $\frac n2$。證明 G 連通。
 
 ??? quiz "看參考答案"
-    任兩點 x、y：$\deg(x)+\deg(y)\ge\frac n2+\frac n2=n\gt n-1$，套 104 Q6 的結論就連通。
+    任兩點 x、y：$\deg(x)+\deg(y)\ge\frac n2+\frac n2=n\gt n-1$，套 [104 Q6](#ex-104-q6) 的結論就連通。
 
     也可以直接證：如果 x、y 不相鄰，它們各自至少有 $\frac n2$ 個鄰居，都在其他 $n-2$ 個點裡。$\frac n2+\frac n2=n\gt n-2$，由鴿籠一定有共同的鄰居，x、y 之間有長度 2 的路徑。∎
 
