@@ -3520,11 +3520,11 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     **詳解**　最後一台是機車 → 前面 $n-1$ 格任意；最後一台是汽車 → 前面 $n-3$ 格任意。
 
-    (a) $a_n=a_{n-1}+a_{n-3}$，$a_0=a_1=a_2=1$。特徵方程 $r^3-r^2-1=0$ 沒有好看的根（試 $r=\pm1$ 都不是），考試寫出遞迴式、初始值和特徵方程，說明 $a_n=c_1r_1^n+c_2r_2^n+c_3r_3^n$ 即可。（三個根是一個實根 $r_1\approx1.4656$ 和一對長度約 0.826 的複數根；複數根的部分越來越小，所以 n 大時 $a_n\approx0.6115\times1.4656^n$。）
+    (a) $a_n={a_{n-1}+a_{n-3}}$，$a_0=a_1=a_2=1$。特徵方程 ${r^3-r^2-1}=0$ 沒有好看的根（試 $r=\pm1$ 都不是），考試寫出遞迴式、初始值和特徵方程，說明 $a_n={c_1r_1^n+c_2r_2^n+c_3r_3^n}$ 即可。（三個根是一個實根 $r_1\approx1.4656$ 和一對長度約 0.826 的複數根；複數根的部分越來越小，所以 n 大時 $a_n\approx{0.6115\times1.4656^n}$。）
 
-    (b) 汽車有 4 色 → $b_n=b_{n-1}+4b_{n-3}$，$b_0=b_1=b_2=1$。
+    (b) 汽車有 4 色 → $b_n={b_{n-1}+4b_{n-3}}$，$b_0=b_1=b_2=1$。
 
-    特徵方程 $r^3-r^2-4=0$，試 $r=2$：$8-4-4=0$ ✓。因式分解 ${(r-2)}{(r^2+r+2)}=0$，另外兩根 $\frac{-1\pm\sqrt7 i}{2}$。
+    特徵方程 ${r^3-r^2-4}=0$，試 $r=2$：${8-4-4}=0$ ✓。因式分解 ${(r-2)}{(r^2+r+2)}=0$，另外兩根 $\frac{-1\pm\sqrt7 i}{2}$。
 
     $b_n=c_1 2^n+c_2\left(\tfrac{-1+\sqrt7i}2\right)^n+c_3\left(\tfrac{-1-\sqrt7i}2\right)^n$，再代 $b_0,b_1,b_2$ 解係數。
 
@@ -3532,11 +3532,11 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     $$b_n=c\cdot2^n+(\sqrt2)^n(A\cos n\theta+B\sin n\theta)$$
 
-    - $n=0$：$c+A=1$
-    - $n=1$：$2c-\frac A2+\frac{\sqrt7}2B=1$
-    - $n=2$：$\cos2\theta=-\frac34$、$\sin2\theta=-\frac{\sqrt7}4$，得 $4c-\frac{3A}2-\frac{\sqrt7}2B=1$
+    - $n=0$：${c+A}=1$
+    - $n=1$：${2c-\frac A2+\frac{\sqrt7}2B}=1$
+    - $n=2$：$\cos2\theta=-\frac34$、$\sin2\theta=-\frac{\sqrt7}4$，得 ${4c-\frac{3A}2-\frac{\sqrt7}2B}=1$
 
-    後兩式相加：$6c-2A=2$；配上 $c+A=1$，得 $c=\frac12$、$A=\frac12$，再代回第二式得 $B=\frac{\sqrt7}{14}$：
+    後兩式相加：${6c-2A}=2$；配上 ${c+A}=1$，得 $c=\frac12$、$A=\frac12$，再代回第二式得 $B=\frac{\sqrt7}{14}$：
 
     $$b_n=2^{n-1}+(\sqrt2)^n\left(\tfrac12\cos n\theta+\tfrac{\sqrt7}{14}\sin n\theta\right)$$
 
@@ -3544,11 +3544,11 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     答案卷可以寫：We assume that the $n$ spaces must be filled.
 
-    (a) Let $a_n$ be the number of ways. Consider the last vehicle in the row. If it is a motorcycle, the first $n-1$ spaces can be filled in $a_{n-1}$ ways; if it is a car, the first $n-3$ spaces can be filled in $a_{n-3}$ ways. Hence $a_n=a_{n-1}+a_{n-3}$ for $n\ge3$, with $a_0=a_1=a_2=1$. The characteristic equation is $r^3-r^2-1=0$; if its roots are $r_1,r_2,r_3$, then $a_n=c_1r_1^n+c_2r_2^n+c_3r_3^n$, where $c_1,c_2,c_3$ are determined by $a_0=a_1=a_2=1$. Equivalently, $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$, where $k$ is the number of cars.
+    (a) Let $a_n$ be the number of ways. Consider the last vehicle in the row. If it is a motorcycle, the first $n-1$ spaces can be filled in $a_{n-1}$ ways; if it is a car, the first $n-3$ spaces can be filled in $a_{n-3}$ ways. Hence $a_n={a_{n-1}+a_{n-3}}$ for $n\ge3$, with $a_0=a_1=a_2=1$. The characteristic equation is ${r^3-r^2-1}=0$; if its roots are $r_1,r_2,r_3$, then $a_n={c_1r_1^n+c_2r_2^n+c_3r_3^n}$, where $c_1,c_2,c_3$ are determined by $a_0=a_1=a_2=1$. Equivalently, $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$, where $k$ is the number of cars.
 
-    (b) Now a car in the last three spaces can have any of 4 colors, so $b_n=b_{n-1}+4b_{n-3}$ for $n\ge3$, with $b_0=b_1=b_2=1$. The characteristic equation $r^3-r^2-4={(r-2)}{(r^2+r+2)}=0$ has roots $2$ and $\frac{-1\pm\sqrt7i}2=\sqrt2(\cos\theta\pm i\sin\theta)$, where $\cos\theta=-\frac{\sqrt2}4$. So $b_n=c\cdot2^n+(\sqrt2)^n(A\cos n\theta+B\sin n\theta)$, and $b_0=b_1=b_2=1$ give $c=A=\frac12$, $B=\frac{\sqrt7}{14}$. Therefore $b_n=2^{n-1}+(\sqrt2)^n\left(\frac12\cos n\theta+\frac{\sqrt7}{14}\sin n\theta\right)$.
+    (b) Now a car in the last three spaces can have any of 4 colors, so $b_n={b_{n-1}+4b_{n-3}}$ for $n\ge3$, with $b_0=b_1=b_2=1$. The characteristic equation ${r^3-r^2-4}={(r-2)}{(r^2+r+2)}=0$ has roots $2$ and $\frac{-1\pm\sqrt7i}2=\sqrt2(\cos\theta\pm i\sin\theta)$, where $\cos\theta=-\frac{\sqrt2}4$. So $b_n={c\cdot2^n}+(\sqrt2)^n{(A\cos n\theta+B\sin n\theta)}$, and $b_0=b_1=b_2=1$ give $c=A=\frac12$, $B=\frac{\sqrt7}{14}$. Therefore $b_n=2^{n-1}+(\sqrt2)^n\left(\frac12\cos n\theta+\frac{\sqrt7}{14}\sin n\theta\right)$.
 
-    **驗算**　(a) 遞迴給 $a_3=2$（3 台機車，或 1 台汽車）、$a_4=3$（4 台機車；或 1 台汽車停在左邊、右邊），直接數也一樣 ✓。(b) 遞迴給 $b_3=5$（3 台機車，或 1 台汽車有 4 色）；公式 $n=3$：$\cos3\theta=\frac{5\sqrt2}8$、$\sin3\theta=-\frac{\sqrt{14}}8$，$4+2\sqrt2\left(\frac{5\sqrt2}{16}-\frac{\sqrt2}{16}\right)=4+1=5$ ✓。我也用程式把 $n\le20$ 的停法全部列出來數過，並用公式和求和式算到 $n=30$，都跟遞迴一樣。
+    **驗算**　(a) 遞迴給 $a_3=2$（3 台機車，或 1 台汽車）、$a_4=3$（4 台機車；或 1 台汽車停在左邊、右邊），直接數也一樣 ✓。(b) 遞迴給 $b_3=5$（3 台機車，或 1 台汽車有 4 色）；公式 $n=3$：$\cos3\theta=\frac{5\sqrt2}8$、$\sin3\theta=-\frac{\sqrt{14}}8$，${4+2\sqrt2\left(\frac{5\sqrt2}{16}-\frac{\sqrt2}{16}\right)}={4+1}=5$ ✓。我也用程式把 $n\le20$ 的停法全部列出來數過，並用公式和求和式算到 $n=30$，都跟遞迴一樣。
 
 <div id="ex-114-q6"></div>
 
@@ -3573,11 +3573,11 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     **詳解**　和 112 Q7 一模一樣，只是 3 換成 4：
 
-    (a) $a_n=a_{n-1}+a_{n-4}$，$a_0=a_1=a_2=a_3=1$。
+    (a) $a_n={a_{n-1}+a_{n-4}}$，$a_0=a_1=a_2=a_3=1$。
 
-    (b) $b_n=b_{n-1}+4b_{n-4}$，$b_0=b_1=b_2=b_3=1$。
+    (b) $b_n={b_{n-1}+4b_{n-4}}$，$b_0=b_1=b_2=b_3=1$。
 
-    **解**：特徵方程分別是 $r^4-r^3-1=0$ 和 $r^4-r^3-4=0$。試 $r=\pm1,\pm2,\pm4$ 都不是根，沒有好算的根，寫成 $a_n=\sum_{i=1}^4c_ir_i^n$（$r_i$ 是四個根，$c_i$ 由 4 個初始值決定）。
+    **解**：特徵方程分別是 ${r^4-r^3-1}=0$ 和 ${r^4-r^3-4}=0$。試 $r=\pm1,\pm2,\pm4$ 都不是根，沒有好算的根，寫成 $a_n=\sum_{i=1}^4c_ir_i^n$（$r_i$ 是四個根，$c_i$ 由 4 個初始值決定）。
 
     **直接數**：如果 P2 跑了 $k$ 次，P1 就跑 $n-4k$ 次，一共 $n-3k$ 個程式；挑哪 $k$ 個是 P2，有 $\binom{n-3k}{k}$ 種。
 
@@ -3588,11 +3588,11 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     答案卷可以寫：
 
-    (a) Let $a_n$ be the number of ways to fill $n$ seconds. Consider the last program. If it is P1, the first $n-1$ seconds can be filled in $a_{n-1}$ ways; if it is P2, the first $n-4$ seconds can be filled in $a_{n-4}$ ways. So $a_n=a_{n-1}+a_{n-4}$ for $n\ge4$, with $a_0=a_1=a_2=a_3=1$. If $r_1,\dots,r_4$ are the roots of $r^4-r^3-1=0$, then $a_n=\sum_{i=1}^4c_ir_i^n$ with the $c_i$ determined by the initial values. Equivalently, if P2 runs $k$ times there are $n-3k$ programs in total, so $a_n=\sum_{k=0}^{\lfloor n/4\rfloor}\binom{n-3k}{k}$.
+    (a) Let $a_n$ be the number of ways to fill $n$ seconds. Consider the last program. If it is P1, the first $n-1$ seconds can be filled in $a_{n-1}$ ways; if it is P2, the first $n-4$ seconds can be filled in $a_{n-4}$ ways. So $a_n={a_{n-1}+a_{n-4}}$ for $n\ge4$, with $a_0=a_1=a_2=a_3=1$. If $r_1,\dots,r_4$ are the roots of ${r^4-r^3-1}=0$, then $a_n=\sum_{i=1}^4c_ir_i^n$ with the $c_i$ determined by the initial values. Equivalently, if P2 runs $k$ times there are $n-3k$ programs in total, so $a_n=\sum_{k=0}^{\lfloor n/4\rfloor}\binom{n-3k}{k}$.
 
-    (b) Each P2 process can be one of 4 tasks, so $b_n=b_{n-1}+4b_{n-4}$ for $n\ge4$, with $b_0=b_1=b_2=b_3=1$. Similarly $b_n=\sum_{i=1}^4d_is_i^n$, where $s_i$ are the roots of $r^4-r^3-4=0$, or $b_n=\sum_{k=0}^{\lfloor n/4\rfloor}4^k\binom{n-3k}{k}$.
+    (b) Each P2 process can be one of 4 tasks, so $b_n={b_{n-1}+4b_{n-4}}$ for $n\ge4$, with $b_0=b_1=b_2=b_3=1$. Similarly $b_n=\sum_{i=1}^4d_is_i^n$, where $s_i$ are the roots of ${r^4-r^3-4}=0$, or $b_n=\sum_{k=0}^{\lfloor n/4\rfloor}4^k\binom{n-3k}{k}$.
 
-    **驗算**　(a) $a_4=2$（四個 P1，或一個 P2）、$a_8=a_7+a_4=5+2=7$；求和式 $n=8$：$\binom80+\binom51+\binom22=1+5+1=7$ ✓。(b) $b_8={b_7+4b_4}={17+20}=37$；求和式 $1+4\times5+16\times1=37$ ✓。我也用程式把 $n\le20$ 的排法全部列出來數過。
+    **驗算**　(a) $a_4=2$（四個 P1，或一個 P2）、$a_8={a_7+a_4}={5+2}=7$；求和式 $n=8$：${\binom80+\binom51+\binom22}={1+5+1}=7$ ✓。(b) $b_8={b_7+4b_4}={17+20}=37$；求和式 ${1+4\times5+16\times1}=37$ ✓。我也用程式把 $n\le20$ 的排法全部列出來數過。
 
 <div id="ex-111-q6"></div>
 
@@ -3619,11 +3619,11 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     **詳解**　(a) 最後一位是 1 → 前面 $n-1$ 位任意合法；最後一位是 0 → 倒數第二位必須是 1，前面 $n-2$ 位任意合法。
 
-    $a_n=a_{n-1}+a_{n-2}$，$a_1=2$、$a_2=3$。這是費氏數列：$a_n=F_{n+2}$。（費氏數列 $F_1=F_2=1$、$F_3=2$、$F_4=3$、$F_5=5$……；$a_1=2=F_3$、$a_2=3=F_4$，遞迴又一樣，所以每一項都剛好往後錯兩格。）
+    $a_n={a_{n-1}+a_{n-2}}$，$a_1=2$、$a_2=3$。這是費氏數列：$a_n=F_{n+2}$。（費氏數列 $F_1=F_2=1$、$F_3=2$、$F_4=3$、$F_5=5$……；$a_1=2=F_3$、$a_2=3=F_4$，遞迴又一樣，所以每一項都剛好往後錯兩格。）
 
     求解：特徵根 $\frac{1\pm\sqrt5}{2}$。費氏數列的公式是 $F_m=\frac{1}{\sqrt5}\left(\varphi^m-\psi^m\right)$（$\varphi=\frac{1+\sqrt5}2$、$\psi=\frac{1-\sqrt5}2$，用 $F_1=F_2=1$ 解出係數），把 $m$ 換成 $n+2$：$a_n=\frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^{n+2}-\left(\frac{1-\sqrt5}{2}\right)^{n+2}\right]$。
 
-    (b) 最後一位固定是 0，前 $n-1$ 位只要沒有連續 1：$b_n=(\text{長度 } n-1 \text{ 沒有連續 1 的字串數})=F_{n+1}$，遞迴 $b_n=b_{n-1}+b_{n-2}$，$b_1=1$、$b_2=2$。
+    (b) 最後一位固定是 0，前 $n-1$ 位只要沒有連續 1。把 0 和 1 對調，就是 (a) 長度 $n-1$ 的情形，所以 $b_n=F_{n+1}$（(a) 的 $F_{n+2}$ 把 $n$ 換成 $n-1$），遞迴 $b_n={b_{n-1}+b_{n-2}}$，$b_1=1$、$b_2=2$。
 
     **(b) 的遞迴直接從結尾看**：最後一位是 0。倒數第二位是 0 → 前 $n-1$ 位本身就是「沒有連續 1、結尾是 0」的字串，有 $b_{n-1}$ 個；倒數第二位是 1 → 倒數第三位一定是 0，前 $n-2$ 位是「沒有連續 1、結尾是 0」的字串，有 $b_{n-2}$ 個。
 
@@ -3631,11 +3631,11 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     答案卷可以寫：
 
-    (a) Consider the last bit. If it is 1, the first $n-1$ bits can be any valid string, giving $a_{n-1}$ strings. If it is 0, the bit before it must be 1, and the first $n-2$ bits can be any valid string, giving $a_{n-2}$ strings. So $a_n=a_{n-1}+a_{n-2}$ for $n\ge3$, with $a_1=2$ and $a_2=3$. The characteristic roots are $\frac{1\pm\sqrt5}2$, and the initial values give $a_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+2}-\left(\frac{1-\sqrt5}2\right)^{n+2}\right]$.
+    (a) Consider the last bit. If it is 1, the first $n-1$ bits can be any valid string, giving $a_{n-1}$ strings. If it is 0, the bit before it must be 1, and the first $n-2$ bits can be any valid string, giving $a_{n-2}$ strings. So $a_n={a_{n-1}+a_{n-2}}$ for $n\ge3$, with $a_1=2$ and $a_2=3$. The characteristic roots are $\frac{1\pm\sqrt5}2$, and the initial values give $a_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+2}-\left(\frac{1-\sqrt5}2\right)^{n+2}\right]$.
 
-    (b) The last bit is 0. If the bit before it is 0, the first $n-1$ bits form a string counted by $b_{n-1}$. If it is 1, the bit before that must be 0, and the first $n-2$ bits form a string counted by $b_{n-2}$. So $b_n=b_{n-1}+b_{n-2}$ for $n\ge3$, with $b_1=1$ and $b_2=2$, which gives $b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]$.
+    (b) The last bit is 0. If the bit before it is 0, the first $n-1$ bits form a string counted by $b_{n-1}$. If it is 1, the bit before that must be 0, and the first $n-2$ bits form a string counted by $b_{n-2}$. So $b_n={b_{n-1}+b_{n-2}}$ for $n\ge3$, with $b_1=1$ and $b_2=2$, which gives $b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]$.
 
-    **驗算**　(a) 長度 3 合法的是 010、011、101、110、111，共 5 個，$a_3=a_2+a_1=5$ ✓。(b) 長度 4 合法的是 0000、0010、0100、1000、1010，共 5 個，$b_4=b_3+b_2=3+2=5$ ✓。公式 $n=1$ 也對：$a_1=F_3=2$、$b_1=F_2=1$。我也用程式把長度 1 到 20 的字串全部列出來數過。
+    **驗算**　(a) 長度 3 合法的是 010、011、101、110、111，共 5 個，$a_3={a_2+a_1}=5$ ✓。(b) 長度 4 合法的是 0000、0010、0100、1000、1010，共 5 個，$b_4={b_3+b_2}={3+2}=5$ ✓。公式 $n=1$ 也對：$a_1=F_3=2$、$b_1=F_2=1$。我也用程式把長度 1 到 20 的字串全部列出來數過。
 
 #### 常見模型：看到題目先對照
 
@@ -3687,7 +3687,7 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
 !!! example "113 Q9（10%）"
     <div class="en-q" markdown="1">
 
-    9\. [10%] Solve the recurrence relation, $a_{n+2}+a_n=0$, $n\ge0$, $a_0=1$, $a_1=5$.
+    9\. [10%] Solve the recurrence relation, ${a_{n+2}+a_n}=0$, $n\ge0$, $a_0=1$, $a_1=5$.
 
     </div>
 
@@ -3695,33 +3695,33 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
 
     **怎麼解**
 
-    1. 特徵方程 $r^2+1=0$，根是複數 $\pm i$。
+    1. 特徵方程 ${r^2+1}=0$，根是複數 $\pm i$。
     2. 照 [4.2](#u4-2) 的複數根那一列寫通解：先找長度 $\rho$ 和角度 $\theta$。
     3. 代 $n=0$、$n=1$ 解出兩個係數。
 
-    **詳解**　特徵方程 $r^2+1=0$，$r=\pm i$。$i$ 是平面上的點 ${(0,1)}$：長度 $\rho=1$、角度 $\theta=\frac\pi2$（90°）。
+    **詳解**　特徵方程 ${r^2+1}=0$，$r=\pm i$。$i$ 是平面上的點 ${(0,1)}$：長度 $\rho=1$、角度 $\theta=\frac\pi2$（90°）。
 
-    $a_n=A\cos\frac{n\pi}2+B\sin\frac{n\pi}2$。代 $n=0$：$\cos0=1$、$\sin0=0$，得 $A=1$；代 $n=1$：$\cos\frac\pi2=0$、$\sin\frac\pi2=1$，得 $B=5$。
+    $a_n={A\cos\frac{n\pi}2+B\sin\frac{n\pi}2}$。代 $n=0$：$\cos0=1$、$\sin0=0$，得 $A=1$；代 $n=1$：$\cos\frac\pi2=0$、$\sin\frac\pi2=1$，得 $B=5$。
 
-    **答案**：$a_n=\cos\frac{n\pi}{2}+5\sin\frac{n\pi}{2}$。$\cos\frac{n\pi}2$ 依序是 $1,0,-1,0$、$\sin\frac{n\pi}2$ 依序是 $0,1,0,-1$，每 4 項循環，所以數列是 $1,5,-1,-5,1,5,\dots$（跟直接用 $a_{n+2}=-a_n$ 算的一樣）。
+    **答案**：$a_n={\cos\frac{n\pi}{2}+5\sin\frac{n\pi}{2}}$。$\cos\frac{n\pi}2$ 依序是 $1,0,-1,0$、$\sin\frac{n\pi}2$ 依序是 $0,1,0,-1$，每 4 項循環，所以數列是 $1,5,-1,-5,1,5,\dots$（跟直接用 $a_{n+2}=-a_n$ 算的一樣）。
 
-    答案卷可以寫：The characteristic equation is $r^2+1=0$, so $r=\pm i=\cos\frac\pi2\pm i\sin\frac\pi2$. Hence $a_n=A\cos\frac{n\pi}2+B\sin\frac{n\pi}2$. From $a_0=1$ we get $A=1$, and from $a_1=5$ we get $B=5$. Therefore $a_n=\cos\frac{n\pi}2+5\sin\frac{n\pi}2$ for $n\ge0$.
+    答案卷可以寫：The characteristic equation is ${r^2+1}=0$, so $r=\pm i={\cos\frac\pi2\pm i\sin\frac\pi2}$. Hence $a_n={A\cos\frac{n\pi}2+B\sin\frac{n\pi}2}$. From $a_0=1$ we get $A=1$, and from $a_1=5$ we get $B=5$. Therefore $a_n={\cos\frac{n\pi}2+5\sin\frac{n\pi}2}$ for $n\ge0$.
 
-    **驗算**　遞迴給 $a_2=-a_0=-1$，公式 $\cos\pi+5\sin\pi=-1$ ✓；$a_3=-a_1=-5$，公式 $\cos\frac{3\pi}2+5\sin\frac{3\pi}2=-5$ ✓。我也用程式比對到 $n=30$。
+    **驗算**　遞迴給 $a_2=-a_0=-1$，公式 ${\cos\pi+5\sin\pi}=-1$ ✓；$a_3=-a_1=-5$，公式 ${\cos\frac{3\pi}2+5\sin\frac{3\pi}2}=-5$ ✓。我也用程式比對到 $n=30$。
 
 <div id="ex-111-q7"></div>
 
 !!! example "111 Q7（10%）"
     <div class="en-q" markdown="1">
 
-    7\. [10%] If a first case of COVID-19 is recorded in a country, let $p_n$ denote the probability that a least one case is reported during the $n$th week after the first recorded case in case that the percentage of the population that has received at least two doses of the COVID-19 vaccine achieves 70%. The country records provide evidence that $p_n=p_{n-1}-(0.3)p_{n-2}$, where $n\ge2$. Since $p_0=0$ and $p_1=1$, if the first case (of a new outbreak) is recorded on December 27, 2019, when did the probability for the occurrence of a new case decrease to less than 0.01 for the first time?
+    7\. [10%] If a first case of COVID-19 is recorded in a country, let $p_n$ denote the probability that a least one case is reported during the $n$th week after the first recorded case in case that the percentage of the population that has received at least two doses of the COVID-19 vaccine achieves 70%. The country records provide evidence that $p_n={p_{n-1}-(0.3)p_{n-2}}$, where $n\ge2$. Since $p_0=0$ and $p_1=1$, if the first case (of a new outbreak) is recorded on December 27, 2019, when did the probability for the occurrence of a new case decrease to less than 0.01 for the first time?
 
     </div>
 
     **這題在問什麼**　題目很長，但要算的只有一件事。
 
     - **$p_n$ 是什麼**：某國記錄到第一個 COVID-19 病例後，第 $n$ 週**至少**有一例通報的機率（a least 是 at least 的筆誤）。「打完兩劑疫苗的人口達 70%」只是情境，不影響計算。
-    - **給的資料**：$p_n=p_{n-1}-0.3\,p_{n-2}$（$n\ge2$），$p_0=0$、$p_1=1$。
+    - **給的資料**：$p_n={p_{n-1}-0.3\,p_{n-2}}$（$n\ge2$），$p_0=0$、$p_1=1$。
     - **要問的**：第一例是 2019 年 12 月 27 日。哪時候機率**第一次**低於 0.01？答案要換成日期。
 
     **怎麼解**
@@ -3730,9 +3730,9 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
     2. 直接用遞迴一項一項算，找第一個 $p_n\lt0.01$ 的 $n$。
     3. 週數換日期：第 $n$ 週就是第一例之後 $7n$ 天。
 
-    **詳解**　特徵方程 $r^2-r+0.3=0$，判別式 $1-1.2\lt0$，根 $\frac{1\pm\sqrt{1-1.2}}{2}=\frac{1\pm i\sqrt{0.2}}{2}$ 是複數。長度 $|r|=\sqrt{0.25+0.05}=\sqrt{0.3}\approx0.55\lt1$，所以 $p_n$ 會一邊正負擺盪、一邊越來越小（每一步大約乘 0.55）。
+    **詳解**　特徵方程 ${r^2-r+0.3}=0$，判別式 ${1-1.2}\lt0$，根 $\frac{1\pm\sqrt{1-1.2}}{2}=\frac{1\pm i\sqrt{0.2}}{2}$ 是複數。長度 $|r|=\sqrt{0.25+0.05}=\sqrt{0.3}\approx0.55\lt1$，所以 $p_n$ 會一邊正負擺盪、一邊越來越小（每一步大約乘 0.55）。
 
-    **考試時直接遞推比解公式快**（每一步都是 $p_n=p_{n-1}-0.3\,p_{n-2}$）：
+    **考試時直接遞推比解公式快**（每一步都是 $p_n={p_{n-1}-0.3\,p_{n-2}}$）：
 
     | $n$ | 算式 | $p_n$ |
     |---|---|---|
@@ -3750,7 +3750,7 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
 
     （數值變成負的，代表這個模型只是近似。解題時寫出你的判斷即可。）
 
-    答案卷可以寫：The characteristic equation $r^2-r+0.3=0$ has complex roots of modulus $\sqrt{0.3}\approx0.55\lt1$, so $p_n$ oscillates and decreases in size. Computing directly from the recurrence: $p_2=1$, $p_3=0.7$, $p_4=0.4$, $p_5=0.19$, $p_6=0.07$, $p_7=0.013$, $p_8=-0.008$. So $p_n\lt0.01$ for the first time at $n=8$, that is, 8 weeks (56 days) after December 27, 2019, which is February 21, 2020.
+    答案卷可以寫：The characteristic equation ${r^2-r+0.3}=0$ has complex roots of modulus $\sqrt{0.3}\approx0.55\lt1$, so $p_n$ oscillates and decreases in size. Computing directly from the recurrence: $p_2=1$, $p_3=0.7$, $p_4=0.4$, $p_5=0.19$, $p_6=0.07$, $p_7=0.013$, $p_8=-0.008$. So $p_n\lt0.01$ for the first time at $n=8$, that is, 8 weeks (56 days) after December 27, 2019, which is February 21, 2020.
 
     **驗算**　用分數重算一次（不會有四捨五入誤差）：$p_7=\frac{13}{1000}\gt0.01$、$p_8=-\frac{8}{1000}\lt0.01$ ✓，而且 $p_2$ 到 $p_7$ 都大於 0.01，所以第 8 週是第一次。日期也用程式加過：2019/12/27 加 56 天是 2020/2/21 ✓。
 
@@ -3773,7 +3773,7 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}+f(n)$ → 通解 ＝ 齊次解 ＋ 一個特解。
 !!! example "114 Q9（10%）"
     <div class="en-q" markdown="1">
 
-    9\. [10%] Solve the following recurrence relation. $a_{n+2}^2-7a_{n+1}^2+12a_n^2=9n$, $n\ge0$, $a_0=a_1=1$.
+    9\. [10%] Solve the following recurrence relation. ${a_{n+2}^2-7a_{n+1}^2+12a_n^2}=9n$, $n\ge0$, $a_0=a_1=1$.
 
     </div>
 
@@ -3785,30 +3785,30 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}+f(n)$ → 通解 ＝ 齊次解 ＋ 一個特解。
     2. 照 [4.3](#u4-3) 的流程：齊次解 ＋ 特解。右邊是 $9n$，特解猜 $An+B$。
     3. 把整個式子代初始值 $b_0=b_1=1$，最後換回 $a_n=\pm\sqrt{b_n}$。
 
-    **詳解**　**換元**：令 $b_n=a_n^2$，變成線性：$b_{n+2}-7b_{n+1}+12b_n=9n$。
+    **詳解**　**換元**：令 $b_n=a_n^2$，變成線性：${b_{n+2}-7b_{n+1}+12b_n}=9n$。
 
-    齊次：$r^2-7r+12=0$，$r=3,4$。
+    齊次：${r^2-7r+12}=0$，$r=3,4$。
 
     特解猜 $An+B$（右邊是 $9n$，而 1 不是特徵根），代入：
 
     $$\begin{aligned}&[A(n+2)+B]\\&\quad-7[A(n+1)+B]\\&\quad+12[An+B]\\&=(A-7A+12A)\,n\\&\quad+(2A+B-7A-7B+12B)\\&=6An+(-5A+6B)\end{aligned}$$
 
-    要等於 $9n$：$6A=9$、$-5A+6B=0$，得 $A=\frac32$、$B=\frac54$。
+    要等於 $9n$：$6A=9$、${-5A+6B}=0$，得 $A=\frac32$、$B=\frac54$。
 
-    $b_n=c_13^n+c_24^n+\frac32n+\frac54$。代初始值（$b_0=a_0^2=1$、$b_1=a_1^2=1$）：
+    $b_n={c_13^n+c_24^n+\frac32n+\frac54}$。代初始值（$b_0=a_0^2=1$、$b_1=a_1^2=1$）：
 
-    - $b_0$：$c_1+c_2+\frac54=1$ → $c_1+c_2=-\frac14$
-    - $b_1$：$3c_1+4c_2+\frac32+\frac54=1$ → $3c_1+4c_2=-\frac74$
+    - $b_0$：${c_1+c_2+\frac54}=1$ → ${c_1+c_2}=-\frac14$
+    - $b_1$：${3c_1+4c_2+\frac32+\frac54}=1$ → ${3c_1+4c_2}=-\frac74$
 
-    第一式乘 3 再相減：$c_2=-\frac74+\frac34=-1$，$c_1=\frac34$。
+    第一式乘 3 再相減：$c_2={-\frac74+\frac34}=-1$，$c_1=\frac34$。
 
     $$b_n=\frac{3^{n+1}-4^{n+1}+6n+5}{4}$$
 
     **注意**：$b_2=\frac{27-64+12+5}{4}=-5\lt0$，$a_2^2$ 不可能是負數，所以這題在實數範圍其實無解。考試時寫出 $b_n$ 的公式，並註明 $a_n=\pm\sqrt{b_n}$ 只在 $b_n\ge0$ 時有意義，就能拿到換元與求解的分數。
 
-    答案卷可以寫：Let $b_n=a_n^2$. Then $b_{n+2}-7b_{n+1}+12b_n=9n$ with $b_0=b_1=1$. The characteristic roots are 3 and 4. Since 1 is not a root, try a particular solution $An+B$: substituting gives $6An+{(-5A+6B)}=9n$, so $A=\frac32$ and $B=\frac54$. Hence $b_n=c_13^n+c_24^n+\frac32n+\frac54$, and $b_0=b_1=1$ give $c_1=\frac34$, $c_2=-1$. Therefore $a_n^2=b_n=\frac{3^{n+1}-4^{n+1}+6n+5}4$, i.e. $a_n=\pm\sqrt{\frac{3^{n+1}-4^{n+1}+6n+5}4}$. Note that $b_2=-5\lt0$, so no real sequence satisfies the relation beyond $n=1$.
+    答案卷可以寫：Let $b_n=a_n^2$. Then ${b_{n+2}-7b_{n+1}+12b_n}=9n$ with $b_0=b_1=1$. The characteristic roots are 3 and 4. Since 1 is not a root, try a particular solution $An+B$: substituting gives ${6An+{(-5A+6B)}}=9n$, so $A=\frac32$ and $B=\frac54$. Hence $b_n={c_13^n+c_24^n+\frac32n+\frac54}$, and $b_0=b_1=1$ give $c_1=\frac34$, $c_2=-1$. Therefore $a_n^2=b_n=\frac{3^{n+1}-4^{n+1}+6n+5}4$, i.e. $a_n=\pm\sqrt{\frac{3^{n+1}-4^{n+1}+6n+5}4}$. Note that $b_2=-5\lt0$, so no real sequence satisfies the relation beyond $n=1$.
 
-    **驗算**　直接用遞迴算：$b_2=7b_1-12b_0+9\times0=-5$，公式 $\frac{27-64+12+5}4=-5$ ✓；$b_3=7{(-5)}-12(1)+9=-38$，公式 $\frac{81-256+18+5}4=-38$ ✓。我也用程式（分數）算到 $n=21$。
+    **驗算**　直接用遞迴算：$b_2={7b_1-12b_0+9\times0}=-5$，公式 $\frac{27-64+12+5}4=-5$ ✓；$b_3={7{(-5)}-12(1)+9}=-38$，公式 $\frac{81-256+18+5}4=-38$ ✓。我也用程式（分數）算到 $n=21$。
 
 !!! key "解常係數線性遞迴的流程"
     1. **特徵方程**：$a_n=c_1a_{n-1}+c_2a_{n-2}$ → $r^2-c_1r-c_2=0$。
@@ -3874,7 +3874,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
 
     </div>
 
-    **這題在問什麼**　$T(n)$ 分兩段定義：$n=1$ 時是 0；$n\gt1$ 時 $T(n)=T(\lfloor n/2\rfloor)+\log n$，$\lfloor n/2\rfloor$ 是 $n/2$ 無條件捨去。也就是「問題每次減半，每一層多花 $\log n$」。Solve：求出 $T(n)$ 用 $n$ 表示的式子。log 沒寫底數。
+    **這題在問什麼**　$T(n)$ 分兩段定義：$n=1$ 時是 0；$n\gt1$ 時 $T(n)={T(\lfloor n/2\rfloor)+\log n}$，$\lfloor n/2\rfloor$ 是 $n/2$ 無條件捨去。也就是「問題每次減半，每一層多花 $\log n$」。Solve：求出 $T(n)$ 用 $n$ 表示的式子。log 沒寫底數。
 
     **怎麼解**
 
@@ -3888,17 +3888,17 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
 
     $$a_k=a_{k-1}+k,\qquad a_0=T(1)=0$$
 
-    一路代下去：$a_k=k+{(k-1)}+\cdots+1+0=\dfrac{k{(k+1)}}{2}$（連續整數的和，見 [3.1](#u3-1) 的「三個常用的和」）。
+    一路代下去：$a_k={k+{(k-1)}+\cdots+1+0}=\dfrac{k{(k+1)}}{2}$（連續整數的和，見 [3.1](#u3-1) 的「三個常用的和」）。
 
     **換回 n（答案：$\frac{\lg n{(\lg n+1)}}{2}$）**：$k=\lg n$，
 
     $$T(n)=\frac{\lg n\,(\lg n+1)}{2}=\Theta(\lg^2n)$$
 
-    **n 不是 2 的次方時（加分）**：設 $2^k\le n\lt2^{k+1}$，$T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$，每一項介於 $k-i$ 和 $k-i+1$ 之間，所以 $\frac{k{(k+1)}}2\le T(n)\lt\frac{k{(k+1)}}2+k$，一樣是 $\Theta(\lg^2n)$。
+    **n 不是 2 的次方時（加分）**：設 $2^k\le n\lt2^{k+1}$，$T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$，每一項介於 $k-i$ 和 $k-i+1$ 之間，所以 $\frac{k{(k+1)}}2\le T(n)\lt{\frac{k{(k+1)}}2+k}$，一樣是 $\Theta(\lg^2n)$。
 
-    答案卷可以寫：Assume $\log$ is base 2. First let $n=2^k$ and $a_k=T(2^k)$. Since $\lfloor2^k/2\rfloor=2^{k-1}$, we get $a_k=a_{k-1}+k$ with $a_0=T(1)=0$, so $a_k=1+2+\cdots+k=\frac{k{(k+1)}}2$. With $k=\lg n$, $T(n)=\frac{\lg n{(\lg n+1)}}2=\Theta(\lg^2n)$. For a general $n$ with $2^k\le n\lt2^{k+1}$, $T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$, and each term lies in $[k-i,\,k-i+1)$, so $\frac{k{(k+1)}}2\le T(n)\lt\frac{k{(k+1)}}2+k$, where $k=\lfloor\lg n\rfloor$. Hence $T(n)=\Theta(\lg^2n)$.
+    答案卷可以寫：Assume $\log$ is base 2. First let $n=2^k$ and $a_k=T(2^k)$. Since $\lfloor2^k/2\rfloor=2^{k-1}$, we get $a_k={a_{k-1}+k}$ with $a_0=T(1)=0$, so $a_k={1+2+\cdots+k}=\frac{k{(k+1)}}2$. With $k=\lg n$, $T(n)=\frac{\lg n{(\lg n+1)}}2=\Theta(\lg^2n)$. For a general $n$ with $2^k\le n\lt2^{k+1}$, $T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$, and each term lies in $[k-i,\,k-i+1)$, so $\frac{k{(k+1)}}2\le T(n)\lt{\frac{k{(k+1)}}2+k}$, where $k=\lfloor\lg n\rfloor$. Hence $T(n)=\Theta(\lg^2n)$.
 
-    **驗算**　$T(2)=T(1)+1=1$、$T(4)=T(2)+2=3$、$T(8)=3+3=6$，公式 $\frac{3\times4}2=6$ ✓。我也用程式算到 $n=5000$：2 的次方都等於公式，其他的 $n$ 都在上面的範圍內。
+    **驗算**　$T(2)={T(1)+1}=1$、$T(4)={T(2)+2}=3$、$T(8)={3+3}=6$，公式 $\frac{3\times4}2=6$ ✓。我也用程式算到 $n=5000$：2 的次方都等於公式，其他的 $n$ 都在上面的範圍內。
 
 #### 觀念小考
 
@@ -4347,7 +4347,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
 
 **合起來**：gcd 是 $ax+by$ 能湊出來的**最小正整數**（[5.1](#u5-1) 的定理）。
 
-**最常用的結論**：只要湊出 $ax+by=1$，任何公因數都要整除 1，只能是 1，所以 $a$、$b$ **互質**。112 Q2 就是這樣證的。
+**最常用的結論**：只要湊出 $ax+by=1$，任何公因數都要整除 1，只能是 1，所以 $a$、$b$ **互質**。[112 Q2](#ex-112-q2) 就是這樣證的。
 
 #### 歐幾里得演算法為什麼對
 
@@ -4471,7 +4471,7 @@ $$\begin{aligned}&(3\cdot1)(3\cdot2)\cdots(3\cdot6)\\&\equiv1\cdot2\cdots6\pmod7
 
 **一般的 $p$ 也一樣**：$a,2a,\dots,(p-1)a$ 除以 $p$ 的餘數兩兩不同（如果 $ia\equiv ja$，兩邊乘 $a^{-1}$ 得 $i\equiv j$），也都不是 0（$p$ 是質數，不整除 $i$ 也不整除 $a$，就不整除 $ia$），所以剛好是 $1,\dots,p-1$ 重新排列。兩邊相乘再消掉 $(p-1)!$，就是 $a^{p-1}\equiv1$。
 
-**週期不一定剛好是 $p-1$**：2 的次方 mod 7 是 2、4、1，週期 3。Fermat 只保證乘到第 $p-1$ 次一定回到 1，所以週期一定**整除** $p-1$（115 A7 會用到）。
+**週期不一定剛好是 $p-1$**：2 的次方 mod 7 是 2、4、1，週期 3。Fermat 只保證乘到第 $p-1$ 次一定回到 1，所以週期一定**整除** $p-1$（[115 A7](#ex-115-a7) 會用到）。
 
 **算大次方**：$3^{100}\bmod7$。$100=6\times16+4$，所以 $3^{100}=(3^6)^{16}\cdot3^4\equiv1^{16}\cdot3^4=81\equiv4$（$81=11\times7+4$）。
 
@@ -4515,42 +4515,137 @@ $$\begin{aligned}&(3\cdot1)(3\cdot2)\cdots(3\cdot6)\\&\equiv1\cdot2\cdots6\pmod7
 
 **怎麼湊**（證明兩個含 $n$ 的式子互質）：讓 $n$ 互相抵消。下面的 $12n$ 和 $8n$，最小公倍數是 $24n$，所以第一個乘 2、第二個乘 3，再相減，$n$ 就不見了，剩下的常數如果是 1 就證完。
 
-!!! example "112 Q2（10%）：證明 $12n+17$ 與 $8n+11$ 互質"
-    想辦法消掉 $n$：$2(12n+17)-3(8n+11)=24n+34-24n-33=1$。
+<div id="ex-112-q2"></div>
 
-    設 $d=\gcd(12n+17,8n+11)$，則 $d$ 整除兩者的任何線性組合，所以 $d\mid1$，$d=1$。∎
+!!! example "112 Q2（10%）"
+    <div class="en-q" markdown="1">
 
-!!! example "112 Q8（10%）：證明 $a\equiv b\pmod n\Rightarrow\gcd(a,n)=\gcd(b,n)$"
-    $a\equiv b$ 代表 $a=b+kn$。
+    2\. [10%] Prove that for any $n\in Z^+$, $12n+17$ and $8n+11$ are co-prime.
 
-    設 $d=\gcd(b,n)$：$d\mid b$ 且 $d\mid n$ → $d\mid b+kn=a$，所以 $d$ 是 $a,n$ 的公因數，$d\le\gcd(a,n)$。
+    </div>
 
-    同理（$b=a-kn$）$\gcd(a,n)\le\gcd(b,n)$。兩邊夾，相等。∎
+    **這題在問什麼**　co-prime（互質）是「最大公因數是 1」。要證明：不管 $n$ 是哪個正整數（for any $n\in Z^+$），$12n+17$ 和 $8n+11$ 的最大公因數都是 1。例：$n=1$ 時是 29 和 19，$n=2$ 時是 41 和 27，都互質。題目要的是對所有 $n$ 都成立的證明，不能只舉例。
+
+    **怎麼解**
+
+    1. 找兩個係數讓 $n$ 消掉：$12n$ 和 $8n$ 的最小公倍數是 $24n$，所以第一個乘 2、第二個乘 3，再相減。
+    2. 相減剩下 1。
+    3. 用 [5.1](#u5-1) 的事實：公因數整除任何線性組合，所以公因數整除 1。
+
+    **詳解**　想辦法消掉 $n$：${2{(12n+17)}-3{(8n+11)}}={24n+34-24n-33}=1$。
+
+    設 $d=\gcd{(12n+17,8n+11)}$，則 $d$ 整除兩者的任何線性組合，所以 $d\mid1$，$d=1$。∎
+
+    **為什麼 $d$ 整除線性組合**：$d$ 整除兩個數，就能寫成 ${12n+17}=ds$、${8n+11}=dt$（$s,t$ 是整數）。${2{(12n+17)}-3{(8n+11)}}=d{(2s-3t)}$ 也是 $d$ 的倍數。
+
+    答案卷可以寫：Let ${d=\gcd(12n+17,\,8n+11)}$. Since $d$ divides both numbers, it divides every integer combination of them. In particular, $d$ divides ${2{(12n+17)}-3{(8n+11)}}={24n+34-24n-33}=1$. So $d=1$, that is, $12n+17$ and $8n+11$ are co-prime for every $n\in Z^+$. ∎
+
+    **驗算**　$n=1$：${2\times29-3\times19}={58-57}=1$ ✓。我也用程式檢查 $n=1$ 到 100000，兩數的最大公因數都是 1。
+
+<div id="ex-112-q8"></div>
+
+!!! example "112 Q8（10%）"
+    <div class="en-q" markdown="1">
+
+    8\. [10%] For $a,b,n\in\mathbf Z^+$ and $n\gt1$, prove that $a\equiv b\pmod n\Rightarrow\gcd{(a,n)}=\gcd{(b,n)}$.
+
+    </div>
+
+    **這題在問什麼**　$a,b,n$ 都是正整數，$n\gt1$。$a\equiv b\pmod n$ 是「$a$ 和 $b$ 除以 $n$ 的餘數一樣」。$\Rightarrow$ 是「如果……就……」：要證明只要 $a\equiv b$，$a$ 跟 $n$ 的最大公因數，就等於 $b$ 跟 $n$ 的最大公因數。例：$14\equiv4\pmod{10}$，$\gcd{(14,10)}=2=\gcd{(4,10)}$。
+
+    **怎麼解**
+
+    1. 把同餘寫成等式：$a={b+kn}$（$k$ 是整數）。
+    2. 證明 $\gcd{(b,n)}\le\gcd{(a,n)}$：$b,n$ 的公因數也整除 $a$。
+    3. 反過來同理，兩邊夾出相等。
+
+    **詳解**　$a\equiv b$ 代表 $a={b+kn}$。
+
+    設 $d=\gcd{(b,n)}$：$d\mid b$ 且 $d\mid n$ → $d\mid {b+kn}=a$，所以 $d$ 是 $a,n$ 的公因數，$d\le\gcd{(a,n)}$。
+
+    同理（$b={a-kn}$）$\gcd{(a,n)}\le\gcd{(b,n)}$。兩邊夾，相等。∎
+
+    **換個角度看**：上面其實證明了「$a,n$ 的公因數」和「$b,n$ 的公因數」是同一批數，所以最大的那個也一樣。這跟歐幾里得演算法 $\gcd{(a,b)}=\gcd{(b,a\bmod b)}$ 是同一個道理（[5.2](#u5-2)）。
+
+    答案卷可以寫：Since $a\equiv b\pmod n$, we have $a={b+kn}$ for some integer $k$. Let $d=\gcd{(b,n)}$. Then $d\mid b$ and $d\mid n$, so $d\mid {b+kn}=a$. Thus $d$ is a common divisor of $a$ and $n$, and $\gcd{(b,n)}=d\le\gcd{(a,n)}$. Similarly, since $b={a-kn}$, every common divisor of $a$ and $n$ divides $b$, so $\gcd{(a,n)}\le\gcd{(b,n)}$. Therefore $\gcd{(a,n)}=\gcd{(b,n)}$. ∎
+
+    **驗算**　再舉一例：$27\equiv3\pmod{12}$，$\gcd{(27,12)}=3=\gcd{(3,12)}$ ✓。我也用程式把 $n=2$ 到 39、$a,b\lt120$ 的所有同餘組合檢查過。
 
 ### 5.2 歐幾里得演算法與模反元素 {#u5-2}
 
 $\gcd(a,b)=\gcd(b,a\bmod b)$，一直做到餘數為 0。
 
-!!! example "115 A4：$\gcd(1066601,343033)$"
-    | $a$ | $b$ | $a\bmod b$ |
-    |---|---|---|
-    | 1066601 | 343033 | 37502 |
-    | 343033 | 37502 | 5515 |
-    | 37502 | 5515 | 4412 |
-    | 5515 | 4412 | 1103 |
-    | 4412 | 1103 | 0 |
+<div id="ex-115-a4"></div>
+
+!!! example "115 A4（7 分）"
+    <div class="en-q" markdown="1">
+
+    (A4) What is the greatest common divisor of 1,066,601 and 343,033?
+
+    </div>
+
+    **這題在問什麼**　求 1066601 和 343033 的最大公因數（greatest common divisor，gcd）。簡答題，只寫答案。數字太大，質因數分解不實際，要用歐幾里得演算法（輾轉相除）。
+
+    **怎麼解**
+
+    1. 大的除以小的，取餘數：$\gcd{(a,b)}=\gcd{(b,a\bmod b)}$。
+    2. 換成（除數、餘數）再做一次，一直做到餘數是 0。
+    3. 最後一個不是 0 的餘數（也就是最後的除數）就是 gcd。
+
+    **詳解**
+
+    | $a$ | $b$ | 商 | $a\bmod b$ |
+    |---|---|---|---|
+    | 1066601 | 343033 | 3 | 37502 |
+    | 343033 | 37502 | 9 | 5515 |
+    | 37502 | 5515 | 6 | 4412 |
+    | 5515 | 4412 | 1 | 1103 |
+    | 4412 | 1103 | 4 | 0 |
 
     **答案**：1103。
 
-!!! example "113 Q4（10%）：$a,b$ 互質時，怎麼用歐幾里得演算法求 $a^{-1}\pmod b$"
-    1. 用歐幾里得演算法算 $\gcd(a,b)=1$，記下每一步 $r_{i}=r_{i-2}-q_ir_{i-1}$。
-    2. 從最後一步往回代，把 1 寫成 $ax+by=1$（擴展歐幾里得）。
+    **每一列怎麼算**：例如第一列，${343033\times3}=1029099$，${1066601-1029099=37502}$。商大概是多少，先看前幾位估：${1066\div343}\approx3$。
+
+    答案卷寫：(A4) 1103
+
+    **驗算**　$1066601={1103\times967}$、$343033={1103\times311}$，967 和 311 都是質數，沒有公因數，所以最大公因數就是 1103 ✓。
+
+<div id="ex-113-q4"></div>
+
+!!! example "113 Q4（10%）"
+    <div class="en-q" markdown="1">
+
+    4\. [10%] If we can guarantee that $a$ and $b$ are relatively prime, there exists an inverse of $a$ under modulo $b$ as $a^{-1}\ (\text{mod } b)$. How can we find out $a^{-1}$ using Euclidean algorithm? (Hint: If $c$ is the greatest common divisor of $a$ and $b$, there exists a linear equation, $\exists x,y$ such that ${ax+by}=c$.)
+
+    </div>
+
+    **這題在問什麼**　$a$、$b$ 互質（relatively prime）時，$a$ 在 mod $b$ 之下有反元素 $a^{-1}$：${a\cdot a^{-1}}\equiv1\pmod b$。題目問：**怎麼用歐幾里得演算法把 $a^{-1}$ 找出來？**
+
+    - 提示：gcd 一定能寫成 $ax+by$（$x,y$ 是整數）。互質時 gcd 是 1，所以有 ${ax+by}=1$。
+    - 這題要的是「方法」：寫出步驟、說明為什麼對，最好再舉一個數字例子。
+
+    **怎麼解**
+
+    1. 對 $a,b$ 做歐幾里得演算法，做到餘數是 1。
+    2. 往回代（或用下面的「往下填表」），把 1 寫成 $ax+by$。
+    3. 兩邊 mod $b$：$by$ 是 $b$ 的倍數，變成 0，剩下 $ax\equiv1$，所以 $x$ 就是 $a^{-1}$。
+
+    **詳解**
+
+    1. 用歐幾里得演算法算 $\gcd{(a,b)}=1$，記下每一步 $r_{i}={r_{i-2}-q_ir_{i-1}}$。
+    2. 從最後一步往回代，把 1 寫成 ${ax+by}=1$（擴展歐幾里得）。
     3. 兩邊 mod $b$：$ax\equiv1$，所以 $a^{-1}\equiv x\pmod b$，若 $x\lt 0$ 加上 $b$。
 
     **舉例**：求 $17^{-1}\bmod 43$。
-    $43=2\cdot17+9$、$17=1\cdot9+8$、$9=1\cdot8+1$。
-    往回代：$1=9-8=9-(17-9)=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17$。
-    所以 $17^{-1}\equiv-5\equiv38\pmod{43}$。驗算 $17\times38=646=15\times43+1$ ✓。
+    $43={2\cdot17+9}$、$17={1\cdot9+8}$、$9={1\cdot8+1}$。
+    往回代：$1={9-8}={9-{(17-9)}}={2\cdot9-17}={2{(43-2\cdot17)}-17}={2\cdot43-5\cdot17}$。
+    所以 $17^{-1}\equiv-5\equiv38\pmod{43}$。驗算 ${17\times38}=646={15\times43+1}$ ✓。
+
+    **往回代的訣竅**：每一步只換掉一個餘數。$1={9-8}$ 裡的 8 用 $8={17-9}$ 換掉，整理成 9 和 17 的組合；再把 9 用 $9={43-2\cdot17}$ 換掉，整理成 43 和 17 的組合。不想往回代，可以用下面的「往下填表」，一路往下算就好。
+
+    答案卷可以寫：Since $\gcd{(a,b)}=1$, run the Euclidean algorithm on $a$ and $b$: $r_{i-2}={q_ir_{i-1}+r_i}$, until the remainder is 1. Each step gives $r_i={r_{i-2}-q_ir_{i-1}}$. Substituting these equations back, from the last step to the first, writes 1 as an integer combination ${ax+by}=1$ (the extended Euclidean algorithm). Taking both sides modulo $b$ gives $ax\equiv1\pmod b$, because $by\equiv0\pmod b$. Hence $a^{-1}\equiv x\pmod b$; if $x\lt0$, add $b$. For example, for $17^{-1}\bmod43$: $43={2\cdot17+9}$, $17={1\cdot9+8}$, $9={1\cdot8+1}$, so $1={9-8}={2\cdot9-17}={2\cdot43-5\cdot17}$, and $17^{-1}\equiv-5\equiv38\pmod{43}$.
+
+    **驗算**　${17\times38}=646$，${646-15\times43=646-645=1}$ ✓。
 
 #### 不想往回代：往下填表
 
@@ -4570,17 +4665,62 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
 
 ### 5.3 質數與同餘 {#u5-3}
 
-!!! example "113 Q3（10%）：證明質數有無限多個"
-    反證：假設質數只有 $p_1,\dots,p_k$。令 $N=p_1p_2\cdots p_k+1$。
+<div id="ex-113-q3"></div>
+
+!!! example "113 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. [10%] Prove that the number of primes is infinite.
+
+    </div>
+
+    **這題在問什麼**　證明質數有無限多個。這是歐幾里得的經典證明，用反證法：假設只有有限多個，推出矛盾。
+
+    **怎麼解**
+
+    1. 反證：假設質數只有 $p_1,\dots,p_k$ 這些。
+    2. 造一個新數 $N={p_1p_2\cdots p_k+1}$。
+    3. $N$ 一定有質因數，但它除以清單上每個質數都餘 1，所以它的質因數不在清單上，矛盾。
+
+    **詳解**　反證：假設質數只有 $p_1,\dots,p_k$。令 $N={p_1p_2\cdots p_k+1}$。
 
     $N\gt 1$，所以 $N$ 有某個質因數 $p$。$p$ 一定是某個 $p_i$，但 $N$ 除以任何 $p_i$ 都餘 1，矛盾。∎
 
-!!! example "115 A7：最小的正整數 $x$ 使 $2^x\equiv1\pmod{13}$"
-    Fermat 小定理：$2^{12}\equiv1$，所以答案（2 的「階」）一定整除 12，只要試 $1,2,3,4,6,12$。
+    **兩個細節**
 
-    **為什麼一定整除 12**：設最小的是 $x$，把 12 寫成 $12=qx+r$（$0\le r\lt x$）。$2^{12}=(2^x)^q\cdot2^r\equiv2^r$，又 $2^{12}\equiv1$，所以 $2^r\equiv1$。$r$ 比 $x$ 小，又不能違反「$x$ 最小」，只能 $r=0$。
+    - **為什麼 $N$ 一定有質因數**：$N$ 大於 1 的因數裡，最小的那個一定是質數（它如果能再拆，就有更小的因數）。
+    - **常見的錯**：說「$N$ 是質數」。$N$ 不一定是質數，例如 ${2\cdot3\cdot5\cdot7\cdot11\cdot13+1}=30031={59\times509}$。證明只需要「$N$ 的質因數不在清單上」。
+
+    答案卷可以寫：Suppose, for contradiction, that there are only finitely many primes $p_1,p_2,\dots,p_k$. Let $N={p_1p_2\cdots p_k+1}$. Since $N\gt1$, $N$ has a prime divisor $p$, and $p=p_i$ for some $i$. Then $p$ divides both $N$ and $p_1p_2\cdots p_k$, so $p$ divides their difference ${N-p_1p_2\cdots p_k}=1$, which is impossible. Therefore the number of primes is infinite. ∎
+
+    **驗算**　拿前 6 個質數試：$N=30031={59\times509}$，59 和 509 都不在 $\{2,3,5,7,11,13\}$ 裡，正好是證明說的「新的質數」✓。
+
+<div id="ex-115-a7"></div>
+
+!!! example "115 A7（7 分）"
+    <div class="en-q" markdown="1">
+
+    (A7) What is the smallest positive integer $x$ such that $2^x\equiv1\pmod{13}$?
+
+    </div>
+
+    **這題在問什麼**　2 的幾次方除以 13 會**第一次**餘 1？這個最小的 $x$ 叫 2 在 mod 13 的「階」（order）。簡答題，只寫答案。
+
+    **怎麼解**
+
+    1. 13 是質數，Fermat 小定理給 $2^{12}\equiv1$，所以答案不超過 12。
+    2. 答案一定整除 12，只要試 12 的因數 1、2、3、4、6。
+    3. 都不是 1，答案就是 12。
+
+    **詳解**　Fermat 小定理：$2^{12}\equiv1$，所以答案（2 的「階」）一定整除 12，只要試 $1,2,3,4,6,12$。
+
+    **為什麼一定整除 12**：設最小的是 $x$，把 12 寫成 $12={qx+r}$（$0\le r\lt x$）。$2^{12}={(2^x)^q\cdot2^r}\equiv2^r$，又 $2^{12}\equiv1$，所以 $2^r\equiv1$。$r$ 比 $x$ 小，又不能違反「$x$ 最小」，只能 $r=0$。
 
     $2^1=2$、$2^2=4$、$2^3=8$、$2^4=16\equiv3$、$2^6=64\equiv12$，都不是 1。**答案 12。**
+
+    答案卷寫：(A7) 12
+
+    **驗算**　把 $2^1$ 到 $2^{12}$ mod 13 全部列出來：2、4、8、3、6、12、11、9、5、10、7、1，第一次出現 1 是第 12 個 ✓。（每次乘 2 再取餘數，不用算大數：例如 $2^5\equiv{3\times2}=6$。）
 
 #### 解一次同餘 $ax\equiv b\pmod n$
 
@@ -4903,9 +5043,9 @@ $$\begin{aligned}x&\equiv2\pmod3\\x&\equiv3\pmod5\\x&\equiv2\pmod7\end{aligned}$
 
 ### 5.6 考古題變化題 {#u5-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 112 Q2・換數字）證明對所有整數 $n$，$21n+4$ 與 $14n+3$ 互質。
+**考古變化 1.**（改自 [112 Q2](#ex-112-q2)・換數字）證明對所有整數 $n$，$21n+4$ 與 $14n+3$ 互質。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：一樣要找一組係數把 $n$ 消掉、剩下 1；這題的係數要自己湊。
@@ -4915,7 +5055,7 @@ $$\begin{aligned}x&\equiv2\pmod3\\x&\equiv3\pmod5\\x&\equiv2\pmod7\end{aligned}$
     我用程式檢查過 $-2000\le n\lt 2000$，最大公因數都是 1。
 
 
-**考古變化 2.**（改自 112 Q8・反過來問）原題證明了 $a\equiv b\pmod n\Rightarrow\gcd(a,n)=\gcd(b,n)$。反過來，如果 $\gcd(a,n)=\gcd(b,n)$，一定有 $a\equiv b\pmod n$ 嗎？證明或舉反例。
+**考古變化 2.**（改自 [112 Q8](#ex-112-q8)・反過來問）原題證明了 $a\equiv b\pmod n\Rightarrow\gcd(a,n)=\gcd(b,n)$。反過來，如果 $\gcd(a,n)=\gcd(b,n)$，一定有 $a\equiv b\pmod n$ 嗎？證明或舉反例。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題證明「同餘 ⇒ 最大公因數相同」；這題問反方向。反方向不成立，**舉一個反例**就夠了。
@@ -4924,7 +5064,7 @@ $$\begin{aligned}x&\equiv2\pmod3\\x&\equiv3\pmod5\\x&\equiv2\pmod7\end{aligned}$
     - **為什麼會這樣**：跟 $n$ 互質的數（gcd 都是 1）在 mod $n$ 下通常不只一個，彼此不同餘。
 
 
-**考古變化 3.**（改自 115 A4・換數字）用歐幾里得演算法求 $\gcd(985201,\,315588)$。
+**考古變化 3.**（改自 [115 A4](#ex-115-a4)・換數字）用歐幾里得演算法求 $\gcd(985201,\,315588)$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：一樣是輾轉相除，數字換了；每一步寫出商和餘數，餘數變 0 時前一個除數就是答案。
@@ -4944,7 +5084,7 @@ $$\begin{aligned}x&\equiv2\pmod3\\x&\equiv3\pmod5\\x&\equiv2\pmod7\end{aligned}$
     我用程式算過，答案一樣。
 
 
-**考古變化 4.**（改自 113 Q4・換數字）用擴展歐幾里得演算法求 $23^{-1}\pmod{61}$。
+**考古變化 4.**（改自 [113 Q4](#ex-113-q4)・換數字）用擴展歐幾里得演算法求 $23^{-1}\pmod{61}$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要說明方法；這題直接跑一次，練習「往回代」不要代錯。
@@ -4960,7 +5100,7 @@ $$\begin{aligned}x&\equiv2\pmod3\\x&\equiv3\pmod5\\x&\equiv2\pmod7\end{aligned}$
     我用程式算過，答案一樣。
 
 
-**考古變化 5.**（改自 113 Q3・改條件）證明「除以 4 餘 3」的質數有無限多個。
+**考古變化 5.**（改自 [113 Q3](#ex-113-q3)・改條件）證明「除以 4 餘 3」的質數有無限多個。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題用 $p_1p_2\cdots p_k+1$；這題要保證新找到的質數也是「除以 4 餘 3」，所以式子要改成 $4p_1\cdots p_k-1$，還要多一步論證。
@@ -4973,7 +5113,7 @@ $$\begin{aligned}x&\equiv2\pmod3\\x&\equiv3\pmod5\\x&\equiv2\pmod7\end{aligned}$
     我用程式拿前幾個這種質數（3、7、11、19、23、31）實際算過 $N$，每次都找得到不在名單裡、除以 4 餘 3 的質因數。
 
 
-**考古變化 6.**（改自 115 A7・換數字）(a) 最小的正整數 $x$ 使 $3^x\equiv1\pmod{17}$ 是多少？(b) 換成 $2^x\equiv1\pmod{17}$ 呢？
+**考古變化 6.**（改自 [115 A7](#ex-115-a7)・換數字）(a) 最小的正整數 $x$ 使 $3^x\equiv1\pmod{17}$ 是多少？(b) 換成 $2^x\equiv1\pmod{17}$ 呢？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：模數換成 17；而且兩小題的答案不一樣，可以看出「階」不一定是 $p-1$。
