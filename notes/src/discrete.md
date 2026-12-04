@@ -180,7 +180,7 @@ $$\binom{n+r-1}{r}$$
 
 $$k^n-\binom k1(k-1)^n+\binom k2(k-2)^n-\cdots$$
 
-每一項的意思：$\binom k1(k-1)^n$ 是「先選 1 個箱子規定它空著，所有球只能放進剩下 $k-1$ 個箱子」；$\binom k2(k-2)^n$ 是「選 2 個箱子都空著」，這種放法在前一項被扣了兩次，要加回來。檢查 3 顆不同的球放進 3 個箱子、每箱至少一顆：$3^3-3\times2^3+3\times1^3=27-24+3=6$，就是每箱剛好一顆的 $3!=6$ 種 ✓。
+每一項的意思：$\binom k1{(k-1)^n}$ 是「先選 1 個箱子規定它空著，所有球只能放進剩下 $k-1$ 個箱子」；$\binom k2{(k-2)^n}$ 是「選 2 個箱子都空著」，這種放法在前一項被扣了兩次，要加回來。檢查 3 顆不同的球放進 3 個箱子、每箱至少一顆：$3^3-3\times2^3+3\times1^3=27-24+3=6$，就是每箱剛好一顆的 $3!=6$ 種 ✓。
 
 把上面那 6 種的箱子編號拿掉（變成「分成 2 組」），a｜bc 和 bc｜a 就變成同一種，每種都被數了 $2!$ 次，所以 $6\div2!=3$，這就是 $S(3,2)$：{a}{bc}、{b}{ac}、{c}{ab}。
 
@@ -229,14 +229,14 @@ $$k^n-\binom k1(k-1)^n+\binom k2(k-2)^n-\cdots$$
 
 | | 不可重複 | 可重複 |
 |---|---|---|
-| **有順序**（排列） | $P(n,r)=\dfrac{n!}{(n-r)!}$ | $n^r$ |
+| **有順序**（排列） | $P(n,r)=\dfrac{n!}{{(n-r)}!}$ | $n^r$ |
 | **沒順序**（組合） | $\binom{n}{r}$ | $\binom{n+r-1}{r}$（重複組合） |
 
 **每個公式怎麼來的**：
 
-- $P(n,r)=n(n-1)\cdots(n-r+1)$：第 1 個位置有 $n$ 種、第 2 個位置剩 $n-1$ 種……第 $r$ 個位置剩 $n-r+1$ 種，連乘。寫成 $\frac{n!}{(n-r)!}$ 只是把後面沒用到的 $(n-r)!$ 約掉。
+- $P(n,r)=n{(n-1)}\cdots{(n-r+1)}$：第 1 個位置有 $n$ 種、第 2 個位置剩 $n-1$ 種……第 $r$ 個位置剩 $n-r+1$ 種，連乘。寫成 $\frac{n!}{{(n-r)}!}$ 只是把後面沒用到的 ${(n-r)}!$ 約掉。
 - $n^r$：每個位置都有 $n$ 種，互不影響。
-- $\binom nr=\frac{P(n,r)}{r!}=\frac{n!}{r!\,(n-r)!}$：每一組選法在排列裡被數了 $r!$ 次（觀念課的「組合 ＝ 排列 ÷ $r!$」）。
+- $\binom nr=\frac{P(n,r)}{r!}=\frac{n!}{r!\,{(n-r)}!}$：每一組選法在排列裡被數了 $r!$ 次（觀念課的「組合 ＝ 排列 ÷ $r!$」）。
 - $\binom{n+r-1}{r}$：星星與隔板，$r$ 顆星、$n-1$ 根隔板，共 $n+r-1$ 個位置選 $r$ 個放星。
 
 **有相同元素的排列**：$n$ 個字母中有 $n_1$ 個一樣、$n_2$ 個一樣…… 排列數是 $\dfrac{n!}{n_1!\,n_2!\cdots}$。
@@ -249,16 +249,16 @@ $$k^n-\binom k1(k-1)^n+\binom k2(k-2)^n-\cdots$$
 
 | 球 | 箱子 | 允許空箱 | 每箱至少一個 | 考古題 |
 |---|---|---|---|---|
-| 不同 | 不同 | $k^n$ | $k!\,S(n,k)$（＝ onto 函數數） | 111 Q8、114 Q3 |
-| 相同 | 不同 | $\binom{n+k-1}{k-1}$ | $\binom{n-1}{k-1}$ | 113 Q1、115 A2 |
-| 不同 | 相同 | $\sum_{i=1}^{k} S(n,i)$ | $S(n,k)$ | 113 Q5 |
+| 不同 | 不同 | $k^n$ | $k!\,S(n,k)$（＝ onto 函數數） | [111 Q8](#ex-111-q8)、[114 Q3](#ex-114-q3) |
+| 相同 | 不同 | $\binom{n+k-1}{k-1}$ | $\binom{n-1}{k-1}$ | [113 Q1](#ex-113-q1)、[115 A2](#ex-115-a2) |
+| 不同 | 相同 | $\sum_{i=1}^{k} S(n,i)$ | $S(n,k)$ | [113 Q5](#ex-113-q5) |
 | 相同 | 相同 | $p(n,1)+\cdots+p(n,k)$（整數分割） | $p(n,k)$ | — |
 
 **表裡每一格怎麼來的**：
 
 - **不同球、不同箱、可空**：每顆球各自挑一個箱子，$k\times k\times\cdots\times k=k^n$。
 - **相同球、不同箱、可空**：星星與隔板，$n$ 顆星、$k-1$ 根隔板 → $\binom{n+k-1}{k-1}$。
-- **相同球、不同箱、不可空**：**先每箱放一顆**，剩下 $n-k$ 顆隨便放 → $\binom{(n-k)+k-1}{k-1}=\binom{n-1}{k-1}$。也可以想成 $n$ 顆星排一列有 $n-1$ 個空隙，挑 $k-1$ 個空隙插隔板（同一個空隙不能插兩根，所以每箱至少一顆）。
+- **相同球、不同箱、不可空**：**先每箱放一顆**，剩下 $n-k$ 顆隨便放 → $\binom{{(n-k)}+k-1}{k-1}=\binom{n-1}{k-1}$。也可以想成 $n$ 顆星排一列有 $n-1$ 個空隙，挑 $k-1$ 個空隙插隔板（同一個空隙不能插兩根，所以每箱至少一顆）。
 - **不同球、相同箱**：就是下面的 Stirling 數 $S(n,k)$，[下一節](#u1-stirling)完整講。可以空箱時，依「實際用了幾個箱子」分類相加。
 - **不同球、不同箱、不可空**：先分成 $k$ 組（$S(n,k)$ 種），再把 $k$ 組分給 $k$ 個有編號的箱子（$k!$ 種）。
 - **相同球、相同箱**：只看「每箱幾顆」，就是整數分割，[下一節最後](#u1-stirling)有。$p(n,k)$ 是把 $n$ 拆成剛好 $k$ 個正整數相加的方法數；可以空箱時，依「實際用了幾個箱子」把 $p(n,1)$ 到 $p(n,k)$ 加起來。
@@ -268,35 +268,132 @@ $S(n,k)$ 是**第二類 Stirling 數**：把 $n$ 個不同的東西分成 $k$ �
 onto 函數數（$|A|=n$ 映到 $|B|=k$ 且每個 $B$ 元素都被用到）用排容算：
 $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
 
-**這個式子怎麼讀**：$i$ 是「指定哪 $i$ 個 $B$ 元素沒被用到」。$i=0$ 那項 $k^n$ 是全部的函數；指定某 1 個沒被用到，每個 $A$ 元素只能選剩下的 $k-1$ 個，有 $(k-1)^n$ 個函數，選哪 1 個有 $\binom k1$ 種，要扣掉；同時 2 個沒被用到的被扣了兩次，加回 $\binom k2(k-2)^n$；正負交替，就是排容（單元 2）。
+**這個式子怎麼讀**：$i$ 是「指定哪 $i$ 個 $B$ 元素沒被用到」。$i=0$ 那項 $k^n$ 是全部的函數；指定某 1 個沒被用到，每個 $A$ 元素只能選剩下的 $k-1$ 個，有 ${(k-1)^n}$ 個函數，選哪 1 個有 $\binom k1$ 種，要扣掉；同時 2 個沒被用到的被扣了兩次，加回 $\binom k2{(k-2)^n}$；正負交替，就是排容（單元 2）。
 
-!!! example "111 Q8（10%）：20 顆不同顏色的彈珠放進 6 個不同的罐子"
-    **判斷**：球不同（顏色都不同）、箱子不同、可以空 → 每顆彈珠獨立選罐子。
+<div id="ex-111-q8"></div>
 
-    **答案**：$6^{20}$。
+!!! example "111 Q8（10%）"
+    <div class="en-q" markdown="1">
 
-!!! example "113 Q1（10%）：9 顆相同白球放進 3 個不同桶子，第 3 桶要偶數顆"
-    **判斷**：球相同、箱子不同 → 重複組合。第 3 桶的限制用分情況處理。
+    8\. [10%] How many ways are there to place 20 marbles of the same size in six distinct jars if each marble is a different color?
 
-    第 3 桶放 $0,2,4,6,8$ 顆時，剩下 $9,7,5,3,1$ 顆放進前兩桶。剩 $m$ 顆放進 2 個桶有 $m+1$ 種（第 1 桶放 0 到 $m$ 顆，第 2 桶拿剩下的），所以分別是 10、8、6、4、2 種：
+    </div>
+
+    **這題在問什麼**　把 20 顆彈珠放進 6 個罐子，問有幾種放法。判斷靠兩個形容詞：
+
+    - **each marble is a different color**：每顆彈珠顏色都不一樣，所以彈珠**分得出來**（球不同）。前面的 of the same size（大小一樣）不影響判斷，分不分得出來看的是顏色。
+    - **six distinct jars**：distinct 是「不同的、有區別的」，罐子也分得出來（箱子不同）。相反詞是 identical（相同的）。
+
+    題目沒說罐子不能空，所以可以有空罐子。
+
+    **怎麼解**
+
+    1. 判斷：球不同、箱子不同、可以空 → 上面表格第一列的 $k^n$。
+    2. 每顆彈珠各自挑一個罐子，用乘法原理。
+
+    **詳解**　第 1 顆彈珠有 6 個罐子可以選，第 2 顆也有 6 個……20 顆彈珠的選擇互不影響：
+
+    $$\underbrace{6\times6\times\cdots\times6}_{20\text{ 個 }6}=6^{20}$$
+
+    **答案**：$6^{20}$（不能用計算機，寫成次方就是答案）。
+
+    答案卷可以寫：Since the marbles have different colors, they are distinguishable, and so are the jars. Each of the 20 marbles can be placed in any of the 6 jars, so by the rule of product there are $6^{20}$ ways.
+
+    **驗算**　把數字改小，2 顆不同的彈珠（紅、藍）放進 2 個罐子：紅藍｜空、空｜紅藍、紅｜藍、藍｜紅，共 4 種 ＝ $2^2$ ✓。
+
+<div id="ex-113-q1"></div>
+
+!!! example "113 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. [10%] In how many ways can we distribute nine identical white balls into three distinct buckets so that the third bucket has an even number of balls in it?
+
+    </div>
+
+    **這題在問什麼**　9 顆**相同**的白球（identical：分不出來）分到 3 個**不同**的桶子（distinct buckets），條件是**第 3 個桶子**裡的球數是偶數（an even number，0 也算偶數）。前兩個桶子沒有限制，可以是空的。問有幾種分法。
+
+    **怎麼解**
+
+    1. 判斷：球相同、箱子不同 → 星星與隔板。
+    2. 只有第 3 桶有限制，就照「第 3 桶放幾顆」分情況，剩下的球放進前兩桶。
+    3. 各情況相加。
+
+    **詳解**　第 3 桶放 $0,2,4,6,8$ 顆時，剩下 $9,7,5,3,1$ 顆放進前兩桶。剩 $m$ 顆放進 2 個桶有 $m+1$ 種（第 1 桶放 0 到 $m$ 顆，第 2 桶拿剩下的），所以分別是 10、8、6、4、2 種：
     $$10+8+6+4+2=30$$
+
+    **答案**：30。
+
+    答案卷可以寫：Let the third bucket contain $2k$ balls, $k=0,1,2,3,4$. The remaining $9-2k$ identical balls can be put into the first two buckets in ${(9-2k)}+1$ ways. Hence the number of ways is $10+8+6+4+2=30$.
+
+    **驗算**　不加限制時是 $\binom{9+2}{2}=55$ 種。第 3 桶是奇數（1、3、5、7、9 顆）的有 $9+7+5+3+1=25$ 種，$30+25=55$ ✓。
 
     （單元 3 會教用生成函數一行算完：$x^9$ 在 $\frac{1}{(1-x)^2}\cdot\frac{1}{1-x^2}$ 的係數。）
 
-!!! example "113 Q5（10%）：389,298 分解成 3 個大於 1 的因數（不計順序）有幾種"
-    **第一步**：質因數分解 $389298=2\times3\times7\times13\times23\times31$，剛好 6 個**不同**質數。不能用計算機時，從小的質數一個一個試：是偶數，$\div2=194649$；數字和 $1+9+4+6+4+9=33$ 是 3 的倍數，$\div3=64883$；$64883=7\times9269$；$9269=13\times713$；$713=23\times31$。
+<div id="ex-113-q5"></div>
+
+!!! example "113 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. [10%] How many three-factor unordered factorizations, where each factor is greater than 1, are there for 389,298?
+
+    </div>
+
+    **這題在問什麼**　把 389,298 寫成 **3 個因數相乘**（three-factor factorization），問有幾種寫法。兩個條件：
+
+    - **unordered**：不計順序，$2\times3\times64883$ 和 $3\times2\times64883$ 算同一種。
+    - **each factor is greater than 1**：每個因數都大於 1，不能寫成 $1\times\cdots$。
+
+    **怎麼解**
+
+    1. 先做質因數分解。
+    2. 質數都不同的話，每個質數是一顆「不同的球」，3 個因數是 3 個箱子。
+    3. unordered → 箱子沒有編號（相同）；每個因數大於 1 → 每個箱子至少一顆球。所以答案是 $S{(n,3)}$。
+
+    **詳解**　**質因數分解**：$389298=2\times3\times7\times13\times23\times31$，剛好 6 個**不同**質數。不能用計算機時，從小的質數一個一個試：是偶數，$\div2=194649$；數字和 $1+9+4+6+4+9=33$ 是 3 的倍數，$\div3=64883$；$64883=7\times9269$；$9269=13\times713$；$713=23\times31$。
 
     **判斷**：每個質數是「不同的球」，3 個因數「沒有順序」→ 箱子相同；每個因數大於 1 → 不可空箱。
 
-    **答案**：$S(6,3)=90$。每一種分組對應一種分解：同一組的質數乘起來就是一個因數，例如 {2,3}{7,13}{23,31} → $6\times91\times713$。質數都不同，不同的分組乘出來一定不同。
+    **答案**：$S{(6,3)}=90$。每一種分組對應一種分解：同一組的質數乘起來就是一個因數，例如 {2,3}{7,13}{23,31} → $6\times91\times713$。質數都不同，不同的分組乘出來一定不同。
 
-    $S(6,3)$ 用遞迴 $S(n,k)=S(n-1,k-1)+k\,S(n-1,k)$ 算：$S(5,2)=15$、$S(5,3)=25$，所以 $S(6,3)=15+3\times25=90$。
+    $S{(6,3)}$ 用遞迴 $S{(n,k)}=S{(n-1,k-1)}+k\,S{(n-1,k)}$ 算：$S{(5,2)}=15$、$S{(5,3)}=25$，所以 $S{(6,3)}=15+3\times25=90$。
 
-!!! example "114 Q3（10%）：$A=\{1,\dots,9\}$、$B=\{a,\dots,h\}$，(a) $f(A)=\{a,b,c\}$ (b) $|f(A)|=3$ 的函數數"
-    (a) 9 個元素映到 $\{a,b,c\}$ 且三個都要用到 → onto：
+    答案卷可以寫：$389298=2\cdot3\cdot7\cdot13\cdot23\cdot31$ is a product of six distinct primes. Each unordered factorization into three factors greater than 1 corresponds to a partition of these six primes into three nonempty subsets (multiply the primes in each subset). Hence the number is $S{(6,3)}=90$.
+
+    **驗算**　用公式再算一次 $S{(6,3)}$：$\frac{3^6-3\cdot2^6+3}{6}=\frac{729-192+3}{6}=90$ ✓。
+
+<div id="ex-114-q3"></div>
+
+!!! example "114 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. Let $A=\{1,2,3,4,5,6,7,8,9\}$ and $B=\{a,b,c,d,e,f,g,h\}$. Determine the number of functions $f:A\to B$, where
+
+    (a) [5%] $f(A)=\{a,b,c\}$
+
+    (b) [5%] $|f(A)|=3$
+
+    </div>
+
+    **這題在問什麼**　$A$ 有 9 個元素、$B$ 有 8 個元素，數函數 $f:A\to B$ 有幾個。$f(A)$ 是**像集**（image）：把每個 $f(x)$ 收集起來的集合，也就是「實際被用到的值」。
+
+    - (a) $f(A)=\{a,b,c\}$：實際用到的值**剛好**是 a、b、c，三個都要用到，其他字母都不能用。
+    - (b) $|f(A)|=3$：實際用到的值剛好有 3 個，但沒有指定是哪 3 個。
+
+    **怎麼解**
+
+    1. (a) 就是 9 個元素映到 $\{a,b,c\}$ 的 onto 函數（每個值都要被用到），用排容。
+    2. (b) 先選像集是哪 3 個字母，每一種選法的函數個數都跟 (a) 一樣。
+
+    **詳解**　(a) 9 個元素映到 $\{a,b,c\}$ 且三個都要用到 → onto：
     $$\begin{aligned}&3^9-\binom31 2^9+\binom32 1^9\\&=19683-1536+3\\&=18150\end{aligned}$$
 
+    $3^9$ 是只用 a、b、c 的所有函數；扣掉「某一個值沒用到」的 $\binom31 2^9$；「兩個值都沒用到」被扣了兩次，加回 $\binom32 1^9$。
+
     (b) 先從 8 個裡選 3 個當像集，再 onto：$\binom83\times18150=56\times18150=1016400$。
+
+    答案卷可以寫：(a) By the inclusion–exclusion principle, the number of onto functions from $A$ to $\{a,b,c\}$ is $3^9-\binom31 2^9+\binom32 1^9=18150$. (b) Choose the 3-element image in $\binom83=56$ ways; for each choice there are 18150 onto functions as in (a). So the answer is $56\times18150=1016400$.
+
+    **驗算**　onto 個數 ＝ $3!\,S{(9,3)}$，而 $S{(9,3)}=\frac{3^9-3\cdot2^9+3}{6}=3025$，$6\times3025=18150$ ✓。
 
 ### Stirling 數：定義、公式、遞迴、查表 {#u1-stirling}
 
@@ -338,7 +435,7 @@ $$\begin{aligned}S(n,k)&=S(n-1,k-1)\\&\quad+k\cdot S(n-1,k)\end{aligned}$$
 
 例：$S(4,2)=S(3,1)+2\cdot S(3,2)=1+2\times3=7$ ✓。
 
-邊界：$S(n,1)=1$（全部一組）、$S(n,n)=1$（每個自己一組）、$k>n$ 時 $S(n,k)=0$。
+邊界：$S(n,1)=1$（全部一組）、$S(n,n)=1$（每個自己一組）、$k\gt n$ 時 $S(n,k)=0$。
 
 #### 查表：照遞迴一列一列填
 
@@ -382,7 +479,7 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
 
 #### 名字很像，別搞混
 
-- **第一類 Stirling 數** $\left[{n \atop k}\right]$：$n$ 個人坐 $k$ 張**圓桌**（每桌至少一人）的方法數。遞迴 $\left[{n \atop k}\right]=\left[{n-1 \atop k-1}\right]+(n-1)\left[{n-1 \atop k}\right]$：新來的人自己開一桌，或坐到已經坐好的 $n-1$ 人之中某人的左手邊。中山 111–115 沒有考。
+- **第一類 Stirling 數** $\left[{n \atop k}\right]$：$n$ 個人坐 $k$ 張**圓桌**（每桌至少一人）的方法數。遞迴 $\left[{n \atop k}\right]=\left[{n-1 \atop k-1}\right]+{(n-1)}\left[{n-1 \atop k}\right]$：新來的人自己開一桌，或坐到已經坐好的 $n-1$ 人之中某人的左手邊。中山 111–115 沒有考。
 - **Stirling 公式** $n!\approx\sqrt{2\pi n}\left(\dfrac ne\right)^n$：估計 $n!$ 有多大，不是計數公式。資料結構會用到它的結果 $\log_2 n!=\Theta(n\log n)$，這就是「用比較來排序至少要 $\Omega(n\log n)$ 次比較」的原因。
 
 !!! read "還不懂？看別人怎麼講"
@@ -421,82 +518,254 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
 
 **要某些東西不相鄰**：先排其他的，再把它們插進「空隙」。$m$ 個東西排好有 $m+1$ 個空隙（中間 $m-1$ 個，加上頭尾 2 個），每個空隙最多放一個，被插進去的東西就不會相鄰。
 
-!!! example "115 A1：ENGINEERING 的排列中，E 不相鄰的有幾種"
-    字母：E×3、N×3、G×2、I×2、R×1，共 11 個。
+<div id="ex-115-a1"></div>
+
+!!! example "115 A1（7 分）"
+    <div class="en-q" markdown="1">
+
+    **Simple-Answer Questions**
+
+    Write down simple answers in answer sheet, e.g. (A1) ***Answer***, with one line for each Question-Answer pair. **7** points per question for a subtotal of **70** points.
+
+    (A1) How many arrangements of the letters in ENGINEERING have no adjacent E's?
+
+    </div>
+
+    **這題在問什麼**　前兩行是 115 年 A 部分的說明：**簡答題**，答案卷上每題寫一行「題號＋答案」就好，不用寫過程，每題 7 分，共 70 分。
+
+    題目問：把 ENGINEERING 這 11 個字母重新排列（arrangements），**任兩個 E 都不排在隔壁**（no adjacent E's）的有幾種。
+
+    **怎麼解**
+
+    1. 數字母：哪些重複、各幾個。
+    2. 插空法：先排不是 E 的字母，再把 E 插進空隙，每個空隙最多一個 E。
+
+    **詳解**　字母：E×3、N×3、G×2、I×2、R×1，共 11 個。
 
     1. 先排 8 個非 E 字母：$\dfrac{8!}{3!\,2!\,2!}=1680$。
     2. 8 個字母有 9 個空隙，選 3 個放 E（E 都一樣，所以用組合）：$\binom93=84$。
 
     **答案**：$1680\times84=141120$。
 
-!!! example "115 A6：$\{1,\dots,9\}$ 中沒有連續整數的 3 元子集有幾個"
-    **公式**：從 $\{1,\dots,n\}$ 選 $k$ 個互不相鄰的數，共 $\binom{n-k+1}{k}$ 種。
+    答案卷寫：(A1) 141120
+
+    **驗算**　用小例子檢查方法：EENN 的排列中 E 不相鄰的，列出來是 ENEN、NENE、ENNE 共 3 種；插空法：NN 只有 1 種排法，3 個空隙選 2 個放 E，$\binom32=3$ ✓。
+
+<div id="ex-115-a6"></div>
+
+!!! example "115 A6（7 分）"
+    <div class="en-q" markdown="1">
+
+    (A6) Let $S=\{1,2,3,4,5,6,7,8,9\}$. What is the total number of 3-member subsets of $S$ without consecutive integers, e.g. $\{1,3,5\}$ but not $\{1,2,8\}$?
+
+    </div>
+
+    **這題在問什麼**　從 1 到 9 選 3 個數組成子集合（3-member subsets：3 個元素的子集，沒有順序），規定**沒有兩個數是連續整數**（without consecutive integers）。題目給的例子：{1, 3, 5} 可以；{1, 2, 8} 不行，因為 1 和 2 連續。簡答題，只寫答案。
+
+    **怎麼解**
+
+    1. 「不能相鄰」想到插空法：沒被選的數排成一列，被選的數插進空隙。
+    2. 套公式 $\binom{n-k+1}{k}$，$n=9$、$k=3$。
+
+    **詳解**　**公式**：從 $\{1,\dots,n\}$ 選 $k$ 個互不相鄰的數，共 $\binom{n-k+1}{k}$ 種。
 
     **原因一（插空法）**：沒被選的 $n-k$ 個數排成一列，有 $n-k+1$ 個空隙；被選的 $k$ 個數各佔一個空隙，就不會相鄰 → $\binom{n-k+1}{k}$。
 
-    **原因二（平移）**：選出的 $a_1<a_2<\cdots<a_k$ 不相鄰 ⇔ $a_{i+1}\ge a_i+2$。令 $b_i=a_i-(i-1)$，則 $b_{i+1}\ge b_i+1$，只要嚴格遞增就好，而且 $b_k\le n-(k-1)$。所以變成從 $\{1,\dots,n-k+1\}$ 任選 $k$ 個，反過來也一一對應。
+    **原因二（平移）**：選出的 $a_1\lt a_2\lt\cdots\lt a_k$ 不相鄰 ⇔ $a_{i+1}\ge a_i+2$。令 $b_i=a_i-{(i-1)}$，則 $b_{i+1}\ge b_i+1$，只要嚴格遞增就好，而且 $b_k\le n-{(k-1)}$。所以變成從 $\{1,\dots,n-k+1\}$ 任選 $k$ 個，反過來也一一對應。
 
-    **小例子**：$n=5$、$k=2$：$\binom42=6$，列出來 {1,3}、{1,4}、{1,5}、{2,4}、{2,5}、{3,5} ✓。
+    **答案**：$\binom{9-3+1}{3}=\binom{7}{3}=35$。
 
-    **答案**：$\binom{7}{3}=35$。
+    答案卷寫：(A6) 35
+
+    **驗算**　**小例子**：$n=5$、$k=2$：$\binom42=6$，列出來 {1,3}、{1,4}、{1,5}、{2,4}、{2,5}、{3,5} ✓。
 
 ### 1.4 多項式係數 {#u1-4}
 
-$(x_1+\cdots+x_m)^n$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{k_1!\cdots k_m!}$。**有係數的項要把係數的次方一起乘進去**。
+${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{k_1!\cdots k_m!}$。**有係數的項要把係數的次方一起乘進去**。
 
-**為什麼**：$(x_1+\cdots+x_m)^n$ 是 $n$ 個括號相乘，乘開時每個括號挑一個變數。要得到 $x_1^{k_1}\cdots x_m^{k_m}$，就是決定「哪 $k_1$ 個括號挑 $x_1$、哪 $k_2$ 個括號挑 $x_2$……」。把每個括號挑的變數依序寫下來，就是一個由 $k_1$ 個 $x_1$、$k_2$ 個 $x_2$… 組成的字串，個數是有相同元素的排列 $\frac{n!}{k_1!\cdots k_m!}$。
+**為什麼**：${(x_1+\cdots+x_m)^n}$ 是 $n$ 個括號相乘，乘開時每個括號挑一個變數。要得到 $x_1^{k_1}\cdots x_m^{k_m}$，就是決定「哪 $k_1$ 個括號挑 $x_1$、哪 $k_2$ 個括號挑 $x_2$……」。把每個括號挑的變數依序寫下來，就是一個由 $k_1$ 個 $x_1$、$k_2$ 個 $x_2$… 組成的字串，個數是有相同元素的排列 $\frac{n!}{k_1!\cdots k_m!}$。
 
-例：$(x+y)^3$ 中 $x^2y$ 的係數：三個括號挑 xxy、xyx、yxx，共 $\frac{3!}{2!\,1!}=3$ 種，所以係數是 3（跟二項式 $\binom31$ 一樣）。
+例：${(x+y)^3}$ 中 $x^2y$ 的係數：三個括號挑 xxy、xyx、yxx，共 $\frac{3!}{2!\,1!}=3$ 種，所以係數是 3（跟二項式 $\binom31$ 一樣）。
 
-!!! example "112 Q1（10%）：$(3a-b+5c+3d-8)^{25}$ 中 $ab^6c^8d^5$ 的係數"
-    次方加起來 $1+6+8+5=20$，所以常數項 $-8$ 用了 $25-20=5$ 次。
+<div id="ex-112-q1"></div>
+
+!!! example "112 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. [10%] What is the coefficient of $ab^6c^8d^5$ in the expansion of ${(3a-b+5c+3d-8)^{25}}$?
+
+    </div>
+
+    **這題在問什麼**　把 ${(3a-b+5c+3d-8)^{25}}$ 乘開（expansion）以後，找 $ab^6c^8d^5$ 這一項前面的數字（coefficient，係數）。括號裡有 5 項：$3a$、$-b$、$5c$、$3d$ 和常數 $-8$。
+
+    **怎麼解**
+
+    1. 乘開時，25 個括號各挑一項相乘，用多項式係數。
+    2. 先檢查次方：$a,b,c,d$ 的次方加起來是 20，剩下的 5 個括號挑常數 $-8$。
+    3. 每一項前面的係數（3、−1、5、3、−8）要照次方一起乘進去，最後判斷正負號。
+
+    **詳解**　次方加起來 $1+6+8+5=20$，所以常數項 $-8$ 用了 $25-20=5$ 次。
 
     $$\begin{aligned}&\frac{25!}{1!\,6!\,8!\,5!\,5!}\\&\cdot3^1\cdot(-1)^6\cdot5^8\cdot3^5\cdot(-8)^5\end{aligned}$$
 
-    考試不能用計算機，**寫到這一步就是答案**。正負號要判斷：$(-8)^5<0$，所以整體是負的。
+    考試不能用計算機，**寫到這一步就是答案**。正負號要判斷：${(-1)^6}=1$、${(-8)^5}\lt0$，所以整體是負的。整理一下也可以寫成：
+
+    $$-\frac{25!}{6!\,8!\,5!\,5!}\cdot3^6\cdot5^8\cdot8^5$$
+
+    答案卷可以寫：By the multinomial theorem, the term containing $ab^6c^8d^5$ is $\frac{25!}{1!\,6!\,8!\,5!\,5!}(3a)^1{(-b)^6}(5c)^8(3d)^5{(-8)^5}$. Hence the coefficient is $\frac{25!}{1!\,6!\,8!\,5!\,5!}\cdot3\cdot5^8\cdot3^5\cdot{(-8)^5}$, which is negative.
+
+    **驗算**　分母的階乘 $1+6+8+5+5=25$，跟外面的次方 25 一樣 ✓。小例子檢查方法：${(a+b-2)^3}$ 中 $ab$ 的係數，用公式是 $\frac{3!}{1!\,1!\,1!}\cdot{(-2)^1}=-12$；直接乘開 ${(a+b-2)^3}$ 也是 $-12ab$ ✓。
 
 !!! trap "陷阱"
-    最常見的錯誤是忘了常數項也佔一個位置。看到 $(\cdots-8)^{25}$，先檢查次方加總是否等於 25。
+    最常見的錯誤是忘了常數項也佔一個位置。看到 ${(\cdots-8)^{25}}$，先檢查次方加總是否等於 25。
 
 ### 1.5 字串、回文、迴圈計數 {#u1-5}
 
-!!! example "112 Q4（10%）：$\Sigma=\{t,v,w,x,y,z\}$，長度 1 到 11 的字串中，以 $xyz$ 為 proper prefix 的有幾個"
-    proper prefix 代表字串比 $xyz$ 長，所以長度 $n=4,\dots,11$，後面 $n-3$ 位任意：
+<div id="ex-112-q4"></div>
+
+!!! example "112 Q4（10%）"
+    <div class="en-q" markdown="1">
+
+    4\. [10%] Let $\Sigma=\{t,v,w,x,y,z\}$ and $A=\bigcup_{n=1}^{11}\Sigma^n$. How many strings in $A$ have $xyz$ as a proper prefix?
+
+    </div>
+
+    **這題在問什麼**　$\Sigma$ 是 6 個字母的字母表；$\Sigma^n$ 是長度剛好 $n$ 的所有字串；$A=\bigcup_{n=1}^{11}\Sigma^n$ 就是長度 1 到 11 的所有字串。問 $A$ 裡有幾個字串以 $xyz$ 為 **proper prefix**。
+
+    - **prefix（前綴）**：字串開頭的一段。例如 $xyzw$ 的前綴有 $x$、$xy$、$xyz$、$xyzw$。
+    - **proper prefix（真前綴）**：是前綴，而且**不等於整個字串**。所以 $xyz$ 本身不算，字串至少要有 4 個字母。
+
+    **怎麼解**
+
+    1. 長度 $n$ 從 4 到 11，前 3 位固定是 $xyz$，後面 $n-3$ 位每位 6 種。
+    2. 把各長度加起來，是等比級數。
+
+    **詳解**　proper prefix 代表字串比 $xyz$ 長，所以長度 $n=4,\dots,11$，後面 $n-3$ 位任意：
     $$\begin{aligned}\sum_{n=4}^{11}6^{n-3}&=6+6^2+\cdots+6^8\\&=\frac{6^9-6}{5}=2015538\end{aligned}$$
 
     **等比級數怎麼加**：令 $S=6+6^2+\cdots+6^8$，則 $6S=6^2+\cdots+6^8+6^9$。兩式相減，中間全部消掉：$5S=6^9-6$，所以 $S=\frac{6^9-6}{5}=\frac{10077696-6}{5}=2015538$。
 
-!!! example "113 Q2（10%）：200–999 中所有三位數回文的和（不能列舉）"
-    回文 $\overline{aba}=100a+10b+a=101a+10b$，$a\in\{2,\dots,9\}$（8 種）、$b\in\{0,\dots,9\}$（10 種），共 80 個。全部的和 ＝ 每個回文的 $101a$ 加起來 ＋ 每個回文的 $10b$ 加起來：
+    答案卷可以寫：A string in $A$ has $xyz$ as a proper prefix if and only if it is $xyz$ followed by a nonempty string, so its length $n$ satisfies $4\le n\le11$ and its last $n-3$ symbols are arbitrary. Hence the number is $\sum_{n=4}^{11}6^{n-3}=\frac{6^9-6}{5}=2015538$.
 
-    - 每個 $a$ 出現 10 次（配上 10 種 $b$）：$101\times10\times(2+\cdots+9)=101\times10\times44=44440$
-    - 每個 $b$ 出現 8 次（配上 8 種 $a$）：$10\times8\times(0+\cdots+9)=10\times8\times45=3600$
+    **驗算**　把上限 11 改成 5 檢查公式：長度 4、5 的各有 6、36 個，共 42 個；公式 $\frac{6^3-6}{5}=42$ ✓。如果把 $xyz$ 本身也算進去（只是 prefix，不是 proper prefix），會多 1 個，變成 2015539，這是最常見的錯。
 
-    **答案**：$48040$。
+<div id="ex-113-q2"></div>
 
-!!! example "111 Q4（10%）：$n$ 的回文組合（palindromic composition）中以 $t$ 開頭的有幾個（$1\le t\le\lfloor n/2\rfloor$）"
-    **組合（composition）**：把 $n$ 寫成有順序的正整數和，例如 $4=1+3=3+1=2+2=\cdots$。
+!!! example "113 Q2（10%）"
+    <div class="en-q" markdown="1">
 
-    開頭是 $t$、又是回文 → 結尾也是 $t$。中間剩下 $n-2t$，要是一個回文組合（或空的）。
+    2\. [10%] Among the 800 three-digital integers (from 200 to 999) those such as 222, 363, 505, 989, where the integer is the same whether it is read from left to right or from right to left, are called palindromes. Without actually determining all of these three-digital palindromes, what is the sum of them?
+
+    </div>
+
+    **這題在問什麼**　200 到 999 共 800 個三位數（three-digital 是 three-digit 的筆誤）。其中「從左讀到右、從右讀到左都一樣」的叫**回文**（palindromes），例如 222、363、505、989。問這些回文全部加起來是多少，而且**不能一個一個列出來加**（Without actually determining all of these），要用計數的方法算。
+
+    **怎麼解**
+
+    1. 三位數回文長成 $\overline{aba}$（百位和個位相同），寫成 $101a+10b$。
+    2. 數每個 $a$、每個 $b$ 各出現幾次，分開加。
+
+    **詳解**　回文 $\overline{aba}=100a+10b+a=101a+10b$，$a\in\{2,\dots,9\}$（8 種）、$b\in\{0,\dots,9\}$（10 種），共 80 個。全部的和 ＝ 每個回文的 $101a$ 加起來 ＋ 每個回文的 $10b$ 加起來：
+
+    - 每個 $a$ 出現 10 次（配上 10 種 $b$）：$101\times10\times{(2+\cdots+9)}=101\times10\times44=44440$
+    - 每個 $b$ 出現 8 次（配上 8 種 $a$）：$10\times8\times{(0+\cdots+9)}=10\times8\times45=3600$
+
+    **答案**：$44440+3600=48040$。
+
+    答案卷可以寫：Each palindrome has the form $\overline{aba}=101a+10b$ with $a\in\{2,\dots,9\}$ and $b\in\{0,\dots,9\}$, so there are $8\times10=80$ palindromes. Each value of $a$ occurs 10 times and each value of $b$ occurs 8 times. Hence the sum is $101\cdot10\cdot{(2+\cdots+9)}+10\cdot8\cdot{(0+\cdots+9)}=44440+3600=48040$.
+
+    **驗算**　用平均值：$a$ 的平均是 5.5、$b$ 的平均是 4.5，平均一個回文是 $101\times5.5+10\times4.5=600.5$，80 個加起來是 $600.5\times80=48040$ ✓。
+
+<div id="ex-111-q4"></div>
+
+!!! example "111 Q4（10%）"
+    <div class="en-q" markdown="1">
+
+    4\. [10%] Let $n$ be a (fixed) positive integer, with $n\ge5$. If $1\le t\le\left\lfloor\frac n2\right\rfloor$, how many palindromes of $n$ start with $t$?
+
+    </div>
+
+    **這題在問什麼**　這裡的 **palindromes of $n$** 不是回文數字，而是 $n$ 的**回文組合**（palindromic composition），這是課本的用語：
+
+    - **composition（組合）**：把 $n$ 寫成**有順序**的正整數和，例如 ${4=1+3=3+1=2+2=\cdots}$，$1+3$ 和 $3+1$ 算不同。
+    - **palindrome**：正著讀、反著讀都一樣的組合，例如 $7=2+3+2$、$6=1+4+1$。
+
+    題目問：以 $t$ 開頭（第一個加數是 $t$）的回文組合有幾個，答案寫成 $n$ 和 $t$ 的式子。$t\le\lfloor n/2\rfloor$ 保證頭尾兩個 $t$ 放得下。
+
+    **怎麼解**
+
+    1. 開頭是 $t$、又是回文 → 結尾也是 $t$。
+    2. 中間剩下 $n-2t$，要是一個回文組合（或是空的）。
+    3. 用引理「$m$ 的回文組合有 $2^{\lfloor m/2\rfloor}$ 個」。
+
+    **詳解**　開頭是 $t$、又是回文 → 結尾也是 $t$。中間剩下 $n-2t$，要是一個回文組合（或空的）。
 
     **引理**：$m\ge1$ 的回文組合有 $2^{\lfloor m/2\rfloor}$ 個。
 
     理由（插棒法）：$m$ 個點排一列有 $m-1$ 個空隙，每個空隙放不放隔板決定一個組合。回文 ＝ 隔板位置左右對稱，所以空隙兩兩配對（第 $i$ 個和第 $m-i$ 個）。$m$ 是奇數時有 $\frac{m-1}{2}$ 對；$m$ 是偶數時有 $\frac{m-2}{2}$ 對再加正中間 1 個空隙。兩種情況可自由決定的都是 $\lfloor m/2\rfloor$ 個，所以有 $2^{\lfloor m/2\rfloor}$ 種。
 
-    **答案**：$2^{\lfloor (n-2t)/2\rfloor}$。$n=2t$ 時只有 $t+t$ 一種，公式剛好也給 $2^0=1$。
+    **答案**：$2^{\lfloor {(n-2t)}/2\rfloor}$。$n=2t$ 時只有 $t+t$ 一種，公式剛好也給 $2^0=1$。
 
-    **小例子**：$n=6$、$t=1$：中間剩 4，4 的回文組合有 $2^2=4$ 個（4、1+2+1、2+2、1+1+1+1），所以是 1+4+1、1+1+2+1+1、1+2+2+1、1+1+1+1+1+1，共 4 個 ✓。
+    答案卷可以寫：A palindrome of $n$ that starts with $t$ must also end with $t$, and the part between them is a palindrome of $n-2t$ (or empty if $n=2t$). A palindrome of $m$ is determined by which of the first $\lfloor m/2\rfloor$ gaps (out of the $m-1$ gaps between $m$ ones) get a plus sign, so there are $2^{\lfloor m/2\rfloor}$ palindromes of $m$. Hence the answer is $2^{\lfloor {(n-2t)}/2\rfloor}$.
 
-!!! example "114 Q1（10%）：三層迴圈 $i=1..12$、$j=1..i$、$k=1..j$ 中每次 increment 加 1、sum 加 increment，最後 sum 是多少"
-    **先算迴圈總共跑幾次**：$(i,j,k)$ 滿足 $1\le k\le j\le i\le12$，就是從 $\{1,\dots,12\}$ 中可重複選 3 個並排序：可重複地選出 3 個數，由大到小排好，就是唯一的一組 $(i,j,k)$；反過來每一組 $(i,j,k)$ 也是一種選法。小例子：上限改成 2，迴圈跑 (1,1,1)、(2,1,1)、(2,2,1)、(2,2,2) 共 4 次 ＝ $\binom{2+3-1}{3}=4$ ✓。
+    **驗算**　**小例子**：$n=6$、$t=1$：中間剩 4，4 的回文組合有 $2^2=4$ 個（4、1+2+1、2+2、1+1+1+1），所以是 1+4+1、1+1+2+1+1、1+2+2+1、1+1+1+1+1+1，共 4 個 ✓。
+
+<div id="ex-114-q1"></div>
+
+!!! example "114 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. [10%] What is the value of *sum* after the following program segment is executed. (Here *i, j, k, increment,* and *sum* are integer variables.)
+
+    ```
+    increment = 0
+    sum = 0
+    for i = 1 to 12 do
+      for j = 1 to i do
+        for k = 1 to j do
+        begin
+          increment = increment + 1
+          sum = sum + increment
+        end
+    ```
+
+    </div>
+
+    **這題在問什麼**　三層迴圈：$i$ 從 1 到 12、$j$ 從 1 到 $i$、$k$ 從 1 到 $j$。最裡面（begin 到 end）每跑一次，increment 先加 1，sum 再加上新的 increment。問程式跑完以後 sum 是多少。
+
+    **怎麼解**
+
+    1. 先算最裡面總共跑幾次（設為 $N$ 次），這是一個計數問題。
+    2. increment 依序是 $1,2,\dots,N$，所以 sum ＝ $1+2+\cdots+N$。
+
+    **詳解**　**先算迴圈總共跑幾次**：${(i,j,k)}$ 滿足 $1\le k\le j\le i\le12$，就是從 $\{1,\dots,12\}$ 中可重複選 3 個並排序：可重複地選出 3 個數，由大到小排好，就是唯一的一組 ${(i,j,k)}$；反過來每一組 ${(i,j,k)}$ 也是一種選法。小例子：上限改成 2，迴圈跑 (1,1,1)、(2,1,1)、(2,2,1)、(2,2,2) 共 4 次 ＝ $\binom{2+3-1}{3}=4$ ✓。
     $$\binom{12+3-1}{3}=\binom{14}{3}=364$$
 
     $\binom{14}{3}=\frac{14\times13\times12}{3\times2\times1}=364$。
 
-    increment 依序是 $1,2,\dots,364$，所以 $\text{sum}=1+2+\cdots+364=\dfrac{364\times365}{2}=66430$（$1+\cdots+m=\frac{m(m+1)}{2}$：頭尾配對，每對和是 $m+1$，共 $\frac m2$ 對）。
+    increment 依序是 $1,2,\dots,364$，所以 $\text{sum}=1+2+\cdots+364=\dfrac{364\times365}{2}=66430$（$1+\cdots+m=\frac{m{(m+1)}}{2}$：頭尾配對，每對和是 $m+1$，共 $\frac m2$ 對）。
 
-!!! example "115 A5：棋子每步可以往右、往上或往右上走一格，5×5 的棋盤從 (1,1) 走到 (5,5) 有幾條路徑"
-    **想法**：一共要往右 4 格、往上 4 格，一步「右上」同時完成一格右和一格上。依「右上用了幾步 $d$」分類，剩下右 $4-d$ 步、上 $4-d$ 步，三種步排成一列，就是有相同元素的排列：
+    答案卷可以寫：The innermost statements are executed once for each triple ${(i,j,k)}$ with $1\le k\le j\le i\le12$. Such a triple is a selection of 3 numbers from $\{1,\dots,12\}$ with repetition allowed, so there are $\binom{12+3-1}{3}=364$ executions. The variable *increment* takes the values $1,2,\dots,364$, so $sum=1+2+\cdots+364=\frac{364\cdot365}{2}=66430$.
+
+    **驗算**　換一個方法數次數：外層第 $i$ 圈裡，$j=1,\dots,i$ 各跑 $j$ 次，共 $1+2+\cdots+i=\binom{i+1}{2}$ 次。12 圈加起來：$1+3+6+10+15+21+28+36+45+55+66+78=364$ ✓（這就是 [1.6](#u1-6) 的曲棍球棒恆等式 $\sum_{i=1}^{12}\binom{i+1}{2}=\binom{14}{3}$）。
+
+<div id="ex-115-a5"></div>
+
+!!! example "115 A5（7 分）"
+    <div class="en-q" markdown="1">
+
+    (A5) Suppose a stone is allowed to move from a square to an adjacent square in the direction of Right, Up, or Right-and-Up. For example, from ${(1,1)}$, it can move to ${(1,2)}$, ${(2,1)}$, or ${(2,2)}$. Consider a board of $5\times5$ squares. What is the number of possible paths that the stone can move from lower-left corner ${(1,1)}$ to upper-right corner ${(5,5)}$?
+
+    </div>
+
+    **這題在問什麼**　5×5 的棋盤，棋子（stone）每一步只能走到相鄰的一格，方向是右（Right）、上（Up）或右上（Right-and-Up，斜著走一格）。問從左下角 (1, 1) 走到右上角 (5, 5) 有幾條路徑。簡答題，只寫答案。
+
+    **怎麼解**　兩種方法，一種拿來算、另一種拿來驗算：
+
+    1. **分類**：依「右上走了幾步」分類，每一類是有相同元素的排列。
+    2. **填表**：走到每一格的路徑數 ＝ 從左邊、下面、左下三個方向來的路徑數相加。
+
+    **詳解**　一共要往右 4 格、往上 4 格，一步「右上」同時完成一格右和一格上。依「右上用了幾步 $d$」分類，剩下右 $4-d$ 步、上 $4-d$ 步，三種步排成一列，就是有相同元素的排列：
 
     $$\frac{(8-d)!}{(4-d)!\,(4-d)!\,d!}$$
 
@@ -510,7 +779,9 @@ $(x_1+\cdots+x_m)^n$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{k_
 
     **答案**：$70+140+90+20+1=$ **321**。
 
-    **另一個算法（填表，比較不會錯）**：走到格子 $(i,j)$ 的路徑數 ＝ 從左邊來 ＋ 從下面來 ＋ 從左下來，$f(i,j)=f(i-1,j)+f(i,j-1)+f(i-1,j-1)$；最下面一列和最左邊一行都只有 1 條。
+    答案卷寫：(A5) 321
+
+    **驗算（填表，比較不會錯）**：走到格子 ${(i,j)}$ 的路徑數 ＝ 從左邊來 ＋ 從下面來 ＋ 從左下來，$f{(i,j)}=f{(i-1,j)}+f{(i,j-1)}+f{(i-1,j-1)}$；最下面一列和最左邊一行都只有 1 條。
 
     | | $i=1$ | 2 | 3 | 4 | 5 |
     |---|---|---|---|---|---|
@@ -520,7 +791,7 @@ $(x_1+\cdots+x_m)^n$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{k_
     | $j=2$ | 1 | 3 | 5 | 7 | 9 |
     | $j=1$ | 1 | 1 | 1 | 1 | 1 |
 
-    例：$f(2,2)=f(1,2)+f(2,1)+f(1,1)=1+1+1=3$（右上一步、先右再上、先上再右）。
+    例：$f{(2,2)}=f{(1,2)}+f{(2,1)}+f{(1,1)}=1+1+1=3$（右上一步、先右再上、先上再右）。
 
 ### 1.6 二項式係數的恆等式與證明 {#u1-6}
 
@@ -528,7 +799,7 @@ $(x_1+\cdots+x_m)^n$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{k_
 
 #### 兩種證明方法
 
-1. **代數證明**：把 $\binom nk=\frac{n!}{k!(n-k)!}$ 代進去，通分、化簡。
+1. **代數證明**：把 $\binom nk=\frac{n!}{k!{(n-k)}!}$ 代進去，通分、化簡。
 2. **組合證明（combinatorial proof）**：講一個「數東西」的故事，**用兩種方法數同一件事**，所以兩邊相等。題目寫 combinatorial explanation 就是要這種。
 
 #### Pascal 恆等式：$\binom nk=\binom{n-1}k+\binom{n-1}{k-1}$
@@ -563,17 +834,65 @@ $$\begin{aligned}&\binom{n-1}{k}+\binom{n-1}{k-1}\\&=\frac{(n-1)!}{k!\,(n-1-k)!}
 - **曲棍球棒**：從 $1,\dots,n+1$ 選 $k+1$ 個數，共 $\binom{n+1}{k+1}$ 種。換個數法：最大的數是 $i+1$ 時，其他 $k$ 個要從 $1,\dots,i$ 裡選，有 $\binom ik$ 種；最大的數可以是 $k+1$ 到 $n+1$，也就是 $i=k,\dots,n$，加起來就是左邊。例：$\binom22+\binom32+\binom42=1+3+6=10=\binom53$。
 - **Vandermonde**：男生 $m$ 人、女生 $n$ 人，選 $k$ 人共 $\binom{m+n}k$ 種。換個數法：男生選 $i$ 個（$\binom mi$）、女生選剩下的 $k-i$ 個（$\binom n{k-i}$），$i$ 從 0 加到 $k$。例：$m=2$、$n=3$、$k=2$：$\binom20\binom32+\binom21\binom31+\binom22\binom30=3+6+1=10=\binom52$。
 
-!!! example "106 Q3（10%）：證明 $\binom nk=\binom{n-1}k+\binom{n-1}{k-1}$，並給組合解釋"
-    寫上面的代數證明，再加上「小明被選、沒被選」的組合解釋。兩個都寫最保險：題目要求 show that 和 combinatorial explanation 兩件事。
+<div id="ex-106-q3"></div>
 
-!!! example "100 Q8、106 Q7（各 20%）：(a) n 是質數時，對所有 $1\le i<n$，n 整除 $\binom ni$ (b) n 是合數時，存在 $1\le i<n$ 使 n 不整除 $\binom ni$"
-    **(a)** 把公式改寫成乘法：
+!!! example "106 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. (10) Show that $\dbinom nk=\dbinom{n-1}{k}+\dbinom{n-1}{k-1}$. Give combinatorial explanation to the equation.
+
+    </div>
+
+    **這題在問什麼**　(10) 是配分 10 分。題目要做兩件事：
+
+    1. **Show that**：證明這個等式（Pascal 恆等式）。用代數證明就可以。
+    2. **Give combinatorial explanation**：用「數東西」的故事解釋為什麼兩邊相等，也就是組合證明。
+
+    **怎麼解**
+
+    1. 代數：把右邊兩項通分，湊出左邊。
+    2. 組合：從 $n$ 人選 $k$ 人，照「某一個特定的人有沒有被選」分成兩類。
+
+    **詳解**　寫上面的代數證明，再加上「小明被選、沒被選」的組合解釋。兩個都寫最保險：題目要求 show that 和 combinatorial explanation 兩件事。
+
+    答案卷可以寫（代數部分照上面的式子寫，再加上這一段）：
+
+    *Combinatorial explanation.* Count the $k$-element subsets of an $n$-element set $S$. Fix an element $x\in S$. The subsets that do not contain $x$ are the $k$-element subsets of $S-\{x\}$, and there are $\binom{n-1}{k}$ of them. The subsets that contain $x$ are obtained by choosing the other $k-1$ elements from $S-\{x\}$, and there are $\binom{n-1}{k-1}$ of them. These two cases are disjoint and cover all $\binom nk$ subsets, so $\binom nk=\binom{n-1}{k}+\binom{n-1}{k-1}$.
+
+    **驗算**　$n=5$、$k=2$：$\binom52=10$，$\binom42+\binom41=6+4=10$ ✓。
+
+<div id="ex-100-q8"></div>
+
+!!! example "100 Q8（20%）、106 Q7（20%）"
+    兩年考的是同一題。下面是 100 Q8 的原文；106 Q7 的字完全一樣，只是把 (10) 配分寫在每小題的句尾。
+
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Let $m$ and $n$ be two positive integers, $m\le n$. Define $\binom nm=\dfrac{n!}{m!{(n-m)}!}$.
+
+    (a) (10%) Show that if $n$ is prime, then $n$ divides $\binom ni$ for every $i$, $1\le i\lt n$.
+
+    (b) (10%) Show that if $n$ is composite, then $n$ does not divide $\binom ni$ for some $i$, $1\le i\lt n$.
+
+    </div>
+
+    **這題在問什麼**　第一句只是定義符號 $\binom nm$。要證明兩件事：
+
+    - (a) $n$ 是**質數**（prime）時，$n$ **整除**（divides）每一個 $\binom ni$，$i=1,\dots,n-1$。例：$n=5$ 時 $\binom51,\dots,\binom54$ 是 5、10、10、5，都是 5 的倍數。
+    - (b) $n$ 是**合數**（composite）時，**存在**某個 $i$（for some $i$）讓 $n$ 不整除 $\binom ni$。只要找到一個 $i$ 就夠了，所以證明要說清楚 $i$ 取多少。例：$n=4$ 時 $\binom42=6$，4 不整除 6。
+
+    **怎麼解**
+
+    1. (a) 把 $\binom ni$ 寫成乘法 $i!\,{(n-i)}!\binom ni=n!$，再用「質數整除一個乘積，就整除其中一個因數」。
+    2. (b) 取 $n$ 的一個質因數 $p$，令 $i=p$，比較 $\binom np$ 的分子、分母各有幾個因數 $p$。
+
+    **詳解**　**(a)** 把公式改寫成乘法：
 
     $$i!\,(n-i)!\,\binom ni=n!$$
 
-    n 整除右邊的 $n!$。左邊的 $i!$ 和 $(n-i)!$ 裡每個因數都 $\le n-1$（因為 $1\le i\le n-1$），質數 n 不整除其中任何一個，所以 n 不整除 $i!\,(n-i)!$。質數整除一個乘積，就一定整除其中一個因數，所以 n 整除 $\binom ni$。∎
+    n 整除右邊的 $n!$。左邊的 $i!$ 和 ${(n-i)}!$ 裡每個因數都 $\le n-1$（因為 $1\le i\le n-1$），質數 n 不整除其中任何一個，所以 n 不整除 $i!\,{(n-i)}!$。質數整除一個乘積，就一定整除其中一個因數，所以 n 整除 $\binom ni$。∎
 
-    **(b)** 取 n 的一個質因數 p（n 是合數，所以 $p<n$）。設 n 裡剛好有 a 個 p（$p^a\mid n$、$p^{a+1}\nmid n$）。看 $i=p$：
+    **(b)** 取 n 的一個質因數 p（n 是合數，所以 $p\lt n$）。設 n 裡剛好有 a 個 p（$p^a\mid n$、$p^{a+1}\nmid n$）。看 $i=p$：
 
     $$\binom np=\frac{n(n-1)\cdots(n-p+1)}{p!}$$
 
@@ -582,7 +901,13 @@ $$\begin{aligned}&\binom{n-1}{k}+\binom{n-1}{k-1}\\&=\frac{(n-1)!}{k!\,(n-1-k)!}
 
     所以 $\binom np$ 裡只有 $a-1$ 個 p，$p^a\nmid\binom np$，因此 $n\nmid\binom np$。∎
 
-    **例子**：$n=4$、$p=2$：$\binom42=6$，4 不整除 6。$n=9$、$p=3$：$\binom93=84$，9 不整除 84。用程式檢查過 4～39 所有合數，取最小的質因數都成立。
+    答案卷可以寫：
+
+    (a) Since $i!\,{(n-i)}!\binom ni=n!$, the prime $n$ divides the left side. Every factor of $i!$ and ${(n-i)}!$ is at most $n-1$ because $1\le i\le n-1$, so $n$ does not divide $i!\,{(n-i)}!$. A prime that divides a product must divide one of the factors, hence $n\mid\binom ni$.
+
+    (b) Let $p$ be a prime factor of $n$; then $p\lt n$. Let $p^a$ be the highest power of $p$ dividing $n$, and take $i=p$. In $\binom np=\frac{n{(n-1)}\cdots{(n-p+1)}}{p!}$, the numerator contains exactly $a$ factors of $p$ (none of $n-1,\dots,n-p+1$ is a multiple of $p$) and the denominator contains exactly one. Hence $p^a\nmid\binom np$, and therefore $n\nmid\binom np$.
+
+    **驗算**　$n=4$、$p=2$：$\binom42=6$，4 不整除 6。$n=9$、$p=3$：$\binom93=84$，9 不整除 84。用程式檢查過 4～39 所有合數，取最小的質因數都成立。
 
 #### 觀念小考
 
@@ -658,9 +983,9 @@ $$\begin{aligned}&\binom{n-1}{k}+\binom{n-1}{k-1}\\&=\frac{(n-1)!}{k!\,(n-1-k)!}
 
 - 一共走 n 步：$U+D=n$。
 - 高度變化是 $b-a$：$U-D=b-a$。
-- 兩式相加：$U=\dfrac{n+(b-a)}{2}$，路徑數 $=\dbinom nU$。
+- 兩式相加：$U=\dfrac{n+{(b-a)}}{2}$，路徑數 $=\dbinom nU$。
 
-例：(0, 1) 走到 (4, 1)：$U+D=4$、$U-D=0$，所以 $U=D=2$，共 $\binom42=6$ 條。（如果 $n+(b-a)$ 是奇數，一條路徑都沒有。）
+例：(0, 1) 走到 (4, 1)：$U+D=4$、$U-D=0$，所以 $U=D=2$，共 $\binom42=6$ 條。（如果 $n+{(b-a)}$ 是奇數，一條路徑都沒有。）
 
 #### 不能碰到 x 軸的有幾條？先列出來看
 
@@ -679,7 +1004,7 @@ $$\begin{aligned}&\binom{n-1}{k}+\binom{n-1}{k-1}\\&=\frac{(n-1)!}{k!\,(n-1-k)!}
 
 #### 為什麼碰到 x 軸的路徑可以「鏡射」？
 
-**反射原理**：起點 $A=(0,a)$、終點 $B=(n,b)$，$a,b>0$。
+**反射原理**：起點 $A=(0,a)$、終點 $B=(n,b)$，$a,b\gt 0$。
 
 $$\begin{aligned}&\text{從 }A\text{ 到 }B\text{、碰到 x 軸的路徑數}\\&=\text{從 }A'=(0,-a)\text{ 到 }B\text{ 的路徑數}\end{aligned}$$
 
@@ -733,7 +1058,7 @@ $$\begin{aligned}&\text{從 }A\text{ 到 }B\text{、碰到 x 軸的路徑數}\\&
 驗算上面的例子：從 (0, −1) 走到 (4, 1)，$U-D=2$、$U+D=4$，$U=3$，共 $\binom43=4$ 條，跟列出來的「碰到的 4 條」一樣。不碰的 ＝ $6-4=2$ ✓。
 
 !!! key "解題三步驟"
-    1. **全部**：$\binom nU$，$U=\frac{n+(b-a)}2$。
+    1. **全部**：$\binom nU$，$U=\frac{n+{(b-a)}}2$。
     2. **碰到的**：把起點翻到 $(0,-a)$ 再算一次。
     3. **不碰的** ＝ 全部 − 碰到的。
 
@@ -751,12 +1076,31 @@ $$\begin{aligned}&\text{從 }A\text{ 到 }B\text{、碰到 x 軸的路徑數}\\&
 
 $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
 
-化簡：$\binom{2n}{n+1}=\binom{2n}{n}\cdot\frac{n}{n+1}$（分母的 $n!\,n!$ 換成 $(n+1)!\,(n-1)!$），所以差是 $\binom{2n}n\left(1-\frac n{n+1}\right)=\frac1{n+1}\binom{2n}n$。例：$n=4$，$\binom84-\binom85=70-56=14=C_4$。前幾項 $C_1,\dots,C_7=1,2,5,14,42,132,429$（程式逐條列舉驗證過）。
+化簡：$\binom{2n}{n+1}=\binom{2n}{n}\cdot\frac{n}{n+1}$（分母的 $n!\,n!$ 換成 ${(n+1)}!\,{(n-1)}!$），所以差是 $\binom{2n}n\left(1-\frac n{n+1}\right)=\frac1{n+1}\binom{2n}n$。例：$n=4$，$\binom84-\binom85=70-56=14=C_4$。前幾項 $C_1,\dots,C_7=1,2,5,14,42,132,429$（程式逐條列舉驗證過）。
 
 括號配對、stack 的合法輸出、二元樹的形狀數都是 Catalan 數，原因是它們都能寫成「左括號（R）任何時候都不少於右括號（U）」的序列。
 
-!!! example "101 Q5（15%）：每一步 $x_{i+1}=x_i+1$、$y_{i+1}=y_i\pm1$。從 (0, 1) 走到 (10, 3) 有幾條路徑？其中不碰到也不穿過 x 軸的有幾條？"
-    **題目條件**：一共 10 步，每步 y 加 1（U）或減 1（D）；起點高度 1、終點高度 3。
+<div id="ex-101-q5"></div>
+
+!!! example "101 Q5（15%）"
+    <div class="en-q" markdown="1">
+
+    5\. (15%) A *lattice path* from ${(x_0,y_0)}$ to ${(x_n,y_n)}$ in the $xy$ plane is defined as a sequence of points ${(x_0,y_0)},{(x_1,y_1)},\ldots,{(x_n,y_n)}$ such that each $x_{i+1}=x_i+1$, and each $y_{i+1}=y_i\pm1$, $i=1,2,\ldots,n-1$. How many lattices paths are there from ${(0,1)}$ to ${(10,3)}$? How many of them do not touch or cross the $x$ axis?
+
+    </div>
+
+    **這題在問什麼**　題目自己定義了 lattice path（格子路徑）：每一步 $x$ 加 1，$y$ 加 1 或減 1（$\pm1$）。原文的 $i=1,2,\ldots,n-1$ 應該從 $i=0$ 開始（第一步也要符合規則），lattices paths 也是筆誤，照常理讀就好。兩個問題：
+
+    1. 從 (0, 1) 走到 (10, 3) 有幾條這種路徑？
+    2. 其中**不碰到也不穿過** x 軸（do not touch or cross the x axis：高度一直大於 0）的有幾條？
+
+    **怎麼解**
+
+    1. 全部：用步數和高度差算出往上 $U$ 步、往下 $D$ 步，路徑數是 $\binom{10}{D}$。
+    2. 碰到 x 軸的：反射原理，把起點翻到 (0, −1) 再算一次。
+    3. 不碰的 ＝ 全部 − 碰到的。
+
+    **詳解**　一共 10 步，每步 y 加 1（U）或減 1（D）；起點高度 1、終點高度 3。
 
     **全部的路徑（210）**：$U+D=10$、$U-D=3-1=2$，所以 $U=6$、$D=4$。在 10 步裡挑 4 步往下：$\binom{10}{4}=210$。
 
@@ -764,7 +1108,9 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
 
     **不碰 x 軸的（90）**：$210-120=$ **90**。
 
-    我用程式把 $2^{10}=1024$ 種走法全部跑過，終點是 (10, 3) 的有 210 條，其中高度一直大於 0 的有 90 條。
+    答案卷可以寫：Let $U$ and $D$ be the numbers of up and down steps. Then $U+D=10$ and $U-D=2$, so $U=6$, $D=4$, and there are $\binom{10}{4}=210$ lattice paths. By the reflection principle, the paths that touch or cross the $x$ axis are in one-to-one correspondence with the paths from ${(0,-1)}$ to ${(10,3)}$, and there are $\binom{10}{3}=120$ of them. Hence $210-120=90$ paths do not touch or cross the $x$ axis.
+
+    **驗算**　我用程式把 $2^{10}=1024$ 種走法全部跑過，終點是 (10, 3) 的有 210 條，其中高度一直大於 0 的有 90 條。
 
 #### 觀念小考
 
@@ -818,7 +1164,7 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
 
 <div class="mcq" data-ans="1" markdown="1">
 
-**C-4.** 反射原理裡，為什麼從 $(0,-a)$ 出發走到 $(n,b)$（$a,b>0$）的路徑，一定會碰到 x 軸？
+**C-4.** 反射原理裡，為什麼從 $(0,-a)$ 出發走到 $(n,b)$（$a,b\gt 0$）的路徑，一定會碰到 x 軸？
 
 1. 每步只上下一格，從負的走到正的，中間一定會經過 0
 2. 因為路徑的長度是偶數
@@ -998,7 +1344,7 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
 
 ??? quiz "看完整解答"
     - **判斷**：球不同、箱子不同、不能空 → onto 函數。
-    - **排容（$\sum(-1)^i\binom3i(3-i)^6$）**：$3^6-3\cdot2^6+3\cdot1^6=729-192+3$。
+    - **排容（$\sum{(-1)^i}\binom3i{(3-i)^6}$）**：$3^6-3\cdot2^6+3\cdot1^6=729-192+3$。
     - **答案**：**540**（也等於 $3!\,S(6,3)=6\times90$）。
 
     我用程式把所有放法列出來數過，答案一樣。
@@ -1016,9 +1362,9 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
 
 ### 1.10 考古題變化題 {#u1-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 111 Q8・改條件）20 顆**相同**的白色彈珠放進 6 個不同的罐子。(a) 罐子可以空 (b) 每個罐子至少一顆。各有幾種放法？
+**考古變化 1.**（改自 [111 Q8](#ex-111-q8)・改條件）20 顆**相同**的白色彈珠放進 6 個不同的罐子。(a) 罐子可以空 (b) 每個罐子至少一顆。各有幾種放法？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題 20 顆彈珠顏色都不同，每顆各自挑罐子，是 $6^{20}$；這題彈珠都一樣，只看「每個罐子裝幾顆」，變成重複組合（星星與隔板）。
@@ -1029,7 +1375,7 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 2.**（改自 113 Q1・改條件）10 顆相同的白球放進 3 個不同的桶子，第 1 桶至少 2 顆、第 3 桶要**奇數**顆，有幾種放法？
+**考古變化 2.**（改自 [113 Q1](#ex-113-q1)・改條件）10 顆相同的白球放進 3 個不同的桶子，第 1 桶至少 2 顆、第 3 桶要**奇數**顆，有幾種放法？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只有「第 3 桶偶數」；這題第 3 桶改成奇數，又多一個下限「第 1 桶至少 2 顆」。
@@ -1041,7 +1387,7 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 3.**（改自 113 Q5・改條件）$2310=2\times3\times5\times7\times11$。把 2310 寫成 3 個正整數相乘：(a) 有順序（$1\times2\times1155$ 和 $2\times1\times1155$ 算不同），因數可以是 1 (b) 不計順序，因數可以是 1 (c) 不計順序，每個因數都大於 1。各有幾種？
+**考古變化 3.**（改自 [113 Q5](#ex-113-q5)・改條件）$2310=2\times3\times5\times7\times11$。把 2310 寫成 3 個正整數相乘：(a) 有順序（$1\times2\times1155$ 和 $2\times1\times1155$ 算不同），因數可以是 1 (b) 不計順序，因數可以是 1 (c) 不計順序，每個因數都大於 1。各有幾種？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題就是 (c) 的情況（6 個質數、3 個大於 1 的因數、不計順序）。這題一次問三種，練習判斷「球、箱子、能不能空」。
@@ -1055,7 +1401,7 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 4.**（改自 114 Q3・改數字）$A=\{1,\dots,7\}$、$B=\{a,b,c,d,e,f\}$，函數 $f:A\to B$。(a) $f(A)=\{a,b\}$ (b) $|f(A)|=2$ (c) $|f(A)|\le2$。各有幾個這樣的函數？
+**考古變化 4.**（改自 [114 Q3](#ex-114-q3)・改數字）$A=\{1,\dots,7\}$、$B=\{a,b,c,d,e,f\}$，函數 $f:A\to B$。(a) $f(A)=\{a,b\}$ (b) $|f(A)|=2$ (c) $|f(A)|\le2$。各有幾個這樣的函數？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題問像集剛好 3 個元素；這題換成 2 個，還多問「最多 2 個」。
@@ -1067,7 +1413,7 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 5.**（改自 115 A1・換字）MISSISSIPPI 的所有排列中，4 個 S 都不相鄰的有幾種？
+**考古變化 5.**（改自 [115 A1](#ex-115-a1)・換字）MISSISSIPPI 的所有排列中，4 個 S 都不相鄰的有幾種？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：字母換了，但「某個字母不能相鄰」的做法一樣：先排其他字母，再把它插進空隙。
@@ -1079,31 +1425,31 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 6.**（改自 115 A6・改條件）從 $\{1,\dots,12\}$ 選 3 個數，任兩個數至少差 3（例如 {1, 4, 7} 可以，{1, 3, 8} 不行），有幾種選法？
+**考古變化 6.**（改自 [115 A6](#ex-115-a6)・改條件）從 $\{1,\dots,12\}$ 選 3 個數，任兩個數至少差 3（例如 {1, 4, 7} 可以，{1, 3, 8} 不行），有幾種選法？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題是「不相鄰」（至少差 2）；這題至少差 3，平移時每一步要多扣一點。
-    - **平移**：選出 $a_1<a_2<a_3$，條件是 $a_{i+1}\ge a_i+3$。令 $b_1=a_1$、$b_2=a_2-2$、$b_3=a_3-4$，條件變成 $b_1<b_2<b_3$（只要嚴格遞增），而且 $b_3\le12-4=8$。
+    - **平移**：選出 $a_1\lt a_2\lt a_3$，條件是 $a_{i+1}\ge a_i+3$。令 $b_1=a_1$、$b_2=a_2-2$、$b_3=a_3-4$，條件變成 $b_1\lt b_2\lt b_3$（只要嚴格遞增），而且 $b_3\le12-4=8$。
     - **變成普通的選法**：從 $\{1,\dots,8\}$ 任選 3 個，反過來也一一對應：$\binom83=56$。
-    - **一般公式**：從 $n$ 個數選 $k$ 個、任兩個至少差 $d$：$\binom{n-(d-1)(k-1)}{k}$。$d=2$ 就是原題的 $\binom{n-k+1}{k}$。
+    - **一般公式**：從 $n$ 個數選 $k$ 個、任兩個至少差 $d$：$\binom{n-{(d-1)}{(k-1)}}{k}$。$d=2$ 就是原題的 $\binom{n-k+1}{k}$。
     - **答案**：**56**。
 
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 7.**（改自 112 Q1・換數字）$(2a-b+c+1)^{10}$ 展開後，$a^2b^3c^4$ 的係數是多少？
+**考古變化 7.**（改自 [112 Q1](#ex-112-q1)・換數字）${(2a-b+c+1)^{10}}$ 展開後，$a^2b^3c^4$ 的係數是多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：一樣用多項式定理；這題要自己找出常數項用了幾次，負號來自 $-b$。
     - **常數項用幾次**：$2+3+4=9$，所以常數 1 用了 $10-9=1$ 次。
     - **多項式係數**：$\frac{10!}{2!\,3!\,4!\,1!}=12600$。
-    - **乘上各項的係數**：$2^2\cdot(-1)^3\cdot1^4\cdot1^1=-4$。
-    - **答案**：$12600\times(-4)=$ **−50400**。
+    - **乘上各項的係數**：$2^2\cdot{(-1)^3}\cdot1^4\cdot1^1=-4$。
+    - **答案**：$12600\times{(-4)}=$ **−50400**。
 
     我用程式把整個式子展開過，係數一樣。
 
 
-**考古變化 8.**（改自 112 Q4・改條件）$\Sigma=\{0,1,2,3\}$。(a) 長度 1 到 8 的字串中，以 12 為 proper prefix 的有幾個？(b) 長度剛好 6 的字串中，以 12 開頭**或**以 3 結尾的有幾個？
+**考古變化 8.**（改自 [112 Q4](#ex-112-q4)・改條件）$\Sigma=\{0,1,2,3\}$。(a) 長度 1 到 8 的字串中，以 12 為 proper prefix 的有幾個？(b) 長度剛好 6 的字串中，以 12 開頭**或**以 3 結尾的有幾個？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：(a) 只換了字母數和長度；(b) 多了「或」，要用排容扣掉兩個條件同時成立的。
@@ -1114,20 +1460,20 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 9.**（改自 113 Q2・改位數）1000–9999 中所有四位數回文（例如 1221、9009）的和是多少？（不能列舉）
+**考古變化 9.**（改自 [113 Q2](#ex-113-q2)・改位數）1000–9999 中所有四位數回文（例如 1221、9009）的和是多少？（不能列舉）
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：三位數回文 $\overline{aba}$ 換成四位數 $\overline{abba}$，位值要重新算。
     - **寫成式子**：$\overline{abba}=1000a+100b+10b+a=1001a+110b$，$a\in\{1,\dots,9\}$（9 種）、$b\in\{0,\dots,9\}$（10 種），共 90 個。
-    - **每個 $a$ 出現 10 次**：$1001\times10\times(1+\cdots+9)=1001\times10\times45=450450$。
-    - **每個 $b$ 出現 9 次**：$110\times9\times(0+\cdots+9)=110\times9\times45=44550$。
+    - **每個 $a$ 出現 10 次**：$1001\times10\times{(1+\cdots+9)}=1001\times10\times45=450450$。
+    - **每個 $b$ 出現 9 次**：$110\times9\times{(0+\cdots+9)}=110\times9\times45=44550$。
     - **答案**：$450450+44550=$ **495000**。
     - 順便發現：每個四位數回文都是 11 的倍數（$1001=11\times91$、$110=11\times10$）。
 
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 10.**（改自 111 Q4・換數字）12 的回文組合（有順序的正整數和、正讀反讀一樣，例如 $3+6+3$）(a) 一共有幾個？(b) 以 3 開頭的有幾個？
+**考古變化 10.**（改自 [111 Q4](#ex-111-q4)・換數字）12 的回文組合（有順序的正整數和、正讀反讀一樣，例如 $3+6+3$）(a) 一共有幾個？(b) 以 3 開頭的有幾個？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只問「以 $t$ 開頭」；這題先問全部，再代進原題的公式。
@@ -1140,7 +1486,7 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
 
 <div markdown="1">
 
-**考古變化 11.**（改自 114 Q1・改條件）下面的程式跑完後，sum 是多少？（注意 j 只到 i − 1、k 只到 j − 1）
+**考古變化 11.**（改自 [114 Q1](#ex-114-q1)・改條件）下面的程式跑完後，sum 是多少？（注意 j 只到 i − 1、k 只到 j − 1）
 
 ```
 increment = 0; sum = 0;
@@ -1154,19 +1500,19 @@ for i = 1 to 12
 </div>
 
 ??? quiz "看完整解答"
-    - **跟原題差在哪**：原題是 $k\le j\le i$（可以相等），這題是 $k<j<i$（不能相等），從「可重複的組合」變成「不可重複的組合」。
-    - **迴圈跑幾次**：$(i,j,k)$ 滿足 $1\le k<j<i\le12$，就是從 12 個數選 3 個不同的數（選出來排好大小只有一種方式）：$\binom{12}{3}=220$。
+    - **跟原題差在哪**：原題是 $k\le j\le i$（可以相等），這題是 $k\lt j\lt i$（不能相等），從「可重複的組合」變成「不可重複的組合」。
+    - **迴圈跑幾次**：$(i,j,k)$ 滿足 $1\le k\lt j\lt i\le12$，就是從 12 個數選 3 個不同的數（選出來排好大小只有一種方式）：$\binom{12}{3}=220$。
     - **sum**：increment 依序是 $1,2,\dots,220$：$\frac{220\times221}{2}=24310$。
     - **答案**：**24310**。
 
     我用程式直接跑過這三層迴圈，答案一樣。
 
 
-**考古變化 12.**（改自 115 A5・改大小）棋子每步可以往右、往上或往右上走一格。從 (1, 1) 走到 (4, 6) 有幾條路徑？
+**考古變化 12.**（改自 [115 A5](#ex-115-a5)・改大小）棋子每步可以往右、往上或往右上走一格。從 (1, 1) 走到 (4, 6) 有幾條路徑？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：正方形換成長方形，往右和往上的格數不一樣多。
-    - **想法**：要往右 3 格、往上 5 格。依「右上用了幾步 $d$」分類，剩下右 $3-d$ 步、上 $5-d$ 步：$\frac{(8-d)!}{(3-d)!\,(5-d)!\,d!}$。
+    - **想法**：要往右 3 格、往上 5 格。依「右上用了幾步 $d$」分類，剩下右 $3-d$ 步、上 $5-d$ 步：$\frac{{(8-d)}!}{{(3-d)}!\,{(5-d)}!\,d!}$。
     - **四種情況**：$d=0$：$\frac{8!}{3!\,5!}=56$；$d=1$：$\frac{7!}{2!\,4!\,1!}=105$；$d=2$：$\frac{6!}{1!\,3!\,2!}=60$；$d=3$：$\frac{5!}{0!\,2!\,3!}=10$。
     - **答案**：$56+105+60+10=$ **231**。
     - **用填表驗算**：$f(i,j)=f(i-1,j)+f(i,j-1)+f(i-1,j-1)$，第一列、第一行都是 1，填到 (4, 6) 也是 231。
@@ -1174,7 +1520,7 @@ for i = 1 to 12
     我用程式填表算過，答案一樣。
 
 
-**考古變化 13.**（改自 101 Q5・換數字）每一步 $x$ 加 1、$y$ 加 1 或減 1。從 (0, 2) 走到 (12, 4) 有幾條路徑？其中不碰到也不穿過 x 軸的有幾條？
+**考古變化 13.**（改自 [101 Q5](#ex-101-q5)・換數字）每一步 $x$ 加 1、$y$ 加 1 或減 1。從 (0, 2) 走到 (12, 4) 有幾條路徑？其中不碰到也不穿過 x 軸的有幾條？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：起點、終點、步數都換了；做法一樣：先算全部，再用反射原理扣掉碰到 x 軸的。
@@ -1185,11 +1531,11 @@ for i = 1 to 12
     我用程式把 $2^{12}$ 種走法全部跑過，答案一樣。
 
 
-**考古變化 14.**（改自 106 Q3・換恆等式）證明 $k\binom nk=n\binom{n-1}{k-1}$（$1\le k\le n$），並給一個組合解釋。
+**考古變化 14.**（改自 [106 Q3](#ex-106-q3)・換恆等式）證明 $k\binom nk=n\binom{n-1}{k-1}$（$1\le k\le n$），並給一個組合解釋。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題是加法型的 Pascal 恆等式（某人選或不選）；這題是乘法型，組合解釋要用「先選一群人、再選代表」。
-    - **代數證明**：$k\binom nk=k\cdot\frac{n!}{k!\,(n-k)!}=\frac{n!}{(k-1)!\,(n-k)!}=n\cdot\frac{(n-1)!}{(k-1)!\,(n-k)!}=n\binom{n-1}{k-1}$。∎
+    - **代數證明**：$k\binom nk=k\cdot\frac{n!}{k!\,{(n-k)}!}=\frac{n!}{{(k-1)}!\,{(n-k)}!}=n\cdot\frac{{(n-1)}!}{{(k-1)}!\,{(n-k)}!}=n\binom{n-1}{k-1}$。∎
     - **組合解釋**：從 $n$ 個人選出 $k$ 人的委員會，再從委員會裡選一位主席。
         - 左邊：先選委員會 $\binom nk$ 種，再從 $k$ 人裡選主席 $k$ 種。
         - 右邊：先選主席 $n$ 種，再從剩下 $n-1$ 人選其他 $k-1$ 位委員 $\binom{n-1}{k-1}$ 種。
@@ -1198,7 +1544,7 @@ for i = 1 to 12
     我用程式檢查過 $n\le30$ 的所有情況，兩邊都相等。
 
 
-**考古變化 15.**（改自 100 Q8、106 Q7・換數字）照原題 (b) 的證明，$n=25$ 時取 $i=5$。(a) $\binom{25}{5}$ 裡有幾個因數 5？(b) 25 整除 $\binom{25}{5}$ 嗎？
+**考古變化 15.**（改自 [100 Q8、106 Q7](#ex-100-q8)・換數字）照原題 (b) 的證明，$n=25$ 時取 $i=5$。(a) $\binom{25}{5}$ 裡有幾個因數 5？(b) 25 整除 $\binom{25}{5}$ 嗎？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要證明一般的 $n$；這題代一個 $p^2$ 型的合數，親手把證明的每一步跑一次。
@@ -1241,16 +1587,16 @@ for i = 1 to 12
 
     答案 $105\times70=$ **7350**。
 
-**1-4.** $(x+2y-z)^8$ 中 $x^3y^2z^3$ 的係數？
+**1-4.** ${(x+2y-z)^8}$ 中 $x^3y^2z^3$ 的係數？
 
 ??? quiz "看答案"
-    8 個括號 $(x+2y-z)$ 各挑一項相乘。要 $x^3y^2z^3$：選哪 3 個括號挑 $x$、哪 2 個挑 $2y$、哪 3 個挑 $-z$：
+    8 個括號 ${(x+2y-z)}$ 各挑一項相乘。要 $x^3y^2z^3$：選哪 3 個括號挑 $x$、哪 2 個挑 $2y$、哪 3 個挑 $-z$：
 
     $$\frac{8!}{3!\,2!\,3!}=\frac{40320}{6\times2\times6}=560 \text{ 種}$$
 
-    每一種乘出來都是 $x^3\cdot(2y)^2\cdot(-z)^3=x^3\cdot4y^2\cdot(-z^3)=-4x^3y^2z^3$。
+    每一種乘出來都是 $x^3\cdot(2y)^2\cdot{(-z)^3}=x^3\cdot4y^2\cdot{(-z^3)}=-4x^3y^2z^3$。
 
-    係數 $560\times(-4)=$ **−2240**。
+    係數 $560\times{(-4)}=$ **−2240**。
 
 **1-5.** 從 $\{1,\dots,12\}$ 選 4 個互不相鄰的數有幾種？
 
@@ -1310,7 +1656,7 @@ for i = 1 to 12
 | 兩種都會 | 3 |
 | **至少一種** | $3+2+3=8$ |
 
-也就是 $|A\cup B|=|A|+|B|-|A\cap B|=6+5-3=8$。**加起來，再把重複數的扣掉**，這就是排容原理（inclusion–exclusion principle）。
+也就是 ${|A\cup B|}=|A|+|B|-{|A\cap B|}=6+5-3=8$。**加起來，再把重複數的扣掉**，這就是排容原理（inclusion–exclusion principle）。
 
 #### 三個集合時，為什麼最後要加回來？
 
@@ -1376,7 +1722,7 @@ $$\begin{aligned}&|A\cup B\cup C|\\&=|A|+|B|+|C|\\&\quad-|A\cap B|-|A\cap C|-|B\
     | 「都不」「沒有一個」 | 全部 − 至少一個 | 先算全部有幾種 |
     | 「每個變數最多 $u$」 | 有上限的整數解 | 先忽略上限，違反的變數先塞 $u+1$ 個 |
     | 「沒有人在原位」 | 錯排 $D_n$ | 公式或遞迴（[2.4](#u2-4)） |
-    | 「每個至少一個」（映成函數） | 排容 | $\sum_k(-1)^k\binom nk(n-k)^m$（[單元 1](#u1-2)） |
+    | 「每個至少一個」（映成函數） | 排容 | $\sum_k{(-1)^k}\binom nk{(n-k)^m}$（[單元 1](#u1-2)） |
     | 「含有某個子字串」 | 以「從第 $i$ 位開始出現」當集合 | 先檢查子字串會不會跟自己重疊（[2.5](#u2-5)） |
 
 !!! trap "常卡住的地方"
@@ -1422,9 +1768,9 @@ $$\begin{aligned}&|A\cup B\cup C|\\&=|A|+|B|+|C|\\&\quad-|A\cap B|-|A\cap C|-|B\
 
 $$\begin{aligned}&|A_1\cup\cdots\cup A_n|\\&=\sum|A_i|-\sum|A_i\cap A_j|\\&\quad+\sum|A_i\cap A_j\cap A_k|-\cdots\end{aligned}$$
 
-**一般式怎麼讀**：第一個 $\sum$ 把每個集合加一次，第二個 $\sum$ 扣掉所有兩兩交集，第三個加回所有三個的交集……正負交替。剛好屬於 $k$ 個集合的元素被算了 $\binom k1-\binom k2+\binom k3-\cdots=1$ 次（觀念課那張表就是 $k=1,2,3$），所以每個元素都剛好算一次。為什麼一定是 1：二項式定理 $(1-1)^k=\binom k0-\binom k1+\binom k2-\cdots=0$，而 $\binom k0=1$，移項就得到 $\binom k1-\binom k2+\binom k3-\cdots=1$。
+**一般式怎麼讀**：第一個 $\sum$ 把每個集合加一次，第二個 $\sum$ 扣掉所有兩兩交集，第三個加回所有三個的交集……正負交替。剛好屬於 $k$ 個集合的元素被算了 $\binom k1-\binom k2+\binom k3-\cdots=1$ 次（觀念課那張表就是 $k=1,2,3$），所以每個元素都剛好算一次。為什麼一定是 1：二項式定理 ${(1-1)^k}=\binom k0-\binom k1+\binom k2-\cdots=0$，而 $\binom k0=1$，移項就得到 $\binom k1-\binom k2+\binom k3-\cdots=1$。
 
-**算「都不是」**：$|\overline{A_1}\cap\cdots\cap\overline{A_n}|=|U|-|A_1\cup\cdots\cup A_n|$，全部減掉「至少一個」。
+**算「都不是」**：${|\overline{A_1}\cap\cdots\cap\overline{A_n}|}=|U|-{|A_1\cup\cdots\cup A_n|}$，全部減掉「至少一個」。
 
 **對稱的時候最好算**：如果任選 $j$ 個集合的交集大小都一樣（記作 $N_j$），選法有 $\binom nj$ 種，公式變成
 
@@ -1435,17 +1781,31 @@ $$|\overline{A_1}\cap\cdots\cap\overline{A_n}|=\sum_{j=0}^{n}(-1)^j\binom nj N_j
 | 題型 | $A_i$ 是什麼 | $N_j$（指定 $j$ 個都違反） |
 |---|---|---|
 | 有上限的整數解（$k$ 個變數、上限 $u$） | $x_i\ge u+1$ | 這 $j$ 個先塞 $u+1$ 個，剩下的用星星與隔板 |
-| 錯排（$n$ 個東西） | 第 $i$ 個在原位 | 這 $j$ 個固定，其他隨便排：$(n-j)!$ |
-| 映成（$m$ 個元素送到 $n$ 個） | 第 $i$ 個元素沒被送到 | 只能送到另外 $n-j$ 個：$(n-j)^m$ |
+| 錯排（$n$ 個東西） | 第 $i$ 個在原位 | 這 $j$ 個固定，其他隨便排：${(n-j)}!$ |
+| 映成（$m$ 個元素送到 $n$ 個） | 第 $i$ 個元素沒被送到 | 只能送到另外 $n-j$ 個：${(n-j)^m}$ |
 
 ### 2.2 倍數問題 {#u2-2}
 
 **模板**：1 到 $N$ 中 $d$ 的倍數有 $\lfloor N/d\rfloor$ 個；「同時是 $a$ 和 $b$ 的倍數」＝「$\text{lcm}(a,b)$ 的倍數」。
 
-!!! example "115 A3：100–999 中能被 3、5 或 7 整除的有幾個"
-    **題目條件**：範圍 100–999，不是從 1 開始。
+<div id="ex-115-a3"></div>
 
-    **1. 換成兩段相減**：「100–999 裡 $d$ 的倍數」＝「1–999 的個數」−「1–99 的個數」，因為 $\lfloor N/d\rfloor$ 只會算從 1 開始的。
+!!! example "115 A3（7 分）"
+    <div class="en-q" markdown="1">
+
+    (A3) How many 3-digit numbers (i.e. from 100 to 999) are divisible by 3 or 5 or 7?
+
+    </div>
+
+    **這題在問什麼**　3-digit numbers 是三位數，括號說明範圍是 100 到 999。問其中「能被 3 整除、或被 5 整除、或被 7 整除」（divisible by 3 or 5 or 7）的有幾個。這裡的 **or 是「至少一個」**：只要能被其中一個整除就算，像 105 同時被 3、5、7 整除，也只算一次。簡答題，只寫答案。
+
+    **怎麼解**
+
+    1. 「或」用排容：${|A\cup B\cup C|}$ ＝ 單一的和 − 兩兩交集的和 ＋ 三個的交集。
+    2. 範圍不是從 1 開始：每個倍數的個數都用「1–999 的個數 − 1–99 的個數」。
+    3. 同時被兩個數整除 ＝ 被它們的最小公倍數整除。
+
+    **詳解**　**1. 換成兩段相減**：「100–999 裡 $d$ 的倍數」＝「1–999 的個數」−「1–99 的個數」，因為 $\lfloor N/d\rfloor$ 只會算從 1 開始的。
 
     **2. 每個除數的個數**：兩兩交集用 15、21、35，三個的交集用 105（都互質，最小公倍數就是相乘）。
 
@@ -1459,7 +1819,11 @@ $$|\overline{A_1}\cap\cdots\cap\overline{A_n}|=\sum_{j=0}^{n}(-1)^j\binom nj N_j
     | 35 | 28 | 2 | 26 |
     | 105 | 9 | 0 | 9 |
 
-    **3. 排容（488）**：$(300+180+128)-(60+43+26)+9=608-129+9=$ **488**。
+    **3. 排容（488）**：${(300+180+128)}-{(60+43+26)}+9=608-129+9=$ **488**。
+
+    答案卷寫：(A3) 488
+
+    **驗算**　換個順序算：先在 1–999 做一次排容，$333+199+142-66-47-28+9=542$；再在 1–99 做一次，${33+19+14-6-4-2+0=54}$；相減 $542-54=488$ ✓。我也用程式從 100 數到 999 確認過。
 
 ### 2.3 有上限的整數解 {#u2-3}
 
@@ -1467,25 +1831,59 @@ $x_1+\cdots+x_k=n$、$0\le x_i\le u$ 的解數：
 
 $$\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}$$
 
-**式子的每一部分**：$j$ 是「指定哪 $j$ 個變數超過上限」。$\binom kj$ 是選哪 $j$ 個；這 $j$ 個先各塞 $u+1$ 個，剩下 $n-j(u+1)$ 個再用星星與隔板分給 $k$ 個變數，就是 $\binom{n-j(u+1)+k-1}{k-1}$；正負交替是排容。剩下的數變成負的，那一項就是 0，算到那裡停。
+**式子的每一部分**：$j$ 是「指定哪 $j$ 個變數超過上限」。$\binom kj$ 是選哪 $j$ 個；這 $j$ 個先各塞 $u+1$ 個，剩下 $n-j{(u+1)}$ 個再用星星與隔板分給 $k$ 個變數，就是 $\binom{n-j{(u+1)}+k-1}{k-1}$；正負交替是排容。剩下的數變成負的，那一項就是 0，算到那裡停。
 
 **下限不是 0 時**：先把下限「預先發掉」。例如每個 $x_i\ge1$：令 $x_i'=x_i-1\ge0$，等於每個變數先發 1 個，所以**每個變數的上限減 1、總和減 $k$**（$k$ 個變數各發 1 個）。下面的 115 A2 就是這樣：$x+y+z=10$、$1\le x,y,z\le5$ 變成總和 $10-3=7$、上限 4。
 
-!!! example "113 Q8（10%）：2800 本書以 50 本為一包，分給 5 組，每組 200–600 本，有幾種分法"
-    **題目條件**：書一包一包發（包和包沒有區別），組有區別；每組 200–600 本。
+<div id="ex-113-q8"></div>
 
-    **1. 換成包數（56 包、每組 4–12 包）**：$2800\div50=56$；$200\div50=4$、$600\div50=12$。所以是 $x_1+\cdots+x_5=56$、$4\le x_i\le12$。
+!!! example "113 Q8（10%）"
+    <div class="en-q" markdown="1">
 
-    **2. 平移下限（總和 36、上限 8）**：令 $y_i=x_i-4$：$y_1+\cdots+y_5=56-20=36$、$0\le y_i\le8$。
+    8\. [10%] In how many ways can 2800 identical books be divided, in packages of 50, among 5 student groups so that each group get at least 200, but not more than 600 of the books?
+
+    </div>
+
+    **這題在問什麼**　2800 本**相同**的書（identical books）分給 5 個學生組（組有區別），**以 50 本為一包**（in packages of 50）來發。每組至少 200 本、最多 600 本（at least 200, but not more than 600）。問有幾種分法。
+
+    - 書一包一包發，所以每組拿到的本數一定是 50 的倍數，只要數「每組拿幾包」。
+    - group get 是 gets 的筆誤，不影響題意。
+
+    **怎麼解**
+
+    1. 換成包數：總共 56 包，每組 4 到 12 包。
+    2. 平移下限：變成每組 0 到 8 包、總和 36。
+    3. 總和很接近上限的總和，改數「離上限還差多少」，上限就自動滿足；也可以直接用排容。
+
+    **詳解**　**1. 換成包數（56 包、每組 4–12 包）**：$2800\div50=56$；$200\div50=4$、$600\div50=12$。所以是 $x_1+\cdots+x_5=56$、$4\le x_i\le12$。
+
+    **2. 平移下限（總和 36、上限 8）**：令 $y_i=x_i-4$：${y_1+\cdots+y_5=56-20=36}$、$0\le y_i\le8$。
 
     **3. 用「離上限還差多少」（總和 4）**：36 很接近上限總和 $5\times8=40$。令 $z_i=8-y_i$（離上限還差幾包），$z_1+\cdots+z_5=40-36=4$、$0\le z_i\le8$，而總和只有 4，上限自動滿足。
 
     **4. 星星與隔板（70）**：$\binom{4+4}{4}=$ **70**。
 
-    **用排容驗算**：直接套 $y$ 的式子，$\binom{40}{4}-5\binom{31}{4}+10\binom{22}{4}-10\binom{13}{4}+5\binom44=91390-157325+73150-7150+5=70$ ✓（我也用程式把每組 4–12 包的分法全部列過，剛好 70 種）。用第 3 步的換法，計算量小很多。
+    答案卷可以寫：Since the books are given in packages of 50, let $x_i$ be the number of packages for group $i$. Then $x_1+\cdots+x_5=56$ with $4\le x_i\le12$. Put $z_i=12-x_i$. Then $z_1+\cdots+z_5=60-56=4$ with $z_i\ge0$, and $z_i\le8$ holds automatically. Hence the number of ways is $\binom{4+4}{4}=70$.
 
-!!! example "115 A2：$x+y+z=10$、$x,y,z\in\{1,\dots,5\}$ 的解數"
-    **1. 平移下限（總和 7、上限 4）**：令 $x'=x-1$ 等，得 $x'+y'+z'=7$、$0\le x',y',z'\le4$。
+    **驗算（用排容）**：直接套 $y$ 的式子，$\binom{40}{4}-5\binom{31}{4}+10\binom{22}{4}-10\binom{13}{4}+5\binom44=91390-157325+73150-7150+5=70$ ✓（我也用程式把每組 4–12 包的分法全部列過，剛好 70 種）。用第 3 步的換法，計算量小很多。
+
+<div id="ex-115-a2"></div>
+
+!!! example "115 A2（7 分）"
+    <div class="en-q" markdown="1">
+
+    (A2) How many triplets ${(x,y,z)}$ satisfy $x+y+z=10$ with $x,y,z\in\{1,2,3,4,5\}$?
+
+    </div>
+
+    **這題在問什麼**　triplets 是三元組 ${(x,y,z)}$，**有順序**：${(1,4,5)}$ 和 ${(5,4,1)}$ 算不同的兩組。三個數都只能是 1 到 5，加起來是 10。問有幾組。簡答題，只寫答案。
+
+    **怎麼解**
+
+    1. 平移下限：每個變數先減 1，下限變成 0。
+    2. 上限用排容：扣掉「某一個超過上限」的。
+
+    **詳解**　**1. 平移下限（總和 7、上限 4）**：令 $x'=x-1$ 等，得 $x'+y'+z'=7$、$0\le x',y',z'\le4$。
 
     **2. 不管上限（36）**：$\binom{7+2}{2}=\binom92=36$。
 
@@ -1495,18 +1893,52 @@ $$\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}$$
 
     **答案（18）**：$36-18+0=$ **18**。
 
-!!! example "112 Q6(b)（10%）：白、紅、藍、綠旗各 15 面，挑 15 面排成一列當信號。「白旗至少 5 面」或「沒有藍旗」的信號有幾種"
-    **題目條件**：信號是**排成一列**，所以有順序；每色 15 面、總共只排 15 面，每一色永遠不會不夠用。所以就是「長度 15、4 種字母的字串」。
+    答案卷寫：(A2) 18
 
-    **1. 定集合**：$A$ ＝ 白旗 $\ge5$；$B$ ＝ 沒有藍旗。要算 $|A\cup B|=|A|+|B|-|A\cap B|$。
+    **驗算**　依 $x$ 分類直接數：$x=1,2,3,4,5$ 時 $y+z=9,8,7,6,5$，$y$、$z$ 都在 1 到 5 之間的分別有 2、3、4、5、4 組（例如 $y+z=9$ 只有 ${(4,5)}$、${(5,4)}$），共 $2+3+4+5+4=18$ ✓。
+
+<div id="ex-112-q6b"></div>
+
+!!! example "112 Q6(b)（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. A ship carries 60 flags, 15 each of the colors red, white, blue, and black. Fifteen of these flags are placed on a vertical pole in order to communicate a signal to other ships.
+
+    <div class="dim" markdown="1">
+
+    (a) [10%] How many of these signals use an odd number of black flags and an even number of red flags?
+
+    </div>
+
+    (b) [10%] How many of the signals have at least five white flags or no blue flags at all?
+
+    </div>
+
+    **這題在問什麼**　船上有 60 面旗：紅、白、藍、黑四色各 15 面。挑 15 面**由上到下掛在旗桿上**（placed on a vertical pole）當信號。同一色的旗子長得一樣，所以一個信號就是「由上到下的顏色順序」。淡色的 (a) 問黑旗奇數、紅旗偶數，用指數生成函數，在 [3.2](#ex-112-q6a) 詳解。
+
+    (b) 問：**白旗至少 5 面**（at least five white flags）**或**完全沒有藍旗（no blue flags at all）的信號有幾種。or 是「至少一個成立」，用排容。
+
+    **怎麼解**
+
+    1. 每色 15 面、總共只掛 15 面，任何顏色都不會不夠用 → 信號就是長度 15、4 種字母的字串。
+    2. 設 $A$ ＝ 白旗至少 5 面、$B$ ＝ 沒有藍旗，算 ${|A\cup B|}=|A|+|B|-{|A\cap B|}$。
+    3. 「至少 5 面」用反面：全部扣掉白旗 0 到 4 面的。
+
+    **詳解**　**題目條件**：信號是**排成一列**，所以有順序；每色 15 面、總共只排 15 面，每一色永遠不會不夠用。所以就是「長度 15、4 種字母的字串」。
+
+    **1. 定集合**：$A$ ＝ 白旗 $\ge5$；$B$ ＝ 沒有藍旗。要算 ${|A\cup B|}=|A|+|B|-{|A\cap B|}$。
 
     **2. $|A|$（反面比較好算）**：全部 $4^{15}$，扣掉白旗只有 $k=0$ 到 4 面的（選白旗的位置 $\binom{15}{k}$，其他位置 3 色任選）：$|A|=4^{15}-\sum_{k=0}^{4}\binom{15}{k}3^{15-k}$。
 
     **3. $|B|$**：每個位置只剩 3 色：$3^{15}$。
 
-    **4. $|A\cap B|$**：沒有藍旗而且白旗 $\ge5$：同樣用反面，$3^{15}-\sum_{k=0}^{4}\binom{15}{k}2^{15-k}$。
+    **4. ${|A\cap B|}$**：沒有藍旗而且白旗 $\ge5$：同樣用反面，$3^{15}-\sum_{k=0}^{4}\binom{15}{k}2^{15-k}$。
 
-    **答案**：寫成 $|A|+|B|-|A\cap B|$ 的式子就可以拿分；數值是 336633157 ＋ 14348907 − 8551019 ＝ **342431045**（程式算的）。
+    **答案**：寫成 $|A|+|B|-{|A\cap B|}$ 的式子就可以拿分；數值是 336633157 ＋ 14348907 − 8551019 ＝ **342431045**（程式算的）。
+
+    答案卷可以寫：Since there are 15 flags of each color, a signal is any sequence of 15 colors. Let $A$ be the set of signals with at least five white flags and $B$ the set of signals with no blue flags. Then $|A|=4^{15}-\sum_{k=0}^{4}\binom{15}{k}3^{15-k}$, $|B|=3^{15}$, and ${|A\cap B|}=3^{15}-\sum_{k=0}^{4}\binom{15}{k}2^{15-k}$. The answer is ${|A\cup B|}=|A|+|B|-{|A\cap B|}$.
+
+    **驗算**　整個反過來算一次：$A\cup B$ 的反面是「白旗最多 4 面，而且至少一面藍旗」，有 $\sum_{k=0}^{4}\binom{15}{k}\left(3^{15-k}-2^{15-k}\right)=731310779$ 種，$4^{15}-731310779=342431045$ ✓。
 
 ### 2.4 錯排 {#u2-4}
 
@@ -1518,27 +1950,43 @@ $$D_n=n!\left(1-\frac1{1!}+\frac1{2!}-\cdots+\frac{(-1)^n}{n!}\right)$$
 |---|---|---|---|---|---|---|
 | $D_n$ | 0 | 1 | 2 | 9 | 44 | 265 |
 
-**公式怎麼來的（排容）**：令 $A_i$ ＝「第 $i$ 個在原位」。指定某 $j$ 個在原位，其他 $n-j$ 個隨便排，有 $(n-j)!$ 種；選哪 $j$ 個有 $\binom nj$ 種。套 [2.1](#u2-1) 的對稱形式：
+**公式怎麼來的（排容）**：令 $A_i$ ＝「第 $i$ 個在原位」。指定某 $j$ 個在原位，其他 $n-j$ 個隨便排，有 ${(n-j)}!$ 種；選哪 $j$ 個有 $\binom nj$ 種。套 [2.1](#u2-1) 的對稱形式：
 
 $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^j\frac{n!}{j!}\end{aligned}$$
 
-（第二個等號：$\binom nj(n-j)!=\frac{n!}{j!\,(n-j)!}\cdot(n-j)!=\frac{n!}{j!}$。）把 $n!$ 提出來就是上面的式子。例：$D_4=\frac{24}{0!}-\frac{24}{1!}+\frac{24}{2!}-\frac{24}{3!}+\frac{24}{4!}=24-24+12-4+1=9$。
+（第二個等號：$\binom nj{(n-j)}!=\frac{n!}{j!\,{(n-j)}!}\cdot{(n-j)}!=\frac{n!}{j!}$。）把 $n!$ 提出來就是上面的式子。例：$D_4=\frac{24}{0!}-\frac{24}{1!}+\frac{24}{2!}-\frac{24}{3!}+\frac{24}{4!}=24-24+12-4+1=9$。
 
-**遞迴 $D_n=(n-1)(D_{n-1}+D_{n-2})$ 怎麼來的**：看第 1 個東西被放到哪個位置 $p$（$p\ne1$，有 $n-1$ 種）。再看第 $p$ 個東西：
+**遞迴 $D_n={(n-1)}{(D_{n-1}+D_{n-2})}$ 怎麼來的**：看第 1 個東西被放到哪個位置 $p$（$p\ne1$，有 $n-1$ 種）。再看第 $p$ 個東西：
 
 - **它放到位置 1**（兩個剛好互換）：剩下 $n-2$ 個自己錯排 → $D_{n-2}$。
 - **它不放位置 1**：剩下的是 $n-1$ 個東西（第 1 個以外）和 $n-1$ 個位置（位置 $p$ 以外）。第 $p$ 個東西不能去位置 1（這種情況的條件），其他第 $i$ 個東西不能去位置 $i$。每個東西剛好一個禁區、禁區都不一樣，就跟 $n-1$ 個東西的錯排一模一樣（把位置 1 想成第 $p$ 個東西的新原位）→ $D_{n-1}$。
 
 兩種情況加起來是 $D_{n-1}+D_{n-2}$；$p$ 有 $n-1$ 種選法，每一種都一樣，所以乘 $n-1$。
 
-例：$D_5=4\times(9+2)=44$。$n$ 很大時 $D_n\approx\frac{n!}{e}$：公式括號裡的 $1-\frac1{1!}+\frac1{2!}-\cdots$ 就是 $e^{-1}=\sum_k\frac{(-1)^k}{k!}$ 的前幾項，所以隨便亂放，全部放錯的機率大約 $\frac1e\approx0.37$。例：$\frac{D_6}{6!}=\frac{265}{720}\approx0.368$。
+例：$D_5=4\times{(9+2)}=44$。$n$ 很大時 $D_n\approx\frac{n!}{e}$：公式括號裡的 $1-\frac1{1!}+\frac1{2!}-\cdots$ 就是 $e^{-1}=\sum_k\frac{(-1)^k}{k!}$ 的前幾項，所以隨便亂放，全部放錯的機率大約 $\frac1e\approx0.37$。例：$\frac{D_6}{6!}=\frac{265}{720}\approx0.368$。
 
 ### 2.5 字串裡含有某個子字串 {#u2-5}
 
 **做法**：令 $A_i$ ＝「子字串從第 $i$ 位開始出現」，「含有」就是 $A_1\cup A_2\cup\cdots$。交集要看兩個位置的出現會不會打架：子字串**跟自己重疊**時（例如 aba 的頭尾都是 a），交集才可能不是 0。
 
-!!! example "115 A9：$\Sigma=\{a,b,x,y\}$，$L$ 是長度 1 到 5 的所有字串，$L$ 裡有幾個字串含有子字串 bay"
-    **題目條件**：4 個字母；bay 長度 3，只有長度 3、4、5 的字串可能含有它。每個長度分開算。
+<div id="ex-115-a9"></div>
+
+!!! example "115 A9（7 分）"
+    <div class="en-q" markdown="1">
+
+    (A9) Let $\Sigma=\{a,b,x,y\}$ and $L=\bigcup_{k=1}^{5}\Sigma^k$. How many strings in $L$ have substring *bay*?
+
+    </div>
+
+    **這題在問什麼**　$\Sigma$ 是 4 個字母的字母表，$\Sigma^k$ 是長度剛好 $k$ 的字串，$L$ 就是長度 1 到 5 的所有字串。問 $L$ 裡有幾個字串**含有連在一起的 bay**（substring：字串裡連續的一段，例如 xbayy 含有 bay，bxay 就沒有）。簡答題，只寫答案。
+
+    **怎麼解**
+
+    1. bay 長 3，只有長度 3、4、5 的字串可能含有它，每個長度分開算。
+    2. 每個長度用排容：$A_i$ ＝「bay 從第 $i$ 位開始」。
+    3. 檢查交集：兩個位置的 bay 會不會打架（同一格要放不同字母）。
+
+    **詳解**　bay 長度 3，只有長度 3、4、5 的字串可能含有它。每個長度分開算。
 
     **1. 長度 3（1）**：只有 bay 本身。
 
@@ -1548,7 +1996,11 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
 
     **答案（57）**：$1+8+48=$ **57**。
 
+    答案卷寫：(A9) 57
+
     **要小心**：bay 不會跟自己重疊，所以交集全是 0。換成 aba，ababa 在第 1、3 位都出現，交集就不是 0，要照排容扣掉。
+
+    **驗算**　我用程式把長度 1 到 5 的 ${4+16+64+256+1024=1364}$ 個字串全部檢查過，含有 bay 的剛好 57 個。
 
 ### 2.6 觀念小考 {#u2-concept}
 
@@ -1556,7 +2008,7 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
 
 <div class="mcq" data-ans="2" markdown="1">
 
-**C-1.** $|A|=12$、$|B|=9$、$|A\cap B|=4$，$|A\cup B|$ 是多少？
+**C-1.** $|A|=12$、$|B|=9$、${|A\cap B|}=4$，${|A\cup B|}$ 是多少？
 
 1. 21
 2. 17
@@ -1584,7 +2036,7 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
 
 <div class="mcq" data-ans="1" markdown="1">
 
-**C-3.** 一個元素同時屬於 A、B、C。在 $|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|$ 裡，它被算了幾次？
+**C-3.** 一個元素同時屬於 A、B、C。在 $|A|+|B|+|C|-{|A\cap B|}-{|A\cap C|}-{|B\cap C|}$ 裡，它被算了幾次？
 
 1. 0 次
 2. 1 次
@@ -1592,7 +2044,7 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
 4. 3 次
 
 ??? quiz "看解析"
-    **A. 0 次**。單獨加了 3 次，兩兩交集它都在，扣了 3 次，$3-3=0$。所以排容最後要 $+|A\cap B\cap C|$ 把它加回來。
+    **A. 0 次**。單獨加了 3 次，兩兩交集它都在，扣了 3 次，$3-3=0$。所以排容最後要 $+{|A\cap B\cap C|}$ 把它加回來。
 
 </div>
 
@@ -1626,7 +2078,7 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
 4. 24
 
 ??? quiz "看解析"
-    **A. 9**。就是錯排 $D_4=24-24+12-4+1=9$，或用遞迴 $D_4=3\times(D_3+D_2)=3\times(2+1)=9$。D 的 24 是全部的排法。
+    **A. 9**。就是錯排 ${D_4=24-24+12-4+1=9}$，或用遞迴 $D_4=3\times{(D_3+D_2)}=3\times{(2+1)}=9$。D 的 24 是全部的排法。
 
 </div>
 
@@ -1739,9 +2191,9 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
 
 ### 2.8 考古題變化題 {#u2-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 115 A3・改條件）100–999 中能被 4、6 或 9 整除的有幾個？
+**考古變化 1.**（改自 [115 A3](#ex-115-a3)・改條件）100–999 中能被 4、6 或 9 整除的有幾個？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題的 3、5、7 兩兩互質，交集直接相乘；這題 4、6、9 有公因數，交集要用**最小公倍數**：「是 4 的倍數又是 6 的倍數」等於「是 12 的倍數」，不是 24。
@@ -1758,14 +2210,14 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
         | lcm(6,9)=18 | 55 | 5 | 50 |
         | lcm(4,6,9)=36 | 27 | 2 | 25 |
 
-    - **3. 排容**：$(225+150+100)-(75+25+50)+25=350$。
+    - **3. 排容**：${(225+150+100)}-{(75+25+50)}+25=350$。
     - **答案**：**350**。
     - **常見錯誤**：交集用乘積 24、36、54、216，會算成 400，是錯的。
 
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 2.**（改自 113 Q8・換數字）3800 本書以 100 本為一包，分給 4 組，每組 500–1000 本，有幾種分法？
+**考古變化 2.**（改自 [113 Q8](#ex-113-q8)・換數字）3800 本書以 100 本為一包，分給 4 組，每組 500–1000 本，有幾種分法？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：數字全換了，但一樣是「總數很接近上限的總和」，用「離上限還差多少」最快。
@@ -1777,7 +2229,7 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 3.**（改自 115 A2・改數字）$x+y+z+w=12$、$x,y,z,w\in\{1,2,3,4\}$ 的整數解有幾組？
+**考古變化 3.**（改自 [115 A2](#ex-115-a2)・改數字）$x+y+z+w=12$、$x,y,z,w\in\{1,2,3,4\}$ 的整數解有幾組？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題「兩個同時超過上限」那一項是 0；這題換了數字，那一項不是 0，要記得加回來。
@@ -1791,19 +2243,19 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 4.**（改自 112 Q6(b)・改條件）白、紅、藍、綠旗各 10 面，挑 10 面排成一列當信號。「白旗至少 3 面」**而且**「至少有一面藍旗」的信號有幾種？先寫式子，再算出數值。
+**考古變化 4.**（改自 [112 Q6(b)](#ex-112-q6b)・改條件）紅、白、藍、黑旗各 10 面，挑 10 面排成一列當信號。「白旗至少 3 面」**而且**「至少有一面藍旗」的信號有幾種？先寫式子，再算出數值。
 
 ??? quiz "看完整解答"
-    - **跟原題差在哪**：原題是「或」（聯集）；這題是「而且」（交集）。「至少有一面藍旗」的反面是「沒有藍旗」，所以用 $|A|-|A\cap B|$。
-    - **1. 定集合**：$A$ ＝ 白旗 $\ge3$；$B$ ＝ 沒有藍旗。要算「在 $A$ 裡、不在 $B$ 裡」的：$|A|-|A\cap B|$。
+    - **跟原題差在哪**：原題是「或」（聯集）；這題是「而且」（交集）。「至少有一面藍旗」的反面是「沒有藍旗」，所以用 $|A|-{|A\cap B|}$。
+    - **1. 定集合**：$A$ ＝ 白旗 $\ge3$；$B$ ＝ 沒有藍旗。要算「在 $A$ 裡、不在 $B$ 裡」的：$|A|-{|A\cap B|}$。
     - **2. $|A|$**：全部 $4^{10}$，扣掉白旗只有 0、1、2 面的（選白旗位置，其他位置 3 色任選）：$|A|=4^{10}-\sum_{k=0}^{2}\binom{10}{k}3^{10-k}=1048576-551124=497452$。
-    - **3. $|A\cap B|$**：只能用白、紅、綠 3 色、白旗 $\ge3$：$3^{10}-\sum_{k=0}^{2}\binom{10}{k}2^{10-k}=59049-17664=41385$。
+    - **3. ${|A\cap B|}$**：只能用紅、白、黑 3 色、白旗 $\ge3$：$3^{10}-\sum_{k=0}^{2}\binom{10}{k}2^{10-k}=59049-17664=41385$。
     - **答案**：$497452-41385=$ **456067**。
 
     我用程式把 $4^{10}$ 種信號全部列出來數過，答案一樣。
 
 
-**考古變化 5.**（改自 115 A9・改字串）$\Sigma=\{a,b,x,y\}$，長度 1 到 5 的所有字串中，有幾個含有子字串 aba？
+**考古變化 5.**（改自 [115 A9](#ex-115-a9)・改字串）$\Sigma=\{a,b,x,y\}$，長度 1 到 5 的所有字串中，有幾個含有子字串 aba？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題的 bay 不會跟自己重疊，排容的交集全是 0；aba 頭尾都是 a，**會重疊**（例如 ababa），交集不是 0。
@@ -1850,7 +2302,7 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
 
     **用公式**：$D_5=5!\left(1-1+\frac12-\frac16+\frac1{24}-\frac1{120}\right)=120-120+60-20+5-1=$ **44**。
 
-    **用遞迴**：$D_1=0$、$D_2=1$、$D_3=2\times(1+0)=2$、$D_4=3\times(2+1)=9$、$D_5=4\times(9+2)=44$。
+    **用遞迴**：$D_1=0$、$D_2=1$、$D_3=2\times{(1+0)}=2$、$D_4=3\times{(2+1)}=9$、$D_5=4\times{(9+2)}=44$。
 
 **2-4.** 1 到 100 中能被 4 或 6 整除的有幾個？
 
@@ -1935,15 +2387,15 @@ $$1+x+x^2+\cdots+x^m=\frac{1-x^{m+1}}{1-x}$$
 $$(1-x)(1+x+x^2+\cdots)=1$$
 「乘上 $1-x$ 會變成 1」的東西就叫做 $\frac{1}{1-x}$，所以 $\frac1{1-x}=1+x+x^2+\cdots$。
 
-- **另一個看法（長除法）**：$1\div(1-x)$，商的第一項是 1、餘 $x$；再除，商 $x$、餘 $x^2$；再除，商 $x^2$、餘 $x^3$……商就是 $1+x+x^2+\cdots$，永遠除不完。
-- **不用擔心收斂**：生成函數裡的 $x$ 只是用來「標記第幾項」的記號，我們只看係數，從來不把 $x$ 代成數字，所以不需要 $|x|<1$ 這種條件。（真的代 $x=\frac12$ 也對得上：$1+\frac12+\frac14+\cdots=2=\frac{1}{1-\frac12}$。）
+- **另一個看法（長除法）**：$1\div{(1-x)}$，商的第一項是 1、餘 $x$；再除，商 $x$、餘 $x^2$；再除，商 $x^2$、餘 $x^3$……商就是 $1+x+x^2+\cdots$，永遠除不完。
+- **不用擔心收斂**：生成函數裡的 $x$ 只是用來「標記第幾項」的記號，我們只看係數，從來不把 $x$ 代成數字，所以不需要 $|x|\lt 1$ 這種條件。（真的代 $x=\frac12$ 也對得上：$1+\frac12+\frac14+\cdots=2=\frac{1}{1-\frac12}$。）
 
 **表格的其他列都從它變出來**：
 - 把 $x$ 換成 $x^2$：$\frac1{1-x^2}=1+x^2+x^4+\cdots$，只剩偶數次方 → 「偶數個」。
 - 整個乘上 $x$：$\frac{x}{1-x}=x+x^2+x^3+\cdots$，每一項往後移一格，少了 $x^0$ → 「至少 1 個」。
 - 把 $x$ 換成 $ax$：$\frac1{1-ax}=1+ax+a^2x^2+\cdots$，$x^n$ 的係數是 $a^n$（[3.3](#u3-3) 的部分分式一直用到它）。
 
-**兩種東西都不限**：$\frac1{(1-x)^2}=(1+x+x^2+\cdots)(1+x+x^2+\cdots)$。要湊出 $x^n$，第一個因子挑 $x^i$、第二個因子就要挑 $x^{n-i}$，$i=0,1,\dots,n$ 共 $n+1$ 種挑法，所以
+**兩種東西都不限**：$\frac1{(1-x)^2}={(1+x+x^2+\cdots)}{(1+x+x^2+\cdots)}$。要湊出 $x^n$，第一個因子挑 $x^i$、第二個因子就要挑 $x^{n-i}$，$i=0,1,\dots,n$ 共 $n+1$ 種挑法，所以
 
 $$\frac1{(1-x)^2}=1+2x+3x^2+4x^3+\cdots$$
 
@@ -1994,7 +2446,7 @@ $$\begin{aligned}e^{ax}&=1+ax+\frac{(ax)^2}{2!}+\frac{(ax)^3}{3!}+\cdots\\&=\sum
 !!! key "生成函數題的四個步驟"
     1. **OGF 還是 EGF**：答案只差在順序算不算不同？算不同（字串、排列、信號）用 EGF，不算（買東西、相同的球、整數解）用 OGF。
     2. **每個變數寫一個因子**：上面的表（OGF）或 [3.2](#u3-2) 的表（EGF）。
-    3. **化簡成會展開的形狀**：$\frac1{1-ax}$、$\frac1{(1-x)^k}$、$(1+x)^n$。
+    3. **化簡成會展開的形狀**：$\frac1{1-ax}$、$\frac1{(1-x)^k}$、${(1+x)^n}$。
     4. **取係數**：乘 $x^k$ 就是往後移 $k$ 格；分母有好幾個因式就用部分分式（[3.3](#u3-3)）。
 
 #### 換你試試
@@ -2002,7 +2454,7 @@ $$\begin{aligned}e^{ax}&=1+ax+\frac{(ax)^2}{2!}+\frac{(ax)^3}{3!}+\cdots\\&=\sum
 **T-1.** 兩種糖，每種最多拿 2 顆，總共拿 2 顆有幾種？寫出生成函數，看 $x^2$ 的係數。
 
 ??? quiz "看答案"
-    $(1+x+x^2)^2=1+2x+3x^2+2x^3+x^4$，係數 3：(0,2)、(1,1)、(2,0)。
+    ${(1+x+x^2)^2}=1+2x+3x^2+2x^3+x^4$，係數 3：(0,2)、(1,1)、(2,0)。
 
 **T-2.** 長度 2、由 0、1、2 組成的字串，0 出現偶數次的有幾個？用 EGF 算，再列出來。
 
@@ -2028,21 +2480,21 @@ $$\begin{aligned}e^{ax}&=1+ax+\frac{(ax)^2}{2!}+\frac{(ax)^3}{3!}+\cdots\\&=\sum
 |---|---|---|
 | $\frac1{1-x}$ | $1+x+x^2+\cdots$ | 1 |
 | $\frac1{1-ax}$ | $1+ax+a^2x^2+\cdots$ | $a^n$ |
-| $\frac1{1+x}$ | $1-x+x^2-x^3+\cdots$ | $(-1)^n$ |
+| $\frac1{1+x}$ | $1-x+x^2-x^3+\cdots$ | ${(-1)^n}$ |
 | $\frac1{1-x^2}$ | $1+x^2+x^4+\cdots$ | $n$ 偶數為 1、奇數為 0 |
 | $\frac{1-x^{m+1}}{1-x}$ | $1+x+\cdots+x^m$ | $n\le m$ 時為 1，之後為 0 |
 | $\frac1{(1-x)^2}$ | $1+2x+3x^2+4x^3+\cdots$ | $n+1$ |
 | $\frac1{(1-x)^k}$ | $1+kx+\binom{k+1}{2}x^2+\binom{k+2}{3}x^3+\cdots$ | $\binom{n+k-1}{n}$ |
 | $\frac{x}{(1-x)^2}$ | $x+2x^2+3x^3+\cdots$ | $n$ |
-| $(1+x)^m$ | $1+mx+\binom m2x^2+\cdots+x^m$ | $\binom mn$（$n>m$ 時為 0） |
+| ${(1+x)^m}$ | $1+mx+\binom m2x^2+\cdots+x^m$ | $\binom mn$（$n\gt m$ 時為 0） |
 
 **這張表怎麼來的**：
 
-- $\frac1{1-x}=1+x+x^2+\cdots$：[3.0](#u3-0) 用乘開驗證過：$(1-x)(1+x+x^2+\cdots)=1$。把 $x$ 換成 $ax$ 得到 $\frac1{1-ax}$；換成 $-x$ 得到 $\frac1{1+x}$（正負交替）；換成 $x^2$ 得到 $\frac1{1-x^2}$（只剩偶數次方）。
-- $\frac{1-x^{m+1}}{1-x}$：[3.0](#u3-0) 的有限長版本，$(1-x)(1+x+\cdots+x^m)=1-x^{m+1}$。
+- $\frac1{1-x}=1+x+x^2+\cdots$：[3.0](#u3-0) 用乘開驗證過：${(1-x)}{(1+x+x^2+\cdots)}=1$。把 $x$ 換成 $ax$ 得到 $\frac1{1-ax}$；換成 $-x$ 得到 $\frac1{1+x}$（正負交替）；換成 $x^2$ 得到 $\frac1{1-x^2}$（只剩偶數次方）。
+- $\frac{1-x^{m+1}}{1-x}$：[3.0](#u3-0) 的有限長版本，${(1-x)}{(1+x+\cdots+x^m)}=1-x^{m+1}$。
 - $\frac1{(1-x)^2}$ 和 $\frac1{(1-x)^k}$：下面「必背」那一小節專門講。
 - $\frac{x}{(1-x)^2}$：$\frac1{(1-x)^2}=1+2x+3x^2+\cdots$，整個乘上 $x$，每一項往後移一格，$x^n$ 的係數變成 $n$。
-- $(1+x)^m$：二項式定理。$m$ 個 $(1+x)$ 相乘，從其中 $n$ 個挑 $x$、其他挑 1，有 $\binom mn$ 種挑法。
+- ${(1+x)^m}$：二項式定理。$m$ 個 ${(1+x)}$ 相乘，從其中 $n$ 個挑 $x$、其他挑 1，有 $\binom mn$ 種挑法。
 
 **建模流程**：每個變數寫一個因子，例如「偶數個」寫 $1+x^2+x^4+\cdots=\frac1{1-x^2}$，「0 到 3 個」寫 $1+x+x^2+x^3$，然後全部相乘取係數。
 
@@ -2050,7 +2502,7 @@ $$\begin{aligned}e^{ax}&=1+ax+\frac{(ax)^2}{2!}+\frac{(ax)^3}{3!}+\cdots\\&=\sum
 
 $$\begin{aligned}\frac1{(1-x)^k}&=\sum_{n\ge0}\binom{n+k-1}{n}x^n\\&=1+kx+\binom{k+1}{2}x^2\\&\quad+\binom{k+2}{3}x^3+\cdots\end{aligned}$$
 
-**為什麼（星星與隔板）**：$\frac1{(1-x)^k}$ 是 $k$ 個 $(1+x+x^2+\cdots)$ 相乘。第 $i$ 個因子挑 $x^{e_i}$，要湊出 $x^n$，就是要
+**為什麼（星星與隔板）**：$\frac1{(1-x)^k}$ 是 $k$ 個 ${(1+x+x^2+\cdots)}$ 相乘。第 $i$ 個因子挑 $x^{e_i}$，要湊出 $x^n$，就是要
 
 $$e_1+e_2+\cdots+e_k=n,\qquad e_i\ge0$$
 
@@ -2069,26 +2521,26 @@ $$\binom{n+k-1}{k-1}=\binom{n+k-1}{n}$$
 | $\frac1{(1-x)^3}$ | 1 | 3 | 6 | 10 | 15 | 21 |
 | $\frac1{(1-x)^4}$ | 1 | 4 | 10 | 20 | 35 | 56 |
 
-例如 $\frac1{(1-x)^4}$ 的 $x^5$：公式給 $\binom{5+3}{3}=\binom83=56$；用表格算，是上一列從 $x^0$ 加到 $x^5$：$1+3+6+10+15+21=56$，兩種算法一樣。這些數就是巴斯卡三角形的斜線。
+例如 $\frac1{(1-x)^4}$ 的 $x^5$：公式給 $\binom{5+3}{3}=\binom83=56$；用表格算，是上一列從 $x^0$ 加到 $x^5$：${1+3+6+10+15+21=56}$，兩種算法一樣。這些數就是巴斯卡三角形的斜線。
 
 **常見的變形**：
 - $\frac1{(1-ax)^k}$：把 $x$ 換成 $ax$，係數是 $\binom{n+k-1}{n}a^n$。例：$\frac1{(1-2x)^3}$ 的 $x^2$ 係數是 $\binom42\times2^2=24$。
-- $\frac1{(1+x)^k}$：$a=-1$，係數是 $\binom{n+k-1}{n}(-1)^n$，正負交替。
-- $\frac{x^m}{(1-x)^k}$：先往後移 $m$ 格（[3.3](#u3-3)），$x^n$ 的係數是 $\binom{n-m+k-1}{k-1}$（$n\ge m$；$n<m$ 時是 0）。
+- $\frac1{(1+x)^k}$：$a=-1$，係數是 $\binom{n+k-1}{n}{(-1)^n}$，正負交替。
+- $\frac{x^m}{(1-x)^k}$：先往後移 $m$ 格（[3.3](#u3-3)），$x^n$ 的係數是 $\binom{n-m+k-1}{k-1}$（$n\ge m$；$n\lt m$ 時是 0）。
 
 **怎麼記**：「$k$ 種東西、可以重複、選 $n$ 個」有 $\binom{n+k-1}{n}$ 種。$k$ 是分母的次方（幾種東西），$n$ 是要的次方（選幾個）。
 
-（有些課本用**廣義二項式定理**：$(1-x)^{-k}=\sum_n\binom{-k}{n}(-x)^n$，而 $\binom{-k}{n}(-1)^n=\frac{k(k+1)\cdots(k+n-1)}{n!}=\binom{n+k-1}{n}$，結果一樣。考試寫星星與隔板的理由就夠了。）
+（有些課本用**廣義二項式定理**：${(1-x)^{-k}}=\sum_n\binom{-k}{n}{(-x)^n}$，而 $\binom{-k}{n}{(-1)^n}=\frac{k{(k+1)}\cdots{(k+n-1)}}{n!}=\binom{n+k-1}{n}$，結果一樣。考試寫星星與隔板的理由就夠了。）
 
 #### 三個常用的和
 
 取係數時常常要把一串數加起來。這三個要會推，不要只背：
 
-**1. 連續整數：$1+2+\cdots+m=\frac{m(m+1)}{2}$**。正著寫一次、倒著寫一次，上下對齊相加，每一對都是 $m+1$：
+**1. 連續整數：$1+2+\cdots+m=\frac{m{(m+1)}}{2}$**。正著寫一次、倒著寫一次，上下對齊相加，每一對都是 $m+1$：
 
 $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cdots+(m+1)}_{m\text{ 個}}\\&=m(m+1)\end{aligned}$$
 
-**2. 奇數：$1+3+5+\cdots+(2m-1)=m^2$**。把方格排成正方形，一層一層往外包 L 形：
+**2. 奇數：${1+3+5+\cdots+{(2m-1)}=m^2}$**。把方格排成正方形，一層一層往外包 L 形：
 
 <figure class="fig">
 <svg viewBox="0 0 360 184" role="img" aria-label="4 × 4 的方格依 L 形分成四層：左上角 1 格；外面一圈 L 形 3 格，合起來 2 × 2；再一圈 5 格，合起來 3 × 3；最外面 7 格，合起來 4 × 4。所以 1＋3＋5＋7＝4²＝16。">
@@ -2122,40 +2574,89 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
 邊長 1 的正方形只有 1 格；要變成邊長 2，外面包一層 L 形，L 形有 $2+2-1=3$ 格（右邊一行 2 格、下面一列 2 格，轉角那格算了兩次）；要變成邊長 3，再包 $3+3-1=5$ 格……第 $k$ 層有 $2k-1$ 格。包了 $m$ 層就是 $m\times m$ 的正方形，所以前 $m$ 個奇數加起來是 $m^2$。
 
-也可以用第 1 個和算：$\sum_{k=1}^{m}(2k-1)=2\cdot\frac{m(m+1)}{2}-m=m^2$。
+也可以用第 1 個和算：$\sum_{k=1}^{m}{(2k-1)}=2\cdot\frac{m{(m+1)}}{2}-m=m^2$。
 
 **3. 等比：$1+r+r^2+\cdots+r^m=\frac{r^{m+1}-1}{r-1}$**（$r\ne1$）。跟 [3.0](#u3-0) 推 $\frac1{1-x}$ 一樣：乘上 $r-1$，中間全部抵消，只剩 $r^{m+1}-1$。
 
 #### 考古題
 
-!!! example "114 Q7（10%）：買 $n$ 盒肉（豬、雞、牛），牛肉必須偶數盒"
+<div id="ex-114-q7"></div>
+
+!!! example "114 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. [10%] In how many ways, can Alice buy $n$ boxes of meat from a supermarket that sells pork, chicken, and beef (each kind of meat is of the same brand and size) if the selection must an even number of beef boxes (beef can buy one and get one free)?
+
+    </div>
+
+    **這題在問什麼**　Alice 在超市買 $n$ 盒肉，超市賣豬肉（pork）、雞肉（chicken）、牛肉（beef）三種。問有幾種買法，答案用 $n$ 表示。
+
+    - **each kind of meat is of the same brand and size**：同一種肉每盒都一樣（同品牌、同大小），分不出來，所以一種買法只看「豬、雞、牛各買幾盒」。
+    - **the selection must an even number of beef boxes**：原文少了 have，意思是牛肉要買**偶數盒**（0 盒也算）。括號說牛肉買一送一，所以牛肉總是成對拿。
+    - 豬肉、雞肉沒有限制，也可以買 0 盒。
+
+    **怎麼解**
+
+    1. 判斷：同一種肉分不出來、不計順序 → 一般生成函數 OGF。
+    2. 每種肉寫一個因子：豬、雞任意盒是 $\frac1{1-x}$；牛只能偶數盒，是 $1+x^2+x^4+\cdots=\frac1{1-x^2}$。
+    3. 取 $x^n$ 的係數：依牛肉買幾盒分類，再用上面「三個常用的和」的公式 1、2 加總。
+
+    **詳解**　三個因子乘起來：
     $$A(x)=\frac1{1-x}\cdot\frac1{1-x}\cdot\frac1{1-x^2}$$
 
     要求 $[x^n]$。直接數比較快：牛肉買 $2k$ 盒，剩下 $n-2k$ 盒分給豬和雞，豬可以是 $0,1,\dots,n-2k$ 盒（雞就是剩下的），有 $n-2k+1$ 種。把 $k=0,1,2,\dots$ 全部加起來。
 
-    - **$n$ 偶數**（例如 $n=4$：$5+3+1$）：每一項 $n-2k+1$ 都是奇數，從 $n+1$ 一路減 2 到 1，也就是 $1+3+\cdots+(n+1)$。最後一個奇數 $n+1=2m-1$，所以一共 $m=\frac n2+1$ 個奇數，由上面的公式 2，和是 $\left(\frac n2+1\right)^2$。
-    - **$n$ 奇數**（例如 $n=5$：$6+4+2$）：每一項都是偶數，從 $n+1$ 一路減 2 到 2。每一項提出一個 2，括號裡就是 $1+2+\cdots+m$，$m=\frac{n+1}{2}$。由公式 1 是 $\frac{m(m+1)}2$，乘回 2 得 $m(m+1)=\frac{n+1}{2}\cdot\frac{n+3}{2}=\frac{(n+1)(n+3)}{4}$。
+    - **$n$ 偶數**（例如 $n=4$：$5+3+1$）：每一項 $n-2k+1$ 都是奇數，從 $n+1$ 一路減 2 到 1，也就是 $1+3+\cdots+{(n+1)}$。最後一個奇數 $n+1=2m-1$，所以一共 $m=\frac n2+1$ 個奇數，由上面的公式 2，和是 $\left(\frac n2+1\right)^2$。
+    - **$n$ 奇數**（例如 $n=5$：$6+4+2$）：每一項都是偶數，從 $n+1$ 一路減 2 到 2。每一項提出一個 2，括號裡就是 $1+2+\cdots+m$，$m=\frac{n+1}{2}$。由公式 1 是 $\frac{m{(m+1)}}2$，乘回 2 得 $m{(m+1)}=\frac{n+1}{2}\cdot\frac{n+3}{2}=\frac{{(n+1)}{(n+3)}}{4}$。
 
-    **小例子**：$n=4$：牛肉 0、2、4 盒時豬雞各有 5、3、1 種，共 $9=(2+1)^2$ ✓。$n=5$：牛肉 0、2、4 盒時各有 6、4、2 種，共 $12=\frac{6\times8}{4}$ ✓。
+    **兩種情況合起來**：$n$ 偶數時 $\left(\frac n2+1\right)^2=\frac{(n+2)^2}{4}$；$n$ 奇數時 $\frac{{(n+1)}{(n+3)}}{4}=\frac{{(n+2)^2}-1}{4}$。所以也可以合寫成 $\left\lfloor\frac{(n+2)^2}{4}\right\rfloor$。
 
-!!! example "112 Q5（10%）：$a_n=(-1)^n$、$b_n=(-1)^n$、$c_n=1$ 的 convolution"
-    **卷積是什麼**：兩個數列的卷積是 $(a*b)_n=\sum_{k=0}^{n}a_kb_{n-k}=a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$，也就是「下標加起來是 $n$ 的乘積，全部加起來」。
+    答案卷可以寫：The generating function is $A(x)=\frac1{{(1-x)^2}{(1-x^2)}}$, where the two factors $\frac1{1-x}$ are for pork and chicken, and $\frac1{1-x^2}=1+x^2+x^4+\cdots$ is for beef. If Alice buys $2k$ boxes of beef, the remaining $n-2k$ boxes of pork and chicken can be chosen in $n-2k+1$ ways. Hence the answer is $\sum_{k=0}^{\lfloor n/2\rfloor}{(n-2k+1)}$, which equals $\left(\frac n2+1\right)^2$ if $n$ is even and $\frac{{(n+1)}{(n+3)}}4$ if $n$ is odd.
 
-    **為什麼對應生成函數相乘**：$A(x)B(x)$ 乘開時，$x^n$ 這一項是由 $a_kx^k\cdot b_{n-k}x^{n-k}$ 湊出來的（$k=0$ 到 $n$），係數加起來剛好就是上面那個式子。所以 $a*b*c$ 的生成函數是 $A(x)B(x)C(x)$。
+    **驗算**　$n=4$：牛肉 0、2、4 盒時豬雞各有 5、3、1 種，共 $9={(2+1)^2}$ ✓。$n=5$：牛肉 0、2、4 盒時各有 6、4、2 種，共 $12=\frac{6\times8}{4}$ ✓。合寫的公式也一樣：$\lfloor36/4\rfloor=9$、$\lfloor49/4\rfloor=12$。我也用程式把 $n\le30$ 的買法全部列過。
+
+<div id="ex-112-q5"></div>
+
+!!! example "112 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. [10%] Find a formula for the convolution of the following sequences, $a_n={(-1)^n}$, $b_n={(-1)^n}$, $c_n=1^n$, for all $n\in\mathbf N$.
+
+    </div>
+
+    **這題在問什麼**　三個數列：$a_n={(-1)^n}$ 是 $1,-1,1,-1,\dots$，$b_n$ 跟它一樣，$c_n=1^n$ 每一項都是 1。題目要它們的 **convolution（卷積）**：$a*b*c$ 的第 $n$ 項用 $n$ 怎麼表示（for all $n\in\mathbf N$：每個 $n\ge0$ 都要對）。
+
+    **卷積是什麼**：兩個數列的卷積是 $(a*b)_n=\sum_{k=0}^{n}a_kb_{n-k}=a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$，也就是「下標加起來是 $n$ 的乘積，全部加起來」。三個數列就是把下標加起來是 $n$ 的 $a_ib_jc_k$ 全部加起來。
+
+    **怎麼解**
+
+    1. 卷積對應生成函數相乘：$a*b*c$ 的生成函數是 $A(x)B(x)C(x)$。
+    2. 寫出三個生成函數：$A(x)=B(x)=\frac1{1+x}$，$C(x)=\frac1{1-x}$。
+    3. 先展開 $\frac1{(1+x)^2}$，再乘 $\frac1{1-x}$（就是取前綴和），最後分 $n$ 奇偶整理。
+
+    **詳解**　**為什麼對應生成函數相乘**：$A(x)B(x)$ 乘開時，$x^n$ 這一項是由 $a_kx^k\cdot b_{n-k}x^{n-k}$ 湊出來的（$k=0$ 到 $n$），係數加起來剛好就是卷積的式子。所以 $a*b*c$ 的生成函數是 $A(x)B(x)C(x)$：
 
     $$\frac1{1+x}\cdot\frac1{1+x}\cdot\frac1{1-x}$$
 
-    先算 $\frac1{(1+x)^2}$：把 $\frac1{(1-x)^2}=\sum(n+1)x^n$ 的 $x$ 換成 $-x$，得 $\sum(n+1)(-1)^nx^n$。
+    先算 $\frac1{(1+x)^2}$：把 $\frac1{(1-x)^2}=\sum{(n+1)}x^n$ 的 $x$ 換成 $-x$，得 $\sum{(n+1)}{(-1)^n}x^n$。
 
-    再乘 $\frac1{1-x}=1+x+x^2+\cdots$。**乘 $\frac1{1-x}$ 就是取前綴和**：$(c_0+c_1x+c_2x^2+\cdots)(1+x+x^2+\cdots)$ 的 $x^n$，是 $c_k$ 配上 $x^{n-k}$（係數都是 1），$k=0$ 到 $n$ 全部加起來，也就是 $c_0+c_1+\cdots+c_n$：
+    再乘 $\frac1{1-x}=1+x+x^2+\cdots$。**乘 $\frac1{1-x}$ 就是取前綴和**：${(c_0+c_1x+c_2x^2+\cdots)}$ 乘 ${(1+x+x^2+\cdots)}$ 的 $x^n$，是 $c_k$ 配上 $x^{n-k}$（係數都是 1），$k=0$ 到 $n$ 全部加起來，也就是 $c_0+c_1+\cdots+c_n$：
     $$\begin{aligned}d_n&=\sum_{k=0}^{n}(k+1)(-1)^k\\&=1-2+3-4+\cdots\end{aligned}$$
 
-    兩兩一組，每組 $(2j+1)-(2j+2)=-1$：
+    兩兩一組，每組 ${(2j+1)}-{(2j+2)}=-1$：
 
     - $n$ 奇數：剛好 $\frac{n+1}{2}$ 組，$d_n=-\frac{n+1}{2}$
-    - $n$ 偶數：$\frac n2$ 組再加最後一項 $n+1$，$d_n=-\frac n2+(n+1)=\frac n2+1$
+    - $n$ 偶數：$\frac n2$ 組再加最後一項 $n+1$，$d_n=-\frac n2+{(n+1)}=\frac n2+1$
 
-    驗算：$d_0=1, d_1=-1, d_2=2, d_3=-2$。
+    兩種情況可以合寫成 $d_n={(-1)^n}\left(\left\lfloor\frac n2\right\rfloor+1\right)$，前幾項是 $1,-1,2,-2,3,-3,\dots$。
+
+    答案卷可以寫：Let $A(x)=\sum_{n\ge0}{(-1)^n}x^n=\frac1{1+x}$, $B(x)=\frac1{1+x}$ and $C(x)=\sum_{n\ge0}x^n=\frac1{1-x}$. The convolution $d=a*b*c$ has generating function $A(x)B(x)C(x)=\frac1{(1+x)^2}\cdot\frac1{1-x}$. Since $\frac1{(1+x)^2}=\sum_{n\ge0}{(-1)^n}{(n+1)}x^n$, multiplying by $\frac1{1-x}$ gives the partial sums $d_n=\sum_{k=0}^{n}{(-1)^k}{(k+1)}$. Hence $d_n=\frac n2+1$ if $n$ is even and $d_n=-\frac{n+1}2$ if $n$ is odd.
+
+    **驗算**　直接用定義算 $n=2$：下標加起來是 2 的 ${(i,j,k)}$ 有 6 組，每組的 $a_ib_jc_k={(-1)^{i+j}}$。(2, 0, 0)、(0, 2, 0)、(1, 1, 0)、(0, 0, 2) 是 $+1$，(1, 0, 1)、(0, 1, 1) 是 $-1$，合計 $4-2=2$，跟公式 $\frac22+1=2$ 一樣 ✓。
+
+    也可以用部分分式對答案：
+    $$\begin{aligned}&\frac1{(1+x)^2(1-x)}\\&=\frac{1/4}{1-x}+\frac{1/4}{1+x}+\frac{1/2}{(1+x)^2}\end{aligned}$$
+    $x^n$ 的係數是 $\frac14+\frac14{(-1)^n}+\frac12{(n+1)}{(-1)^n}$：$n$ 偶數得 $\frac n2+1$，$n$ 奇數得 $-\frac{n+1}2$ ✓。
 
 ### 3.2 指數生成函數 EGF：處理「有順序」和奇偶限制 {#u3-2}
 
@@ -2172,34 +2673,117 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
 相乘後展開成 $e^{ax}$ 的和，$e^{ax}$ 對 $\frac{x^n}{n!}$ 的係數是 $a^n$。
 
-!!! example "114 Q8（10%）：隨機 28 位八進位數字串，3 和 7 都出現偶數次的機率"
-    3 和 7 各用 $\cosh x$，其他 6 個數字用 $e^x$：
+<div id="ex-114-q8"></div>
+
+!!! example "114 Q8（10%）"
+    <div class="en-q" markdown="1">
+
+    8\. [10%] If a 28-digital octal (0,1,2,3,4,5,6,7) sequence is randomly generated, what is the probability that it has an even number of 3's and even number of 7's?
+
+    </div>
+
+    **這題在問什麼**　隨機產生一個長度 28 的八進位（octal）序列：每一位是 0 到 7 其中一個數字，所以一共有 $8^{28}$ 種，每種的機率一樣（28-digital 是 28-digit 的筆誤）。問：數字 3 出現**偶數次**、而且數字 7 也出現**偶數次**的機率（0 次也算偶數）。其他 6 個數字沒有限制。
+
+    **怎麼解**
+
+    1. 機率 ＝ 符合條件的序列數 ÷ $8^{28}$。
+    2. 序列有順序 → 用指數生成函數 EGF：3 和 7 各用 $\cosh x$（偶數次），其他 6 個數字各用 $e^x$。
+    3. 乘開寫成 $e^{ax}$ 的和，每個 $e^{ax}$ 在 $\frac{x^n}{n!}$ 的係數是 $a^n$。
+
+    **詳解**　3 和 7 各用 $\cosh x$，其他 6 個數字用 $e^x$：
     $$\begin{aligned}&\left(\frac{e^x+e^{-x}}2\right)^2e^{6x}\\&=\frac{e^{2x}+2+e^{-2x}}{4}\cdot e^{6x}\\&=\frac{e^{8x}+2e^{6x}+e^{4x}}{4}\end{aligned}$$
 
-    - **平方展開**：$(e^x+e^{-x})^2=e^{2x}+2e^x e^{-x}+e^{-2x}=e^{2x}+2+e^{-2x}$（$e^x\cdot e^{-x}=e^0=1$）。
+    - **平方展開**：${(e^x+e^{-x})^2}=e^{2x}+2e^x e^{-x}+e^{-2x}=e^{2x}+2+e^{-2x}$（$e^x\cdot e^{-x}=e^0=1$）。
     - **乘 $e^{6x}$**：指數相加，$e^{2x}e^{6x}=e^{8x}$、$2\cdot e^{6x}$、$e^{-2x}e^{6x}=e^{4x}$。
     - **取係數**：$e^{ax}$ 的 $\frac{x^n}{n!}$ 係數是 $a^n$，三項分別給 $8^n$、$2\cdot6^n$、$4^n$，再除以 4。
 
     長度 $n$ 的個數 $=\frac{8^n+2\cdot6^n+4^n}{4}$，除以全部的 $8^n$ 個字串，機率是：
     $$\frac{8^{28}+2\cdot6^{28}+4^{28}}{4\cdot8^{28}}$$
 
-!!! example "111 Q5（20%）：26 位三進位序列 (a) 0 和 2 都偶數個 (b) 0 奇、1 奇、2 偶"
-    (a) 0、2 用 $\cosh x$，1 用 $e^x$：$\cosh^2x\cdot e^x=\frac{e^{2x}+2+e^{-2x}}{4}\cdot e^x=\frac{e^{3x}+2e^x+e^{-x}}{4}$
+    答案卷可以寫：Use exponential generating functions. The digits 3 and 7 must each appear an even number of times, which gives the factor $\left(\frac{e^x+e^{-x}}2\right)^2$, and each of the other six digits gives $e^x$. So the EGF is $\left(\frac{e^x+e^{-x}}2\right)^2e^{6x}=\frac14\left(e^{8x}+2e^{6x}+e^{4x}\right)$. The coefficient of $\frac{x^{28}}{28!}$ is $\frac14\left(8^{28}+2\cdot6^{28}+4^{28}\right)$. Since there are $8^{28}$ sequences in total, the probability is $\frac{8^{28}+2\cdot6^{28}+4^{28}}{4\cdot8^{28}}$.
 
-    $\frac{x^n}{n!}$ 的係數是 $\frac{3^n+2\cdot1^n+(-1)^n}{4}$；$n=26$ 是偶數，個數 $\frac{3^{26}+2+1}{4}$，除以全部 $3^{26}$ 得機率 $\frac{3^{26}+3}{4\cdot3^{26}}$。
+    **驗算**　把長度改小，用公式算再直接數：$n=1$ 時公式給 $\frac{8+12+4}{4}=6$，就是 3、7 以外的 6 個數字 ✓；$n=2$ 時公式給 $\frac{64+72+16}{4}=38$，直接數是完全沒有 3 和 7 的 $6^2=36$ 個，再加上 33、77，共 38 ✓。
 
-    (b) $\sinh^2x\cosh x=\frac{(e^{2x}-2+e^{-2x})(e^x+e^{-x})}{8}=\frac{e^{3x}-e^x-e^{-x}+e^{-3x}}{8}$
+    另外，機率是 $\frac14\left[1+2\left(\frac34\right)^{28}+\left(\frac12\right)^{28}\right]\approx0.25016$，很接近 $\frac14$。這合理：3 的個數是奇是偶、7 的個數是奇是偶，大約各一半，兩個都是偶數大約是 $\frac12\times\frac12$。
+
+<div id="ex-111-q5"></div>
+
+!!! example "111 Q5（20%）"
+    <div class="en-q" markdown="1">
+
+    5\. If a 26-digital ternary (0,1,2) sequence is randomly generated, what is the probability that:
+
+    (a) [10%] It has an even number of 0's and an even number of 2's?
+
+    (b) [10%] It has an odd number of 0's, an odd number of 1's, and an even number of 2's.
+
+    </div>
+
+    **這題在問什麼**　隨機產生一個長度 26 的三進位（ternary）序列：每一位是 0、1、2 其中一個，一共 $3^{26}$ 種，每種的機率一樣（26-digital 是 26-digit 的筆誤）。
+
+    - (a) 0 出現偶數次、而且 2 出現偶數次（1 不限）的機率。
+    - (b) 0 出現奇數次、1 出現奇數次、2 出現偶數次，三個條件同時成立的機率。奇＋奇＋偶是偶數，跟總長 26 不衝突，所以這種序列存在。
+
+    **怎麼解**
+
+    1. 序列有順序 → 用 EGF：偶數次用 $\cosh x$，奇數次用 $\sinh x$，不限用 $e^x$。
+    2. 乘開寫成 $e^{ax}$ 的和，取 $\frac{x^{26}}{26!}$ 的係數（$e^{ax}$ 給 $a^{26}$）。
+    3. 除以全部 $3^{26}$ 個序列。
+
+    **詳解**　(a) 0、2 用 $\cosh x$，1 用 $e^x$：$\cosh^2x\cdot e^x=\frac{e^{2x}+2+e^{-2x}}{4}\cdot e^x=\frac{e^{3x}+2e^x+e^{-x}}{4}$
+
+    $\frac{x^n}{n!}$ 的係數是 $\frac{3^n+2\cdot1^n+{(-1)^n}}{4}$；$n=26$ 是偶數，個數 $\frac{3^{26}+2+1}{4}$，除以全部 $3^{26}$ 得機率 $\frac{3^{26}+3}{4\cdot3^{26}}$。
+
+    (b) $\sinh^2x\cosh x=\frac{{(e^{2x}-2+e^{-2x})}{(e^x+e^{-x})}}{8}=\frac{e^{3x}-e^x-e^{-x}+e^{-3x}}{8}$
 
     （$\sinh^2x=\frac{(e^x-e^{-x})^2}{4}=\frac{e^{2x}-2+e^{-2x}}{4}$，再乘 $\cosh x$ 展開：$e^{3x}+e^{x}-2e^{x}-2e^{-x}+e^{-x}+e^{-3x}$。）
 
-    $n=26$：係數 $\frac{3^{26}-1-(-1)^{26}+(-3)^{26}}{8}=\frac{3^{26}-1-1+3^{26}}{8}=\frac{3^{26}-1}{4}$，機率 $\frac{3^{26}-1}{4\cdot3^{26}}$。
+    $n=26$：係數 $\frac{3^{26}-1-{(-1)^{26}}+{(-3)^{26}}}{8}=\frac{3^{26}-1-1+3^{26}}{8}=\frac{3^{26}-1}{4}$，機率 $\frac{3^{26}-1}{4\cdot3^{26}}$。
 
-!!! example "112 Q6(a)（10%）：15 面旗排成信號，黑旗奇數、紅旗偶數"
-    黑用 $\sinh x$、紅用 $\cosh x$，另外兩色用 $e^x$：
+    答案卷可以寫：
 
-    $\sinh x\cosh x=\frac{(e^x-e^{-x})(e^x+e^{-x})}{4}=\frac{e^{2x}-e^{-2x}}{4}$，再乘 $e^{2x}$：$\frac{e^{4x}-1}{4}$
+    (a) The EGF is $\left(\frac{e^x+e^{-x}}2\right)^2e^x=\frac14\left(e^{3x}+2e^x+e^{-x}\right)$. The coefficient of $\frac{x^{26}}{26!}$ is $\frac14\left(3^{26}+2+1\right)$, so the probability is $\frac{3^{26}+3}{4\cdot3^{26}}$.
+
+    (b) The EGF is $\left(\frac{e^x-e^{-x}}2\right)^2\cdot\frac{e^x+e^{-x}}2=\frac18\left(e^{3x}-e^x-e^{-x}+e^{-3x}\right)$. The coefficient of $\frac{x^{26}}{26!}$ is $\frac18\left(3^{26}-1-1+3^{26}\right)=\frac{3^{26}-1}4$, so the probability is $\frac{3^{26}-1}{4\cdot3^{26}}$.
+
+    **驗算**　把長度改成 2：(a) 公式給 $\frac{9+2+1}{4}=3$，直接數是 00、11、22 ✓（0 和 2 都出現 0 次或 2 次）。(b) 公式給 $\frac{9-1-1+9}{8}=2$，直接數是 01、10 ✓。我也用程式把長度 1 到 12 的序列全部數過。
+
+<div id="ex-112-q6a"></div>
+
+!!! example "112 Q6(a)（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. A ship carries 60 flags, 15 each of the colors red, white, blue, and black. Fifteen of these flags are placed on a vertical pole in order to communicate a signal to other ships.
+
+    (a) [10%] How many of these signals use an odd number of black flags and an even number of red flags?
+
+    <div class="dim" markdown="1">
+
+    (b) [10%] How many of the signals have at least five white flags or no blue flags at all?
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　船上有 60 面旗：紅、白、藍、黑四色各 15 面。挑 15 面**由上到下掛在旗桿上**（placed on a vertical pole）當信號。同一色的旗子長得一樣，所以一個信號就是「由上到下的顏色順序」。
+
+    (a) 問：黑旗**奇數**面（odd）、紅旗**偶數**面（even，0 面也算）的信號有幾種，白和藍不限。淡色的 (b) 用排容，在 [2.3](#ex-112-q6b) 詳解。
+
+    **怎麼解**
+
+    1. 每色 15 面、總共只掛 15 面，不會不夠用 → 信號就是長度 15、4 種顏色的序列。有順序，用 EGF。
+    2. 黑用 $\sinh x$（奇數次）、紅用 $\cosh x$（偶數次）、白和藍各用 $e^x$。
+    3. 乘開取 $\frac{x^{15}}{15!}$ 的係數。
+
+    **詳解**　黑用 $\sinh x$、紅用 $\cosh x$，另外兩色用 $e^x$：
+
+    $\sinh x\cosh x=\frac{{(e^x-e^{-x})}{(e^x+e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}$，再乘 $e^{2x}$：$\frac{e^{4x}-1}{4}$
 
     $e^{4x}$ 貢獻 $\frac{4^n}{4}$；常數 $-\frac14$ 只影響 $n=0$。$n=15$：$\frac{4^{15}}{4}=$ **$4^{14}$**。
+
+    答案卷可以寫：Since there are 15 flags of each color, a signal is any sequence of 15 colors. Use exponential generating functions: black (odd) gives $\frac{e^x-e^{-x}}2$, red (even) gives $\frac{e^x+e^{-x}}2$, and white and blue give $e^x$ each. So the EGF is $\frac{e^x-e^{-x}}2\cdot\frac{e^x+e^{-x}}2\cdot e^{2x}=\frac{e^{4x}-1}4$. The coefficient of $\frac{x^{15}}{15!}$ is $\frac{4^{15}}4=4^{14}$.
+
+    **驗算**　把旗子數改成 2：公式給 $\frac{4^2}{4}=4$。直接數：黑旗要奇數面，只能 1 面；紅旗要偶數面，只能 0 面；另一面是白或藍。黑旗在上或在下 2 種，另一面 2 色，共 $2\times2=4$ ✓。答案 $4^{14}$ 剛好是全部 $4^{15}$ 個信號的四分之一。
 
 !!! trap "陷阱：OGF 還是 EGF？"
     問自己：「兩個答案只差在順序，算不算不同？」算不同就用 EGF（字串、信號、排列），不算就用 OGF（買東西、分配相同的球、整數解）。113 Q1（相同的球）用 OGF，114 Q8（字串）用 EGF。
@@ -2208,33 +2792,52 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
 #### 乘上 $x^k$：整個數列往後移 $k$ 格
 
-$x^k\cdot F(x)$ 的 $x^n$ 係數，就是 $F(x)$ 的 $x^{n-k}$ 係數（$n<k$ 時是 0）。例：$\frac{x^2}{(1-x)^5}$ 的 $x^7$ 係數 ＝ $\frac1{(1-x)^5}$ 的 $x^5$ 係數 ＝ $\binom{5+4}{4}=126$。
+$x^k\cdot F(x)$ 的 $x^n$ 係數，就是 $F(x)$ 的 $x^{n-k}$ 係數（$n\lt k$ 時是 0）。例：$\frac{x^2}{(1-x)^5}$ 的 $x^7$ 係數 ＝ $\frac1{(1-x)^5}$ 的 $x^5$ 係數 ＝ $\binom{5+4}{4}=126$。
 
 #### 部分分式：把分母拆開，每一項都變成等比級數
 
 **為什麼要拆**：$\frac1{1-ax}=1+ax+a^2x^2+\cdots$ 的 $x^n$ 係數就是 $a^n$。分母有兩個以上的因式時，先拆成 $\frac{A}{1-ax}+\frac{B}{1-bx}$，係數就是 $A\,a^n+B\,b^n$。
 
-**例：$\frac{1}{(1-2x)(1-3x)}$**
+**例：$\frac{1}{{(1-2x)}{(1-3x)}}$**
 
-1. **寫成兩項**：$\frac{1}{(1-2x)(1-3x)}=\frac{A}{1-2x}+\frac{B}{1-3x}$，兩邊乘分母：$1=A(1-3x)+B(1-2x)$。
+1. **寫成兩項**：$\frac{1}{{(1-2x)}{(1-3x)}}=\frac{A}{1-2x}+\frac{B}{1-3x}$，兩邊乘分母：${1=A{(1-3x)}+B{(1-2x)}}$。
 2. **代讓某一項消失的 $x$（蓋住法）**。上一步乘開分母之後，是對**所有** $x$ 都成立的等式，所以代哪個 $x$ 都可以，挑讓其中一項變成 0 的最省事：
     - $x=\frac12$（讓 $1-2x=0$）：$1=A\left(1-\frac32\right)$，$A=-2$。
     - $x=\frac13$（讓 $1-3x=0$）：$1=B\left(1-\frac23\right)$，$B=3$。
 3. **取係數（$3^{n+1}-2^{n+1}$）**：$-2\cdot2^n+3\cdot3^n$。
-4. **驗算**：直接乘開 $(1+2x+4x^2+\cdots)(1+3x+9x^2+\cdots)$，前三項是 1、5、19；公式給 $3-2=1$、$9-4=5$、$27-8=19$ ✓。
+4. **驗算**：直接乘開 ${(1+2x+4x^2+\cdots)}{(1+3x+9x^2+\cdots)}$，前三項是 1、5、19；公式給 $3-2=1$、$9-4=5$、$27-8=19$ ✓。
 
-**分母寫成 $(x-a)$ 的形式時**：先把 $-a$ 提出來，湊成 $\frac1{1-\text{某某}}$ 的樣子：
+**分母寫成 ${(x-a)}$ 的形式時**：先把 $-a$ 提出來，湊成 $\frac1{1-\text{某某}}$ 的樣子：
 
 $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cdot\frac1{1-\frac xa}\\&=-\frac1a\left(1+\frac xa+\frac{x^2}{a^2}+\cdots\right)\end{aligned}$$
 
 所以 $x^n$ 的係數是 $-\frac1{a^{n+1}}$。例：$\frac1{x-2}=-\frac12-\frac x4-\frac{x^2}8-\cdots$。
 
-**重根**：$\frac1{(1-ax)^2}$ 的 $x^n$ 係數是 $(n+1)a^n$；一般 $\frac1{(1-ax)^k}$ 是 $\binom{n+k-1}{k-1}a^n$（星星與隔板再乘 $a^n$，推導見 [3.1 的必背展開](#u3-1)）。例：$\frac1{(1-2x)^2}=1+4x+12x^2+32x^3+\cdots$。
+**重根**：$\frac1{(1-ax)^2}$ 的 $x^n$ 係數是 ${(n+1)}a^n$；一般 $\frac1{(1-ax)^k}$ 是 $\binom{n+k-1}{k-1}a^n$（星星與隔板再乘 $a^n$，推導見 [3.1 的必背展開](#u3-1)）。例：$\frac1{(1-2x)^2}=1+4x+12x^2+32x^3+\cdots$。
 
-**分子的次方 ≥ 分母**：先做多項式除法，把多項式的部分分出來（它只影響前幾項）。如果分子只是 $x^m$，用平移更快：例如 $\frac{x^2}{(1-x)(1-2x)}$，先算 $\frac1{(1-x)(1-2x)}$ 的係數 $2^{n+1}-1$，再往後移 2 格，$x^n$ 的係數是 $2^{n-1}-1$（$n\ge2$；$n<2$ 時是 0）。
+**分子的次方 ≥ 分母**：先做多項式除法，把多項式的部分分出來（它只影響前幾項）。如果分子只是 $x^m$，用平移更快：例如 $\frac{x^2}{{(1-x)}{(1-2x)}}$，先算 $\frac1{{(1-x)}{(1-2x)}}$ 的係數 $2^{n+1}-1$，再往後移 2 格，$x^n$ 的係數是 $2^{n-1}-1$（$n\ge2$；$n\lt 2$ 時是 0）。
 
-!!! example "107 Q1（20%）：$x^7$ 的係數。(a) $\frac{x^2-3x}{(1-x)^5}+3x^7+5$ (b) $\frac{-2}{(x-1)(x-2)}$"
-    **(a)（−501）**：拆成三部分，各自取 $x^7$ 的係數。
+<div id="ex-107-q1"></div>
+
+!!! example "107 Q1（20%）"
+    <div class="en-q" markdown="1">
+
+    1\. Find the coefficient of $x^7$ in each of the following formulas.
+
+    (a) [10%] $({(x^2-3x)}/{(1-x)^5})+3x^7+5$.
+
+    (b) [10%] $-2/({(x-1)}{(x-2)})$.
+
+    </div>
+
+    **這題在問什麼**　把每個式子展開成 $x$ 的冪級數 $c_0+c_1x+c_2x^2+\cdots$，求 $x^7$ 那一項的係數 $c_7$，答案是一個數。(a) 是 $\frac{x^2-3x}{(1-x)^5}$ 再加上 $3x^7+5$；(b) 是 $\frac{-2}{{(x-1)}{(x-2)}}$。
+
+    **怎麼解**
+
+    1. (a) 拆成三部分：$\frac{x^2}{(1-x)^5}$、$\frac{-3x}{(1-x)^5}$、$3x^7+5$。分子的 $x^2$、$x$ 用平移；$\frac1{(1-x)^5}$ 的 $x^m$ 係數是 $\binom{m+4}{4}$。
+    2. (b) 部分分式拆成兩項，每一項換成等比級數，再代 $n=7$。
+
+    **詳解**　**(a)（−501）**：拆成三部分，各自取 $x^7$ 的係數。
 
     - **$\frac{x^2}{(1-x)^5}$（126）**：往後移 2 格 → $\frac1{(1-x)^5}$ 的 $x^5$ 係數 $\binom{9}{4}=126$。
     - **$\frac{-3x}{(1-x)^5}$（−630）**：往後移 1 格 → $-3\times\binom{10}{4}=-3\times210=-630$。
@@ -2244,29 +2847,87 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
 
     **(b)（$-\frac{255}{128}$）**：
 
-    1. **部分分式**：$\frac{-2}{(x-1)(x-2)}=\frac{A}{x-1}+\frac{B}{x-2}$，$-2=A(x-2)+B(x-1)$。代 $x=1$：$A=2$；代 $x=2$：$B=-2$。
+    1. **部分分式**：$\frac{-2}{{(x-1)}{(x-2)}}=\frac{A}{x-1}+\frac{B}{x-2}$，${-2=A{(x-2)}+B{(x-1)}}$。代 $x=1$：$A=2$；代 $x=2$：$B=-2$。
     2. **換成等比級數**：$\frac1{x-1}$ 的 $x^n$ 係數是 $-1$；$\frac1{x-2}$ 的是 $-\frac1{2^{n+1}}$。
-    3. **係數**：$2\cdot(-1)-2\cdot\left(-\frac1{2^{n+1}}\right)=-2+\frac1{2^n}$。
-    4. **$n=7$**：$-2+\frac1{128}=$ **$-\frac{255}{128}$**。驗算 $n=0$：原式在 $x=0$ 是 $\frac{-2}{(-1)(-2)}=-1$，公式給 $-2+1=-1$ ✓。
+    3. **係數**：$2\cdot{(-1)}-2\cdot\left(-\frac1{2^{n+1}}\right)=-2+\frac1{2^n}$。
+    4. **$n=7$**：$-2+\frac1{128}=$ **$-\frac{255}{128}$**。
 
-!!! example "103 Q5（12%）：$x^n$ 的係數。(a) $(2+3x)^{1000}$ (b) $(x^7+x^8+x^9+\cdots)^9$ (c) $\frac{4}{x^2-8x+15}$"
-    **(a)（二項式定理）**：$(2+3x)^{1000}=\sum_k\binom{1000}{k}2^{1000-k}(3x)^k$，所以 $x^n$ 的係數是 $\binom{1000}{n}2^{1000-n}3^n$（$0\le n\le1000$，其他是 0）。
+    答案卷可以寫：
 
-    **(b)（平移）**：每個因子先提出 $x^7$：$x^7+x^8+\cdots=x^7(1+x+x^2+\cdots)=\frac{x^7}{1-x}$，九個相乘得 $(x^7+x^8+\cdots)^9=x^{63}\cdot\frac{1}{(1-x)^9}$。所以 $x^n$ 的係數是 $\frac1{(1-x)^9}$ 的 $x^{n-63}$ 係數 $=\binom{(n-63)+8}{8}=\binom{n-55}{8}$（$n\ge63$；$n<63$ 時是 0）。白話：9 個變數各至少 7，總和 $n$ 的整數解數。
+    (a) Since $\frac1{(1-x)^5}=\sum_{m\ge0}\binom{m+4}{4}x^m$, the coefficient of $x^7$ in $\frac{x^2}{(1-x)^5}$ is $\binom94=126$, and in $\frac{-3x}{(1-x)^5}$ it is $-3\binom{10}4=-630$. The term $3x^7+5$ contributes 3. Hence the coefficient is $126-630+3=-501$.
+
+    (b) By partial fractions, $\frac{-2}{{(x-1)}{(x-2)}}=\frac2{x-1}-\frac2{x-2}=-\frac2{1-x}+\frac1{1-x/2}$. So the coefficient of $x^n$ is $-2+\frac1{2^n}$, and for $n=7$ it is $-2+\frac1{128}=-\frac{255}{128}$.
+
+    **驗算**　(b) 看 $n=0$：原式在 $x=0$ 是 $\frac{-2}{{(-1)}{(-2)}}=-1$，公式給 $-2+1=-1$ ✓。我也用程式把兩個式子都展開到 $x^7$，係數分別是 −501 和 $-\frac{255}{128}$ ✓。
+
+<div id="ex-103-q5"></div>
+
+!!! example "103 Q5（12%）"
+    <div class="en-q" markdown="1">
+
+    5\. [12%] Find the coefficient of $x^n$ in each of the following formulas:
+
+    (a) [2%] ${(2+3x)^{1000}}$;
+
+    (b) [4%] $(x^7+x^8+x^9+\ldots)^9$;
+
+    (c) [6%] $\dfrac{4}{x^2-8x+15}$.
+
+    </div>
+
+    **這題在問什麼**　三個式子各求 $x^n$ 的係數，答案是 $n$ 的公式。
+
+    - (a) 是 1000 次的多項式，$n\gt1000$ 時係數是 0。
+    - (b) 每個因子都是從 $x^7$ 開始的無窮級數，九個相乘。
+    - (c) 是分式，要先展開成冪級數。配分 6%，三題裡最重。
+
+    **怎麼解**
+
+    1. (a) 二項式定理。
+    2. (b) 每個因子提出 $x^7$，變成 $x^{63}\cdot\frac1{(1-x)^9}$，再用平移。
+    3. (c) 分母分解成 ${(x-3)}{(x-5)}$，部分分式，每一項換成等比級數。
+
+    **詳解**　**(a)（二項式定理）**：${(2+3x)^{1000}}=\sum_k\binom{1000}{k}2^{1000-k}(3x)^k$，所以 $x^n$ 的係數是 $\binom{1000}{n}2^{1000-n}3^n$（$0\le n\le1000$，其他是 0）。
+
+    **(b)（平移）**：每個因子先提出 $x^7$：$x^7+x^8+\cdots=x^7{(1+x+x^2+\cdots)}=\frac{x^7}{1-x}$，九個相乘得 ${(x^7+x^8+\cdots)^9}=x^{63}\cdot\frac{1}{(1-x)^9}$。所以 $x^n$ 的係數是 $\frac1{(1-x)^9}$ 的 $x^{n-63}$ 係數 $=\binom{{(n-63)}+8}{8}=\binom{n-55}{8}$（$n\ge63$；$n\lt 63$ 時是 0）。白話：9 個變數各至少 7，總和 $n$ 的整數解數。
 
     **(c)（部分分式）**：
 
-    1. **分解分母**：$x^2-8x+15=(x-3)(x-5)$。
-    2. **拆開**：$\frac{4}{(x-3)(x-5)}=\frac{A}{x-3}+\frac{B}{x-5}$，代 $x=3$：$4=A(-2)$，$A=-2$；代 $x=5$：$4=B(2)$，$B=2$。
+    1. **分解分母**：${x^2-8x+15={(x-3)}{(x-5)}}$。
+    2. **拆開**：$\frac{4}{{(x-3)}{(x-5)}}=\frac{A}{x-3}+\frac{B}{x-5}$，代 $x=3$：$4=A{(-2)}$，$A=-2$；代 $x=5$：$4=B(2)$，$B=2$。
     3. **換成等比級數**：$\frac1{x-a}$ 的 $x^n$ 係數是 $-\frac1{a^{n+1}}$。
     4. **答案**：$-2\cdot\left(-\frac1{3^{n+1}}\right)+2\cdot\left(-\frac1{5^{n+1}}\right)=\frac{2}{3^{n+1}}-\frac{2}{5^{n+1}}$。
 
-    驗算 $n=0$：原式在 $x=0$ 是 $\frac4{15}$，公式給 $\frac23-\frac25=\frac4{15}$ ✓。我也用程式把三題都展開到 $x^{11}$ 比對過。
+    答案卷可以寫：
+
+    (a) By the binomial theorem, ${(2+3x)^{1000}}=\sum_{k=0}^{1000}\binom{1000}{k}2^{1000-k}3^kx^k$, so the coefficient of $x^n$ is $\binom{1000}{n}2^{1000-n}3^n$ for $0\le n\le1000$, and 0 for $n\gt1000$.
+
+    (b) ${(x^7+x^8+\cdots)^9}=\left(\frac{x^7}{1-x}\right)^9=\frac{x^{63}}{(1-x)^9}$ and $\frac1{(1-x)^9}=\sum_{m\ge0}\binom{m+8}{8}x^m$. So the coefficient of $x^n$ is $\binom{n-55}{8}$ for $n\ge63$, and 0 for $n\lt63$.
+
+    (c) Since ${x^2-8x+15={(x-3)}{(x-5)}}$, partial fractions give $\frac{4}{x^2-8x+15}=\frac{-2}{x-3}+\frac{2}{x-5}=\frac{2/3}{1-x/3}-\frac{2/5}{1-x/5}$. So the coefficient of $x^n$ is $\frac{2}{3^{n+1}}-\frac{2}{5^{n+1}}$.
+
+    **驗算**　(c) 看 $n=0$：原式在 $x=0$ 是 $\frac4{15}$，公式給 $\frac23-\frac25=\frac4{15}$ ✓。(b) 看 $n=63$：九個因子都只能挑 $x^7$，1 種，公式給 $\binom88=1$ ✓；$n=64$：九個因子挑一個用 $x^8$，9 種，公式給 $\binom98=9$ ✓。我也用程式展開比對過：(a)、(c) 比到 $x^{11}$，(b) 比到 $x^{80}$。
 
 #### 用生成函數解遞迴
 
-!!! example "113 Q10（10%）：用生成函數解 $a_{n+2}-8a_{n+1}+15a_n=0$，$a_0=1$、$a_1=6$"
-    設 $A(x)=\sum_{n\ge0}a_nx^n=a_0+a_1x+a_2x^2+\cdots$。
+<div id="ex-113-q10"></div>
+
+!!! example "113 Q10（10%）"
+    <div class="en-q" markdown="1">
+
+    10\. [10%] Solve the recurrence relation, $a_{n+2}-8a_{n+1}+15a_n=0$, $n\ge0$, $a_0=1$, $a_1=6$ by the method of generating functions.
+
+    </div>
+
+    **這題在問什麼**　解遞迴關係，也就是求出 $a_n$ 的一般式（用 $n$ 表示）。遞迴式對所有 $n\ge0$ 成立，初始值 $a_0=1$、$a_1=6$。重點是最後一句 **by the method of generating functions**：指定用生成函數解。只用特徵方程式寫出答案，過程不符合題目要求，可能會被扣分。
+
+    **怎麼解**
+
+    1. 設 $A(x)=\sum_{n\ge0}a_nx^n$。
+    2. 遞迴式每一條乘 $x^{n+2}$、對 $n\ge0$ 加總，三個和都換成 $A(x)$。
+    3. 解出 $A(x)$，分母分解後部分分式，讀出 $a_n$。
+
+    **詳解**　設 $A(x)=\sum_{n\ge0}a_nx^n=a_0+a_1x+a_2x^2+\cdots$。
 
     **1. 每一條式子乘 $x^{n+2}$，再全部加起來**（$n=0,1,2,\dots$）。乘 $x^{n+2}$ 是為了讓 $a_{n+2}$ 配上 $x^{n+2}$：下標跟次方一樣，加起來才會是 $A$ 的一部分。
     $$\begin{aligned}&\sum_{n\ge0}a_{n+2}x^{n+2}-8\sum_{n\ge0}a_{n+1}x^{n+2}\\&\quad+15\sum_{n\ge0}a_nx^{n+2}=0\end{aligned}$$
@@ -2274,19 +2935,23 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     **2. 三個和都換成 $A$**：
 
     - $\sum a_{n+2}x^{n+2}=a_2x^2+a_3x^3+\cdots=A-a_0-a_1x$（$A$ 少了前兩項）
-    - $\sum a_{n+1}x^{n+2}=x\,(a_1x+a_2x^2+\cdots)=x\,(A-a_0)$（$A$ 少了第一項，再乘 $x$）
-    - $\sum a_nx^{n+2}=x^2(a_0+a_1x+\cdots)=x^2A$
+    - $\sum a_{n+1}x^{n+2}=x\,(a_1x+a_2x^2+\cdots)=x\,{(A-a_0)}$（$A$ 少了第一項，再乘 $x$）
+    - $\sum a_nx^{n+2}=x^2{(a_0+a_1x+\cdots)}=x^2A$
 
     **3. 代入 $a_0=1$、$a_1=6$，把有 $A$ 的項集中**：
     $$\begin{aligned}&(A-1-6x)-8x(A-1)\\&\quad+15x^2A=0\end{aligned}$$
     $$\begin{aligned}A(1-8x+15x^2)&=1+6x-8x\\&=1-2x\end{aligned}$$
 
-    **4. 分母分解、部分分式**（$1-8x+15x^2=(1-3x)(1-5x)$，對應特徵根 3 和 5）：
+    **4. 分母分解、部分分式**（${1-8x+15x^2={(1-3x)}{(1-5x)}}$，對應特徵根 3 和 5）：
     $$\begin{aligned}A&=\frac{1-2x}{(1-3x)(1-5x)}\\&=\frac{-1/2}{1-3x}+\frac{3/2}{1-5x}\end{aligned}$$
 
-    部分分式的係數：令 $1-2x=\alpha(1-5x)+\beta(1-3x)$，$x=\frac13$ 得 $\alpha=-\frac12$，$x=\frac15$ 得 $\beta=\frac32$。
+    部分分式的係數：令 $1-2x=\alpha{(1-5x)}+\beta{(1-3x)}$，$x=\frac13$ 得 $\alpha=-\frac12$，$x=\frac15$ 得 $\beta=\frac32$。
 
-    **答案**：$a_n=\frac{3\cdot5^n-3^n}{2}$。驗算 $a_1=\frac{15-3}2=6$ ✓。
+    **答案**：$a_n=\frac{3\cdot5^n-3^n}{2}$。
+
+    答案卷可以寫：Let $A(x)=\sum_{n\ge0}a_nx^n$. Multiplying the recurrence by $x^{n+2}$ and summing over $n\ge0$ gives $(A(x)-1-6x)-8x\,(A(x)-1)+15x^2A(x)=0$. So ${A(x){(1-8x+15x^2)}=1-2x}$, and $A(x)=\frac{1-2x}{{(1-3x)}{(1-5x)}}=\frac{-1/2}{1-3x}+\frac{3/2}{1-5x}$. Therefore $a_n=\frac32\cdot5^n-\frac12\cdot3^n$ for $n\ge0$.
+
+    **驗算**　$a_0=\frac{3-1}{2}=1$ ✓、$a_1=\frac{15-3}{2}=6$ ✓。再用遞迴算 ${a_2=8a_1-15a_0=48-15=33}$，公式給 $\frac{3\cdot25-9}{2}=33$ ✓。也可以用特徵方程式對答案：$r^2-8r+15=0$ 的根是 3 和 5，跟分母 ${(1-3x)}{(1-5x)}$ 對得上。
 
 ### 3.4 整數分割的生成函數 {#u3-part}
 
@@ -2319,16 +2984,16 @@ $$P(x)=\prod_{k=1}^{\infty}\frac{1}{1-x^k}$$
 | $x^1\cdot1\cdot x^3\cdot1$ | 3＋1 |
 | $1\cdot1\cdot1\cdot x^4$ | 4 |
 
-共 5 種 ✓。算 $x^n$ 的係數時，只有 $k\le n$ 的因子有用（$k>n$ 的因子只能挑 1）。
+共 5 種 ✓。算 $x^n$ 的係數時，只有 $k\le n$ 的因子有用（$k\gt n$ 的因子只能挑 1）。
 
 #### 各種限制怎麼改因子
 
 | 限制 | 每個因子 | 生成函數 |
 |---|---|---|
 | 不限 | $1+x^k+x^{2k}+\cdots$ | $\prod\dfrac1{1-x^k}$ |
-| 加數都不一樣（distinct） | $1+x^k$（k 最多用一次） | $\prod(1+x^k)$ |
+| 加數都不一樣（distinct） | $1+x^k$（k 最多用一次） | $\prod{(1+x^k)}$ |
 | 加數都是奇數 | 只留 k 是奇數的因子 | $\prod\dfrac1{1-x^{2k-1}}$ |
-| 每個加數最多用兩次 | $1+x^k+x^{2k}$ | $\prod(1+x^k+x^{2k})$ |
+| 每個加數最多用兩次 | $1+x^k+x^{2k}$ | $\prod{(1+x^k+x^{2k})}$ |
 | 加數最大是 m | 只乘到 $k=m$ | $\prod_{k=1}^{m}\dfrac1{1-x^k}$ |
 
 **有用的化簡**：$1+x^k+x^{2k}=\dfrac{1-x^{3k}}{1-x^k}$（有限等比級數），$1+x^k=\dfrac{1-x^{2k}}{1-x^k}$。
@@ -2339,8 +3004,29 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
 
 分子的偶數次方跟分母的偶數次方全部消掉，只剩分母的奇數次方，正好是「加數都是奇數」的生成函數。例：6 的分割，加數都不一樣的有 6、5＋1、4＋2、3＋2＋1，加數都是奇數的有 5＋1、3＋3、3＋1＋1＋1、1＋1＋1＋1＋1＋1，各 4 種 ✓。
 
-!!! example "103 Q6（8%）：整數分割，每個加數在一種分割裡最多出現兩次。寫出生成函數的封閉形式，並說明怎麼從它得到 n 的分割數"
-    **生成函數**：每個加數 k 可以用 0、1、2 次，因子是 $1+x^k+x^{2k}$：
+<div id="ex-103-q6"></div>
+
+!!! example "103 Q6（8%）"
+    <div class="en-q" markdown="1">
+
+    6\. [8%] Consider the number of the partitions of a positive integer into positive summands without regard to order. For example, 4 = 1+1+1+1 = 1+1+2 = 2+2 = 1+3, so the integer 4 has five partitions. Find the generating function for the number of the partitions of a positive integer $n$ into positive summands where each summand appears at most twice in each of the partitions. Please express your generating function in a closed form and indicate how to find the number of the partitions of $n$ from your generating function.
+
+    </div>
+
+    **這題在問什麼**　前兩句先定義整數分割（partition）：把正整數寫成正整數的和（positive summands），不計順序（without regard to order）。例子說 4 有五種分割：4 本身，以及 1＋1＋1＋1、1＋1＋2、2＋2、1＋3。
+
+    題目要的是「**每個加數在一種分割裡最多出現兩次**」（each summand appears at most twice）的分割數的生成函數，並交代兩件事：
+
+    - **closed form**：寫成乘積或分式的封閉形式，不能只寫展開後的級數。
+    - **indicate how to find the number**：說明怎麼從生成函數讀出 $n$ 的分割數。
+
+    **怎麼解**
+
+    1. 每種大小的加數 $k$ 寫一個因子：$k$ 用 0、1、2 次 → $1+x^k+x^{2k}$。
+    2. 所有 $k$ 乘起來，用有限等比級數寫成 $\frac{1-x^{3k}}{1-x^k}$。
+    3. 說明：$n$ 的分割數是 $x^n$ 的係數，只需要乘 $k=1$ 到 $n$ 的因子。
+
+    **詳解**　**生成函數**：每個加數 k 可以用 0、1、2 次，因子是 $1+x^k+x^{2k}$：
 
     $$\begin{aligned}G(x)&=\prod_{k=1}^{\infty}(1+x^k+x^{2k})\\&=\prod_{k=1}^{\infty}\frac{1-x^{3k}}{1-x^k}\end{aligned}$$
 
@@ -2354,7 +3040,9 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
 
     **怎麼得到 n 的分割數**：n 的分割數就是 $G(x)$ 展開後 $x^n$ 的係數；只需要乘 $k=1$ 到 $n$ 的因子。
 
-    **小例子驗算**：$n=4$ 有 4 種：4、3＋1、2＋2、2＋1＋1（1＋1＋1＋1 用了四個 1，不算）。$n=6$ 有 7 種。我用程式把 $n\le30$ 的分割全部列出來，三種算法（直接數、乘 $1+x^k+x^{2k}$、只用非 3 的倍數）都一樣，前幾項是 1, 1, 2, 2, 4, 5, 7, 9, 13。
+    答案卷可以寫：For each positive integer $k$, the summand $k$ can appear 0, 1 or 2 times, which gives the factor $1+x^k+x^{2k}=\frac{1-x^{3k}}{1-x^k}$. Hence the generating function is $G(x)=\prod_{k=1}^{\infty}{(1+x^k+x^{2k})}=\prod_{k=1}^{\infty}\frac{1-x^{3k}}{1-x^k}$. The number of such partitions of $n$ is the coefficient of $x^n$ in $G(x)$, and only the factors with $k\le n$ are needed to compute it.
+
+    **驗算**　$n=4$ 有 4 種：4、3＋1、2＋2、2＋1＋1（1＋1＋1＋1 用了四個 1，不算）。$n=6$ 有 7 種。我用程式把 $n\le30$ 的分割全部列出來，三種算法（直接數、乘 $1+x^k+x^{2k}$、只用非 3 的倍數）都一樣，前幾項是 1, 1, 2, 2, 4, 5, 7, 9, 13。
 
 #### 觀念小考
 
@@ -2379,8 +3067,8 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
 **C-2.** 「加數最大是 3」的整數分割，生成函數是？
 
 1. $\dfrac{1}{(1-x)^3}$
-2. $(1+x)(1+x^2)(1+x^3)$
-3. $\dfrac{1}{(1-x)(1-x^2)(1-x^3)}$
+2. ${(1+x)}{(1+x^2)}{(1+x^3)}$
+3. $\dfrac{1}{{(1-x)}{(1-x^2)}{(1-x^3)}}$
 4. $\dfrac{1}{1-x^3}$
 
 ??? quiz "看解析"
@@ -2450,7 +3138,7 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
 
 <div class="mcq" data-ans="1" markdown="1">
 
-**C-3.** $\frac{1}{(1-x)(1-2x)}$ 的 $x^5$ 係數是多少？
+**C-3.** $\frac{1}{{(1-x)}{(1-2x)}}$ 的 $x^5$ 係數是多少？
 
 1. 63
 2. 31
@@ -2467,7 +3155,7 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
 
 <div class="mcq" data-ans="2" markdown="1">
 
-**C-4.** $\frac{1}{(1-2x)(1-3x)}=\frac{A}{1-2x}+\frac{B}{1-3x}$，$A$ 是多少？
+**C-4.** $\frac{1}{{(1-2x)}{(1-3x)}}=\frac{A}{1-2x}+\frac{B}{1-3x}$，$A$ 是多少？
 
 1. 2
 2. −2
@@ -2475,7 +3163,7 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
 4. −3
 
 ??? quiz "看解析"
-    **B. −2**。$1=A(1-3x)+B(1-2x)$，代 $x=\frac12$ 讓 B 那項消失：$1=A\cdot(-\frac12)$，$A=-2$。（B ＝ 3，係數 $3^{n+1}-2^{n+1}$。）
+    **B. −2**。${1=A{(1-3x)}+B{(1-2x)}}$，代 $x=\frac12$ 讓 B 那項消失：$1=A\cdot{(-\frac12)}$，$A=-2$。（B ＝ 3，係數 $3^{n+1}-2^{n+1}$。）
 
 </div>
 
@@ -2504,39 +3192,39 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
 **W-2.** 用生成函數解 $a_n=5a_{n-1}-6a_{n-2}$（$n\ge2$），$a_0=1$、$a_1=4$。
 
 ??? quiz "看參考答案"
-    1. **列方程式**：$A(x)=\sum a_nx^n$。$A-a_0-a_1x=5x(A-a_0)-6x^2A$，代入初始值：$A(1-5x+6x^2)=1+4x-5x=1-x$。
-    2. **分母分解**：$1-5x+6x^2=(1-2x)(1-3x)$，所以 $A=\frac{1-x}{(1-2x)(1-3x)}$。
-    3. **部分分式**：$1-x=\alpha(1-3x)+\beta(1-2x)$。$x=\frac12$：$\frac12=-\frac12\alpha$，$\alpha=-1$；$x=\frac13$：$\frac23=\frac13\beta$，$\beta=2$。
+    1. **列方程式**：$A(x)=\sum a_nx^n$。$A-a_0-a_1x=5x{(A-a_0)}-6x^2A$，代入初始值：$A{(1-5x+6x^2)}=1+4x-5x=1-x$。
+    2. **分母分解**：${1-5x+6x^2={(1-2x)}{(1-3x)}}$，所以 $A=\frac{1-x}{{(1-2x)}{(1-3x)}}$。
+    3. **部分分式**：$1-x=\alpha{(1-3x)}+\beta{(1-2x)}$。$x=\frac12$：$\frac12=-\frac12\alpha$，$\alpha=-1$；$x=\frac13$：$\frac23=\frac13\beta$，$\beta=2$。
     4. **答案**：$a_n=2\cdot3^n-2^n$。驗算 $a_0=1$、$a_1=6-2=4$ ✓、$a_2=18-4=14=5\times4-6\times1$ ✓。
 
 ### 3.6 考古題變化題 {#u3-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 114 Q7・改條件）買 $n$ 盒肉（豬、雞、牛），牛肉必須是偶數盒、雞肉最多 2 盒。(a) 寫出生成函數 (b) $n=10$ 時有幾種買法？
+**考古變化 1.**（改自 [114 Q7](#ex-114-q7)・改條件）買 $n$ 盒肉（豬、雞、牛），牛肉必須是偶數盒、雞肉最多 2 盒。(a) 寫出生成函數 (b) $n=10$ 時有幾種買法？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：多了「雞肉最多 2 盒」，雞肉的因子從 $\frac{1}{1-x}$ 變成只有三項的 $1+x+x^2$。
-    - **(a)**：$A(x)=\frac{1}{1-x}\cdot(1+x+x^2)\cdot\frac{1}{1-x^2}$（依序是豬、雞、牛）。
+    - **(a)**：$A(x)=\frac{1}{1-x}\cdot{(1+x+x^2)}\cdot\frac{1}{1-x^2}$（依序是豬、雞、牛）。
     - **(b) 直接數**：雞肉 $c=0,1,2$ 盒時，剩 $10-c$ 盒給豬和牛；牛是偶數 $2k\le10-c$，有 $\lfloor\frac{10-c}{2}\rfloor+1$ 種（豬就是剩下的）：$6+5+5=16$。
     - **答案**：(b) **16**。
 
     我用程式把所有買法列出來數過，也把生成函數展開到 $x^{12}$ 比對過，都一樣。
 
 
-**考古變化 2.**（改自 112 Q5・換數列）$a_n=2^n$、$b_n=(-1)^n$，求卷積 $c_n=\sum_{k=0}^{n}a_kb_{n-k}$ 的一般式。
+**考古變化 2.**（改自 [112 Q5](#ex-112-q5)・換數列）$a_n=2^n$、$b_n={(-1)^n}$，求卷積 $c_n=\sum_{k=0}^{n}a_kb_{n-k}$ 的一般式。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題三個數列相乘後化成前綴和；這題是兩個等比數列，用部分分式拆開最快。
     - **生成函數相乘**：$C(x)=\frac{1}{1-2x}\cdot\frac{1}{1+x}$。
-    - **部分分式**：$\frac{1}{(1-2x)(1+x)}=\frac{\alpha}{1-2x}+\frac{\beta}{1+x}$，$1=\alpha(1+x)+\beta(1-2x)$。代 $x=-1$：$1=3\beta$，$\beta=\frac13$；代 $x=\frac12$：$1=\frac32\alpha$，$\alpha=\frac23$。
-    - **答案**：$c_n=\frac23\cdot2^n+\frac13(-1)^n=\frac{2^{n+1}+(-1)^n}{3}$。
-    - **驗算**：$c_0=a_0b_0=1$，公式 $\frac{2+1}{3}=1$ ✓；$c_1=a_0b_1+a_1b_0=-1+2=1$，公式 $\frac{4-1}{3}=1$ ✓。
+    - **部分分式**：$\frac{1}{{(1-2x)}{(1+x)}}=\frac{\alpha}{1-2x}+\frac{\beta}{1+x}$，$1=\alpha{(1+x)}+\beta{(1-2x)}$。代 $x=-1$：$1=3\beta$，$\beta=\frac13$；代 $x=\frac12$：$1=\frac32\alpha$，$\alpha=\frac23$。
+    - **答案**：$c_n=\frac23\cdot2^n+\frac13{(-1)^n}=\frac{2^{n+1}+{(-1)^n}}{3}$。
+    - **驗算**：$c_0=a_0b_0=1$，公式 $\frac{2+1}{3}=1$ ✓；${c_1=a_0b_1+a_1b_0=-1+2=1}$，公式 $\frac{4-1}{3}=1$ ✓。
 
     我用程式直接算了 $n\le20$ 的卷積，跟公式一樣。
 
 
-**考古變化 3.**（改自 114 Q8・改條件）隨機的 20 位十進位數字串（每位 0–9，可以有前導 0），0 和 1 都出現**奇數**次的機率是多少？
+**考古變化 3.**（改自 [114 Q8](#ex-114-q8)・改條件）隨機的 20 位十進位數字串（每位 0–9，可以有前導 0），0 和 1 都出現**奇數**次的機率是多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要「偶數次」用 $\cosh x$；這題要「奇數次」，換成 $\sinh x=\frac{e^x-e^{-x}}{2}$。
@@ -2549,20 +3237,20 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
     我用程式把 $n\le5$ 的字串全部列出來數過，也用動態規劃算了 $n=20$，都跟公式一樣。
 
 
-**考古變化 4.**（改自 111 Q5・改條件）長度 $n$ 的三進位序列（由 0、1、2 組成）中，0 出現偶數次、1 出現奇數次（2 不限）的有幾個？寫出一般式，並求 $n=26$ 時的機率。
+**考古變化 4.**（改自 [111 Q5](#ex-111-q5)・改條件）長度 $n$ 的三進位序列（由 0、1、2 組成）中，0 出現偶數次、1 出現奇數次（2 不限）的有幾個？寫出一般式，並求 $n=26$ 時的機率。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題 (b) 三個數字都有限制；這題只限制兩個，沒有限制的 2 用 $e^x$。
     - **指數生成函數**：$\cosh x\cdot\sinh x\cdot e^x=\frac{e^{2x}-e^{-2x}}{4}\cdot e^x=\frac{e^{3x}-e^{-x}}{4}$。
-      （$\cosh x\sinh x=\frac{(e^x+e^{-x})(e^x-e^{-x})}{4}=\frac{e^{2x}-e^{-2x}}{4}$。）
-    - **一般式**：$\frac{3^n-(-1)^n}{4}$。
-    - **$n=26$**：$(-1)^{26}=1$，個數 $\frac{3^{26}-1}{4}$，機率 $\frac{3^{26}-1}{4\cdot3^{26}}$（差一點點就是 $\frac14$）。
+      （$\cosh x\sinh x=\frac{{(e^x+e^{-x})}{(e^x-e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}$。）
+    - **一般式**：$\frac{3^n-{(-1)^n}}{4}$。
+    - **$n=26$**：${(-1)^{26}}=1$，個數 $\frac{3^{26}-1}{4}$，機率 $\frac{3^{26}-1}{4\cdot3^{26}}$（差一點點就是 $\frac14$）。
     - **小例子**：$n=1$：只有「1」，公式 $\frac{3+1}{4}=1$ ✓。
 
     我用程式把 $n\le10$ 的序列全部列出來數過，跟公式一樣。
 
 
-**考古變化 5.**（改自 112 Q6(a)・改條件）白、紅、黑、綠旗各有很多面，選 15 面排成一列當信號，黑旗和紅旗都要是偶數面（0 也算偶數），有幾種信號？
+**考古變化 5.**（改自 [112 Q6(a)](#ex-112-q6a)・改條件）紅、白、藍、黑旗各有很多面，選 15 面排成一列當信號，黑旗和紅旗都要是偶數面（0 也算偶數），有幾種信號？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題黑旗奇數、紅旗偶數，$\sinh x\cosh x$ 剛好消成很簡單的式子；這題兩個都是偶數，用 $\cosh^2x$，會多一項。
@@ -2573,52 +3261,52 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
     我用程式（記錄黑旗、紅旗奇偶的動態規劃）算過 $n=15$，答案一樣。
 
 
-**考古變化 6.**（改自 107 Q1・換數字）求 $x^6$ 的係數：(a) $\frac{x^3-2x}{(1-x)^4}+2x^6-1$ (b) $\frac{3}{(x-1)(x-4)}$
+**考古變化 6.**（改自 [107 Q1](#ex-107-q1)・換數字）求 $x^6$ 的係數：(a) $\frac{x^3-2x}{(1-x)^4}+2x^6-1$ (b) $\frac{3}{{(x-1)}{(x-4)}}$
 
 ??? quiz "看完整解答"
-    - **跟原題差在哪**：一樣是「平移」和「部分分式」兩個技巧，數字換了；(b) 的分母換成 $(x-1)(x-4)$。
+    - **跟原題差在哪**：一樣是「平移」和「部分分式」兩個技巧，數字換了；(b) 的分母換成 ${(x-1)}{(x-4)}$。
     - **(a) 拆成三部分**（$\frac{1}{(1-x)^4}$ 的 $x^m$ 係數是 $\binom{m+3}{3}$）：
         - $\frac{x^3}{(1-x)^4}$：往後移 3 格 → 取 $x^3$ 的係數 $\binom63=20$。
         - $\frac{-2x}{(1-x)^4}$：往後移 1 格 → $-2\times\binom83=-2\times56=-112$。
         - $2x^6-1$：$x^6$ 的係數是 2，常數 −1 不影響。
         - 合起來 $20-112+2=$ **−90**。
-    - **(b) 部分分式**：$\frac{3}{(x-1)(x-4)}=\frac{A}{x-1}+\frac{B}{x-4}$，$3=A(x-4)+B(x-1)$。代 $x=1$：$A=-1$；代 $x=4$：$B=1$。
-        - $\frac{1}{x-a}$ 的 $x^n$ 係數是 $-\frac{1}{a^{n+1}}$，所以係數是 $(-1)\cdot(-1)+1\cdot\left(-\frac{1}{4^{n+1}}\right)=1-\frac{1}{4^{n+1}}$。
+    - **(b) 部分分式**：$\frac{3}{{(x-1)}{(x-4)}}=\frac{A}{x-1}+\frac{B}{x-4}$，$3=A{(x-4)}+B{(x-1)}$。代 $x=1$：$A=-1$；代 $x=4$：$B=1$。
+        - $\frac{1}{x-a}$ 的 $x^n$ 係數是 $-\frac{1}{a^{n+1}}$，所以係數是 ${(-1)}\cdot{(-1)}+1\cdot\left(-\frac{1}{4^{n+1}}\right)=1-\frac{1}{4^{n+1}}$。
         - $n=6$：$1-\frac{1}{4^7}=$ **$\frac{16383}{16384}$**。
-        - 驗算 $n=0$：原式在 $x=0$ 是 $\frac{3}{(-1)(-4)}=\frac34$，公式給 $1-\frac14=\frac34$ ✓。
+        - 驗算 $n=0$：原式在 $x=0$ 是 $\frac{3}{{(-1)}{(-4)}}=\frac34$，公式給 $1-\frac14=\frac34$ ✓。
 
     我用程式把兩個式子展開到 $x^8$ 比對過，答案一樣。
 
 
-**考古變化 7.**（改自 103 Q5・換數字）求 $x^n$ 的係數：(a) $(1-2x)^{50}$ (b) $(x^3+x^4+x^5+\cdots)^5$ (c) $\frac{6}{x^2-5x+6}$
+**考古變化 7.**（改自 [103 Q5](#ex-103-q5)・換數字）求 $x^n$ 的係數：(a) ${(1-2x)^{50}}$ (b) $(x^3+x^4+x^5+\cdots)^5$ (c) $\frac{6}{x^2-5x+6}$
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：三小題的技巧跟原題一樣（二項式定理、平移、部分分式），數字和符號換了；(a) 有負號要小心。
-    - **(a)**：$(1-2x)^{50}=\sum_k\binom{50}{k}(-2x)^k$，所以係數是 $\binom{50}{n}(-2)^n$（$0\le n\le50$，其他是 0）。
-    - **(b)**：每個因子提出 $x^3$：$(x^3+x^4+\cdots)^5=x^{15}\cdot\frac{1}{(1-x)^5}$。$x^n$ 的係數是 $\frac{1}{(1-x)^5}$ 的 $x^{n-15}$ 係數 $\binom{(n-15)+4}{4}=\binom{n-11}{4}$（$n\ge15$；$n<15$ 時是 0）。白話：5 個變數各至少 3、總和 $n$ 的整數解數。
-    - **(c)**：$x^2-5x+6=(x-2)(x-3)$。$\frac{6}{(x-2)(x-3)}=\frac{A}{x-2}+\frac{B}{x-3}$，代 $x=2$：$6=-A$，$A=-6$；代 $x=3$：$B=6$。係數是 $-6\cdot\left(-\frac{1}{2^{n+1}}\right)+6\cdot\left(-\frac{1}{3^{n+1}}\right)=\frac{3}{2^n}-\frac{2}{3^n}$。
+    - **(a)**：${(1-2x)^{50}}=\sum_k\binom{50}{k}{(-2x)^k}$，所以係數是 $\binom{50}{n}{(-2)^n}$（$0\le n\le50$，其他是 0）。
+    - **(b)**：每個因子提出 $x^3$：${(x^3+x^4+\cdots)^5}=x^{15}\cdot\frac{1}{(1-x)^5}$。$x^n$ 的係數是 $\frac{1}{(1-x)^5}$ 的 $x^{n-15}$ 係數 $\binom{{(n-15)}+4}{4}=\binom{n-11}{4}$（$n\ge15$；$n\lt 15$ 時是 0）。白話：5 個變數各至少 3、總和 $n$ 的整數解數。
+    - **(c)**：${x^2-5x+6={(x-2)}{(x-3)}}$。$\frac{6}{{(x-2)}{(x-3)}}=\frac{A}{x-2}+\frac{B}{x-3}$，代 $x=2$：$6=-A$，$A=-6$；代 $x=3$：$B=6$。係數是 $-6\cdot\left(-\frac{1}{2^{n+1}}\right)+6\cdot\left(-\frac{1}{3^{n+1}}\right)=\frac{3}{2^n}-\frac{2}{3^n}$。
     - **驗算 (c) 的 $n=0$**：原式在 $x=0$ 是 $\frac66=1$，公式給 $3-2=1$ ✓。
 
     我用程式把三個式子都展開到 $x^{30}$ 比對過，答案一樣。
 
 
-**考古變化 8.**（改自 113 Q10・換數字）用生成函數解 $a_{n+2}-5a_{n+1}+6a_n=0$，$a_0=2$、$a_1=5$。
+**考古變化 8.**（改自 [113 Q10](#ex-113-q10)・換數字）用生成函數解 $a_{n+2}-5a_{n+1}+6a_n=0$，$a_0=2$、$a_1=5$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：特徵根換成 2 和 3，初始值也換了；步驟完全一樣。
-    - **兩邊乘 $x^{n+2}$ 再加總**：$(A-a_0-a_1x)-5x(A-a_0)+6x^2A=0$。
-    - **代初始值**：$(A-2-5x)-5x(A-2)+6x^2A=0$，整理成 $A(1-5x+6x^2)=2+5x-10x=2-5x$。
-    - **部分分式**：$A=\frac{2-5x}{(1-2x)(1-3x)}=\frac{\alpha}{1-2x}+\frac{\beta}{1-3x}$，$2-5x=\alpha(1-3x)+\beta(1-2x)$。代 $x=\frac12$：$-\frac12=-\frac12\alpha$，$\alpha=1$；代 $x=\frac13$：$\frac13=\frac13\beta$，$\beta=1$。
+    - **兩邊乘 $x^{n+2}$ 再加總**：${(A-a_0-a_1x)}-5x{(A-a_0)}+6x^2A=0$。
+    - **代初始值**：${(A-2-5x)}-5x{(A-2)}+6x^2A=0$，整理成 $A{(1-5x+6x^2)}=2+5x-10x=2-5x$。
+    - **部分分式**：$A=\frac{2-5x}{{(1-2x)}{(1-3x)}}=\frac{\alpha}{1-2x}+\frac{\beta}{1-3x}$，$2-5x=\alpha{(1-3x)}+\beta{(1-2x)}$。代 $x=\frac12$：$-\frac12=-\frac12\alpha$，$\alpha=1$；代 $x=\frac13$：$\frac13=\frac13\beta$，$\beta=1$。
     - **答案**：$a_n=2^n+3^n$。驗算 $a_1=2+3=5$ ✓、$a_2=5\cdot5-6\cdot2=13=4+9$ ✓。
 
     我用程式把遞迴算到 $n=24$，跟公式一樣。
 
 
-**考古變化 9.**（改自 103 Q6・改條件）整數分割中，每個加數**最多出現一次**（加數都不同）。(a) 寫出生成函數 (b) 證明這種分割的個數等於「加數都是奇數」的分割數 (c) 列出 $n=8$ 的所有這種分割。
+**考古變化 9.**（改自 [103 Q6](#ex-103-q6)・改條件）整數分割中，每個加數**最多出現一次**（加數都不同）。(a) 寫出生成函數 (b) 證明這種分割的個數等於「加數都是奇數」的分割數 (c) 列出 $n=8$ 的所有這種分割。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題每個加數最多兩次（因子 $1+x^k+x^{2k}$）；這題最多一次，因子變成 $1+x^k$，就是 Euler 定理本身。
-    - **(a)**：$G(x)=\prod_{k\ge1}(1+x^k)$。
+    - **(a)**：$G(x)=\prod_{k\ge1}{(1+x^k)}$。
     - **(b)**：$1+x^k=\frac{1-x^{2k}}{1-x^k}$，所以 $G(x)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}$。分子的 $1-x^{2k}$ 會跟分母裡 $k$ 是偶數的因子消掉，只剩 $\prod_{k\text{ 是奇數}}\frac{1}{1-x^k}$，正好是「加數都是奇數」的生成函數。兩個生成函數相同，每一項係數就相同。∎
     - **(c)**：8、7＋1、6＋2、5＋3、5＋2＋1、4＋3＋1，共 **6** 種。對照「加數都是奇數」的也是 6 種：7＋1、5＋3、5＋1＋1＋1、3＋3＋1＋1、3＋1＋1＋1＋1＋1、八個 1。
 
@@ -2654,7 +3342,7 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
 **3-3.** $\frac{1}{(1-x)^3}$ 中 $x^n$ 的係數？
 
 ??? quiz "看答案"
-    $\frac1{(1-x)^3}=(1+x+x^2+\cdots)^3$：三個因子各挑一個次方、加起來是 $n$ ＝ 3 種東西可重複選 $n$ 個 ＝ $n$ 顆星、2 根隔板：
+    $\frac1{(1-x)^3}={(1+x+x^2+\cdots)^3}$：三個因子各挑一個次方、加起來是 $n$ ＝ 3 種東西可重複選 $n$ 個 ＝ $n$ 顆星、2 根隔板：
 
     $$\binom{n+2}{2}=\frac{(n+2)(n+1)}{2}$$
 
@@ -2666,14 +3354,14 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
     設 $A(x)=\sum_{n\ge0}a_nx^n$。遞迴對 $n\ge2$ 成立，兩邊乘 $x^n$ 再對 $n\ge2$ 加總：
 
     - 左邊：$\sum_{n\ge2}a_nx^n=A-a_0-a_1x=A-1-4x$
-    - $5\sum_{n\ge2}a_{n-1}x^n=5x\sum_{n\ge1}a_nx^n=5x(A-1)$
+    - $5\sum_{n\ge2}a_{n-1}x^n=5x\sum_{n\ge1}a_nx^n=5x{(A-1)}$
     - $6\sum_{n\ge2}a_{n-2}x^n=6x^2A$
 
-    所以 $A-1-4x=5x(A-1)-6x^2A$，整理：$A(1-5x+6x^2)=1-x$，
+    所以 ${A-1-4x=5x{(A-1)}-6x^2A}$，整理：$A{(1-5x+6x^2)}=1-x$，
 
     $$A=\frac{1-x}{(1-2x)(1-3x)}$$
 
-    **部分分式**：令 $1-x=\alpha(1-3x)+\beta(1-2x)$。代 $x=\frac12$：$\frac12=-\frac12\alpha$，$\alpha=-1$；代 $x=\frac13$：$\frac23=\frac13\beta$，$\beta=2$。
+    **部分分式**：令 $1-x=\alpha{(1-3x)}+\beta{(1-2x)}$。代 $x=\frac12$：$\frac12=-\frac12\alpha$，$\alpha=-1$；代 $x=\frac13$：$\frac23=\frac13\beta$，$\beta=2$。
 
     $A=\frac{-1}{1-2x}+\frac{2}{1-3x}$，每一項用 $\frac1{1-ax}=\sum a^nx^n$ 展開：**$a_n=2\cdot3^n-2^n$**。
 
