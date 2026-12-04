@@ -1190,7 +1190,7 @@ window.MathJax = {
 <p><strong>詳解</strong>　<strong>質因數分解</strong>：<span class="arithmatex">\(389298=2\times3\times7\times13\times23\times31\)</span>，剛好 6 個<strong>不同</strong>質數。不能用計算機時，從小的質數一個一個試：是偶數，<span class="arithmatex">\(\div2=194649\)</span>；數字和 <span class="arithmatex">\(1+9+4+6+4+9=33\)</span> 是 3 的倍數，<span class="arithmatex">\(\div3=64883\)</span>；<span class="arithmatex">\(64883=7\times9269\)</span>；<span class="arithmatex">\(9269=13\times713\)</span>；<span class="arithmatex">\(713=23\times31\)</span>。</p>
 <p><strong>判斷</strong>：每個質數是「不同的球」，3 個因數「沒有順序」→ 箱子相同；每個因數大於 1 → 不可空箱。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\(S{(6,3)}=90\)</span>。每一種分組對應一種分解：同一組的質數乘起來就是一個因數，例如 {2,3}{7,13}{23,31} → <span class="arithmatex">\(6\times91\times713\)</span>。質數都不同，不同的分組乘出來一定不同。</p>
-<p><span class="arithmatex">\(S{(6,3)}\)</span> 用遞迴 <span class="arithmatex">\(S{(n,k)}=S{(n-1,k-1)}+k\,S{(n-1,k)}\)</span> 算：<span class="arithmatex">\(S{(5,2)}=15\)</span>、<span class="arithmatex">\(S{(5,3)}=25\)</span>，所以 <span class="arithmatex">\(S{(6,3)}=15+3\times25=90\)</span>。</p>
+<p><span class="arithmatex">\(S{(6,3)}\)</span> 用遞迴 <span class="arithmatex">\(S{(n,k)}=S{(n-1,k-1)}+{k\,S{(n-1,k)}}\)</span> 算：<span class="arithmatex">\(S{(5,2)}=15\)</span>、<span class="arithmatex">\(S{(5,3)}=25\)</span>，所以 <span class="arithmatex">\(S{(6,3)}=15+3\times25=90\)</span>。</p>
 <p>答案卷可以寫：<span class="arithmatex">\(389298=2\cdot3\cdot7\cdot13\cdot23\cdot31\)</span> is a product of six distinct primes. Each unordered factorization into three factors greater than 1 corresponds to a partition of these six primes into three nonempty subsets (multiply the primes in each subset). Hence the number is <span class="arithmatex">\(S{(6,3)}=90\)</span>.</p>
 <p><strong>驗算</strong>　用公式再算一次 <span class="arithmatex">\(S{(6,3)}\)</span>：<span class="arithmatex">\(\frac{3^6-3\cdot2^6+3}{6}=\frac{729-192+3}{6}=90\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
@@ -4009,7 +4009,7 @@ for i = 1 to 12
 <p><strong>2. 三個和都換成 <span class="arithmatex">\(A\)</span></strong>：</p>
 <ul>
 <li><span class="arithmatex">\(\sum a_{n+2}x^{n+2}=a_2x^2+a_3x^3+\cdots=A-a_0-a_1x\)</span>（<span class="arithmatex">\(A\)</span> 少了前兩項）</li>
-<li><span class="arithmatex">\(\sum a_{n+1}x^{n+2}=x\,(a_1x+a_2x^2+\cdots)=x\,{(A-a_0)}\)</span>（<span class="arithmatex">\(A\)</span> 少了第一項，再乘 <span class="arithmatex">\(x\)</span>）</li>
+<li><span class="arithmatex">\(\sum a_{n+1}x^{n+2}={x\,(a_1x+a_2x^2+\cdots)}={x\,{(A-a_0)}}\)</span>（<span class="arithmatex">\(A\)</span> 少了第一項，再乘 <span class="arithmatex">\(x\)</span>）</li>
 <li><span class="arithmatex">\(\sum a_nx^{n+2}=x^2{(a_0+a_1x+\cdots)}=x^2A\)</span></li>
 </ul>
 <p><strong>3. 代入 <span class="arithmatex">\(a_0=1\)</span>、<span class="arithmatex">\(a_1=6\)</span>，把有 <span class="arithmatex">\(A\)</span> 的項集中</strong>：</p>

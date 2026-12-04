@@ -355,7 +355,7 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
 
     **答案**：$S{(6,3)}=90$。每一種分組對應一種分解：同一組的質數乘起來就是一個因數，例如 {2,3}{7,13}{23,31} → $6\times91\times713$。質數都不同，不同的分組乘出來一定不同。
 
-    $S{(6,3)}$ 用遞迴 $S{(n,k)}=S{(n-1,k-1)}+k\,S{(n-1,k)}$ 算：$S{(5,2)}=15$、$S{(5,3)}=25$，所以 $S{(6,3)}=15+3\times25=90$。
+    $S{(6,3)}$ 用遞迴 $S{(n,k)}=S{(n-1,k-1)}+{k\,S{(n-1,k)}}$ 算：$S{(5,2)}=15$、$S{(5,3)}=25$，所以 $S{(6,3)}=15+3\times25=90$。
 
     答案卷可以寫：$389298=2\cdot3\cdot7\cdot13\cdot23\cdot31$ is a product of six distinct primes. Each unordered factorization into three factors greater than 1 corresponds to a partition of these six primes into three nonempty subsets (multiply the primes in each subset). Hence the number is $S{(6,3)}=90$.
 
@@ -2935,7 +2935,7 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     **2. 三個和都換成 $A$**：
 
     - $\sum a_{n+2}x^{n+2}=a_2x^2+a_3x^3+\cdots=A-a_0-a_1x$（$A$ 少了前兩項）
-    - $\sum a_{n+1}x^{n+2}=x\,(a_1x+a_2x^2+\cdots)=x\,{(A-a_0)}$（$A$ 少了第一項，再乘 $x$）
+    - $\sum a_{n+1}x^{n+2}={x\,(a_1x+a_2x^2+\cdots)}={x\,{(A-a_0)}}$（$A$ 少了第一項，再乘 $x$）
     - $\sum a_nx^{n+2}=x^2{(a_0+a_1x+\cdots)}=x^2A$
 
     **3. 代入 $a_0=1$、$a_1=6$，把有 $A$ 的項集中**：
