@@ -3494,34 +3494,148 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 <figcaption>112 Q7(b)：最後一台是機車 → a<sub>n−1</sub> 種；是汽車（4 種顏色）→ 4a<sub>n−3</sub> 種，兩類加起來</figcaption>
 </figure>
 
-!!! example "112 Q7（20%）：$n$ 格停車位，機車佔 1 格、汽車佔 3 格 (b) 汽車有 4 種顏色"
-    最後一台是機車 → 前面 $n-1$ 格任意；最後一台是汽車 → 前面 $n-3$ 格任意。
+<div id="ex-112-q7"></div>
 
-    (a) $a_n=a_{n-1}+a_{n-3}$，$a_0=a_1=a_2=1$。特徵方程 $r^3-r^2-1=0$ 沒有好看的根，考試寫出遞迴式、初始值和特徵方程，說明 $a_n=c_1r_1^n+c_2r_2^n+c_3r_3^n$ 即可。
+!!! example "112 Q7（20%）"
+    <div class="en-q" markdown="1">
+
+    7\. (a) [10%] Find and solve a recurrence relation for the number of ways to park motorcycles and cars in a row of $n$ spaces if each cycle requires one space and each car needs three.
+
+    (b) [10%] Find and solve a recurrence relation for the number of ways to park motorcycles and cars in a row of $n$ spaces if each cycle requires one space, each car needs three, and the cars come in four different colors.
+
+    </div>
+
+    **這題在問什麼**　一排有 $n$ 個停車位，要停機車（motorcycle，題目後面簡稱 cycle）和汽車（car）：機車佔 1 格，汽車佔 3 格。問有幾種停法。
+
+    - **Find and solve**：兩件事都要做。先寫出遞迴式和初始值（find），再解出 $a_n$ 用 $n$ 表示的式子（solve）。
+    - 題目沒寫「要停滿」。課本（Grimaldi）同類題的意思是把 $n$ 格剛好停滿，102 Q4 也寫明 use up all the $n$ spaces，所以照停滿來做，答案卷開頭寫一句假設。
+    - 機車都一樣、汽車都一樣，一種停法只看「由左到右是哪種車」。
+    - (b) 汽車有 4 種顏色（four different colors），同一個位置停不同顏色的汽車算不同停法。
+
+    **怎麼解**
+
+    1. 看最後一台車（[4.1](#u4-1) 的最後一步分類法）：機車 → 前面 $n-1$ 格任意停滿；汽車 → 前面 $n-3$ 格任意停滿。
+    2. 用到 $a_{n-3}$，要給 3 個初始值：不到 3 格只能全停機車，$a_0=a_1=a_2=1$。
+    3. 寫特徵方程求解。(a) 的根不好算，寫出通解的樣子；(b) 試出 $r=2$ 再因式分解。
+
+    **詳解**　最後一台是機車 → 前面 $n-1$ 格任意；最後一台是汽車 → 前面 $n-3$ 格任意。
+
+    (a) $a_n=a_{n-1}+a_{n-3}$，$a_0=a_1=a_2=1$。特徵方程 $r^3-r^2-1=0$ 沒有好看的根（試 $r=\pm1$ 都不是），考試寫出遞迴式、初始值和特徵方程，說明 $a_n=c_1r_1^n+c_2r_2^n+c_3r_3^n$ 即可。（三個根是一個實根 $r_1\approx1.4656$ 和一對長度約 0.826 的複數根；複數根的部分越來越小，所以 n 大時 $a_n\approx0.6115\times1.4656^n$。）
 
     (b) 汽車有 4 色 → $b_n=b_{n-1}+4b_{n-3}$，$b_0=b_1=b_2=1$。
 
-    特徵方程 $r^3-r^2-4=0$，試 $r=2$：$8-4-4=0$ ✓。因式分解 $(r-2)(r^2+r+2)=0$，另外兩根 $\frac{-1\pm\sqrt7 i}{2}$。
+    特徵方程 $r^3-r^2-4=0$，試 $r=2$：$8-4-4=0$ ✓。因式分解 ${(r-2)}{(r^2+r+2)}=0$，另外兩根 $\frac{-1\pm\sqrt7 i}{2}$。
 
     $b_n=c_1 2^n+c_2\left(\tfrac{-1+\sqrt7i}2\right)^n+c_3\left(\tfrac{-1-\sqrt7i}2\right)^n$，再代 $b_0,b_1,b_2$ 解係數。
 
-!!! example "114 Q6（20%）：程式 P1 每次 1 秒、P2 每次 4 秒，填滿 $n$ 秒的方法 (b) P2 有 4 種不同任務"
-    和 112 Q7 一模一樣，只是 3 換成 4：
+    **把係數解出來**：複數根照 [4.2](#u4-2) 的複數根那一列寫成極式。點 ${\left(-\frac12,\frac{\sqrt7}2\right)}$ 的長度 $\rho=\sqrt{\frac14+\frac74}=\sqrt2$，角度 $\theta$ 滿足 $\cos\theta=\frac{-1/2}{\sqrt2}=-\frac{\sqrt2}4$、$\sin\theta=\frac{\sqrt7/2}{\sqrt2}=\frac{\sqrt{14}}4$。通解寫成實數：
+
+    $$b_n=c\cdot2^n+(\sqrt2)^n(A\cos n\theta+B\sin n\theta)$$
+
+    - $n=0$：$c+A=1$
+    - $n=1$：$2c-\frac A2+\frac{\sqrt7}2B=1$
+    - $n=2$：$\cos2\theta=-\frac34$、$\sin2\theta=-\frac{\sqrt7}4$，得 $4c-\frac{3A}2-\frac{\sqrt7}2B=1$
+
+    後兩式相加：$6c-2A=2$；配上 $c+A=1$，得 $c=\frac12$、$A=\frac12$，再代回第二式得 $B=\frac{\sqrt7}{14}$：
+
+    $$b_n=2^{n-1}+(\sqrt2)^n\left(\tfrac12\cos n\theta+\tfrac{\sqrt7}{14}\sin n\theta\right)$$
+
+    **另一種寫法（直接數，不用解特徵方程）**：如果停了 $k$ 台汽車，就有 $n-3k$ 台機車，一共 $n-2k$ 台車；從這 $n-2k$ 個位置挑 $k$ 個停汽車，有 $\binom{n-2k}{k}$ 種。所以 $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$，(b) 每台汽車再乘 4 種顏色，$b_n=\sum_{k=0}^{\lfloor n/3\rfloor}4^k\binom{n-2k}{k}$。特徵根不好算時，這也是一個完整的答案。
+
+    答案卷可以寫：We assume that the $n$ spaces must be filled.
+
+    (a) Let $a_n$ be the number of ways. Consider the last vehicle in the row. If it is a motorcycle, the first $n-1$ spaces can be filled in $a_{n-1}$ ways; if it is a car, the first $n-3$ spaces can be filled in $a_{n-3}$ ways. Hence $a_n=a_{n-1}+a_{n-3}$ for $n\ge3$, with $a_0=a_1=a_2=1$. The characteristic equation is $r^3-r^2-1=0$; if its roots are $r_1,r_2,r_3$, then $a_n=c_1r_1^n+c_2r_2^n+c_3r_3^n$, where $c_1,c_2,c_3$ are determined by $a_0=a_1=a_2=1$. Equivalently, $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$, where $k$ is the number of cars.
+
+    (b) Now a car in the last three spaces can have any of 4 colors, so $b_n=b_{n-1}+4b_{n-3}$ for $n\ge3$, with $b_0=b_1=b_2=1$. The characteristic equation $r^3-r^2-4={(r-2)}{(r^2+r+2)}=0$ has roots $2$ and $\frac{-1\pm\sqrt7i}2=\sqrt2(\cos\theta\pm i\sin\theta)$, where $\cos\theta=-\frac{\sqrt2}4$. So $b_n=c\cdot2^n+(\sqrt2)^n(A\cos n\theta+B\sin n\theta)$, and $b_0=b_1=b_2=1$ give $c=A=\frac12$, $B=\frac{\sqrt7}{14}$. Therefore $b_n=2^{n-1}+(\sqrt2)^n\left(\frac12\cos n\theta+\frac{\sqrt7}{14}\sin n\theta\right)$.
+
+    **驗算**　(a) 遞迴給 $a_3=2$（3 台機車，或 1 台汽車）、$a_4=3$（4 台機車；或 1 台汽車停在左邊、右邊），直接數也一樣 ✓。(b) 遞迴給 $b_3=5$（3 台機車，或 1 台汽車有 4 色）；公式 $n=3$：$\cos3\theta=\frac{5\sqrt2}8$、$\sin3\theta=-\frac{\sqrt{14}}8$，$4+2\sqrt2\left(\frac{5\sqrt2}{16}-\frac{\sqrt2}{16}\right)=4+1=5$ ✓。我也用程式把 $n\le20$ 的停法全部列出來數過，並用公式和求和式算到 $n=30$，都跟遞迴一樣。
+
+<div id="ex-114-q6"></div>
+
+!!! example "114 Q6（20%）"
+    <div class="en-q" markdown="1">
+
+    6\. (a) [10%] Find and solve a recurrence relation for the number of ways to perform two programs P1 and P2 sequently for $n$ seconds if each process of P1 requires one second and P2 needs four seconds.
+
+    (b) [10%] Find and solve a recurrence relation for the number of ways to perform two programs P1 and P2 for $n$ seconds if each process of P1 requires one second and P2 needs four seconds, where the process of P2 for four different tasks and each P2 process with a different task is considered as a different process.
+
+    </div>
+
+    **這題在問什麼**　電腦連續執行 $n$ 秒，一次只跑一個程式，一個接著一個（sequently 是 sequentially 的筆誤）：P1 每跑一次要 1 秒，P2 每跑一次要 4 秒。問有幾種排法把 $n$ 秒排滿，要寫出遞迴並解出來。
+
+    - (b) P2 可以做 4 種不同的任務（four different tasks），做不同任務的 P2 算不同的執行，所以每放一次 P2 有 4 種選擇。P1 只有一種。
+
+    **怎麼解**　跟 [112 Q7](#ex-112-q7) 停車位一模一樣，只是 3 換成 4：
+
+    1. 看最後一個程式：P1 → 前面 $n-1$ 秒；P2 → 前面 $n-4$ 秒。
+    2. 用到 $a_{n-4}$，要給 4 個初始值 $a_0=a_1=a_2=a_3=1$（不到 4 秒只能全跑 P1）。
+    3. 特徵方程的根不好算，寫出通解的樣子；也可以直接數，寫成組合數的和。
+
+    **詳解**　和 112 Q7 一模一樣，只是 3 換成 4：
 
     (a) $a_n=a_{n-1}+a_{n-4}$，$a_0=a_1=a_2=a_3=1$。
 
-    (b) $a_n=a_{n-1}+4a_{n-4}$，$a_0=a_1=a_2=a_3=1$。
+    (b) $b_n=b_{n-1}+4b_{n-4}$，$b_0=b_1=b_2=b_3=1$。
+
+    **解**：特徵方程分別是 $r^4-r^3-1=0$ 和 $r^4-r^3-4=0$。試 $r=\pm1,\pm2,\pm4$ 都不是根，沒有好算的根，寫成 $a_n=\sum_{i=1}^4c_ir_i^n$（$r_i$ 是四個根，$c_i$ 由 4 個初始值決定）。
+
+    **直接數**：如果 P2 跑了 $k$ 次，P1 就跑 $n-4k$ 次，一共 $n-3k$ 個程式；挑哪 $k$ 個是 P2，有 $\binom{n-3k}{k}$ 種。
+
+    - (a) $a_n=\sum_{k=0}^{\lfloor n/4\rfloor}\binom{n-3k}{k}$
+    - (b) 每個 P2 再乘 4 種任務：$b_n=\sum_{k=0}^{\lfloor n/4\rfloor}4^k\binom{n-3k}{k}$
 
     **連續兩年考同一個模型**，116 年很可能換成「1 格與 2 格」或「三種長度」，一定要練熟。
 
-!!! example "111 Q6（20%）：(a) 長度 $n$ 沒有連續 0 的二進位字串 (b) 沒有連續 1 且最後一位是 0"
-    (a) 最後一位是 1 → 前面 $n-1$ 位任意合法；最後一位是 0 → 倒數第二位必須是 1，前面 $n-2$ 位任意合法。
+    答案卷可以寫：
+
+    (a) Let $a_n$ be the number of ways to fill $n$ seconds. Consider the last program. If it is P1, the first $n-1$ seconds can be filled in $a_{n-1}$ ways; if it is P2, the first $n-4$ seconds can be filled in $a_{n-4}$ ways. So $a_n=a_{n-1}+a_{n-4}$ for $n\ge4$, with $a_0=a_1=a_2=a_3=1$. If $r_1,\dots,r_4$ are the roots of $r^4-r^3-1=0$, then $a_n=\sum_{i=1}^4c_ir_i^n$ with the $c_i$ determined by the initial values. Equivalently, if P2 runs $k$ times there are $n-3k$ programs in total, so $a_n=\sum_{k=0}^{\lfloor n/4\rfloor}\binom{n-3k}{k}$.
+
+    (b) Each P2 process can be one of 4 tasks, so $b_n=b_{n-1}+4b_{n-4}$ for $n\ge4$, with $b_0=b_1=b_2=b_3=1$. Similarly $b_n=\sum_{i=1}^4d_is_i^n$, where $s_i$ are the roots of $r^4-r^3-4=0$, or $b_n=\sum_{k=0}^{\lfloor n/4\rfloor}4^k\binom{n-3k}{k}$.
+
+    **驗算**　(a) $a_4=2$（四個 P1，或一個 P2）、$a_8=a_7+a_4=5+2=7$；求和式 $n=8$：$\binom80+\binom51+\binom22=1+5+1=7$ ✓。(b) $b_8={b_7+4b_4}={17+20}=37$；求和式 $1+4\times5+16\times1=37$ ✓。我也用程式把 $n\le20$ 的排法全部列出來數過。
+
+<div id="ex-111-q6"></div>
+
+!!! example "111 Q6（20%）"
+    <div class="en-q" markdown="1">
+
+    6\. (a) [10%] For $n\ge1$, let $a_n$ count the number of binary strings of length $n$, where there are no consecutive 0's. Find and solve a recurrence relation for $a_n$.
+
+    (b) [10%] For $n\ge1$, let $b_n$ count the number of binary strings of length $n$, where there are no consecutive 1's and the last bit of the string is 0. Find and solve a recurrence relation for $b_n$.
+
+    </div>
+
+    **這題在問什麼**　binary string 是只由 0 和 1 組成的字串。
+
+    - (a) $a_n$：長度 $n$、**沒有兩個 0 相鄰**（no consecutive 0's）的字串數。例：長度 3 的 010 可以，100 不行。
+    - (b) $b_n$：長度 $n$、**沒有兩個 1 相鄰**，而且**最後一位是 0** 的字串數。例：長度 3 有 000、010、100，$b_3=3$。
+    - 兩小題都要 find and solve：寫出遞迴和初始值，再解出公式。
+
+    **怎麼解**
+
+    1. 看字串的結尾分類（[4.1](#u4-1) 最後一步分類法）。結尾是 0 時要多看一位，因為倒數第二位受限制。
+    2. 用到兩項，要給兩個初始值（$n=1$、$n=2$ 直接數）。
+    3. 遞迴跟費氏數列一樣，特徵根 $\frac{1\pm\sqrt5}2$，用費氏數列的公式平移下標。
+
+    **詳解**　(a) 最後一位是 1 → 前面 $n-1$ 位任意合法；最後一位是 0 → 倒數第二位必須是 1，前面 $n-2$ 位任意合法。
 
     $a_n=a_{n-1}+a_{n-2}$，$a_1=2$、$a_2=3$。這是費氏數列：$a_n=F_{n+2}$。（費氏數列 $F_1=F_2=1$、$F_3=2$、$F_4=3$、$F_5=5$……；$a_1=2=F_3$、$a_2=3=F_4$，遞迴又一樣，所以每一項都剛好往後錯兩格。）
 
     求解：特徵根 $\frac{1\pm\sqrt5}{2}$。費氏數列的公式是 $F_m=\frac{1}{\sqrt5}\left(\varphi^m-\psi^m\right)$（$\varphi=\frac{1+\sqrt5}2$、$\psi=\frac{1-\sqrt5}2$，用 $F_1=F_2=1$ 解出係數），把 $m$ 換成 $n+2$：$a_n=\frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^{n+2}-\left(\frac{1-\sqrt5}{2}\right)^{n+2}\right]$。
 
     (b) 最後一位固定是 0，前 $n-1$ 位只要沒有連續 1：$b_n=(\text{長度 } n-1 \text{ 沒有連續 1 的字串數})=F_{n+1}$，遞迴 $b_n=b_{n-1}+b_{n-2}$，$b_1=1$、$b_2=2$。
+
+    **(b) 的遞迴直接從結尾看**：最後一位是 0。倒數第二位是 0 → 前 $n-1$ 位本身就是「沒有連續 1、結尾是 0」的字串，有 $b_{n-1}$ 個；倒數第二位是 1 → 倒數第三位一定是 0，前 $n-2$ 位是「沒有連續 1、結尾是 0」的字串，有 $b_{n-2}$ 個。
+
+    **(b) 的公式**：$b_n=F_{n+1}$，所以 $b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]$。
+
+    答案卷可以寫：
+
+    (a) Consider the last bit. If it is 1, the first $n-1$ bits can be any valid string, giving $a_{n-1}$ strings. If it is 0, the bit before it must be 1, and the first $n-2$ bits can be any valid string, giving $a_{n-2}$ strings. So $a_n=a_{n-1}+a_{n-2}$ for $n\ge3$, with $a_1=2$ and $a_2=3$. The characteristic roots are $\frac{1\pm\sqrt5}2$, and the initial values give $a_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+2}-\left(\frac{1-\sqrt5}2\right)^{n+2}\right]$.
+
+    (b) The last bit is 0. If the bit before it is 0, the first $n-1$ bits form a string counted by $b_{n-1}$. If it is 1, the bit before that must be 0, and the first $n-2$ bits form a string counted by $b_{n-2}$. So $b_n=b_{n-1}+b_{n-2}$ for $n\ge3$, with $b_1=1$ and $b_2=2$, which gives $b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]$.
+
+    **驗算**　(a) 長度 3 合法的是 010、011、101、110、111，共 5 個，$a_3=a_2+a_1=5$ ✓。(b) 長度 4 合法的是 0000、0010、0100、1000、1010，共 5 個，$b_4=b_3+b_2=3+2=5$ ✓。公式 $n=1$ 也對：$a_1=F_3=2$、$b_1=F_2=1$。我也用程式把長度 1 到 20 的字串全部列出來數過。
 
 #### 常見模型：看到題目先對照
 
@@ -3568,15 +3682,55 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
 - 答案 $a_n=(\sqrt2)^n\left(\cos\frac{n\pi}4+\sin\frac{n\pi}4\right)$。
 - 驗算：遞迴給 $a_2=2\times2-2\times1=2$，公式 $2\left(\cos\frac\pi2+\sin\frac\pi2\right)=2$ ✓；$a_4=-4$，公式 $4(\cos\pi+\sin\pi)=-4$ ✓。
 
-!!! example "113 Q9（10%）：$a_{n+2}+a_n=0$，$a_0=1$、$a_1=5$"
-    特徵方程 $r^2+1=0$，$r=\pm i$。$i$ 是平面上的點 $(0,1)$：長度 $\rho=1$、角度 $\theta=\frac\pi2$（90°）。
+<div id="ex-113-q9"></div>
+
+!!! example "113 Q9（10%）"
+    <div class="en-q" markdown="1">
+
+    9\. [10%] Solve the recurrence relation, $a_{n+2}+a_n=0$, $n\ge0$, $a_0=1$, $a_1=5$.
+
+    </div>
+
+    **這題在問什麼**　數列滿足 $a_{n+2}=-a_n$：每隔一項就變號。起頭是 $a_0=1$、$a_1=5$。Solve 就是寫出 $a_n$ 用 $n$ 表示的公式。
+
+    **怎麼解**
+
+    1. 特徵方程 $r^2+1=0$，根是複數 $\pm i$。
+    2. 照 [4.2](#u4-2) 的複數根那一列寫通解：先找長度 $\rho$ 和角度 $\theta$。
+    3. 代 $n=0$、$n=1$ 解出兩個係數。
+
+    **詳解**　特徵方程 $r^2+1=0$，$r=\pm i$。$i$ 是平面上的點 ${(0,1)}$：長度 $\rho=1$、角度 $\theta=\frac\pi2$（90°）。
 
     $a_n=A\cos\frac{n\pi}2+B\sin\frac{n\pi}2$。代 $n=0$：$\cos0=1$、$\sin0=0$，得 $A=1$；代 $n=1$：$\cos\frac\pi2=0$、$\sin\frac\pi2=1$，得 $B=5$。
 
     **答案**：$a_n=\cos\frac{n\pi}{2}+5\sin\frac{n\pi}{2}$。$\cos\frac{n\pi}2$ 依序是 $1,0,-1,0$、$\sin\frac{n\pi}2$ 依序是 $0,1,0,-1$，每 4 項循環，所以數列是 $1,5,-1,-5,1,5,\dots$（跟直接用 $a_{n+2}=-a_n$ 算的一樣）。
 
-!!! example "111 Q7（10%）：$p_n=p_{n-1}-0.3p_{n-2}$，$p_0=0$、$p_1=1$，從 2019/12/27 起第幾週機率首次低於 0.01"
-    特徵方程 $r^2-r+0.3=0$，判別式 $1-1.2<0$，根 $\frac{1\pm\sqrt{1-1.2}}{2}=\frac{1\pm i\sqrt{0.2}}{2}$ 是複數。長度 $|r|=\sqrt{0.25+0.05}=\sqrt{0.3}\approx0.55<1$，所以 $p_n$ 會一邊正負擺盪、一邊越來越小（每一步大約乘 0.55）。
+    答案卷可以寫：The characteristic equation is $r^2+1=0$, so $r=\pm i=\cos\frac\pi2\pm i\sin\frac\pi2$. Hence $a_n=A\cos\frac{n\pi}2+B\sin\frac{n\pi}2$. From $a_0=1$ we get $A=1$, and from $a_1=5$ we get $B=5$. Therefore $a_n=\cos\frac{n\pi}2+5\sin\frac{n\pi}2$ for $n\ge0$.
+
+    **驗算**　遞迴給 $a_2=-a_0=-1$，公式 $\cos\pi+5\sin\pi=-1$ ✓；$a_3=-a_1=-5$，公式 $\cos\frac{3\pi}2+5\sin\frac{3\pi}2=-5$ ✓。我也用程式比對到 $n=30$。
+
+<div id="ex-111-q7"></div>
+
+!!! example "111 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. [10%] If a first case of COVID-19 is recorded in a country, let $p_n$ denote the probability that a least one case is reported during the $n$th week after the first recorded case in case that the percentage of the population that has received at least two doses of the COVID-19 vaccine achieves 70%. The country records provide evidence that $p_n=p_{n-1}-(0.3)p_{n-2}$, where $n\ge2$. Since $p_0=0$ and $p_1=1$, if the first case (of a new outbreak) is recorded on December 27, 2019, when did the probability for the occurrence of a new case decrease to less than 0.01 for the first time?
+
+    </div>
+
+    **這題在問什麼**　題目很長，但要算的只有一件事。
+
+    - **$p_n$ 是什麼**：某國記錄到第一個 COVID-19 病例後，第 $n$ 週**至少**有一例通報的機率（a least 是 at least 的筆誤）。「打完兩劑疫苗的人口達 70%」只是情境，不影響計算。
+    - **給的資料**：$p_n=p_{n-1}-0.3\,p_{n-2}$（$n\ge2$），$p_0=0$、$p_1=1$。
+    - **要問的**：第一例是 2019 年 12 月 27 日。哪時候機率**第一次**低於 0.01？答案要換成日期。
+
+    **怎麼解**
+
+    1. 先看特徵根，知道數列怎麼變：複數根、長度小於 1，會一邊正負擺盪一邊變小。
+    2. 直接用遞迴一項一項算，找第一個 $p_n\lt0.01$ 的 $n$。
+    3. 週數換日期：第 $n$ 週就是第一例之後 $7n$ 天。
+
+    **詳解**　特徵方程 $r^2-r+0.3=0$，判別式 $1-1.2\lt0$，根 $\frac{1\pm\sqrt{1-1.2}}{2}=\frac{1\pm i\sqrt{0.2}}{2}$ 是複數。長度 $|r|=\sqrt{0.25+0.05}=\sqrt{0.3}\approx0.55\lt1$，所以 $p_n$ 會一邊正負擺盪、一邊越來越小（每一步大約乘 0.55）。
 
     **考試時直接遞推比解公式快**（每一步都是 $p_n=p_{n-1}-0.3\,p_{n-2}$）：
 
@@ -3590,9 +3744,15 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
     | 7 | $0.07-0.3\times0.19$ | 0.013 |
     | 8 | $0.013-0.3\times0.07$ | −0.008 |
 
-    第 8 週首次 $<0.01$，日期 2019/12/27 加 8 週＝**2020/2/21**。
+    第 8 週首次 $\lt0.01$，日期 2019/12/27 加 8 週＝**2020/2/21**。
+
+    **日期怎麼加**：8 週是 56 天。12/27 到 12/31 是 4 天，剩 52 天；1 月有 31 天，剩 21 天，落在 2 月 21 日。
 
     （數值變成負的，代表這個模型只是近似。解題時寫出你的判斷即可。）
+
+    答案卷可以寫：The characteristic equation $r^2-r+0.3=0$ has complex roots of modulus $\sqrt{0.3}\approx0.55\lt1$, so $p_n$ oscillates and decreases in size. Computing directly from the recurrence: $p_2=1$, $p_3=0.7$, $p_4=0.4$, $p_5=0.19$, $p_6=0.07$, $p_7=0.013$, $p_8=-0.008$. So $p_n\lt0.01$ for the first time at $n=8$, that is, 8 weeks (56 days) after December 27, 2019, which is February 21, 2020.
+
+    **驗算**　用分數重算一次（不會有四捨五入誤差）：$p_7=\frac{13}{1000}\gt0.01$、$p_8=-\frac{8}{1000}\lt0.01$ ✓，而且 $p_2$ 到 $p_7$ 都大於 0.01，所以第 8 週是第一次。日期也用程式加過：2019/12/27 加 56 天是 2020/2/21 ✓。
 
 ### 4.3 非齊次遞迴 {#u4-3}
 
@@ -3608,8 +3768,24 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}+f(n)$ → 通解 ＝ 齊次解 ＋ 一個特解。
 
 **求特解的步驟**：把猜的形式代進遞迴，展開後比較兩邊 $n$ 的同次項係數，解出 $A$、$B$。
 
-!!! example "114 Q9（10%）：$a_{n+2}^2-7a_{n+1}^2+12a_n^2=9n$，$a_0=a_1=1$"
-    **換元**：令 $b_n=a_n^2$，變成線性：$b_{n+2}-7b_{n+1}+12b_n=9n$。
+<div id="ex-114-q9"></div>
+
+!!! example "114 Q9（10%）"
+    <div class="en-q" markdown="1">
+
+    9\. [10%] Solve the following recurrence relation. $a_{n+2}^2-7a_{n+1}^2+12a_n^2=9n$, $n\ge0$, $a_0=a_1=1$.
+
+    </div>
+
+    **這題在問什麼**　遞迴裡出現的是 $a_n$ 的**平方**，不是 $a_n$ 本身；右邊是 $9n$，所以是非齊次遞迴。初始值 $a_0=a_1=1$。Solve：求出 $a_n$ 的公式（先求 $a_n^2$）。
+
+    **怎麼解**
+
+    1. **換元**：令 $b_n=a_n^2$，就變成一般的線性遞迴。
+    2. 照 [4.3](#u4-3) 的流程：齊次解 ＋ 特解。右邊是 $9n$，特解猜 $An+B$。
+    3. 把整個式子代初始值 $b_0=b_1=1$，最後換回 $a_n=\pm\sqrt{b_n}$。
+
+    **詳解**　**換元**：令 $b_n=a_n^2$，變成線性：$b_{n+2}-7b_{n+1}+12b_n=9n$。
 
     齊次：$r^2-7r+12=0$，$r=3,4$。
 
@@ -3628,7 +3804,11 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}+f(n)$ → 通解 ＝ 齊次解 ＋ 一個特解。
 
     $$b_n=\frac{3^{n+1}-4^{n+1}+6n+5}{4}$$
 
-    **注意**：$b_2=\frac{27-64+12+5}{4}=-5<0$，$a_2^2$ 不可能是負數，所以這題在實數範圍其實無解。考試時寫出 $b_n$ 的公式，並註明 $a_n=\pm\sqrt{b_n}$ 只在 $b_n\ge0$ 時有意義，就能拿到換元與求解的分數。
+    **注意**：$b_2=\frac{27-64+12+5}{4}=-5\lt0$，$a_2^2$ 不可能是負數，所以這題在實數範圍其實無解。考試時寫出 $b_n$ 的公式，並註明 $a_n=\pm\sqrt{b_n}$ 只在 $b_n\ge0$ 時有意義，就能拿到換元與求解的分數。
+
+    答案卷可以寫：Let $b_n=a_n^2$. Then $b_{n+2}-7b_{n+1}+12b_n=9n$ with $b_0=b_1=1$. The characteristic roots are 3 and 4. Since 1 is not a root, try a particular solution $An+B$: substituting gives $6An+{(-5A+6B)}=9n$, so $A=\frac32$ and $B=\frac54$. Hence $b_n=c_13^n+c_24^n+\frac32n+\frac54$, and $b_0=b_1=1$ give $c_1=\frac34$, $c_2=-1$. Therefore $a_n^2=b_n=\frac{3^{n+1}-4^{n+1}+6n+5}4$, i.e. $a_n=\pm\sqrt{\frac{3^{n+1}-4^{n+1}+6n+5}4}$. Note that $b_2=-5\lt0$, so no real sequence satisfies the relation beyond $n=1$.
+
+    **驗算**　直接用遞迴算：$b_2=7b_1-12b_0+9\times0=-5$，公式 $\frac{27-64+12+5}4=-5$ ✓；$b_3=7{(-5)}-12(1)+9=-38$，公式 $\frac{81-256+18+5}4=-38$ ✓。我也用程式（分數）算到 $n=21$。
 
 !!! key "解常係數線性遞迴的流程"
     1. **特徵方程**：$a_n=c_1a_{n-1}+c_2a_{n-2}$ → $r^2-c_1r-c_2=0$。
@@ -3678,27 +3858,47 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
 | 2 | 一樣大：$f(n)=\Theta(n^{\log_ba})$ | $\Theta(n^{\log_ba}\lg n)$ | $2T(n/2)+n$ → $\Theta(n\lg n)$；$T(n/2)+1$ → $\Theta(\lg n)$ |
 | 3 | $f(n)$ 比較大（加一個規則性條件） | $\Theta(f(n))$ | $2T(n/2)+n^2$ → $\Theta(n^2)$ |
 
-**延伸的情況 2**：$f(n)=\Theta(n^{\log_ba}\lg^jn)$ 時，答案是 $\Theta(n^{\log_ba}\lg^{j+1}n)$。101 Q2 就是 $a=1$、$b=2$、$n^{\log_21}=1$、$f(n)=\lg n$（$j=1$），答案 $\Theta(\lg^2n)$。
+**延伸的情況 2**：$f(n)=\Theta(n^{\log_ba}\lg^jn)$ 時，答案是 $\Theta(n^{\log_ba}\lg^{j+1}n)$。[101 Q2](#ex-101-q2) 就是 $a=1$、$b=2$、$n^{\log_21}=1$、$f(n)=\lg n$（$j=1$），答案 $\Theta(\lg^2n)$。
 
 !!! trap "主定理只給 Θ"
     題目說 solve（求解），要寫出**準確的式子**時，還是要令 $n=2^k$ 自己算。主定理拿來檢查答案的階數。
 
-!!! example "101 Q2（10%）：解 $T(n)=0$（$n=1$）、$T(n)=T(\lfloor n/2\rfloor)+\log n$（$n>1$）"
-    **假設**：log 以 2 為底（資工的慣例，寫在答案開頭）。如果是自然對數，下面的答案都乘上 $\ln2$。
+<div id="ex-101-q2"></div>
 
-    **令 $n=2^k$（答案：$\frac{k(k+1)}2$）**：$a_k=T(2^k)$，$\lfloor2^k/2\rfloor=2^{k-1}$，$\log2^k=k$：
+!!! example "101 Q2（10%）"
+    <div class="en-q" markdown="1">
+
+    2\. (10%) Solve the following recurrence equation for $T(n)$, $n\gt0$.
+
+    $$T(n)=\begin{cases}0, & \text{if } n=1\\ T(\lfloor n/2\rfloor)+\log n, & \text{if } n\gt1.\end{cases}$$
+
+    </div>
+
+    **這題在問什麼**　$T(n)$ 分兩段定義：$n=1$ 時是 0；$n\gt1$ 時 $T(n)=T(\lfloor n/2\rfloor)+\log n$，$\lfloor n/2\rfloor$ 是 $n/2$ 無條件捨去。也就是「問題每次減半，每一層多花 $\log n$」。Solve：求出 $T(n)$ 用 $n$ 表示的式子。log 沒寫底數。
+
+    **怎麼解**
+
+    1. 令 $n=2^k$，把「每次減半」變成「k 每次減 1」的普通遞迴（[4.4](#u4-dc)）。
+    2. 一路代下去，得到連續整數的和。
+    3. 換回 $n$；$n$ 不是 2 的次方時，再給上下界（加分）。
+
+    **詳解**　**假設**：log 以 2 為底（資工的慣例，寫在答案開頭）。如果是自然對數，下面的答案都乘上 $\ln2$。
+
+    **令 $n=2^k$（答案：$\frac{k{(k+1)}}2$）**：$a_k=T(2^k)$，$\lfloor2^k/2\rfloor=2^{k-1}$，$\log2^k=k$：
 
     $$a_k=a_{k-1}+k,\qquad a_0=T(1)=0$$
 
-    一路代下去：$a_k=k+(k-1)+\cdots+1+0=\dfrac{k(k+1)}{2}$（連續整數的和，見 [3.1](#u3-1) 的「三個常用的和」）。
+    一路代下去：$a_k=k+{(k-1)}+\cdots+1+0=\dfrac{k{(k+1)}}{2}$（連續整數的和，見 [3.1](#u3-1) 的「三個常用的和」）。
 
-    **換回 n（答案：$\frac{\lg n(\lg n+1)}{2}$）**：$k=\lg n$，
+    **換回 n（答案：$\frac{\lg n{(\lg n+1)}}{2}$）**：$k=\lg n$，
 
     $$T(n)=\frac{\lg n\,(\lg n+1)}{2}=\Theta(\lg^2n)$$
 
-    **驗算**：$T(2)=T(1)+1=1$、$T(4)=T(2)+2=3$、$T(8)=3+3=6$，公式 $\frac{3\times4}2=6$ ✓。
+    **n 不是 2 的次方時（加分）**：設 $2^k\le n\lt2^{k+1}$，$T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$，每一項介於 $k-i$ 和 $k-i+1$ 之間，所以 $\frac{k{(k+1)}}2\le T(n)\lt\frac{k{(k+1)}}2+k$，一樣是 $\Theta(\lg^2n)$。
 
-    **n 不是 2 的次方時（加分）**：設 $2^k\le n<2^{k+1}$，$T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$，每一項介於 $k-i$ 和 $k-i+1$ 之間，所以 $\frac{k(k+1)}2\le T(n)<\frac{k(k+1)}2+k$，一樣是 $\Theta(\lg^2n)$。我用程式算到 $n=1000$，都在這個範圍內。
+    答案卷可以寫：Assume $\log$ is base 2. First let $n=2^k$ and $a_k=T(2^k)$. Since $\lfloor2^k/2\rfloor=2^{k-1}$, we get $a_k=a_{k-1}+k$ with $a_0=T(1)=0$, so $a_k=1+2+\cdots+k=\frac{k{(k+1)}}2$. With $k=\lg n$, $T(n)=\frac{\lg n{(\lg n+1)}}2=\Theta(\lg^2n)$. For a general $n$ with $2^k\le n\lt2^{k+1}$, $T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$, and each term lies in $[k-i,\,k-i+1)$, so $\frac{k{(k+1)}}2\le T(n)\lt\frac{k{(k+1)}}2+k$, where $k=\lfloor\lg n\rfloor$. Hence $T(n)=\Theta(\lg^2n)$.
+
+    **驗算**　$T(2)=T(1)+1=1$、$T(4)=T(2)+2=3$、$T(8)=3+3=6$，公式 $\frac{3\times4}2=6$ ✓。我也用程式算到 $n=5000$：2 的次方都等於公式，其他的 $n$ 都在上面的範圍內。
 
 #### 觀念小考
 
@@ -3840,7 +4040,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
 4. 5
 
 ??? quiz "看解析"
-    **C**。算 $a_4$ 要用到 $a_3$ 和 $a_0$，所以 $a_0$ 到 $a_3$ 都要給（114 Q6 就是給 $a_0=a_1=a_2=a_3=1$）。用到 $a_{n-k}$ 的遞迴要 $k$ 個初始值；特徵方程也是 $k$ 次，有 $k$ 個係數要解。
+    **C**。算 $a_4$ 要用到 $a_3$ 和 $a_0$，所以 $a_0$ 到 $a_3$ 都要給（[114 Q6](#ex-114-q6) 就是給 $a_0=a_1=a_2=a_3=1$）。用到 $a_{n-k}$ 的遞迴要 $k$ 個初始值；特徵方程也是 $k$ 次，有 $k$ 個係數要解。
 
 </div>
 
@@ -3943,9 +4143,9 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
 
 ### 4.7 考古題變化題 {#u4-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 112 Q7、114 Q6・改條件）$n$ 格停車位排成一排，機車佔 1 格、汽車佔 2 格、公車佔 3 格，要把 $n$ 格剛好停滿。(a) 寫出停法數 $a_n$ 的遞迴式和初始值，並算出 $a_6$ (b) 如果汽車有 2 種顏色（機車、公車只有一種），$b_6$ 是多少？
+**考古變化 1.**（改自 [112 Q7](#ex-112-q7)、[114 Q6](#ex-114-q6)・改條件）$n$ 格停車位排成一排，機車佔 1 格、汽車佔 2 格、公車佔 3 格，要把 $n$ 格剛好停滿。(a) 寫出停法數 $a_n$ 的遞迴式和初始值，並算出 $a_6$ (b) 如果汽車有 2 種顏色（機車、公車只有一種），$b_6$ 是多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只有 1 格、3 格兩種車；這題三種長度，「看最後一台」會分成三種情況。原題筆記也提醒過，可能會換成這種考法。
@@ -3958,7 +4158,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
     我用程式把所有停法列出來數過，答案一樣。
 
 
-**考古變化 2.**（改自 114 Q6・改數字）程式 P1 每次跑 1 秒；P2 每次跑 2 秒，而且有 2 種不同的任務。把 $n$ 秒剛好填滿的排法有 $a_n$ 種，寫出遞迴式，並解出一般式。
+**考古變化 2.**（改自 [114 Q6](#ex-114-q6)・改數字）程式 P1 每次跑 1 秒；P2 每次跑 2 秒，而且有 2 種不同的任務。把 $n$ 秒剛好填滿的排法有 $a_n$ 種，寫出遞迴式，並解出一般式。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題 P2 跑 4 秒，特徵方程是 4 次、根不好算；這題 P2 跑 2 秒，特徵根是整數，可以一路解到底。
@@ -3970,7 +4170,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
     我用程式把 $n\le12$ 的排法全部列出來數過，跟公式一樣。
 
 
-**考古變化 3.**（改自 111 Q6・改條件）長度 $n$ 的三進位字串（由 0、1、2 組成）中，沒有兩個 0 相鄰的有 $a_n$ 個。寫出遞迴式和初始值，並求 $a_6$。
+**考古變化 3.**（改自 [111 Q6](#ex-111-q6)・改條件）長度 $n$ 的三進位字串（由 0、1、2 組成）中，沒有兩個 0 相鄰的有 $a_n$ 個。寫出遞迴式和初始值，並求 $a_6$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：二進位換成三進位，「最後一位不是 0」的情況從 1 種變成 2 種，遞迴的係數會跟著變。
@@ -3983,7 +4183,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
     我用程式把所有情況列出來數過，答案一樣。
 
 
-**考古變化 4.**（改自 113 Q9・改條件）解 $a_{n+2}+4a_n=0$，$a_0=1$、$a_1=2$。
+**考古變化 4.**（改自 [113 Q9](#ex-113-q9)・改條件）解 $a_{n+2}+4a_n=0$，$a_0=1$、$a_1=2$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題的特徵根 $\pm i$ 長度是 1；這題是 $\pm2i$，長度 $\rho=2$，答案要多乘 $2^n$。
@@ -3995,10 +4195,10 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
     我用程式把遞迴算到 $n=19$，跟公式一樣。
 
 
-**考古變化 5.**（改自 111 Q7・改數字）$p_n=p_{n-1}-0.2\,p_{n-2}$，$p_0=0$、$p_1=1$。(a) 特徵根是實數還是複數？(b) 第一個讓 $p_n<0.01$ 的 $n$ 是多少？
+**考古變化 5.**（改自 [111 Q7](#ex-111-q7)・改數字）$p_n=p_{n-1}-0.2\,p_{n-2}$，$p_0=0$、$p_1=1$。(a) 特徵根是實數還是複數？(b) 第一個讓 $p_n\lt 0.01$ 的 $n$ 是多少？
 
 ??? quiz "看完整解答"
-    - **跟原題差在哪**：原題係數 0.3，判別式 $1-1.2<0$，特徵根是複數；這題係數 0.2，判別式 $1-0.8=0.2>0$，特徵根是兩個實數 $\frac{1\pm\sqrt{0.2}}{2}\approx0.724,\ 0.276$，都在 0 和 1 之間，數列會一路遞減到 0，不會正負震盪。
+    - **跟原題差在哪**：原題係數 0.3，判別式 $1-1.2\lt 0$，特徵根是複數；這題係數 0.2，判別式 $1-0.8=0.2\gt 0$，特徵根是兩個實數 $\frac{1\pm\sqrt{0.2}}{2}\approx0.724,\ 0.276$，都在 0 和 1 之間，數列會一路遞減到 0，不會正負震盪。
     - **(b) 直接遞推比解公式快**（每一步 $p_n=p_{n-1}-0.2\,p_{n-2}$）：
 
         | $n$ | $p_n$ |
@@ -4025,7 +4225,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
     我用程式以分數精確地遞推過，答案一樣。
 
 
-**考古變化 6.**（改自 114 Q9・換數字）$a_n>0$，$a_{n+2}^2-5a_{n+1}^2+6a_n^2=4n$，$a_0=2$、$a_1=3$。求 $a_n$。
+**考古變化 6.**（改自 [114 Q9](#ex-114-q9)・換數字）$a_n\gt 0$，$a_{n+2}^2-5a_{n+1}^2+6a_n^2=4n$，$a_0=2$、$a_1=3$。求 $a_n$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：一樣先換元 $b_n=a_n^2$ 變成線性；特徵根換成 2、3，右邊換成 $4n$。
@@ -4039,7 +4239,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
     我用程式把遞迴算到 $n=21$，跟公式一樣。
 
 
-**考古變化 7.**（改自 101 Q2・改遞迴）解 $T(1)=1$、$T(n)=4T(n/2)+n^2$（$n=2^k$）。
+**考古變化 7.**（改自 [101 Q2](#ex-101-q2)・改遞迴）解 $T(1)=1$、$T(n)=4T(n/2)+n^2$（$n=2^k$）。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題每層只加 $\log n$、只遞迴一次；這題遞迴 4 次又加 $n^2$，要先「除掉 $4^k$」才好一路加下去。
@@ -4156,7 +4356,7 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
 - $d$ 整除 $a$、$b$ ⇒ $d$ 整除 $r=a-qb$。
 - $d$ 整除 $b$、$r$ ⇒ $d$ 整除 $a=qb+r$。
 
-公因數一樣，最大的那個當然也一樣：$\gcd(a,b)=\gcd(b,r)$。每做一步數字就變小（$r<b$），一定會做到餘數是 0；這時 $\gcd(g,0)=g$（任何數都整除 0），所以最後那個除數 $g$ 就是答案。
+公因數一樣，最大的那個當然也一樣：$\gcd(a,b)=\gcd(b,r)$。每做一步數字就變小（$r\lt b$），一定會做到餘數是 0；這時 $\gcd(g,0)=g$（任何數都整除 0），所以最後那個除數 $g$ 就是答案。
 
 $\gcd(48,18)$：
 
@@ -4345,7 +4545,7 @@ $\gcd(a,b)=\gcd(b,a\bmod b)$，一直做到餘數為 0。
 !!! example "113 Q4（10%）：$a,b$ 互質時，怎麼用歐幾里得演算法求 $a^{-1}\pmod b$"
     1. 用歐幾里得演算法算 $\gcd(a,b)=1$，記下每一步 $r_{i}=r_{i-2}-q_ir_{i-1}$。
     2. 從最後一步往回代，把 1 寫成 $ax+by=1$（擴展歐幾里得）。
-    3. 兩邊 mod $b$：$ax\equiv1$，所以 $a^{-1}\equiv x\pmod b$，若 $x<0$ 加上 $b$。
+    3. 兩邊 mod $b$：$ax\equiv1$，所以 $a^{-1}\equiv x\pmod b$，若 $x\lt 0$ 加上 $b$。
 
     **舉例**：求 $17^{-1}\bmod 43$。
     $43=2\cdot17+9$、$17=1\cdot9+8$、$9=1\cdot8+1$。
@@ -4373,12 +4573,12 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
 !!! example "113 Q3（10%）：證明質數有無限多個"
     反證：假設質數只有 $p_1,\dots,p_k$。令 $N=p_1p_2\cdots p_k+1$。
 
-    $N>1$，所以 $N$ 有某個質因數 $p$。$p$ 一定是某個 $p_i$，但 $N$ 除以任何 $p_i$ 都餘 1，矛盾。∎
+    $N\gt 1$，所以 $N$ 有某個質因數 $p$。$p$ 一定是某個 $p_i$，但 $N$ 除以任何 $p_i$ 都餘 1，矛盾。∎
 
 !!! example "115 A7：最小的正整數 $x$ 使 $2^x\equiv1\pmod{13}$"
     Fermat 小定理：$2^{12}\equiv1$，所以答案（2 的「階」）一定整除 12，只要試 $1,2,3,4,6,12$。
 
-    **為什麼一定整除 12**：設最小的是 $x$，把 12 寫成 $12=qx+r$（$0\le r<x$）。$2^{12}=(2^x)^q\cdot2^r\equiv2^r$，又 $2^{12}\equiv1$，所以 $2^r\equiv1$。$r$ 比 $x$ 小，又不能違反「$x$ 最小」，只能 $r=0$。
+    **為什麼一定整除 12**：設最小的是 $x$，把 12 寫成 $12=qx+r$（$0\le r\lt x$）。$2^{12}=(2^x)^q\cdot2^r\equiv2^r$，又 $2^{12}\equiv1$，所以 $2^r\equiv1$。$r$ 比 $x$ 小，又不能違反「$x$ 最小」，只能 $r=0$。
 
     $2^1=2$、$2^2=4$、$2^3=8$、$2^4=16\equiv3$、$2^6=64\equiv12$，都不是 1。**答案 12。**
 
@@ -4387,7 +4587,7 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
 1. 算 $d=\gcd(a,n)$。
 2. $d\nmid b$：**無解**。
 3. $d=1$：$x\equiv a^{-1}b\pmod n$，只有一個解。例：$7x\equiv4\pmod{10}$，$7^{-1}\equiv3$，$x\equiv3\times4=12\equiv2$。驗算 $7\times2=14\equiv4$ ✓。
-4. $d>1$ 且 $d\mid b$：全部除以 $d$ 再解，mod $n$ 會有 $d$ 個解。例：$6x\equiv4\pmod{10}$，$d=2$。
+4. $d\gt 1$ 且 $d\mid b$：全部除以 $d$ 再解，mod $n$ 會有 $d$ 個解。例：$6x\equiv4\pmod{10}$，$d=2$。
     - **為什麼可以除**：$6x\equiv4\pmod{10}$ 就是 $6x-4=10k$。整個整數等式除以 2：$3x-2=5k$，也就是 $3x\equiv2\pmod5$。**模數也要一起除**。
     - **解**：$3^{-1}\equiv2\pmod5$（$3\times2=6\equiv1$），$x\equiv2\times2=4\pmod5$。
     - **為什麼 mod 10 有 2 個解**：mod 5 餘 4 的數是 4、9、14、19……，在 0～9 裡有 **4 和 9** 兩個。一般來說，mod $\frac nd$ 的一個解，放回 mod $n$ 會變成 $d$ 個。
@@ -4712,7 +4912,7 @@ $$\begin{aligned}x&\equiv2\pmod3\\x&\equiv3\pmod5\\x&\equiv2\pmod7\end{aligned}$
     - **消掉 $n$**：$21$ 和 $14$ 的最小公倍數是 42，所以用 $3(14n+3)-2(21n+4)=42n+9-42n-8=1$。
     - **證明**：設 $d=\gcd(21n+4,\,14n+3)$。$d$ 整除兩者，就整除它們的任何整數線性組合，所以 $d\mid1$，$d=1$。∎
 
-    我用程式檢查過 $-2000\le n<2000$，最大公因數都是 1。
+    我用程式檢查過 $-2000\le n\lt 2000$，最大公因數都是 1。
 
 
 **考古變化 2.**（改自 112 Q8・反過來問）原題證明了 $a\equiv b\pmod n\Rightarrow\gcd(a,n)=\gcd(b,n)$。反過來，如果 $\gcd(a,n)=\gcd(b,n)$，一定有 $a\equiv b\pmod n$ 嗎？證明或舉反例。
@@ -4853,12 +5053,12 @@ $$\begin{aligned}x&\equiv2\pmod3\\x&\equiv3\pmod5\\x&\equiv2\pmod7\end{aligned}$
 
 **標籤怎麼算**：從左到右一個一個算。以某個數結尾的最長遞增，是「前面比它小的數裡，遞增長度最大的那個」再加 1（前面沒有比它小的就是 1）；遞減同理，看前面比它大的。例如 4：前面比它小的有 3、1，遞增長度都是 1，所以 4 是 $1+1=2$；前面沒有比 4 大的，遞減長度是 1，標籤 (2,1)。
 
-**標籤一定兩兩不同**：任取兩個位置，前面的數叫 $a$、後面的叫 $b$（數都不同，所以不是 $a<b$ 就是 $a>b$）：
+**標籤一定兩兩不同**：任取兩個位置，前面的數叫 $a$、後面的叫 $b$（數都不同，所以不是 $a\lt b$ 就是 $a\gt b$）：
 
-- $a<b$：任何以 $a$ 結尾的遞增子序列，後面接上 $b$ 還是遞增，所以 $b$ 的遞增長度至少比 $a$ 多 1。
-- $a>b$：同理，$b$ 的遞減長度至少比 $a$ 多 1。
+- $a\lt b$：任何以 $a$ 結尾的遞增子序列，後面接上 $b$ 還是遞增，所以 $b$ 的遞增長度至少比 $a$ 多 1。
+- $a\gt b$：同理，$b$ 的遞減長度至少比 $a$ 多 1。
 
-不管哪一種，兩個標籤至少有一個座標不一樣。例：1 和 4（$1<4$），4 的遞增長度 2 比 1 的遞增長度 1 多；3 和 2（$3>2$），2 的遞減長度 2 比 3 的遞減長度 1 多。
+不管哪一種，兩個標籤至少有一個座標不一樣。例：1 和 4（$1\lt 4$），4 的遞增長度 2 比 1 的遞增長度 1 多；3 和 2（$3\gt 2$），2 的遞減長度 2 比 3 的遞減長度 1 多。
 
 **鴿籠登場**：假設沒有長度 3 的遞增，也沒有長度 3 的遞減，標籤的兩個座標都只能是 1 或 2，只有 $2\times2=4$ 種（籠子）。5 個數（鴿子）的標籤兩兩不同，卻只有 4 種可以用，不可能。所以 5 個數一定有長度 3 的單調子序列。
 
@@ -4916,10 +5116,10 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 !!! example "114 Q4（10%）：找 10 個相異實數，沒有長度 3 的遞增或遞減子序列"
     **陷阱題**：$n=2$ 時，任何 $2^2+1=5$ 個相異數就一定有長度 3 的單調子序列。10 個更不可能，**答案是不存在**，要寫出證明。
 
-    **證明**：對每個位置 $i$ 記 $(x_i,y_i)$＝以它結尾的最長遞增、最長遞減子序列長度。若都 $\le2$，只有 $2\times2=4$ 種組合，5 個以上的位置必有 $i<j$ 的組合相同。但若 $a_i<a_j$，則 $x_j\ge x_i+1$；若 $a_i>a_j$，則 $y_j\ge y_i+1$，矛盾。∎
+    **證明**：對每個位置 $i$ 記 $(x_i,y_i)$＝以它結尾的最長遞增、最長遞減子序列長度。若都 $\le2$，只有 $2\times2=4$ 種組合，5 個以上的位置必有 $i\lt j$ 的組合相同。但若 $a_i\lt a_j$，則 $x_j\ge x_i+1$；若 $a_i\gt a_j$，則 $y_j\ge y_i+1$，矛盾。∎
 
 !!! example "112 Q3（10%）：25 個大小都不同的倉庫，至少能找到幾個形成「前一個比後一個大」的連續收集點"
-    題意是保證存在的單調子序列長度。$25\ge4^2+1=17$，所以一定有長度 5 的遞增或遞減子序列；但 $25<5^2+1=26$，不保證長度 6。
+    題意是保證存在的單調子序列長度。$25\ge4^2+1=17$，所以一定有長度 5 的遞增或遞減子序列；但 $25\lt 5^2+1=26$，不保證長度 6。
 
     路線可以反著走（遞增反過來就是遞減），所以**答案是 5**。寫答案時要說明這個詮釋。
 
@@ -5036,7 +5236,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 **一個規律**：要證明「兩個數的差（或和）有某種性質」，籠子通常是**餘數**；把兩個同籠的相減，就得到要的東西。
 
 !!! example "100 Q2、106 Q1（各 10%）：整數數列 $x_1,\dots,x_n$。證明對任何 $1\le k\le n$，都有一段連續的子數列，和是 k 的倍數"
-    令 $S_0=0$、$S_j=x_1+x_2+\cdots+x_j$。$S_0,S_1,\dots,S_k$ 共 $k+1$ 個（$k\le n$，所以 $S_k$ 存在），除以 k 的餘數只有 k 種。由鴿籠，有 $i<j$ 使 $S_i\equiv S_j\pmod k$，相減：
+    令 $S_0=0$、$S_j=x_1+x_2+\cdots+x_j$。$S_0,S_1,\dots,S_k$ 共 $k+1$ 個（$k\le n$，所以 $S_k$ 存在），除以 k 的餘數只有 k 種。由鴿籠，有 $i\lt j$ 使 $S_i\equiv S_j\pmod k$，相減：
 
     $$\begin{aligned}S_j-S_i&=x_{i+1}+x_{i+2}+\cdots+x_j\\&\equiv0\pmod k\end{aligned}$$
 
@@ -5049,7 +5249,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 !!! example "100 Q7(c)（10%）、110 Q3（20%）：選出夠多的數，一定有一個整除另一個"
     每個正整數都能寫成 $2^k\cdot m$（m 是奇數，把 2 一直除到除不盡為止），m 叫它的**奇數部分**。例：$24=2^3\times3$、$12=2^2\times3$，奇數部分都是 3。
 
-    **為什麼奇數部分一樣就會整除**：設 $a=2^im$、$b=2^jm$、$i<j$，則 $\frac ba=2^{j-i}$ 是整數，所以 $a\mid b$（例：$12\mid24$）。
+    **為什麼奇數部分一樣就會整除**：設 $a=2^im$、$b=2^jm$、$i\lt j$，則 $\frac ba=2^{j-i}$ 是整數，所以 $a\mid b$（例：$12\mid24$）。
 
     - **100 Q7(c)**：$1\sim n$ 裡每個數的奇數部分都是 $\le n$ 的奇數，只有 $\lfloor\frac{n+1}2\rfloor$ 種（就是 $1\sim n$ 裡奇數的個數，例如 $n=10$ 有 1、3、5、7、9 五個，$\lfloor\frac{11}2\rfloor=5$）。選 $\lfloor\frac{n+1}2\rfloor+1$ 個，一定有兩個奇數部分相同。∎
     - **110 Q3(a)**：$1\sim336$ 有 168 個奇數，選 169 個就一定有 $x\mid y$。
@@ -5217,12 +5417,12 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 **W-2.** 一個棋手 30 天內一共下了 45 盤棋，每天至少下 1 盤。證明有連續幾天，剛好一共下了 14 盤。
 
 ??? quiz "看參考答案"
-    令 $a_i$ ＝ 前 $i$ 天一共下了幾盤。每天至少 1 盤，所以 $1\le a_1<a_2<\cdots<a_{30}=45$。再看 $a_1+14<a_2+14<\cdots<a_{30}+14$，都在 15 到 59 之間。
+    令 $a_i$ ＝ 前 $i$ 天一共下了幾盤。每天至少 1 盤，所以 $1\le a_1\lt a_2\lt \cdots\lt a_{30}=45$。再看 $a_1+14\lt a_2+14\lt \cdots\lt a_{30}+14$，都在 15 到 59 之間。
 
     - **鴿子**：這 60 個數。
     - **籠子**：1 到 59，共 59 種值。
 
-    60 ＞ 59，有兩個相等。同一組裡的數兩兩不同（嚴格遞增），所以一定是 $a_j=a_i+14$（$i<j$）：第 $i+1$ 天到第 $j$ 天，剛好下了 14 盤。∎
+    60 ＞ 59，有兩個相等。同一組裡的數兩兩不同（嚴格遞增），所以一定是 $a_j=a_i+14$（$i\lt j$）：第 $i+1$ 天到第 $j$ 天，剛好下了 14 盤。∎
 
     我用程式隨機產生了兩萬種下法，每一種都找得到這樣的連續幾天。
 
@@ -5311,7 +5511,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 ??? quiz "看完整解答"
     - **跟原題差在哪**：(a) 換數字；(b) 反過來，給長度問最少要幾個。
     - **定理**：$n^2+1$ 個相異的數，一定有長度 $n+1$ 的遞增或遞減子序列；$n^2$ 個不一定。
-    - **(a)**：$50\ge7^2+1=50$，所以一定有長度 8 的；$50<8^2+1=65$，不保證長度 9。答案 **8**。
+    - **(a)**：$50\ge7^2+1=50$，所以一定有長度 8 的；$50\lt 8^2+1=65$，不保證長度 9。答案 **8**。
     - **(b)**：要長度 10，取 $n=9$：$9^2+1=$ **82** 個。81 個不夠：把 81 個數分成 9 組，組內遞增、組間遞減（跟上一題同樣的構造），最長的遞增、遞減子序列都只有 9。
 
     我用程式建了那個 81 個數的反例，最長的單調子序列確實只有 9。
@@ -5352,7 +5552,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     - **跟原題差在哪**：原題給了選幾個要你證明；這題反過來，要自己算出「最少幾個」，還要舉反例說明少一個不夠。
     - **籠子**：每個數寫成 $2^k\cdot m$（$m$ 是奇數），$m$ 只能是 1 到 299 的奇數，共 150 種。
     - **鴿子**：選 151 個數，一定有兩個的奇數部分相同，它們只差一個 2 的次方，小的整除大的。
-    - **150 個不夠**：選 $151,152,\dots,300$，最小的數的兩倍 $302>300$，誰都不整除誰。
+    - **150 個不夠**：選 $151,152,\dots,300$，最小的數的兩倍 $302\gt 300$，誰都不整除誰。
     - **答案**：**151** 個。
 
     我用程式數過奇數部分剛好 150 種，也檢查過 151 到 300 裡沒有誰整除誰。
@@ -5542,7 +5742,7 @@ $f:A\to B$，$|A|=m$、$|B|=n$：
 
 **數一對一的方法**：$A$ 的第一個元素有 $n$ 個地方可以去，第二個不能跟第一個一樣，剩 $n-1$ 個……就是從 $n$ 個裡排 $m$ 個。
 
-**最後一欄的理由**：$m>n$ 時不可能一對一，這就是鴿籠原理（$m$ 隻鴿子放進 $n$ 個籠子，一定有兩隻同籠，也就是有兩個元素送到同一個地方）；$m<n$ 時不可能映成（$A$ 只有 $m$ 個元素，最多打到 $m$ 個地方，蓋不滿 $B$）。兩個都要成立，就只能 $m=n$。
+**最後一欄的理由**：$m\gt n$ 時不可能一對一，這就是鴿籠原理（$m$ 隻鴿子放進 $n$ 個籠子，一定有兩隻同籠，也就是有兩個元素送到同一個地方）；$m\lt n$ 時不可能映成（$A$ 只有 $m$ 個元素，最多打到 $m$ 個地方，蓋不滿 $B$）。兩個都要成立，就只能 $m=n$。
 
 #### 邏輯：→ 只有「前真後假」才是假
 
@@ -5911,13 +6111,13 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 
 **C-3.** 下面哪一個**不是**偏序？
 
-1. 整數上的「$a<b$」
+1. 整數上的「$a\lt b$」
 2. 整數上的「$a\le b$」
 3. 集合上的「$A\subseteq B$」
 4. 正整數上的「a 整除 b」
 
 ??? quiz "看解析"
-    **A**。$<$ 不反身（$a<a$ 不成立）。它叫嚴格偏序（strict order），Hasse 圖畫的就是它，但偏序的定義要求反身。
+    **A**。$\lt $ 不反身（$a\lt a$ 不成立）。它叫嚴格偏序（strict order），Hasse 圖畫的就是它，但偏序的定義要求反身。
 
 </div>
 
@@ -6494,12 +6694,12 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式把 7 的所有分割列出來，平方和是 17 的只有 3＋2＋2。
 
 
-**考古變化 9.**（改自 104 Q1(a)・延伸判斷）下面哪些是偏序？不是的話，說出哪個性質不成立。(a) $\mathbb Z$ 上的 $\le$ (b) $\mathbb Z$ 上的 $<$ (c) $\mathbb Z^+$ 上的整除 (d) $\mathbb Z-\{0\}$ 上的整除
+**考古變化 9.**（改自 104 Q1(a)・延伸判斷）下面哪些是偏序？不是的話，說出哪個性質不成立。(a) $\mathbb Z$ 上的 $\le$ (b) $\mathbb Z$ 上的 $\lt $ (c) $\mathbb Z^+$ 上的整除 (d) $\mathbb Z-\{0\}$ 上的整除
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只問定義；這題要拿定義（反身、反對稱、遞移）一個一個檢查。
     - **(a) 是**：$x\le x$；$x\le y$、$y\le x$ 推得 $x=y$；$\le$ 可以遞移。而且任兩個都能比，是全序。
-    - **(b) 不是**：不反身，$x<x$ 不成立。
+    - **(b) 不是**：不反身，$x\lt x$ 不成立。
     - **(c) 是**：$x\mid x$；正整數 $x\mid y$、$y\mid x$ 推得 $x=y$；$x\mid y$、$y\mid z$ 推得 $x\mid z$。但不是全序（2 和 3 不能比）。
     - **(d) 不是**：反對稱不成立，$2\mid-2$ 而且 $-2\mid2$，但 $2\ne-2$。
     - **答案**：(a)、(c) 是偏序。
@@ -6538,7 +6738,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題是 $\mathbb N\times\mathbb N$ 對到 $\mathbb N$；這題是比較簡單的 $\mathbb Z$ 對到 $\mathbb Z^+$，但一樣要給公式、證明一對一和映成。
     - **想法**：正整數送到偶數，0 和負數送到奇數：$0,1,-1,2,-2,\dots$ 依序對到 $1,2,3,4,5,\dots$。
-    - **公式**：$f(n)=2n$（$n>0$）；$f(n)=-2n+1$（$n\le0$）。
+    - **公式**：$f(n)=2n$（$n\gt 0$）；$f(n)=-2n+1$（$n\le0$）。
     - **一對一**：兩個正數 $2m=2n$ ⇒ $m=n$；兩個非正數 $-2m+1=-2n+1$ ⇒ $m=n$；一正一非正的話，一個是偶數、一個是奇數，不可能相等。
     - **映成**：偶數 $2k$ 是 $f(k)$；奇數 $2k+1$（$k\ge0$）是 $f(-k)$。∎
 
@@ -7618,7 +7818,7 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 
     所以 $\deg(v_0)=1$；同理 $\deg(v_k)=1$。$v_0\ne v_k$，所以至少 2 個。∎
 
-    **(a) 證法二：數度數**。n 個點的樹有 $n-1$ 條邊，度數總和 $2n-2$。樹連通、$n\ge2$，每個點度數至少 1。如果度數 1 的點最多只有 1 個，其他 $n-1$ 個點度數都至少 2，總和至少 $1+2(n-1)=2n-1>2n-2$，矛盾。∎
+    **(a) 證法二：數度數**。n 個點的樹有 $n-1$ 條邊，度數總和 $2n-2$。樹連通、$n\ge2$，每個點度數至少 1。如果度數 1 的點最多只有 1 個，其他 $n-1$ 個點度數都至少 2，總和至少 $1+2(n-1)=2n-1\gt 2n-2$，矛盾。∎
 
     **(b) 不能**。路徑 $P_n$（n 個點排成一直線）是一棵樹，不管 n 多大都**只有 2 個**度數 1 的點（兩端）。所以不論 α 多大，「至少 β＞2 個」都有反例。
 
@@ -7630,7 +7830,7 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 
     **反證**：假設 G 不連通，取 x、y 在不同的連通分量（connected component），兩個分量的點數是 a、b，$a+b\le n$。x 的鄰居只能在自己的分量裡，最多 $a-1$ 個；y 最多 $b-1$ 個。
 
-    $$\begin{aligned}&\deg(x)+\deg(y)\\&\le(a-1)+(b-1)\\&\le n-2<n-1\end{aligned}$$
+    $$\begin{aligned}&\deg(x)+\deg(y)\\&\le(a-1)+(b-1)\\&\le n-2\lt n-1\end{aligned}$$
 
     跟題目矛盾，所以 G 連通。∎
 
@@ -7695,13 +7895,13 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
 <div class="viz" data-viz="graph" data-edges="a1-b1, a1-b2, a1-b3, a2-b1, a2-b2, a2-b3, a3-b1, a3-b2, a3-b3" data-algo="show" data-static data-pos="a1:0,0 a2:1.3,0 a3:2.6,0 b1:0,1.5 b2:1.3,1.5 b3:2.6,1.5" data-title="K₃,₃：6 個點、9 條邊（三間房子接三種管線）"></div>
 
-- $K_5$：$v=5$、$e=10$，但 $3v-6=9<10$，不是平面圖。
-- $K_{3,3}$：$v=6$、$e=9$。$3v-6=12$ 判斷不出來；它是二分圖、沒有三角形，用 $2v-4=8<9$，不是平面圖。
+- $K_5$：$v=5$、$e=10$，但 $3v-6=9\lt 10$，不是平面圖。
+- $K_{3,3}$：$v=6$、$e=9$。$3v-6=12$ 判斷不出來；它是二分圖、沒有三角形，用 $2v-4=8\lt 9$，不是平面圖。
 
 **$e\le3v-6$ 只是必要條件**：邊數超過一定不是平面圖；沒超過**不代表**是，$K_{3,3}$ 就是例子。（Kuratowski 定理：一個圖是平面圖，若且唯若它不含 $K_5$ 或 $K_{3,3}$ 的細分，知道名字就好。）
 
-!!! example "100 Q4（10%）：(a) 簡單平面圖、$n>2$ 時 $m\le3n-6$ (b) G 是平面圖、$n>10$ 時，補圖 $\bar G$ 不是平面圖"
-    **(a)** 如果 $m<3$，$3n-6\ge3>m$，直接成立。$m\ge3$ 時，先處理連通的情況：每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面，所以 $3f\le2m$；代進 Euler 公式 $n-m+f=2$，得 $2\le n-m+\frac{2m}3$，也就是 $m\le3n-6$。
+!!! example "100 Q4（10%）：(a) 簡單平面圖、$n\gt 2$ 時 $m\le3n-6$ (b) G 是平面圖、$n\gt 10$ 時，補圖 $\bar G$ 不是平面圖"
+    **(a)** 如果 $m\lt 3$，$3n-6\ge3\gt m$，直接成立。$m\ge3$ 時，先處理連通的情況：每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面，所以 $3f\le2m$；代進 Euler 公式 $n-m+f=2$，得 $2\le n-m+\frac{2m}3$，也就是 $m\le3n-6$。
 
     G 不連通時，在不同的連通分量之間加邊把它們連起來，仍然是簡單平面圖，邊只變多；加邊後的圖符合 $m'\le3n-6$，原本的 $m\le m'$ 也符合。∎
 
@@ -7711,7 +7911,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
     （兩邊乘 2：$n^2-n\le12n-24$，移項得 $n^2-13n+24\le0$。）
 
-    $n=11$ 時 $121-143+24=2>0$；這個二次式的對稱軸在 $n=6.5$，$n\ge11$ 之後只會越來越大，一直大於 0。所以 $n\ge11$ 時不可能兩個都是平面圖，$\bar G$ 不是平面圖。∎
+    $n=11$ 時 $121-143+24=2\gt 0$；這個二次式的對稱軸在 $n=6.5$，$n\ge11$ 之後只會越來越大，一直大於 0。所以 $n\ge11$ 時不可能兩個都是平面圖，$\bar G$ 不是平面圖。∎
 
 !!! example "105 Q6（15%）：girth 是 g 的簡單平面圖滿足 $\epsilon\le\frac{g}{g-2}(\nu-2)$（ν 是點數、ε 是邊數）。畫出 $K_5$、$K_{3,3}$，並證明它們不是平面圖"
     - **$K_5$**：最短的環是三角形，$g=3$。如果是平面圖，$\epsilon\le\frac31(5-2)=9$，但 $K_5$ 有 10 條邊，矛盾。
@@ -7896,14 +8096,14 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     我用程式隨機產生 300 個最小度數至少 2 的圖，找出最長的環，每一個都符合。
 
 
-**考古變化 3.**（改自 104 Q6・改條件）簡單圖 $G$ 有 $n\ge2$ 個點、$m$ 條邊。證明：如果 $m>\binom{n-1}{2}$，$G$ 一定連通。再說明 $m=\binom{n-1}{2}$ 時為什麼不一定。
+**考古變化 3.**（改自 104 Q6・改條件）簡單圖 $G$ 有 $n\ge2$ 個點、$m$ 條邊。證明：如果 $m\gt \binom{n-1}{2}$，$G$ 一定連通。再說明 $m=\binom{n-1}{2}$ 時為什麼不一定。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題用「度數和」當條件；這題改用「邊數」，一樣用反證法：不連通時邊數最多能有多少。
     - **反證**：假設 $G$ 不連通，把點分成兩群：一個連通分量（$a$ 個點）和其他的點（$b$ 個點），$a+b=n$、$a,b\ge1$。兩群之間沒有邊，所以 $m\le\binom a2+\binom b2$。
     - **$\binom a2+\binom b2$ 最大是多少**：$a,b$ 越不平均越大，最大是 $a=n-1$、$b=1$（或反過來）：$\binom{n-1}{2}+0$。
         - 理由：$\binom a2+\binom b2=\frac{a^2+b^2-n}{2}$，$a+b$ 固定時 $a^2+b^2$ 在兩端最大。
-    - **矛盾**：$m\le\binom{n-1}{2}$，跟 $m>\binom{n-1}{2}$ 矛盾，所以 $G$ 連通。∎
+    - **矛盾**：$m\le\binom{n-1}{2}$，跟 $m\gt \binom{n-1}{2}$ 矛盾，所以 $G$ 連通。∎
     - **剛好等於時不一定**：$K_{n-1}$ 加上一個孤立點，邊數剛好 $\binom{n-1}{2}$，但不連通。
 
     我用程式把 $n\le6$ 的所有簡單圖都檢查過，邊數超過 $\binom{n-1}{2}$ 的都連通。
@@ -7936,7 +8136,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題是 $m\le3n-6$（每個面至少 3 條邊）；沒有三角形時，每個面至少 4 條邊，界線更緊。
-    - **(a)**：先假設連通、$m\ge3$（$m<3$ 時 $2n-4\ge2>m$ 直接成立）。沒有三角形，每個面至少被 4 條邊圍住；每條邊最多碰到 2 個面，所以 $4f\le2m$，$f\le\frac m2$。代進 Euler 公式 $n-m+f=2$：$2\le n-m+\frac m2$，得 $m\le2n-4$。不連通時，在分量之間加邊（不會產生三角形，也還是平面圖）再套用，原本的邊數更少。∎
+    - **(a)**：先假設連通、$m\ge3$（$m\lt 3$ 時 $2n-4\ge2\gt m$ 直接成立）。沒有三角形，每個面至少被 4 條邊圍住；每條邊最多碰到 2 個面，所以 $4f\le2m$，$f\le\frac m2$。代進 Euler 公式 $n-m+f=2$：$2\le n-m+\frac m2$，得 $m\le2n-4$。不連通時，在分量之間加邊（不會產生三角形，也還是平面圖）再套用，原本的邊數更少。∎
     - **(b)**：$K_{3,3}$ 是二分圖，沒有奇數環，當然沒有三角形；$n=6$、$m=9$。如果是平面圖，$9\le2\times6-4=8$，矛盾。∎
 
 
@@ -8031,14 +8231,14 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 **10-7.** 簡單圖有 n 個點，每個點的度數都至少 $\frac n2$。證明 G 連通。
 
 ??? quiz "看參考答案"
-    任兩點 x、y：$\deg(x)+\deg(y)\ge\frac n2+\frac n2=n>n-1$，套 104 Q6 的結論就連通。
+    任兩點 x、y：$\deg(x)+\deg(y)\ge\frac n2+\frac n2=n\gt n-1$，套 104 Q6 的結論就連通。
 
-    也可以直接證：如果 x、y 不相鄰，它們各自至少有 $\frac n2$ 個鄰居，都在其他 $n-2$ 個點裡。$\frac n2+\frac n2=n>n-2$，由鴿籠一定有共同的鄰居，x、y 之間有長度 2 的路徑。∎
+    也可以直接證：如果 x、y 不相鄰，它們各自至少有 $\frac n2$ 個鄰居，都在其他 $n-2$ 個點裡。$\frac n2+\frac n2=n\gt n-2$，由鴿籠一定有共同的鄰居，x、y 之間有長度 2 的路徑。∎
 
 **10-8.** 說明 $K_{3,3}$ 為什麼要用 $e\le2v-4$，而不能用 $e\le3v-6$ 判斷它不是平面圖。
 
 ??? quiz "看參考答案"
-    $K_{3,3}$ 有 6 個點、9 條邊。$3v-6=12\ge9$，沒有超過，**判斷不出來**（這個條件只是必要條件）。但 $K_{3,3}$ 是二分圖，沒有三角形，每個面至少被 4 條邊圍住，可以用比較嚴格的 $e\le2v-4=8$。$9>8$，所以不是平面圖。
+    $K_{3,3}$ 有 6 個點、9 條邊。$3v-6=12\ge9$，沒有超過，**判斷不出來**（這個條件只是必要條件）。但 $K_{3,3}$ 是二分圖，沒有三角形，每個面至少被 4 條邊圍住，可以用比較嚴格的 $e\le2v-4=8$。$9\gt 8$，所以不是平面圖。
 
 ## 單元 11：群、環、體入門 {#u11}
 
@@ -8235,7 +8435,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 - **環**（ring）$(R,+,\cdot)$：$(R,+)$ 是交換群，乘法有結合律，而且有分配律。例：整數 $\mathbb Z$、$\mathbb Z_n$。
 - **整環**（integral domain）：有乘法單位 1 的交換環，而且**沒有零因子**（$ab=0$ 就一定 $a=0$ 或 $b=0$）。$\mathbb Z_6$ 不是：$2\cdot3=0$。
 - **體**（field）：每個不是 0 的元素都有乘法反元素。例：有理數 $\mathbb Q$、$\mathbb Z_p$（p 是質數：1～p−1 都跟 p 互質，都有模反元素）。$\mathbb Z$ 是整環但不是體（2 沒有整數的倒數）。
-- **$\mathbb Z_n$ 是體 ⇔ n 是質數**：n 是合數時寫成 $n=ab$（$1<a,b<n$），$a\cdot b\equiv0$，有零因子。a 如果有反元素 c，$b=(ca)b=c(ab)=c\cdot0=0$，矛盾，所以不是體。
+- **$\mathbb Z_n$ 是體 ⇔ n 是質數**：n 是合數時寫成 $n=ab$（$1\lt a,b\lt n$），$a\cdot b\equiv0$，有零因子。a 如果有反元素 c，$b=(ca)b=c(ab)=c\cdot0=0$，矛盾，所以不是體。
 
 !!! key "群、環、體題要做什麼"
     | 題目問 | 怎麼做 |
@@ -8275,7 +8475,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     | 3 | 3、4、2、1 | 4 | **是** |
     | 4 | 4、1 | 2 | 否 |
 
-    - **(c)（$\varphi(n)$ 個）**：設 $G=\langle g\rangle$。$g^k$ 的 order 是 $\frac{n}{\gcd(k,n)}$，等於 n ⇔ $\gcd(k,n)=1$。$0\le k<n$ 裡跟 n 互質的有 $\varphi(n)$ 個。
+    - **(c)（$\varphi(n)$ 個）**：設 $G=\langle g\rangle$。$g^k$ 的 order 是 $\frac{n}{\gcd(k,n)}$，等於 n ⇔ $\gcd(k,n)=1$。$0\le k\lt n$ 裡跟 n 互質的有 $\varphi(n)$ 個。
 
 !!! example "107 Q4、Q5（各 10%）：$(\mathbb Z_8,+)$ 中 6 的 order、所有生成元；$(\mathbb Z_{196}^*,\cdot)$ 的大小、25 的反元素"
     - **Q4(a) 6 的 order（4）**：6、12≡4、18≡2、24≡0，加 4 次才回到 0；也可以用 $\frac{8}{\gcd(6,8)}=4$。
