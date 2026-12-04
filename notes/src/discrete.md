@@ -5537,7 +5537,7 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **這題在問什麼**
 
-    - **100 Q7**：$S=\{1,2,\dots,n\}$。$x\sim y$ 是「$x$ 等於 $y$ 乘上 2 的某個次方」（$k$ 可以是負的，所以 $6\sim3$、$3\sim6$ 都成立）。淡色的 (a)(b) 問這是不是等價關係、寫出等價類，在 [7.4](#u7-4) 詳解。(c) 的 $\lfloor x\rfloor$ 是無條件捨去；要證明：從 $S$ 任選 $\lfloor\frac{n+1}2\rfloor+1$ 個數，一定有兩個數 $a,b$，$a$ 是 $b$ 的倍數（$a$ is divisible by $b$）。
+    - **100 Q7**：$S=\{1,2,\dots,n\}$。$x\sim y$ 是「$x$ 等於 $y$ 乘上 2 的某個次方」（$k$ 可以是負的，所以 $6\sim3$、$3\sim6$ 都成立）。淡色的 (a)(b) 問這是不是等價關係、寫出等價類，在 [7.4](#ex-100-q7) 詳解。(c) 的 $\lfloor x\rfloor$ 是無條件捨去；要證明：從 $S$ 任選 $\lfloor\frac{n+1}2\rfloor+1$ 個數，一定有兩個數 $a,b$，$a$ 是 $b$ 的倍數（$a$ is divisible by $b$）。
     - **110 Q3**：(a) 從 1 到 336 選 169 個整數，證明一定有兩個數 $x,y$，一個整除另一個（$x\mid y$ 讀作「$x$ 整除 $y$」，$y$ 是 $x$ 的倍數）。(b) 寫一個把 (a) 推廣的敘述（generalizes）：把 336、169 換成一般的數，而且要說明為什麼對。
     - 兩題是同一個想法：$336={2\times168}$、$169={168+1}$，110 Q3(a) 就是 100 Q7(c) 的 $n=336$。
 
@@ -6174,7 +6174,7 @@ $p\to q$（若 $p$ 則 $q$）只有在 $p$ 真、$q$ 假時是假的；$p$ 是�
     | 題目問 | 怎麼做 |
     |---|---|
     | 某種關係有幾個 | 數獨立的選擇單位：對角線每格、每一對 $(i,j),(j,i)$；每個單位幾種選法，相乘（[7.1](#u7-1)） |
-    | 恰好含 $k$ 個有序對 | 對角線的一格算 1 個、一對算 2 個，把 $k$ 拆開再組合（113 Q7） |
+    | 恰好含 $k$ 個有序對 | 對角線的一格算 1 個、一對算 2 個，把 $k$ 拆開再組合（[113 Q7](#ex-113-q7)） |
     | 逆像 $f^{-1}(S)$ | 「誰被送進 $S$」，其他元素都不能送進 $S$ |
     | 運算有沒有交換、結合律 | 不成立：舉一個反例；成立：展開證明 |
     | 真值表、等價 | 先算中間欄；$p\to q$ 只有前真後假是假；對偶等價、逆命題不等價 |
@@ -6183,7 +6183,7 @@ $p\to q$（若 $p$ 則 $q$）只有在 $p$ 真、$q$ 假時是假的；$p$ 是�
 
 !!! read "還不懂？看別人怎麼講"
     - **影片**：[清大趙啟超・離散數學](https://www.junyiacademy.org/topics/c-nthu-ocw-cid-288) 第 6R–8R 講 Relations。
-    - **中文筆記**：師大離散〈[遞迴與數學歸納法](https://hackmd.io/@NTNUCSIE112/DM109-2_3)〉，弱歸納、強歸納的寫法，可以配 114 Q2「用良序原理證明歸納法」一起看。
+    - **中文筆記**：師大離散〈[遞迴與數學歸納法](https://hackmd.io/@NTNUCSIE112/DM109-2_3)〉，弱歸納、強歸納的寫法，可以配 [114 Q2](#ex-114-q2)「用良序原理證明歸納法」一起看。
 
 #### 換你試試
 
@@ -6209,47 +6209,169 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 | 反身且對稱 | $2^{\binom n2}$ | 只剩上三角 |
 | 反對稱 | $2^n\cdot3^{\binom n2}$ | 每對 $(i,j)$ 只能選「都不要／只要 ij／只要 ji」 |
 
-!!! example "113 Q7（10%）：$|A|=6$，恰好含 (a) 3 個 (b) 6 個有序對的對稱關係"
-    對角線上的 $(i,i)$ 每個算 1 個有序對；非對角的 $\{i,j\}$ 要選就是 $(i,j),(j,i)$ 兩個一起，算 2 個。對角線 6 格、非對角 $\binom62=15$ 對。
+<div id="ex-113-q7"></div>
+
+!!! example "113 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. Let $A=\{3,5,9,11,13,17\}$. How many symmetric relations on $A$ contain exactly
+
+    (a) [5%] three ordered pairs?
+
+    (b) [5%] six ordered pairs?
+
+    </div>
+
+    **這題在問什麼**　$A$ 有 6 個元素（數字是多少不重要，只用到「6 個」）。$A$ 上的關係（relation）是一些有序對 ${(x,y)}$ 的集合，也就是 ${A\times A}$ 的子集合。對稱（symmetric）是「有 ${(x,y)}$ 就一定有 ${(y,x)}$」。問：剛好含 (a) 3 個、(b) 6 個有序對的對稱關係，各有幾個。例：$\{(3,3),{(5,9)},{(9,5)}\}$ 是一個含 3 個有序對的對稱關係。
+
+    **怎麼解**
+
+    1. 把 ${6\times6}$ 的表分成兩種格子：對角線的 ${(i,i)}$ 自己一組（1 個有序對）；非對角的 ${(i,j)}$ 和 ${(j,i)}$ 要選就一起選（2 個有序對）。
+    2. 對角線選 $d$ 格、非對角選 $p$ 對，有序對一共 $d+2p$ 個。
+    3. 把要的個數拆成 $d+2p$ 的每一種方式，每種的選法相乘，再全部加起來。
+
+    **詳解**　對角線上的 ${(i,i)}$ 每個算 1 個有序對；非對角的 $\{i,j\}$ 要選就是 ${(i,j)},{(j,i)}$ 兩個一起，算 2 個。對角線 6 格、非對角 $\binom62=15$ 對。
 
     **拆法**：對角線選 $d$ 格、非對角選 $p$ 對，有序對一共 $d+2p$ 個，選法有 $\binom6d\binom{15}p$ 種。把要的個數拆成 $d+2p$ 的每一種方式，加起來。
 
-    (a) $d+2p=3$：$(d,p)=(3,0)$ 或 $(1,1)$。$\binom63+\binom61\binom{15}1=20+90=110$。
+    (a) ${d+2p}=3$：${(d,p)}={(3,0)}$ 或 ${(1,1)}$。${\binom63+\binom61\binom{15}1}={20+90}=110$。
 
-    (b) $d+2p=6$：$(d,p)=(6,0)$、$(4,1)$、$(2,2)$、$(0,3)$，也就是 6 個對角（$\binom66$）、4 對角＋1 對（$\binom64\binom{15}1$）、2 對角＋2 對（$\binom62\binom{15}2$）、3 對（$\binom{15}3$）。
-    其中 $\binom64=\binom62=15$、$\binom{15}2=\frac{15\times14}2=105$、$\binom{15}3=\frac{15\times14\times13}{6}=455$，所以是 $1+15\times15+15\times105+455=1+225+1575+455=2256$。
+    (b) ${d+2p}=6$：${(d,p)}={(6,0)}$、${(4,1)}$、${(2,2)}$、${(0,3)}$，也就是 6 個對角（$\binom66$）、4 對角＋1 對（$\binom64\binom{15}1$）、2 對角＋2 對（$\binom62\binom{15}2$）、3 對（$\binom{15}3$）。
+    其中 $\binom64=\binom62=15$、$\binom{15}2=\frac{15\times14}2=105$、$\binom{15}3=\frac{15\times14\times13}{6}=455$，所以是 ${1+15\times15+15\times105+455}={1+225+1575+455}=2256$。
 
-!!! example "111 Q3（10%）：$n=6680$ 的正因數集合上，「$x$ 整除 $y$」的有序對有幾個"
-    $6680=2^3\times5\times167$。$x=2^{a}5^{b}167^{c}$、$y=2^{a'}5^{b'}167^{c'}$，$x\mid y$ 等於每個質數的次方 $a\le a'$。
+    **答案**：(a) 110 (b) 2256。
 
-    對指數 $e$ 的質數，$(a,a')$ 滿足 $0\le a\le a'\le e$ 有 $\binom{e+2}{2}$ 種。
+    答案卷可以寫：A symmetric relation on $A$ is determined by choosing some diagonal pairs ${(x,x)}$, each giving 1 ordered pair, and some 2-element subsets $\{x,y\}$, each giving the 2 ordered pairs ${(x,y)}$ and ${(y,x)}$. There are 6 diagonal pairs and $\binom62=15$ two-element subsets. Choosing $d$ diagonal pairs and $p$ subsets gives $d+2p$ ordered pairs, in $\binom6d\binom{15}p$ ways. (a) ${d+2p}=3$ gives ${(d,p)}={(3,0)}$ or ${(1,1)}$: ${\binom63+\binom61\binom{15}1}={20+90}=110$. (b) ${d+2p}=6$ gives ${(d,p)}={(6,0)}$, ${(4,1)}$, ${(2,2)}$ or ${(0,3)}$: ${\binom66+\binom64\binom{15}1+\binom62\binom{15}2+\binom{15}3}={1+225+1575+455}=2256$.
 
-    **為什麼是 $\binom{e+2}{2}$**：$(a,a')$ 就是從 $\{0,1,\dots,e\}$（$e+1$ 個值）可重複選 2 個、小的放前面，重複組合 $\binom{(e+1)+2-1}{2}=\binom{e+2}{2}$。例：$e=1$：(0,0)、(0,1)、(1,1) 共 3 種 ＝ $\binom32$ ✓。三個質數互不影響，相乘。
+    **驗算**　我用程式從 36 個有序對裡挑 3 個、挑 6 個，全部列出來（挑 6 個的有 $\binom{36}6=1947792$ 種），一個一個檢查是不是對稱，數到的剛好是 110 和 2256。
 
-    **答案**：$\binom52\binom32\binom32=10\times3\times3=90$。
+<div id="ex-111-q3"></div>
+
+!!! example "111 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. [10%] Let $n\in Z^+$ with $n\gt1$, and let $A$ be the set of positive integer divisors of $n$. Define the relation $R$ on $A$ by $xRy$ if $x$ (exactly) divides $y$. Determine how many ordered pairs are in the relation $R$ when $n$ is 6680.
+
+    </div>
+
+    **這題在問什麼**　$A$ 是 $n$ 的所有正因數（positive integer divisors）。$xRy$ 的意思是 $x$ 整除 $y$（$y$ 是 $x$ 的倍數）。問：$n=6680$ 時，$R$ 裡有幾個有序對 ${(x,y)}$，也就是「$x,y$ 都是 6680 的因數，而且 $x\mid y$」的配對有幾組。例：$n=6$ 時 $A=\{1,2,3,6\}$，${(1,6)}$、${(2,6)}$、${(3,3)}$ 都在 $R$ 裡，${(2,3)}$ 不在。
+
+    **怎麼解**
+
+    1. 質因數分解：$6680={2^3\times5\times167}$。
+    2. 因數寫成 $2^a5^b167^c$；$x\mid y$ 就是每個質數的次方，$x$ 的都不超過 $y$ 的。
+    3. 每個質數分開數有幾種，再相乘。
+
+    **詳解**　$6680={2^3\times5\times167}$。$x=2^{a}5^{b}167^{c}$、$y=2^{a'}5^{b'}167^{c'}$，$x\mid y$ 等於每個質數的次方 $a\le a'$。
+
+    對指數 $e$ 的質數，${(a,a')}$ 滿足 $0\le a\le a'\le e$ 有 $\binom{e+2}{2}$ 種。
+
+    **為什麼是 $\binom{e+2}{2}$**：${(a,a')}$ 就是從 $\{0,1,\dots,e\}$（$e+1$ 個值）可重複選 2 個、小的放前面，重複組合 $\binom{ {(e+1)}+2-1}{2}=\binom{e+2}{2}$。例：$e=1$：(0,0)、(0,1)、(1,1) 共 3 種 ＝ $\binom32$ ✓。三個質數互不影響，相乘。
+
+    **答案**：$\binom52\binom32\binom32={10\times3\times3}=90$。
+
+    答案卷可以寫：$6680={2^3\cdot5\cdot167}$, so every divisor has the form $2^a5^b167^c$ with $0\le a\le3$, $0\le b\le1$, $0\le c\le1$. For $x=2^a5^b167^c$ and $y=2^{a'}5^{b'}167^{c'}$, $x\mid y$ if and only if $a\le a'$, $b\le b'$ and $c\le c'$. The number of pairs ${(a,a')}$ with $0\le a\le a'\le e$ is $\binom{e+2}2$ (choose 2 values from $\{0,1,\dots,e\}$ with repetition). The three primes are independent, so $|R|=\binom52\binom32\binom32={10\cdot3\cdot3}=90$.
+
+    **驗算**　6680 有 ${4\times2\times2}=16$ 個因數。我用程式把 ${16\times16}=256$ 組 ${(x,y)}$ 全部檢查，$x\mid y$ 的剛好 90 組。
 
 ### 7.2 函數與二元運算 {#u7-2}
 
-!!! example "115 A8：$A=\{1,\dots,9\}$，$f:A\to A$ 滿足 $f^{-1}(\{1,3\})=\emptyset$、$f^{-1}(\{4,6\})=\{1,3,7\}$、$f^{-1}(\{7,9\})=\{8,9\}$"
-    逆像的意思是「誰會被送到這裡」。
+<div id="ex-115-a8"></div>
+
+!!! example "115 A8（7 分）"
+    <div class="en-q" markdown="1">
+
+    (A8) Let $A=\{1,2,3,4,5,6,7,8,9\}$. How many functions $f:A\to A$ satisfy $f^{-1}{(\{1,3\})}=\emptyset$, $f^{-1}{(\{4,6\})}=\{1,3,7\}$, and $f^{-1}{(\{7,9\})}=\{8,9\}$ simultaneously?
+
+    </div>
+
+    **這題在問什麼**　$f^{-1}(B)$ 是逆像（preimage）：$A$ 裡被 $f$ 送進 $B$ 的元素全部收集起來，$f^{-1}(B)={\{a\in A: f(a)\in B\}}$。三個條件要同時成立（simultaneously）：
+
+    - $f^{-1}{(\{1,3\})}=\emptyset$：沒有元素被送到 1 或 3。
+    - $f^{-1}{(\{4,6\})}=\{1,3,7\}$：被送到 4 或 6 的，**剛好**是 1、3、7，不多也不少。
+    - $f^{-1}{(\{7,9\})}=\{8,9\}$：被送到 7 或 9 的，剛好是 8、9。
+
+    問這樣的函數有幾個。簡答題，答案卷只寫數字。
+
+    **怎麼解**
+
+    1. 「剛好」是兩個方向：1、3、7 一定送到 4 或 6；其他元素一定**不能**送到 4、6。7、9 也一樣。
+    2. 每個元素各自有幾種送法，彼此不影響，相乘。
+
+    **詳解**　逆像的意思是「誰會被送到這裡」。
 
     - 1、3、7 只能送到 4 或 6：$2^3$
     - 8、9 只能送到 7 或 9：$2^2$
     - 剩下 2、4、5、6：1、3 沒有人能送去（逆像是空的）；能送到 4、6 的只有 1、3、7；能送到 7、9 的只有 8、9。所以它們不能送到 $\{1,3,4,6,7,9\}$，只能送到 $\{2,5,8\}$：$3^4$
 
-    **答案**：$8\times4\times81=2592$。
+    **答案**：${8\times4\times81}=2592$。
 
-!!! example "113 Q6（10%）：判斷 $f:\mathbb Z\times\mathbb Z\to\mathbb Z$ 是否交換、結合"
-    (a) $f(x,y)=7x+17y-119xy$：$f(1,0)=7$、$f(0,1)=17$，**不交換**。$f(f(1,0),0)=f(7,0)=49$，但 $f(1,f(0,0))=f(1,0)=7$，**不結合**。
+    答案卷寫：(A8) 2592
 
-    (b) $f(x,y)=x^{3x+7}+y$：$f(1,2)=3$、$f(2,1)=2^{13}+1$，**不交換**。$f(f(0,0),1)=f(0,1)=1$，$f(0,f(0,1))=f(0,1)=1$ 相等，要再試：$f(f(1,0),0)=f(1,0)=1$；$f(1,f(0,0))=f(1,0)=1$；$f(f(1,1),0)=f(2,0)=2^{13}$，$f(1,f(1,0))=f(1,1)=2$，**不結合**。
+    **驗算**　我用程式對每個元素 $a$，把 1 到 9 每個值代進三個條件檢查：1、3、7 各有 2 個值可用，8、9 各有 2 個，2、4、5、6 各有 3 個（都是 2、5、8）。相乘 ${2^3\times2^2\times3^4}=2592$ ✓。
+
+<div id="ex-113-q6"></div>
+
+!!! example "113 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. Each of the following functions $f:{\mathbb Z\times\mathbb Z}\to\mathbb Z$ is a closed binary operation on $\mathbb Z$. Determine in each case whether $f$ is commutative and/or associative?
+
+    (a) [5%] $f{(x,y)}={7x+17y-119xy}$
+
+    (b) [5%] $f{(x,y)}={x^{3x+7}+y}$
+
+    </div>
+
+    **這題在問什麼**　$f$ 吃兩個整數、吐一個整數，是整數上的二元運算（binary operation）。(a)、(b) 各判斷兩件事：
+
+    - 交換律（commutative）：對所有 $x,y$ 都有 $f{(x,y)}=f{(y,x)}$ 嗎？
+    - 結合律（associative）：對所有 $x,y,z$ 都有 $f(f{(x,y)},z)=f(x,f{(y,z)})$ 嗎？
+
+    and/or 是「兩個都要回答」：可能兩個都有、只有一個，或都沒有。
+
+    **怎麼解**
+
+    1. 先猜：式子對 $x,y$ 不對稱（係數不同，或指數只跟 $x$ 有關），交換律多半不成立。
+    2. 「不成立」只要舉一組數字當反例；「成立」要對所有數證明。
+    3. 代 0、1 這種小數字最好算。
+
+    **詳解**　(a) $f{(x,y)}={7x+17y-119xy}$：$f{(1,0)}=7$、$f{(0,1)}=17$，**不交換**。$f(f{(1,0)},0)=f{(7,0)}=49$，但 $f(1,f{(0,0)})=f{(1,0)}=7$，**不結合**。
+
+    (b) $f{(x,y)}={x^{3x+7}+y}$：$f{(1,2)}=3$、$f{(2,1)}={2^{13}+1}$，**不交換**。$f(f{(0,0)},1)=f{(0,1)}=1$，$f(0,f{(0,1)})=f{(0,1)}=1$ 相等，要再試：$f(f{(1,0)},0)=f{(1,0)}=1$；$f(1,f{(0,0)})=f{(1,0)}=1$；$f(f{(1,1)},0)=f{(2,0)}=2^{13}$，$f(1,f{(1,0)})=f{(1,1)}=2$，**不結合**。
 
     **技巧**：判斷「不成立」只要舉一個反例；判斷「成立」要展開證明。
 
+    **題目的小瑕疵**：(b) 在 $x\le-3$ 時指數 $3x+7$ 是負的，例如 $f{(-3,0)}={(-3)^{-2}}=\frac19$，不是整數，所以 (b) 其實不是 $\mathbb Z$ 上封閉的運算。考試照題目說的當它封閉，判斷交換、結合就好；也可以在答案最後補一句指出來。
+
+    **答案**：(a)、(b) 都**不交換、也不結合**。
+
+    答案卷可以寫：(a) $f{(1,0)}=7$ but $f{(0,1)}=17$, so $f$ is not commutative. $f(f{(1,0)},0)=f{(7,0)}=49$ but $f(1,f{(0,0)})=f{(1,0)}=7$, so $f$ is not associative. (b) $f{(1,2)}={1^{10}+2}=3$ but $f{(2,1)}={2^{13}+1}=8193$, so $f$ is not commutative. $f(f{(1,1)},0)=f{(2,0)}=2^{13}=8192$ but $f(1,f{(1,0)})=f{(1,1)}=2$, so $f$ is not associative. (Remark: $f{(-3,0)}={(-3)^{-2}}=1/9\notin\mathbb Z$, so strictly speaking the operation in (b) is not closed on $\mathbb Z$.)
+
+    **驗算**　$f{(1,1)}={1^{10}+1}=2$、$f{(2,0)}=2^{13}=8192$ ✓。我也用程式把上面每個值重算一次。
+
 ### 7.3 邏輯與證明 {#u7-3}
 
-!!! example "115 B2：$p\leftrightarrow[(q\wedge r)\to\neg(p\vee r)]$ 的真值表"
-    先算中間欄，最後再做 $\leftrightarrow$：
+<div id="ex-115-b2"></div>
+
+!!! example "115 B2（10 分）"
+    <div class="en-q" markdown="1">
+
+    (B2) Let $p,q,r$ be primitive statements. Construct the truth table for the statement $p\leftrightarrow[(q\wedge r)\to\neg(p\vee r)]$ (Explanation is not required for this question.)
+
+    </div>
+
+    **這題在問什麼**　$p,q,r$ 是基本命題（primitive statements），每個可以是真（T）或假（F）。要畫出 $p\leftrightarrow[(q\wedge r)\to\neg(p\vee r)]$ 的真值表（truth table）：$p,q,r$ 的 8 種真假組合，每一種都算出整個式子是真還是假。這題不用解釋（explanation is not required），表對就好。
+
+    符號：$\wedge$ 且（and）、$\vee$ 或（or）、$\neg$ 非（not）、$\to$ 若……則（只有「前真後假」才是假，見 [7.0](#u7-0)）、$\leftrightarrow$ 若且唯若（兩邊真假相同才是真）。
+
+    **怎麼解**
+
+    1. 8 列照 TTT、TTF、……、FFF 的順序排。
+    2. 由內往外，一欄算一個小式子：$q\wedge r$、$\neg{(p\vee r)}$、中括號 $[\cdots]$，最後才做 $\leftrightarrow$。
+    3. 中括號只有在「$q\wedge r$ 真、$\neg{(p\vee r)}$ 假」時是假，其他都是真。
+
+    **詳解**　先算中間欄，最後再做 $\leftrightarrow$：
 
     | $p$ | $q$ | $r$ | $q\wedge r$ | $\neg(p\vee r)$ | $[\cdots]$ | 結果 |
     |---|---|---|---|---|---|---|
@@ -6262,12 +6384,45 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     | F | F | T | F | F | T | F |
     | F | F | F | F | T | T | F |
 
-!!! example "114 Q2（10%）：用良序原理證明數學歸納法"
-    **要證**：若 $P(1)$ 成立，且 $P(k)\Rightarrow P(k+1)$，則所有正整數 $n$ 都滿足 $P(n)$。
+    **看結果欄**：$p$ 是 T 的 4 列，結果跟中括號一樣；$p$ 是 F 的 4 列，結果跟中括號相反（$\leftrightarrow$ 是「兩邊一樣才真」）。
 
-    **證明**：假設不是，令 $S=\{n\in\mathbb Z^+ : P(n)\text{ 不成立}\}\ne\emptyset$。由良序原理，$S$ 有最小元素 $m$。
+    答案卷可以寫：(B2) 把上面的表抄上去，欄名寫英文的式子：$p$、$q$、$r$、$q\wedge r$、$\neg{(p\vee r)}$、${(q\wedge r)}\to\neg{(p\vee r)}$、$p\leftrightarrow[(q\wedge r)\to\neg(p\vee r)]$。最後一欄由上到下是 F, T, T, T, T, F, F, F。
 
-    $P(1)$ 成立，所以 $m\ne1$，$m-1\ge1$。$m$ 是最小的反例，所以 $P(m-1)$ 成立，再由歸納步驟 $P(m)$ 成立，矛盾。∎
+    **驗算**　我用程式把 8 種組合全部算過，每一欄都跟表一樣。
+
+<div id="ex-114-q2"></div>
+
+!!! example "114 Q2（10%）"
+    <div class="en-q" markdown="1">
+
+    2\. [10%] Please prove the principle of mathematical induction by the well-ordering principle.
+
+    </div>
+
+    **這題在問什麼**　用良序原理（well-ordering principle）證明數學歸納法（principle of mathematical induction）是對的。
+
+    - **良序原理**：正整數的任何非空子集合，一定有最小的元素。
+    - **數學歸納法**：如果 $P(1)$ 成立，而且對每個 $k\ge1$，$P(k)$ 成立就推得到 $P{(k+1)}$ 成立，那所有正整數 $n$ 都有 $P(n)$ 成立。
+
+    要先把歸納法寫成「若……則……」的敘述，再用良序原理證明它。
+
+    **怎麼解**
+
+    1. 寫出要證的敘述（假設和結論）。
+    2. 反證：假設有正整數讓 $P(n)$ 不成立，把這些數收集成集合 $S$，$S$ 不是空的。
+    3. 良序原理給 $S$ 一個最小元素 $m$（最小反例），再用 $P(1)$ 和歸納步驟推出矛盾。
+
+    **詳解**　**要證**：若 $P(1)$ 成立，且 $P(k)\Rightarrow P{(k+1)}$，則所有正整數 $n$ 都滿足 $P(n)$。
+
+    **證明**：假設不是，令 $S={\{n\in\mathbb Z^+ : P(n)\text{ 不成立}\}}\ne\emptyset$。由良序原理，$S$ 有最小元素 $m$。
+
+    $P(1)$ 成立，所以 $m\ne1$，${m-1}\ge1$。$m$ 是最小的反例，所以 $P{(m-1)}$ 成立，再由歸納步驟 $P(m)$ 成立，矛盾。∎
+
+    **為什麼要先說 $m\ne1$**：這樣 $m-1$ 才是正整數，才能說「$m-1$ 比 $m$ 小，不在 $S$ 裡，所以 $P{(m-1)}$ 成立」。
+
+    答案卷可以寫：Principle of mathematical induction: let $P(n)$ be a statement about positive integers $n$. If $P(1)$ is true, and $P(k)$ implies $P{(k+1)}$ for every $k\ge1$, then $P(n)$ is true for all $n\in\mathbb Z^+$. Proof: Suppose not. Then $S={\{n\in\mathbb Z^+: P(n)\text{ is false}\}}$ is a nonempty set of positive integers, so by the well-ordering principle $S$ has a least element $m$. Since $P(1)$ is true, $m\ne1$, so $m-1$ is a positive integer. Since ${m-1}\lt m$ and $m$ is the least element of $S$, ${m-1}\notin S$; that is, $P{(m-1)}$ is true. By the induction step, $P(m)$ is true, which contradicts $m\in S$. Hence $S$ is empty, and $P(n)$ is true for all $n\in\mathbb Z^+$. ∎
+
+    **驗算**　這題是證明，沒有數字可以算。檢查兩件事：用到了良序原理（$S$ 有最小元素），也用到了歸納法的兩個假設（$P(1)$ 排除 $m=1$，歸納步驟推出 $P(m)$）。少用一個，證明就有漏洞。
 
 ### 7.4 等價關係與分割 {#u7-4}
 
@@ -6297,8 +6452,37 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 | 等價關係（分類用） | ✓ | ✓ | | ✓ |
 | 偏序（比較用） | ✓ | | ✓ | ✓ |
 
-!!! example "100 Q7(a)(b)（10%）：$S=\{1,\dots,n\}$，$x\sim y$ 若且唯若 $x=2^ky$（k 是整數，可以是負的）。(a) 證明是等價關係 (b) 寫出 $n=20$、$n=25$ 的等價類"
-    **(a)**
+<div id="ex-100-q7"></div>
+
+!!! example "100 Q7(a)(b)（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. (20%) Let $S=\{1,2,\dots,n\}$. Define a relation $\sim$ on $S$, such that $x\sim y$ if and only if $x=2^ky$ for some integer $k$.
+
+    (a) (5%) Show that the relation $\sim$ is an equivalence relation.
+
+    (b) (5%) Show the equivalence classes for $n=20$ and $n=25$, respectively.
+
+    <div class="dim" markdown="1">
+
+    (c) (10%) Let $\lfloor x\rfloor$ be the largest integer less than or equal to $x$. Show that if $\lfloor{(n+1)}/2\rfloor+1$ numbers are chosen from the set $S$, then there must be two numbers $a$ and $b$ such that $a$ is divisible by $b$.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　$S=\{1,2,\dots,n\}$。$x\sim y$ 的意思是「$x$ 等於 $y$ 乘上 2 的某個次方」，$k$ 是整數、可以是負的。例：$12\sim3$（$12={2^2\times3}$），$3\sim12$（$3={2^{-2}\times12}$），但 6 和 9 沒有關係。
+
+    - (a) 證明 $\sim$ 是等價關係（equivalence relation）：反身、對稱、遞移三個都要證。
+    - (b) 寫出 $n=20$ 和 $n=25$ 時的所有等價類（equivalence classes），也就是把 1 到 $n$ 分成的每一班。
+    - 淡色的 (c) 是鴿籠題，在 [6.4](#ex-100-q7c) 詳解。
+
+    **怎麼解**
+
+    1. (a) 照定義一條一條驗：反身用 $k=0$，對稱用 $-k$，遞移把兩個次方相加。
+    2. (b) 看出 $x\sim y$ 就是「奇數部分相同」（把 2 一直除掉，剩下的奇數）。每一類用它的奇數代表，從那個奇數一直乘 2，乘到超過 $n$ 為止。
+
+    **詳解**　**(a)**
 
     - 反身：$x=2^0x$。
     - 對稱：$x=2^ky\Rightarrow y=2^{-k}x$。
@@ -6309,21 +6493,90 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     - **n＝20（10 類）**：{1, 2, 4, 8, 16}、{3, 6, 12}、{5, 10, 20}、{7, 14}、{9, 18}、{11}、{13}、{15}、{17}、{19}
     - **n＝25（13 類）**：{1, 2, 4, 8, 16}、{3, 6, 12, 24}、{5, 10, 20}、{7, 14}、{9, 18}、{11, 22}、{13}、{15}、{17}、{19}、{21}、{23}、{25}
 
-    類的個數 ＝ $1\sim n$ 的奇數個數 $\lfloor\frac{n+1}2\rfloor$，(c) 就是用這個當籠子。
+    類的個數 ＝ $1\sim n$ 的奇數個數 $\lfloor\frac{n+1}2\rfloor$，[(c)](#ex-100-q7c) 就是用這個當籠子。
 
-!!! example "104 Q2（20%）：$A=\{a,b,c,d,e,f,g,h\}$，R 是 A 上的等價關係"
-    **(a) R 誘導出分割 $\{a\}\cup\{b,c\}\cup\{d,e\}\cup\{f,g,h\}$，R 是什麼？**
+    答案卷可以寫：(a) Reflexive: $x=2^0x$, so $x\sim x$. Symmetric: if $x=2^ky$, then $y=2^{-k}x$ and $-k$ is an integer, so $y\sim x$. Transitive: if $x=2^ky$ and $y=2^lz$, then $x=2^{k+l}z$, so $x\sim z$. Hence $\sim$ is an equivalence relation. ∎ (b) Write each $x\in S$ as $2^km$ with $m$ odd. Then $x\sim y$ if and only if $x$ and $y$ have the same odd part $m$, so each class is $\{m,2m,4m,\dots\}\cap S$ for an odd $m\le n$. For $n=20$: {1, 2, 4, 8, 16}, {3, 6, 12}, {5, 10, 20}, {7, 14}, {9, 18}, {11}, {13}, {15}, {17}, {19}. For $n=25$: {1, 2, 4, 8, 16}, {3, 6, 12, 24}, {5, 10, 20}, {7, 14}, {9, 18}, {11, 22}, {13}, {15}, {17}, {19}, {21}, {23}, {25}.
+
+    **驗算**　每個數剛好出現一次：$n=20$ 的 10 類大小加起來 ${5+3+3+2+2+5\times1}=20$ ✓；$n=25$ 的 13 類 ${5+4+3+2+2+2+7\times1}=25$ ✓。我也用程式照定義（$x$ 和 $y$ 的比是不是 2 的次方）算出所有類，跟上面一樣。
+
+<div id="ex-104-q2"></div>
+
+!!! example "104 Q2（20%）"
+    <div class="en-q" markdown="1">
+
+    2\. Let $A=\{a,b,c,d,e,f,g,h\}$ and $R$ is the equivalence relation on $A$.
+
+    (a) [6%] If $R$ induces the partition $A={\{a\}\cup\{b,c\}\cup\{d,e\}\cup\{f,g,h\}}$, what is $R$?
+
+    (b) [6%] If $R$ induces the partition $A={A_1\cup A_2\cup\dots\cup A_n}$ where $n$ is a positive integer, then $|R|=$ ?
+
+    (c) [8%] How many relations on $A$ are equivalence relations that satisfy $b\in[h]$?
+
+    </div>
+
+    **這題在問什麼**　$A$ 有 8 個元素，$R$ 是 $A$ 上的等價關係。等價關係和分割（partition）是同一件事：$R$ 把 $A$ 分成幾塊，同一塊的兩個元素才有關係（induces the partition）。
+
+    - (a) 給分割 $\{a\}$、$\{b,c\}$、$\{d,e\}$、$\{f,g,h\}$，寫出 $R$ 的所有有序對。
+    - (b) 分割成 $A_1,\dots,A_n$ 時，$R$ 有幾個有序對（$|R|$），用 $|A_i|$ 表示。
+    - (c) $[h]$ 是 $h$ 所在的等價類。問：滿足「$b$ 跟 $h$ 同一類」的等價關係有幾個。
+
+    **怎麼解**
+
+    1. (a)(b) 同一塊裡任兩個元素（含自己跟自己、兩種順序）都有關係：一塊有 $k$ 個元素，就有 $k^2$ 個有序對。
+    2. (c) 等價關係的個數 ＝ 分割的個數（Bell 數）。$b,h$ 一定同一塊，就把它們黏成一個元素。
+
+    **詳解**　**(a) R 誘導出分割 $\{a\}\cup\{b,c\}\cup\{d,e\}\cup\{f,g,h\}$，R 是什麼？**
 
     $R=\{(a,a)\}\cup\{b,c\}^2\cup\{d,e\}^2\cup\{f,g,h\}^2$，寫出來：
 
-    (a,a)；(b,b)、(b,c)、(c,b)、(c,c)；(d,d)、(d,e)、(e,d)、(e,e)；(f,f)、(f,g)、(f,h)、(g,f)、(g,g)、(g,h)、(h,f)、(h,g)、(h,h)。共 $1+4+4+9=18$ 個序對。
+    (a,a)；(b,b)、(b,c)、(c,b)、(c,c)；(d,d)、(d,e)、(e,d)、(e,e)；(f,f)、(f,g)、(f,h)、(g,f)、(g,g)、(g,h)、(h,f)、(h,g)、(h,h)。共 ${1+4+4+9}=18$ 個序對。
 
     **(b) 分割成 $A_1,\dots,A_n$ 時，$|R|$ ＝ ?** $|R|=\sum_{i=1}^{n}|A_i|^2$。
 
-    **(c) 滿足 $b\in[h]$ 的等價關係有幾個？（877）** b 和 h 一定要在同一類，把它們黏成一個元素，等於數 7 個元素的分割方法：$B_7=877$。用程式列出 8 個元素的所有分割，確認是 877 個。
+    **(c) 滿足 $b\in[h]$ 的等價關係有幾個？（877）** b 和 h 一定要在同一類，把它們黏成一個元素，等於數 7 個元素的分割方法：$B_7=877$。
 
-!!! example "104 Q1(a)（3%）：什麼是 partial ordering relation？"
-    集合 A 上反身、反對稱、遞移的關係 R 叫偏序，$(A,R)$ 叫偏序集（poset）。例：$(\mathcal P(S),\subseteq)$、正整數的整除關係。跟全序不同的地方是，不一定任兩個元素都能比較（例如 {1} 和 {2} 誰也不包含誰）。
+    **$B_7$ 怎麼來**：Bell 數 $B_n$ 是 $n$ 個元素的分割總數（[Stirling 數](#u1-stirling) 那節）：$B_1,\dots,B_8=1,2,5,15,52,203,877,4140$。
+
+    答案卷可以寫：(a) $R=\{(a,a)\}\cup{(\{b,c\}\times\{b,c\})}\cup{(\{d,e\}\times\{d,e\})}\cup{(\{f,g,h\}\times\{f,g,h\})}$, that is, the 18 ordered pairs (a,a), (b,b), (b,c), (c,b), (c,c), (d,d), (d,e), (e,d), (e,e), (f,f), (f,g), (f,h), (g,f), (g,g), (g,h), (h,f), (h,g), (h,h). (b) Two elements are related exactly when they lie in the same block, so $R=\bigcup_{i=1}^n{(A_i\times A_i)}$; the blocks are disjoint, so $|R|=\sum_{i=1}^n|A_i|^2$. (c) Equivalence relations on $A$ correspond one-to-one to partitions of $A$. The condition $b\in[h]$ means that $b$ and $h$ lie in the same block, so gluing $b$ and $h$ into one element gives a one-to-one correspondence with the partitions of a 7-element set. Hence the answer is the Bell number $B_7=877$.
+
+    **驗算**　(a) 每塊大小的平方加起來 ${1+4+4+9}=18$，跟列出來的個數一樣 ✓。(c) 我用程式列出 8 個元素的所有分割（共 $B_8=4140$ 種），$b,h$ 在同一塊的剛好 877 種。
+
+<div id="ex-104-q1a"></div>
+
+!!! example "104 Q1(a)（3%）"
+    <div class="en-q" markdown="1">
+
+    1\. Explain the following terminologies.
+
+    (a) [3%] Partial ordering relation
+
+    <div class="dim" markdown="1">
+
+    (b) [3%] Planar graph
+
+    (c) [4%] Left coset
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　解釋名詞（terminologies）。(a) 問 partial ordering relation（偏序關係）是什麼。淡色的 (b) 平面圖在 [10.3](#u10-3)，(c) 左陪集在 [11.1](#u11-1)。
+
+    解釋名詞要寫三樣：**定義**（精確的條件）、**例子**，最好再加**一個容易搞混的地方**。
+
+    **怎麼解**
+
+    1. 寫出三個條件：反身、反對稱、遞移，每個都用符號寫清楚。
+    2. 舉一兩個例子：$(\mathcal P(S),\subseteq)$、正整數的整除。
+    3. 補一句跟全序（total order）的差別：不一定任兩個元素都能比較。
+
+    **詳解**　集合 A 上反身、反對稱、遞移的關係 R 叫偏序，${(A,R)}$ 叫偏序集（poset）。例：$(\mathcal P(S),\subseteq)$、正整數的整除關係。跟全序不同的地方是，不一定任兩個元素都能比較（例如 {1} 和 {2} 誰也不包含誰）。
+
+    **反對稱不是「不對稱」**：反對稱（antisymmetric）是「$xRy$ 而且 $yRx$，就一定 $x=y$」，允許 $xRx$。例：整除關係裡 $2\mid4$ 但 $4\nmid2$；$3\mid3$ 也沒問題。
+
+    答案卷可以寫：(a) A relation $R$ on a set $A$ is a partial ordering relation if it is reflexive ($aRa$ for every $a\in A$), antisymmetric ($aRb$ and $bRa$ imply $a=b$), and transitive ($aRb$ and $bRc$ imply $aRc$). The pair ${(A,R)}$ is then called a partially ordered set (poset). Examples: $\subseteq$ on the power set of a set, and "divides" on $\mathbb Z^+$. Unlike a total order, two elements need not be comparable; for example, neither $\{1\}\subseteq\{2\}$ nor $\{2\}\subseteq\{1\}$.
+
+    **驗算**　拿「整除」檢查三個條件：$a\mid a$ ✓；$a\mid b$、$b\mid a$ 而且都是正整數，就 $a=b$ ✓；$a\mid b$、$b\mid c$ 就 $a\mid c$ ✓。換成所有整數（可以是負的）就不是偏序：$2\mid-2$、$-2\mid2$，但 $2\ne-2$，反對稱不成立。
 
 #### 觀念小考
 
@@ -6392,7 +6645,7 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
 ### 7.5 偏序與 Hasse 圖 {#u7-poset}
 
-102 年考過一題 10%（數 Hasse 圖的邊），104 年考過偏序的名詞解釋（在 [7.4](#u7-4) 最後）。偏序的定義很短，考題重點是**畫 Hasse 圖**和從圖上讀出最大、最小、上界、下界。
+102 年考過一題 10%（數 Hasse 圖的邊），104 年考過偏序的名詞解釋（在 [7.4](#ex-104-q1a) 最後）。偏序的定義很短，考題重點是**畫 Hasse 圖**和從圖上讀出最大、最小、上界、下界。
 
 #### 偏序在比什麼？
 
@@ -6442,26 +6695,53 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 
 <div class="viz" data-viz="graph" data-edges="000-100, 000-010, 000-001, 100-110, 100-101, 010-110, 010-011, 001-101, 001-011, 110-111, 101-111, 011-111" data-algo="show" data-static data-pos="111:1,0 110:0,1 101:1,1 011:2,1 100:0,2 010:1,2 001:2,2 000:1,3" data-title="P({a,b,c}) 的 Hasse 圖：000 是空集合，111 是 {a,b,c}，110 ＝ {a,b}"></div>
 
-!!! example "102 Q7（10%）：$X_n=\{1,2,\dots,n\}$。(a) $e_n$ ＝ $(\mathcal P(X_n),\subseteq)$ 的 Hasse 圖的邊數，寫出遞迴並解出 $e_n$ (b) 頂點數 $v_n$"
-    **題目條件**：A 和 B 之間有線 ⇔ $B=A\cup\{x\}$，$x\notin A$（多一個元素，中間不可能還有別的子集合）。
+<div id="ex-102-q7"></div>
 
-    **(a) 遞迴（$e_{n+1}=2e_n+2^n$）**：把 $X_{n+1}$ 的子集合依「有沒有 $n+1$」分兩群：
+!!! example "102 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. [10%] For $n\ge1$, let $X_n=\{1,2,3,\dots,n\}$. $P(X_n)$ denotes the power set of $X_n$.
+
+    (a) [8%] Let $e_n$ be the number of edges in the Hasse diagram for the partial order $(P(X_n),\subseteq)$. Please find a recurrence relation for $e_n$ and then solve the recurrence relation to get $e_n$.
+
+    (b) [2%] Please find $v_n$, the number of vertices of the diagram in (a).
+
+    </div>
+
+    **這題在問什麼**　$P(X_n)$ 是 $X_n$ 的冪集合（power set），也就是所有子集合。用 $\subseteq$（包含於）當偏序，畫成 Hasse 圖（[7.5](#u7-poset)：只畫「直接上一層」的線，由遞移推得出來的線都擦掉）。
+
+    - (a) $e_n$ 是這張圖有幾條線（edges）。先找遞迴關係（$e_{n+1}$ 和 $e_n$ 的關係），再解出公式。
+    - (b) $v_n$ 是有幾個點（vertices）。
+
+    例：$n=2$ 時子集合是 $\emptyset,\{1\},\{2\},\{1,2\}$，圖是一個正方形，$e_2=4$、$v_2=4$。
+
+    **怎麼解**
+
+    1. 先確定哪兩個子集合之間有線：大的剛好多一個元素才有。
+    2. 遞迴：把 $X_{n+1}$ 的子集合依「有沒有 $n+1$」分兩群，各自數線，再數兩群之間的線。
+    3. 解遞迴：兩邊除以 $2^{n+1}$，變成每次加 $\frac12$ 的等差數列（[4.4](#u4-dc) 的招）。
+
+    **詳解**　**題目條件**：A 和 B 之間有線 ⇔ $B={A\cup\{x\}}$，$x\notin A$（多一個元素，中間不可能還有別的子集合）。
+
+    **(a) 遞迴（$e_{n+1}={2e_n+2^n}$）**：把 $X_{n+1}$ 的子集合依「有沒有 $n+1$」分兩群：
 
     - 沒有 $n+1$ 的：就是 $\mathcal P(X_n)$，裡面有 $e_n$ 條線。
     - 有 $n+1$ 的：每個都是「$\mathcal P(X_n)$ 的子集合再加 $n+1$」，形狀一樣，也是 $e_n$ 條線。
-    - 兩群之間：A 連到 $A\cup\{n+1\}$，每個 $A\in\mathcal P(X_n)$ 一條，共 $2^n$ 條。
+    - 兩群之間：A 連到 $A\cup{\{n+1\}}$，每個 $A\in\mathcal P(X_n)$ 一條，共 $2^n$ 條。
 
     初始值 $e_1=1$（$\emptyset$ 到 $\{1\}$）。
 
-    **(a) 解遞迴（$e_n=n\cdot2^{n-1}$）**：$e_{n+1}=2e_n+2^n$ 兩邊除以 $2^{n+1}$，得 $\frac{e_{n+1}}{2^{n+1}}=\frac{e_n}{2^n}+\frac12$。令 $b_n=e_n/2^n$（跟 [4.4](#u4-dc) 的「兩邊除以 $c^k$」同一招）：
+    **(a) 解遞迴（$e_n={n\cdot2^{n-1}}$）**：$e_{n+1}={2e_n+2^n}$ 兩邊除以 $2^{n+1}$，得 $\frac{e_{n+1}}{2^{n+1}}={\frac{e_n}{2^n}+\frac12}$。令 $b_n=e_n/2^n$（跟 [4.4](#u4-dc) 的「兩邊除以 $c^k$」同一招）：
 
     $$\begin{aligned}&b_{n+1}=b_n+\frac12,\quad b_1=\frac12\\&\Rightarrow\ b_n=\frac n2\\&\Rightarrow\ e_n=n\cdot2^{n-1}\end{aligned}$$
 
-    **驗算**：$e_1=1$、$e_2=4$（正方形）、$e_3=12$（上面那張 3-cube 圖有 12 條線）✓。
-
-    **直接數也可以（檢查用）**：每條線 ＝「挑一個元素 x」＋「其他 $n-1$ 個元素各自要不要放進 A」，$n\cdot2^{n-1}$ ✓。我也用程式數過 $n=1$ 到 6：1、4、12、32、80、192。
+    **直接數也可以（檢查用）**：每條線 ＝「挑一個元素 x」＋「其他 $n-1$ 個元素各自要不要放進 A」，${n\cdot2^{n-1}}$ ✓。
 
     **(b) 頂點數（$v_n=2^n$）**：每個子集合是一個點，共 $2^n$ 個。
+
+    答案卷可以寫：In the Hasse diagram of $(P(X_n),\subseteq)$, two subsets $A$ and $B$ are joined by an edge exactly when $B={A\cup\{x\}}$ for some $x\notin A$. (a) Split the subsets of $X_{n+1}$ into those not containing $n+1$ and those containing $n+1$. Each group forms a copy of the Hasse diagram of $P(X_n)$, which gives $2e_n$ edges, and the edges between the two groups join $A$ to $A\cup{\{n+1\}}$ for each $A\subseteq X_n$, which gives $2^n$ more edges. Hence $e_{n+1}={2e_n+2^n}$ for $n\ge1$, with $e_1=1$. Dividing by $2^{n+1}$ gives $\frac{e_{n+1}}{2^{n+1}}={\frac{e_n}{2^n}+\frac12}$, so $\frac{e_n}{2^n}={\frac12+\frac{n-1}2}=\frac n2$, that is, $e_n={n\cdot2^{n-1}}$. (b) Each subset of $X_n$ is a vertex, so $v_n=2^n$.
+
+    **驗算**　$e_1=1$、$e_2=4$（正方形）、$e_3=12$（上面那張 3-cube 圖有 12 條線）✓。我也用程式把 $n=1$ 到 7 的 Hasse 圖的線直接數出來：1、4、12、32、80、192、448，都等於 ${n\cdot2^{n-1}}$。
 
 #### 觀念小考
 
@@ -6588,18 +6868,37 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 3. 每圈越大越好、圈數越少越好；同一格可以被圈好幾次。
 4. 圈了 $2^k$ 格，就消掉 k 個變數：圈裡**有變化的變數消掉**，沒變的留下來（1 寫原變數，0 寫補數）。
 
-!!! example "100 Q5（10%）：化簡 $F=(f+g+h)(f+g+\bar h)(f+\bar g+h)$，(a) 用布林代數的定律 (b) 用卡諾圖"
-    **(a) 定律（答案：$f+gh$）**
+<div id="ex-100-q5"></div>
 
-    1. **前兩項**：$(f+g+h)(f+g+\bar h)=(f+g)+h\bar h=f+g$。用的是加法形式的分配律 $x+yz=(x+y)(x+z)$，倒過來用，$x=f+g$；再用 $h\bar h=0$。
-    2. **再乘第三項**：$(f+g)(f+\bar g+h)=f+g(\bar g+h)$。一樣是分配律倒過來用，$x=f$。
-    3. **展開**：$g(\bar g+h)=g\bar g+gh=0+gh$。
+!!! example "100 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. (10%) Simplify the Boolean function ${(f+g+h)}{(f+g+\bar h)}{(f+\bar g+h)}$, by using
+
+    (a) (5%) the laws of Boolean algebra, and
+
+    (b) (5%) the method of Karnaugh maps.
+
+    </div>
+
+    **這題在問什麼**　化簡（simplify）這個布林函數，兩種方法各做一次：(a) 用布林代數的定律（laws of Boolean algebra），寫出每一步用了哪條定律；(b) 用卡諾圖（Karnaugh maps）。兩種方法的答案應該一樣。符號：$+$ 是 OR、乘起來是 AND、$\bar h$ 是 NOT $h$。
+
+    **怎麼解**
+
+    1. (a) 前兩個括號只差 $h$ 和 $\bar h$，用分配律倒過來合併；再跟第三個括號合併。
+    2. (b) 三個括號各是一個最大項（讓函數等於 0 的那一格）。卡諾圖上那三格填 0、其他填 1，再圈 1。
+
+    **詳解**　**(a) 定律（答案：$f+gh$）**
+
+    1. **前兩項**：${(f+g+h)}{(f+g+\bar h)}={ {(f+g)}+h\bar h}={f+g}$。用的是加法形式的分配律 ${x+yz}={(x+y)}{(x+z)}$，倒過來用，$x={f+g}$；再用 $h\bar h=0$。
+    2. **再乘第三項**：${(f+g)}{(f+\bar g+h)}={f+g{(\bar g+h)}}$。一樣是分配律倒過來用，$x=f$。
+    3. **展開**：$g{(\bar g+h)}={g\bar g+gh}={0+gh}$。
 
     $$F=f+gh$$
 
     **(b) 卡諾圖（答案：$f+gh$）**
 
-    三個括號都是最大項：$f+g+h=M_0$（000）、$f+g+\bar h=M_1$（001）、$f+\bar g+h=M_2$（010）。F 只在 000、001、010 是 0，其他 5 格是 1：
+    三個括號都是最大項：${f+g+h}=M_0$（000）、${f+g+\bar h}=M_1$（001）、${f+\bar g+h}=M_2$（010）。F 只在 000、001、010 是 0，其他 5 格是 1：
 
     | f＼gh | 00 | 01 | 11 | 10 |
     |---|---|---|---|---|
@@ -6609,9 +6908,13 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     - **圈 f＝1 的整列**（4 格）：g、h 都在變，消掉，剩 **f**。
     - **圈 gh＝11 的整欄**（2 格）：f 在變，消掉，剩 **gh**。
 
-    $F=f+gh$，跟 (a) 一樣。
+    $F={f+gh}$，跟 (a) 一樣。
 
-    **也可以圈 0（化成 POS）**：000 和 001 一圈（$f=0$、$g=0$ 不變）→ 括號 $(f+g)$；000 和 010 一圈 → $(f+h)$。$F=(f+g)(f+h)$，展開就是 $f+gh$（分配律）。我用程式比過 8 列真值表，三種寫法完全一樣。
+    **也可以圈 0（化成 POS）**：000 和 001 一圈（$f=0$、$g=0$ 不變）→ 括號 ${(f+g)}$；000 和 010 一圈 → ${(f+h)}$。$F={(f+g)}{(f+h)}$，展開就是 $f+gh$（分配律）。
+
+    答案卷可以寫：Let $F={(f+g+h)}{(f+g+\bar h)}{(f+\bar g+h)}$. (a) By the distributive law ${x+yz}={(x+y)}{(x+z)}$ with $x={f+g}$, ${(f+g+h)}{(f+g+\bar h)}={ {(f+g)}+h\bar h}={f+g}$, since $h\bar h=0$. Then, with $x=f$, ${(f+g)}{(f+\bar g+h)}={f+g{(\bar g+h)}}={f+g\bar g+gh}={f+gh}$, since $g\bar g=0$. So $F={f+gh}$. (b) Each factor is a maxterm, so $F=0$ exactly when $fgh=000$, $001$ or $010$, and $F=1$ in the other five cells of the Karnaugh map. Grouping the row $f=1$ (four cells) gives $f$, and grouping the column $gh=11$ (two cells) gives $gh$. So $F={f+gh}$, the same as in (a).
+
+    **驗算**　$f,g,h$ 只有 8 種組合。我用程式全部代進原式、$f+gh$、${(f+g)}{(f+h)}$ 三個式子，結果完全一樣。
 
 #### 觀念小考
 
@@ -6733,32 +7036,52 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 
 **$\mathcal P(\mathbb N)$ 為什麼也不可數**：每個子集合對應一個無限長的 0／1 序列，第 i 位是 1 代表 i 在子集合裡。例如偶數的集合 ↔ 0101…，$\{1,3\}$ ↔ 1010000…。這是一對一而且映成的配對，所以兩者一樣大。對 0／1 序列做同一招：假設排成一列，造一個第 i 位跟第 i 個序列相反（0 變 1、1 變 0）的序列，它不在表上。
 
-!!! example "105 Q2（15%）：$\mathbb N$ 是正整數，$S=\mathbb N\times\mathbb N=\{(x,y)\mid x,y\in\mathbb N\}$。證明存在 bijection $f:S\to\mathbb N$，或證明不存在"
-    **答案：存在**。給一個明確的公式，再證明它一對一、映成。
+<div id="ex-105-q2"></div>
 
-    **公式**：$f(x,y)=2^{x-1}(2y-1)$。
+!!! example "105 Q2（15%）"
+    <div class="en-q" markdown="1">
+
+    2\. (15) Let $N$ be the set of all positive integers, and $S={N\times N}$, (namely, $S=\{(x,y)\mid x,y\in N\}$). Show that there is a bijection (one-one and onto) function $f:S\to N$, or show that no such function exists.
+
+    </div>
+
+    **這題在問什麼**　$N$ 是所有正整數，$S={N\times N}$ 是所有正整數有序對 ${(x,y)}$。問：有沒有從 $S$ 到 $N$ 的一一對應（bijection：one-one 一對一，而且 onto 映成）？有的話要寫出函數並證明；沒有的話要證明不存在。這就是在問「${N\times N}$ 和 $N$ 一樣大嗎」（[7.7](#u7-inf) 可數）。
+
+    **怎麼解**
+
+    1. 答案是存在。給一個明確的公式。
+    2. 證明一對一：$f{(x,y)}=f{(x',y')}$ 推得到 ${(x,y)}={(x',y')}$。
+    3. 證明映成：任給正整數 $m$，都找得到 ${(x,y)}$ 讓 $f{(x,y)}=m$。
+
+    **詳解**　**答案：存在**。給一個明確的公式，再證明它一對一、映成。
+
+    **公式**：$f{(x,y)}=2^{x-1}{(2y-1)}$。
 
     | (x, y) | (1,1) | (1,2) | (2,1) | (1,3) | (2,2) | (3,1) |
     |---|---|---|---|---|---|---|
     | f(x, y) | 1 | 3 | 2 | 5 | 6 | 4 |
 
-    **想法**：每個正整數都能**唯一地**寫成「2 的次方 × 奇數」，例如 $40=2^3\times5$。x 決定 2 的次方，y 決定是第幾個奇數（$2y-1$ 是第 y 個奇數）。
+    **想法**：每個正整數都能**唯一地**寫成「2 的次方 × 奇數」，例如 $40={2^3\times5}$。x 決定 2 的次方，y 決定是第幾個奇數（$2y-1$ 是第 y 個奇數）。
 
-    **一對一**：若 $2^{x-1}(2y-1)=2^{x'-1}(2y'-1)$，兩邊的奇數部分和 2 的次方都要一樣（質因數分解唯一），所以 $x=x'$、$2y-1=2y'-1$，$y=y'$。
+    **一對一**：若 $2^{x-1}{(2y-1)}=2^{x'-1}{(2y'-1)}$，兩邊的奇數部分和 2 的次方都要一樣（質因數分解唯一），所以 $x=x'$、${2y-1}={2y'-1}$，$y=y'$。
 
-    **映成**：任給正整數 m，把 2 一直除到變奇數：$m=2^a\cdot o$，o 是奇數。取 $x=a+1$、$y=\frac{o+1}2$（o 是奇數，所以 y 是正整數），就有 $f(x,y)=m$。例：$m=40=2^3\times5$ → $(4,3)$；$m=7=2^0\times7$ → $(1,4)$。
+    **映成**：任給正整數 m，把 2 一直除到變奇數：$m={2^a\cdot o}$，o 是奇數。取 $x={a+1}$、$y=\frac{o+1}2$（o 是奇數，所以 y 是正整數），就有 $f{(x,y)}=m$。例：$m=40={2^3\times5}$ → ${(4,3)}$；$m=7={2^0\times7}$ → ${(1,4)}$。
 
-    所以 f 是 bijection，$\mathbb N\times\mathbb N$ 跟 $\mathbb N$ 一樣大。∎
+    所以 f 是 bijection，${\mathbb N\times\mathbb N}$ 跟 $\mathbb N$ 一樣大。∎
 
-    **另一種寫法（Cantor 的斜線排法）**：把 (x, y) 排成表格，沿著 $x+y=2,3,4,\dots$ 的斜線一條一條排：(1,1)、(1,2)、(2,1)、(1,3)、(2,2)、(3,1)、……每條斜線只有有限個點，所以每個點都排得到。寫成公式：
+    **另一種寫法（Cantor 的斜線排法）**：把 (x, y) 排成表格，沿著 ${x+y}=2,3,4,\dots$ 的斜線一條一條排：(1,1)、(1,2)、(2,1)、(1,3)、(2,2)、(3,1)、……每條斜線只有有限個點，所以每個點都排得到。寫成公式：
 
     $$\begin{aligned}f(x,y)&=\frac{(x+y-1)(x+y-2)}{2}\\&\quad+x\end{aligned}$$
 
-    **公式怎麼來**：$x+y=s$ 那條斜線上有 $s-1$ 個點（$x=1,2,\dots,s-1$），同一條斜線照 x 由小到大排。(x, y) 在第 $s=x+y$ 條，它前面的斜線是 $s=2,3,\dots,x+y-1$，點數加起來是
+    **公式怎麼來**：${x+y}=s$ 那條斜線上有 $s-1$ 個點（$x=1,2,\dots,s-1$），同一條斜線照 x 由小到大排。(x, y) 在第 $s={x+y}$ 條，它前面的斜線是 $s=2,3,\dots,x+y-1$，點數加起來是
 
     $$\begin{aligned}&1+2+\cdots+(x+y-2)\\&=\frac{(x+y-2)(x+y-1)}{2}\end{aligned}$$
 
-    （[3.1](#u3-1) 的「三個常用的和」），這就是前面那項；再加上自己在這條斜線上是第 x 個。例：$(2,3)$ 在 $x+y=5$ 那條，前面 1＋2＋3 ＝ 6 個，它是第 2 個，$f=8$。兩個公式我都用程式檢查過：不會有兩組 (x, y) 對到同一個數，而且前 500 個正整數都有被對到。
+    （[3.1](#u3-1) 的「三個常用的和」），這就是前面那項；再加上自己在這條斜線上是第 x 個。例：${(2,3)}$ 在 ${x+y}=5$ 那條，前面 1＋2＋3 ＝ 6 個，它是第 2 個，$f=8$。
+
+    答案卷可以寫：Such a bijection exists. Define $f:S\to N$ by $f{(x,y)}=2^{x-1}{(2y-1)}$, which is a positive integer. One-to-one: suppose $2^{x-1}{(2y-1)}=2^{x'-1}{(2y'-1)}$. Since $2y-1$ and $2y'-1$ are odd, unique factorization gives ${x-1}={x'-1}$ and ${2y-1}={2y'-1}$, so ${(x,y)}={(x',y')}$. Onto: given $m\in N$, divide $m$ by 2 as long as possible to write $m={2^a\cdot o}$ with $a\ge0$ and $o$ odd. Let $x={a+1}$ and $y=\frac{o+1}2$; both are positive integers, and $f{(x,y)}={2^a\cdot o}=m$. Hence $f$ is a bijection from ${N\times N}$ onto $N$. ∎
+
+    **驗算**　表裡 6 個值照公式重算都對；例 $f{(4,3)}={2^3\times5}=40$ ✓。兩個公式我都用程式檢查過：不會有兩組 (x, y) 對到同一個數，而且前 500 個正整數都有被對到。
 
 #### 觀念小考
 
@@ -6963,9 +7286,9 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 
 ### 7.10 考古題變化題 {#u7-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 113 Q7・換數字）$|A|=5$，$A$ 上恰好含 4 個有序對的對稱關係有幾個？
+**考古變化 1.**（改自 [113 Q7](#ex-113-q7)・換數字）$|A|=5$，$A$ 上恰好含 4 個有序對的對稱關係有幾個？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：集合變小、有序對的個數換成 4；拆法要重新列，別漏掉「全部用對角線」的情況。
@@ -6979,7 +7302,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式把所有對稱關係列出來數過，答案一樣。
 
 
-**考古變化 2.**（改自 111 Q3・換數字）$n=360$ 的正因數集合上，「$x$ 整除 $y$」的有序對 $(x,y)$ 有幾個？
+**考古變化 2.**（改自 [111 Q3](#ex-111-q3)・換數字）$n=360$ 的正因數集合上，「$x$ 整除 $y$」的有序對 $(x,y)$ 有幾個？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題 $6680=2^3\times5\times167$；這題 $360=2^3\times3^2\times5$，多了一個二次方的質數。
@@ -6993,7 +7316,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式把 360 的 24 個因數兩兩檢查過，答案一樣。
 
 
-**考古變化 3.**（改自 115 A8・換條件）$A=\{1,\dots,8\}$，函數 $f:A\to A$ 滿足 $f^{-1}(\{2,4\})=\emptyset$、$f^{-1}(\{1,3\})=\{5,6,7\}$、$f^{-1}(\{8\})=\{8\}$。這樣的 $f$ 有幾個？
+**考古變化 3.**（改自 [115 A8](#ex-115-a8)・換條件）$A=\{1,\dots,8\}$，函數 $f:A\to A$ 滿足 $f^{-1}(\{2,4\})=\emptyset$、$f^{-1}(\{1,3\})=\{5,6,7\}$、$f^{-1}(\{8\})=\{8\}$。這樣的 $f$ 有幾個？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：集合和條件都換了，但想法一樣：逆像說的是「誰會被送到這裡」，每個元素各自決定能去哪裡。
@@ -7005,7 +7328,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式列出所有符合條件的函數，逐一檢查三個逆像，剛好 648 個。
 
 
-**考古變化 4.**（改自 113 Q6・換函數）判斷 $f:\mathbb Z\times\mathbb Z\to\mathbb Z$ 是否有交換律、結合律：(a) $f(x,y)=x+y-3xy$ (b) $f(x,y)=x-y+xy$
+**考古變化 4.**（改自 [113 Q6](#ex-113-q6)・換函數）判斷 $f:\mathbb Z\times\mathbb Z\to\mathbb Z$ 是否有交換律、結合律：(a) $f(x,y)=x+y-3xy$ (b) $f(x,y)=x-y+xy$
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題兩個都不交換；這題 (a) 兩個性質**都成立**，要展開證明，不能只舉例。
@@ -7021,7 +7344,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式在 $-6$ 到 6 的範圍內把所有組合檢查過，結果一樣。
 
 
-**考古變化 5.**（改自 115 B2・換式子）寫出 $\neg p\leftrightarrow[(q\vee r)\to(p\wedge\neg r)]$ 的真值表，並說明它什麼時候為真。
+**考古變化 5.**（改自 [115 B2](#ex-115-b2)・換式子）寫出 $\neg p\leftrightarrow[(q\vee r)\to(p\wedge\neg r)]$ 的真值表，並說明它什麼時候為真。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：式子換了，但做法一樣：先算中間欄，最後再做 $\leftrightarrow$。注意 $\to$ 只有「前真後假」時是假的。
@@ -7043,7 +7366,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式把 8 種情況都算過，答案一樣。
 
 
-**考古變化 6.**（改自 114 Q2・反過來問）原題用良序原理證明數學歸納法。反過來，用（強）數學歸納法證明良序原理：$\mathbb Z^+$ 的每個非空子集合都有最小元素。
+**考古變化 6.**（改自 [114 Q2](#ex-114-q2)・反過來問）原題用良序原理證明數學歸納法。反過來，用（強）數學歸納法證明良序原理：$\mathbb Z^+$ 的每個非空子集合都有最小元素。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：方向反過來。原題假設良序原理成立；這題只能用歸納法。兩題合起來，說明這兩個原理等價。
@@ -7054,7 +7377,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     - **結論**：所有 $P(n)$ 都成立，也就是沒有任何正整數在 $S$ 裡，$S$ 是空集合，跟假設矛盾。∎
 
 
-**考古變化 7.**（改自 100 Q7(a)(b)・換關係）$S=\{1,\dots,30\}$，$x\sim y$ 若且唯若 $x=3^ky$（$k$ 是整數，可以是負的）。(a) 證明 $\sim$ 是等價關係 (b) 一共有幾個等價類？寫出元素超過一個的等價類。
+**考古變化 7.**（改自 [100 Q7(a)(b)](#ex-100-q7)・換關係）$S=\{1,\dots,30\}$，$x\sim y$ 若且唯若 $x=3^ky$（$k$ 是整數，可以是負的）。(a) 證明 $\sim$ 是等價關係 (b) 一共有幾個等價類？寫出元素超過一個的等價類。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題用 2 的次方，這題換成 3 的次方；等價類的代表元從「奇數部分」變成「拿掉所有因數 3 之後剩下的數」。
@@ -7065,7 +7388,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式把 1 到 30 分好類，答案一樣。
 
 
-**考古變化 8.**（改自 104 Q2・反過來問）$A$ 有 7 個元素，$R$ 是 $A$ 上的等價關係。(a) $|R|$ 最少、最多各是多少？(b) 如果 $|R|=17$，$R$ 誘導的分割裡，各組的大小是多少？
+**考古變化 8.**（改自 [104 Q2](#ex-104-q2)・反過來問）$A$ 有 7 個元素，$R$ 是 $A$ 上的等價關係。(a) $|R|$ 最少、最多各是多少？(b) 如果 $|R|=17$，$R$ 誘導的分割裡，各組的大小是多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題給分割求 $|R|$；這題反過來，給 $|R|$ 求分割的樣子。
@@ -7080,7 +7403,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式把 7 的所有分割列出來，平方和是 17 的只有 3＋2＋2。
 
 
-**考古變化 9.**（改自 104 Q1(a)・延伸判斷）下面哪些是偏序？不是的話，說出哪個性質不成立。(a) $\mathbb Z$ 上的 $\le$ (b) $\mathbb Z$ 上的 $\lt $ (c) $\mathbb Z^+$ 上的整除 (d) $\mathbb Z-\{0\}$ 上的整除
+**考古變化 9.**（改自 [104 Q1(a)](#ex-104-q1a)・延伸判斷）下面哪些是偏序？不是的話，說出哪個性質不成立。(a) $\mathbb Z$ 上的 $\le$ (b) $\mathbb Z$ 上的 $\lt $ (c) $\mathbb Z^+$ 上的整除 (d) $\mathbb Z-\{0\}$ 上的整除
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只問定義；這題要拿定義（反身、反對稱、遞移）一個一個檢查。
@@ -7093,7 +7416,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式在小範圍內把三個性質都檢查過，結果一樣。
 
 
-**考古變化 10.**（改自 102 Q7・換集合）72 的所有正因數，在整除關係下的 Hasse 圖有幾個頂點、幾條邊？
+**考古變化 10.**（改自 [102 Q7](#ex-102-q7)・換集合）72 的所有正因數，在整除關係下的 Hasse 圖有幾個頂點、幾條邊？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題是子集合在 $\subseteq$ 下（每個元素選或不選）；這題是因數在整除下，指數可以是 0 到 $e$，不只兩種。
@@ -7106,7 +7429,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式列出所有「相除剛好是一個質數」的配對，答案一樣。
 
 
-**考古變化 11.**（改自 100 Q5・換式子）用卡諾圖化簡 $F(w,x,y,z)=\sum m(0,2,5,7,8,10,13,15)$。
+**考古變化 11.**（改自 [100 Q5](#ex-100-q5)・換式子）用卡諾圖化簡 $F(w,x,y,z)=\sum m(0,2,5,7,8,10,13,15)$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題給乘積和的式子；這題直接給 minterm，要自己填卡諾圖，還會用到「四個角」這種不明顯的相鄰。
@@ -7119,7 +7442,7 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     我用程式把 16 種輸入都代進去比對過，答案一樣。
 
 
-**考古變化 12.**（改自 105 Q2・換集合）證明 $\mathbb Z$（所有整數）和 $\mathbb Z^+$ 之間存在 bijection。
+**考古變化 12.**（改自 [105 Q2](#ex-105-q2)・換集合）證明 $\mathbb Z$（所有整數）和 $\mathbb Z^+$ 之間存在 bijection。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題是 $\mathbb N\times\mathbb N$ 對到 $\mathbb N$；這題是比較簡單的 $\mathbb Z$ 對到 $\mathbb Z^+$，但一樣要給公式、證明一對一和映成。
