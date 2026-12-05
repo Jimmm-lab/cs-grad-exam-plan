@@ -27,6 +27,7 @@
 
 | 題型 | 年份 | 教材 |
 |---|---|---|
+| CPU 排程（Gantt chart、turnaround、平均等待、priority 隨時間改變） | 100、101 | [1.2](#u1-2) |
 | 磁碟排程（SSTF、SCAN、LOOK 等的移動距離） | 101、102、104、107、110 | [5.4](#u5-sched) |
 | fork、thread、pipe 的程式印出什麼 | 106、110 | [1.3](#u1-fork) |
 | 二維陣列的 page fault、page fault 次數的上下界 | 103、106、110 | [4.4](#u4-pf) |
@@ -202,10 +203,15 @@ P2 在 7 完成、P1 在 8 完成。等待時間 ＝ 完成時間 − 執行時�
 |---|---|
 | 記憶體配置（text、data、heap、stack） | [114 Q8b](#ex-114-q8b) 填空 |
 | PCB 的七個欄位 | [112 Q5a](#ex-112-q5a) |
+| user process 能不能用 kernel 的資料結構 | [107 Q7(7)](#ex-107-q7-7) 是非 |
 | degree of multiprogramming | [115 Q1a](#ex-115-q1a) 填空 |
 | dispatcher | [115 Q1c](#ex-115-q1c) 填空 |
 | 每個 thread 自己的 program counter | [113 Q8a](#ex-113-q8a) 填空 |
+| thread 是 CPU 使用的最小單位 | [102 Q6(1)](#ex-102-q6-1) 選擇 |
+| 同一個 process 的 threads 直接共用記憶體 | [107 Q7(6)](#ex-107-q7-6) 是非 |
 | Pthreads、POSIX | [114 Q8i](#ex-114-q8i) 填空 |
+| 在多執行緒程式裡呼叫 exit() 的風險 | [104 Q5(2)](#ex-104-q5-2) |
+| 行程的五種狀態 | [104 Q5(1)](#ex-104-q5-1) |
 | 交出 CPU 之後放到哪個 queue | [115 Q2a](#ex-115-q2a) |
 | warm cache、processor affinity | [115 Q2b](#ex-115-q2b) |
 | 兩種 IPC 模型 | [114 Q6b](#ex-114-q6b)、[107 Q1(1)](#ex-114-q6b) |
@@ -325,7 +331,7 @@ int main(void) {
 
 </div>
 
-#### PCB：作業系統替每個行程記的一張表（112 Q5a）
+#### PCB：作業系統替每個行程記的一張表（112 Q5a、107 Q7(7)）
 
 **PCB（process control block）** 是作業系統替每個行程準備的一筆資料。行程被換下 CPU 時，「跑到哪裡、手上有什麼」全部存進它的 PCB；輪到它時再從 PCB 拿出來，就能從上次停下的地方繼續。所以 PCB 要記的，就是「**之後要接著跑、要排程、要管理它**」需要的所有東西：
 
@@ -390,6 +396,35 @@ int main(void) {
     **C. I/O status information**：記「分配給這個行程的 I/O 裝置、開啟的檔案」。B 記的是用了多少 CPU 時間、時間上限這類統計；D 記的是 base／limit、page table 這類位址空間的資料；A 是暫存器的內容。
 
 </div>
+
+**PCB 放在哪裡？** PCB 是 kernel 的資料結構，放在 kernel 的記憶體裡。使用者的程式在 **user mode** 下跑，硬體的記憶體保護不讓它直接讀寫 kernel 的記憶體；要用 kernel 的東西時，呼叫 **system call**：CPU 切到 **kernel mode**，由 kernel 替它讀寫，做完再回到 user mode。例如 `getpid()` 就是請 kernel 從自己的 PCB 讀出 process ID；`open()` 是請 kernel 在開檔表裡加一筆（[5.5](#u5-more)）。
+
+<div id="ex-107-q7-7"></div>
+
+!!! example "107 Q7(7)（1%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[True/False Question: 10%]** Please mark ‘O’ or ‘X’ to answer each question.
+
+    (7) In any case, a user process is prohibited to use kernel data structures. (1%)
+
+    </div>
+
+    **這題在問什麼**　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構，(10) 是計算機結構的 cache 寫入策略；OS 的 (6)、(8)、(9) 分別在 [1.1 的 thread](#ex-107-q7-6)、[1.2](#ex-107-q7-8)、[3.2](#ex-104-q8-2)。(7) 說：在任何情況下（in any case），user process 都不准使用（is prohibited to use）kernel 的資料結構（kernel data structures），問對不對。
+
+    **怎麼解**　看到 in any case、always、never 這種「絕對」的字眼，先找反例。user process 雖然不能**直接**讀寫 kernel 的記憶體，但可以透過 system call **間接**使用 kernel 的資料結構，這就是反例。
+
+    **詳解**　答案是 **X**。
+
+    - **不能直接碰**：user process 在 user mode 下跑，硬體的記憶體保護不讓它直接讀寫 kernel 的記憶體，所以它不能自己去改 PCB、開檔表這些資料（上面的說明）。
+    - **可以間接用**：呼叫 system call 時切到 kernel mode，由 kernel 替它讀寫這些資料結構。`getpid()` 讀的是自己 PCB 裡的 process ID；`open()` 會在開檔表裡加一筆；之後的 `read()` 再透過開檔表找到檔案。
+    - **有些系統還開放讀取**：Linux 的 `/proc` 把 kernel 裡每個 process 的資料（狀態、用了多少記憶體……）做成檔案，`ps`、`top` 這些一般的程式就是讀這些檔案。
+
+    所以「任何情況下都不准用」太絕對，是錯的。
+
+    答案卷可以寫：X (A user process cannot access kernel memory directly in user mode, but it can use kernel data structures through system calls, which the kernel executes on its behalf.)
+
+    **檢查**　把句子改成「user process 在 user mode 下不能**直接**存取 kernel 的記憶體」就是對的。這題沒有說 directly，又用了 in any case，所以 system call 就是反例。
 
 #### context switch：換人時 PCB 怎麼用
 
@@ -546,6 +581,76 @@ CPU 從行程 P0 換到 P1 的過程：
 
 </div>
 
+#### thread 的定義、threads 共用的東西（102 Q6(1)、107 Q7(6)）
+
+恐龍書對 thread 的定義：**a thread is a basic unit of CPU utilization**; it comprises a thread ID, a program counter, a register set, and a stack. It shares with other threads belonging to the same process its code section, data section, and other operating-system resources, such as open files and signals.
+
+- **前半句**：thread 是 CPU 使用的基本單位。作業系統排程、放到 CPU 上執行的是 thread；一個 process 可以有好幾個 thread，各自被排到 CPU 上。
+- **後半句**：同一個 process 的 threads 共用程式碼、全域變數（data section）、開啟的檔案；每個 thread 自己有的是 thread ID、PC、暫存器、stack（上面 113 Q8a 考的 PC 就是其中一個）。
+
+下面兩題分別考這兩半。
+
+<div id="ex-102-q6-1"></div>
+
+!!! example "102 Q6(1)（2%）"
+    <div class="en-q" markdown="1">
+
+    6\. **Choice questions (total 10%; each subquestion deserves 2%):**
+
+    Please select the **BEST ONE ANSWER** for each subquestion from the following box:
+
+    <div class="opts"><span>A. page fault</span><span>B. process</span><span>C. page replacement</span><span>D. worm</span><span>E. virus</span><span>F. authentication</span><span>G. Trojan horse</span><span>H. encryption</span><span>I. class</span><span>J. bnode</span><span>K. demand paging</span><span>L. inode</span><span>M. thread</span><span>N. cnode</span><span>O. decryption</span></div>
+
+    (1) The smallest unit of CPU utilization, which can be executed independently by OS
+
+    <div class="dim" markdown="1">
+
+    (2) The technique that loads pages only as they are needed
+
+    (3) A code fragment embedded in a legitimate program, which is designed to self-replicate & infect other programs
+
+    (4) The security technique that supports nonrepudiation
+
+    (5) A file-control block in most UNIX file systems
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(1) 的描述是：CPU 使用（CPU utilization）的最小單位，作業系統可以獨立地執行它（can be executed independently by OS）。淡色的 (2)～(5) 在別的單元，答案也都在框框裡：(2) 在 [4.0](#u4-0)、(3) 在 [6.0](#u6-0)、(4) 在 [6.2](#u6-more)、(5) 在 [5.0](#u5-0)。
+
+    **怎麼解**
+
+    1. 先刪掉不是「執行單位」的：記憶體的名詞（A、C、K）、安全的名詞（D～H、O）、檔案系統的名詞（J、L、N）、物件導向的 class（I）都不是。
+    2. 剩下 B. process 和 M. thread，兩個都能被 CPU 執行。關鍵字是 smallest：一個 process 裡可以有好幾個 thread，比較小的是 thread。
+
+    **詳解**　答案是 **M. thread**。照上面恐龍書的定義，a thread is a basic unit of CPU utilization：作業系統排程、放到 CPU 上執行的是 thread，每個 thread 有自己的 PC、暫存器和 stack，可以各自獨立地被排到 CPU 上。process 是分配資源的單位（位址空間、開啟的檔案），一個 process 可以有好幾個 thread，所以「CPU 使用的最小單位」是 thread，不是 process。
+
+    答案卷可以寫：(1) M
+
+    **檢查**　最容易選錯的是 B. process：process 也能被 CPU 執行，但它不是最小的單位，可以再分成好幾個 thread。把 thread 放回句子念一次：a thread is the smallest unit of CPU utilization ✓。
+
+<div id="ex-107-q7-6"></div>
+
+!!! example "107 Q7(6)（1%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[True/False Question: 10%]** Please mark ‘O’ or ‘X’ to answer each question.
+
+    (6) Threads in the same process can directly share memory and common variables. (1%)
+
+    </div>
+
+    **這題在問什麼**　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構，(10) 是計算機結構的 cache 寫入策略；OS 的 (7)、(8)、(9) 分別在 [1.1 的 PCB](#ex-107-q7-7)、[1.2](#ex-107-q7-8)、[3.2](#ex-104-q8-2)。(6) 說：同一個 process 裡的 threads 可以直接（directly）共用記憶體和共同的變數（common variables），問對不對。
+
+    **怎麼解**　回想同一個 process 的 threads 共用什麼（上面定義的後半句）：程式碼、全域變數、heap、開啟的檔案大家共用；每個 thread 自己有的是 PC、暫存器、stack。
+
+    **詳解**　答案是 **O**。同一個 process 的 threads 在同一個位址空間裡，一個 thread 改了全域變數或 heap 上的資料，其他 thread 直接讀得到，不用經過 kernel。兩個 process 就不行：要交換資料得先建立 shared memory，或用 message passing（[114 Q6b](#ex-114-q6b)）。[1.3 的規則 3](#u1-fork) 的程式就是靠這一點：thread 改了變數，main 看得到。
+
+    答案卷可以寫：O
+
+    **檢查**　directly 這個字是在跟 process 比：兩個 process 之間沒辦法直接共用變數，threads 可以，所以是對的。共用的代價是兩個 thread 同時改同一個變數會有 race condition，要做同步（[單元 2](#u2)）。
+
 #### Pthreads 和 POSIX（114 Q8i）
 
 - **POSIX**（Portable Operating System Interface）：IEEE 訂的一套標準，規定 UNIX 類系統要提供哪些函式、怎麼呼叫。照標準寫的程式，換到別的 UNIX 類系統（Linux、macOS）也能編譯。
@@ -587,6 +692,48 @@ CPU 從行程 P0 換到 P1 的過程：
 
 </div>
 
+#### 結束一個 thread：exit() 和 pthread_exit()（104 Q5(2)）
+
+`exit()` 結束的是**整個 process**：process 裡所有的 thread 一起結束，記憶體、開啟的檔案也都還給作業系統。只想結束自己這一個 thread，要呼叫 `pthread_exit()`，或讓 thread 的函式 return，其他 thread 照常執行。`main()` return 也等於呼叫 `exit()`：main 先結束的話，還沒做完的 thread 也會一起被結束，所以 main 通常要先用 `pthread_join()` 等它們做完。
+
+<div id="ex-104-q5-2"></div>
+
+!!! example "104 Q5(2)（2%）"
+    <div class="en-q" markdown="1">
+
+    5\. **[Process: 10%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Please explain the five states of a process. (5%)
+
+    </div>
+
+    (2) What is the risk of terminating a single thread by calling the exit() procedure in a multi-threading program? (2%)
+
+    <div class="dim" markdown="1">
+
+    (3) Except for CPU utilization and throughput, please explain the three criteria to measure the performance of a process scheduling algorithm. (3%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　第 5 題考 process，三小題共 10 分。(2) 問：在多執行緒（multi-threading）的程式裡，想結束其中一個 thread，卻呼叫了 `exit()`，會有什麼風險（risk）？2 分。淡色的 (1) 在 [1.1 的五種狀態](#ex-104-q5-1)，(3) 在 [1.2](#ex-104-q5-3)。
+
+    **怎麼解**　關鍵是 `exit()` 結束的範圍：它結束的是整個 process，不只是呼叫它的那個 thread。答案寫三件事：結束的範圍、其他 thread 會怎樣、正確的做法。
+
+    **詳解**　`exit()` 會結束**整個 process**（上面的說明），所以一個 thread 呼叫 `exit()`：
+
+    - **其他 thread 全部跟著被結束**，不管它們做到哪裡。還沒算完的結果沒了，做到一半的工作（例如寫到一半的檔案、更新到一半的資料）可能留在不完整、不一致的狀態。
+    - 本來只想結束一個 thread，結果整個程式都停了，這就是風險。
+
+    只想結束一個 thread，要呼叫 `pthread_exit()`，或讓 thread 的函式 return，其他 thread 照常執行。
+
+    答案卷可以寫：exit() terminates the entire process, not only the calling thread. All the other threads in the process are terminated as well, wherever they are in their execution, so their unfinished work is lost and the data they were updating (for example, a file being written) may be left in an inconsistent state. To terminate only the calling thread, the thread should call pthread_exit() or return from its start routine.
+
+    **檢查**　反過來想：如果 `exit()` 只結束一個 thread，main 結束（等於呼叫 `exit()`）之後別的 thread 應該還會繼續跑；實際上 main 一結束整個程式就結束了，所以 `exit()` 一定是整個 process。題目問的是 risk，只寫「process 會結束」不夠，要寫出其他 thread 和它們的工作會怎樣。
+
 #### user thread 和 kernel thread 怎麼對應？
 
 **user thread** 由程式裡的 thread 函式庫管理，kernel 不一定知道它們存在；**kernel thread** 由作業系統直接管理、排程。user thread 最後都要對到 kernel thread，才能真的在 CPU 上跑，對應方式有三種：
@@ -609,6 +756,54 @@ CPU 從行程 P0 換到 P1 的過程：
     - **(c) one-to-one**：每個 user thread 有自己的 kernel thread，(a) 最多 4 個同時跑；(b) 一個卡住，其他 3 個照跑。代價是每建一個 thread 就要建一個 kernel thread。
 
 </div>
+
+#### 行程的五種狀態，交出 CPU 之後去哪裡（104 Q5(1)、115 Q2a）
+
+五種狀態和它們之間的箭頭在 [1.0 的表和狀態圖](#u1-0)，先回去看一次。104 Q5(1) 要你解釋五種狀態，115 Q2a 問 running 的 process 交出 CPU 之後去哪個 queue，用的都是同一張圖。
+
+<div id="ex-104-q5-1"></div>
+
+!!! example "104 Q5(1)（5%）"
+    <div class="en-q" markdown="1">
+
+    5\. **[Process: 10%]**
+
+    (1) Please explain the five states of a process. (5%)
+
+    <div class="dim" markdown="1">
+
+    (2) What is the risk of terminating a single thread by calling the exit() procedure in a multi-threading program? (2%)
+
+    (3) Except for CPU utilization and throughput, please explain the three criteria to measure the performance of a process scheduling algorithm. (3%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　第 5 題考 process，三小題共 10 分。(1) 要你解釋 process 的五種狀態（the five states of a process），5 分，大約一個狀態 1 分：每個狀態都要寫名稱和意思。淡色的 (2) 在 [1.1 的 exit()](#ex-104-q5-2)，(3) 在 [1.2](#ex-104-q5-3)。
+
+    **怎麼解**
+
+    1. 照一個 process 的一生排：new → ready → running → waiting → terminated（[1.0 的狀態圖](#u1-0)）。
+    2. 每個狀態寫一句「在做什麼」，再補「從哪裡來、往哪裡去」，分數比較穩。
+
+    **詳解**　五種狀態（[1.0 的表和圖](#u1-0)）：
+
+    - **new**：process 正在被建立。
+    - **ready**：已經準備好，在 ready queue 裡等 CPU；被排程器選中（dispatch）就變 running。
+    - **running**：指令正在 CPU 上執行；一個 CPU 核心同一時間只有一個 process 在 running。time slice 用完回 ready，發出 I/O 請求或等事件就變 waiting，做完就 terminated。
+    - **waiting**：在等某件事發生（I/O 完成、收到 signal、子行程結束），事情發生之前不能跑；發生之後回 ready，不會直接回 running。
+    - **terminated**：執行完畢。
+
+    答案卷可以寫：As a process executes, it changes state:
+
+    1. **New**: the process is being created.
+    2. **Ready**: the process is waiting to be assigned to a processor. It waits in the ready queue and becomes running when the scheduler dispatches it.
+    3. **Running**: instructions are being executed. Only one process can be running on a processor core at any instant. A running process goes back to ready when an interrupt occurs (for example, its time slice expires), goes to waiting when it requests I/O or waits for an event, and goes to terminated when it exits.
+    4. **Waiting**: the process is waiting for some event to occur, such as an I/O completion or the reception of a signal. When the event occurs, it moves to ready.
+    5. **Terminated**: the process has finished execution.
+
+    **檢查**　五個名稱對嗎（waiting 也可以寫 blocked）？最常錯的是箭頭：waiting 結束後回 **ready**，不是 running；只有 ready 會被排程器選中變成 running。下一題 [115 Q2a](#ex-115-q2a) 接著問 running 的 process 交出 CPU 之後去哪個 queue。
 
 <div id="ex-115-q2a"></div>
 
@@ -667,6 +862,8 @@ CPU 從行程 P0 換到 P1 的過程：
 
 </div>
 
+#### warm cache 和 processor affinity（115 Q2b）
+
 <div id="ex-115-q2b"></div>
 
 !!! example "115 Q2b（4%）"
@@ -714,6 +911,8 @@ CPU 從行程 P0 換到 P1 的過程：
     **A**。在 core 0 跑的時候，它的資料已經在 core 0 的 cache 裡（warm cache）；到了 core 1，cache 是冷的，要一筆一筆 miss、從記憶體重新載入。所以排程器盡量讓行程留在同一個 core，這就是 **processor affinity**：soft affinity 是盡量不搬（不保證），hard affinity 是行程自己指定只能在哪些 core 上跑。
 
 </div>
+
+#### 兩種 IPC 模型（114 Q6b、107 Q1(1)）
 
 <div id="ex-114-q6b"></div>
 
@@ -794,6 +993,8 @@ CPU 從行程 P0 換到 P1 的過程：
 - **waiting time**：在 ready queue 等待的總時間 ＝ turnaround $-$ burst。
 - **response time**：從提交到第一次被執行的時間。
 
+這三個時間越短越好；再加上 CPU utilization（CPU 忙碌的比例）、throughput（單位時間做完幾個 process），就是恐龍書衡量排程演算法好壞的五個標準（[104 Q5(3)](#ex-104-q5-3)）。
+
 **做法**：畫 Gantt chart，算每個 process 的完成時間，等待時間 ＝ 完成時間 $-$ 到達時間 $-$ burst time。
 
 <div id="ex-114-q8h"></div>
@@ -848,6 +1049,47 @@ CPU 從行程 P0 換到 P1 的過程：
 
     **檢查**　填空的句子已經有 time，只填 turnaround。解釋名詞時不要跟 response time 搞混：response time 只算到「第一次」被執行，turnaround 要算到做完。
 
+<div id="ex-104-q5-3"></div>
+
+!!! example "104 Q5(3)（3%）"
+    <div class="en-q" markdown="1">
+
+    5\. **[Process: 10%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Please explain the five states of a process. (5%)
+
+    (2) What is the risk of terminating a single thread by calling the exit() procedure in a multi-threading program? (2%)
+
+    </div>
+
+    (3) Except for CPU utilization and throughput, please explain the three criteria to measure the performance of a process scheduling algorithm. (3%)
+
+    </div>
+
+    **這題在問什麼**　衡量排程演算法（process scheduling algorithm）好壞的標準（criteria），除了題目給的 CPU utilization（CPU 忙碌的比例）和 throughput（單位時間做完幾個 process），還有哪三個？每個都要解釋，3 分，一個 1 分。淡色的 (1) 在 [1.1 的五種狀態](#ex-104-q5-1)，(2) 在 [1.1 的 exit()](#ex-104-q5-2)。
+
+    **怎麼解**　恐龍書列了五個標準：CPU utilization、throughput、turnaround time、waiting time、response time。去掉題目給的兩個，剩下的三個都是「時間」，就是上面的三個名詞，每個寫定義。
+
+    **詳解**
+
+    - **turnaround time**：從 process 提交到完成的時間，包含在 ready queue 等、在 CPU 上跑、做 I/O 的時間。
+    - **waiting time**：在 ready queue 裡等待的總時間。排程演算法改變不了 process 要跑多久、要做多久 I/O，只改變它在 ready queue 等多久，所以這個最能看出演算法的好壞。
+    - **response time**：從提交到**第一次**有回應（第一次被執行）的時間，互動式的系統最在意這個。
+
+    CPU utilization、throughput 越大越好；這三個時間越小越好。
+
+    答案卷可以寫：
+
+    1. **Turnaround time**: the interval from the time of submission of a process to the time of its completion. It is the sum of the periods spent waiting in the ready queue, executing on the CPU, and doing I/O.
+    2. **Waiting time**: the sum of the periods a process spends waiting in the ready queue. A scheduling algorithm does not affect the amount of time a process executes or does I/O; it affects only the waiting time.
+    3. **Response time**: the time from the submission of a request until the first response is produced. It measures how long it takes to start responding, and it is important in interactive systems.
+
+    We want to maximize CPU utilization and throughput and to minimize turnaround time, waiting time, and response time.
+
+    **檢查**　三個都是時間、都要寫成越小越好。不要再寫 CPU utilization、throughput（題目已經排除）。turnaround 和 response 最容易混：一個算到做完，一個只算到第一次有回應。
+
 #### 什麼時候要排程？會搶和不會搶
 
 CPU 排程發生在這四個時機：
@@ -890,7 +1132,7 @@ CPU 排程發生在這四個時機：
 
 **convoy effect（FCFS）**：P1 要 24、P2 和 P3 各要 3，依序在時間 0 到達。FCFS 的等待是 0、24、27，平均 17；先做短的（P2、P3、P1），等待是 0、3、6，平均 3。一個長的排在前面，後面一串短的全被卡住，像一台慢車後面跟著一長串車。
 
-**starvation 和 aging（Priority）**：只要一直有高 priority 的行程進來，低 priority 的就永遠輪不到，這叫 **starvation**（餓死）。**aging** 的做法是「等越久，priority 越高」：例如 priority 從 0（最高）到 127（最低），每等 1 秒就把數字減 1，最低的 127 最多等 127 秒也會升到 0，一定輪得到。
+**starvation 和 aging（Priority）**：只要一直有高 priority 的行程進來，低 priority 的就永遠輪不到，這叫 **starvation**（餓死）。**aging** 的做法是「等越久，priority 越高」：例如 priority 從 0（最高）到 127（最低），每等 1 秒就把數字減 1，最低的 127 最多等 127 秒也會升到 0，一定輪得到。讓 priority 隨著時間改變，調整改變的速度還能變出別的演算法，這就是下面的 [100 Q1](#ex-100-q1)。
 
 **SJF 要知道 burst：用過去預測下一次**。真正執行前不知道下一次 CPU burst 多長，常用**指數平均（exponential average）**來預測：
 
@@ -915,6 +1157,128 @@ $$\tau_{n+1}=\alpha\,t_n+(1-\alpha)\,\tau_n$$
     $\alpha=1$ 時只看最近一次的實際值：$\tau_3=t_2=$ **6**。
 
 </div>
+
+#### priority 隨時間改變：調兩個速率變出別的演算法（100 Q1）
+
+上面的 aging 只讓等待中的行程 priority 慢慢升高。100 Q1 把這個想法一般化：等待中和執行中的行程，priority 各用一個速率改變；調整這兩個速率，同一個 priority 排程器就會表現得像別的演算法。
+
+<div id="ex-100-q1"></div>
+
+!!! example "100 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    **[Process Scheduling 10%]**
+
+    1\. Consider a preemptive priority scheduling algorithm based on dynamically changing priorities. Larger priority numbers imply higher priority. When a process is waiting for the CPU (in the ready queue, but not running), its priority changes at a rate A; when it is running, its priority changes at a rate B. All processes are given a priority of 0 when they enter the ready queue. The parameters A and B can be set to give many different scheduling algorithms.
+
+    (a) What is the algorithm that results from A < B < 0? (5%)
+
+    (b) What is the algorithm that results from B > A > 0? (5%)
+
+    </div>
+
+    **這題在問什麼**　一種會搶先（preemptive）的 priority 排程，priority 不是固定的，會隨著時間改變（dynamically changing priorities）。規則有四條：
+
+    - priority 數字**越大越優先**（larger priority numbers imply higher priority），跟 113 Q6a 那種「數字小的優先」相反。
+    - 在 ready queue 裡等 CPU 的時候，priority 每單位時間改變 A；正在 CPU 上跑的時候，每單位時間改變 B。A、B 是正的，priority 就越來越高；是負的，就越來越低。
+    - 每個 process 進入 ready queue 時，priority 都從 0 開始。
+    - preemptive：隨時讓 priority 最高的那個跑，有人超過正在跑的，就把 CPU 搶過去。
+
+    (a)、(b) 各給 A、B 的一種大小關係，問這樣的排程**等於**哪一個學過的演算法。各 5 分，要寫演算法的名稱和理由。
+
+    **怎麼解**　看兩件事：
+
+    1. **新來的搶不搶得到**：新來的從 0 開始。其他人的 priority 都比 0 高，新來的就排最後；都比 0 低，新來的一進來就搶走 CPU。
+    2. **正在跑的會不會被等待中的超過**：比較 A 和 B，看「跑的」和「等的」誰的 priority 變得比較快。
+
+    **詳解**
+
+    **(a) A < B < 0：LIFO（last-in, first-out，最後來的先跑）**
+
+    1. A、B 都是負的，每個人的 priority 都一直往下掉，只有剛進來的是 0，所以**新來的 priority 最高，一進來就搶走 CPU**。
+    2. 正在跑的往下掉得比較慢（B 比 A 接近 0），等待中的追不上它，**只有更新來的 process 能搶走 CPU**。
+    3. 跑的做完之後，等待中的人裡面越晚來的，掉的時間越短、priority 越高，所以換**剩下的人裡最晚來的**。
+
+    每次都是最晚來的先跑，就是 LIFO（像 stack）。
+
+    **(b) B > A > 0：FCFS（first-come, first-served）**
+
+    1. A、B 都是正的，每個人的 priority 都一直往上升，新來的從 0 開始，比已經在系統裡的都低，**搶不到 CPU**。
+    2. 正在跑的往上升得比較快（B > A），等待中的永遠追不上，**跑的會一直跑到做完**。
+    3. 跑的做完之後，等待中的人裡面越早來的，升了越久、priority 越高，所以換**最早來的**。
+
+    照到達順序、一個做完才換下一個，就是 FCFS。
+
+    用一個例子跑一次：P1、P2、P3 在時間 0、1、2 到達，burst 3、2、2。表裡是每個時間點做決定之前的 priority，「—」是還沒到。
+
+    (a) A＝−2、B＝−1：
+
+    | 時間 | P1 | P2 | P3 | 誰跑 |
+    |---|---|---|---|---|
+    | 0 | 0 | — | — | P1 |
+    | 1 | −1 | **0** | — | P2 |
+    | 2 | −3 | −1 | **0** | P3 |
+    | 3 | −5 | −3 | −1 | P3 |
+    | 4 | −7 | −5 | 做完 | P2 |
+    | 5 | −9 | 做完 | 做完 | P1 |
+    | 6 | −10 | 做完 | 做完 | P1 |
+
+    粗體是剛到、priority 0 的 process，它一到就搶走 CPU。執行順序 P1 P2 P3 P3 P2 P1 P1：最晚到的 P3 最先做完，最早到的 P1 最後做完。
+
+    (b) A＝1、B＝2：
+
+    | 時間 | P1 | P2 | P3 | 誰跑 |
+    |---|---|---|---|---|
+    | 0 | 0 | — | — | P1 |
+    | 1 | 2 | 0 | — | P1 |
+    | 2 | 4 | 1 | 0 | P1 |
+    | 3 | 做完 | 2 | 1 | P2 |
+    | 4 | 做完 | 4 | 2 | P2 |
+    | 5 | 做完 | 做完 | 3 | P3 |
+    | 6 | 做完 | 做完 | 5 | P3 |
+
+    執行順序 P1 P1 P1 P2 P2 P3 P3：照到達順序，一個做完才換下一個。
+
+    答案卷可以寫：
+
+    (a) **LIFO** (last-in, first-out). Since A < B < 0, every priority keeps decreasing, so a newly arrived process, whose priority is 0, has the highest priority and preempts the running process immediately. The running process decreases more slowly than the waiting ones (A < B), so no waiting process can catch up with it; it runs until it finishes or a newer process arrives. When it finishes, the waiting process that arrived most recently has the highest priority. Hence the process that arrived last is always served first.
+
+    (b) **FCFS** (first-come, first-served). Since B > A > 0, every priority keeps increasing, so a new process, which starts at 0, has a lower priority than every process already in the system and cannot preempt the running one. The running process increases faster than the waiting ones (B > A), so it is never preempted and runs to completion. Then the waiting process that arrived earliest has the highest priority and runs next. Hence the processes run in the order of arrival, one after another.
+
+    **驗算**
+
+    - 兩個答案互相對照：(a) 是「新來的一定贏、跑的不會被等的超過」，(b) 是「新來的一定輸、跑的不會被等的超過」。差別只在 0 比別人高還是低，所以一個變 LIFO、一個變 FCFS。
+    - 我用程式模擬過：隨機產生 3000 組到達時間和 burst，(a) 試了 4 組 A < B < 0 的值，(b) 試了 4 組 B > A > 0 的值，執行順序都跟 LIFO（會搶）、FCFS 完全一樣。上面兩張表也是程式印出來的。
+
+#### real-time 系統：搶先式 priority 排程夠不夠？（107 Q7(8)）
+
+**real-time 系統**的工作有期限（deadline）。**soft real-time** 只保證重要的工作比較先做，偶爾超過期限還可以接受（例如影音串流掉幾格）；**hard real-time** 一定要在期限內做完，晚了就算失敗（例如煞車、飛航控制，[6.1](#u6-1) 的 safety-critical system）。不管哪一種，排程器都要是 **preemptive、priority-based**：重要的工作一變成 ready，就馬上把 CPU 搶過來。問題是：只有這樣，夠不夠 hard real-time 用？
+
+<div id="ex-107-q7-8"></div>
+
+!!! example "107 Q7(8)（1%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[True/False Question: 10%]** Please mark ‘O’ or ‘X’ to answer each question.
+
+    (8) A hard real-time OS can be implemented by preemptive, priority-based scheduling. (1%)
+
+    </div>
+
+    **這題在問什麼**　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構，(10) 是計算機結構的 cache 寫入策略；OS 的 (6)、(7)、(9) 分別在 [1.1 的 thread](#ex-107-q7-6)、[1.1 的 PCB](#ex-107-q7-7)、[3.2](#ex-104-q8-2)。(8) 說：hard real-time 的作業系統，可以用 preemptive、priority-based 的排程做出來（can be implemented by），問對不對。
+
+    **怎麼解**　分清楚「需要」和「足夠」：preemptive、priority-based 的排程是 real-time 系統**一定要有**的，但它只保證重要的工作先做，不保證每個工作都趕上期限。hard real-time 要的是後者。
+
+    **詳解**　答案是 **X**。恐龍書的說法：providing a preemptive, priority-based scheduler only guarantees **soft** real-time functionality。重要的工作一進來就能搶到 CPU，但很多工作同時要趕期限時，還是可能有工作來不及。hard real-time 必須**保證**每個工作都在期限內做完，還要再加上：
+
+    - **admission control**：工作進來時先說清楚多久做一次、每次跑多久、期限是什麼，排程器算過「全部都趕得上」才接受，否則拒絕。
+    - **事先算得出來會趕上的排程方法**，例如 rate-monotonic（週期越短 priority 越高）、EDF（earliest deadline first，期限越早越先做），搭配 CPU 使用率的上限檢查。
+
+    只有 preemptive、priority-based 的排程，做出來的是 soft real-time，不是 hard real-time。
+
+    答案卷可以寫：X (A preemptive, priority-based scheduler guarantees only soft real-time functionality. A hard real-time system must further guarantee that every real-time task is serviced by its deadline, which requires additional features such as admission control.)
+
+    **檢查**　把 hard 換成 soft 就是對的：soft real-time 只要重要的工作優先，preemptive、priority-based 的排程就做得到。是非題看到 hard、always、guarantee 這類很強的字，要問自己「只靠這個保證得了嗎」。
 
 #### multilevel feedback queue：用例子跑一次
 
@@ -972,6 +1336,10 @@ P1、P2、P3、P4 的到達時間 0、1、2、3，burst 8、4、9、5。
 **SJF（不搶）**：P1 先跑到 8 不能被搶；之後 P2（4）、P4（5）、P3（9）。等待 P1 0、P2 $8-1=7$、P4 $12-3=9$、P3 $17-2=15$，平均 $\frac{31}4=7.75$。會搶的 SRTF 比較短。
 
 <div class="viz" data-viz="sched" data-procs="P1 0 8, P2 1 4, P3 2 9, P4 3 5" data-algo="srtf" data-title="切換成 SJF（不搶）對照"></div>
+
+#### 考古題：五個 process 的四種排程（113 Q6a、101 Q1）
+
+下面兩題用的是同一組資料：五個 process 都在時間 0 到達，burst 10、1、2、1、5，priority 3、1、3、4、2（數字小的優先）。113 Q6a 問 RR、SJF、priority 三種的平均等待時間；[101 Q1](#ex-101-q1) 多了 FCFS，還要畫 Gantt chart、算每個 process 的 turnaround time。先做 113 Q6a，101 Q1 的數字大多可以沿用。
 
 <div id="ex-113-q6a"></div>
 
@@ -1046,7 +1414,111 @@ P1、P2、P3、P4 的到達時間 0、1、2、3，burst 8、4、9、5。
     - priority 一樣時誰先，會改變答案：P3 排在 P1 前面的話是 $\frac{0+1+6+8+18}{5}=6.6$。所以答案卷第一句要寫出假設（照 FCFS，P1 先）。
     - 我用程式模擬過三種排程，答案一樣；下面的動畫可以切換演算法對照。
 
-<div class="viz" data-viz="sched" data-procs="P1 0 10 3, P2 0 1 1, P3 0 2 3, P4 0 1 4, P5 0 5 2" data-algo="rr" data-q="1" data-title="113 Q6a：切換成 SJF、Priority 對照上面的答案"></div>
+<div class="viz" data-viz="sched" data-procs="P1 0 10 3, P2 0 1 1, P3 0 2 3, P4 0 1 4, P5 0 5 2" data-algo="rr" data-q="1" data-title="113 Q6a、101 Q1：切換成 FCFS、SJF、Priority 對照答案"></div>
+
+<div id="ex-101-q1"></div>
+
+!!! example "101 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. Let us consider a set of processes as follows, where they have arrived in the order of P1, P2, P3, P4, and P5 all at time 0:
+
+    | Process | Burst time | Priority |
+    |---|---|---|
+    | P1 | 10 | 3 |
+    | P2 | 1 | 1 |
+    | P3 | 2 | 3 |
+    | P4 | 1 | 4 |
+    | P5 | 5 | 2 |
+
+    (a) (4%) Please draw four Gantt charts to show the execution of all processes based on the following scheduling algorithms: First-come first-served (FCFS), round robin (RR with quantum = 1), shortest job first (SJF), and non-preemptive priority (where a smaller priority number indicates a higher priority).
+
+    (b) (4%) Calculate the turnaround time of each process in the four scheduling algorithms.
+
+    (c) (2%) Which of the algorithms results in the minimum average waiting time? Note that you should give your calculation.
+
+    </div>
+
+    **這題在問什麼**　跟上一題 [113 Q6a](#ex-113-q6a) 是同一組資料：五個 process 都在時間 0 到達，到達的順序是 P1、P2、P3、P4、P5（in the order of），burst time 和 priority 在表裡，priority 數字小的優先。這題問得更完整，分三小題：
+
+    - (a) 4 分：畫四張 Gantt chart（在時間軸上標出每一段是誰在跑）：FCFS、RR（quantum＝1）、SJF、non-preemptive priority。
+    - (b) 4 分：四種演算法下，**每個** process 的 turnaround time（從到達到完成；大家都在時間 0 到達，turnaround 就是完成時間）。
+    - (c) 2 分：哪一種的平均等待時間（average waiting time）最小，要附上計算（Note that you should give your calculation）。
+
+    **怎麼解**
+
+    1. 排順序：FCFS 照到達順序；SJF 照 burst 由短到長；priority 照數字由小到大；RR 每人每次跑 1 個單位，輪流。條件一樣時照到達順序（題目說了 P1 到 P5 的順序）。
+    2. 畫 Gantt chart，讀出每個 process 的完成時間，就是 (b) 的 turnaround time。
+    3. 等待時間 ＝ turnaround − burst，四種各算平均，比大小。
+
+    **詳解**
+
+    **(a) 四張 Gantt chart**（每格上面是誰在跑，下面是時間）
+
+    **FCFS**：照到達順序。
+
+    | P1 | P2 | P3 | P4 | P5 |
+    |---|---|---|---|---|
+    | 0–10 | 10–11 | 11–13 | 13–14 | 14–19 |
+
+    **SJF**：burst 由短到長，P2、P4 都是 1，照到達順序 P2 先。
+
+    | P2 | P4 | P3 | P5 | P1 |
+    |---|---|---|---|---|
+    | 0–1 | 1–2 | 2–4 | 4–9 | 9–19 |
+
+    **Non-preemptive priority**：數字小的先，P1、P3 都是 3，照到達順序 P1 先。
+
+    | P2 | P5 | P1 | P3 | P4 |
+    |---|---|---|---|---|
+    | 0–1 | 1–6 | 6–16 | 16–18 | 18–19 |
+
+    **RR（q＝1）**：跟 113 Q6a 一樣，把每一輪寫成一段：
+    `P1 P2 P3 P4 P5 | P1 P3 P5 | P1 P5 | P1 P5 | P1 P5 | P1 P1 P1 P1 P1`
+    每格 1 個時間單位，從 0 排到 19（逐格的時間表在 [113 Q6a](#ex-113-q6a)）。
+
+    **(b) 每個 process 的 turnaround time**（＝完成時間）
+
+    | | P1 | P2 | P3 | P4 | P5 |
+    |---|---|---|---|---|---|
+    | FCFS | 10 | 11 | 13 | 14 | 19 |
+    | RR | 19 | 2 | 7 | 4 | 14 |
+    | SJF | 19 | 1 | 4 | 2 | 9 |
+    | Priority | 16 | 1 | 18 | 19 | 6 |
+
+    **(c) 平均等待時間**：等待 ＝ turnaround − burst，burst 依序是 10、1、2、1、5。
+
+    - FCFS：$\frac{0+10+11+13+14}{5}=\frac{48}{5}=9.6$
+    - RR：$\frac{9+1+5+3+9}{5}=\frac{27}{5}=5.4$
+    - SJF：$\frac{9+0+2+1+4}{5}=\frac{16}{5}=3.2$
+    - Priority：$\frac{6+0+16+18+1}{5}=\frac{41}{5}=8.2$
+
+    **SJF 最小（3.2）**。
+
+    答案卷可以寫：Assumption: ties are broken in the order of arrival (P1, P2, ..., P5). All processes arrive at time 0, so turnaround time = completion time, and waiting time = turnaround time − burst time.
+
+    (a) Gantt charts (draw each as a row of boxes with the times underneath):
+
+    - FCFS: P1 (0–10), P2 (10–11), P3 (11–13), P4 (13–14), P5 (14–19).
+    - RR (quantum = 1): P1 P2 P3 P4 P5 P1 P3 P5 P1 P5 P1 P5 P1 P5 P1 P1 P1 P1 P1, one time unit each, from 0 to 19.
+    - SJF: P2 (0–1), P4 (1–2), P3 (2–4), P5 (4–9), P1 (9–19).
+    - Non-preemptive priority: P2 (0–1), P5 (1–6), P1 (6–16), P3 (16–18), P4 (18–19).
+
+    (b) Turnaround times of P1, P2, P3, P4, P5:
+
+    - FCFS: 10, 11, 13, 14, 19.
+    - RR: 19, 2, 7, 4, 14.
+    - SJF: 19, 1, 4, 2, 9.
+    - Priority: 16, 1, 18, 19, 6.
+
+    (c) Average waiting times: FCFS (0 + 10 + 11 + 13 + 14)/5 = 9.6; RR (9 + 1 + 5 + 3 + 9)/5 = 5.4; SJF (9 + 0 + 2 + 1 + 4)/5 = 3.2; priority (6 + 0 + 16 + 18 + 1)/5 = 8.2. **SJF** results in the minimum average waiting time, 3.2.
+
+    **驗算**
+
+    - 四張圖中間都沒有空檔，最後都在 $10+1+2+1+5=19$ 結束 ✓。
+    - 平均等待 ＝ 平均 turnaround − 平均 burst（$\frac{19}{5}=3.8$）：FCFS $13.4-3.8=9.6$、RR $9.2-3.8=5.4$、SJF $7-3.8=3.2$、priority $12-3.8=8.2$ ✓。
+    - 條件一樣時的順序：SJF 的 P2、P4 對調，個別的 turnaround 會變（P2＝2、P4＝1），平均不變；priority 的 P1、P3 對調，平均等待變成 6.6。兩種情況 SJF 的 3.2 都還是最小，(c) 的答案不變，但 (a)、(b) 的數字會變，所以答案卷第一句要寫假設。
+    - 我用程式模擬過四種排程，數字都一樣；上面 113 Q6a 的動畫可以切換成 FCFS 對照。
 
 ### 1.3 fork、wait、thread、pipe：程式會印出什麼 {#u1-fork}
 
@@ -4965,7 +5437,7 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
     **這題在問什麼**　104 Q8(2)：三個 process P1、P2、P3 的 timestamp 分別是 17、25、30（越小越老），P2 拿著一個資源，P1 和 P3 都在申請它。問用 wait-die 和 wound-wait 這兩種處理死結的方法時，結果各是什麼（誰等、誰被 rollback），4 分。淡色的 (1)、(3) 在 [2.2](#ex-104-q8-1)。
 
-    107 Q7 是 10 小題是非，每題 1 分，各小題互不相關（(1)～(5) 是資料結構，其他是 OS 和計算機的觀念）。(9) 說：wait-die 是一種搶先式（preemptive-based）的死結預防方法，問對不對。
+    107 Q7 是 10 小題是非，每題 1 分，各小題互不相關。(1)～(5) 是資料結構，(10) 是計算機結構的 cache 寫入策略；OS 的 (6)、(7)、(8) 在單元 1：[1.1 的 thread](#ex-107-q7-6)、[1.1 的 PCB](#ex-107-q7-7)、[1.2](#ex-107-q7-8)。(9) 說：wait-die 是一種搶先式（preemptive-based）的死結預防方法，問對不對。
 
     **怎麼解**
 

@@ -157,6 +157,10 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 .en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
 .en-q p { margin: 4px 0; }
 .en-q .dim { opacity: .5; }
+/* 選擇題的選項框（<div class="opts"><span>A. ...</span>...）：照原題由左到右排，寬的螢幕 3 欄、手機 2 欄 */
+.en-q .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px 14px; margin: 6px 0 10px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; }
+.en-q .opts span { padding-left: 1.5em; text-indent: -1.5em; }
+@media (max-width: 480px) { .en-q .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 10px; padding: 6px 9px; } }
 /* 原題程式（<pre class="code-ln">，行號在 <i>）：縮排是左邊距，手機換行時接續的部分對齊這一行程式碼的開頭 */
 .en-q pre.code-ln code { display: block; }
 .en-q pre.code-ln .l { display: block; position: relative; min-height: 1.5em; padding-left: calc((var(--i) + 4) * 1ch); }
