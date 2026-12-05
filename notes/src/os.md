@@ -200,15 +200,15 @@ P2 在 7 完成、P1 在 8 完成。等待時間 ＝ 完成時間 − 執行時�
 
 | 觀念 | 考過的題目 |
 |---|---|
-| 記憶體配置（text、data、heap、stack） | 114 Q8b 填空 |
-| PCB 的七個欄位 | 112 Q5a |
-| degree of multiprogramming | 115 Q1a 填空 |
-| dispatcher | 115 Q1c 填空 |
-| 每個 thread 自己的 program counter | 113 Q8a 填空 |
-| Pthreads、POSIX | 114 Q8i 填空 |
-| 交出 CPU 之後放到哪個 queue | 115 Q2a |
-| warm cache、processor affinity | 115 Q2b |
-| 兩種 IPC 模型 | 114 Q6b |
+| 記憶體配置（text、data、heap、stack） | [114 Q8b](#ex-114-q8b) 填空 |
+| PCB 的七個欄位 | [112 Q5a](#ex-112-q5a) |
+| degree of multiprogramming | [115 Q1a](#ex-115-q1a) 填空 |
+| dispatcher | [115 Q1c](#ex-115-q1c) 填空 |
+| 每個 thread 自己的 program counter | [113 Q8a](#ex-113-q8a) 填空 |
+| Pthreads、POSIX | [114 Q8i](#ex-114-q8i) 填空 |
+| 交出 CPU 之後放到哪個 queue | [115 Q2a](#ex-115-q2a) |
+| warm cache、processor affinity | [115 Q2b](#ex-115-q2b) |
+| 兩種 IPC 模型 | [114 Q6b](#ex-114-q6b)、[107 Q1(1)](#ex-114-q6b) |
 
 #### 記憶體配置：一個行程在記憶體裡長什麼樣子？（114 Q8b）
 
@@ -268,7 +268,27 @@ int main(void) {
 
 - **為什麼 heap 往上長、stack 往下長**：這兩塊在執行前都不知道要多大，從兩端往中間長，中間的空間誰需要誰用。作業系統要保證兩塊不會撞在一起；無窮遞迴讓 stack 一直長，最後就是 **stack overflow**。
 - **data 再細分**：恐龍書的圖把 data 分成 initialized data（有給初值的全域變數）和 uninitialized data（沒給初值的，常叫 bss）。
-- **114 Q8b 考的是 heap**：填空問「程式執行時動態配置的記憶體」叫什麼，答案是 **heap**。英文定義背這句：the heap is memory that is dynamically allocated during program run time。
+
+<div id="ex-114-q8b"></div>
+
+!!! example "114 Q8b（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (b) Conceptually, the memory layout of a process includes text, data, \_\_\_\_\_\_, and stack sections.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(b) 說：概念上（conceptually），一個 process 在記憶體裡的配置（memory layout）包含 text、data、＿＿、stack 四個區段（sections），問缺的那一個叫什麼。
+
+    **怎麼解**　照上面的圖，由低位址往高位址是 text、data、heap、stack。題目已經給了另外三個，空格又剛好在 data 和 stack 中間，缺的就是 heap。
+
+    **詳解**　答案是 **heap**。四塊各放什麼（上面的表）：text 放程式碼、data 放全域變數、heap 放執行時用 `malloc`／`new` 要來的記憶體、stack 放函式的參數和區域變數。英文定義背這句：the heap is memory that is dynamically allocated during program run time。
+
+    答案卷可以寫：heap
+
+    **檢查**　把答案放回句子念一次：the memory layout of a process includes text, data, heap, and stack sections，四個區段到齊，順序也跟圖一樣。不要填 bss：它是 data 再細分出來的一小塊（沒給初值的全域變數），不是跟 text、data、stack 並列的區段。
 
 <div data-qid="u1-1-mem" markdown="1">
 
@@ -320,6 +340,42 @@ int main(void) {
 | **I/O status information** | 分配給它的 I/O 裝置、開啟的檔案 | 結束時要歸還，I/O 完成時要找到在等的人 |
 
 **記法**：前三個是「跑到哪」（state、PC、registers），中間兩個是「怎麼排、住哪裡」（scheduling、memory），最後兩個是「記帳和 I/O」（accounting、I/O status）。
+
+<div id="ex-112-q5a"></div>
+
+!!! example "112 Q5a（7%）"
+    <div class="en-q" markdown="1">
+
+    5\. (a) (7%) What are the seven common components in a process control block?
+
+    <div class="dim" markdown="1">
+
+    (b) (3%) What are the purposes of mutex, semaphore, and condition variable?
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　process control block（PCB）裡常見的七個組成部分（components）是什麼。題目直接說了「七個」，所以要寫滿七個欄位的名稱，最好每個再加一句記什麼。淡色的 (b) 問同步工具，在 [2.1](#ex-112-q5b) 詳解。
+
+    **怎麼解**
+
+    1. 用上面的記法分三組回想：跑到哪（state、PC、registers）、怎麼排和住哪裡（scheduling、memory）、記帳和 I/O（accounting、I/O status）。
+    2. 一個欄位寫一行：名稱照課本的英文，後面接「記什麼」。
+
+    **詳解**　七個欄位就是上面表格的七列：process state、program counter、CPU registers、CPU-scheduling information、memory-management information、accounting information、I/O status information。題目 7 分、要 7 個欄位，名稱寫對最重要，每個再補一句內容。
+
+    答案卷可以寫：
+
+    1. **Process state**: new, ready, running, waiting, or terminated.
+    2. **Program counter**: the address of the next instruction to be executed for this process.
+    3. **CPU registers**: accumulators, index registers, stack pointers, general-purpose registers, and condition-code information. They are saved together with the program counter when an interrupt occurs.
+    4. **CPU-scheduling information**: the process priority, pointers to scheduling queues, and other scheduling parameters.
+    5. **Memory-management information**: the values of the base and limit registers, and the page tables or segment tables.
+    6. **Accounting information**: the amount of CPU time and real time used, time limits, account numbers, and the process ID.
+    7. **I/O status information**: the list of I/O devices allocated to the process and the list of open files.
+
+    **檢查**　數一數是不是七個。不要把 PCB 沒有的東西寫進去：程式碼、heap 的內容放在記憶體裡，PCB 只記 base／limit、page table 這類「怎麼找到它們」的資訊。
 
 <div class="mcq" data-ans="3" data-qid="u1-1-pcb" markdown="1">
 
@@ -374,6 +430,27 @@ CPU 從行程 P0 換到 P1 的過程：
 - **degree 太高**：每個行程分到的記憶體太少，一直 page fault，CPU 反而都在等換頁，這就是 **thrashing**（[4.3](#u4-3)）。
 - long-term scheduler 最好挑 **I/O-bound** 和 **CPU-bound** 混在一起的組合，CPU 和 I/O 裝置才都有事做。
 
+<div id="ex-115-q1a"></div>
+
+!!! example "115 Q1a（2%）"
+    <div class="en-q" markdown="1">
+
+    1\. (20%) Fill-in questions (2 points each)
+
+    (a) The number of processes currently in memory is known as the degree of \_\_\_\_\_\_.
+
+    </div>
+
+    **這題在問什麼**　第 1 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(a) 說：目前在記憶體裡的 process 數目（the number of processes currently in memory），叫做 degree of ＿＿（＿＿的程度）。
+
+    **怎麼解**　關鍵是 currently in memory：數的是記憶體裡同時放了幾個行程。記憶體裡同時放好幾個行程、輪流用 CPU，就是 multiprogramming。
+
+    **詳解**　答案是 **multiprogramming**，這是恐龍書對 degree of multiprogramming 的定義。控制這個數字的是 long-term scheduler，medium-term scheduler 把行程 swap out 時會降低它（上面的表）。
+
+    答案卷可以寫：multiprogramming
+
+    **檢查**　空格前面已經印了 degree of，只要填 multiprogramming。不要寫成 multiprocessing：multiprocessing 是有好幾顆 CPU，跟記憶體裡放幾個行程無關。
+
 <div class="mcq" data-ans="4" data-qid="u1-1-dom" markdown="1">
 
 **觀念題 4.** 記憶體裡現在有 6 個行程：1 個 running、3 個 ready、2 個 waiting（在等磁碟）。磁碟上還有 4 個工作等著被載入。degree of multiprogramming 是多少？
@@ -398,6 +475,27 @@ CPU 從行程 P0 換到 P1 的過程：
 
 每次切換都要用到 dispatcher，所以它要越快越好。**dispatch latency**：dispatcher 停下一個行程、讓另一個開始跑所花的時間。
 
+<div id="ex-115-q1c"></div>
+
+!!! example "115 Q1c（2%）"
+    <div class="en-q" markdown="1">
+
+    1\. (20%) Fill-in questions (2 points each)
+
+    (c) The \_\_\_\_\_\_ is a module in the CPU-scheduling function, which provides the control of a CPU core to the process selected by the CPU scheduler.
+
+    </div>
+
+    **這題在問什麼**　第 1 題的第 (c) 格（各格互不相關，其他格在 [單元 7](#u7) 的總表）。句子說：＿＿ 是 CPU 排程功能裡的一個模組（module），負責把 CPU core 的控制權交給（provides the control of a CPU core to）CPU scheduler 選出來的那個 process。
+
+    **怎麼解**　句子裡有兩個角色：CPU scheduler 負責「選」（selected by the CPU scheduler），空格負責「交」（provides the control）。負責交棒的模組就是 dispatcher。
+
+    **詳解**　答案是 **dispatcher**。它做三件事：switching context、switching to user mode、jumping to the proper location in the user program（上面的列表）。dispatcher 停下一個行程、讓另一個開始跑所花的時間叫 dispatch latency。
+
+    答案卷可以寫：dispatcher
+
+    **檢查**　不要填 short-term scheduler 或 CPU scheduler：句子後半已經出現 CPU scheduler，它是負責選人的那一個，空格是另一個模組。記法：scheduler 選人，dispatcher 交棒。
+
 <div class="mcq" data-ans="2" data-qid="u1-1-disp" markdown="1">
 
 **觀念題 5.** 下面哪一件事**不是** dispatcher 做的？
@@ -416,6 +514,27 @@ CPU 從行程 P0 換到 P1 的過程：
 
 **program counter（PC）** 是 CPU 裡的一個暫存器，存「**下一條要執行的指令在哪裡**」。同一個 process 裡的 threads 各自在做不同的事（一個在算、一個在等網路），做到的指令位置不一樣，所以**每個 thread 都要有自己的 PC**，還有自己的暫存器和 stack（各自呼叫不同的函式）。程式碼、全域變數、heap、開啟的檔案則是大家共用（[1.0 的表](#u1-0)）。
 
+<div id="ex-113-q8a"></div>
+
+!!! example "113 Q8a（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (a) Each thread has a \_\_\_\_\_\_ to indicate the address of the next instruction to be executed.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(a) 說：每個 thread 都有一個 ＿＿，用來指出下一條要執行的指令的位址（the address of the next instruction to be executed）。
+
+    **怎麼解**　「下一條要執行的指令的位址」就是 program counter 的定義。開頭的 Each thread has 提醒你：這是每個 thread 各自一份的東西。
+
+    **詳解**　答案是 **program counter**（PC）。同一個 process 的 threads 執行到不同的地方，所以每個 thread 各有自己的 PC、暫存器和 stack；程式碼、全域變數、heap 則大家共用（上面的說明）。
+
+    答案卷可以寫：program counter (PC)
+
+    **檢查**　放回句子念一次：Each thread has a program counter to indicate the address of the next instruction to be executed ✓。不要填 stack pointer：它指的是 stack 的頂端，不是下一條指令。
+
 <div data-qid="u1-1-pc" markdown="1">
 
 **觀念題 6.** 一個 process 有 4 個 thread（含 main）。這個 process 一共有幾個 program counter？幾個 stack？幾份全域變數？幾個 heap？
@@ -423,7 +542,7 @@ CPU 從行程 P0 換到 P1 的過程：
 ??? quiz "看答案"
     **4 個 PC、4 個 stack、1 份全域變數、1 個 heap**。
 
-    每個 thread 各自執行到不同的地方，所以 PC、暫存器、stack 每個 thread 一份；全域變數、heap、程式碼、開啟的檔案屬於整個 process，大家共用一份。113 Q8a 的填空考的就是「每個 thread 自己的那一份」裡的 program counter。
+    每個 thread 各自執行到不同的地方，所以 PC、暫存器、stack 每個 thread 一份；全域變數、heap、程式碼、開啟的檔案屬於整個 process，大家共用一份。[113 Q8a](#ex-113-q8a) 的填空考的就是「每個 thread 自己的那一份」裡的 program counter。
 
 </div>
 
@@ -432,6 +551,27 @@ CPU 從行程 P0 換到 P1 的過程：
 - **POSIX**（Portable Operating System Interface）：IEEE 訂的一套標準，規定 UNIX 類系統要提供哪些函式、怎麼呼叫。照標準寫的程式，換到別的 UNIX 類系統（Linux、macOS）也能編譯。
 - **Pthreads**：POSIX 標準（IEEE 1003.1c）裡**建立和同步 thread 的 API**。它是**規格（specification），不是實作**：只規定 `pthread_create`、`pthread_join`、`pthread_exit`、`pthread_mutex_lock` 這些函式要做什麼，各個作業系統自己去實作。
 - 其他的 thread 函式庫：Windows 有自己的 Windows threads（`CreateThread`），Java 有 `Thread` 類別。
+
+<div id="ex-114-q8i"></div>
+
+!!! example "114 Q8i（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (i) Pthreads is a \_\_\_\_\_\_ standard for threads.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(i) 問：Pthreads 是哪一個標準（standard）裡規定的 thread API。
+
+    **怎麼解**　Pthreads 的 P 就是 POSIX。
+
+    **詳解**　答案是 **POSIX**。Pthreads 是 POSIX 標準（IEEE 1003.1c）定義的建立、同步 thread 的 API，是規格（specification）而不是實作，Linux、macOS 等 UNIX 類系統各自實作（上面的說明）。
+
+    答案卷可以寫：POSIX
+
+    **檢查**　放回句子念一次：Pthreads is a POSIX standard for threads ✓。容易填錯的是 IEEE：IEEE 是訂標準的組織，標準本身叫 POSIX（IEEE 1003.1c 是它的編號）。
 
 <div class="mcq" data-ans="3" data-qid="u1-1-pthread" markdown="1">
 
@@ -470,12 +610,48 @@ CPU 從行程 P0 換到 P1 的過程：
 
 </div>
 
-!!! example "115 Q2a（6%）：process 在什麼情況下會交出 CPU？之後會放到哪個 queue？"
-    對照上面的狀態圖，從 running 出去的三條路：
+<div id="ex-115-q2a"></div>
+
+!!! example "115 Q2a（6%）"
+    <div class="en-q" markdown="1">
+
+    2\. (a) (6%) What are three cases that cause a running process to give up the CPU core involuntarily? Please also mention the queue it will be placed in.
+
+    <div class="dim" markdown="1">
+
+    (b) (4%) Explain warm cache from the perspective of processor affinity.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　一個正在跑的 process（running process），在哪三種情況下會「不是自願地」（involuntarily）交出 CPU core（give up the CPU core）？每一種情況還要寫出它之後被放進哪個 queue（Please also mention the queue it will be placed in）。淡色的 (b) 在下一題 [115 Q2b](#ex-115-q2b)。
+
+    involuntarily 要多想一步：恐龍書把「自己發 I/O 請求、自己去等」叫 voluntary（自願的）context switch，被 timer 或 priority 更高的 process 拿走 CPU 才叫 nonvoluntary。題目又要你寫 queue，而課本列的三個事件剛好各對一個不同的 queue，出題的本意很可能就是這三個事件，所以答案卷把兩種讀法都顧到最保險。
+
+    **怎麼解**
+
+    1. 看 [1.0 的狀態圖](#u1-0)，從 running 出去的箭頭：running → waiting（等 I/O、等子行程）、running → ready（被中斷、time slice 用完）。
+    2. 寫課本的三個事件，各配一個 queue：I/O wait queue、wait queue、ready queue。
+    3. 補一句：真正被迫離開的情況（time slice 用完、被 priority 更高的搶走、中斷）都回 ready queue。
+
+    **詳解**　對照上面的狀態圖，從 running 出去的三條路：
 
     1. **發出 I/O 請求** → running 變 waiting，放進 **I/O wait queue**。
     2. **建立子行程並等它結束**（或等其他事件）→ 放進 **wait queue**。
     3. **被中斷強制移走，或 time slice 用完** → 回到 ready，放回 **ready queue**。
+
+    **只算「被迫」的話**：1、2 是 process 自己要等某件事，算自願；被迫離開的是 time slice 用完（timer 中斷）、被 priority 更高的 process 搶走（preemption）、被其他中斷打斷。這三種情況下 process 其實還能繼續跑，只是 CPU 被拿走，所以都放回 **ready queue**。
+
+    答案卷可以寫：A running process gives up the CPU core in the following three cases:
+
+    1. It issues an I/O request; it is then placed in an **I/O wait queue**.
+    2. It creates a new child process and waits for the child's termination; it is placed in a **wait queue**.
+    3. It is removed forcibly from the core, as a result of an interrupt or having its time slice expire; it is put back in the **ready queue**.
+
+    Strictly speaking, only case 3 is involuntary. A process gives up the core involuntarily when its time slice expires, when it is preempted by a higher-priority process, or when an interrupt occurs; in all these cases it is put back in the **ready queue**.
+
+    **檢查**　每一種情況都寫了 queue 嗎？三個 queue 的名字對嗎？最容易錯的是寫成「I/O 完成後直接回到 CPU」：等待結束一律先回 ready queue，等排程器再選它（[考古變化 1](#q-u1-exam-1) 把整條路走一遍）。
 
 <div class="mcq" data-ans="2" data-qid="u1-1-queue" markdown="1">
 
@@ -491,10 +667,39 @@ CPU 從行程 P0 換到 P1 的過程：
 
 </div>
 
-!!! example "115 Q2b（4%）：從 processor affinity 的角度解釋 warm cache"
+<div id="ex-115-q2b"></div>
+
+!!! example "115 Q2b（4%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    2\. (a) (6%) What are three cases that cause a running process to give up the CPU core involuntarily? Please also mention the queue it will be placed in.
+
+    </div>
+
+    (b) (4%) Explain warm cache from the perspective of processor affinity.
+
+    </div>
+
+    **這題在問什麼**　從 processor affinity（處理器親和性：process 偏好留在同一顆處理器上跑）的角度，解釋 warm cache（「熱的」cache）。要把因果說清楚：cache 為什麼是熱的、換處理器會怎樣，所以排程器才要有 affinity。淡色的 (a) 在上一題 [115 Q2a](#ex-115-q2a)。
+
+    **怎麼解**
+
+    1. 先說 warm cache 是什麼：process 在某顆 core 上跑了一陣子，它最近用過的資料都在那顆 core 的 cache 裡。
+    2. 再說搬走的代價：搬到別的 core，舊 cache 的內容沒用了（invalidate），新 core 的 cache 要重新載入（repopulate），一開始一直 cache miss。
+    3. 結論：所以排程器盡量讓 process 留在同一顆 core 上，這就是 processor affinity；可以再補 soft／hard affinity。
+
+    **詳解**
+
     - **warm cache 是什麼**：process 在某個 core 上跑一段時間後，它的資料已經在那個 core 的 cache 裡（cache 是「熱」的）。
     - **換 core 的代價**：移到別的 core，舊 cache 的資料用不到、新 core 的 cache 要一筆一筆 miss 重新載入，成本很高。
     - **processor affinity**：所以排程器盡量讓 process 留在同一個 core 上跑。
+    - **soft／hard affinity**：soft 是作業系統盡量不搬、但不保證；hard 是 process 自己指定只能在哪些 core 上跑（Linux 用 `sched_setaffinity()` 設定）。
+
+    答案卷可以寫：When a process runs on a processor, the data it accessed most recently populate that processor's cache, so its later memory accesses are often satisfied in the cache. Such a cache is called a **warm cache**. If the process migrates to another processor, the contents of the first cache must be **invalidated** and the cache of the second processor must be **repopulated**, so the process suffers many cache misses. Because this is costly, most SMP systems try to avoid migration and keep a process running on the same processor. This is called **processor affinity**. With soft affinity, the OS tries to keep the process on the same processor but does not guarantee it; with hard affinity, the process specifies the set of processors on which it may run.
+
+    **檢查**　答案有沒有把因果串起來：最近用的資料在 cache 裡（warm）→ 搬走要 invalidate、repopulate，代價大 → 所以盡量不搬（affinity）。只寫兩個名詞的定義、沒寫為什麼要 affinity，就沒有回答 from the perspective of processor affinity 的部分。
 
 <div class="mcq" data-ans="1" data-qid="u1-1-affinity" markdown="1">
 
@@ -510,9 +715,62 @@ CPU 從行程 P0 換到 P1 的過程：
 
 </div>
 
-!!! example "114 Q6b（4%）：兩種 IPC 模型"
+<div id="ex-114-q6b"></div>
+
+!!! example "114 Q6b（4%）、107 Q1(1)（4%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    6\. (a) (6%) There are three common types of hardware support to address the critical-section problem. Please briefly explain them.
+
+    </div>
+
+    (b) (4%) Please explain two fundamental IPC (inter-process communication) models.
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    1\. **[Process Management: 15%]**
+
+    (1) Explain the two basic models of inter-process communication. (4%)
+
+    <div class="dim" markdown="1">
+
+    (2) When will a race condition occur? (2%)
+
+    (3) What are the three requirements that a critical-section solution should meet? (3%)
+
+    (4) What is the difference between deadlock prevention and deadlock avoidance? (4%)
+
+    (5) When will priority inversion occur in process synchronization? (2%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　兩題問的是同一件事：行程之間交換資料（IPC，inter-process communication）的兩種基本模型（fundamental／basic models）是什麼、怎麼運作。explain 不只寫名字，要寫怎麼做和優缺點。
+
+    淡色的部分在別處：114 Q6(a) 在 [2.1](#ex-114-q6a)；107 Q1 的 (2) 在 [2.0](#ex-114-q8c)、(3) 在 [2.2](#ex-105-q1-3)、(4) 在 [3.2](#ex-107-q1-4)、(5) 在 [2.2](#ex-105-q1-1)。
+
+    **怎麼解**
+
+    1. 寫出兩個名字：shared memory、message passing。
+    2. 各寫「怎麼做」：一個是共用一塊記憶體、直接讀寫；一個是透過 kernel 的 send／receive 傳訊息。
+    3. 各寫優缺點，用 however 或 whereas 對比：shared memory 快但要自己同步；message passing 慢但簡單、適合分散式系統。
+
+    **詳解**
+
     - **shared memory**：建立一塊共享記憶體，process 直接讀寫。快（建好之後不用經過 kernel），但要自己做同步。
     - **message passing**：透過 kernel 的 send／receive 傳訊息。較慢（每次都要 system call），但不用處理衝突，也適合分散式系統（[6.3](#u6-dist)）。
+
+    答案卷可以寫：The two fundamental models of interprocess communication are:
+
+    1. **Shared memory**: the cooperating processes establish a region of memory that they share, and they exchange information by reading and writing data in this region. It is fast, because system calls are needed only to set up the region; after that, no kernel assistance is required. However, the processes themselves must synchronize their accesses.
+    2. **Message passing**: the processes exchange messages through the kernel with send() and receive() operations. It is easier to implement, there are no conflicts to avoid, and it is well suited to distributed systems. However, it is slower, because every message requires a system call.
+
+    **檢查**　兩個模型都寫了「怎麼做」和「一個優點、一個缺點」嗎？名字要寫課本的 shared memory 和 message passing；pipe、socket 是傳訊息的實際做法，不是第三種模型。
 
 <div class="mcq" data-ans="2" data-qid="u1-1-ipc" markdown="1">
 
@@ -532,11 +790,63 @@ CPU 從行程 P0 換到 P1 的過程：
 
 **名詞**：
 
-- **turnaround time**：從提交到完成的時間。（112 Q9d、114 Q8h）
+- **turnaround time**：從提交到完成的時間。（[114 Q8h、112 Q9d](#ex-114-q8h)）
 - **waiting time**：在 ready queue 等待的總時間 ＝ turnaround $-$ burst。
 - **response time**：從提交到第一次被執行的時間。
 
 **做法**：畫 Gantt chart，算每個 process 的完成時間，等待時間 ＝ 完成時間 $-$ 到達時間 $-$ burst time。
+
+<div id="ex-114-q8h"></div>
+
+!!! example "114 Q8h（2%）、112 Q9d（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (h) The \_\_\_\_\_\_ time is the interval from the submission time of a process to its completion time (i.e., how long it takes to run the process).
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    9\. (10%) Explain the following terms:
+
+    <div class="dim" markdown="1">
+
+    (a) vectored I/O
+
+    (b) safety-critical system
+
+    (c) logic bomb
+
+    </div>
+
+    (d) turnaround time
+
+    <div class="dim" markdown="1">
+
+    (e) race condition
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　兩題考同一個名詞。114 Q8 是 10 格名詞填空（各格互不相關，其他格在 [單元 7](#u7) 的總表），(h) 說：從 process 提交（submission）到完成（completion）的這段時間，也就是跑完這個 process 總共花多久（how long it takes to run the process），叫 ＿＿ time。112 Q9 是名詞解釋，5 個名詞共 10 分，(d) 要解釋 turnaround time。
+
+    淡色的其他名詞：(a) vectored I/O 在 [5.3](#u5-3)，(b) safety-critical system、(c) logic bomb 在 [6.1](#u6-1)，(e) race condition 在 [2.0](#ex-114-q8c)。
+
+    **怎麼解**
+
+    1. 填空：from the submission time ... to its completion time 是「從進來到做完」的總時間，就是 turnaround time。
+    2. 名詞解釋：寫定義（從提交到完成），再寫這段時間包含什麼（在 ready queue 等、在 CPU 上跑、做 I/O），最好舉一個數字例子。
+
+    **詳解**　答案是 **turnaround**。turnaround time ＝ 完成時間 − 提交（到達）時間。這段時間裡 process 不是在 ready queue 等、在 CPU 上跑，就是在做 I/O；排程題不考慮 I/O 時，就是 waiting time ＋ burst time（[1.0](#u1-0)）。排程題常一起考的另外兩個：waiting time 只算在 ready queue 等的時間；response time 是從提交到**第一次**被執行。
+
+    答案卷可以寫：114 Q8(h)：turnaround
+
+    112 Q9(d)：**Turnaround time** is the interval from the time of submission of a process to the time of its completion, that is, how long it takes to execute the process. It is the sum of the periods spent waiting in the ready queue, executing on the CPU, and doing I/O. For example, a process that arrives at time 2 and completes at time 10 has a turnaround time of 8.
+
+    **檢查**　填空的句子已經有 time，只填 turnaround。解釋名詞時不要跟 response time 搞混：response time 只算到「第一次」被執行，turnaround 要算到做完。
 
 #### 什麼時候要排程？會搶和不會搶
 
@@ -663,8 +973,38 @@ P1、P2、P3、P4 的到達時間 0、1、2、3，burst 8、4、9、5。
 
 <div class="viz" data-viz="sched" data-procs="P1 0 8, P2 1 4, P3 2 9, P4 3 5" data-algo="srtf" data-title="切換成 SJF（不搶）對照"></div>
 
-!!! example "113 Q6a（6%）：五個 process 都在時間 0 到達，burst 10、1、2、1、5，priority 3、1、3、4、2（數字小優先）。求 SJF、non-preemptive priority、RR（q＝1）的平均等待時間"
-    **題目條件**：都在時間 0 到達，所以**等待時間 ＝ 開始時間**（不搶先時）；同時符合條件時照編號。
+<div id="ex-113-q6a"></div>
+
+!!! example "113 Q6a（6%）"
+    <div class="en-q" markdown="1">
+
+    6\. (a) (6%) Given five processes arriving at time 0, processes P1, P2, P3, P4, and P5 have burst times of 10, 1, 2, 1, and 5 and are assigned with priority of 3, 1, 3, 4, and 2, respectively. A smaller priority number indicates a higher priority. Calculate the average waiting time of processes using the round-robin (with quantum = 1), the shortest job first, and the non-preemptive priority scheduling schemes.
+
+    <div class="dim" markdown="1">
+
+    (b) (4%) Suppose that the memory access time is 150 nanoseconds and the average page fault time is 60,000 nanoseconds. What is the expected page fault rate to keep the effective access time for demand paging lower than 175 nanoseconds?
+
+    </div>
+
+    [Note] *You need to list the calculation in your answer; otherwise, no points will be awarded.*
+
+    </div>
+
+    **這題在問什麼**　五個 process 都在時間 0 到達（arriving at time 0），burst time（要跑多久）是 10、1、2、1、5，priority 是 3、1、3、4、2（respectively：依序對應 P1 到 P5）；priority 數字越小越優先（A smaller priority number indicates a higher priority）。要算三種排程的**平均等待時間**（average waiting time）：
+
+    - round-robin，quantum ＝ 1：每次最多跑 1 個單位就換下一個。
+    - shortest job first（SJF）：burst 短的先跑，不搶先。
+    - non-preemptive priority：priority 高的先跑，不搶先。
+
+    最後的 [Note] 說要列出計算過程，否則不給分。它寫在 (b) 後面，但 (a) 也要列出 Gantt chart 和算式。淡色的 (b) 在 [4.2](#u4-2)。
+
+    **怎麼解**
+
+    1. 都在時間 0 到達，不搶先的排程「等待時間 ＝ 開始時間」，排好順序就能算。
+    2. 同時符合條件（burst 一樣、priority 一樣）時照編號，也就是 FCFS（恐龍書的規則），把這個假設寫在答案卷上。
+    3. RR 先寫出每一輪誰跑，找出每個 process 的完成時間；到達都是 0，等待 ＝ 完成 − burst。
+
+    **詳解**　**題目條件**：都在時間 0 到達，所以**等待時間 ＝ 開始時間**（不搶先時）；同時符合條件時照編號。
 
     **SJF（3.2）**：照 burst 由短到長 P2(1)、P4(1)、P3(2)、P5(5)、P1(10)。
 
@@ -693,11 +1033,24 @@ P1、P2、P3、P4 的到達時間 0、1、2、3，burst 8、4、9、5。
 
     粗體是該行程最後一次跑，下一格的時間就是它的完成時間：P2＝2、P4＝4、P3＝7、P5＝14、P1＝19。等待 ＝ 完成 − burst：9、1、5、3、9，平均 $\frac{27}{5}=5.4$。
 
+    答案卷可以寫：Assumption: processes with the same burst time or the same priority are scheduled in FCFS order, that is, in the order P1, P2, ..., P5. All processes arrive at time 0, so waiting time = completion time − burst time.
+
+    - **RR (quantum = 1)**: P1 P2 P3 P4 P5 P1 P3 P5 P1 P5 P1 P5 P1 P5 P1 P1 P1 P1 P1 (time 0 to 19). P1, P2, P3, P4, P5 complete at 19, 2, 7, 4, 14, so their waiting times are 9, 1, 5, 3, 9. Average = (9 + 1 + 5 + 3 + 9)/5 = 27/5 = 5.4.
+    - **SJF**: P2 (0–1), P4 (1–2), P3 (2–4), P5 (4–9), P1 (9–19). Average = (0 + 1 + 2 + 4 + 9)/5 = 16/5 = 3.2.
+    - **Non-preemptive priority**: P2 (0–1), P5 (1–6), P1 (6–16), P3 (16–18), P4 (18–19). Average = (0 + 1 + 6 + 16 + 18)/5 = 41/5 = 8.2.
+
+    **驗算**
+
+    - 三種排程中間都沒有空檔，最後一個 process 都在 $10+1+2+1+5=19$ 結束 ✓。
+    - SJF 是平均等待時間最小的非搶先排程，3.2 確實是三個裡最小的 ✓。
+    - priority 一樣時誰先，會改變答案：P3 排在 P1 前面的話是 $\frac{0+1+6+8+18}{5}=6.6$。所以答案卷第一句要寫出假設（照 FCFS，P1 先）。
+    - 我用程式模擬過三種排程，答案一樣；下面的動畫可以切換演算法對照。
+
 <div class="viz" data-viz="sched" data-procs="P1 0 10 3, P2 0 1 1, P3 0 2 3, P4 0 1 4, P5 0 5 2" data-algo="rr" data-q="1" data-title="113 Q6a：切換成 SJF、Priority 對照上面的答案"></div>
 
 ### 1.3 fork、wait、thread、pipe：程式會印出什麼 {#u1-fork}
 
-106、110 年各有一題 10% 的「這支 C 程式印出什麼」，考的是行程（process）和執行緒（thread）的系統呼叫。只要記住四條規則，就能一行一行追出答案。
+106、110 年各有一題 10% 的「這支 C 程式印出什麼」（[106 Q1](#ex-106-q1)、[110 Q1](#ex-110-q1)），考的是行程（process）和執行緒（thread）的系統呼叫。只要記住四條規則，就能一行一行追出答案。
 
 #### 規則 1：fork 之後變成兩份，各改各的
 
@@ -835,7 +1188,7 @@ close(fd[1]);  /* 舊號碼用不到了 */
 
 之後 `printf` 寫 1 號，資料就進了 pipe，不會出現在螢幕上。`dup2(fd[1], 1)` 是一次做完前兩行的寫法：先把 1 關掉，再讓 1 指向 `fd[1]` 指的東西。
 
-**110 Q1 子行程的描述子表**（fork 之後，pipe 的讀端是 3、寫端是 4）。子行程依序執行：
+**[110 Q1](#ex-110-q1) 子行程的描述子表**（fork 之後，pipe 的讀端是 3、寫端是 4）。子行程依序執行：
 
 1. fork 之後（還沒動）
 2. `close(fd[0])`
@@ -908,29 +1261,45 @@ close(fd[1]);  /* 舊號碼用不到了 */
 3. **thread 改的是同一份，fork 之後改的是自己那份。**
 4. **注意 `--v` 和 `v--`**：`printf("%d", --v)` 先減再印；`printf("%d", v--)` 先印再減。
 
-!!! example "106 Q1（10%）：三層 fork 加上 pthread，印出什麼？"
-    ```c
-    static void *runner(void *param) {
-        (*(int *)param)--;                  /* 把傳進來的變數減 1 */
+<div id="ex-106-q1"></div>
+
+!!! example "106 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. (10%) What would be the output of the following C program that uses the Pthreads API? (*Note that the line numbers are for reference only.*)
+
+    ```c-ln
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <unistd.h>
+    #include <pthread.h>
+    #include <sys/types.h>
+    #include <sys/wait.h>
+
+    static void *runner(void *param)
+    {
+        (* (int*) param)--;
         pthread_exit(0);
     }
-    int main(int argc, char **argv) {
+
+    int main(int argc, char **argv)
+    {
         int value = 101;
-        pid_t pid = fork();                 /* 第 17 行 */
+        pid_t pid = fork();
         if (pid > 0) {
             int status;
             waitpid(-1, &status, 0);
             printf("A = %d\n", --value);
         }
         else if (pid == 0) {
-            pid_t pid = fork();             /* 第 24 行 */
+            pid_t pid = fork();
             if (pid > 0) {
                 int status;
                 waitpid(-1, &status, 0);
                 printf("B = %d\n", value--);
             }
             else if (pid == 0) {
-                pid_t pid = fork();         /* 第 31 行 */
+                pid_t pid = fork();
                 pthread_t tid;
                 pthread_create(&tid, NULL, runner, &value);
                 pthread_join(tid, NULL);
@@ -943,14 +1312,29 @@ close(fd[1]);  /* 舊號碼用不到了 */
                     printf("D = %d\n", value++);
                 }
             }
-            else return 1;
+            else {
+                return 1;
+            }
         }
-        else return 1;
+        else {
+            return 1;
+        }
         return 0;
     }
     ```
 
-    **行程樹（4 個行程）**：P0 在第 17 行 fork 出 P1；P1 在第 24 行 fork 出 P2；P2 在第 31 行 fork 出 P3。每個行程開始時 value 都是 101（fork 的時候複製過去的）。
+    </div>
+
+    **這題在問什麼**　這支用 Pthreads API 的 C 程式會印出什麼（What would be the output）。左邊的行號只是方便對照（for reference only），不是程式的一部分。程式在第 17、24、31 行各 fork 一次，第 33 行建立一個 thread，把傳進去的 value 減 1；要寫出每一行輸出和它們的順序。
+
+    **怎麼解**
+
+    1. 畫行程樹：第 17、24、31 行的 fork，每次都是子行程那一支再往下 fork，所以是一條鏈 P0 → P1 → P2 → P3，共 4 個行程。
+    2. 每個行程記自己的 value：fork 時複製一份（都是 101），之後各改各的；thread 跟建立它的行程共用同一份。
+    3. 看 waitpid：每個父行程都先等子行程結束才 printf，所以從最底下的 P3 開始印。
+    4. 注意 `++`、`--` 在前還是在後：`value--` 先印再減，`--value` 先減再印。
+
+    **詳解**　**行程樹（4 個行程）**：P0 在第 17 行 fork 出 P1；P1 在第 24 行 fork 出 P2；P2 在第 31 行 fork 出 P3。每個行程開始時 value 都是 101（fork 的時候複製過去的）。
 
     | 行程 | 走到哪 | value 怎麼變 | 印出 |
     |---|---|---|---|
@@ -974,15 +1358,37 @@ close(fd[1]);  /* 舊號碼用不到了 */
     - P1 和 P0 從頭到尾沒有 thread 改它們的 value，還是 101。
     - `value--` 印的是減之前的值（B 印 101），`++value` 印的是加之後的值（C 印 101）。
 
-    這支程式用 gcc 實際編譯執行過，輸出跟上面一樣。
+    答案卷可以寫：The output is
 
-!!! example "110 Q1（10%）：pipe、dup、execl，印出什麼？"
-    ```c
-    int main() {
+    ```text
+    D = 100
+    C = 101
+    B = 101
+    A = 100
+    ```
+
+    P0 forks P1 at line 17, P1 forks P2 at line 24, and P2 forks P3 at line 31; each process has its own copy of value, initially 101. The fork at line 31 is executed before pthread_create, so both P2 and P3 create a thread that decrements their own copy of value to 100. P3 prints D = 100, because value++ prints the value before the increment. P2 waits for P3 and prints C = 101 (++value). No thread changes the value of P1, so P1 waits for P2 and prints B = 101 (value-- prints 101). Finally, P0 waits for P1 and prints A = 100 (--value). Every parent waits for its child before printing, so the order is always D, C, B, A.
+
+    **驗算**　這支程式用 gcc 實際編譯執行過，輸出跟上面一樣。編譯的是原題一字不改的程式（只拿掉行號）。另外數一數：4 個行程各印一行，共 4 行 ✓；每個父行程都等子行程結束才印，所以不管哪個行程跑得快，順序都固定 ✓。
+
+<div id="ex-110-q1"></div>
+
+!!! example "110 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    1\. (10%) What would be the output of the following C program? (*Note that the line numbers are for reference only.*)
+
+    ```c-ln
+    #include <stdio.h>
+    #include <unistd.h>
+    #include <sys/types.h>
+    #include <sys/wait.h>
+    int main()
+    {
         int fd[2];
         pipe(fd);
         pid_t pid = fork();
-        if (pid > 0) {                      /* 父行程 */
+        if (pid > 0) {
             close(fd[1]);
             close(0);
             dup(fd[0]);
@@ -990,31 +1396,52 @@ close(fd[1]);  /* 舊號碼用不到了 */
             int status;
             waitpid(-1, &status, 0);
             char buf[128];
-            int n = scanf("%4s", buf);
+            int n = scanf("%s", buf);
             printf("%d:%s\n", n, buf);
         }
-        else if (pid == 0) {                /* 子行程 */
+        else if (pid == 0) {
             close(fd[0]);
             close(1);
             dup(fd[1]);
             close(fd[1]);
-            execl("/bin/echo", "echo", "hello", "world!", (void *) 0);
+            execl("/bin/echo", "echo", "hello", "world!", (void*) 0);
         }
-        else return 1;
+        else {
+            return 1;
+        }
         return 0;
     }
     ```
 
+    </div>
+
+    **這題在問什麼**　這支 C 程式會在螢幕上印出什麼（What would be the output）。左邊的行號只是方便對照（for reference only）。程式用 pipe 接起父子兩個行程：子行程（第 22–26 行）把標準輸出接到 pipe 的寫端，再用 execl 換成 `echo hello world!`；父行程（第 11–19 行）把標準輸入接到 pipe 的讀端，等子行程結束後用 `scanf("%s", buf)` 讀一個字串，再印出 scanf 的回傳值和讀到的字串。
+
+    **怎麼解**
+
+    1. 父、子行程的描述子表分開追：`close(k)` 空出 k 號，`dup` 拿最小的空號碼（上面的表）。
+    2. 子行程：第 23、24 行讓 1 號（標準輸出）變成 pipe 的寫端，echo 印的字進了 pipe，不會上螢幕。
+    3. 父行程：第 12、13 行讓 0 號（標準輸入）變成 pipe 的讀端，scanf 從 pipe 讀。
+    4. `%s` 讀到空白為止；scanf 的回傳值是成功讀到幾個項目。
+
+    **詳解**
+
     - **子行程（把輸出接進 pipe）**：關掉讀端；`close(1)` 再 `dup(fd[1])`，標準輸出變成 pipe 的寫端；execl 換成 `echo hello world!`，把 `hello world!` 和換行寫進 pipe。這行字**不會出現在螢幕上**。
     - **父行程（從 pipe 讀）**：關掉寫端；`close(0)` 再 `dup(fd[0])`，標準輸入變成 pipe 的讀端；waitpid 等 echo 結束。
-    - **`scanf("%4s", buf)`（buf ＝ hell，n ＝ 1）**：`%s` 讀一個不含空白的字串，`%4` 限制最多 4 個字元，所以從 `hello` 只讀到 `hell`。scanf 回傳成功讀到幾個項目，讀到 1 個。
-    - **印出（1:hell）**：
+    - **`scanf("%s", buf)`（buf ＝ hello，n ＝ 1）**：`%s` 先跳過開頭的空白，再讀到下一個空白字元為止，所以從 `hello world!` 只讀到 `hello`。scanf 回傳成功讀到幾個項目，讀到 1 個。
+    - **印出（1:hello）**：
 
     ```text
-    1:hell
+    1:hello
     ```
 
-    **為什麼只有一行**：echo 的輸出流進 pipe，被父行程讀走了，螢幕上只看得到父行程的 printf。這支程式也實際執行過，輸出就是 `1:hell`。
+    **為什麼只有一行**：echo 的輸出流進 pipe，被父行程讀走了，螢幕上只看得到父行程的 printf。這支程式也實際執行過，輸出就是 `1:hello`。
+
+    答案卷可以寫：The output is `1:hello`.
+
+    The child process closes the read end of the pipe, and close(1) followed by dup(fd[1]) makes file descriptor 1 (standard output) refer to the write end. Then execl replaces the child with echo; the file descriptors are kept across exec, so "hello world!" is written into the pipe instead of to the screen. The parent closes the write end, and close(0) followed by dup(fd[0]) makes file descriptor 0 (standard input) refer to the read end. After the child terminates, scanf("%s", buf) reads one word, "hello", from the pipe and returns 1, so the parent prints 1:hello.
+
+    **驗算**　原題程式照抄（只拿掉行號）用 gcc 編譯執行，螢幕上只有一行 `1:hello` ✓。`world!` 還留在 pipe 裡沒被讀，程式結束就丟掉了，不會出現在螢幕上。注意 `%s` 沒有限制長度；要是寫成 `%4s`，才會最多讀 4 個字元、印出 `1:hell`。考試時看清楚 % 後面有沒有數字。
 
 ### 1.4 練習：簡單觀念題 {#u1-concept}
 
@@ -1622,7 +2049,7 @@ int main(void) {
 
 <div data-qid="u1-fork-7" markdown="1">
 
-**基礎 14.** 106 Q1 裡，為什麼 B 印 101、C 也印 101？
+**基礎 14.** [106 Q1](#ex-106-q1) 裡，為什麼 B 印 101、C 也印 101？
 
 ??? quiz "看參考答案"
     - **B（P1）**：P1 沒有開 thread，value 一直是 101。`value--` 是先印再減，所以印 101。
@@ -1672,11 +2099,11 @@ if (fork() == 0) {
 
 ### 1.6 練習：考古題變化題 {#u1-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
 <div data-qid="u1-exam-1" markdown="1">
 
-**考古變化 1.**（改自 115 Q2a・換情境）process A 正在 CPU 上跑。依序發生：(1) A 呼叫 `read()` 讀磁碟 (2) 磁碟讀完，發出中斷 (3) A 又跑了一陣子，time slice 用完 (4) A 再次被排到、呼叫 `wait()` 等它的子行程 (5) 子行程結束。每一步之後，A 在哪個狀態、哪個 queue？
+**考古變化 1.**（改自 [115 Q2a](#ex-115-q2a)・換情境）process A 正在 CPU 上跑。依序發生：(1) A 呼叫 `read()` 讀磁碟 (2) 磁碟讀完，發出中斷 (3) A 又跑了一陣子，time slice 用完 (4) A 再次被排到、呼叫 `wait()` 等它的子行程 (5) 子行程結束。每一步之後，A 在哪個狀態、哪個 queue？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只問「什麼時候交出 CPU」；這題把一個 process 的一生串起來，連「回來」的路也要會。
@@ -1691,7 +2118,7 @@ if (fork() == 0) {
 
 <div data-qid="u1-exam-2" markdown="1">
 
-**考古變化 2.**（改自 115 Q2b・延伸）多核心的排程器常做 load balancing（把忙的 core 上的 process 搬到閒的 core）。它跟 processor affinity 有什麼衝突？push migration 和 pull migration 是什麼？
+**考古變化 2.**（改自 [115 Q2b](#ex-115-q2b)・延伸）多核心的排程器常做 load balancing（把忙的 core 上的 process 搬到閒的 core）。它跟 processor affinity 有什麼衝突？push migration 和 pull migration 是什麼？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只問 affinity 的好處；這題問它跟另一個目標（負載平均）怎麼取捨。
@@ -1704,7 +2131,7 @@ if (fork() == 0) {
 
 <div data-qid="u1-exam-3" markdown="1">
 
-**考古變化 3.**（改自 114 Q6b・應用）下面三種情況，各比較適合用 shared memory 還是 message passing？說明理由。(a) 同一台電腦上，影像處理的兩個 process 每秒要交換好幾張大圖 (b) 兩台不同的電腦要合作 (c) 兩個 process 只是偶爾傳一個很小的控制訊息
+**考古變化 3.**（改自 [114 Q6b](#ex-114-q6b)・應用）下面三種情況，各比較適合用 shared memory 還是 message passing？說明理由。(a) 同一台電腦上，影像處理的兩個 process 每秒要交換好幾張大圖 (b) 兩台不同的電腦要合作 (c) 兩個 process 只是偶爾傳一個很小的控制訊息
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只問兩種模型是什麼；這題要依情況選，理由要扣住各自的優缺點。
@@ -1716,7 +2143,7 @@ if (fork() == 0) {
 
 <div data-qid="u1-exam-4" markdown="1">
 
-**考古變化 4.**（改自 113 Q6a・換數字）五個 process 都在時間 0 到達，burst 是 8、4、2、6、3，priority 是 2、4、1、3、5（數字小優先）。求 SJF、non-preemptive priority、RR（q＝2）的平均等待時間。
+**考古變化 4.**（改自 [113 Q6a](#ex-113-q6a)・換數字）五個 process 都在時間 0 到達，burst 是 8、4、2、6、3，priority 是 2、4、1、3、5（數字小優先）。求 SJF、non-preemptive priority、RR（q＝2）的平均等待時間。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：數字換了，RR 的 quantum 變成 2：每次最多跑 2 個單位，剩不到 2 就跑完為止。
@@ -1736,7 +2163,7 @@ if (fork() == 0) {
 
 <div markdown="1">
 
-**考古變化 5.**（改自 106 Q1・改程式）下面的程式印出什麼？（thread 在第二次 fork **之前**建立）
+**考古變化 5.**（改自 [106 Q1](#ex-106-q1)・改程式）下面的程式印出什麼？（thread 在第二次 fork **之前**建立）
 
 ```c
 static void *runner(void *param) {
@@ -1790,7 +2217,7 @@ int main(void) {
 
 <div markdown="1">
 
-**考古變化 6.**（改自 110 Q1・改程式）下面的程式在螢幕上印出什麼？（這次是父行程寫進 pipe、子行程讀）
+**考古變化 6.**（改自 [110 Q1](#ex-110-q1)・改程式）下面的程式在螢幕上印出什麼？（這次是父行程寫進 pipe、子行程讀）
 
 ```c
 int main(void) {
@@ -2049,7 +2476,7 @@ for (int i = 0; i < 3; i++) {
 
 **E-3.** Under what circumstances does a process give up the CPU? Which queue is it placed in afterwards?
 
-（中文：115 Q2a：process 什麼時候交出 CPU？之後放到哪個 queue？）
+（中文：process 什麼時候交出 CPU？之後放到哪個 queue？改寫自 [115 Q2a](#ex-115-q2a)。）
 
 </div>
 
@@ -2064,7 +2491,7 @@ for (int i = 0; i < 3; i++) {
 
 **E-4.** Explain processor affinity. Why is a warm cache important?
 
-（中文：115 Q2b：什麼是 processor affinity？為什麼 warm cache 很重要？）
+（中文：什麼是 processor affinity？為什麼 warm cache 很重要？改寫自 [115 Q2b](#ex-115-q2b)。）
 
 </div>
 
@@ -2082,7 +2509,7 @@ for (int i = 0; i < 3; i++) {
 
 **E-5.** Compare the two fundamental models of interprocess communication.
 
-（中文：114 Q6b：兩種 IPC 模型的比較。）
+（中文：兩種 IPC 模型的比較。改寫自 [114 Q6b](#ex-114-q6b)。）
 
 </div>
 
@@ -2173,7 +2600,81 @@ for (int i = 0; i < 3; i++) {
 
 結果是 6，有一次加法不見了。**結果取決於交錯的順序**，這就是 race condition。
 
-考古題考過這個填空（112 Q9e、114 Q8c）：several processes access and manipulate the same data concurrently, and the outcome depends on the particular order in which the access takes place → **race condition**。（我實際跑過：兩個 thread 各做一百萬次 `counter++`、不加 lock，結果只有 1048268，不是 2000000。）
+這個定義考過填空和名詞解釋，原題和寫法在下面（[114 Q8c、112 Q9e、107 Q1(2)](#ex-114-q8c)）。（我實際跑過：兩個 thread 各做一百萬次 `counter++`、不加 lock，結果只有 1048268，不是 2000000。）
+
+<div id="ex-114-q8c"></div>
+
+!!! example "114 Q8c（2%）、112 Q9e（2%）、107 Q1(2)（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (c) A \_\_\_\_\_\_ condition may occur when several processes access the same data concurrently. Hence, the outcome of execution depends on a particular order in which the access takes place.
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    9\. (10%) Explain the following terms:
+
+    <div class="dim" markdown="1">
+
+    (a) vectored I/O
+
+    (b) safety-critical system
+
+    (c) logic bomb
+
+    (d) turnaround time
+
+    </div>
+
+    (e) race condition
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    1\. **[Process Management: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Explain the two basic models of inter-process communication. (4%)
+
+    </div>
+
+    (2) When will a race condition occur? (2%)
+
+    <div class="dim" markdown="1">
+
+    (3) What are the three requirements that a critical-section solution should meet? (3%)
+
+    (4) What is the difference between deadlock prevention and deadlock avoidance? (4%)
+
+    (5) When will priority inversion occur in process synchronization? (2%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　三題考同一個名詞。114 Q8 是 10 格名詞填空（各格互不相關，其他格在 [單元 7](#u7) 的總表），(c) 說：好幾個 process 同時（concurrently）存取同一份資料時，可能發生 ＿＿ condition；因此（Hence），執行的結果取決於這些存取發生的先後順序。112 Q9 是名詞解釋，5 個名詞共 10 分，(e) 要解釋 race condition。107 Q1(2) 問 race condition 在什麼情況下會發生（When will ... occur），2 分。
+
+    淡色的部分在別處：112 Q9 的 (a) vectored I/O 在 [5.3](#u5-3)，(b) safety-critical system、(c) logic bomb 在 [6.1](#u6-1)，(d) turnaround time 在 [1.2](#ex-114-q8h)；107 Q1 的 (1) 在 [1.1](#ex-114-q6b)、(3) 在 [2.2](#ex-105-q1-3)、(4) 在 [3.2](#ex-107-q1-4)、(5) 在 [2.2](#ex-105-q1-1)。
+
+    **怎麼解**
+
+    1. 填空：看到 access the same data concurrently 和 the outcome depends on a particular order，就是 race condition 的定義。空格後面已經印了 condition，只要填 race。
+    2. 名詞解釋、什麼時候發生：寫出發生的條件：兩個以上的 process（或 thread）同時存取同一份共享資料、至少有一個在改、而且沒有同步，所以結果取決於指令交錯的順序。再用上面 `counter++` 的例子說明，最後補一句怎麼避免。
+
+    **詳解**　填空的答案是 **race**。恐龍書的定義是 several processes access and manipulate the same data concurrently and the outcome of the execution depends on the particular order in which the access takes place，跟 114 Q8(c) 的句子幾乎一樣。上面的表就是例子：counter 是 5，兩個 thread 都先讀到 5，各自加 1 寫回，結果是 6 不是 7，有一次更新不見了（lost update）。如果大家都只讀、沒有人改，順序就不影響結果，不會有 race condition。避免的方法是把存取共享資料的那段程式當成 critical section，一次只讓一個 process 進去（下面的 lock、semaphore）。
+
+    答案卷可以寫：114 Q8(c)：race
+
+    112 Q9(e)：A **race condition** occurs when several processes (or threads) access and manipulate the same shared data concurrently, and the outcome of the execution depends on the particular order in which the accesses take place. For example, if two threads both execute `counter++` (load, add, store) and their instructions interleave, both may load the same old value, so one update is lost.
+
+    107 Q1(2)：A race condition occurs when two or more processes or threads access the same shared data concurrently, at least one of them modifies the data, and the accesses are not synchronized. Their instructions may then interleave in any order, and the result depends on that order. It can be prevented by treating the code that accesses the shared data as a critical section, so that only one process at a time can execute it.
+
+    **檢查**　填空的句子已經有 condition，只填 race。解釋時兩個重點都要寫到：「同時存取同一份資料」和「結果取決於執行的順序」。只寫「兩個 process 搶同一個資源」不夠，沒有說出結果會因為順序而不同。
 
 <div data-qid="u2-0-race" markdown="1">
 
@@ -2209,6 +2710,48 @@ for (int i = 0; i < 3; i++) {
 | bounded waiting | 某個人一直被別人插隊，永遠輪不到 | 單純用 test_and_set 搶 lock |
 
 **progress 和 bounded waiting 最常搞混**：progress 看的是「**現在**沒人在裡面時，能不能在有限時間內決定讓誰進去」；bounded waiting 看的是「**我**提出要求之後，別人最多能插隊幾次」。
+
+<div id="ex-115-q1d"></div>
+
+!!! example "115 Q1d（2%）"
+    <div class="en-q" markdown="1">
+
+    1\. (20%) Fill-in questions (2 points each)
+
+    (d) Any solution to the \_\_\_\_\_\_ problem must satisfy three requirements of mutual exclusion, progress, and bounded waiting.
+
+    </div>
+
+    **這題在問什麼**　第 1 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(d) 說：＿＿ problem 的任何解法（Any solution）都必須滿足 mutual exclusion、progress、bounded waiting 三個要求，問這是哪一個問題。
+
+    **怎麼解**　mutual exclusion、progress、bounded waiting 三個一起出現，就是上面講的 critical section 三個條件，所以這個問題是 critical-section problem。
+
+    **詳解**　答案是 **critical-section**。critical-section problem 是：設計一套規則（protocol），讓共享資料的 process 合作，一次只有一個 process 在自己的 critical section 裡執行。任何解法都要滿足上面表格的三個條件。
+
+    答案卷可以寫：critical-section
+
+    **檢查**　放回句子念一次：Any solution to the critical-section problem must satisfy three requirements ... ✓。不要填 race condition：race condition 是要避免的現象，要解決的問題叫 critical-section problem。也不要填 mutual exclusion，它已經是三個要求的其中一個。
+
+<div id="ex-113-q8b"></div>
+
+!!! example "113 Q8b（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (b) Any solution to the critical-section problem has to meet three requirements, including mutual exclusion, progress, and \_\_\_\_\_\_.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(b) 說：critical-section problem 的任何解法都要滿足三個要求：mutual exclusion、progress 和 ＿＿。跟上一題 [115 Q1(d)](#ex-115-q1d) 是同一句話，只是挖空的地方不同。
+
+    **怎麼解**　三個條件背成一串：mutual exclusion、progress、bounded waiting。題目給了前兩個，缺的是第三個。
+
+    **詳解**　答案是 **bounded waiting**：一個 process 提出要進 critical section 的要求之後、真的進去之前，其他 process 能先進去的次數有上限，所以它不會一直被插隊、不會餓死。
+
+    答案卷可以寫：bounded waiting
+
+    **檢查**　要寫完整的 bounded waiting，只寫 waiting 意思不對。不要填 no starvation 或 deadlock-free：意思接近，但課本的名稱是 bounded waiting。
 
 <div data-qid="u2-0-cond" markdown="1">
 
@@ -2507,13 +3050,13 @@ signal(mutex);
 
 | 觀念 | 考過的題目 | 講解在哪 |
 |---|---|---|
-| race condition | 112 Q9e、114 Q8c 填空 | [2.0](#u2-0) 觀念題 1 |
-| critical section 的三個條件 | 113 Q8b、115 Q1d 填空；105、107 問答 | [2.0](#u2-0) 觀念題 2 |
-| 三種硬體支援 | 114 Q6a | 下面 |
-| mutex、semaphore、condition variable | 112 Q5b | 下面 |
-| priority inversion | 105、107 | [2.2](#u2-more) |
-| Pthreads 的同步工具 | 104 Q8(1) | [2.2](#u2-more) |
-| two-phase locking | 104 Q8(3) | [2.2](#u2-more) |
+| race condition | [114 Q8c](#ex-114-q8c) 填空；[112 Q9e、107 Q1(2)](#ex-114-q8c) 問答 | [2.0](#u2-0) 觀念題 1 |
+| critical section 的三個條件 | [113 Q8b](#ex-113-q8b)、[115 Q1d](#ex-115-q1d) 填空；[105 Q1(3)、107 Q1(3)](#ex-105-q1-3) 問答 | [2.0](#u2-0) 觀念題 2 |
+| 三種硬體支援 | [114 Q6a](#ex-114-q6a) | 下面 |
+| mutex、semaphore、condition variable | [112 Q5b](#ex-112-q5b) | 下面 |
+| priority inversion | [105 Q1(1)、107 Q1(5)](#ex-105-q1-1) | [2.2](#u2-more) |
+| Pthreads 的同步工具 | [104 Q8(1)](#ex-104-q8-1) | [2.2](#u2-more) |
+| two-phase locking | [104 Q8(3)](#ex-104-q8-3) | [2.2](#u2-more) |
 
 #### 三種硬體支援（114 Q6a）
 
@@ -2522,10 +3065,43 @@ signal(mutex);
 - **memory barrier 為什麼需要**：現代 CPU 和編譯器為了快，可能把彼此無關的讀寫**換順序**執行。例如 thread 1 寫 `x = 100; flag = true;`，thread 2 等到 `flag` 是 true 才讀 x。如果 thread 1 的兩個寫入被換了順序，thread 2 可能看到 flag 是 true、x 卻還是舊值。在兩個寫入中間放一個 memory barrier，就保證 x 先寫好、而且別的處理器看得到，才寫 flag。
 - **atomic variable**：例如 `increment(&count)` 由硬體（通常用 compare_and_swap 重試）保證一次做完，很多 thread 同時加也不會掉數。但它只保護「這一個變數的這一個動作」，好幾個變數要一起改時，還是要用 lock。
 
-!!! example "114 Q6a（6%）：解決 critical-section 問題的三種硬體支援"
+<div id="ex-114-q6a"></div>
+
+!!! example "114 Q6a（6%）"
+    <div class="en-q" markdown="1">
+
+    6\. (a) (6%) There are three common types of hardware support to address the critical-section problem. Please briefly explain them.
+
+    <div class="dim" markdown="1">
+
+    (b) (4%) Please explain two fundamental IPC (inter-process communication) models.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　解決（address）critical-section problem 的硬體支援（hardware support）常見有三種，要寫出這三種，並各簡短說明（briefly explain）。6 分三種，每種 2 分：名稱加一兩句它做什麼。淡色的 (b) 問 IPC，在 [1.1](#ex-114-q6b) 詳解。
+
+    **怎麼解**
+
+    1. 三個名稱照恐龍書的順序：memory barriers、hardware instructions、atomic variables。
+    2. 每個寫一兩句：它保證什麼、怎麼幫忙解決 critical-section problem。hardware instructions 要舉出 `test_and_set()` 和 `compare_and_swap()` 兩個例子。
+
+    **詳解**
+
     1. **memory barriers（memory fences）**：強制之前的記憶體操作都完成、讓其他處理器看得到，才往下執行。
     2. **hardware instructions**：`test_and_set()`、`compare_and_swap()` 這類**不可分割（atomic）**的指令，可以用來實作 lock。
     3. **atomic variables**：對整數、布林值提供不可分割的更新操作（例如 atomic increment）。
+
+    三種各在防什麼，見上面的說明；用 `test_and_set()` 做 lock 的寫法在 [2.0](#u2-0)。
+
+    答案卷可以寫：
+
+    1. **Memory barriers (memory fences)**: instructions that force any changes in memory to be propagated to all other processors. When a memory barrier is performed, all loads and stores before it are completed before any later load or store is performed, so memory accesses cannot be reordered across the barrier.
+    2. **Hardware instructions**: special instructions such as `test_and_set()` and `compare_and_swap()` that test and modify the content of a word atomically, that is, as one uninterruptible unit. They can be used to build locks; for example, a process enters its critical section only when `test_and_set(&lock)` returns false.
+    3. **Atomic variables**: variables that provide atomic operations on basic data types such as integers and booleans, for example an atomic increment. They are usually implemented with `compare_and_swap()`, and they ensure mutual exclusion when a single shared variable, such as a counter, is updated.
+
+    **檢查**　三種都要有名稱和一句說明。`test_and_set()` 和 `compare_and_swap()` 同屬 hardware instructions，只算一種，不要拆成兩種。mutex lock、semaphore 是建立在這些硬體支援上面的軟體工具，不是這題的答案。
 
 <div class="mcq" data-ans="1" data-qid="u2-1-hw" markdown="1">
 
@@ -2550,10 +3126,42 @@ signal(mutex);
     - `x.signal()`：叫醒 x 佇列上的一個；**佇列是空的時候什麼都不會發生**，signal 不會被「記住」，這是它跟 semaphore 最大的差別。（我實際跑過：沒人在等時先 signal，之後才來等的 thread 等不到，一直到逾時。）
 - **monitor**：condition variable 原本的家。monitor 是一種程式結構，把共享資料和操作它的函式包在一起，**同一時間只有一個 process 能在 monitor 裡執行**，所以裡面的程式自動互斥；要等條件時才用 condition variable。
 
-!!! example "112 Q5b（3%）：mutex、semaphore、condition variable 的用途"
+<div id="ex-112-q5b"></div>
+
+!!! example "112 Q5b（3%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    5\. (a) (7%) What are the seven common components in a process control block?
+
+    </div>
+
+    (b) (3%) What are the purposes of mutex, semaphore, and condition variable?
+
+    </div>
+
+    **這題在問什麼**　mutex、semaphore、condition variable 這三個同步工具，各是用來做什麼的（purposes）。3 分三個工具，每個寫出「它是什麼、用在哪裡、怎麼操作」一兩句就夠了。淡色的 (a) 問 PCB，在 [1.1](#ex-112-q5a) 詳解。
+
+    **怎麼解**
+
+    1. 每個工具寫一句用途：mutex 保護 critical section；semaphore 是計數器，管理 n 份資源或安排先後順序；condition variable 讓 thread 等某個條件成立。
+    2. 寫出操作的名稱：acquire／release、wait／signal、wait／signal。
+    3. 有空再補一句差別：semaphore 的 signal 會被記住（計數加 1），condition variable 沒人在等的時候 signal 等於沒做。
+
+    **詳解**
+
     - **mutex lock**：保護 critical section，`acquire()` 進去、`release()` 出來，一次只有一個人持有。
     - **semaphore**：一個整數計數器，`wait()` 減 1（不夠就等）、`signal()` 加 1。binary semaphore 可當 lock 用；counting semaphore 可以管理 $n$ 份資源或用來做先後順序。
     - **condition variable**：在 monitor（或搭配 mutex）中，讓 thread 等待某個**條件**成立（`wait()`），條件改變時由別人 `signal()` 叫醒。
+
+    答案卷可以寫：
+
+    - **Mutex lock**: used to protect a critical section and thus prevent race conditions. A process must acquire() the lock before entering its critical section and release() it when it exits, so only one process holds the lock at a time.
+    - **Semaphore**: an integer variable that is accessed only through two atomic operations, wait() (decrement, and block if no resource is available) and signal() (increment). A binary semaphore can be used like a mutex lock; a counting semaphore controls access to a resource with a finite number of instances, and a semaphore can also enforce an execution order between processes.
+    - **Condition variable**: used inside a monitor (or together with a mutex) to let a thread wait until some condition becomes true. A thread calls wait() to suspend itself, and another thread calls signal() to resume one waiting thread; if no thread is waiting, signal() has no effect.
+
+    **檢查**　三個都寫到「用途」和「操作」了嗎？condition variable 的 signal 在沒人等的時候不會被記住（[觀念題 9](#q-u2-1-cv)），這是它跟 semaphore 最大的差別，寫出來可以看出你真的懂。
 
 <div class="mcq" data-ans="3" data-qid="u2-1-cv" markdown="1">
 
@@ -2586,8 +3194,63 @@ signal(mutex);
 
 **解法：priority inheritance（優先權繼承）**：L 持有 H 在等的資源時，**暫時繼承 H 的優先權**，M 就搶不走 L；L 放開 R 之後恢復原本的優先權，H 馬上拿到 R。另一種解法是 priority ceiling：拿到某個 lock 的人，優先權直接提高到「所有可能用這個 lock 的人裡最高的」。
 
-!!! example "105 Q1(1)（4%）、107 Q1(5)（2%）：什麼是 priority inversion？什麼時候發生？怎麼解決？"
-    高優先權的 process 在等一個被低優先權 process 持有的資源，而低優先權的又被中優先權的搶走 CPU，結果高優先權的被中優先權的擋住。發生的條件：有共享資源（lock）、搶先式的優先權排程、三個以上不同優先權的 process。解法是 priority inheritance：持有資源的低優先權 process 暫時繼承等待者的高優先權，用完資源再恢復。
+<div id="ex-105-q1-1"></div>
+
+!!! example "105 Q1(1)（4%）、107 Q1(5)（2%）"
+    <div class="en-q" markdown="1">
+
+    1\. **[Process and Synchronization: 10%]**
+
+    (1) What is the priority inversion problem? How can we solve this problem? (4%)
+
+    <div class="dim" markdown="1">
+
+    (2) Please explain how a deadlock avoidance scheme works? (3%)
+
+    (3) Please give three necessary conditions for any solution to the critical-section problem. (3%)
+
+    </div>
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    1\. **[Process Management: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Explain the two basic models of inter-process communication. (4%)
+
+    (2) When will a race condition occur? (2%)
+
+    (3) What are the three requirements that a critical-section solution should meet? (3%)
+
+    (4) What is the difference between deadlock prevention and deadlock avoidance? (4%)
+
+    </div>
+
+    (5) When will priority inversion occur in process synchronization? (2%)
+
+    </div>
+
+    **這題在問什麼**　兩題都考 priority inversion（優先權反轉）。105 問它是什麼問題（What is）、怎麼解決（How can we solve），4 分；107 問它在 process 同步裡什麼時候會發生（When will ... occur），2 分。
+
+    淡色的部分在別處：105 Q1 的 (2) 在 [3.2](#ex-107-q1-4)、(3) 在 [2.2](#ex-105-q1-3)；107 Q1 的 (1) 在 [1.1](#ex-114-q6b)、(2) 在 [2.0](#ex-114-q8c)、(3) 在 [2.2](#ex-105-q1-3)、(4) 在 [3.2](#ex-107-q1-4)。
+
+    **怎麼解**
+
+    1. 寫出三個角色：高（H）、中（M）、低（L）優先權的 process。
+    2. 照順序說：L 拿著 lock → H 也要這把 lock，只好等 → M 不需要 lock，但優先權比 L 高，把 L 搶走 → L 放不了 lock，H 被 M 間接擋住。
+    3. 107 問「什麼時候發生」：搶先式（preemptive）的優先權排程下，高優先權的要等低優先權的手上的資源，而低的又被中間優先權的搶走。所以至少要有三個優先權等級。
+    4. 105 還問怎麼解決：priority inheritance，要寫出「暫時繼承、放開資源後恢復」兩個動作。
+
+    **詳解**　高優先權的 process 在等一個被低優先權 process 持有的資源，而低優先權的又被中優先權的搶走 CPU，結果高優先權的被中優先權的擋住。發生的條件：有共享資源（lock）、搶先式的優先權排程、三個以上不同優先權的 process。解法是 priority inheritance：持有資源的低優先權 process 暫時繼承等待者的高優先權，用完資源再恢復。
+
+    答案卷可以寫：105 Q1(1)：**Priority inversion** occurs when a high-priority process H needs a resource, such as a lock, that is held by a low-priority process L, and L is preempted by a medium-priority process M that does not need the resource. H has to wait for L to release the resource, but L cannot run while M is running, so M, whose priority is lower than H's, indirectly makes H wait longer. It can be solved with the **priority-inheritance protocol**: a process that is accessing a resource needed by a higher-priority process temporarily inherits the higher priority until it finishes with the resource. Then M cannot preempt L, L releases the resource sooner, and its priority reverts to its original value.
+
+    107 Q1(5)：Priority inversion can occur only in a system with priority-based preemptive scheduling and more than two priorities. It occurs when a higher-priority process needs a resource (for example, kernel data protected by a lock) that is currently held by a lower-priority process, and the lower-priority process is preempted by a process with a medium priority. The higher-priority process then has to wait until the medium-priority process gives up the CPU.
+
+    **檢查**　三個角色都寫到了嗎？只有 H 和 L 時，H 等 L 用完 lock 是正常的互斥，還不是 priority inversion（[觀念題 10](#q-u2-more-pi)）。解法要寫出兩個動作：暫時提高優先權、放開資源後恢復。[考古變化 3](#q-u2-exam-3) 用時間軸算出有、沒有 priority inheritance 時，H 各在什麼時候做完。
 
 <div class="mcq" data-ans="3" data-qid="u2-more-pi" markdown="1">
 
@@ -2603,17 +3266,116 @@ signal(mutex);
 
 </div>
 
-!!! example "105 Q1(3)（3%）、107 Q1(3)（3%）：critical-section 問題的解法要滿足哪三個條件？"
-    mutual exclusion、progress、bounded waiting，意思見 [2.0](#u2-0)。
+<div id="ex-105-q1-3"></div>
 
-!!! example "104 Q8(1)（6%）：UNIX 裡 thread 存取共享資料的三種同步機制"
-    POSIX threads（Pthreads）提供：
+!!! example "105 Q1(3)（3%）、107 Q1(3)（3%）"
+    <div class="en-q" markdown="1">
+
+    1\. **[Process and Synchronization: 10%]**
+
+    <div class="dim" markdown="1">
+
+    (1) What is the priority inversion problem? How can we solve this problem? (4%)
+
+    (2) Please explain how a deadlock avoidance scheme works? (3%)
+
+    </div>
+
+    (3) Please give three necessary conditions for any solution to the critical-section problem. (3%)
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    1\. **[Process Management: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Explain the two basic models of inter-process communication. (4%)
+
+    (2) When will a race condition occur? (2%)
+
+    </div>
+
+    (3) What are the three requirements that a critical-section solution should meet? (3%)
+
+    <div class="dim" markdown="1">
+
+    (4) What is the difference between deadlock prevention and deadlock avoidance? (4%)
+
+    (5) When will priority inversion occur in process synchronization? (2%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　兩題問的是同一件事：critical-section problem 的任何解法都要滿足的三個條件（105 說 necessary conditions，107 說 requirements），各 3 分。要寫出三個名稱，各加一句意思。填空題 [115 Q1(d)](#ex-115-q1d)、[113 Q8(b)](#ex-113-q8b) 考的也是這三個。
+
+    淡色的部分在別處：105 Q1 的 (1) 在 [2.2](#ex-105-q1-1)、(2) 在 [3.2](#ex-107-q1-4)；107 Q1 的 (1) 在 [1.1](#ex-114-q6b)、(2) 在 [2.0](#ex-114-q8c)、(4) 在 [3.2](#ex-107-q1-4)、(5) 在 [2.2](#ex-105-q1-1)。
+
+    **怎麼解**
+
+    1. 寫出三個名稱：mutual exclusion、progress、bounded waiting。
+    2. 每個寫一句「保證什麼」：一次最多一個人在裡面；沒人在裡面時，不能一直不決定讓誰進去；提出要求之後，被別人插隊的次數有上限。
+
+    **詳解**　mutual exclusion、progress、bounded waiting，意思見 [2.0](#u2-0)。照課本的定義：
+
+    - **mutual exclusion**：一個 process 在自己的 critical section 裡執行時，其他 process 都不能在它們的 critical section 裡執行。
+    - **progress**：沒有 process 在 critical section 裡、又有 process 想進去時，只有不在 remainder section 的 process 能參與決定下一個誰進去，而且這個決定不能無限期拖延。
+    - **bounded waiting**：一個 process 提出要求之後、獲准進去之前，其他 process 能先進去的次數有上限。
+
+    答案卷可以寫：
+
+    1. **Mutual exclusion**: if a process is executing in its critical section, then no other process can be executing in its critical section.
+    2. **Progress**: if no process is executing in its critical section and some processes wish to enter their critical sections, then only those processes that are not executing in their remainder sections can participate in deciding which will enter its critical section next, and this selection cannot be postponed indefinitely.
+    3. **Bounded waiting**: there exists a bound, or limit, on the number of times that other processes are allowed to enter their critical sections after a process has made a request to enter its critical section and before that request is granted.
+
+    **檢查**　三個名稱照課本的英文寫。progress 和 bounded waiting 最常寫反：progress 管「現在沒人在裡面時，能不能在有限時間內決定誰進去」，bounded waiting 管「我提出要求之後，最多被插隊幾次」。可以拿 [觀念題 2](#q-u2-0-cond) 的「輪流」寫法檢查自己：它滿足 mutual exclusion 和 bounded waiting，但不滿足 progress。
+
+<div id="ex-104-q8-1"></div>
+
+!!! example "104 Q8(1)（6%）"
+    <div class="en-q" markdown="1">
+
+    8\. **[Synchronization: 15%]**
+
+    (1) Please explain the three synchronization mechanisms for threads to access a shared data item in UNIX systems. (6%)
+
+    <div class="dim" markdown="1">
+
+    (2) Suppose that three processes P1, P2, and P3 respectively have timestamps 17, 25, and 30, and P2 currently holds a resource requested by both P1 and P3. Please give the results of wait-die and wound-wait schemes used to handle deadlocks. (4%)
+
+    (3) Please explain how the two-phase locking protocol works to check the correctness of a non-serial schedule for atomic transactions. (5%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　在 UNIX 系統裡，好幾個 thread 要存取同一份共享資料（a shared data item）時，用來同步的三種機制（synchronization mechanisms）是什麼，每種都要解釋。6 分三種，每種 2 分：名稱、怎麼用、用在哪裡。淡色的 (2) 在 [3.2](#ex-104-q8-2)、(3) 在 [2.2](#ex-104-q8-3) 詳解。
+
+    **怎麼解**
+
+    1. UNIX 上寫 thread 用的是 POSIX threads（Pthreads，見 [1.1](#ex-114-q8i)），所以答 Pthreads 提供的同步工具。
+    2. Pthreads 標準本身定義的三種是 mutex lock、condition variable、read–write lock。每種寫出函式名稱和用途。
+    3. 最後補一句 semaphore：大部分 UNIX 也提供 POSIX semaphore，有的參考答案把它算成三種之一，補上最保險。
+
+    **詳解**　Pthreads 標準（POSIX 1003.1c）提供：
 
     1. **mutex lock**：`pthread_mutex_lock()`、`pthread_mutex_unlock()`，一次只有一個 thread 能進 critical section。
-    2. **semaphore**：`sem_wait()`、`sem_post()`，計數器，可以管理 n 份資源或控制先後順序。
-    3. **condition variable**：`pthread_cond_wait()`、`pthread_cond_signal()`，搭配 mutex 使用，讓 thread 等某個條件成立（例如 buffer 不空）。
+    2. **condition variable**：`pthread_cond_wait()`、`pthread_cond_signal()`，搭配 mutex 使用，讓 thread 等某個條件成立（例如 buffer 不空）。
+    3. **read–write lock**：`pthread_rwlock_rdlock()`、`pthread_rwlock_wrlock()`，可以很多人同時讀，但寫的時候只能一個人。資料讀多寫少時，比 mutex 更能讓大家同時進行。
 
-    （也可以提 read-write lock：可以很多人同時讀，但寫的時候只能一個人。）
+    另外，**semaphore**（`sem_wait()`、`sem_post()`，計數器，可以管理 n 份資源或控制先後順序）屬於 POSIX 的 real-time 延伸（1003.1b，標頭檔是 `<semaphore.h>`），不在 Pthreads 標準裡，但大部分 UNIX 都有。有些參考答案把三種寫成 mutex、semaphore、condition variable，所以答案卷上把 semaphore 也補一句最保險。
+
+    答案卷可以寫：UNIX systems provide the POSIX threads (Pthreads) API, which offers three synchronization mechanisms for threads:
+
+    1. **Mutex locks**: a thread calls `pthread_mutex_lock()` before it accesses the shared data item and `pthread_mutex_unlock()` afterwards. Only one thread at a time can hold the mutex, so the accesses are mutually exclusive.
+    2. **Condition variables**: used together with a mutex. A thread calls `pthread_cond_wait()` to release the mutex and wait until some condition on the shared data becomes true (for example, a buffer is not empty), and a thread that changes the data calls `pthread_cond_signal()` to wake up a waiting thread.
+    3. **Read–write locks**: many threads may hold the lock in read mode at the same time (`pthread_rwlock_rdlock()`), but a thread that modifies the data must hold it in write mode (`pthread_rwlock_wrlock()`), which gives it exclusive access. They are useful when the data is read much more often than it is written.
+
+    In addition, most UNIX systems provide POSIX **semaphores** (`sem_wait()` and `sem_post()`), counters that can control access to a resource with a finite number of instances or enforce an order between threads.
+
+    **檢查**　每種都寫了「怎麼用」（函式或操作）和「用途」嗎？只寫名字拿不到滿分。condition variable 一定要說它搭配 mutex 使用，而且等待時會放開 mutex（[觀念題 11](#q-u2-more-cond)）。
 
 <div data-qid="u2-more-cond" markdown="1">
 
@@ -2638,8 +3400,44 @@ signal(mutex);
 
 遵守 2PL 的排程一定是 **conflict serializable**。缺點：還是可能死結。另一種做法是 [6.1](#u6-1) 的 timestamp-ordering（113 Q7），依 timestamp 決定順序，不用 lock、不會死結，但可能常常 rollback。
 
-!!! example "104 Q8(3)（5%）：two-phase locking 怎麼保證非序列排程的正確性？"
-    每個交易分兩個階段：先只拿 lock（growing），開始放 lock 之後就不能再拿（shrinking）。所有交易都這樣做，衝突的操作順序就會依照每個交易「拿到最後一把 lock」的時間（lock point）排好，所以結果等於依 lock point 順序一個一個執行，是 conflict serializable。
+<div id="ex-104-q8-3"></div>
+
+!!! example "104 Q8(3)（5%）"
+    <div class="en-q" markdown="1">
+
+    8\. **[Synchronization: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Please explain the three synchronization mechanisms for threads to access a shared data item in UNIX systems. (6%)
+
+    (2) Suppose that three processes P1, P2, and P3 respectively have timestamps 17, 25, and 30, and P2 currently holds a resource requested by both P1 and P3. Please give the results of wait-die and wound-wait schemes used to handle deadlocks. (4%)
+
+    </div>
+
+    (3) Please explain how the two-phase locking protocol works to check the correctness of a non-serial schedule for atomic transactions. (5%)
+
+    </div>
+
+    **這題在問什麼**　好幾個 atomic transaction（交易）交錯執行時，排程就不是一個接一個做完（non-serial schedule）。題目問 two-phase locking（2PL）協定怎麼運作，以及它怎麼保證這種交錯的排程是正確的（correctness）。這裡的「正確」指的是 serializable：交錯執行的結果，跟某一種一個接一個執行的順序一樣。淡色的 (1) 在 [2.2](#ex-104-q8-1)、(2) 在 [3.2](#ex-104-q8-2) 詳解。
+
+    **怎麼解**
+
+    1. 先說正確的標準：non-serial schedule 要是 conflict serializable，也就是等價於某個 serial schedule。
+    2. 寫 2PL 的規則：存取資料前要先拿 lock（讀拿 shared lock、寫拿 exclusive lock），而且每個交易分成兩個階段：growing phase 只拿不放、shrinking phase 只放不拿。
+    3. 說明為什麼正確：交易照 lock point（拿到最後一把 lock 的時間）排序，就是等價的序列順序。
+    4. 補一句限制：2PL 保證 conflict serializable，但不保證不會死結。
+
+    **詳解**　每個交易分兩個階段：先只拿 lock（growing），開始放 lock 之後就不能再拿（shrinking）。所有交易都這樣做，衝突的操作順序就會依照每個交易「拿到最後一把 lock」的時間（lock point）排好，所以結果等於依 lock point 順序一個一個執行，是 conflict serializable。
+
+    答案卷可以寫：A non-serial schedule is correct if it is **conflict serializable**, that is, equivalent to some serial schedule. The **two-phase locking protocol** ensures this. Each transaction must lock a data item before it accesses the item, in shared mode for reading or in exclusive mode for writing, and it issues its lock and unlock requests in two phases:
+
+    1. **Growing phase**: the transaction may obtain locks but may not release any lock.
+    2. **Shrinking phase**: the transaction may release locks but may not obtain any new locks.
+
+    A transaction starts in the growing phase; once it releases a lock, it enters the shrinking phase and can make no more lock requests. If every transaction follows this protocol, conflicting operations of different transactions are always ordered in the same way as the transactions' **lock points** (the moment each transaction obtains its final lock), so the schedule is equivalent to the serial schedule in lock-point order. Two-phase locking ensures conflict serializability, but it does not ensure freedom from deadlock.
+
+    **檢查**　兩個階段的名稱（growing、shrinking）和「放了第一把 lock 之後就不能再拿」這條規則都寫了嗎？可以拿 [觀念題 12](#q-u2-more-2pl) 的交易練習找 lock point；[考古變化 5](#q-u2-exam-5) 有一個不符合 2PL 的寫法，看它會出什麼問題。
 
 <div data-qid="u2-more-2pl" markdown="1">
 
@@ -3002,11 +3800,11 @@ signal(Q);        signal(S);
 
 ### 2.5 練習：考古題變化題 {#u2-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
 <div data-qid="u2-exam-1" markdown="1">
 
-**考古變化 1.**（改自 114 Q6a・延伸）用 `compare_and_swap()` 寫一個 lock。這樣的 lock 滿足 bounded waiting 嗎？
+**考古變化 1.**（改自 [114 Q6a](#ex-114-q6a)・延伸）用 `compare_and_swap()` 寫一個 lock。這樣的 lock 滿足 bounded waiting 嗎？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要列出三種硬體支援；這題要真的用其中一種寫出來，再檢查三個條件。
@@ -3025,7 +3823,7 @@ signal(Q);        signal(S);
 
 <div data-qid="u2-exam-2" markdown="1">
 
-**考古變化 2.**（改自 112 Q5b・應用）下面三種情況，各用 mutex、counting semaphore、condition variable 哪一個最自然？(a) 很多 thread 會遞增同一個計數器 (b) 伺服器最多同時服務 5 個連線 (c) 消費者要等到 buffer 裡有東西才繼續
+**考古變化 2.**（改自 [112 Q5b](#ex-112-q5b)・應用）下面三種情況，各用 mutex、counting semaphore、condition variable 哪一個最自然？(a) 很多 thread 會遞增同一個計數器 (b) 伺服器最多同時服務 5 個連線 (c) 消費者要等到 buffer 裡有東西才繼續
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題問三個工具的用途；這題反過來，給情境要選工具。
@@ -3037,7 +3835,7 @@ signal(Q);        signal(S);
 
 <div data-qid="u2-exam-3" markdown="1">
 
-**考古變化 3.**（改自 105 Q1(1)、107 Q1(5)・實際算）搶先式的優先權排程，H ＞ M ＞ L。L 在時間 0 開始，一開始就拿到一個 lock，要在 critical section 裡跑 3 個單位才會放掉（之後就結束）。H 在時間 1 到達，一開始就要那個 lock，拿到後跑 2 個單位。M 在時間 2 到達，不需要 lock，跑 5 個單位。(1) 沒有 priority inheritance 時，H 在什麼時候做完？(2) 有 priority inheritance 時呢？
+**考古變化 3.**（改自 [105 Q1(1)、107 Q1(5)](#ex-105-q1-1)・實際算）搶先式的優先權排程，H ＞ M ＞ L。L 在時間 0 開始，一開始就拿到一個 lock，要在 critical section 裡跑 3 個單位才會放掉（之後就結束）。H 在時間 1 到達，一開始就要那個 lock，拿到後跑 2 個單位。M 在時間 2 到達，不需要 lock，跑 5 個單位。(1) 沒有 priority inheritance 時，H 在什麼時候做完？(2) 有 priority inheritance 時呢？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要說明 priority inversion；這題用時間軸把「H 被 M 擋住」算出來。
@@ -3059,7 +3857,7 @@ signal(Q);        signal(S);
 
 <div markdown="1">
 
-**考古變化 4.**（改自 105 Q1(3)、107 Q1(3)・判斷）兩個 process（$i$ 和 $j$）用下面的方法進 critical section，`flag` 一開始都是 false。它滿足 mutual exclusion、progress、bounded waiting 哪幾個？
+**考古變化 4.**（改自 [105 Q1(3)、107 Q1(3)](#ex-105-q1-3)・判斷）兩個 process（$i$ 和 $j$）用下面的方法進 critical section，`flag` 一開始都是 false。它滿足 mutual exclusion、progress、bounded waiting 哪幾個？
 
 ```c
 flag[i] = true;
@@ -3084,7 +3882,7 @@ flag[i] = false;
 
 <div data-qid="u2-exam-5" markdown="1">
 
-**考古變化 5.**（改自 104 Q8(3)・判斷）下面兩個交易的寫法，哪一個符合 two-phase locking？不符合的會出什麼問題？T1：`lock(A) read(A) unlock(A) lock(B) write(B) unlock(B)`；T2：`lock(A) lock(B) read(A) write(B) unlock(A) unlock(B)`
+**考古變化 5.**（改自 [104 Q8(3)](#ex-104-q8-3)・判斷）下面兩個交易的寫法，哪一個符合 two-phase locking？不符合的會出什麼問題？T1：`lock(A) read(A) unlock(A) lock(B) write(B) unlock(B)`；T2：`lock(A) lock(B) read(A) write(B) unlock(A) unlock(B)`
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題問 2PL 為什麼正確；這題要判斷具體的交易有沒有遵守。
@@ -3237,7 +4035,7 @@ void *worker(void *p) {
 
 ??? quiz "看答案"
     - **原因**：CPU 和編譯器可能把彼此無關的讀寫換順序。進入前的 `flag[i] = true;`、`turn = j;` 跟之後 while 讀的 `flag[j]` 是不同的變數，可能被重排：例如讀 flag[j] 被提前到寫 flag[i] 之前，兩個 process 都看到對方的 flag 還是 false，同時進去。
-    - **補救**：在設定 flag、turn 和檢查 while 之間加上 **memory barrier**，強迫寫入先完成、讓另一顆 CPU 看得到（這就是 114 Q6a 第一種硬體支援的用途）；或直接改用硬體指令（test_and_set、compare_and_swap）做 lock。
+    - **補救**：在設定 flag、turn 和檢查 while 之間加上 **memory barrier**，強迫寫入先完成、讓另一顆 CPU 看得到（這就是 [114 Q6a](#ex-114-q6a) 第一種硬體支援的用途）；或直接改用硬體指令（test_and_set、compare_and_swap）做 lock。
 
 </div>
 
@@ -3249,7 +4047,7 @@ void *worker(void *p) {
 
 **E-1.** What is a race condition? Give an example.
 
-（中文：什麼是 race condition？舉一個例子。）
+（中文：什麼是 race condition？舉一個例子。改寫自 [112 Q9e、107 Q1(2)](#ex-114-q8c)。）
 
 </div>
 
@@ -3266,7 +4064,7 @@ void *worker(void *p) {
 
 **E-2.** What three requirements must a solution to the critical-section problem satisfy?
 
-（中文：critical-section 問題的解法要滿足哪三個條件？）
+（中文：critical-section 問題的解法要滿足哪三個條件？改寫自 [105 Q1(3)、107 Q1(3)](#ex-105-q1-3)。）
 
 </div>
 
@@ -3281,7 +4079,7 @@ void *worker(void *p) {
 
 **E-3.** Describe three hardware supports for solving the critical-section problem.
 
-（中文：114 Q6a：解決 critical-section 問題的三種硬體支援。）
+（中文：解決 critical-section 問題的三種硬體支援。改寫自 [114 Q6a](#ex-114-q6a)。）
 
 </div>
 
@@ -3296,7 +4094,7 @@ void *worker(void *p) {
 
 **E-4.** Explain the uses of mutex locks, semaphores and condition variables.
 
-（中文：112 Q5b：mutex、semaphore、condition variable 各用在哪裡？）
+（中文：mutex、semaphore、condition variable 各用在哪裡？改寫自 [112 Q5b](#ex-112-q5b)。）
 
 </div>
 
@@ -3326,7 +4124,7 @@ void *worker(void *p) {
 
 **E-6.** What is priority inversion? How can it be solved?
 
-（中文：105、107：什麼是 priority inversion？怎麼解決？）
+（中文：什麼是 priority inversion？怎麼解決？改寫自 [105 Q1(1)、107 Q1(5)](#ex-105-q1-1)。）
 
 </div>
 
@@ -3600,14 +4398,14 @@ Banker's algorithm 的想法：銀行只在「借出去之後，**仍然存在�
 
 | 觀念 | 考過的題目 | 講解在哪 |
 |---|---|---|
-| 四個必要條件 | 114 Q8d 填空；101 Q2(b)；102 Q5(2) 是非 | [3.0](#u3-0) 觀念題 1；下面；[3.2](#u3-more) |
-| circular wait 蘊含 hold and wait | 115 Q1g | 下面 |
-| 處理死結的三種方法 | 115 Q3a | 下面 |
-| deadlock prevention 怎麼做 | 112 Q8a | 下面 |
-| prevention 和 avoidance 的差別 | 107 Q1(4)、105 Q1(2) | [3.2](#u3-more) |
-| n 個 process 搶 m 份資源 | 103 Q1 | [3.2](#u3-more) |
-| 哲學家，筷子放在中間 | 100 Q3 | [3.2](#u3-more) |
-| wait-die、wound-wait | 104 Q8(2)；107 Q7(9) 是非 | [3.2](#u3-more) |
+| 四個必要條件 | [114 Q8d](#ex-114-q8d) 填空；[101 Q2(a)](#ex-101-q2a) 問答；[101 Q2(b)](#ex-101-q2b) 問答、[102 Q5(2)](#ex-101-q2b) 是非 | [3.0](#u3-0) 觀念題 1；下面；[3.2](#u3-more) |
+| circular wait 蘊含 hold and wait | [115 Q1g](#ex-115-q1g) 填空 | 下面 |
+| 處理死結的三種方法 | [115 Q3a](#ex-115-q3a) | 下面 |
+| deadlock prevention 怎麼做 | [112 Q8a](#ex-112-q8a) | 下面 |
+| prevention 和 avoidance 的差別 | [107 Q1(4)、105 Q1(2)](#ex-107-q1-4) | [3.2](#u3-more) |
+| n 個 process 搶 m 份資源 | [103 Q1](#ex-103-q1) | [3.2](#u3-more) |
+| 哲學家，筷子放在中間 | [100 Q3](#ex-100-q3) | [3.2](#u3-more) |
+| wait-die、wound-wait | [104 Q8(2)](#ex-104-q8-2)；[107 Q7(9)](#ex-104-q8-2) 是非 | [3.2](#u3-more) |
 
 #### 四個條件的英文定義（114 Q8d）
 
@@ -3619,6 +4417,68 @@ Banker's algorithm 的想法：銀行只在「借出去之後，**仍然存在�
 - **circular wait**：a set of waiting processes $\{P_0,\dots,P_n\}$ exists such that $P_0$ is waiting for a resource held by $P_1$, $P_1$ for $P_2$, …, and $P_n$ for $P_0$.
 
 認關鍵字：nonsharable → mutual exclusion；holding … and waiting → hold and wait；voluntarily → no preemption；$P_n$ waits for $P_0$ → circular wait。
+
+<div id="ex-114-q8d"></div>
+
+!!! example "114 Q8d（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (d) A deadlock situation can arise if four conditions hold at the same time: mutual exclusion, \_\_\_\_\_\_, no preemption, and circular wait.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(d) 說：四個條件同時（at the same time）成立時，就可能（can arise）發生死結，這四個是 mutual exclusion、＿＿、no preemption、circular wait，問缺的是哪一個條件。
+
+    **怎麼解**　四個條件照課本的順序背成一串：mutual exclusion、hold and wait、no preemption、circular wait。題目給了第 1、3、4 個，缺的是第 2 個。
+
+    **詳解**　答案是 **hold and wait**：一個 process 手上至少拿著一個資源，同時又在等別的 process 手上的資源（上面的英文定義）。
+
+    答案卷可以寫：hold and wait
+
+    **檢查**　放回句子念一次：mutual exclusion, hold and wait, no preemption, and circular wait ✓，四個到齊。不要填 starvation，它不是死結的條件。也注意句子用的是 can arise（可能發生）：四個是必要條件，都成立也不保證一定死結（[3.2](#ex-101-q2b)）。
+
+<div id="ex-101-q2a"></div>
+
+!!! example "101 Q2a（8%）"
+    <div class="en-q" markdown="1">
+
+    2\. (a) (8%) What are the four conditions to result in a deadlock? Please detail each condition in your answer.
+
+    <div class="dim" markdown="1">
+
+    (b) (2%) Will a deadlock necessarily arise when any of the four conditions occur? Why or why not? Please explain your reason.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　造成死結的四個條件（four conditions to result in a deadlock）是什麼，而且每個條件都要詳細說明（detail each condition）。8 分四個條件，每個 2 分：只寫名稱不夠，要寫出它的意思。淡色的 (b) 問四個條件是不是任一個成立就一定死結，在 [3.2](#ex-101-q2b) 詳解。
+
+    **怎麼解**
+
+    1. 四個名稱照課本的順序：mutual exclusion、hold and wait、no preemption、circular wait。
+    2. 每個照上面的英文定義寫一兩句，關鍵字要出現：nonsharable、holding … and waiting、released only voluntarily、$P_n$ 等 $P_0$ 繞成一圈。
+    3. 最後補一句：四個條件要同時成立才會死結。
+
+    **詳解**　四個條件和它們的意思（英文定義在上面）：
+
+    - **mutual exclusion**：至少有一個資源一次只能給一個 process 用（不能共享）；別人要用就得等它放掉。
+    - **hold and wait**：process 手上拿著至少一個資源，同時在等別的 process 手上的資源。
+    - **no preemption**：資源不能被搶走，只能由拿著它的 process 用完之後自己放。
+    - **circular wait**：有一群在等待的 process $P_0, P_1, \dots, P_n$，$P_0$ 等 $P_1$ 手上的資源、$P_1$ 等 $P_2$ 的、……、$P_n$ 等 $P_0$ 的，繞成一圈。
+
+    四個要**同時**成立才可能死結，[3.0](#u3-0) 的表把每個條件對到「兩個人各拿一支筷子」的例子。
+
+    答案卷可以寫：A deadlock can arise only if the following four conditions hold simultaneously:
+
+    1. **Mutual exclusion**: at least one resource must be held in a nonsharable mode; that is, only one process at a time can use the resource. If another process requests that resource, it must be delayed until the resource has been released.
+    2. **Hold and wait**: a process must be holding at least one resource and waiting to acquire additional resources that are currently being held by other processes.
+    3. **No preemption**: resources cannot be preempted; a resource can be released only voluntarily by the process holding it, after that process has completed its task.
+    4. **Circular wait**: there must exist a set $\{P_0, P_1, \dots, P_n\}$ of waiting processes such that $P_0$ is waiting for a resource held by $P_1$, $P_1$ is waiting for a resource held by $P_2$, …, $P_{n-1}$ is waiting for a resource held by $P_n$, and $P_n$ is waiting for a resource held by $P_0$.
+
+    **檢查**　四個名稱都對，而且每個都有一句說明嗎？8 分的題目只寫四個名詞，大概只拿得到一半。可以用 [觀念題 6](#q-u3-1-fill) 練習從定義認出是哪個條件。
 
 <div class="mcq" data-ans="3" data-qid="u3-1-fill" markdown="1">
 
@@ -3643,6 +4503,27 @@ circular wait 是一圈 process：$P_0$ 等 $P_1$ 手上的資源、$P_1$ 等 $P
 
 所以圈上每個 process 都「拿著資源又在等」，hold and wait 自動成立。課本因此說四個條件**不是完全獨立的**。反過來不成立：P1 拿著 R1 在等 R2，R2 在 P2 手上，但 P2 沒有在等任何東西，這樣有 hold and wait，卻沒有繞成一圈。
 
+<div id="ex-115-q1g"></div>
+
+!!! example "115 Q1g（2%）"
+    <div class="en-q" markdown="1">
+
+    1\. (20%) Fill-in questions (2 points each)
+
+    (g) Among all necessary deadlock conditions, the condition of \_\_\_\_\_\_ implies the condition of hold and wait.
+
+    </div>
+
+    **這題在問什麼**　第 1 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(g) 說：在死結的所有必要條件裡，＿＿ 這個條件蘊含（implies）hold and wait 這個條件。implies 的意思是「只要它成立，hold and wait 就一定成立」。
+
+    **怎麼解**　四個條件裡，只有一個本身就包含「拿著資源又在等」：circular wait 那一圈裡，每個 process 都拿著前一個人在等的資源、又在等下一個人手上的資源，這正是 hold and wait（上面的說明）。
+
+    **詳解**　答案是 **circular wait**。圈上的每個 $P_i$ 都在等 $P_{i+1}$ 手上的資源（wait），而且拿著 $P_{i-1}$ 在等的資源（hold），所以 circular wait 成立時 hold and wait 一定成立。反過來不成立，所以課本說四個條件並不完全獨立。
+
+    答案卷可以寫：circular wait
+
+    **檢查**　方向不要弄反：題目是「＿＿ implies hold and wait」，空格要填比較強的那一個。hold and wait 成立不一定有 circular wait（上面 P1、P2 的例子），所以答案不是反過來。mutual exclusion、no preemption 都沒有「拿著又在等」的意思。
+
 <div class="mcq" data-ans="2" data-qid="u3-1-imply" markdown="1">
 
 **觀念題 7.** 下面哪一句是對的？
@@ -3663,10 +4544,42 @@ circular wait 是一圈 process：$P_0$ 等 $P_1$ 手上的資源、$P_1$ 等 $P
 2. **讓它發生，再偵測、復原**：定期跑偵測演算法，發現死結就終止 process 或搶回資源。
 3. **忽略**：假裝死結不會發生。聽起來很隨便，但死結很少發生，前兩種方法又都要一直付出代價（限制申請方式、每次分配都要計算、定期偵測），所以 Linux、Windows 等大多數 OS 都採用這種，由寫程式的人自己避免（例如固定拿 lock 的順序）。
 
-!!! example "115 Q3a（6%）：處理死結的三種方法"
+<div id="ex-115-q3a"></div>
+
+!!! example "115 Q3a（6%）"
+    <div class="en-q" markdown="1">
+
+    3\. (a) (6%) Please give three common ways to handle a deadlock problem in operating systems.
+
+    <div class="dim" markdown="1">
+
+    (b) (4%) Explain copy-on-write from the perspective of memory management.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　作業系統處理死結問題常見的三種方式（three common ways to handle）。6 分三種，每種 2 分：名稱加一兩句怎麼做。淡色的 (b) 問 copy-on-write，在 [4.3](#u4-3)。
+
+    **怎麼解**
+
+    1. 三種照課本：用規則保證不會死結（prevention 或 avoidance）、允許死結發生再偵測和復原（detection and recovery）、忽略（大多數 OS 的做法）。
+    2. 每種寫一句「怎麼做」；第一種最好分別說明 prevention 和 avoidance。
+    3. 第三種補一句為什麼大多數 OS 選它。
+
+    **詳解**
+
     1. **預防或避免（prevention／avoidance）**：保證系統永遠不會進入死結狀態。
     2. **偵測與復原（detection and recovery）**：允許死結發生，偵測到之後終止 process 或搶回資源。
     3. **忽略（ignore）**：假裝死結不會發生，Linux、Windows 等大多數 OS 採用這個做法，由開發者自行處理。
+
+    答案卷可以寫：
+
+    1. **Deadlock prevention or avoidance**: use a protocol to ensure that the system will never enter a deadlocked state. Prevention ensures that at least one of the four necessary conditions cannot hold. Avoidance requires advance information about the resources each process may request, and it grants a request only if the system stays in a safe state, as in the banker's algorithm.
+    2. **Deadlock detection and recovery**: allow the system to enter a deadlocked state, run an algorithm to detect the deadlock, and then recover from it by terminating processes or by preempting resources.
+    3. **Ignoring the problem**: pretend that deadlocks never occur in the system. Most operating systems, including Linux and Windows, use this approach, because deadlocks are rare and the other methods are expensive; it is then up to the application developers to handle deadlocks.
+
+    **檢查**　三種都寫到了嗎？照課本，prevention 和 avoidance 合起來算第一種（都是不讓死結發生）。如果把它們拆成兩種寫，就要記得還有 detection and recovery 和忽略，四個都說明到最保險。
 
 <div class="mcq" data-ans="2" data-qid="u3-1-ignore" markdown="1">
 
@@ -3695,13 +4608,46 @@ hold and wait 的例子：一個程式要把 DVD 的資料複製到硬碟、排�
 
 circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 題。
 
-!!! example "112 Q8a（4%）：deadlock prevention 怎麼運作"
-    確保四個必要條件中**至少一個不可能成立**：
+<div id="ex-112-q8a"></div>
+
+!!! example "112 Q8a（4%）"
+    <div class="en-q" markdown="1">
+
+    8\. (a) (4%) Explain how the deadlock prevention scheme works.
+
+    <div class="dim" markdown="1">
+
+    (b) (3%) Explain three latencies concerned by a real-time system.
+
+    (c) (3%) Give three reasons not to use caching in a distributed file system.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　deadlock prevention（死結預防）是怎麼運作的（how ... works）。4 分：先說原理（讓四個必要條件至少一個不成立），再說每個條件各怎麼破壞。淡色的 (b)、(c) 在 [6.1](#u6-1)。
+
+    **怎麼解**
+
+    1. 原理一句話：死結要四個條件同時成立，所以只要保證其中至少一個永遠不成立，就不會死結。
+    2. 四個條件各寫一個破壞的方法（上面的表），可以順便寫缺點。
+    3. 指出最實用的是破壞 circular wait：資源類型編號，只能依遞增的順序申請。
+
+    **詳解**　確保四個必要條件中**至少一個不可能成立**：
 
     - mutual exclusion：盡量讓資源可共享（例如唯讀檔案）。
     - hold and wait：要求 process 一開始就申請所有資源，或申請新資源前先釋放手上的。
     - no preemption：申請不到時，強制釋放已持有的資源。
     - circular wait：所有資源類型編號，只能**依遞增順序**申請。
+
+    答案卷可以寫：Deadlock prevention ensures that at least one of the four necessary conditions for deadlock cannot hold, so a deadlock can never occur.
+
+    1. **Mutual exclusion**: use sharable resources, such as read-only files, whenever possible. In general, however, this condition cannot be denied, because some resources, such as mutex locks, are intrinsically nonsharable.
+    2. **Hold and wait**: require each process to request and be allocated all its resources before it begins execution, or allow a process to request resources only when it holds none. Both methods may cause low resource utilization and starvation.
+    3. **No preemption**: if a process holding some resources requests another resource that cannot be allocated immediately, all the resources it is currently holding are preempted, and the process is restarted only when it can regain its old resources as well as the new ones. This works only for resources whose state can be saved and restored, such as CPU registers and memory space.
+    4. **Circular wait**: impose a total ordering of all resource types, and require each process to request resources in an increasing order of enumeration. This is the most practical method.
+
+    **檢查**　先寫原理（至少一個條件不成立），再寫方法了嗎？四個條件各一句最完整。不要跟 avoidance 混在一起：prevention 不需要知道最大需求，也不在每次分配時檢查 safe state（[3.2](#ex-107-q1-4)）。
 
 <div class="mcq" data-ans="3" data-qid="u3-1-prev" markdown="1">
 
@@ -3723,7 +4669,49 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 #### 四個條件是「必要」不是「充分」
 
-四個條件**同時**成立才可能死結，只有其中一個成立不會死結（101 Q2(b)）。102 Q5(2) 的是非題「四個條件中任何一個成立，死結就一定發生」是**錯**的。
+四個條件**同時**成立才可能死結，只有其中一個成立不會死結。這考過問答和是非，原題和寫法在下面（[101 Q2b、102 Q5(2)](#ex-101-q2b)）。
+
+<div id="ex-101-q2b"></div>
+
+!!! example "101 Q2b（2%）、102 Q5(2)（2%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    2\. (a) (8%) What are the four conditions to result in a deadlock? Please detail each condition in your answer.
+
+    </div>
+
+    (b) (2%) Will a deadlock necessarily arise when any of the four conditions occur? Why or why not? Please explain your reason.
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    5\. True-false questions (total 14%; each subquestion deserves 2%): Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get -2 point for each wrong answer until no point can be deducted from this question.
+
+    (2) A deadlock situation must arise if any of the following four conditions holds in a computer system: mutual exclusion, hold and wait, no preemption, and circular wait. Therefore, to vanquish the deadlock, we have to see what conditions cause that deadlock and then try to conquer each of them.
+
+    </div>
+
+    **這題在問什麼**　兩題問的是同一件事：四個條件中只要有一個成立，是不是就一定會死結。101 Q2(b) 問：四個條件任何一個出現時（when any of the four conditions occur），死結一定會發生嗎（necessarily arise）？為什麼？2 分。102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關（整題在 [6.2](#u6-more)）。(2) 說：電腦系統裡，四個條件任何一個成立（if any of ... holds），死結就一定會發生（must arise）；所以要消滅（vanquish）死結，就要看是哪些條件造成的，再一個一個克服（conquer each of them）。
+
+    淡色的 101 Q2(a) 在 [3.1](#ex-101-q2a)。
+
+    **怎麼解**
+
+    1. 抓關鍵字：any（任一個）配上 necessarily／must（一定）。
+    2. 想必要和充分的差別：死結發生時四個條件一定都成立（必要），但只有一個成立不會讓死結發生（不充分）。
+    3. 舉一個只有一個條件成立、卻不會死結的例子。
+    4. 102 的後半句也要看：預防死結只要讓一個條件不成立就夠了。
+
+    **詳解**　不一定。四個是**必要條件**（necessary conditions）：死結發生時一定四個同時成立；反過來，只有其中一個成立不會死結。例如只有 mutual exclusion：印表機一次只能一個人用，但大家用完就放，等的人遲早輪得到。就算四個都成立，如果資源有好幾份，也不一定死結（[觀念題 10](#q-u3-more-nec)）。所以 101 Q2(b) 答「不一定」，102 Q5(2) 答 **X**。102 的後半句也有問題：預防死結只要讓**一個**條件不成立就夠了（[3.1](#ex-112-q8a) 的 prevention），不必每個都克服。
+
+    答案卷可以寫：101 Q2(b)：No. The four conditions are **necessary** but not sufficient conditions for a deadlock. A deadlock can arise only if all four conditions hold **simultaneously**, so a deadlock does not necessarily arise when only one of them holds. For example, a printer is used under mutual exclusion, but each process releases it after printing, so every waiting process eventually gets it and no deadlock occurs. Even when all four conditions hold, a cycle of waiting processes may not be a deadlock if a resource type has several instances, because a process outside the cycle may release an instance and break the cycle.
+
+    102 Q5(2)：X
+
+    **檢查**　看到 any、must、necessarily 這種「任一個就一定」的說法，先想必要條件和充分條件的差別。說明時要有一個具體的反例：某個條件成立，但大家都做得完。
 
 <div class="mcq" data-ans="2" data-qid="u3-more-nec" markdown="1">
 
@@ -3743,12 +4731,74 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 | | deadlock prevention | deadlock avoidance |
 |---|---|---|
-| 做法 | 用規則讓四個條件**至少一個永遠不成立**（[3.1](#u3-1) 112 Q8a） | 每次要分配資源時**檢查**：分配後還是 safe state 才給（[3.0](#u3-0) 的 Banker's algorithm） |
+| 做法 | 用規則讓四個條件**至少一個永遠不成立**（[3.1 的 112 Q8a](#ex-112-q8a)） | 每次要分配資源時**檢查**：分配後還是 safe state 才給（[3.0](#u3-0) 的 Banker's algorithm） |
 | 需要的資訊 | 不用 | 每個 process **最多需要多少**資源 |
 | 代價 | 限制多，資源用得沒效率 | 每次分配都要計算 |
 
-!!! example "107 Q1(4)（4%）、105 Q1(2)（3%）：deadlock prevention 和 avoidance 有什麼不同？avoidance 怎麼運作？"
-    prevention 事先用規則破壞四個必要條件之一，例如資源依編號申請（破壞 circular wait），系統根本不可能死結。avoidance 不限制申請方式，但要事先知道每個 process 最多需要多少資源；每次有人申請，就假裝先給它，看看是否仍然存在一個順序能讓所有 process 都做完（safe state），是才真的給，否則讓它等。
+<div id="ex-107-q1-4"></div>
+
+!!! example "107 Q1(4)（4%）、105 Q1(2)（3%）"
+    <div class="en-q" markdown="1">
+
+    1\. **[Process Management: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Explain the two basic models of inter-process communication. (4%)
+
+    (2) When will a race condition occur? (2%)
+
+    (3) What are the three requirements that a critical-section solution should meet? (3%)
+
+    </div>
+
+    (4) What is the difference between deadlock prevention and deadlock avoidance? (4%)
+
+    <div class="dim" markdown="1">
+
+    (5) When will priority inversion occur in process synchronization? (2%)
+
+    </div>
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    1\. **[Process and Synchronization: 10%]**
+
+    <div class="dim" markdown="1">
+
+    (1) What is the priority inversion problem? How can we solve this problem? (4%)
+
+    </div>
+
+    (2) Please explain how a deadlock avoidance scheme works? (3%)
+
+    <div class="dim" markdown="1">
+
+    (3) Please give three necessary conditions for any solution to the critical-section problem. (3%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　107 問 deadlock prevention 和 deadlock avoidance 差在哪（What is the difference），4 分；105 問 deadlock avoidance 是怎麼運作的（how ... works），3 分。兩題的重點都是把 avoidance 講清楚。
+
+    淡色的部分在別處：107 Q1 的 (1) 在 [1.1](#ex-114-q6b)、(2) 在 [2.0](#ex-114-q8c)、(3) 在 [2.2](#ex-105-q1-3)、(5) 在 [2.2](#ex-105-q1-1)；105 Q1 的 (1) 在 [2.2](#ex-105-q1-1)、(3) 在 [2.2](#ex-105-q1-3)。
+
+    **怎麼解**
+
+    1. 差別（107）：照上面表格的三列寫：做法（事先破壞一個條件，或每次分配前檢查）、需要的資訊（不用，或要知道最大需求）、代價。
+    2. avoidance 怎麼運作（105）：每個 process 事先宣告最大需求；有人申請時，假裝先分配，再跑 safety algorithm 看找不找得到一個讓大家都做得完的順序（safe sequence）；找得到（safe state）才真的給，否則讓它等。
+    3. 點出實際的方法：資源有好幾份時用 Banker's algorithm（[3.0](#u3-0)）；每種資源只有一份時，可以在資源分配圖上加 claim edge，有 cycle 就不給（[猜題 2](#q-u3-bank-g2)）。
+
+    **詳解**　prevention 事先用規則破壞四個必要條件之一，例如資源依編號申請（破壞 circular wait），系統根本不可能死結。avoidance 不限制申請方式，但要事先知道每個 process 最多需要多少資源；每次有人申請，就假裝先給它，看看是否仍然存在一個順序能讓所有 process 都做完（safe state），是才真的給，否則讓它等。
+
+    答案卷可以寫：107 Q1(4)：**Deadlock prevention** restrains how requests can be made, so that at least one of the four necessary conditions (mutual exclusion, hold and wait, no preemption, circular wait) cannot hold; for example, all resource types are numbered and must be requested in increasing order. It needs no information about future requests, but it may cause low resource utilization and reduced system throughput. **Deadlock avoidance** does not restrict how requests are made. Instead, it requires additional information in advance, such as the maximum number of resources of each type that each process may need, and for every request it decides whether the process should wait, so that the system never enters an unsafe state.
+
+    105 Q1(2)：In a deadlock-avoidance scheme, each process first declares the maximum number of instances of each resource type that it may need. When a process requests resources, the system pretends to allocate them and runs a safety algorithm to check whether the resulting state is **safe**, that is, whether there is a sequence in which every process can obtain its maximum need, finish, and release its resources. If the state is safe, the request is granted; otherwise, the process must wait. The **banker's algorithm** is such a scheme for resource types with multiple instances; when every resource type has a single instance, a resource-allocation graph with claim edges can be used instead.
+
+    **檢查**　avoidance 的關鍵字都有嗎：maximum need（事先宣告最大需求）、safe state、Banker's algorithm。prevention 是改變申請的規則，avoidance 是每次申請時判斷要不要給，兩個不要寫成同一件事。[考古變化 2](#q-u3-exam-2) 用 Banker's algorithm 實際算了一次。
 
 <div class="mcq" data-qid="u3-more-3" data-ans="4" markdown="1">
 
@@ -3766,13 +4816,45 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 #### n 個 process 搶 m 份資源
 
-!!! example "103 Q1（10%）：電腦有 6 台磁帶機，n 個 process 在搶，每個 process 最多需要 2 台。n 是多少時保證不會死結？"
+<div id="ex-103-q1"></div>
+
+!!! example "103 Q1（10%）"
+    <div class="en-q" markdown="1">
+
+    *INSTRUCTIONS: If any question is unclear or you believe some assumptions need to be made, state your assumptions clearly at the beginning of your answer.*
+
+    1\. (10%) A computer has six tape drives, with n processes competing for them. Each process may need two drives. For which values of n is the system deadlock free?
+
+    </div>
+
+    **這題在問什麼**　電腦有 6 台磁帶機（tape drives），n 個 process 在搶這些磁帶機，每個 process 可能需要（may need）2 台。問 n 是哪些值時，系統保證不會死結（deadlock free）。考卷開頭的說明（INSTRUCTIONS）要求：需要假設的地方，要在答案的開頭寫清楚。這題要假設的是「每個 process 最多需要 2 台、一次申請一台，做完就把 2 台都放回」。
+
+    **怎麼解**
+
+    1. 先寫假設：每個 process 最多需要 2 台，拿到 2 台就能做完並放回。
+    2. 找最壞的情況：每個 process 都只拿到 1 台、在等第 2 台。
+    3. 最壞的情況下只要還剩至少 1 台，就一定有人湊得到 2 台、做完放回，其他人再接著做：$n\times(2-1)+1\le 6$。
+    4. 解出 $n\le 5$，再說明 $n=6$ 時怎麼死結。
+
+    **詳解**
+
     **最壞的情況**：每個 process 都先拿到 1 台，再等第 2 台。如果 6 台全部被 6 個 process 各拿 1 台，大家都在等，就死結了。
 
     - **n ≤ 5（不會死結）**：最多 5 個 process 各拿 1 台，還剩至少 1 台。一定有人拿得到第 2 台，做完後放出 2 台，其他人就接著做得完。
     - **n ≥ 6**：6 個 process 各拿 1 台時就死結。
 
     **一般公式**：m 份資源、n 個 process、每個最多需要 k 份，不會死結的條件是 $n(k-1)+1\le m$（每個人都只差一份時，還剩一份給某個人）。這題 $n\times1+1\le6$，$n\le5$。
+
+    答案卷可以寫：Assumption: each process needs at most two drives, requests them one at a time, and releases both drives when it finishes.
+
+    The system is deadlock free when **n ≤ 5**, that is, n = 1, 2, 3, 4, or 5.
+
+    - If n ≤ 5, then even in the worst case, where every process holds one drive, at most five drives are allocated, so at least one drive is free. Some process can get its second drive, finish, and release two drives; then the other processes can finish one after another. Hence no deadlock can occur.
+    - If n ≥ 6, the six drives may be allocated one to each of six processes. Each of these processes then holds one drive and waits for another drive that will never be released, so a deadlock can occur.
+
+    In general, with m drives and n processes that each need at most k drives, the system is deadlock free if n(k − 1) + 1 ≤ m. Here n(2 − 1) + 1 ≤ 6 gives n ≤ 5.
+
+    **驗算**　我用程式把所有可能的分配過程都列出來（每一步讓某個還沒做完的 process 再拿一台，或讓拿滿 2 台的做完、放回）：n ＝ 1～5 時，走得到的每個狀態都還有人能繼續，最後全部做完；n ＝ 6 時走得到「6 個 process 各拿 1 台、沒有空的」這個死結狀態，n 更大也一樣。另外換成 10 台、每個最多 3 台，程式算出最多 4 個 process，跟公式 $2n+1\le10$ 一樣（[觀念題 12](#q-u3-more-1)）。
 
 <div class="mcq" data-qid="u3-more-1" data-ans="3" markdown="1">
 
@@ -3790,7 +4872,27 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 #### 哲學家：筷子放在中間
 
-!!! example "100 Q3（15%）：哲學家用餐問題，筷子放在桌子中間，任何兩支都可以用；每次只要一支。找一個簡單的規則，判斷某個請求能不能給、又不會造成死結"
+<div id="ex-100-q3"></div>
+
+!!! example "100 Q3（15%）"
+    <div class="en-q" markdown="1">
+
+    **[Deadlocks 15%]**
+
+    3\. Consider the dining-philosophers problem where the chopsticks are placed at the center of the table and any two of them could be used by a philosopher. Assume that requests for chopsticks are made one at a time. Describe a simple rule for determining whether a particular request could be satisfied without causing deadlock given the current allocation of chopsticks to philosophers.
+
+    </div>
+
+    **這題在問什麼**　哲學家用餐問題的變形：筷子不是放在每兩個人中間，而是全部放在桌子中央，任何兩支都可以用（any two of them），而且一次只申請一支（one at a time）。題目要你訂一個簡單的規則：看目前每位哲學家手上有幾支筷子（current allocation），判斷某一次申請能不能給、給了也不會造成死結。15 分，規則本身和「為什麼這樣不會死結」都要寫。題目沒說幾個人、幾支筷子，用經典的 5 人、5 支來想，規則要對一般的情況都成立。
+
+    **怎麼解**
+
+    1. 先想死結長什麼樣子：每個人手上都只有一支、桌上沒有筷子，大家都等不到第二支。
+    2. 把一次申請分成三種情況看：申請第二支；申請第一支、桌上還有兩支以上；申請第一支、桌上只剩最後一支。
+    3. 找出唯一危險的情況：最後一支被拿去當某人的「第一支」，而且沒有人手上有兩支（沒有人吃完會放回來）。規則就只擋這種情況。
+
+    **詳解**
+
     **規則**：哲學家要拿**第一支**筷子時，如果桌上**只剩最後一支**、而且**沒有任何人已經拿著兩支**，就不給；其他情況都可以給。
 
     **為什麼**：死結只會發生在「每個人手上都只有一支、桌上沒筷子」。
@@ -3798,6 +4900,12 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
     - 申請**第二支**：拿到就有兩支可以吃，吃完會放回兩支，永遠可以給（只要桌上有）。
     - 申請**第一支**，桌上還有兩支以上：給了之後桌上至少還有一支，還能讓某個拿著一支的人湊成兩支。
     - 申請**第一支**，桌上只剩一支：如果有人已經拿著兩支，他吃完會放回來，可以給；如果沒有人拿著兩支，把最後一支給出去，大家都只有一支、桌上沒了，就死結，所以不給。
+
+    答案卷可以寫：Rule: when a philosopher requests a **first** chopstick, the request is refused only if it is for the **last remaining chopstick** and **no other philosopher currently holds two chopsticks**. Every other request is granted whenever a chopstick is available.
+
+    Reason: a deadlock occurs only when all the chopsticks are taken and each philosopher holds just one of them, so nobody can ever get a second one. A request for a second chopstick lets that philosopher eat and then put back two chopsticks, so it is always safe. A request for a first chopstick that leaves at least one chopstick on the table is also safe, because a philosopher who holds one chopstick can still get a second one. If the last chopstick is requested while some philosopher holds two, that philosopher will finish eating and put them back. Only when the last chopstick would be given out as a first chopstick and nobody holds two can every philosopher end up holding one chopstick and waiting forever, so exactly this request is refused.
+
+    **驗算**　我用程式把 5 位哲學家、5 支筷子的所有過程列出來（每一步讓某個人申請一支，或讓拿著兩支的人吃完放回）：照這個規則，走得到的每個狀態都還有人能繼續；拿掉規則，就走得到「5 個人各拿 1 支、桌上 0 支」的死結。哲學家改成 2～7 位（筷子一樣多）結果都相同。
 
 <div class="mcq" data-ans="2" data-qid="u3-more-phil" markdown="1">
 
@@ -3824,13 +4932,63 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 記法：兩種都是「**老的有特權**」，等待永遠只會是單一方向（wait-die 只有老等年輕、wound-wait 只有年輕等老），不會形成循環，所以不會死結。被 rollback 的 process **保留原本的 timestamp** 重來，總有一天會變成最老的，所以不會 starvation。
 
-!!! example "104 Q8(2)（4%）：P1、P2、P3 的 timestamp 是 17、25、30；P2 持有一個資源，P1 和 P3 都在要它。wait-die 和 wound-wait 的結果？"
-    P1（17）比 P2（25）老，P3（30）比 P2 年輕。
+<div id="ex-104-q8-2"></div>
+
+!!! example "104 Q8(2)（4%）、107 Q7(9)（1%）"
+    <div class="en-q" markdown="1">
+
+    8\. **[Synchronization: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Please explain the three synchronization mechanisms for threads to access a shared data item in UNIX systems. (6%)
+
+    </div>
+
+    (2) Suppose that three processes P1, P2, and P3 respectively have timestamps 17, 25, and 30, and P2 currently holds a resource requested by both P1 and P3. Please give the results of wait-die and wound-wait schemes used to handle deadlocks. (4%)
+
+    <div class="dim" markdown="1">
+
+    (3) Please explain how the two-phase locking protocol works to check the correctness of a non-serial schedule for atomic transactions. (5%)
+
+    </div>
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    7\. **[True/False Question: 10%]** Please mark ‘O’ or ‘X’ to answer each question.
+
+    (9) The wait-die scheme is a preemptive-based solution for deadlock prevention. (1%)
+
+    </div>
+
+    **這題在問什麼**　104 Q8(2)：三個 process P1、P2、P3 的 timestamp 分別是 17、25、30（越小越老），P2 拿著一個資源，P1 和 P3 都在申請它。問用 wait-die 和 wound-wait 這兩種處理死結的方法時，結果各是什麼（誰等、誰被 rollback），4 分。淡色的 (1)、(3) 在 [2.2](#ex-104-q8-1)。
+
+    107 Q7 是 10 小題是非，每題 1 分，各小題互不相關（(1)～(5) 是資料結構，其他是 OS 和計算機的觀念）。(9) 說：wait-die 是一種搶先式（preemptive-based）的死結預防方法，問對不對。
+
+    **怎麼解**
+
+    1. 先排老少：timestamp 越小越老，所以 P1（17）比 P2（25）老，P3（30）比 P2 年輕。
+    2. 兩個申請分開判斷：P1 向 P2 要（老的要年輕的手上的），P3 向 P2 要（年輕的要老的手上的）。
+    3. 套上面的表：wait-die 不搶，老的等、年輕的死（rollback）；wound-wait 會搶，老的把年輕的打傷（rollback）、年輕的等。
+    4. 是非題：wait-die 從來不搶走別人手上的資源，所以「preemptive-based」是錯的。
+
+    **詳解**　P1（17）比 P2（25）老，P3（30）比 P2 年輕。
 
     - **wait-die**：P1 老 → **P1 等**；P3 年輕 → **P3 rollback**（die）。
     - **wound-wait**：P1 老 → **P2 被 rollback**（wound），資源給 P1；P3 年輕 → **P3 等**。
 
     107 Q7(9) 的是非題「wait-die 是 preemptive 的死結預防方法」是**錯**的：wait-die 不搶別人的資源，搶的是 wound-wait。
+
+    答案卷可以寫：104 Q8(2)：A smaller timestamp means an older process, so P1 (17) is older than P2 (25), and P3 (30) is younger than P2.
+
+    - **Wait-die** (nonpreemptive): an older process waits for a younger one, and a younger process dies. P1 is older than P2, so **P1 waits** for P2 to release the resource. P3 is younger than P2, so **P3 dies**: it is rolled back and later restarted with its original timestamp.
+    - **Wound-wait** (preemptive): an older process wounds a younger one, and a younger process waits. P1 is older than P2, so **P2 is wounded**: it is rolled back and the resource is given to P1. P3 is younger, so **P3 waits**.
+
+    107 Q7(9)：X (Wait-die is a nonpreemptive scheme; the preemptive one is wound-wait.)
+
+    **檢查**　兩種方法都是「老的有特權」：wait-die 裡只會出現「老的等年輕的」，被 rollback 的是提出申請的年輕人；wound-wait 裡只會出現「年輕的等老的」，被 rollback 的是拿著資源的年輕人。對照上面兩行結果，方向都沒反。[考古變化 5](#q-u3-exam-5) 換成四個 process 再練一次。
 
 <div class="mcq" data-qid="u3-more-2" data-ans="1" markdown="1">
 
@@ -4326,11 +5484,11 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 ### 3.5 練習：考古題變化題 {#u3-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
 <div data-qid="u3-exam-1" markdown="1">
 
-**考古變化 1.**（改自 115 Q3a、112 Q8a・應用）下面四種做法，各自破壞了死結四個必要條件中的哪一個？(a) 所有資源編號，只能依遞增的順序申請 (b) process 開始執行前，一次申請所有需要的資源 (c) 申請不到新資源時，先放掉手上所有的資源 (d) 印表機改用 spooling（大家把要印的東西丟到佇列，由一個 daemon 負責印）
+**考古變化 1.**（改自 [115 Q3a](#ex-115-q3a)、[112 Q8a](#ex-112-q8a)・應用）下面四種做法，各自破壞了死結四個必要條件中的哪一個？(a) 所有資源編號，只能依遞增的順序申請 (b) process 開始執行前，一次申請所有需要的資源 (c) 申請不到新資源時，先放掉手上所有的資源 (d) 印表機改用 spooling（大家把要印的東西丟到佇列，由一個 daemon 負責印）
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要你列出方法；這題反過來，給方法要對回條件。
@@ -4343,7 +5501,7 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 <div data-qid="u3-exam-2" markdown="1">
 
-**考古變化 2.**（改自 107 Q1(4)、105 Q1(2)・實際算）用 bankers algorithm。5 個 process、三種資源 A、B、C，Available ＝ (1, 1, 1)。Allocation：P0 (1,0,2)、P1 (0,1,1)、P2 (2,1,0)、P3 (1,1,1)、P4 (0,0,1)；Max：P0 (3,2,3)、P1 (1,3,2)、P2 (4,2,2)、P3 (2,2,2)、P4 (2,1,3)。(1) 現在是 safe state 嗎？(2) P1 申請 (1, 0, 0)，能不能馬上給？
+**考古變化 2.**（改自 [107 Q1(4)、105 Q1(2)](#ex-107-q1-4)・實際算）用 bankers algorithm。5 個 process、三種資源 A、B、C，Available ＝ (1, 1, 1)。Allocation：P0 (1,0,2)、P1 (0,1,1)、P2 (2,1,0)、P3 (1,1,1)、P4 (0,0,1)；Max：P0 (3,2,3)、P1 (1,3,2)、P2 (4,2,2)、P3 (2,2,2)、P4 (2,1,3)。(1) 現在是 safe state 嗎？(2) P1 申請 (1, 0, 0)，能不能馬上給？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要說明 avoidance 怎麼運作；這題用 banker's algorithm 真的算一次。
@@ -4363,7 +5521,7 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 <div data-qid="u3-exam-3" markdown="1">
 
-**考古變化 3.**（改自 103 Q1・換數字・反過來問）(a) 電腦有 10 台磁帶機，每個 process 最多需要 3 台。最多幾個 process 同時搶，保證不會死結？(b) 如果固定 4 個 process，每個 process 最多可以需要幾台？
+**考古變化 3.**（改自 [103 Q1](#ex-103-q1)・換數字・反過來問）(a) 電腦有 10 台磁帶機，每個 process 最多需要 3 台。最多幾個 process 同時搶，保證不會死結？(b) 如果固定 4 個 process，每個 process 最多可以需要幾台？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：(a) 換數字；(b) 反過來，固定 process 數，問每個人最多能要多少。
@@ -4377,12 +5535,12 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 <div data-qid="u3-exam-4" markdown="1">
 
-**考古變化 4.**（改自 100 Q3・改條件）5 位哲學家，筷子放在桌子中間（任何兩支都可以用），每人吃飯要 2 支、一次拿一支。(a) 桌上放 6 支筷子時，還需要原題那個「不給最後一支」的規則嗎？(b) 一般來說，$p$ 位哲學家至少要幾支筷子，才完全不用規則？
+**考古變化 4.**（改自 [100 Q3](#ex-100-q3)・改條件）5 位哲學家，筷子放在桌子中間（任何兩支都可以用），每人吃飯要 2 支、一次拿一支。(a) 桌上放 6 支筷子時，還需要原題那個「不給最後一支」的規則嗎？(b) 一般來說，$p$ 位哲學家至少要幾支筷子，才完全不用規則？
 
 ??? quiz "看完整解答"
-    - **跟原題差在哪**：原題 5 支筷子要靠規則避免死結；這題多放一支，看看規則還需不需要，並跟 103 Q1 的公式連起來。
+    - **跟原題差在哪**：原題 5 支筷子要靠規則避免死結；這題多放一支，看看規則還需不需要，並跟 [103 Q1](#ex-103-q1) 的公式連起來。
     - **(a) 不需要**：死結只會發生在「每個人都拿著一支、桌上沒筷子」。5 個人各拿一支只用掉 5 支，桌上一定還剩 1 支，總有人能湊成 2 支，吃完放回 2 支，大家輪流吃得完。
-    - **(b)**：套 103 Q1 的公式，每人最多需要 $k=2$ 份：$p(2-1)+1\le c$，所以 **$c\ge p+1$** 支。
+    - **(b)**：套 [103 Q1](#ex-103-q1) 的公式，每人最多需要 $k=2$ 份：$p(2-1)+1\le c$，所以 **$c\ge p+1$** 支。
 
     我用程式把所有拿筷子的狀態檢查過，6 支時不會死結、5 支時會。
 
@@ -4390,7 +5548,7 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 <div data-qid="u3-exam-5" markdown="1">
 
-**考古變化 5.**（改自 104 Q8(2)・換情境）P1、P2、P3、P4 的 timestamp 是 10、20、30、40（越小越老）。P3 持有資源 R，P1、P2、P4 依序來申請 R。用 wait-die 和 wound-wait 各會發生什麼事？
+**考古變化 5.**（改自 [104 Q8(2)](#ex-104-q8-2)・換情境）P1、P2、P3、P4 的 timestamp 是 10、20、30、40（越小越老）。P3 持有資源 R，P1、P2、P4 依序來申請 R。用 wait-die 和 wound-wait 各會發生什麼事？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：申請的人變多，而且 wound-wait 會換人持有資源，後面的人要跟**新的持有者**比。
@@ -4576,7 +5734,7 @@ void transaction(Account from, Account to, double amount) {
 
 **E-1.** What are the four necessary conditions for a deadlock?
 
-（中文：死結的四個必要條件。）
+（中文：死結的四個必要條件。改寫自 [101 Q2a](#ex-101-q2a)。）
 
 </div>
 
@@ -4594,7 +5752,7 @@ void transaction(Account from, Account to, double amount) {
 
 **E-2.** What are the three methods for handling deadlocks?
 
-（中文：115 Q3a：處理死結的三種方法。）
+（中文：處理死結的三種方法。改寫自 [115 Q3a](#ex-115-q3a)。）
 
 </div>
 
@@ -4609,7 +5767,7 @@ void transaction(Account from, Account to, double amount) {
 
 **E-3.** How does deadlock prevention work?
 
-（中文：112 Q8a：deadlock prevention 怎麼運作？）
+（中文：deadlock prevention 怎麼運作？改寫自 [112 Q8a](#ex-112-q8a)。）
 
 </div>
 

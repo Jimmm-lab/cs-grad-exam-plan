@@ -157,7 +157,11 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 .en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
 .en-q p { margin: 4px 0; }
 .en-q .dim { opacity: .5; }
-@media (max-width: 480px) { .en-q { padding: 8px 9px 6px; } }
+/* 原題程式（<pre class="code-ln">，行號在 <i>）：縮排是左邊距，手機換行時接續的部分對齊這一行程式碼的開頭 */
+.en-q pre.code-ln code { display: block; }
+.en-q pre.code-ln .l { display: block; position: relative; min-height: 1.5em; padding-left: calc((var(--i) + 4) * 1ch); }
+.en-q pre.code-ln .l i { position: absolute; left: 0; width: 2ch; text-align: right; font-style: normal; color: var(--muted); }
+@media (max-width: 480px) { .en-q { padding: 8px 9px 6px; } .en-q pre.code-ln { padding: 10px 8px; font-size: 12px; } }
 .ink { margin: 12px 0 0; }
 .ink + details.quiz { margin-top: 8px; }
 .ink-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ex); font: 500 14px/1 var(--font-body); cursor: pointer; }

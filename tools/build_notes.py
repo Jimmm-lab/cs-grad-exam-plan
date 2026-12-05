@@ -75,6 +75,23 @@ def _icon_text(s):
     return s
 
 
+# 考古題原題的程式（```c-ln 圍起來）：照考卷從 1 開始編行號。每行是一個 block span，
+# 行首的空白改成左邊距（--i ＝ 空白數，CSS 在 .en-q pre.code-ln），手機換行時接續的部分
+# 對齊這一行程式碼的開頭，也不會在縮排後面先斷一行。
+# span 之間不能有換行字元，否則 <pre> 裡會多出空行。
+_CODE_LN = re.compile(r'<pre class="highlight"><code class="language-c-ln">(.*?)</code></pre>', re.S)
+
+
+def number_code_lines(html_text):
+    def rep(m):
+        spans = []
+        for n, line in enumerate(m.group(1).rstrip("\n").split("\n"), 1):
+            ind = len(line) - len(line.lstrip(" "))
+            spans.append(f'<span class="l" style="--i:{ind}"><i>{n}</i>{line[ind:]}</span>')
+        return '<pre class="code-ln"><code class="language-c">' + "".join(spans) + "</code></pre>"
+    return _CODE_LN.sub(rep, html_text)
+
+
 def sectionize(body):
     """每個 <h2> 到下一個 <h2> 之前包成一個 <section class="unit">；h1 和開頭介紹併進第一節。"""
     parts = re.split(r'(?=<h2[ >])', body)
@@ -130,7 +147,7 @@ def build(slug, label):
         "pymdownx.arithmatex": {"generic": True},
         "toc": {"toc_depth": "2-2", "permalink": False},
     })
-    body = iconize(md.convert(src))
+    body = number_code_lines(iconize(md.convert(src)))
     split = slug in SPLIT
     if split:
         body = sectionize(body)
