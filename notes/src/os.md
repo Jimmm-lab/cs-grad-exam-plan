@@ -564,7 +564,7 @@ CPU 從行程 P0 換到 P1 的過程：
 
     </div>
 
-    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(1) 的描述是：CPU 使用（CPU utilization）的最小單位，作業系統可以獨立地執行它（can be executed independently by OS）。淡色的 (2)～(5) 在別的單元，答案也都在框框裡：(2) 在 [4.0](#ex-102-q6-2)、(3) 在 [6.0](#u6-0)、(4) 在 [6.2](#u6-more)、(5) 在 [5.1](#ex-102-q6-5)。
+    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(1) 的描述是：CPU 使用（CPU utilization）的最小單位，作業系統可以獨立地執行它（can be executed independently by OS）。淡色的 (2)～(5) 在別的單元，答案也都在框框裡：(2) 在 [4.0](#ex-102-q6-2)、(3) 在 [6.0](#ex-102-q6-3)、(4) 在 [6.2](#ex-102-q6-4)、(5) 在 [5.1](#ex-102-q6-5)。
 
     **怎麼解**
 
@@ -934,7 +934,7 @@ CPU 從行程 P0 換到 P1 的過程：
 
     **這題在問什麼**　兩題考同一個名詞。114 Q8 是 10 格名詞填空（各格互不相關，其他格在 [單元 7](#u7) 的總表），(h) 說：從 process 提交（submission）到完成（completion）的這段時間，也就是跑完這個 process 總共花多久（how long it takes to run the process），叫 ＿＿ time。112 Q9 是名詞解釋，5 個名詞共 10 分，(d) 要解釋 turnaround time。
 
-    淡色的其他名詞：(a) vectored I/O 在 [5.3](#ex-112-q9a)，(b) safety-critical system、(c) logic bomb 在 [6.1](#u6-1)，(e) race condition 在 [2.0](#ex-114-q8c)。
+    淡色的其他名詞：(a) vectored I/O 在 [5.3](#ex-112-q9a)，(b) safety-critical system 在 [6.1](#ex-112-q9b)，(c) logic bomb 在 [6.1](#ex-112-q9c)，(e) race condition 在 [2.0](#ex-114-q8c)。
 
     **怎麼解**
 
@@ -2811,7 +2811,7 @@ for (int i = 0; i < 3; i++) {
 
     **這題在問什麼**　三題考同一個名詞。114 Q8 是 10 格名詞填空（各格互不相關，其他格在 [單元 7](#u7) 的總表），(c) 說：好幾個 process 同時（concurrently）存取同一份資料時，可能發生 ＿＿ condition；因此（Hence），執行的結果取決於這些存取發生的先後順序。112 Q9 是名詞解釋，5 個名詞共 10 分，(e) 要解釋 race condition。107 Q1(2) 問 race condition 在什麼情況下會發生（When will ... occur），2 分。
 
-    淡色的部分在別處：112 Q9 的 (a) vectored I/O 在 [5.3](#ex-112-q9a)，(b) safety-critical system、(c) logic bomb 在 [6.1](#u6-1)，(d) turnaround time 在 [1.2](#ex-114-q8h)；107 Q1 的 (1) 在 [1.1](#ex-114-q6b)、(3) 在 [2.2](#ex-105-q1-3)、(4) 在 [3.2](#ex-107-q1-4)、(5) 在 [2.2](#ex-105-q1-1)。
+    淡色的部分在別處：112 Q9 的 (a) vectored I/O 在 [5.3](#ex-112-q9a)，(b) safety-critical system 在 [6.1](#ex-112-q9b)，(c) logic bomb 在 [6.1](#ex-112-q9c)，(d) turnaround time 在 [1.2](#ex-114-q8h)；107 Q1 的 (1) 在 [1.1](#ex-114-q6b)、(3) 在 [2.2](#ex-105-q1-3)、(4) 在 [3.2](#ex-107-q1-4)、(5) 在 [2.2](#ex-105-q1-1)。
 
     **怎麼解**
 
@@ -3494,7 +3494,7 @@ signal(mutex);
 1. **growing phase**：只能拿 lock，不能放。
 2. **shrinking phase**：一旦放了第一把 lock，之後只能放、不能再拿。
 
-遵守 2PL 的排程一定是 **conflict serializable**。缺點：還是可能死結。另一種做法是 [6.1](#u6-1) 的 timestamp-ordering（113 Q7），依 timestamp 決定順序，不用 lock、不會死結，但可能常常 rollback。
+遵守 2PL 的排程一定是 **conflict serializable**。缺點：還是可能死結。另一種做法是 [6.1](#ex-113-q7) 的 timestamp-ordering（113 Q7），依 timestamp 決定順序，不用 lock、不會死結，但可能常常 rollback。
 
 <div id="ex-104-q8-3"></div>
 
@@ -4591,7 +4591,7 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
     </div>
 
-    **這題在問什麼**　deadlock prevention（死結預防）是怎麼運作的（how ... works）。4 分：先說原理（讓四個必要條件至少一個不成立），再說每個條件各怎麼破壞。淡色的 (b)、(c) 在 [6.1](#u6-1)。
+    **這題在問什麼**　deadlock prevention（死結預防）是怎麼運作的（how ... works）。4 分：先說原理（讓四個必要條件至少一個不成立），再說每個條件各怎麼破壞。淡色的 (b) 在 [6.1](#ex-112-q8b)、(c) 在 [6.1](#ex-112-q8c)。
 
     **怎麼解**
 
@@ -4645,13 +4645,13 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
     <div class="en-q" markdown="1">
 
-    5\. **True-false questions (total 14%; each subquestion deserves 2%):** Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get -2 point for each wrong answer until no point can be deducted from this question.
+    5\. **True-false questions (total 14%; each subquestion deserves 2%):** Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get **-2 point** for each wrong answer until no point can be deducted from this question.
 
     (2) A deadlock situation must arise if any of the following four conditions holds in a computer system: mutual exclusion, hold and wait, no preemption, and circular wait. Therefore, to vanquish the deadlock, we have to see what conditions cause that deadlock and then try to conquer each of them.
 
     </div>
 
-    **這題在問什麼**　兩題問的是同一件事：四個條件中只要有一個成立，是不是就一定會死結。101 Q2(b) 問：四個條件任何一個出現時（when any of the four conditions occur），死結一定會發生嗎（necessarily arise）？為什麼？2 分。102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關（整題在 [6.2](#u6-more)）。(2) 說：電腦系統裡，四個條件任何一個成立（if any of ... holds），死結就一定會發生（must arise）；所以要消滅（vanquish）死結，就要看是哪些條件造成的，再一個一個克服（conquer each of them）。
+    **這題在問什麼**　兩題問的是同一件事：四個條件中只要有一個成立，是不是就一定會死結。101 Q2(b) 問：四個條件任何一個出現時（when any of the four conditions occur），死結一定會發生嗎（necessarily arise）？為什麼？2 分。102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關（整題在 [6.2](#ex-102-q5)）。(2) 說：電腦系統裡，四個條件任何一個成立（if any of ... holds），死結就一定會發生（must arise）；所以要消滅（vanquish）死結，就要看是哪些條件造成的，再一個一個克服（conquer each of them）。
 
     淡色的 101 Q2(a) 在 [3.1](#ex-101-q2a)。
 
@@ -5779,7 +5779,7 @@ void transaction(Account from, Account to, double amount) {
 
     </div>
 
-    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(2) 的描述是：只在需要的時候（only as they are needed）才把 page 載入記憶體的技術。淡色的小題在別的單元：(1) 在 [1.1](#ex-102-q6-1)、(3) 在 [6.0](#u6-0)、(4) 在 [6.2](#u6-more)、(5) 在 [5.1](#ex-102-q6-5)。
+    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(2) 的描述是：只在需要的時候（only as they are needed）才把 page 載入記憶體的技術。淡色的小題在別的單元：(1) 在 [1.1](#ex-102-q6-1)、(3) 在 [6.0](#ex-102-q6-3)、(4) 在 [6.2](#ex-102-q6-4)、(5) 在 [5.1](#ex-102-q6-5)。
 
     **怎麼解**　框框裡跟 page 有關的有三個：A. page fault、C. page replacement、K. demand paging。描述講的是一種「載入 page 的方式」：用到才載入。page fault 是「要用的 page 不在記憶體」這個事件；page replacement 是「沒有空的 frame 時挑一個 page 踢出去」。兩個都不是載入的方式。
 
@@ -6041,13 +6041,13 @@ $$0.999\times100+0.001\times10^7\approx10100\text{ ns}$$
 !!! example "102 Q5(3)（2%）"
     <div class="en-q" markdown="1">
 
-    5\. **True-false questions (total 14%; each subquestion deserves 2%):** Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get -2 point for each wrong answer until no point can be deducted from this question.
+    5\. **True-false questions (total 14%; each subquestion deserves 2%):** Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get **-2 point** for each wrong answer until no point can be deducted from this question.
 
     (3) We can realize a dynamic relocation by using a relocation register in memory management. For example, suppose that the CPU asks a logical address of 123 and the relocation register has a value of 1877. Then, the physical address will be 2000.
 
     </div>
 
-    **這題在問什麼**　102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關（整題在 [6.2](#u6-more)）。(3) 說：記憶體管理可以用一個 relocation register 做到動態重定位（dynamic relocation）；例如 CPU 要存取邏輯位址 123，relocation register 的值是 1877，那麼實體位址就是 2000。問對不對。
+    **這題在問什麼**　102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關（整題在 [6.2](#ex-102-q5)）。(3) 說：記憶體管理可以用一個 relocation register 做到動態重定位（dynamic relocation）；例如 CPU 要存取邏輯位址 123，relocation register 的值是 1877，那麼實體位址就是 2000。問對不對。
 
     **怎麼解**　前後兩半分開看：
 
@@ -8784,7 +8784,7 @@ i-node 像一本書的**目錄頁**：前面幾格直接寫「第 1 章在第幾
 
     </div>
 
-    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(5) 問：大多數 UNIX 檔案系統裡的 file-control block（FCB）叫什麼。淡色的小題在別的單元：(1) 在 [1.1](#ex-102-q6-1)、(2) 在 [4.0](#ex-102-q6-2)、(3) 在 [6.0](#u6-0)、(4) 在 [6.2](#u6-more)。
+    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(5) 問：大多數 UNIX 檔案系統裡的 file-control block（FCB）叫什麼。淡色的小題在別的單元：(1) 在 [1.1](#ex-102-q6-1)、(2) 在 [4.0](#ex-102-q6-2)、(3) 在 [6.0](#ex-102-q6-3)、(4) 在 [6.2](#ex-102-q6-4)。
 
     **怎麼解**　FCB 是每個檔案一份、記錄檔案屬性和資料區塊位置的結構（上面那一段）。框框裡跟它長得像的有 J. bnode、L. inode、N. cnode，恐龍書講 UNIX 時用的名字是 inode。
 
@@ -9088,13 +9088,13 @@ swap space 是 virtual memory 把 page 換出去時放的地方，有兩種放�
 !!! example "102 Q5(6)（2%）"
     <div class="en-q" markdown="1">
 
-    5\. **True-false questions (total 14%; each subquestion deserves 2%):** Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get -2 point for each wrong answer until no point can be deducted from this question.
+    5\. **True-false questions (total 14%; each subquestion deserves 2%):** Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get **-2 point** for each wrong answer until no point can be deducted from this question.
 
     (6) RAID level 0+1 refers to a combination of RAID levels 0 and 1, where RAID 0 provides the performance, while RAID 1 supports the reliability. Generally speaking, this level provides better performance than RAID 5. It is common in environments where both performance and reliability are important.
 
     </div>
 
-    **這題在問什麼**　102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關（整題在 [6.2](#u6-more)）。(6) 說：RAID 0+1 是 RAID 0 和 RAID 1 的組合，RAID 0 負責效能、RAID 1 負責可靠度；一般來說它的效能比 RAID 5 好，常用在效能和可靠度都重要的環境。問對不對。
+    **這題在問什麼**　102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關（整題在 [6.2](#ex-102-q5)）。(6) 說：RAID 0+1 是 RAID 0 和 RAID 1 的組合，RAID 0 負責效能、RAID 1 負責可靠度；一般來說它的效能比 RAID 5 好，常用在效能和可靠度都重要的環境。問對不對。
 
     **怎麼解**　分三句檢查：
 
@@ -9354,7 +9354,7 @@ RAID 5 只有一份 parity，壞一顆還救得回來；但現在的硬碟很大
 
     </div>
 
-    **這題在問什麼**　112 Q9 是名詞解釋，5 個名詞共 10 分，各名詞互不相關。(a) 要解釋 vectored I/O。淡色的其他名詞：(b) safety-critical system、(c) logic bomb 在 [6.1](#u6-1)，(d) turnaround time 在 [1.2](#ex-114-q8h)，(e) race condition 在 [2.0](#ex-114-q8c)。
+    **這題在問什麼**　112 Q9 是名詞解釋，5 個名詞共 10 分，各名詞互不相關。(a) 要解釋 vectored I/O。淡色的其他名詞：(b) safety-critical system 在 [6.1](#ex-112-q9b)，(c) logic bomb 在 [6.1](#ex-112-q9c)，(d) turnaround time 在 [1.2](#ex-114-q8h)，(e) race condition 在 [2.0](#ex-114-q8c)。
 
     **怎麼解**　vector 是「一串」的意思：一次 system call 交給 kernel 一整串緩衝區。解釋時寫三件事：它是什麼、兩個方向各叫什麼（scatter 和 gather），以及為什麼要這樣做。
 
@@ -9691,7 +9691,7 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
     </div>
 
-    **這題在問什麼**　磁柱的範圍是 1～200，讀寫頭現在停在磁柱 55，佇列裡有 8 個要求：99, 187, 39, 124, 14, 131, 65, 70。問讀寫頭在 SSTF、SCAN、C-SCAN、C-LOOK 四種演算法下怎麼移動（how the disk head moves），6 分。題目沒說讀寫頭往哪個方向移動。淡色的 (1) 問目錄結構，在 [5.5](#ex-104-q6-1)；(3) 問分散式檔案系統，在 [6.3](#u6-dist)。
+    **這題在問什麼**　磁柱的範圍是 1～200，讀寫頭現在停在磁柱 55，佇列裡有 8 個要求：99, 187, 39, 124, 14, 131, 65, 70。問讀寫頭在 SSTF、SCAN、C-SCAN、C-LOOK 四種演算法下怎麼移動（how the disk head moves），6 分。題目沒說讀寫頭往哪個方向移動。淡色的 (1) 問目錄結構，在 [5.5](#ex-104-q6-1)；(3) 問分散式檔案系統，在 [6.3](#ex-104-q6-3)。
 
     **怎麼解**
 
@@ -9846,7 +9846,7 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
     </div>
 
-    **這題在問什麼**　除了 single-level 和 two-level directory，用來定義目錄邏輯結構（logical structure of directories）的三種常見方法（popular schemes）是什麼，3 分。淡色的 (2) 問磁碟排程，在 [5.4](#ex-104-q6-2)；(3) 問分散式檔案系統，在 [6.3](#u6-dist)。
+    **這題在問什麼**　除了 single-level 和 two-level directory，用來定義目錄邏輯結構（logical structure of directories）的三種常見方法（popular schemes）是什麼，3 分。淡色的 (2) 問磁碟排程，在 [5.4](#ex-104-q6-2)；(3) 問分散式檔案系統，在 [6.3](#ex-104-q6-3)。
 
     **怎麼解**　恐龍書的目錄結構從簡單到複雜是 single-level、two-level、tree-structured、acyclic-graph、general graph。去掉題目說的前兩種，剩下三種。每種寫出名稱，再一句話說它的長相和特點（上面的表）。
 
@@ -10859,6 +10859,31 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 | integrity（完整性） | 沒有權限的人**改了**資料 | 成績被竄改 |
 | availability（可用性） | 合法使用者**用不了**服務 | 選課系統被灌爆 |
 
+<div id="ex-115-q1j"></div>
+
+!!! example "115 Q1j（2%）"
+    <div class="en-q" markdown="1">
+
+    1\. (20%) Fill-in questions (2 points each)
+
+    (j) Breach of \_\_\_\_\_\_ means unauthorized reading of data.
+
+    </div>
+
+    **這題在問什麼**　第 1 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(j) 說：破壞（breach）＿＿，指的是沒有經過授權就讀取資料（unauthorized reading of data）。問空格填安全目標的哪一項。
+
+    **怎麼解**　關鍵字是 reading：資料只是被「讀」，沒有被改，服務也照常。對照上面的表：被讀到是機密性，被改是完整性，用不了是可用性。
+
+    **詳解**　答案是 **confidentiality**（機密性）。恐龍書列了五種安全破壞（security violation），前三種就是 CIA：
+
+    - **breach of confidentiality**：未經授權讀取資料（或偷走資訊），例如偷信用卡號、偷個人身分資料。
+    - **breach of integrity**：未經授權修改資料，例如竄改重要商業軟體的原始碼。
+    - **breach of availability**：未經授權破壞資料，例如把網站的首頁換掉。
+    - **theft of service**：未經授權使用資源，例如偷偷在別人的電腦上架一個檔案伺服器。
+    - **denial of service**：讓合法的使用者無法使用系統，例如 DoS 攻擊。
+
+    恐龍書把「讓合法使用者用不了」另外列成 denial of service；一般講 CIA 時，它也算破壞 availability。
+
 <div class="mcq" data-ans="3" data-qid="u6-0-cia" markdown="1">
 
 **觀念題 1.** 員工把公司的客戶名單複製回家，資料沒有被改，系統也照常運作。破壞的是 CIA 的哪一項？
@@ -10869,13 +10894,13 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 4. 都沒有
 
 ??? quiz "看解析"
-    **C**。沒有權限的人**讀到**（帶走）了資料，就是破壞機密性。115 Q1j 考過這個填空：unauthorized reading of data 是違反 confidentiality。
+    **C**。沒有權限的人**讀到**（帶走）了資料，就是破壞機密性。[115 Q1j](#ex-115-q1j) 考過這個填空：unauthorized reading of data 是違反 confidentiality。
 
 </div>
 
 #### 最小權限
 
-**principle of least privilege**（最小權限）和 **need-to-know** 是同一類想法：每個行程、每個使用者只拿到**完成目前工作需要**的權限和資源。出事時，損害才會被限制在小範圍。兩者在恐龍書裡的說法有一點差別，是非題考過，見 [6.2](#u6-more)。
+**principle of least privilege**（最小權限）和 **need-to-know** 是同一類想法：每個行程、每個使用者只拿到**完成目前工作需要**的權限和資源。出事時，損害才會被限制在小範圍。兩者在恐龍書裡的說法有一點差別，是非題考過（[102 Q5(1)](#ex-102-q5)），見 [6.2](#u6-more)。
 
 <div class="mcq" data-ans="2" data-qid="u6-0-least" markdown="1">
 
@@ -10964,6 +10989,47 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 | logic bomb | 平常不動，特定條件（日期、事件）成立才發作 |
 | stealth virus | 修改系統中可能偵測到它的部分，躲避防毒 |
 
+<div id="ex-102-q6-3"></div>
+
+!!! example "102 Q6(3)（2%）"
+    <div class="en-q" markdown="1">
+
+    6\. **Choice questions (total 10%; each subquestion deserves 2%):**
+
+    Please select the **BEST ONE ANSWER** for each subquestion from the following box:
+
+    <div class="opts"><span>A. page fault</span><span>B. process</span><span>C. page replacement</span><span>D. worm</span><span>E. virus</span><span>F. authentication</span><span>G. Trojan horse</span><span>H. encryption</span><span>I. class</span><span>J. bnode</span><span>K. demand paging</span><span>L. inode</span><span>M. thread</span><span>N. cnode</span><span>O. decryption</span></div>
+
+    <div class="dim" markdown="1">
+
+    (1) The smallest unit of CPU utilization, which can be executed independently by OS
+
+    (2) The technique that loads pages only as they are needed
+
+    </div>
+
+    (3) A code fragment embedded in a legitimate program, which is designed to self-replicate & infect other programs
+
+    <div class="dim" markdown="1">
+
+    (4) The security technique that supports nonrepudiation
+
+    (5) A file-control block in most UNIX file systems
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(3) 的描述是：嵌在合法程式裡的一段程式碼（code fragment embedded in a legitimate program），設計成會自我複製（self-replicate），並感染其他程式（infect other programs）。淡色的小題在別的單元：(1) 在 [1.1](#ex-102-q6-1)、(2) 在 [4.0](#ex-102-q6-2)、(4) 在 [6.2](#ex-102-q6-4)、(5) 在 [5.1](#ex-102-q6-5)。
+
+    **怎麼解**　框框裡的惡意程式有三個：D. worm、E. virus、G. Trojan horse。用描述裡的特徵一個一個刪：
+
+    1. 嵌在合法程式裡：worm 是獨立的程式，自己就能執行，不用寄生在別的程式上，刪掉 D。
+    2. 會自我複製、感染其他程式：Trojan horse 只是偽裝成有用的程式，不會複製自己，刪掉 G。
+    3. 剩下 E. virus。
+
+    **詳解**　答案是 **E. virus**。這一句幾乎就是恐龍書對 virus 的定義：嵌在合法程式裡的一段程式碼，會自我複製，設計來「感染」其他程式。被感染的程式一執行，病毒就去感染更多程式；檔案被複製、寄出去，病毒就跟著到別台電腦。三種的差別在上面的表：virus 要寄生、worm 自己透過網路散播、Trojan horse 靠偽裝騙使用者執行。
+
 <div class="mcq" data-ans="3" data-qid="u6-0-trojan" markdown="1">
 
 **觀念題 4.** 一個號稱免費的遊戲，安裝之後暗中把你的密碼傳出去，但它不會把自己複製到別的程式或電腦。這是什麼？
@@ -11013,18 +11079,59 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
 | 觀念 | 考過的題目 |
 |---|---|
-| need-to-know、role-based access control | 115 Q1i、113 Q8h 填空 |
-| 違反 confidentiality | 115 Q1j 填空（[6.0](#u6-0) 觀念題 1） |
-| AES 和對稱、非對稱加密 | 113 Q8i 填空 |
-| stealth virus、logic bomb | 113 Q8j、112 Q9c 填空 |
-| safety-critical system、即時系統的延遲 | 112 Q9b 填空；112 Q8b |
-| 分散式檔案系統什麼時候不用 cache | 112 Q8c |
-| timestamp-ordering protocol | 113 Q7 |
+| need-to-know、role-based access control | [115 Q1i](#ex-115-q1i)、[113 Q8h](#ex-113-q8h) 填空 |
+| 違反 confidentiality | [115 Q1j](#ex-115-q1j) 填空 |
+| AES 和對稱、非對稱加密 | [113 Q8i](#ex-113-q8i) 填空 |
+| stealth virus、logic bomb | [113 Q8j](#ex-113-q8j) 填空；[112 Q9c](#ex-112-q9c) 名詞解釋 |
+| safety-critical system、即時系統的延遲 | [112 Q9b](#ex-112-q9b) 名詞解釋；[112 Q8b](#ex-112-q8b) |
+| 分散式檔案系統什麼時候不用 cache | [112 Q8c](#ex-112-q8c) |
+| timestamp-ordering protocol | [113 Q7](#ex-113-q7) |
 
 #### need-to-know 和 role-based access control（115 Q1i、113 Q8h）
 
 - **need-to-know**：process 任何時候只能存取完成工作**目前需要**的資源。例如 process 呼叫一個程序時，那個程序只能碰自己的變數和傳進來的參數。
-- **role-based access control（RBAC）**：把 **privilege**（執行某個 system call，或使用某個 system call 的某個選項的權利，例如用可寫入的模式開檔）指定給**角色**，再讓使用者扮演角色。需要做管理工作時才切換成那個角色，不用整個變成 root。Solaris 10 就這樣做（[6.2](#u6-more) 的 107 Q4(1)）。
+- **role-based access control（RBAC）**：把 **privilege**（執行某個 system call，或使用某個 system call 的某個選項的權利，例如用可寫入的模式開檔）指定給**角色**，再讓使用者扮演角色。需要做管理工作時才切換成那個角色，不用整個變成 root。Solaris 10 就這樣做（[107 Q4(1)](#ex-107-q4)）。
+
+<div id="ex-115-q1i"></div>
+
+!!! example "115 Q1i（2%）"
+    <div class="en-q" markdown="1">
+
+    1\. (20%) Fill-in questions (2 points each)
+
+    (i) The \_\_\_\_\_\_ principle says that at any time, a process can access only resources that it currently requires to complete its task.
+
+    </div>
+
+    **這題在問什麼**　第 1 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(i) 說：＿＿ 原則規定，任何時候（at any time），process 只能存取它**目前**完成工作需要的資源（resources that it currently requires）。問是哪一個原則。
+
+    **怎麼解**　候選有兩個很像的原則：least privilege 和 need-to-know。看題目的用詞：講的是「資源」（resources），而且強調「任何時候、目前需要」，這是 need-to-know 的說法；least privilege 講的是給多少「權限」（privileges）（[6.2](#u6-more) 開頭的表）。
+
+    **詳解**　答案是 **need-to-know**。恐龍書的例子：process p 呼叫程序 A() 時，A() 只能存取自己的變數和傳進來的參數，不能存取 p 所有的變數。這樣一個有錯的 process 能造成的損害，就被限制在它當下碰得到的那幾個物件。
+
+    它和 least privilege 是同一類想法，差在說法：least privilege 是「只給剛好夠用的**權限**」，need-to-know 是「每個時間點，只能碰目前需要的**資源**」。102 Q5(1) 的是非題就考這個差別（[6.2](#ex-102-q5)）。
+
+<div id="ex-113-q8h"></div>
+
+!!! example "113 Q8h（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (h) In role-based access control, a \_\_\_\_\_\_ is the right to execute a system call or to use an option within that system call.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(h) 說：在 role-based access control（RBAC）裡，＿＿ 是執行某個 system call，或使用那個 system call 裡某個選項（option）的權利（right）。問這個權利叫什麼。
+
+    **怎麼解**　RBAC 分三層：最小的單位是一項一項的權利，權利組成角色（role），角色再指派給使用者。題目問的是最小的那一層，也就是 least privilege（最小權限）裡的那個 privilege。
+
+    **詳解**　答案是 **privilege**。恐龍書介紹 Solaris 10 的 RBAC：privilege 是執行一個 system call，或使用 system call 裡某個選項的權利，例如用可寫入的模式開檔。
+
+    - privilege 可以直接指派給 process，讓 process 只拿到做事需要的那幾項。
+    - privilege 和程式也可以組成角色。使用者被指派角色，需要時（例如輸入角色的密碼）才扮演那個角色，拿到這些 privilege，去做特定的管理工作。
+
+    這樣做管理工作不用整個變成 root，就是最小權限原則的實作（[107 Q4(1)](#ex-107-q4)）。
 
 <div class="mcq" data-ans="2" data-qid="u6-1-rbac" markdown="1">
 
@@ -11045,6 +11152,23 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 - **對稱式加密**：加密、解密用**同一把**金鑰，速度快，但金鑰要先祕密地交給對方。**AES** 是現在的標準：區塊 **128 位元**，金鑰 **128、192 或 256 位元**（取代了金鑰只有 56 位元、太容易被暴力破解的 DES）。
 - **非對稱式加密**：每個人一把**公鑰**（公開）、一把**私鑰**（自己留著）。用公鑰加密的只有私鑰解得開，例如 RSA。金鑰好發，但慢很多。
 - 實際上兩種一起用：先用非對稱加密交換一把對稱的 session key，之後的資料用對稱加密。
+
+<div id="ex-113-q8i"></div>
+
+!!! example "113 Q8i（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (i) AES can use key lengths of 128, \_\_\_\_\_\_, and 256 bits and works on 128-bit blocks.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(i) 說：AES 的金鑰長度（key length）可以是 128、＿＿、256 位元，一次處理 128 位元的區塊（block）。問中間那個金鑰長度。
+
+    **怎麼解**　AES 的三種金鑰長度是 128、192、256，每次多 64 位元。不要跟區塊大小搞混：區塊固定 128 位元，題目最後已經寫了。
+
+    **詳解**　答案是 **192**。AES（Advanced Encryption Standard）是對稱式的區塊加密法（block cipher），2001 年成為標準，取代 DES。DES 的金鑰只有 56 位元，用暴力法把所有金鑰試一遍已經做得到，不再安全。AES-128、AES-192、AES-256 的金鑰越長，越難暴力破解，但加密的回合數也越多（10、12、14 回合），速度慢一點。
 
 <div class="mcq" data-ans="2" data-qid="u6-1-aes" markdown="1">
 
@@ -11077,6 +11201,56 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
 **logic bomb** 不一定是病毒：它是藏在正常程式裡、平常不動，**特定條件成立**（某個日期、某個員工的名字從薪資表消失）才發作的程式碼。
 
+<div id="ex-113-q8j"></div>
+
+!!! example "113 Q8j（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (j) A \_\_\_\_\_\_ virus attempts to avoid detection by modifying parts of the system that could be used to detect it.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(j) 說：有一種 ＿＿ virus，會修改系統中可能被用來偵測它的部分（parts of the system that could be used to detect it），藉此躲避偵測（avoid detection）。問是哪一種病毒。
+
+    **怎麼解**　上面的表裡，好幾種病毒都想躲過防毒軟體：polymorphic 改變自己的程式碼、encrypted 把自己加密、armored 讓自己很難被分析、stealth 修改系統。題目說的是改**系統**，不是改自己，所以是 stealth（隱形）。
+
+    **詳解**　答案是 **stealth**。恐龍書的例子：stealth virus 修改 `read` system call，有人讀被它感染的檔案時，回傳的是**原本**的內容，而不是被感染後的內容，防毒軟體讀檔比對也看不出異狀。對照：polymorphic virus 是每次感染都改變自己的樣子，讓特徵碼（signature）對不上；armored virus 是把自己弄得很難被分析、反組譯。
+
+<div id="ex-112-q9c"></div>
+
+!!! example "112 Q9c（2%）"
+    <div class="en-q" markdown="1">
+
+    9\. (10%) Explain the following terms:
+
+    <div class="dim" markdown="1">
+
+    (a) vectored I/O
+
+    (b) safety-critical system
+
+    </div>
+
+    (c) logic bomb
+
+    <div class="dim" markdown="1">
+
+    (d) turnaround time
+
+    (e) race condition
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　112 Q9 是名詞解釋，5 個名詞共 10 分，各名詞互不相關。(c) 要解釋 logic bomb。淡色的其他名詞：(a) vectored I/O 在 [5.3](#ex-112-q9a)，(b) safety-critical system 在 [6.1](#ex-112-q9b)，(d) turnaround time 在 [1.2](#ex-114-q8h)，(e) race condition 在 [2.0](#ex-114-q8c)。
+
+    **怎麼解**　名詞解釋寫三件事：它是什麼（藏在正常程式裡的一段程式碼）、什麼時候發作（特定條件成立時）、和別的惡意程式差在哪裡（平常不動作，也不一定會複製自己）。最後舉一個例子。
+
+    **詳解**　**logic bomb** 是藏在正常程式裡的一段惡意程式碼，平常完全不動作，只有**預先設定的條件成立**時才發作，例如到了某個日期、或某個事件發生。因為平常運作一切正常，系統沒有任何安全漏洞，很難被發現。恐龍書的例子：程式設計師寫一段程式，檢查自己是不是還在職；哪天他被開除、檢查失敗，這段程式就開一個後門讓他能遠端登入，或直接破壞系統。logic bomb 不一定會自我複製，所以和 virus、worm 不同；它和 trap door（設計者故意留的後門）一樣，常常是內部的人留下的。
+
 <div class="mcq" data-ans="3" data-qid="u6-1-mal" markdown="1">
 
 **觀念題 7.** 一段程式藏在公司的薪資系統裡，平常完全正常；等到寫它的工程師從員工名單被刪掉那天，它就把資料庫清空。這是什麼？
@@ -11095,10 +11269,75 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
 **safety-critical system** 是失敗會造成人命或重大損失的即時系統，例如武器、防鎖死煞車、飛航控制、醫療儀器。這種系統通常是 **hard real-time**：一定要在期限內完成，晚了就算失敗；soft real-time（例如影音串流）只是盡量讓重要的工作先做。
 
-!!! example "112 Q8b（3%）：即時系統的三種延遲"
-    **event latency**：事件發生到被服務的總時間；其中包含 **interrupt latency**（中斷發生到開始執行 ISR）和 **dispatch latency**（排程器停掉一個 process、啟動另一個的時間）。
+<div id="ex-112-q9b"></div>
 
-要縮短 dispatch latency，kernel 要能被搶先（preemptive kernel），高優先權的工作一來就能馬上換上去。
+!!! example "112 Q9b（2%）"
+    <div class="en-q" markdown="1">
+
+    9\. (10%) Explain the following terms:
+
+    <div class="dim" markdown="1">
+
+    (a) vectored I/O
+
+    </div>
+
+    (b) safety-critical system
+
+    <div class="dim" markdown="1">
+
+    (c) logic bomb
+
+    (d) turnaround time
+
+    (e) race condition
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　112 Q9 是名詞解釋，5 個名詞共 10 分，各名詞互不相關。(b) 要解釋 safety-critical system。淡色的其他名詞：(a) vectored I/O 在 [5.3](#ex-112-q9a)，(c) logic bomb 在 [6.1](#ex-112-q9c)，(d) turnaround time 在 [1.2](#ex-114-q8h)，(e) race condition 在 [2.0](#ex-114-q8c)。
+
+    **怎麼解**　拆字：safety 是人身安全，critical 是「出錯的後果很嚴重」。寫三件事：定義（出錯會造成災難的即時系統）、例子、對系統的要求（通常是 hard real-time，一定要在期限內做完）。
+
+    **詳解**　**safety-critical system** 是一種即時系統：運作出錯（通常是因為錯過期限）就會造成災難，例如有人受傷或死亡。恐龍書的例子有武器系統、汽車的防鎖死煞車（antilock brake system）、飛航管理系統，以及心律調節器（pacemaker）這類醫療用的嵌入式系統。它們必須在規定的期限內回應事件，所以通常是 **hard real-time**：晚了就算失敗。OS 要保證最差情況下的反應時間，例如用可搶先（preemptive）、依優先權的排程，把延遲壓到最小（下面 [112 Q8b](#ex-112-q8b) 的三種延遲）。不是所有嵌入式系統都算：微波爐、手錶、路由器出錯不會造成災難。
+
+<div id="ex-112-q8b"></div>
+
+!!! example "112 Q8b（3%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    8\. (a) (4%) Explain how the deadlock prevention scheme works.
+
+    </div>
+
+    (b) (3%) Explain three latencies concerned by a real-time system.
+
+    <div class="dim" markdown="1">
+
+    (c) (3%) Give three reasons not to use caching in a distributed file system.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　即時系統（real-time system）在意的三種延遲（latency）各是什麼，3 分。淡色的 (a) 問死結預防，在 [3.1](#ex-112-q8a)；(c) 在下面的 [112 Q8c](#ex-112-q8c)。
+
+    **怎麼解**　即時系統最在意「事件發生之後，要等多久才被處理」。先寫總的延遲，再寫影響它的兩段：
+
+    1. **event latency**：總的，從事件發生到被服務。
+    2. **interrupt latency**：從中斷到達 CPU，到開始執行中斷服務程式（ISR）。
+    3. **dispatch latency**：排程器停掉一個 process、換另一個上去。
+
+    每一種寫定義，再寫怎麼縮短。
+
+    **詳解**
+
+    - **event latency**：從事件發生（例如感測器偵測到障礙物），到系統服務這個事件的時間。不同事件能容忍的延遲不一樣：防鎖死煞車要在幾毫秒內反應，飛機上的雷達可以容忍到幾秒。
+    - **interrupt latency**：從中斷到達 CPU，到開始執行對應的 ISR。這段時間 CPU 要先做完正在執行的指令、判斷是哪一種中斷、把目前 process 的狀態存起來。kernel 關中斷的時間要盡量短，不然中斷要等很久才會被處理。
+    - **dispatch latency**：排程器（dispatcher）停掉一個 process、把另一個換上 CPU 要花的時間。最有效的縮短方法是用**可搶先的 kernel**（preemptive kernel）：高優先權的 process 一就緒，就能搶下正在 kernel 裡執行的低優先權 process；低優先權的 process 也要把高優先權 process 需要的資源放出來。
 
 <div class="mcq" data-ans="3" data-qid="u6-1-lat" markdown="1">
 
@@ -11118,8 +11357,35 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
 分散式檔案系統可以每次都到伺服器存取（remote service），也可以把資料暫存在用戶端（caching）。cache 讓重複讀很快，但多台機器各有一份，就要處理**一致性**：有人改了，其他人的 cache 要跟著更新。
 
-!!! example "112 Q8c（3%）：分散式檔案系統不用 cache 的理由"
-    (1) **寫入頻繁**時，維持 cache 一致性的成本很高；(2) 資料**很少被重複存取**，cache 沒有幫助；(3) 用戶端是**無磁碟或記憶體很小**的機器；(4) 多人**同時寫入共享檔案**，需要嚴格一致性時，直接遠端存取（remote service）比較簡單。
+<div id="ex-112-q8c"></div>
+
+!!! example "112 Q8c（3%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    8\. (a) (4%) Explain how the deadlock prevention scheme works.
+
+    (b) (3%) Explain three latencies concerned by a real-time system.
+
+    </div>
+
+    (c) (3%) Give three reasons not to use caching in a distributed file system.
+
+    </div>
+
+    **這題在問什麼**　分散式檔案系統（distributed file system）裡，什麼情況**不該**用 cache（not to use caching），寫出三個理由，3 分。淡色的 (a) 問死結預防，在 [3.1](#ex-112-q8a)；(b) 在上面的 [112 Q8b](#ex-112-q8b)。
+
+    **怎麼解**　反過來想 cache 什麼時候有用：資料常被重複讀、很少被改、用戶端有地方放。不符合這些條件的情況，就是不用 cache 的理由。不用 cache 的另一種做法是 remote service：每次存取都送要求到伺服器。挑三個寫，每個說明為什麼。
+
+    **詳解**
+
+    1. **寫入很頻繁**：資料一直被改，每次改都要通知其他用戶端、讓它們的 cache 作廢或更新（cache consistency），訊息來來回回，效能、網路流量和伺服器負擔都可能比直接 remote service 還差。cache 適合讀多寫少。
+    2. **用戶端沒有磁碟、記憶體又小**：沒有地方放 cache，只能用 remote service。
+    3. **很多用戶端同時寫同一個檔案，需要嚴格的一致性**：例如要做到 UNIX semantics（一寫完，別人馬上看得到），各自的 cache 很難保證；remote service 每次都到伺服器存取，伺服器上永遠是最新的那一份。
+    4. **資料很少被重複存取**：cache 靠同一份資料被讀很多次才划算；只讀一次的資料先搬進 cache，反而多做一次複製。
+
+    另外，remote service 對用戶端來說就是把本機檔案系統的介面延伸到網路上，用戶端和伺服器之間的溝通比較單純；caching 要處理一致性，協定比較複雜。
 
 <div class="mcq" data-ans="3" data-qid="u6-1-dfs" markdown="1">
 
@@ -11144,19 +11410,45 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
 規則的直覺：一個交易不能讀到「比它新的人寫的值」，也不能去改「比它新的人已經讀過或寫過的值」。違反就 rollback，拿一個**新的** timestamp 重來。只會 rollback、不會讓交易等，所以不會死結。
 
-!!! example "113 Q7（10%）：timestamp-ordering protocol 怎麼檢查"
+<div id="ex-113-q7"></div>
+
+!!! example "113 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. (10%) For each transaction T<sub>i</sub> in the system, we associate a unique timestamp TS(T<sub>i</sub>). Each data item Q is also associated with two timestamp values: 1) W-timestamp(Q) is the largest timestamp of any transaction that successfully executed write(Q); and 2) R-timestamp(Q) denotes the largest timestamp of any transaction that successfully executed read(Q). Please show how the timestamp ordering protocol operates to check if a non-serial schedule is conflict serializable.
+
+    \[Hint\] *You can show how this protocol operates when transaction T<sub>i</sub> issues read (Q) and write (Q).*
+
+    </div>
+
+    **這題在問什麼**　系統裡每個交易 $T_i$ 有一個唯一的 timestamp $TS(T_i)$；每個資料 Q 記兩個數：W-timestamp(Q) 是成功寫過 Q 的交易中最大的 timestamp，R-timestamp(Q) 是成功讀過 Q 的交易中最大的 timestamp。要說明 timestamp-ordering protocol 怎麼運作，讓交錯執行（non-serial）的排程一定是 conflict serializable。提示說：分成 $T_i$ 發出 read(Q) 和發出 write(Q) 兩種情況說明。10 分。
+
+    **怎麼解**　protocol 的目標：交錯執行的結果，要等於「照 timestamp 由小到大，一個交易做完再做下一個」。所以 timestamp 小的交易，不能讀到 timestamp 大的交易寫的值；也不能在比它大的交易讀過、寫過 Q 之後，才去寫 Q。照提示分兩種情況，每種寫：
+
+    1. 什麼時候拒絕，為什麼（拿 $TS(T_i)$ 和 W-timestamp、R-timestamp 比）。
+    2. 允許的話，要更新哪個 timestamp。
+    3. 被拒絕的交易怎麼辦：rollback，拿一個新的 timestamp 重新開始。
+
+    最後說明為什麼這樣就是 conflict serializable，以及附帶的好處：不會死結。
+
+    **詳解**
+
     **$T_i$ 發出 read(Q)**：
 
-    - 若 $TS(T_i)<\text{W-timestamp}(Q)$：$T_i$ 要讀的值已經被較新的交易覆蓋，**拒絕並 rollback $T_i$**。
-    - 否則執行，並設 $\text{R-timestamp}(Q)=\max(\text{R-timestamp}(Q),TS(T_i))$。
+    - 若 $TS(T_i)<\text{W-timestamp}(Q)$：$T_i$ 要讀的值，已經被比它新的交易蓋掉了；照 timestamp 順序，它應該讀到更舊的值。**拒絕這次 read，rollback $T_i$**。
+    - 否則執行 read，並把 R-timestamp(Q) 改成 R-timestamp(Q) 和 $TS(T_i)$ 中較大的那個。
 
     **$T_i$ 發出 write(Q)**：
 
-    - 若 $TS(T_i)<\text{R-timestamp}(Q)$：較新的交易已經讀過舊值，**rollback $T_i$**。
-    - 若 $TS(T_i)<\text{W-timestamp}(Q)$：$T_i$ 寫的是過時的值，**rollback $T_i$**。
-    - 否則執行，設 $\text{W-timestamp}(Q)=TS(T_i)$。
+    - 若 $TS(T_i)<\text{R-timestamp}(Q)$：比它新的交易已經讀過 Q 的舊值；照順序，那個交易本來應該讀到 $T_i$ 要寫的值。**拒絕這次 write，rollback $T_i$**。
+    - 若 $TS(T_i)<\text{W-timestamp}(Q)$：$T_i$ 要寫的值已經過時，比它新的交易已經寫過 Q。**拒絕這次 write，rollback $T_i$**。
+    - 否則執行 write，並把 W-timestamp(Q) 設成 $TS(T_i)$。
 
-    這樣保證所有衝突操作都依 timestamp 順序執行，所以排程是 conflict serializable。
+    被 rollback 的交易拿一個**新的** timestamp 重新開始。
+
+    **為什麼是 conflict serializable**：兩個衝突的操作（同一個 Q、至少一個是 write），只有在照 timestamp 由小到大的順序發生時才會被允許。所以 precedence graph 的每一條邊都從 timestamp 小的交易指向大的，不可能有環，排程就等價於照 timestamp 順序執行的序列排程。
+
+    **附帶的好處**：交易從來不等別人，只會 rollback 重來，所以**不會死結**。代價是衝突多的時候，交易可能一再被 rollback 重做。
 
 <div class="mcq" data-ans="2" data-qid="u6-1-ts" markdown="1">
 
@@ -11174,11 +11466,11 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
 ### 6.2 安全的考古題補充：認證、數位簽章、攻擊手法 {#u6-more}
 
-101、102、105、107 年考過的保護與安全觀念題。
+101、102、105、107 年考過的保護與安全觀念題（[101 Q5](#ex-101-q5)、[102 Q5](#ex-102-q5)、[102 Q6(4)](#ex-102-q6-4)、[105 Q4](#ex-105-q4)、[107 Q4](#ex-107-q4)）。
 
-#### 最小權限和 need-to-know 不完全一樣
+#### 最小權限和 need-to-know 不完全一樣（102 Q5(1)、107 Q4(1)）
 
-兩個是同一類想法，但恐龍書的說法不同，是非題會考這個差別（102 Q5(1)）：
+兩個是同一類想法，但恐龍書的說法不同，是非題會考這個差別（[102 Q5(1)](#ex-102-q5)）：
 
 | 原則 | 恐龍書的說法 |
 |---|---|
@@ -11199,7 +11491,7 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
 </div>
 
-#### 保護網域（protection domain）怎麼實作
+#### 保護網域（protection domain）怎麼實作（105 Q4(1)）
 
 domain 是「一組〈object, 權限〉的集合」，process 在某個 domain 裡執行，就有那些權限。恐龍書列出三種實作方式，以及什麼時候會**切換 domain**：
 
@@ -11225,7 +11517,7 @@ UNIX 的 **setuid**：執行檔設了 setuid 位元，任何人執行它時都�
 
 </div>
 
-#### 認證：MAC 和數位簽章
+#### 認證：MAC 和數位簽章（101 Q5、107 Q4(4)、102 Q6(4)）
 
 | | MAC（message authentication code） | 數位簽章（digital signature） |
 |---|---|---|
@@ -11237,7 +11529,79 @@ UNIX 的 **setuid**：執行檔設了 setuid 位元，任何人執行它時都�
 
 $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊息壓短再簽。
 
-**公鑰怎麼發**（105 Q4(4)）：公鑰可以公開，問題是怎麼確定這把公鑰真的是對方的（不然中間人可以換成自己的）。做法是**數位憑證**（digital certificate）：可信任的憑證機構（CA）用它的私鑰簽署「這把公鑰屬於某某人」，CA 的公鑰事先內建在瀏覽器或作業系統裡。
+**公鑰怎麼發**（[105 Q4(4)](#ex-105-q4)）：公鑰可以公開，問題是怎麼確定這把公鑰真的是對方的（不然中間人可以換成自己的）。做法是**數位憑證**（digital certificate）：可信任的憑證機構（CA）用它的私鑰簽署「這把公鑰屬於某某人」，CA 的公鑰事先內建在瀏覽器或作業系統裡。
+
+<div id="ex-101-q5"></div>
+
+!!! example "101 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. (10%) Authentication is useful for proving that a message has not been modified during transmission. The message-authentication code and the digital-signature algorithm are two popular authentication solutions. Please explain how they operate.
+
+    </div>
+
+    **這題在問什麼**　認證（authentication）可以證明訊息在傳送途中沒有被改過。message-authentication code（MAC）和 digital-signature algorithm（數位簽章）是兩種常用的認證方法，要說明它們各自**怎麼運作**（how they operate）。10 分，兩種各佔一半。
+
+    **怎麼解**　兩種都是「傳送方附上一個只有自己做得出來的東西，接收方檢查它」。分別寫：
+
+    1. 用什麼金鑰：MAC 是雙方共用的一把祕密金鑰（對稱式）；數位簽章是一對私鑰、公鑰（非對稱式）。
+    2. 傳送方做什麼、接收方怎麼驗證。
+    3. 能證明什麼。最後點出差別：數位簽章能做到 nonrepudiation，MAC 不能。
+
+    **詳解**
+
+    **MAC**：
+
+    1. 傳送方和接收方事先共用一把祕密金鑰 $k$。
+    2. 傳送方用 $k$ 對訊息 $m$ 算出一個短的認證碼 $\text{MAC}_k(m)$（例如 HMAC：把 $k$ 和 $m$ 一起丟進密碼學雜湊函數），跟 $m$ 一起送出。
+    3. 接收方用同一把 $k$ 對收到的 $m$ 重算一次，跟收到的認證碼比。一樣，就表示訊息沒被改過，而且是有 $k$ 的人送的；沒有 $k$ 的人就算改了 $m$，也算不出對應的認證碼。
+
+    **數位簽章**：
+
+    1. 傳送方有一對金鑰：私鑰自己留著，公鑰公開給大家。
+    2. 傳送方先算訊息的雜湊 $H(m)$，再用**私鑰**簽成簽章 $s$，跟 $m$ 一起送出。
+    3. 接收方自己算 $H(m)$，再用傳送方的**公鑰**驗證 $s$ 是不是 $H(m)$ 的合法簽章（以 RSA 為例，就是用公鑰把 $s$ 還原，看等不等於 $H(m)$）。對得上，訊息就沒被改過，而且一定是有私鑰的人簽的。
+
+    **差別**：MAC 的金鑰雙方都有，接收方自己也做得出同樣的 MAC，所以無法向第三者證明訊息是誰送的。數位簽章只有傳送方有私鑰，任何人都能用公鑰驗證，傳送方事後不能否認，這叫 **nonrepudiation**（不可否認性）。代價是數位簽章比 MAC 慢很多。
+
+<div id="ex-102-q6-4"></div>
+
+!!! example "102 Q6(4)（2%）"
+    <div class="en-q" markdown="1">
+
+    6\. **Choice questions (total 10%; each subquestion deserves 2%):**
+
+    Please select the **BEST ONE ANSWER** for each subquestion from the following box:
+
+    <div class="opts"><span>A. page fault</span><span>B. process</span><span>C. page replacement</span><span>D. worm</span><span>E. virus</span><span>F. authentication</span><span>G. Trojan horse</span><span>H. encryption</span><span>I. class</span><span>J. bnode</span><span>K. demand paging</span><span>L. inode</span><span>M. thread</span><span>N. cnode</span><span>O. decryption</span></div>
+
+    <div class="dim" markdown="1">
+
+    (1) The smallest unit of CPU utilization, which can be executed independently by OS
+
+    (2) The technique that loads pages only as they are needed
+
+    (3) A code fragment embedded in a legitimate program, which is designed to self-replicate & infect other programs
+
+    </div>
+
+    (4) The security technique that supports nonrepudiation
+
+    <div class="dim" markdown="1">
+
+    (5) A file-control block in most UNIX file systems
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(4) 問：哪一種安全技術支援 nonrepudiation（不可否認性：做過的事，事後不能否認）。淡色的小題在別的單元：(1) 在 [1.1](#ex-102-q6-1)、(2) 在 [4.0](#ex-102-q6-2)、(3) 在 [6.0](#ex-102-q6-3)、(5) 在 [5.1](#ex-102-q6-5)。
+
+    **怎麼解**　框框裡跟安全技術有關的是 F. authentication、H. encryption、O. decryption。能讓人賴不掉的是數位簽章：只有本人有私鑰，簽了就不能說不是自己簽的。數位簽章屬於哪一類技術？它是一種認證方法，就是上面 [101 Q5](#ex-101-q5) 的兩種方法之一。
+
+    **詳解**　答案是 **F. authentication**。恐龍書在認證那一節說：數位簽章是 nonrepudiation 的核心；nonrepudiation 提供「某個人確實做過某件事」的證明，例如用電子表單取代紙本合約的簽名，填表的人事後不能否認填過。
+
+    為什麼不是 H. encryption：加密保護的是**機密性**（別人看不懂內容），不證明是誰送的。對稱式加密的雙方用同一把金鑰，接收方自己也做得出一樣的密文，更不能證明是對方送的。
 
 <div class="mcq" data-qid="u6-more-1" data-ans="2" markdown="1">
 
@@ -11253,7 +11617,7 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
 
 </div>
 
-#### 攻擊手法的名詞
+#### 攻擊手法的名詞（102 Q5(4)(5)、107 Q4(3)(5)）
 
 | 名詞 | 意思 |
 |---|---|
@@ -11279,7 +11643,7 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
 
 </div>
 
-**偵測入侵的兩種方式**（105 Q4(5)）：
+**偵測入侵的兩種方式**（[105 Q4(5)](#ex-105-q4)）：
 
 - **signature-based**：比對已知攻擊的特徵。誤報少，但**新的攻擊認不出來**。
 - **anomaly detection**：先學「正常的樣子」，偏離就警告。能抓到沒見過的攻擊，但**誤報比較多**。
@@ -11298,39 +11662,186 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
 
 </div>
 
-!!! example "101 Q5（10%）：MAC 和數位簽章怎麼運作？"
-    **MAC**：雙方事先共用祕密金鑰 k。傳送方用 k 對訊息算出一個短的認證碼 $\text{MAC}_k(m)$，跟訊息一起送；接收方用同一把 k 重算，一樣就表示訊息沒被改、而且是知道 k 的人送的。
+#### 綜合考古題（105 Q4、107 Q4、102 Q5）
 
-    **數位簽章**：傳送方先算訊息的雜湊 $H(m)$，再用自己的**私鑰**簽成簽章，跟訊息一起送；接收方用傳送方的**公鑰**驗證簽章，跟自己算的 $H(m)$ 對得上就通過。因為只有傳送方有私鑰，還能提供 nonrepudiation。
+<div id="ex-105-q4"></div>
 
-!!! example "105 Q4（15%）：(1) protection domain 的實作與切換時機 (2) language-based protection 的優點 (3) virus 和 worm 的差別 (4) 非對稱加密怎麼發金鑰 (5) signature-based 和 anomaly detection 的差別"
-    - **(1)** 使用者、process、程序三種，切換時機見上表。
-    - **(2) language-based protection**：在程式語言裡宣告保護需求（例如 Java 的型別安全、存取修飾子），由編譯器和執行環境檢查。優點：保護需求用宣告的方式寫，簡單清楚；不依賴特定作業系統的機制；可以做到很細的粒度（例如單一物件、單一方法）。
-    - **(3)** virus 要附在別的程式上、靠那個程式執行來散播；worm 是獨立的程式，自己透過網路複製散播（[6.0](#u6-0) 的表）。
-    - **(4)** 公鑰公開發送，用 CA 簽的數位憑證證明公鑰的主人（見上面）。
-    - **(5)** 見上面「偵測入侵的兩種方式」。
+!!! example "105 Q4（15%）"
+    <div class="en-q" markdown="1">
 
-!!! example "107 Q4（15%）：(1) 最小權限是什麼？Solaris 怎麼實作 (2) language-based protection 為什麼可能不安全 (3) polymorphic、tunneling virus 怎麼躲過防毒 (4) 數位簽章怎麼運作 (5) DDoS 怎麼運作"
-    - **(1)** 最小權限：只給剛好夠完成工作的權限。Solaris 10 用 **role-based access control（RBAC）**：把細分的權限（privilege，例如執行某個 system call）指定給**角色**（role），使用者需要時才切換成那個角色、執行特定程式，不用整個變成 root。
-    - **(2)** 它的保護靠**編譯器和執行環境**正確檢查。如果編譯器有漏洞、或程式碼不是經過可信任的編譯器產生的（例如直接改 bytecode），檢查就被繞過。硬體（kernel mode、記憶體保護）強制的保護比較難繞過。
-    - **(3)** polymorphic：每次感染都改變自己的樣子，特徵碼對不上；tunneling：把自己裝到比防毒軟體更底層的地方（中斷處理、驅動程式），防毒軟體看不到它。
-    - **(4)** 數位簽章：見 101 Q5。
-    - **(5)** DDoS：攻擊者控制大量電腦（botnet），同時對目標送大量要求，耗盡頻寬、CPU 或連線數，正常使用者無法使用；流量來自四面八方，很難用封鎖單一來源擋掉。
+    4\. **[Protection and Security: 15%]**
 
-!!! example "102 Q5（14%，每小題 2%，答錯倒扣）：是非題"
-    1. 「need-to-know 原則：程式、使用者、甚至系統只給剛好夠的權限……」：**錯**。這段話是 principle of **least privilege** 的定義（見上面的表）。
-    2. 「四個條件任一個成立就一定死結」：**錯**，要四個**同時**成立（[3.2](#u3-more)）。
-    3. 「relocation register 是 1877、邏輯位址 123，實體位址 2000」：**對**（[4.1](#ex-102-q5-3)）。
-    4. 「編譯器裡藏了 trap door，仔細檢查被編譯的程式的原始碼還是找得到」：**錯**。後門在**編譯器**裡，被編譯的程式原始碼完全正常，看它的原始碼找不到（Ken Thompson 的〈Reflections on Trusting Trust〉）。
-    5. 「通訊的一方假裝成別人叫 man-in-the-middle」：**錯**，假裝成別人是 **masquerading**；中間人是攻擊者夾在兩方中間。
-    6. 「RAID 0+1 兼顧效能（RAID 0）和可靠度（RAID 1），通常比 RAID 5 快」：**對**（[5.2](#ex-102-q5-6)）。
-    7. 「location transparency 能在不同時間把同一個檔名對應到不同位置，所以比 location independence 強」：**錯**，說反了。能動態改變對應位置的是 **location independence**，它比 location transparency 強。
+    (1) Please give three methods to implement a protection domain and explain when domain switching will occur in each method. (3%)
+
+    (2) Please list the advantages of using language-based protection. (4%)
+
+    (3) What is the difference between a computer virus and a computer worm? (4%)
+
+    (4) In asymmetric encryption, how do you realize key distribution? (2%)
+
+    (5) What is the difference between signature-based and anomaly detection? (2%)
+
+    </div>
+
+    **這題在問什麼**　保護與安全的五小題，各小題互不相關：
+
+    - (1) 3 分：protection domain（保護網域）有哪三種實作方式，每一種什麼時候會切換 domain（domain switching）。
+    - (2) 4 分：language-based protection（在程式語言這一層做保護）有哪些優點。
+    - (3) 4 分：電腦病毒（virus）和蠕蟲（worm）差在哪裡。
+    - (4) 2 分：非對稱式加密（asymmetric encryption）怎麼做到金鑰分配（key distribution）。
+    - (5) 2 分：入侵偵測的 signature-based detection 和 anomaly detection 差在哪裡。
+
+    **怎麼解**
+
+    1. (1) domain 可以對應到使用者、process 或程序（procedure），切換的時機就是「換使用者」「換 process」「換程序」的那一刻（上面的表）。
+    2. (2) 對比「保護全靠 OS kernel 檢查」：把保護需求寫在程式語言裡，有什麼好處。恐龍書列了四點。
+    3. (3) 從兩個角度比：是不是獨立的程式、怎麼散播。
+    4. (4) 非對稱式加密的公鑰本來就可以公開，難的是確認拿到的公鑰真的是對方的：寫數位憑證（digital certificate）。
+    5. (5) 一個比對已知攻擊的特徵，一個找出跟平常不一樣的行為；各寫優缺點。
+
+    **詳解**
+
+    **(1)**
+
+    | domain 對應到 | 能存取哪些物件 | 什麼時候切換 domain |
+    |---|---|---|
+    | 每個**使用者** | 看使用者是誰 | 換使用者時，通常是一個人登出、另一個人登入 |
+    | 每個 **process** | 看是哪一個 process | 一個 process 送訊息給另一個 process，然後等它回應 |
+    | 每個**程序**（procedure） | 程序裡定義的區域變數 | 呼叫另一個程序時 |
+
+    **(2)** language-based protection 把保護需求寫在程式語言裡（例如 Java 的型別安全、`private` 這類存取修飾子），由編譯器和執行環境負責檢查。恐龍書列的優點：
+
+    - 保護需求只要**宣告**就好，不用寫成一連串呼叫 OS 程序的程式。
+    - 保護需求可以獨立於特定 OS 提供的保護機制來描述。
+    - 強制執行的機制不用由子系統的設計者自己提供，交給編譯器和語言的執行環境。
+    - 宣告式的寫法很自然，因為存取權限和程式語言裡「資料型別」（data type）的概念關係密切。
+
+    **(3)**
+
+    | | virus | worm |
+    |---|---|---|
+    | 是不是獨立的程式 | 不是，嵌在合法程式裡 | 是，自己就能執行 |
+    | 怎麼散播 | 被感染的程式執行時，去感染其他程式；檔案被複製、寄出，才跟著到別台電腦 | 自己透過網路把自己複製到別台電腦，不用使用者幫忙 |
+    | 主要的破壞 | 修改或破壞檔案、讓系統當機 | 大量複製自己，吃光系統和網路的資源 |
+
+    **(4)** 公鑰本來就可以公開，私鑰自己留著，所以不用像對稱式加密那樣，祕密地把金鑰交給對方。真正的問題是：拿到的公鑰真的是對方的嗎？攻擊者可以把自己的公鑰冒充成對方的（man-in-the-middle）。解決方法是**數位憑證**（digital certificate）：可信任的憑證機構（certificate authority，CA）確認身分之後，用自己的私鑰簽署「這把公鑰屬於某某人」。CA 的公鑰事先內建在瀏覽器或作業系統裡，收到憑證的人用它驗證簽章，就能確定公鑰的主人。
+
+    **(5)**
+
+    - **signature-based detection**：比對已知攻擊的特徵（signature），例如某段病毒碼、某種封包樣式。誤報少，但**沒見過的新攻擊抓不到**。
+    - **anomaly detection**：先學系統平常「正常」的樣子（例如某個 daemon 平常呼叫哪些 system call、使用者通常幾點登入），偏離太多就警告。能抓到**沒見過的攻擊**（zero-day attack），但正常的行為本來就會變，**誤報比較多**。
+
+<div id="ex-107-q4"></div>
+
+!!! example "107 Q4（15%）"
+    <div class="en-q" markdown="1">
+
+    4\. **[Protection and Security: 15%]**
+
+    (1) What is the principle of least privilege? How does Sun Microsystems OS implement it? (4%)
+
+    (2) Why language-based protection may not be secure? (3%)
+
+    (3) How do polymorphic and tunneling viruses bypass the detection of antivirus software? (4%)
+
+    (4) How does the digital-signature algorithm work? (2%)
+
+    (5) How does DDoS work? (2%)
+
+    </div>
+
+    **這題在問什麼**　保護與安全的五小題，各小題互不相關：
+
+    - (1) 4 分：principle of least privilege（最小權限原則）是什麼；Sun Microsystems 的作業系統（Solaris）怎麼實作它。
+    - (2) 3 分：language-based protection 為什麼可能不安全。
+    - (3) 4 分：polymorphic virus 和 tunneling virus 各怎麼躲過防毒軟體的偵測。
+    - (4) 2 分：數位簽章演算法怎麼運作。
+    - (5) 2 分：DDoS（distributed denial of service）怎麼運作。
+
+    **怎麼解**
+
+    1. (1) 先寫定義，再寫 Solaris 10 的 role-based access control（RBAC）：privilege、角色（role）、使用者三層（[113 Q8h](#ex-113-q8h)）。
+    2. (2) 跟 [105 Q4](#ex-105-q4) 的 (2) 相反：那題問優點，這題問弱點。想想保護是誰在檢查：編譯器和執行環境，不是硬體。
+    3. (3) 防毒軟體靠兩件事抓病毒：比對特徵碼、監看系統的操作。polymorphic 讓特徵碼對不上；tunneling 躲到防毒軟體監看的地方底下。
+    4. (4) 跟 [101 Q5](#ex-101-q5) 的數位簽章一樣：私鑰簽、公鑰驗。
+    5. (5) 拆字：distributed（很多台電腦一起）＋ denial of service（讓正常使用者用不了服務）。
+
+    **詳解**
+
+    **(1)** **principle of least privilege**：程式、使用者、甚至系統，只給剛好夠完成工作的權限（privilege）。出錯或被入侵時，能造成的損害就被限制在這些權限之內。Solaris 10 用 **role-based access control（RBAC）** 實作：
+
+    - 把權限拆成一項一項的 **privilege**（執行某個 system call，或使用 system call 某個選項的權利），指定給 process，讓它只拿到工作需要的那幾項。
+    - privilege 和程式也可以組成**角色**（role）。使用者被指派角色，需要時（例如輸入角色的密碼）才扮演那個角色，做特定的管理工作。
+    - 這樣做管理工作不用整個變成 root：root「什麼都能做」的權限被拆開，只給需要的人需要的那幾項。
+
+    **(2)** language-based protection 的檢查是編譯器產生、執行環境執行的，不是硬體強制的。它的安全取決於三件事：編譯器本身正確、保護執行碼所在記憶體區段的儲存管理機制、載入程式的檔案沒有被竄改。只要其中一個出問題，例如編譯器有漏洞，或程式碼根本沒經過可信任的編譯器（直接改 bytecode 或機器碼），檢查就被繞過了。相比之下，kernel 配合硬體（kernel mode、記憶體保護）做的保護比較難繞過。
+
+    **(3)**
+
+    - **polymorphic virus**：每次感染都改變自己的樣子（例如每次換一把金鑰把自己加密，解密的那一小段程式也跟著變形），病毒的功能不變，但病毒碼一直在變，防毒軟體比對特徵碼（signature）時對不上。
+    - **tunneling virus**：把自己裝到比防毒軟體更底層的地方，例如中斷處理程式的串列（interrupt-handler chain）或裝置驅動程式。防毒軟體監看 system call 和中斷時，病毒已經在它的下面，從底下繞過（tunnel under）防毒軟體的監看。
+
+    **(4)** 傳送方算訊息的雜湊 $H(m)$，用自己的**私鑰**簽成簽章，跟 $m$ 一起送；接收方用傳送方的**公鑰**驗證簽章和 $H(m)$ 對不對得上。只有傳送方有私鑰，所以能證明訊息沒被改過、是他送的，他事後也不能否認（完整的步驟在 [101 Q5](#ex-101-q5)）。
+
+    **(5)** 攻擊者先入侵、控制大量的電腦（殭屍網路，botnet），再讓這些電腦**同時**對同一個目標送大量的要求（例如大量的連線要求或封包），耗光目標的頻寬、CPU 或連線數，正常使用者就用不了服務。流量來自四面八方，很多看起來也像正常的要求，很難只封鎖一個來源就擋掉，也很難分辨哪些是攻擊。
+
+<div id="ex-102-q5"></div>
+
+!!! example "102 Q5(1)(4)(5)(7)（8%）"
+    <div class="en-q" markdown="1">
+
+    5\. **True-false questions (total 14%; each subquestion deserves 2%):** Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get **-2 point** for each wrong answer until no point can be deducted from this question.
+
+    (1) The need-to-know principle dictates that programs, users, and even systems should be given just sufficient privileges to perform their tasks. This principle is very critical for system protection, which can prevent the mischievous, intentional violation of an access restriction by a user.
+
+    <div class="dim" markdown="1">
+
+    (2) A deadlock situation must arise if any of the following four conditions holds in a computer system: mutual exclusion, hold and wait, no preemption, and circular wait. Therefore, to vanquish the deadlock, we have to see what conditions cause that deadlock and then try to conquer each of them.
+
+    (3) We can realize a dynamic relocation by using a relocation register in memory management. For example, suppose that the CPU asks a logical address of 123 and the relocation register has a value of 1877. Then, the physical address will be 2000.
+
+    </div>
+
+    (4) A trap door may be included in a compiler. Therefore, the compiler would generate the standard object code as well as a trap door. However, this activity can be still found by conducting a very careful search of the source code of the compiled program.
+
+    (5) An attack that one participant in a communication pretends to be someone else is called the man-in-the-middle attack. Such an attack breaches the correctness of identification. A cracker can use this attack to gain access that he/she would not normally be allowed or escalate his/her privileges.
+
+    <div class="dim" markdown="1">
+
+    (6) RAID level 0+1 refers to a combination of RAID levels 0 and 1, where RAID 0 provides the performance, while RAID 1 supports the reliability. Generally speaking, this level provides better performance than RAID 5. It is common in environments where both performance and reliability are important.
+
+    </div>
+
+    (7) Location independence and location transparency are two related notions regarding name mappings in a distributed file system. A location-transparency naming scheme is a dynamic mapping, since it can map the same file name to different locations at two different times.
+
+    </div>
+
+    **這題在問什麼**　102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關。這裡是保護、安全和分散式檔案系統的四小題；淡色的 (2) 在 [3.2](#ex-101-q2b)、(3) 在 [4.1](#ex-102-q5-3)、(6) 在 [5.2](#ex-102-q5-6)。
+
+    - (1) 說：need-to-know 原則規定程式、使用者、甚至系統，只給剛好夠完成工作的權限（just sufficient privileges）；這個原則對系統保護很重要，可以防止使用者惡意、故意違反存取限制。
+    - (4) 說：編譯器裡可以藏 trap door（後門），編譯器除了產生正常的目的碼（object code），也產生後門；不過仔細搜尋**被編譯的程式的原始碼**，還是找得到它。
+    - (5) 說：通訊的一方假裝成別人（pretends to be someone else），這種攻擊叫 man-in-the-middle attack；它破壞身分識別的正確性，攻擊者可以藉此取得原本不允許的存取，或提升自己的權限。
+    - (7) 說：location independence 和 location transparency 是分散式檔案系統裡，兩個跟「名稱怎麼對應到位置」有關的觀念；location transparency 的命名是動態對應（dynamic mapping），同一個檔名在兩個不同的時間，可以對應到不同的位置。
+
+    **怎麼解**　答錯倒扣，沒把握的寧可不答。這四小題的陷阱都是**名詞和定義被掉包**：每一小題先找出名詞和它後面的描述，再對照課本的定義。
+
+    1. (1) 「只給剛好夠的 privilege」是哪個原則的定義？（[6.2](#u6-more) 開頭的表）
+    2. (4) 後門藏在編譯器裡，被編譯的程式的原始碼裡會不會有它？
+    3. (5) 「假裝成別人」叫什麼？man-in-the-middle 長什麼樣子？（上面攻擊手法的表）
+    4. (7) 「檔案換了位置，名字不用改」是 independence 還是 transparency？（[6.3](#u6-dist) 分散式檔案系統的命名）
+
+    **詳解**　四小題都是 **X**。
+
+    - **(1) X**：名詞被掉包了。「程式、使用者、甚至系統只給剛好夠的權限」是 **principle of least privilege** 的定義。need-to-know 說的是 process 在任何時候，只能存取**目前**完成工作需要的**資源**（[115 Q1i](#ex-115-q1i)）。
+    - **(4) X**：後門在**編譯器**裡，不在被編譯的程式裡。被編譯的程式的原始碼完全正常，後門是編譯器在產生目的碼時偷偷加進去的，所以搜尋程式的原始碼找不到；恐龍書說，只有**編譯器的原始碼**裡才看得到它，這種後門特別難發現。Ken Thompson 的〈Reflections on Trusting Trust〉就是這個例子。
+    - **(5) X**：一方假裝成別人叫 **masquerading**（偽裝）。後半句「破壞身分識別的正確性、取得原本不允許的存取或提升權限」，也是恐龍書對 masquerading 的描述。man-in-the-middle 是攻擊者**夾在通訊的兩方中間**，對兩邊各假裝成另一方，可以讀取、修改雙方傳的資料。
+    - **(7) X**：說反了。**location independence** 才是動態對應：檔案搬到別的位置，名字不用改，所以同一個名字在不同時間可以對應到不同位置。**location transparency** 只保證檔名看不出檔案存在哪裡，名字和位置的對應是固定的。independence 比 transparency 強：有 independence 一定有 transparency，反過來不一定。
 
 ### 6.3 分散式系統與網路：CSMA/CD、token passing、事件的先後 {#u6-dist}
 
-101 年（區域網路怎麼避免碰撞，10%）、102 年（分散式系統的事件順序，10%）、104 年（分散式檔案系統的名詞，1%）考過。另外 102 年的分散式檔案系統命名在 [6.2](#u6-more)，atomic transaction、two-phase locking 在 [2.2](#u2-more)，分散式檔案系統的 cache 在 [6.1](#u6-1)。
+101 年（區域網路怎麼避免碰撞，10%，[101 Q6](#ex-101-q6)）、102 年（分散式系統的事件順序，10%，[102 Q8](#ex-102-q8)）、104 年（分散式檔案系統的名詞，1%，[104 Q6(3)](#ex-104-q6-3)）考過。另外 102 年的分散式檔案系統命名在 [6.2](#ex-102-q5)，atomic transaction、two-phase locking 在 [2.2](#u2-more)，分散式檔案系統的 cache 在 [6.1](#ex-112-q8c)。
 
-#### 區域網路裡，兩台電腦同時傳資料怎麼辦？
+#### 區域網路裡，兩台電腦同時傳資料怎麼辦（101 Q6）
 
 同一條線上的電腦同時送資料，訊號會疊在一起變成雜訊，叫**碰撞**（collision）。兩種做法：
 
@@ -11381,11 +11892,46 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
 
 </div>
 
-#### 分散式系統裡，為什麼很難知道誰先發生？
+<div id="ex-101-q6"></div>
+
+!!! example "101 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. (10%) In a local-area network, sites may want to transmit data over a link simultaneously. If nothing is done, this will cause serious collision. CSMA/CD and token passing are two popular techniques developed to avoid the aforementioned collision. Please explain how CSMA/CD and token passing operate.
+
+    </div>
+
+    **這題在問什麼**　區域網路（local-area network）裡，好幾台電腦（site）可能同時在同一條線路上傳資料，不處理的話會嚴重碰撞（collision）。CSMA/CD 和 token passing 是兩種用來避免這種碰撞的常用技術，要說明它們各自**怎麼運作**（how ... operate）。10 分，兩種各佔一半。
+
+    **怎麼解**　兩種想法剛好相反：
+
+    1. CSMA/CD：大家想傳就傳，但要先聽、邊傳邊聽，撞了再處理。照名字拆成 carrier sense、multiple access、collision detection 三段寫，再寫撞了之後怎麼等。
+    2. token passing：輪流，拿到 token 的才可以傳，所以根本不會撞。寫 token 怎麼傳、拿到之後做什麼、token 弄丟了怎麼辦。
+    3. 最後補一句兩者各適合什麼情況（上面的比較表）。
+
+    **詳解**
+
+    **CSMA/CD**（carrier sense multiple access with collision detection）：
+
+    1. **carrier sense**：要傳之前先聽線路，有人在傳就等，線路空了才傳。
+    2. **multiple access**：很多台電腦共用同一條線路，每一台都用這個方法搶著傳。
+    3. **collision detection**：兩台可能剛好同時聽到線路空著、同時開始傳，所以傳的時候要繼續聽；發現線上的訊號跟自己送的不一樣，就是碰撞了，立刻停止傳送，並送出 jam 訊號讓所有人知道。
+    4. 碰撞之後，各自等一段**隨機**的時間再重傳。連續碰撞 $k$ 次，就從 $0$ 到 $2^k-1$ 個時槽裡隨機挑一個等（binary exponential backoff），越撞等越久，兩台再撞在一起的機會越來越小。
+
+    **token passing**：
+
+    1. 一個特別的訊息 **token** 在網路上依序傳遞，通常是環狀的網路，一台傳給下一台。
+    2. 想傳資料的電腦要等 token 傳到自己手上，拿到了才可以傳；傳完（或拿的時間到了）就把 token 交給下一台。
+    3. 同一時間只有拿著 token 的那一台能傳，所以**不會碰撞**。
+    4. token 可能弄丟（例如拿著 token 的電腦當機），系統要能偵測到，再選出一台電腦重新產生 token。
+
+    **比較**：負載輕時 CSMA/CD 比較好，想傳就傳，幾乎不用等；負載重時碰撞一直發生，效率變差。token passing 負載重時也有效率，而且等待時間有上限（最多等 token 繞一圈），適合需要保證延遲的系統。
+
+#### 分散式系統裡，為什麼很難知道誰先發生（102 Q8(1)）
 
 分散式系統的電腦**沒有共用的時鐘、也沒有共用的記憶體**，只能傳訊息。每台電腦的時鐘快慢不一樣（會漂移），訊息在網路上要花多久也不固定。所以 A 機器記錄 10:00:01、B 機器記錄 10:00:02，**不能保證 A 的事件真的比較早**。
 
-#### happened-before（→）：只用能確定的事排順序
+#### happened-before（→）：只用能確定的事排順序（102 Q8(2)）
 
 Lamport 定義的 happened-before 關係，A → B 讀作「A 在 B 之前發生」：
 
@@ -11482,28 +12028,77 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 
 </div>
 
-!!! example "101 Q6（10%）：區域網路裡的電腦可能同時傳資料，造成嚴重的碰撞。說明 CSMA/CD 和 token passing 怎麼運作"
-    **CSMA/CD**：傳之前先聽線路，沒人才傳；傳的時候繼續聽，偵測到碰撞就停止、送 jam 訊號，等一段隨機時間（binary exponential backoff）再重傳。
+#### 考古題：事件的先後（102 Q8）
 
-    **token passing**：一個 token 在網路上依序傳遞，只有拿到 token 的電腦可以傳資料，傳完把 token 交給下一台，所以不會碰撞。
+<div id="ex-102-q8"></div>
 
-    （可以再補上面那張比較表：負載輕時 CSMA/CD 好，負載重或需要保證延遲時 token passing 好。）
+!!! example "102 Q8（10%）"
+    <div class="en-q" markdown="1">
 
-!!! example "102 Q8（10%）：(1) 分散式系統為什麼很難決定事件的順序 (2) 用 A、B、C 和 →，寫出 happened-before 的三條規則 (3) 什麼是 atomic transaction"
-    **(1)** 沒有共用的時鐘和記憶體；各台電腦的時鐘有誤差，訊息的延遲不固定，不能用各自的時間比先後。
+    8\. **Distributed synchronization (total 10%):**
+
+    (1) In a distributed system, deciding the event ordering is usually difficult. Why? (2%)
+
+    (2) Let A, B, C be events and ‘→’ denote the happen-before relation between two events. Please explain the three principles of the happen-before relation in a distributed system using the above notations. (6%)
+
+    (3) What is an atomic transaction? (2%)
+
+    </div>
+
+    **這題在問什麼**　分散式同步的三小題：
+
+    - (1) 2 分：分散式系統裡，為什麼通常很難決定事件的先後順序（event ordering）。
+    - (2) 6 分：A、B、C 是事件，→ 表示 happen-before 關係（A → B 讀作「A 在 B 之前發生」）。用這些符號說明 happen-before 的三條規則（three principles）。
+    - (3) 2 分：什麼是 atomic transaction。
+
+    **怎麼解**
+
+    1. (1) 先想單機為什麼不難：大家看同一個時鐘、共用記憶體。分散式系統這兩樣都沒有，網路延遲又不固定。
+    2. (2) 三條規則：同一個 process 裡、傳訊息、遞移。題目要求用上面的符號，每一條都用 A、B、C 和 → 寫出條件和結論。這小題 6 分，佔最多。
+    3. (3) 寫定義（全部做完或全部不做），再舉轉帳的例子。
+
+    **詳解**
+
+    **(1)** 分散式系統的電腦**沒有共用的時鐘**，也**沒有共用的記憶體**，只能靠傳訊息溝通。各台電腦的時鐘有誤差、快慢不一樣，訊息在網路上要花多久也不固定，所以不能直接拿各台記錄的時間比先後：A 機器記錄 10:00:01、B 機器記錄 10:00:02，不代表 A 的事件真的比較早。
 
     **(2)**
 
-    - A、B 在同一個 process，A 先執行 → A → B。
-    - A 是送出一個訊息、B 是另一個 process 收到這個訊息 → A → B。
-    - A → B 且 B → C → A → C。
+    1. 若 A 和 B 是**同一個 process** 的事件，而且 A 比 B 先執行，則 A → B。
+    2. 若 A 是某個 process **送出**一個訊息的事件，B 是另一個 process **收到**這個訊息的事件，則 A → B（一定先送出，才收得到）。
+    3. **遞移**：若 A → B 而且 B → C，則 A → C。
 
-    **(3)** 一組讀寫要嘛**全部完成**（commit），要嘛**全部取消**（abort，回到開始前的狀態），不會只做一半。例：轉帳的扣款和入帳一定要一起成功。（[2.2](#u2-more)）
+    沒有事件會在自己之前發生，所以 A → A 永遠不成立。A → B 和 B → A 都不成立的兩個事件叫 **concurrent**（同時發生）：它們不可能互相影響，誰先誰後都可以。
 
-!!! example "104 Q6(3)（1%）：分散式檔案系統的 component unit 是什麼？"
-    **可以放在同一台機器上、跟其他 unit 互不相關的最小一組檔案**。同一個 component unit 裡的檔案一定放在同一個地方，命名和搬移都以它為單位。
+    **(3)** **atomic transaction** 是一組讀寫操作，執行起來像一個不可分割的單位：要嘛**全部完成**（commit），要嘛**全部不做**（abort，所有改過的資料都回到交易開始前的樣子），不會只做一半。例如轉帳：從 A 帳戶扣款、存進 B 帳戶這兩步一定要一起成功；做到一半當機，就要把已經扣掉的款恢復。系統用 log 記下每一筆改動的舊值和新值，才能做到這件事（[2.2](#u2-more)）。
 
-分散式檔案系統的命名還有兩個常考的名詞（102 Q5(7) 的是非題）：
+#### 分散式檔案系統的名詞（104 Q6(3)、102 Q5(7)）
+
+<div id="ex-104-q6-3"></div>
+
+!!! example "104 Q6(3)（1%）"
+    <div class="en-q" markdown="1">
+
+    6\. **[File System and Disk: 10%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Except for single-level and two-level directories, what are the three popular schemes to define the logical structure of directories? (3%)
+
+    (2) Suppose that the range of a disk's cylinders is [1, 200] and the disk head currently stops at cylinder 55. Let the disk queue contain the requests of blocks on cylinders {99, 187, 39, 124, 14, 131, 65, 70}. Please show how the disk head moves in the SSTF, SCAN, C-SCAN, and C-LOOK disk scheduling schemes. (6%)
+
+    </div>
+
+    (3) What is a component unit of the distributed file system? (1%)
+
+    </div>
+
+    **這題在問什麼**　分散式檔案系統（distributed file system）裡的 component unit 是什麼，1 分。淡色的 (1) 問目錄結構，在 [5.5](#ex-104-q6-1)；(2) 問磁碟排程，在 [5.4](#ex-104-q6-2)。
+
+    **怎麼解**　1 分的名詞解釋，一兩句寫出定義就好。關鍵字：最小的一組檔案（smallest set of files）、放在單一台機器上、跟其他 unit 互相獨立。
+
+    **詳解**　**component unit** 是可以存放在**單一台機器**上、跟其他 unit 互相獨立的**最小的一組檔案**。同一個 component unit 裡的檔案一定放在同一個地方，所以系統記錄「名稱對應到哪台機器」時，可以一個 unit 記一筆，不用一個檔案記一筆。例如 AFS 的 component unit 是 volume，通常是一個使用者的檔案。
+
+分散式檔案系統的命名還有兩個常考的名詞（[102 Q5(7)](#ex-102-q5) 的是非題）：
 
 - **location transparency**：檔名不透露檔案放在哪一台機器。
 - **location independence**：檔案搬到另一台機器，**名字也不用改**。這比較強：有 independence 一定有 transparency，反過來不一定。
@@ -11624,7 +12219,7 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 4. replay attack
 
 ??? quiz "看解析"
-    **B**。trap door（後門）是設計者故意留的祕密入口。102 Q5(4) 考過更狡猾的版本：後門藏在**編譯器**裡，看被編譯程式的原始碼找不到（[6.2](#u6-more)）。
+    **B**。trap door（後門）是設計者故意留的祕密入口。102 Q5(4) 考過更狡猾的版本：後門藏在**編譯器**裡，看被編譯程式的原始碼找不到（[6.2](#ex-102-q5)）。
 
 </div>
 
@@ -11732,17 +12327,17 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
     - **Te read**：7 ＜ W-ts 8，要讀的值已經被 Td 蓋掉 → **rollback**。
     - **最後**：R-ts ＝ **7**、W-ts ＝ **8**。
 
-    我用程式照規則跑過一次（[6.1](#u6-1) 的 113 Q7），結果一樣。
+    我用程式照規則跑過一次（[6.1](#ex-113-q7) 的 113 Q7），結果一樣。
 
 </div>
 
 ### 6.6 練習：考古題變化題 {#u6-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
 <div data-qid="u6-exam-1" markdown="1">
 
-**考古變化 1.**（改自 113 Q7・實際算）資料 Q 一開始的 R-timestamp 是 15、W-timestamp 是 12。依序發生：T1（TS 10）read(Q)、T2（TS 14）read(Q)、T3（TS 13）write(Q)、T4（TS 20）write(Q)、T5（TS 18）write(Q)。照 timestamp-ordering protocol，每一個是執行還是 rollback？Q 的兩個 timestamp 最後是多少？
+**考古變化 1.**（改自 [113 Q7](#ex-113-q7)・實際算）資料 Q 一開始的 R-timestamp 是 15、W-timestamp 是 12。依序發生：T1（TS 10）read(Q)、T2（TS 14）read(Q)、T3（TS 13）write(Q)、T4（TS 20）write(Q)、T5（TS 18）write(Q)。照 timestamp-ordering protocol，每一個是執行還是 rollback？Q 的兩個 timestamp 最後是多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要寫出規則；這題照規則一步一步跑，timestamp 會跟著更新。
@@ -11759,7 +12354,7 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 
 <div data-qid="u6-exam-2" markdown="1">
 
-**考古變化 2.**（改自 101 Q5、107 Q4(4)・應用）A 要傳一份合約給 B，希望 (1) 只有 B 看得到內容 (2) B 能確定合約真的是 A 送的、沒有被改過，而且 A 事後不能否認。要怎麼用 A、B 的公鑰和私鑰？
+**考古變化 2.**（改自 [101 Q5](#ex-101-q5)、[107 Q4(4)](#ex-107-q4)・應用）A 要傳一份合約給 B，希望 (1) 只有 B 看得到內容 (2) B 能確定合約真的是 A 送的、沒有被改過，而且 A 事後不能否認。要怎麼用 A、B 的公鑰和私鑰？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題分開問 MAC 和數位簽章；這題要把「加密」和「簽章」一起用，關鍵是每一步用誰的哪一把鑰匙。
@@ -11771,7 +12366,7 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 
 <div data-qid="u6-exam-3" markdown="1">
 
-**考古變化 3.**（改自 102 Q8・實際算）三個 process：P1 依序有事件 a、b、c；P2 有 d、e、f；P3 有 g、h、i。b 送訊息給 P2，d 是收到它；e 送訊息給 P3，h 是收到它；i 送訊息給 P1，c 是收到它。(1) 算出每個事件的 Lamport timestamp (2) 下面哪幾對是 concurrent（沒有 happened-before 關係）：(a, g)、(b, h)、(f, i)、(g, c)
+**考古變化 3.**（改自 [102 Q8](#ex-102-q8)・實際算）三個 process：P1 依序有事件 a、b、c；P2 有 d、e、f；P3 有 g、h、i。b 送訊息給 P2，d 是收到它；e 送訊息給 P3，h 是收到它；i 送訊息給 P1，c 是收到它。(1) 算出每個事件的 Lamport timestamp (2) 下面哪幾對是 concurrent（沒有 happened-before 關係）：(a, g)、(b, h)、(f, i)、(g, c)
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要寫出 happened-before 的三條規則；這題用規則實際推一次，再用 Lamport clock 標時間。
@@ -11790,7 +12385,7 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 
 <div data-qid="u6-exam-4" markdown="1">
 
-**考古變化 4.**（改自 101 Q6・量化）兩台電腦用 CSMA/CD，同時傳送而碰撞。binary exponential backoff：第 $k$ 次碰撞後，各自從 $0,1,\dots,2^k-1$ 裡隨機挑一個數，等那麼多個時槽再重傳。第 1、2、3 次碰撞後，兩台「又挑到同一個數、再碰撞一次」的機率各是多少？
+**考古變化 4.**（改自 [101 Q6](#ex-101-q6)・量化）兩台電腦用 CSMA/CD，同時傳送而碰撞。binary exponential backoff：第 $k$ 次碰撞後，各自從 $0,1,\dots,2^k-1$ 裡隨機挑一個數，等那麼多個時槽再重傳。第 1、2、3 次碰撞後，兩台「又挑到同一個數、再碰撞一次」的機率各是多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要說明 CSMA/CD 怎麼運作；這題算出 backoff 為什麼能讓碰撞越來越少。
@@ -11804,7 +12399,7 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 
 <div data-qid="u6-exam-5" markdown="1">
 
-**考古變化 5.**（改自 102 Q5・換敘述）是非（錯的要說明）：(a) 每個使用者都直接以 root 身分登入，比較符合最小權限原則 (b) virus 不需要附在別的程式上就能自己透過網路散播 (c) 非對稱加密裡，用公鑰加密的東西要用私鑰解 (d) DDoS 的流量來自很多台電腦，所以很難用封鎖單一來源擋掉 (e) 只要仔細讀過程式的原始碼，就一定找得到後門
+**考古變化 5.**（改自 [102 Q5](#ex-102-q5)・換敘述）是非（錯的要說明）：(a) 每個使用者都直接以 root 身分登入，比較符合最小權限原則 (b) virus 不需要附在別的程式上就能自己透過網路散播 (c) 非對稱加密裡，用公鑰加密的東西要用私鑰解 (d) DDoS 的流量來自很多台電腦，所以很難用封鎖單一來源擋掉 (e) 只要仔細讀過程式的原始碼，就一定找得到後門
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：同樣是安全性的是非題，換成另外五個常見的觀念。
