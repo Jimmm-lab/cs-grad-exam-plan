@@ -1090,7 +1090,6 @@ window.MathJax = {
 <ol>
 <li>矩陣已經是階梯形了，找出 pivot 和自由變數。</li>
 <li>繼續化到 RREF（把 pivot 上面清成 0），再照「四個動作」寫通解。</li>
-<li>代一組數字回去驗算。</li>
 </ol>
 <p><strong>詳解</strong>　pivot 在第 1、2、4 欄（<span class="arithmatex">\(v\)</span>、<span class="arithmatex">\(w\)</span>、<span class="arithmatex">\(y\)</span>），第 3、5 欄（<span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(z\)</span>）沒有 pivot，是自由變數。<strong><span class="arithmatex">\(x\)</span> 那一欄全是 0，表示沒有任何方程式限制 <span class="arithmatex">\(x\)</span></strong>，它也是自由變數，最容易漏掉。</p>
 <p>化到 RREF：用第 2 列消掉第 1 列的 5，再用第 3 列消掉第 1 列的 2：</p>
@@ -1102,7 +1101,6 @@ window.MathJax = {
 <li><span class="arithmatex">\(y+7t=-2\)</span>，<span class="arithmatex">\(y=-2-7t\)</span></li>
 </ul>
 <div class="arithmatex">\[\begin{bmatrix}v\\w\\x\\y\\z\end{bmatrix}=\begin{bmatrix}-32\\8\\0\\-2\\0\end{bmatrix}+s\begin{bmatrix}0\\0\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}36\\-4\\0\\-7\\1\end{bmatrix},\quad s,t\in\mathbb R\]</div>
-<p><strong>驗算</strong>：取 <span class="arithmatex">\(s=0\)</span>、<span class="arithmatex">\(t=1\)</span> 得 <span class="arithmatex">\((4,4,0,-9,1)\)</span>。第 1 列 <span class="arithmatex">\({4+5(4)+0+2(-9)-2(1)=4}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，第 2 列 <span class="arithmatex">\(4+4=8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，第 3 列 <span class="arithmatex">\(-9+7=-2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 102 Q3（25%）</p>
@@ -1129,7 +1127,7 @@ window.MathJax = {
 <div class="arithmatex">\[\xrightarrow{R_2\leftrightarrow R_3}\left[\begin{array}{ccc|c}1&amp;-1&amp;1&amp;4\\0&amp;1&amp;0&amp;2\\0&amp;5&amp;-2&amp;-10\end{array}\right]\xrightarrow{R_3-5R_2}\left[\begin{array}{ccc|c}1&amp;-1&amp;1&amp;4\\0&amp;1&amp;0&amp;2\\0&amp;0&amp;-2&amp;-20\end{array}\right]\xrightarrow{R_3\div(-2)}\left[\begin{array}{ccc|c}1&amp;-1&amp;1&amp;4\\0&amp;1&amp;0&amp;2\\0&amp;0&amp;1&amp;10\end{array}\right]\]</div>
 <p>到這裡是階梯形，Gauss–Jordan 還要把 pivot <strong>上面</strong>清成 0：</p>
 <div class="arithmatex">\[\xrightarrow{R_1+R_2}\left[\begin{array}{ccc|c}1&amp;0&amp;1&amp;6\\0&amp;1&amp;0&amp;2\\0&amp;0&amp;1&amp;10\end{array}\right]\xrightarrow{R_1-R_3}\left[\begin{array}{ccc|c}1&amp;0&amp;0&amp;-4\\0&amp;1&amp;0&amp;2\\0&amp;0&amp;1&amp;10\end{array}\right]\]</div>
-<p>左邊變成 <span class="arithmatex">\(I\)</span>，右邊直接讀出 <span class="arithmatex">\(x_1=-4\)</span>、<span class="arithmatex">\(x_2=2\)</span>、<span class="arithmatex">\(x_3=10\)</span>。驗算見 <a href="#u1-0">1.0</a>。</p>
+<p>左邊變成 <span class="arithmatex">\(I\)</span>，右邊直接讀出 <span class="arithmatex">\(x_1=-4\)</span>、<span class="arithmatex">\(x_2=2\)</span>、<span class="arithmatex">\(x_3=10\)</span>。</p>
 <p><strong>(c) 詳解</strong>　第 2 列開頭是 1，換到最上面當 pivot：</p>
 <div class="arithmatex">\[\begin{bmatrix}3&amp;1&amp;4&amp;0\\1&amp;0&amp;1&amp;-2\\2&amp;1&amp;3&amp;2\end{bmatrix}\xrightarrow{R_1\leftrightarrow R_2}\begin{bmatrix}1&amp;0&amp;1&amp;-2\\3&amp;1&amp;4&amp;0\\2&amp;1&amp;3&amp;2\end{bmatrix}\xrightarrow[R_3-2R_1]{R_2-3R_1}\begin{bmatrix}1&amp;0&amp;1&amp;-2\\0&amp;1&amp;1&amp;6\\0&amp;1&amp;1&amp;6\end{bmatrix}\xrightarrow{R_3-R_2}\begin{bmatrix}1&amp;0&amp;1&amp;-2\\0&amp;1&amp;1&amp;6\\0&amp;0&amp;0&amp;0\end{bmatrix}\]</div>
 <p>兩個 pivot，所以 <span class="arithmatex">\(\operatorname{Rank}(\mathbf A)=2\)</span>。</p>
@@ -1206,11 +1204,9 @@ window.MathJax = {
 </ul>
 <div class="arithmatex">\[L=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\2&amp;-4&amp;1\end{bmatrix},\qquad U=\begin{bmatrix}1&amp;-3&amp;0\\0&amp;1&amp;3\\0&amp;0&amp;14\end{bmatrix}\]</div>
 <p><strong>注意符號</strong>：<span class="arithmatex">\(L\)</span> 裡放的是「<strong>減掉</strong>幾倍」的那個數。做的是 <span class="arithmatex">\(R_3+4R_2\)</span>，就是減掉 <span class="arithmatex">\(-4\)</span> 倍，所以放 <span class="arithmatex">\(-4\)</span>。</p>
-<p><strong>檢查</strong>：<span class="arithmatex">\(L\)</span> 的第 3 列乘 <span class="arithmatex">\(U\)</span>：<span class="arithmatex">\(2(1,-3,0)-4(0,1,3)+1(0,0,14)=(2,-10,2)\)</span>，就是 <span class="arithmatex">\(A\)</span> 的第 3 列 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 <p><strong>6.2 詳解</strong></p>
 <p>解 <span class="arithmatex">\(L\mathbf y=\mathbf b\)</span>（從上往下）：<span class="arithmatex">\(y_1=-5\)</span>；<span class="arithmatex">\(y_2=11\)</span>；<span class="arithmatex">\(2y_1-4y_2+y_3=-12\)</span>，<span class="arithmatex">\(y_3=-12+10+44=42\)</span>。</p>
 <p>解 <span class="arithmatex">\(U\mathbf x=\mathbf y\)</span>（從下往上）：<span class="arithmatex">\(14x_3=42\)</span>，<span class="arithmatex">\(x_3=3\)</span>；<span class="arithmatex">\(x_2+3x_3=11\)</span>，<span class="arithmatex">\(x_2=2\)</span>；<span class="arithmatex">\(x_1-3x_2=-5\)</span>，<span class="arithmatex">\(x_1=1\)</span>。</p>
-<p><strong>驗算</strong>：<span class="arithmatex">\(A(1,2,3)=(1-6,\ 2+9,\ 2-20+6)=(-5,11,-12)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_11">換你試試</h4>
 <p><strong>T-1.</strong>（變化題）Find the LU-factorization of <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;1\\4&amp;3&amp;3\\8&amp;7&amp;9\end{bmatrix}\)</span>, and use it to solve <span class="arithmatex">\(A\mathbf x=(4,10,24)^T\)</span>.</p>
@@ -1237,7 +1233,7 @@ window.MathJax = {
 <ol>
 <li>算係數矩陣的行列式 <span class="arithmatex">\(\det A\)</span>，確定不是 0。</li>
 <li>第 1、2、3 欄輪流換成右邊的 <span class="arithmatex">\(\mathbf b=(0,-5,-4)\)</span>，各算一個行列式。</li>
-<li>相除，再代回一條方程式驗算。</li>
+<li>各除以 <span class="arithmatex">\(\det A\)</span>，得到 <span class="arithmatex">\(x_1\)</span>、<span class="arithmatex">\(x_2\)</span>、<span class="arithmatex">\(x_3\)</span>。</li>
 </ol>
 <p><strong>詳解</strong>　沿第 1 列展開（正負號 <span class="arithmatex">\(+,-,+\)</span>）：</p>
 <div class="arithmatex">\[\det A=\begin{vmatrix}8&amp;-4&amp;3\\1&amp;5&amp;-1\\-2&amp;6&amp;1\end{vmatrix}=8(5+6)-(-4)(1-2)+3(6+10)=88-4+48=132\]</div>
@@ -1248,7 +1244,6 @@ window.MathJax = {
 <p>第 3 欄換成 <span class="arithmatex">\(\mathbf b\)</span>：</p>
 <div class="arithmatex">\[\det A_3=\begin{vmatrix}8&amp;-4&amp;0\\1&amp;5&amp;-5\\-2&amp;6&amp;-4\end{vmatrix}=8(-20+30)-(-4)(-4-10)+0=80-56=24\]</div>
 <div class="arithmatex">\[x_1=\frac{-66}{132}=-\frac12,\quad x_2=\frac{-114}{132}=-\frac{19}{22},\quad x_3=\frac{24}{132}=\frac2{11}\]</div>
-<p><strong>驗算第一式</strong>：<span class="arithmatex">\(8(-\frac12)-4(-\frac{19}{22})+3\cdot\frac2{11}=-4+\frac{38}{11}+\frac6{11}=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_12">換你試試</h4>
 <p><strong>T-1.</strong> 用 Cramer 法則解 <span class="arithmatex">\(2x+y=5\)</span>、<span class="arithmatex">\(x-3y=-1\)</span>。</p>
@@ -1286,7 +1281,6 @@ window.MathJax = {
 <li><span class="arithmatex">\(A(0,0,1)=\mathbf c_3=\mathbf 0\)</span>。</li>
 </ul>
 <div class="arithmatex">\[A=\begin{bmatrix}1&amp;-1&amp;0\\2&amp;-2&amp;0\\1&amp;-1&amp;0\end{bmatrix}\]</div>
-<p><strong>驗算</strong>：<span class="arithmatex">\(A(2,0,0)=(2,4,2)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(A(1,1,0)=(1-1,\ 2-2,\ 1-1)=\mathbf 0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；第 3 欄是 0，所以 <span class="arithmatex">\(A(0,0,1)=\mathbf 0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 <p><strong>(1) 詳解</strong>　通解有 2 個自由參數，齊次方程組的解是 2 維（nullity <span class="arithmatex">\(=2\)</span>），所以 <span class="arithmatex">\(\operatorname{rank}A=3-2=1\)</span>，<strong>row space 的維度是 1</strong>。也可以直接看 (2) 的答案：三列都是 <span class="arithmatex">\((1,-1,0)\)</span> 的倍數。</p>
 </div>
 <h4 id="_13">換你試試</h4>
@@ -1459,7 +1453,7 @@ window.MathJax = {
 <p><strong>詳解</strong></p>
 <ul>
 <li><strong>#20 錯（B）</strong>：<span class="arithmatex">\(HW\ne WH\)</span>。</li>
-<li><strong>#16 錯（B）</strong>：正確的是 <span class="arithmatex">\((AB)^{-1}=B^{-1}A^{-1}\)</span>。用 <span class="arithmatex">\(H\)</span>、<span class="arithmatex">\(W\)</span> 驗證：<span class="arithmatex">\((HW)^{-1}=\begin{bmatrix}1&amp;-1\\-1&amp;2\end{bmatrix}=W^{-1}H^{-1}\)</span>，但 <span class="arithmatex">\(H^{-1}W^{-1}=\begin{bmatrix}2&amp;-1\\-1&amp;1\end{bmatrix}\)</span>，不一樣。</li>
+<li><strong>#16 錯（B）</strong>：正確的是 <span class="arithmatex">\((AB)^{-1}=B^{-1}A^{-1}\)</span>。用 <span class="arithmatex">\(H\)</span>、<span class="arithmatex">\(W\)</span> 來看：<span class="arithmatex">\((HW)^{-1}=\begin{bmatrix}1&amp;-1\\-1&amp;2\end{bmatrix}=W^{-1}H^{-1}\)</span>，但 <span class="arithmatex">\(H^{-1}W^{-1}=\begin{bmatrix}2&amp;-1\\-1&amp;1\end{bmatrix}\)</span>，不一樣。</li>
 </ul>
 <p><strong>小心</strong>：有些矩陣剛好可以交換（例如 <span class="arithmatex">\(B=A\)</span> 或 <span class="arithmatex">\(B=I\)</span>），所以舉一個「成立的例子」不能證明它對；但舉一個「不成立的例子」就能證明它錯。</p>
 </div>
@@ -1529,7 +1523,7 @@ window.MathJax = {
 <li>第 1 欄：用第 1 列的 1 消掉下面的 2。</li>
 <li>第 2 欄：想辦法讓 pivot 變成 1（避開分數），再消掉下面的數。</li>
 <li>第 3 欄：pivot 除成 1，再由下往上把 pivot 上面清成 0。</li>
-<li>讀右半邊，挑兩格驗算。</li>
+<li>讀右半邊，就是反矩陣。</li>
 </ol>
 <p><strong>詳解</strong></p>
 <div class="arithmatex">\[\left[\begin{array}{ccc|ccc}1&amp;-1&amp;0&amp;1&amp;0&amp;0\\2&amp;1&amp;3&amp;0&amp;1&amp;0\\0&amp;2&amp;1&amp;0&amp;0&amp;1\end{array}\right]\xrightarrow{R_2-2R_1}\left[\begin{array}{ccc|ccc}1&amp;-1&amp;0&amp;1&amp;0&amp;0\\0&amp;3&amp;3&amp;-2&amp;1&amp;0\\0&amp;2&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
@@ -1540,7 +1534,6 @@ window.MathJax = {
 <div class="arithmatex">\[\xrightarrow{R_1+R_2}\left[\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;\frac53&amp;-\frac13&amp;1\\0&amp;1&amp;0&amp;\frac23&amp;-\frac13&amp;1\\0&amp;0&amp;1&amp;-\frac43&amp;\frac23&amp;-1\end{array}\right]\]</div>
 <p>左邊變成 <span class="arithmatex">\(I\)</span>，右邊就是答案。分數提出來，比較不容易抄錯：</p>
 <div class="arithmatex">\[A^{-1}=\frac13\begin{bmatrix}5&amp;-1&amp;3\\2&amp;-1&amp;3\\-4&amp;2&amp;-3\end{bmatrix}\]</div>
-<p><strong>驗算</strong>：<span class="arithmatex">\(A\)</span> 的第 2 列 <span class="arithmatex">\((2,1,3)\)</span> 乘 <span class="arithmatex">\(A^{-1}\)</span> 的第 2 欄 <span class="arithmatex">\((-\frac13,-\frac13,\frac23)\)</span>：<span class="arithmatex">\(-\frac23-\frac13+2=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；乘第 3 欄 <span class="arithmatex">\((1,1,-1)\)</span>：<span class="arithmatex">\(2+1-3=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_19">換你試試</h4>
 <div class="exq">
@@ -1602,7 +1595,6 @@ window.MathJax = {
 <li>算 9 個餘因子，注意棋盤正負號。</li>
 <li>用第 1 列和它的餘因子算 <span class="arithmatex">\(\det B\)</span>（不用另外展開）。</li>
 <li>餘因子矩陣轉置，除以 <span class="arithmatex">\(\det B\)</span>。</li>
-<li>驗算 <span class="arithmatex">\(BB^{-1}\)</span> 的一格。</li>
 </ol>
 <p><strong>詳解</strong>　每個餘因子是「刪掉那一列、那一欄，剩下的 2×2 行列式，再配上正負號」。例如 <span class="arithmatex">\(C_{12}\)</span> 刪掉第 1 列、第 2 欄：</p>
 <div class="arithmatex">\[C_{12}=-\begin{vmatrix}1&amp;1\\1&amp;-3\end{vmatrix}=-(-3-1)=4\]</div>
@@ -1615,7 +1607,6 @@ window.MathJax = {
 <p><strong>行列式</strong>（沿第 1 列展開，直接用上面算好的 <span class="arithmatex">\(C_{11},C_{12},C_{13}\)</span>）：<span class="arithmatex">\({\det B=2\cdot6+1\cdot4+(-1)\cdot6=10}\)</span>。</p>
 <p><strong>轉置再除以 10</strong>：</p>
 <div class="arithmatex">\[C=\begin{bmatrix}6&amp;4&amp;6\\0&amp;-5&amp;-5\\-2&amp;-3&amp;-7\end{bmatrix},\qquad B^{-1}=\frac1{10}C^T=\frac1{10}\begin{bmatrix}6&amp;0&amp;-2\\4&amp;-5&amp;-3\\6&amp;-5&amp;-7\end{bmatrix}\]</div>
-<p><strong>驗算</strong>：<span class="arithmatex">\(B\)</span> 的第 1 列 <span class="arithmatex">\((2,1,-1)\)</span> 乘 <span class="arithmatex">\(C^T\)</span> 的第 1 欄 <span class="arithmatex">\((6,4,6)\)</span>：<span class="arithmatex">\(12+4-6=10\)</span>，除以 10 得 1 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；乘第 2 欄 <span class="arithmatex">\((0,-5,-5)\)</span>：<span class="arithmatex">\(0-5+5=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="ab-1-ab"><span class="arithmatex">\((AB)^{-1}\)</span>：不用把 A、B 算出來</h4>
 <div class="admonition example">
@@ -1809,14 +1800,14 @@ window.MathJax = {
 <div class="arithmatex">\[A=\begin{bmatrix}0&amp;1&amp;5\\3&amp;-6&amp;9\\2&amp;6&amp;1\end{bmatrix}\]</div>
 </div>
 <p><strong>這題在問什麼</strong>　算一個 3×3 行列式。10% 的分數，過程要寫。</p>
-<p><strong>怎麼解</strong>　兩種方法都會，用一種算、另一種驗算：列運算化成上三角（記得交換列要變號、提出公因數要乘回去），或沿 0 最多的列展開。</p>
+<p><strong>怎麼解</strong>　兩種方法都要會：列運算化成上三角（記得交換列要變號、提出公因數要乘回去），或沿 0 最多的列展開。</p>
 <p><strong>方法一：列運算</strong></p>
 <div class="arithmatex">\[\begin{vmatrix}0&amp;1&amp;5\\3&amp;-6&amp;9\\2&amp;6&amp;1\end{vmatrix}\overset{R_1\leftrightarrow R_2}{=}-\begin{vmatrix}3&amp;-6&amp;9\\0&amp;1&amp;5\\2&amp;6&amp;1\end{vmatrix}=-3\begin{vmatrix}1&amp;-2&amp;3\\0&amp;1&amp;5\\2&amp;6&amp;1\end{vmatrix}\]</div>
 <p>（交換兩列要變號；第 1 列的 <span class="arithmatex">\((3,-6,9)\)</span> 提出公因數 3。）再 <span class="arithmatex">\(R_3-2R_1\)</span> 得 <span class="arithmatex">\((0,10,-5)\)</span>，<span class="arithmatex">\(R_3-10R_2\)</span> 得 <span class="arithmatex">\((0,0,-55)\)</span>，這兩步不改變行列式：</p>
 <div class="arithmatex">\[=-3\begin{vmatrix}1&amp;-2&amp;3\\0&amp;1&amp;5\\0&amp;0&amp;-55\end{vmatrix}=-3\cdot1\cdot1\cdot(-55)=165\]</div>
 <p><strong>方法二：沿第 1 列展開</strong>（第一個是 0，少算一項）：</p>
 <div class="arithmatex">\[0\cdot C_{11}+1\cdot\left(-\begin{vmatrix}3&amp;9\\2&amp;1\end{vmatrix}\right)+5\cdot\begin{vmatrix}3&amp;-6\\2&amp;6\end{vmatrix}=-(3-18)+5(18+12)=15+150=165\]</div>
-<p>兩種方法答案一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>兩種方法都得到 165。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 114 Q2（16%）</p>
@@ -1845,8 +1836,6 @@ window.MathJax = {
 <li>剩下的是下三角，對角線相乘：<span class="arithmatex">\(2\cdot2\cdot(-1)=-4\)</span>。</li>
 </ol>
 <p><span class="arithmatex">\(\det M=4(-4)=-16\)</span>，<span class="arithmatex">\(\det A=-7(-16)=112\)</span>。</p>
-<p><strong>驗算</strong>（換一條路）：<span class="arithmatex">\(M\)</span> 的第 3 欄只有一個 <span class="arithmatex">\(-1\)</span>，在位置 <span class="arithmatex">\((3,3)\)</span>，正號：</p>
-<div class="arithmatex">\[\det M=-1\cdot\begin{vmatrix}2&amp;0&amp;-3\\-3&amp;2&amp;-1\\0&amp;0&amp;4\end{vmatrix}=-1\cdot4\cdot\begin{vmatrix}2&amp;0\\-3&amp;2\end{vmatrix}=-1\cdot4\cdot4=-16\ ✓\]</div>
 <p><strong>2.2 詳解</strong>（方法：列運算）第 2 列 ＝ 第 1 列 × <span class="arithmatex">\(b\)</span>，第 3 列 ＝ 第 1 列 × <span class="arithmatex">\(b^2\)</span>。做 <span class="arithmatex">\(R_2-bR_1\)</span> 得到整列 0：</p>
 <div class="arithmatex">\[\begin{vmatrix}1&amp;b&amp;b^2\\b&amp;b^2&amp;b^3\\b^2&amp;b^3&amp;b^4\end{vmatrix}\overset{R_2-bR_1}{=}\begin{vmatrix}1&amp;b&amp;b^2\\0&amp;0&amp;0\\b^2&amp;b^3&amp;b^4\end{vmatrix}=0\]</div>
 <p>不管 <span class="arithmatex">\(b\)</span> 是多少，行列式都是 0。</p>
@@ -2306,7 +2295,7 @@ window.MathJax = {
 </ul>
 <p>前兩條相加，<span class="arithmatex">\(c_3\)</span> 消掉：<span class="arithmatex">\(-60c_2=-4\)</span>，<span class="arithmatex">\(c_2=\frac1{15}\)</span>；代回第一條：<span class="arithmatex">\(3c_3=3-\frac{31}{15}=\frac{14}{15}\)</span>，<span class="arithmatex">\(c_3=\frac{14}{45}\)</span>。</p>
 <p>代進第三條：<span class="arithmatex">\(50\cdot\frac1{15}+12\cdot\frac{14}{45}=\frac{150+168}{45}=\frac{318}{45}\ne5\)</span>。<strong>矛盾，無解</strong>，所以 <span class="arithmatex">\(p\)</span> <strong>不在</strong> span 裡。</p>
-<p>（用 rank 說：<span class="arithmatex">\([p_1\ p_2\ p_3]\)</span> 的 rank 是 3，加上 <span class="arithmatex">\(p\)</span> 這一欄之後 rank 變 4。也可以驗算：四個係數向量排成的 4×4 行列式是 372，不是 0，所以四個獨立，<span class="arithmatex">\(p\)</span> 不可能用另外三個組出來。）</p>
+<p>（用 rank 說：<span class="arithmatex">\([p_1\ p_2\ p_3]\)</span> 的 rank 是 3，加上 <span class="arithmatex">\(p\)</span> 這一欄之後 rank 變 4。也可以用行列式看：四個係數向量排成的 4×4 行列式是 372，不是 0，所以四個獨立，<span class="arithmatex">\(p\)</span> 不可能用另外三個組出來。）</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 112 Q1(e)（2 分）</p>
@@ -2414,7 +2403,6 @@ window.MathJax = {
 <p>第 5 列 <span class="arithmatex">\((0,1,0,-1)\)</span> 換到第 2 列當 pivot；<span class="arithmatex">\((0,0,-2,-2)\)</span>、<span class="arithmatex">\((0,0,-3,-3)\)</span> 都是 <span class="arithmatex">\((0,0,1,1)\)</span> 的倍數，消成 0：</p>
 <div class="arithmatex">\[\to\begin{bmatrix}1&amp;1&amp;2&amp;1\\0&amp;1&amp;0&amp;-1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{bmatrix}\xrightarrow{R_1-R_2-2R_3}\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;-1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{bmatrix}\]</div>
 <p>pivot 在第 1、2、3 欄：<strong>基底 <span class="arithmatex">\(\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}\)</span></strong>，<span class="arithmatex">\(\dim V=3\)</span>。</p>
-<p><strong>驗算</strong>：RREF 的第 4 欄讀出 <span class="arithmatex">\(\mathbf v_4=0\mathbf v_1-\mathbf v_2+\mathbf v_3\)</span>。<span class="arithmatex">\(-(t^4+t^2+2t+2)+(2t^4+t^3+t+2)=t^4+t^3-t^2-t\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_35">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(W=\{(a,b,c,d):a+b=0,\ c=2d\}\)</span> 的維度和一組基底？</p>
@@ -2485,8 +2473,7 @@ window.MathJax = {
 <div class="arithmatex">\[\begin{bmatrix}-3\\1\\0\\0\\0\end{bmatrix},\ \begin{bmatrix}-1\\0\\1\\0\\0\end{bmatrix}\]</div>
 <p>(b) <strong>row space</strong>：<span class="arithmatex">\(R\)</span> 的非零列 <span class="arithmatex">\((1,3,1,0,0)\)</span>、<span class="arithmatex">\((0,0,0,1,0)\)</span>、<span class="arithmatex">\((0,0,0,0,1)\)</span>。</p>
 <p>(c) <strong>column space</strong>：<strong><span class="arithmatex">\(A\)</span> 的</strong>第 1、4、5 欄 <span class="arithmatex">\((5,4,-2,-2)\)</span>、<span class="arithmatex">\((0,5,0,1)\)</span>、<span class="arithmatex">\((4,-3,-2,-5)\)</span>。</p>
-<p>(d) rank <span class="arithmatex">\(=3\)</span>（3 個 pivot），nullity <span class="arithmatex">\(=2\)</span>（2 個自由變數），<span class="arithmatex">\(3+2=5\)</span> 欄 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<p><strong>驗算 (a)</strong>：<span class="arithmatex">\(A(-3,1,0,0,0)=-3(5,4,-2,-2)+(15,12,-6,-6)=\mathbf 0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>(d) rank <span class="arithmatex">\(=3\)</span>（3 個 pivot），nullity <span class="arithmatex">\(=2\)</span>（2 個自由變數）。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 114 Q3（15%）</p>
@@ -2629,7 +2616,6 @@ window.MathJax = {
 <li>第一個分量：<span class="arithmatex">\(3c_1-2c_2+5c_3=3\)</span>，<span class="arithmatex">\(9+4+5c_3=3\)</span>，<span class="arithmatex">\(c_3=-2\)</span>。</li>
 </ul>
 <p><span class="arithmatex">\([\mathbf v]_S=(3,-2,-2)\)</span>。</p>
-<p><strong>驗算</strong>：<span class="arithmatex">\(3(3,2,1)-2(-2,1,0)-2(5,0,0)=(9+4-10,\ 6-2,\ 3)=(3,4,3)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 108 Q1（15%）</p>
@@ -2640,7 +2626,7 @@ window.MathJax = {
 <p>c) (5%) Let <span class="arithmatex">\((5, -3, 1)^T\)</span> be the coordinate vector of <span class="arithmatex">\(\mathbf w\)</span> relative to <span class="arithmatex">\(S\)</span>. Find the coordinate vector of <span class="arithmatex">\(\mathbf w\)</span> relative to <span class="arithmatex">\(B\)</span>.</p>
 </div>
 <p><strong>這題在問什麼</strong>　這題的 <span class="arithmatex">\(S\)</span> 才是標準基底。a) 輸入 <span class="arithmatex">\(B\)</span> 座標、輸出標準座標的矩陣；b) 反方向；c) 已知 <span class="arithmatex">\(\mathbf w\)</span> 的標準座標是 <span class="arithmatex">\((5,-3,1)\)</span>，求它的 <span class="arithmatex">\(B\)</span> 座標（用幾份 <span class="arithmatex">\(\mathbf u_1,\mathbf u_2,\mathbf u_3\)</span> 組出 <span class="arithmatex">\(\mathbf w\)</span>）。</p>
-<p><strong>怎麼解</strong>　a) <span class="arithmatex">\(\mathbf u_1,\mathbf u_2,\mathbf u_3\)</span> 直接排成欄。b) 求 a) 的反矩陣（<a href="#u2-1">2.1</a> 的 <span class="arithmatex">\([A\mid I]\)</span>）。c) 用 b) 的矩陣乘 <span class="arithmatex">\((5,-3,1)\)</span>，再用 <span class="arithmatex">\(\mathbf u_1,\mathbf u_2,\mathbf u_3\)</span> 組回去驗算。</p>
+<p><strong>怎麼解</strong>　a) <span class="arithmatex">\(\mathbf u_1,\mathbf u_2,\mathbf u_3\)</span> 直接排成欄。b) 求 a) 的反矩陣（<a href="#u2-1">2.1</a> 的 <span class="arithmatex">\([A\mid I]\)</span>）。c) 用 b) 的矩陣乘 <span class="arithmatex">\((5,-3,1)\)</span>。</p>
 <p><strong>a) 詳解</strong></p>
 <div class="arithmatex">\[P_{B\to S}=\begin{bmatrix}1&amp;2&amp;3\\2&amp;5&amp;3\\1&amp;0&amp;8\end{bmatrix}\]</div>
 <p><strong>b) 詳解</strong></p>
@@ -2650,7 +2636,6 @@ window.MathJax = {
 <div class="arithmatex">\[P_{S\to B}=\begin{bmatrix}-40&amp;16&amp;9\\13&amp;-5&amp;-3\\5&amp;-2&amp;-1\end{bmatrix}\]</div>
 <p><strong>c) 詳解</strong></p>
 <div class="arithmatex">\[[\mathbf w]_B=P_{S\to B}\begin{bmatrix}5\\-3\\1\end{bmatrix}=\begin{bmatrix}-200-48+9\\65+15-3\\25+6-1\end{bmatrix}=\begin{bmatrix}-239\\77\\30\end{bmatrix}\]</div>
-<p><strong>驗算</strong>：照配方組回去：<span class="arithmatex">\(-239(1,2,1)+77(2,5,0)+30(3,3,8)=(-239+154+90,\ -478+385+90,\ -239+240)=(5,-3,1)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_37">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(B=\{(1,1),(1,-1)\}\)</span>，求 <span class="arithmatex">\(P_{B\to S}\)</span>、<span class="arithmatex">\(P_{S\to B}\)</span>，以及 <span class="arithmatex">\((5,1)\)</span> 的 <span class="arithmatex">\(B\)</span> 座標。</p>
@@ -2996,7 +2981,6 @@ window.MathJax = {
 <p><strong>怎麼解</strong>　題型 1：係數抄成列，或代 <span class="arithmatex">\(\mathbf e_1\)</span>、<span class="arithmatex">\(\mathbf e_2\)</span> 排成欄。</p>
 <p><strong>詳解</strong>　<span class="arithmatex">\(T(\mathbf e_1)=T{(1,0)}={(2,3)}\)</span>，<span class="arithmatex">\(T(\mathbf e_2)=T{(0,1)}={(-5,4)}\)</span>，排成欄：</p>
 <div class="arithmatex">\[\mathbf A=\begin{bmatrix}2&amp;-5\\3&amp;4\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　隨便代一個向量，例如 <span class="arithmatex">\({(1,1)}\)</span>：公式給 <span class="arithmatex">\({(2-5,\ 3+4)=(-3,7)}\)</span>；矩陣給 <span class="arithmatex">\(\begin{bmatrix}2&amp;-5\\3&amp;4\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}-3\\7\end{bmatrix}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 114 Q1（10%）</p>
@@ -3012,7 +2996,6 @@ window.MathJax = {
 <p><strong>詳解（做法二：公式）</strong>　<span class="arithmatex">\(\begin{bmatrix}1&amp;2\\1&amp;3\end{bmatrix}\)</span> 的行列式是 <span class="arithmatex">\(3-2=1\)</span>，用 2×2 反矩陣的口訣（<a href="#u2-0">2.0</a>：主對角線交換、副對角線變號、除以行列式）：</p>
 <div class="arithmatex">\[A=\begin{bmatrix}1&amp;-2\\-2&amp;5\end{bmatrix}\begin{bmatrix}1&amp;2\\1&amp;3\end{bmatrix}^{-1}\]</div>
 <div class="arithmatex">\[=\begin{bmatrix}1&amp;-2\\-2&amp;5\end{bmatrix}\begin{bmatrix}3&amp;-2\\-1&amp;1\end{bmatrix}=\begin{bmatrix}5&amp;-4\\-11&amp;9\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(A{(1,1)}={(5-4,\ -11+9)}={(1,-2)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(A{(2,3)}={(10-12,\ -22+27)}={(-2,5)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 112 Q4（10 分）</p>
@@ -3022,7 +3005,7 @@ window.MathJax = {
 <p>(b) (6 points) Find a formula for <span class="arithmatex">\(T{(x_1, x_2)}\)</span>.</p>
 </div>
 <p><strong>這題在問什麼</strong>　和上一題同一型：只知道 <span class="arithmatex">\(\mathbf v_1={(1,1)}\)</span>、<span class="arithmatex">\(\mathbf v_2={(1,0)}\)</span> 被送到哪裡。(a) 算 <span class="arithmatex">\({(5,-3)}\)</span> 被送到哪裡；(b) 寫出 <span class="arithmatex">\(T\)</span> 的一般公式，等於是找標準矩陣。linear operator 是「從 <span class="arithmatex">\(\mathbb R^2\)</span> 送回 <span class="arithmatex">\(\mathbb R^2\)</span>」的線性轉換。</p>
-<p><strong>題目印錯了</strong>：兩個都寫 <span class="arithmatex">\(T(\mathbf v_1)\)</span>。同一個向量不可能被送到兩個地方，第二個應該是 <span class="arithmatex">\(T(\mathbf v_2)={(-4,1)}\)</span>。<strong>考試遇到這種情況，在答案卷上寫出你的假設</strong>，例如「Assume the second condition is <span class="arithmatex">\(T(\mathbf v_2)={(-4,1)}^T\)</span>.」，再照假設算。</p>
+<p><strong>題目印錯了</strong>：兩個都寫 <span class="arithmatex">\(T(\mathbf v_1)\)</span>。同一個向量不可能被送到兩個地方，第二個應該是 <span class="arithmatex">\(T(\mathbf v_2)={(-4,1)}\)</span>，下面照這個算。</p>
 <p><strong>怎麼解</strong>　(a) 用做法一：把 <span class="arithmatex">\({(5,-3)}\)</span> 拆成 <span class="arithmatex">\(\mathbf v_1\)</span>、<span class="arithmatex">\(\mathbf v_2\)</span> 的組合，不必先求矩陣。(b) 把一般的 <span class="arithmatex">\({(x_1,x_2)}\)</span> 也照樣拆。</p>
 <p><strong>詳解 (a)</strong>　解 <span class="arithmatex">\({c_1(1,1)+c_2(1,0)=(5,-3)}\)</span>：看第二個分量，<span class="arithmatex">\(c_1=-3\)</span>；第一個分量 <span class="arithmatex">\(c_1+c_2=5\)</span>，<span class="arithmatex">\(c_2=8\)</span>。</p>
 <div class="arithmatex">\[T(5,-3)=-3\,T(\mathbf v_1)+8\,T(\mathbf v_2)\]</div>
@@ -3033,7 +3016,6 @@ window.MathJax = {
 <p>寫成矩陣是 <span class="arithmatex">\(T(\mathbf x)=\begin{bmatrix}-4&amp;5\\1&amp;-3\end{bmatrix}\mathbf x\)</span>。用做法二的公式也會得到同一個矩陣：</p>
 <div class="arithmatex">\[\begin{bmatrix}1&amp;-4\\-2&amp;1\end{bmatrix}\begin{bmatrix}1&amp;1\\1&amp;0\end{bmatrix}^{-1}=\begin{bmatrix}1&amp;-4\\-2&amp;1\end{bmatrix}\begin{bmatrix}0&amp;1\\1&amp;-1\end{bmatrix}\]</div>
 <div class="arithmatex">\[=\begin{bmatrix}-4&amp;5\\1&amp;-3\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(T(\mathbf v_1)=T{(1,1)}={(-4+5,\ 1-3)}={(1,-2)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(T(\mathbf v_2)=T{(1,0)}={(-4,1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。用 (b) 的公式算 <span class="arithmatex">\(T{(5,-3)}={(-20-15,\ 5+9)}={(-35,14)}\)</span>，和 (a) 一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 109 #22（2%，是非題）</p>
@@ -3048,7 +3030,6 @@ window.MathJax = {
 <div class="arithmatex">\[[T]=\underbrace{\begin{bmatrix}-1&amp;0\\0&amp;1\end{bmatrix}}_{\text{後：對 }y\text{ 軸}}\underbrace{\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}}_{\text{先：對 }x\text{ 軸}}=\begin{bmatrix}-1&amp;0\\0&amp;-1\end{bmatrix}\]</div>
 <div class="arithmatex">\[[S]=\begin{bmatrix}\cos180^\circ&amp;-\sin180^\circ\\\sin180^\circ&amp;\cos180^\circ\end{bmatrix}=\begin{bmatrix}-1&amp;0\\0&amp;-1\end{bmatrix}\]</div>
 <p>兩個一樣，答案<strong>對（A）</strong>。</p>
-<p><strong>驗算</strong>　拿一個點跑一次：<span class="arithmatex">\({(1,2)}\)</span> 對 <span class="arithmatex">\(x\)</span> 軸鏡射得 <span class="arithmatex">\({(1,-2)}\)</span>，再對 <span class="arithmatex">\(y\)</span> 軸鏡射得 <span class="arithmatex">\({(-1,-2)}\)</span>；<span class="arithmatex">\({(1,2)}\)</span> 轉 180° 也是 <span class="arithmatex">\({(-1,-2)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_46">換你試試</h4>
 <p><strong>T-1.</strong> 求「投影到直線 <span class="arithmatex">\(y=2x\)</span>」的矩陣。</p>
@@ -3089,12 +3070,10 @@ window.MathJax = {
 <p><strong>這題在問什麼</strong>　2.1：<span class="arithmatex">\(T\)</span> 對平面做了什麼事？要回答「繞原點逆時針旋轉幾度」或「對哪條線鏡射」這類幾何描述。2.2：<span class="arithmatex">\(A\)</span> 的 2011 次方，當然不能真的乘 2011 次。</p>
 <p><strong>怎麼解</strong>　照步驟模板：認出旋轉矩陣 → 找角度 → 找週期 → 次方取餘數。</p>
 <p><strong>詳解 2.1</strong>　對角線兩格都是 <span class="arithmatex">\(-\frac{\sqrt3}2\)</span>，另外兩格 <span class="arithmatex">\(-\frac12\)</span>、<span class="arithmatex">\(\frac12\)</span> 互為相反數，而且 <span class="arithmatex">\({\big(\frac{\sqrt3}2\big)^2+\big(\frac12\big)^2=1}\)</span>，是旋轉矩陣。第一欄 <span class="arithmatex">\({(\cos\theta,\sin\theta)=\big(-\frac{\sqrt3}2,\frac12\big)}\)</span>：cos 負、sin 正，在第二象限，<span class="arithmatex">\({\theta=180^\circ-30^\circ=150^\circ}\)</span>。</p>
-<p>答案卷可以寫：<span class="arithmatex">\(T\)</span> rotates every vector counterclockwise about the origin by <span class="arithmatex">\(150^\circ\)</span>.（<span class="arithmatex">\(T\)</span> 把每個向量繞原點逆時針轉 150°。）</p>
 <p><strong>詳解 2.2</strong>　轉幾次會回到原位？<span class="arithmatex">\(150^\circ\times k\)</span> 要是 <span class="arithmatex">\(360^\circ\)</span> 的倍數，最小的是 <span class="arithmatex">\(k=12\)</span>（<span class="arithmatex">\({12\times150^\circ=1800^\circ=5\times360^\circ}\)</span>），所以 <span class="arithmatex">\(A^{12}=I\)</span>。<span class="arithmatex">\(2011=12\times167+7\)</span>，</p>
 <div class="arithmatex">\[A^{2011}=(A^{12})^{167}A^7=A^7=R(1050^\circ)=R(330^\circ)\]</div>
 <p>（<span class="arithmatex">\({1050^\circ-2\times360^\circ=330^\circ}\)</span>。）</p>
 <div class="arithmatex">\[A^{2011}=\begin{bmatrix}\cos330^\circ&amp;-\sin330^\circ\\\sin330^\circ&amp;\cos330^\circ\end{bmatrix}=\begin{bmatrix}\frac{\sqrt3}2&amp;\frac12\\-\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　直接算總角度：<span class="arithmatex">\({2011\times150^\circ=301650^\circ}\)</span>，<span class="arithmatex">\({301650-837\times360=330}\)</span>，一樣是 <span class="arithmatex">\(330^\circ\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。再抽查一格：<span class="arithmatex">\(A\cdot A\)</span> 的左上角是 <span class="arithmatex">\({\frac34-\frac14=\frac12}\)</span>，正好是 <span class="arithmatex">\(R(300^\circ)\)</span> 的左上角 <span class="arithmatex">\(\cos300^\circ=\frac12\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 105 Q4（20%）</p>
@@ -3139,7 +3118,6 @@ window.MathJax = {
 </li>
 <li>所以 <span class="arithmatex">\(k+1\)</span> 也成立。由數學歸納法，猜測對所有正整數 <span class="arithmatex">\(k\)</span> 成立（prove）。</li>
 </ol>
-<p><strong>驗算</strong>　取 <span class="arithmatex">\(\theta=90^\circ\)</span>：<span class="arithmatex">\(A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\)</span>，直接乘得 <span class="arithmatex">\(A^2=\begin{bmatrix}-1&amp;0\\0&amp;-1\end{bmatrix}\)</span>；公式給 <span class="arithmatex">\(\begin{bmatrix}\cos180^\circ&amp;\sin180^\circ\\-\sin180^\circ&amp;\cos180^\circ\end{bmatrix}\)</span>，一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_47">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(A=\begin{bmatrix}\frac12&amp;-\frac{\sqrt3}2\\\frac{\sqrt3}2&amp;\frac12\end{bmatrix}\)</span>，求 <span class="arithmatex">\(A^{100}\)</span>。</p>
@@ -3207,7 +3185,6 @@ window.MathJax = {
 <p><strong>這題在問什麼</strong>　就是上圖的 <span class="arithmatex">\(T\)</span>。Null(<span class="arithmatex">\(T\)</span>) 是 kernel（null space）：被送到 <span class="arithmatex">\(\mathbf 0\)</span> 的向量。問它是不是 <span class="arithmatex">\({(1,0)}\)</span> 的 span，也就是 <span class="arithmatex">\(x\)</span> 軸。</p>
 <p><strong>怎麼解</strong>　直接解 <span class="arithmatex">\(T{(x,y)}=\mathbf 0\)</span>。</p>
 <p><strong>詳解</strong>　<span class="arithmatex">\({(x,0)}={(0,0)}\)</span> ⟺ <span class="arithmatex">\(x=0\)</span>，<span class="arithmatex">\(y\)</span> 任意。kernel 是 <span class="arithmatex">\(\{(0,y)\}=\operatorname{span}\{(0,1)\}\)</span>，是 <span class="arithmatex">\(y\)</span> 軸，不是 <span class="arithmatex">\(x\)</span> 軸。答案<strong>錯（B）</strong>。<span class="arithmatex">\(\operatorname{span}\{(1,0)\}\)</span> 其實是 range，這題在考你分不分得清 kernel 和 range。</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(T{(1,0)}={(1,0)}\ne\mathbf 0\)</span>，所以 <span class="arithmatex">\({(1,0)}\)</span> 根本不在 kernel 裡；<span class="arithmatex">\(T{(0,1)}={(0,0)}\)</span>，<span class="arithmatex">\({(0,1)}\)</span> 才在 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 115 Q2（5 分）</p>
@@ -3217,7 +3194,6 @@ window.MathJax = {
 <p><strong>這題在問什麼</strong>　<span class="arithmatex">\(P\)</span>、<span class="arithmatex">\(Q\)</span> 是兩顆不重疊（沒有共同點）的球。有沒有一個<strong>可逆</strong>的矩陣轉換 <span class="arithmatex">\(T(\mathbf x)=A\mathbf x\)</span>，讓 <span class="arithmatex">\(P\)</span>、<span class="arithmatex">\(Q\)</span> 被送過去以後（the images under <span class="arithmatex">\(T\)</span>）重疊？要簡單說明理由。</p>
 <p><strong>怎麼解</strong>　可逆 ⟹ 一對一（kernel 只有 <span class="arithmatex">\(\mathbf 0\)</span>）。一對一的意思就是「不同的點不會被送到同一個點」，所以兩個沒有共同點的集合，送過去也不會有共同點。用反證法寫。</p>
 <p><strong>詳解</strong>　<strong>不存在。</strong> 假設像重疊，也就是有 <span class="arithmatex">\(\mathbf p\in P\)</span>、<span class="arithmatex">\(\mathbf q\in Q\)</span> 使 <span class="arithmatex">\(T(\mathbf p)=T(\mathbf q)\)</span>。則 <span class="arithmatex">\({T(\mathbf p-\mathbf q)=T(\mathbf p)-T(\mathbf q)=\mathbf 0}\)</span>，<span class="arithmatex">\(\mathbf p-\mathbf q\)</span> 在 kernel 裡。<span class="arithmatex">\(T\)</span> 可逆，kernel 只有 <span class="arithmatex">\(\mathbf 0\)</span>，所以 <span class="arithmatex">\(\mathbf p=\mathbf q\)</span>：這個點同時在 <span class="arithmatex">\(P\)</span> 和 <span class="arithmatex">\(Q\)</span> 裡，和「不重疊」矛盾。</p>
-<p>答案卷可以寫：No. An invertible <span class="arithmatex">\(T\)</span> is one-to-one. If <span class="arithmatex">\(T(\mathbf p)=T(\mathbf q)\)</span> with <span class="arithmatex">\(\mathbf p\in P\)</span> and <span class="arithmatex">\(\mathbf q\in Q\)</span>, then applying <span class="arithmatex">\(T^{-1}\)</span> gives <span class="arithmatex">\(\mathbf p=\mathbf q\)</span>, which contradicts that <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(Q\)</span> do not overlap.</p>
 <p><strong>直覺</strong>　可逆的轉換可以把球拉成橢球、轉方向、翻面，但不會讓兩個不同的點撞在一起。<strong>不可逆</strong>就不一定了：例如投影到 <span class="arithmatex">\(xy\)</span> 平面，上下疊著的兩顆球會被壓成同一個圓盤。</p>
 </div>
 <h4 id="_48">換你試試</h4>
@@ -3285,7 +3261,6 @@ window.MathJax = {
 <p><strong>這題在問什麼</strong>　<span class="arithmatex">\(PDP^{-1}\)</span> 和 <span class="arithmatex">\(D\)</span> 相似，問它們的行列式是不是相等。式子裡有 <span class="arithmatex">\(P^{-1}\)</span>，所以題目默認 <span class="arithmatex">\(P\)</span> 可逆。</p>
 <p><strong>怎麼解</strong>　用行列式的乘法性質 <span class="arithmatex">\({\det(XY)=\det X\det Y}\)</span>，以及 <span class="arithmatex">\({\det(P^{-1})=\frac1{\det P}}\)</span>（<a href="#u2-3">2.3</a>）。</p>
 <p><strong>詳解</strong>　<span class="arithmatex">\(\det(PDP^{-1})=\det P\cdot\det D\cdot\frac1{\det P}=\det D\)</span>。答案<strong>對（A）</strong>。也可以用上面的說法：相似矩陣是同一個轉換，面積（體積）的放大倍率一樣。</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(P=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span>、<span class="arithmatex">\(D=\begin{bmatrix}2&amp;0\\0&amp;3\end{bmatrix}\)</span>：<span class="arithmatex">\(PDP^{-1}=\begin{bmatrix}2&amp;1\\0&amp;3\end{bmatrix}\)</span>，行列式 <span class="arithmatex">\(6=\det D\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 110 Q4（10 分）</p>
@@ -3303,7 +3278,7 @@ window.MathJax = {
 <li>(c) 寫出「幾個矩陣相乘」等於 <span class="arithmatex">\(T\)</span> 的標準矩陣。只要寫成乘積，不用乘開。</li>
 </ul>
 <p><strong>怎麼解</strong>　(a) 同時垂直兩個向量：用外積（<a href="#u6-1">6.1</a>）。(b) 照上面的步驟模板，<span class="arithmatex">\(T(\mathbf v_j)\)</span> 的 <span class="arithmatex">\(B\)</span> 座標排成第 <span class="arithmatex">\(j\)</span> 欄。(c) 用 <span class="arithmatex">\({[T]_S=P[T]_BP^{-1}}\)</span>，而且欄是單位正交的矩陣有 <span class="arithmatex">\(P^{-1}=P^T\)</span>（<a href="#u7-1">7.1</a>）。</p>
-<p><strong>詳解 (a)</strong>　先確認 <span class="arithmatex">\(\mathbf v_1\)</span>、<span class="arithmatex">\(\mathbf v_2\)</span> 符合條件：<span class="arithmatex">\({\mathbf v_1\cdot\mathbf v_2=-\frac{\sqrt2}3+0+\frac{\sqrt2}3=0}\)</span>，<span class="arithmatex">\({\|\mathbf v_1\|^2=\frac49+\frac19+\frac49=1}\)</span>，<span class="arithmatex">\({\|\mathbf v_2\|^2=\frac12+\frac12=1}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p><strong>詳解 (a)</strong>　用外積：</p>
 <div class="arithmatex">\[\mathbf v_1\times\mathbf v_2=\Big(\tfrac{\sqrt2}6,\ \tfrac{2\sqrt2}3,\ -\tfrac{\sqrt2}6\Big)=\tfrac{\sqrt2}6(1,4,-1)\]</div>
 <p>長度 <span class="arithmatex">\({\frac{\sqrt2}6\sqrt{1+16+1}=\frac{\sqrt2}6\cdot3\sqrt2=1}\)</span>，已經是單位向量。取 <span class="arithmatex">\(\mathbf v_3=\frac{\sqrt2}6{(1,4,-1)}\)</span>。</p>
 <p><strong>幾種選法</strong>：在 <span class="arithmatex">\(\mathbb R^3\)</span> 裡，同時垂直 <span class="arithmatex">\(\mathbf v_1\)</span>、<span class="arithmatex">\(\mathbf v_2\)</span> 的向量排成一條通過原點的直線，這條線上長度 1 的向量只有兩個：<span class="arithmatex">\(\pm\frac{\sqrt2}6{(1,4,-1)}\)</span>。答案 <strong>2 種</strong>。</p>
@@ -3317,7 +3292,6 @@ window.MathJax = {
 <p><strong>詳解 (c)</strong>　<span class="arithmatex">\(P=[\mathbf v_1\ \mathbf v_2\ \mathbf v_3]\)</span> 的欄是單位正交的，<span class="arithmatex">\(P^{-1}=P^T\)</span>：</p>
 <div class="arithmatex">\[[T]_S=P\,[T]_B\,P^T\]</div>
 <div class="arithmatex">\[P=\begin{bmatrix}\frac23&amp;-\frac{\sqrt2}2&amp;\frac{\sqrt2}6\\-\frac13&amp;0&amp;\frac{2\sqrt2}3\\-\frac23&amp;-\frac{\sqrt2}2&amp;-\frac{\sqrt2}6\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　讓 <span class="arithmatex">\(P[T]_BP^T\)</span> 作用在 <span class="arithmatex">\(\mathbf v_2\)</span> 上：<span class="arithmatex">\(P^T\mathbf v_2\)</span> 是 <span class="arithmatex">\(\mathbf v_1,\mathbf v_2,\mathbf v_3\)</span> 各自和 <span class="arithmatex">\(\mathbf v_2\)</span> 的內積，等於 <span class="arithmatex">\({(0,1,0)}\)</span>；<span class="arithmatex">\({[T]_B(0,1,0)=(0,-5,0)}\)</span>；<span class="arithmatex">\({P(0,-5,0)=-5\mathbf v_2}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，正是 <span class="arithmatex">\(\mathbf v_2\)</span> 該去的地方。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 109 Q4（6%）</p>
@@ -3589,7 +3563,7 @@ window.MathJax = {
 </ul>
 <p>和是 <span class="arithmatex">\(2\)</span>。行列式沿第 1 列展開：<span class="arithmatex">\(\det A=2(2+2)-1(2+6)+2(2-6)=-8\)</span>。</p>
 <div class="arithmatex">\[\det(\lambda I-A)=\lambda^3-5\lambda^2+2\lambda+8\]</div>
-<p><strong>詳解 3.2</strong>　常數項 8 的因數試 <span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(-1-5-2+8=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。用綜合除法除以 <span class="arithmatex">\((\lambda+1)\)</span>：</p>
+<p><strong>詳解 3.2</strong>　常數項 8 的因數試 <span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(-1-5-2+8=0\)</span>，是根。用綜合除法除以 <span class="arithmatex">\((\lambda+1)\)</span>：</p>
 <table>
 <thead>
 <tr>
@@ -3626,16 +3600,12 @@ window.MathJax = {
 </table>
 <p>商是 <span class="arithmatex">\(\lambda^2-6\lambda+8=(\lambda-2)(\lambda-4)\)</span>，所以</p>
 <div class="arithmatex">\[\lambda=-1,\ 2,\ 4\]</div>
-<p>驗算：和 <span class="arithmatex">\(-1+2+4=5=\operatorname{tr}A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，積 <span class="arithmatex">\((-1)\cdot2\cdot4=-8=\det A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 <p><strong>詳解 3.3</strong>（用外積捷徑）</p>
 <ul>
 <li><span class="arithmatex">\(\lambda=4\)</span>：<span class="arithmatex">\(A-4I=\begin{bmatrix}-2&amp;1&amp;2\\2&amp;-2&amp;-2\\3&amp;1&amp;-3\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\({(2,0,2)}\)</span>，取 <span class="arithmatex">\(\mathbf v={(1,0,1)}\)</span>。</li>
 <li><span class="arithmatex">\(\lambda=2\)</span>：<span class="arithmatex">\(A-2I=\begin{bmatrix}0&amp;1&amp;2\\2&amp;0&amp;-2\\3&amp;1&amp;-1\end{bmatrix}\)</span>，前兩列外積 <span class="arithmatex">\({(-2,4,-2)}\)</span>，取 <span class="arithmatex">\(\mathbf v={(1,-2,1)}\)</span>。</li>
 <li><span class="arithmatex">\(\lambda=-1\)</span>：<span class="arithmatex">\(A+I=\begin{bmatrix}3&amp;1&amp;2\\2&amp;3&amp;-2\\3&amp;1&amp;2\end{bmatrix}\)</span>，第 1、3 列一樣，改用第 1、2 列：外積 <span class="arithmatex">\({(-8,10,7)}\)</span>。</li>
 </ul>
-<p><strong>驗算</strong>　<span class="arithmatex">\(\lambda=-1\)</span> 代回去：</p>
-<div class="arithmatex">\[A\begin{bmatrix}-8\\10\\7\end{bmatrix}=\begin{bmatrix}-16+10+14\\-16+20-14\\-24+10+7\end{bmatrix}=\begin{bmatrix}8\\-10\\-7\end{bmatrix}\]</div>
-<p>正好是 <span class="arithmatex">\(-1\cdot{(-8,10,7)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 113 Q1（15%）</p>
@@ -3648,7 +3618,6 @@ window.MathJax = {
 <p><strong>詳解</strong></p>
 <div class="arithmatex">\[\det(A-\lambda I)=(5-\lambda)\begin{vmatrix}1-\lambda&amp;-2\\-2&amp;4-\lambda\end{vmatrix}\]</div>
 <p>2×2 的部分：<span class="arithmatex">\((1-\lambda)(4-\lambda)-4=\lambda^2-5\lambda=\lambda(\lambda-5)\)</span>。所以 <span class="arithmatex">\(\det(A-\lambda I)=-\lambda(\lambda-5)^2\)</span>，特徵值 <span class="arithmatex">\(0,5,5\)</span>。</p>
-<p><strong>驗算</strong>　和 <span class="arithmatex">\(0+5+5=10=1+5+4\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。有特徵值 0，表示 <span class="arithmatex">\(\det A=0\)</span>：確實第 1 列 <span class="arithmatex">\({(1,0,-2)}\)</span> 和第 3 列 <span class="arithmatex">\({(-2,0,4)}\)</span> 成比例 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 110 Q2（15%）</p>
@@ -3664,7 +3633,6 @@ window.MathJax = {
 <div class="arithmatex">\[\det(A-\lambda I)=(3-\lambda)\big[(2-\lambda)^2-1\big]\]</div>
 <div class="arithmatex">\[=(3-\lambda)(\lambda-1)(\lambda-3)\]</div>
 <p>特徵多項式寫成 <span class="arithmatex">\(\det(\lambda I-A)=(\lambda-3)^2(\lambda-1)\)</span>。兩種寫法差一個負號（3×3 時 <span class="arithmatex">\(\det(A-\lambda I)=-\det(\lambda I-A)\)</span>），都算對，<strong>寫清楚你用的是哪一個</strong>。特徵值 <span class="arithmatex">\(3,3,1\)</span>。</p>
-<p><strong>驗算</strong>　和 <span class="arithmatex">\(3+3+1=7=\operatorname{tr}A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；積 <span class="arithmatex">\(9=\det A=3(4-1)\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_57">換你試試</h4>
 <div class="exq">
@@ -3741,7 +3709,6 @@ window.MathJax = {
 <li>(D)：第 1 欄只有 <span class="arithmatex">\(-1\)</span>，特徵值是 <span class="arithmatex">\(-1\)</span> 和 <span class="arithmatex">\(\begin{bmatrix}5&amp;18\\-2&amp;-7\end{bmatrix}\)</span> 的特徵值（<span class="arithmatex">\({\lambda^2+2\lambda+1=0}\)</span>，<span class="arithmatex">\(-1,-1\)</span>），三重根 <span class="arithmatex">\(-1\)</span>。<span class="arithmatex">\(D+I\)</span> 每一列都是 <span class="arithmatex">\({(0,1,3)}\)</span> 的倍數，rank 1，幾何重數 <span class="arithmatex">\(2&lt;3\)</span>，<strong>不行</strong>。</li>
 </ul>
 <p>答案 <strong>(B)</strong>。</p>
-<p><strong>驗算</strong>　(B) 的三個特徵值和 <span class="arithmatex">\(1+2+3=6=4-1+3=\operatorname{tr}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 107 Q5（30%）</p>
@@ -3769,8 +3736,6 @@ window.MathJax = {
 <li><span class="arithmatex">\(A^T\)</span>：<span class="arithmatex">\(A=PDP^{-1}\)</span> 兩邊轉置，<span class="arithmatex">\(A^T=(P^{-1})^TD^TP^T=(P^T)^{-1}DP^T\)</span>（<span class="arithmatex">\(D\)</span> 是對角矩陣，<span class="arithmatex">\(D^T=D\)</span>）。令 <span class="arithmatex">\(Q=(P^T)^{-1}\)</span>，就是 <span class="arithmatex">\(A^T=QDQ^{-1}\)</span>。</li>
 <li><span class="arithmatex">\(A^{-1}\)</span>：特徵值沒有 0，所以 <span class="arithmatex">\(A\)</span> 可逆。<span class="arithmatex">\(A^{-1}=(PDP^{-1})^{-1}=PD^{-1}P^{-1}\)</span>，<span class="arithmatex">\(D^{-1}=\operatorname{diag}{(\frac12,\frac12,\frac14)}\)</span> 也是對角矩陣。</li>
 </ul>
-<p>答案卷可以寫：Yes. Since <span class="arithmatex">\(A=PDP^{-1}\)</span>, we have <span class="arithmatex">\(A^T=(P^T)^{-1}DP^T\)</span>, so <span class="arithmatex">\(A^T\)</span> is diagonalized by <span class="arithmatex">\((P^T)^{-1}\)</span>. Since 0 is not an eigenvalue, <span class="arithmatex">\(A\)</span> is invertible and <span class="arithmatex">\(A^{-1}=PD^{-1}P^{-1}\)</span>, so <span class="arithmatex">\(A^{-1}\)</span> is diagonalized by the same <span class="arithmatex">\(P\)</span>.</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(A{(1,2,-1)}={(3+2-1,\ 2+8-2,\ -1-2-1)}={(4,8,-4)}=4{(1,2,-1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(A{(-1,1,0)}={(-2,2,0)}=2{(-1,1,0)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_58">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\begin{bmatrix}5&amp;1\\0&amp;5\end{bmatrix}\)</span> 可以對角化嗎？</p>
@@ -3816,7 +3781,6 @@ window.MathJax = {
 <div class="arithmatex">\[A^n=\begin{bmatrix}2-2^n&amp;0&amp;2-2^{n+1}\\2^n-1&amp;2^n&amp;2^n-1\\2^n-1&amp;0&amp;2^{n+1}-1\end{bmatrix}\]</div>
 <p><strong>中正 111 Q4</strong>：代 <span class="arithmatex">\(n=13\)</span>，<span class="arithmatex">\(2^{13}=8192\)</span>：</p>
 <div class="arithmatex">\[A^{13}=\begin{bmatrix}-8190&amp;0&amp;-16382\\8191&amp;8192&amp;8191\\8191&amp;0&amp;16383\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(n=1\)</span> 代進 <span class="arithmatex">\(A^n\)</span> 的公式：<span class="arithmatex">\(\begin{bmatrix}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 114 Q4（15%）</p>
@@ -3836,7 +3800,6 @@ window.MathJax = {
 <div class="arithmatex">\[PD^{11}=\begin{bmatrix}-2048&amp;-1&amp;1\\0&amp;0&amp;1\\-2048&amp;0&amp;5\end{bmatrix}\]</div>
 <p>再右乘 <span class="arithmatex">\(P^{-1}\)</span>，得到 <span class="arithmatex">\(A^{11}=PD^{11}P^{-1}\)</span>：</p>
 <div class="arithmatex">\[A^{11}=\begin{bmatrix}-1&amp;10237&amp;-2047\\0&amp;1&amp;0\\0&amp;10245&amp;-2048\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(A\)</span> 的第 2 列是 <span class="arithmatex">\({(0,1,0)}\)</span>：不管乘幾次，第 2 列都保持 <span class="arithmatex">\({(0,1,0)}\)</span>，答案的第 2 列確實是 <span class="arithmatex">\({(0,1,0)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(A\)</span> 的第 1 欄是 <span class="arithmatex">\({(-1,0,0)}\)</span>，表示 <span class="arithmatex">\({(1,0,0)}\)</span> 是特徵值 <span class="arithmatex">\(-1\)</span> 的特徵向量，所以 <span class="arithmatex">\(A^{11}\)</span> 的第 1 欄是 <span class="arithmatex">\((-1)^{11}{(1,0,0)}={(-1,0,0)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 100 Q4（20%）</p>
@@ -3856,7 +3819,6 @@ window.MathJax = {
 <div class="arithmatex">\[f(B)=14B-10I=\begin{bmatrix}32&amp;28\\-14&amp;-10\end{bmatrix}\]</div>
 <p><strong>詳解 4.2</strong>　<span class="arithmatex">\(B\)</span> 的特徵值是 1、2，所以 <span class="arithmatex">\(f(B)\)</span> 的特徵值是 <span class="arithmatex">\(f(1)=4\)</span>、<span class="arithmatex">\(f(2)=18\)</span>。</p>
 <p><strong>詳解 4.3</strong>　行列式是特徵值的乘積：<span class="arithmatex">\(4\times18=72\)</span>。</p>
-<p><strong>驗算</strong>　直接算行列式：<span class="arithmatex">\(32(-10)-28(-14)=-320+392=72\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；trace <span class="arithmatex">\({32-10=22=4+18}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_59">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}^n\)</span>。</p>
@@ -3900,7 +3862,6 @@ window.MathJax = {
 <div class="arithmatex">\[A=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0&amp;0\\-1&amp;1&amp;-1\\0&amp;0&amp;1\end{bmatrix}\]</div>
 <div class="arithmatex">\[=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\]</div>
 <p>（這題剛好 <span class="arithmatex">\(A=PD\)</span>：<span class="arithmatex">\(P^{-1}\)</span> 和 <span class="arithmatex">\(I\)</span> 只差在第 2 列，而 <span class="arithmatex">\(PD\)</span> 的第 2 欄全是 0，所以乘上 <span class="arithmatex">\(P^{-1}\)</span> 不會變。一般不會這樣，還是要乘。）</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(As_1={(-1,-1,0)}=-s_1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(As_2=\mathbf 0=0\cdot s_2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(As_3={(0,1,1)}=s_3\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 109 Q5（9%）</p>
@@ -3920,7 +3881,6 @@ window.MathJax = {
 <div class="arithmatex">\[=3^{100}\begin{bmatrix}2\\-1\end{bmatrix}\begin{bmatrix}1&amp;1\end{bmatrix}\]</div>
 <div class="arithmatex">\[=3^{100}\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\]</div>
 <p>第二個特徵值是 0，只剩第一項：<span class="arithmatex">\(P\)</span> 的第 1 欄乘上 <span class="arithmatex">\(P^{-1}\)</span> 的第 1 列，再乘 <span class="arithmatex">\(3^{100}\)</span>。</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(A{(2,-1)}={(10-6,\ -6+4)}={(4,-2)}=2{(2,-1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。另一個看法：<span class="arithmatex">\(A+I=\begin{bmatrix}6&amp;6\\-3&amp;-3\end{bmatrix}=3\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\)</span>，而 <span class="arithmatex">\(\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\)</span> 平方還是自己，所以 <span class="arithmatex">\((A+I)^{100}=3^{100}\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_60">換你試試</h4>
 <p><strong>T-1.</strong> 求 2×2 矩陣 <span class="arithmatex">\(A\)</span>：特徵值 1、3，特徵向量 <span class="arithmatex">\({(1,0)}\)</span>、<span class="arithmatex">\({(1,1)}\)</span>。</p>
@@ -3991,7 +3951,6 @@ window.MathJax = {
 <li><span class="arithmatex">\(P(\text{S2})=\frac7{13}-\frac7{13}(0.3)^{1000}\approx\frac7{13}\approx0.5385\)</span></li>
 </ul>
 <p>也就是特徵值 1 的特徵向量 <span class="arithmatex">\({(6,7)}\)</span> 調成總和 1。</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(n=2\)</span> 代進公式：<span class="arithmatex">\({\frac6{13}+\frac7{13}(0.09)=\frac{6.63}{13}=0.51}\)</span>，和 (b) 一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition trap">
 <p class="admonition-title">轉移矩陣有兩種寫法</p>
@@ -4104,8 +4063,7 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<p>第 9 題的符號不常見，兩種解讀都說得通。遇到這種定義不明確的題目，在答案卷上寫出你採用的定義再作答。</p>
-<p><strong>驗算</strong>　第 8 題的兩種情況都舉得出例子：<span class="arithmatex">\({\operatorname{diag}(1,1,2,3)}\)</span> 的 <span class="arithmatex">\({\operatorname{rank}(A-I)=2}\)</span>；把左上角換成 <span class="arithmatex">\(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\({\operatorname{rank}(A-I)=3}\)</span>。兩個矩陣的特徵值都是 1、1、2、3。</p>
+<p>第 9 題的符號不常見，兩種解讀都說得通。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 108 Q3（10%）</p>
@@ -4127,7 +4085,6 @@ window.MathJax = {
 <li>(D) 錯：旋轉 90° 的矩陣 <span class="arithmatex">\(\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}\)</span> 是正交矩陣，但不對稱。</li>
 </ul>
 <p>答案 <strong>(A)</strong>。</p>
-<p><strong>驗算</strong>　(A) 的特徵方程式 <span class="arithmatex">\(\lambda^2-\lambda+1=0\)</span> 判別式 <span class="arithmatex">\(1-4&lt;0\)</span>，特徵值是複數 <span class="arithmatex">\(\frac{1\pm\sqrt3\,i}2\)</span>，兩個矩陣一樣，所以「相同」成立。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 113 Q4（10 分）</p>
@@ -4139,7 +4096,6 @@ window.MathJax = {
 <p><strong>這題在問什麼</strong>　複選題：<span class="arithmatex">\(A^7\)</span> 的特徵值有哪些。</p>
 <p><strong>怎麼解</strong>　<span class="arithmatex">\(A\)</span> 是下三角，特徵值直接讀對角線；<span class="arithmatex">\(A^7\)</span> 的特徵值是 <span class="arithmatex">\(\lambda^7\)</span>。不用真的算 <span class="arithmatex">\(A^7\)</span>。</p>
 <p><strong>詳解</strong>　<span class="arithmatex">\(A\)</span> 的特徵值 <span class="arithmatex">\(2,-1,0.5,0\)</span>。<span class="arithmatex">\(A^7\)</span> 的特徵值是 <span class="arithmatex">\(2^7=128\)</span>、<span class="arithmatex">\((-1)^7=-1\)</span>、<span class="arithmatex">\(0.5^7=\frac1{128}\)</span>、<span class="arithmatex">\(0\)</span>。選項裡有的是 <span class="arithmatex">\(-1\)</span> 和 128，答案 <strong>(b)(e)</strong>。</p>
-<p><strong>驗算</strong>　陷阱選項：(a) 1 是 <span class="arithmatex">\((-1)\)</span> 的偶次方才會出現；(c) 2 是 <span class="arithmatex">\(A\)</span> 的特徵值，不是 <span class="arithmatex">\(A^7\)</span> 的；(d) 64 是 <span class="arithmatex">\(2^6\)</span>，次方算錯才會選。</p>
 </div>
 <h4 id="_61">觀念小考</h4>
 <div class="mcq" data-ans="3">
@@ -4408,8 +4364,6 @@ window.MathJax = {
 <div class="arithmatex">\[\cos\theta=\frac{21}{\sqrt{35}\cdot\frac{\sqrt{110}}2}=\frac{42}{\sqrt{3850}}=\frac{3\sqrt{154}}{55}\]</div>
 <p>（<span class="arithmatex">\(3850=25\times154\)</span>，所以 <span class="arithmatex">\(\frac{42}{\sqrt{3850}}=\frac{42}{5\sqrt{154}}=\frac{42\sqrt{154}}{770}=\frac{3\sqrt{154}}{55}\)</span>。）</p>
 <div class="arithmatex">\[\theta=\cos^{-1}\frac{3\sqrt{154}}{55}\approx47.4^\circ\]</div>
-<p>答案卷可以寫：<span class="arithmatex">\(\theta=\cos^{-1}\frac{42}{\sqrt{3850}}=\cos^{-1}\frac{3\sqrt{154}}{55}\)</span>.</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(\cos\theta\approx0.677\)</span>，在 <span class="arithmatex">\(-1\)</span> 和 1 之間 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；是正的，和內積 21 是正的（夾角小於 90°）一致 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 103 Q3（10%）</p>
@@ -4417,7 +4371,7 @@ window.MathJax = {
 <p>3. (10%) Find the plane containing the points <span class="arithmatex">\(A{(1,2,1)}\)</span>, <span class="arithmatex">\(B{(-1,1,3)}\)</span> and <span class="arithmatex">\(C{(-2,-2,-2)}\)</span> . Hint: the cross product of two vectors <span class="arithmatex">\(\overrightarrow{AB}\)</span> and <span class="arithmatex">\(\overrightarrow{AC}\)</span> is another vector that is orthogonal to the two vectors.</p>
 </div>
 <p><strong>這題在問什麼</strong>　求通過三個點的平面方程式。提示：<span class="arithmatex">\(\overrightarrow{AB}\times\overrightarrow{AC}\)</span> 同時垂直這兩個向量，也就是垂直整個平面，可以當法向量。</p>
-<p><strong>怎麼解</strong>　(1) 兩個邊向量。(2) 外積得法向量 <span class="arithmatex">\(\mathbf n={(a,b,c)}\)</span>。(3) 平面 <span class="arithmatex">\(ax+by+cz=\mathbf n\cdot A\)</span>。(4) 代另外兩點驗算。</p>
+<p><strong>怎麼解</strong>　(1) 兩個邊向量。(2) 外積得法向量 <span class="arithmatex">\(\mathbf n={(a,b,c)}\)</span>。(3) 平面 <span class="arithmatex">\(ax+by+cz=\mathbf n\cdot A\)</span>。</p>
 <p><strong>詳解</strong>　<span class="arithmatex">\(\overrightarrow{AB}={(-2,-1,2)}\)</span>、<span class="arithmatex">\(\overrightarrow{AC}={(-3,-4,-3)}\)</span>。排成兩列：</p>
 <div class="arithmatex">\[\begin{bmatrix}-2&amp;-1&amp;2\\-3&amp;-4&amp;-3\end{bmatrix}\]</div>
 <ul>
@@ -4427,7 +4381,6 @@ window.MathJax = {
 </ul>
 <p><span class="arithmatex">\(\mathbf n={(11,-12,5)}\)</span>，<span class="arithmatex">\(\mathbf n\cdot A=11-24+5=-8\)</span>。平面是</p>
 <div class="arithmatex">\[11x-12y+5z=-8\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(B\)</span>：<span class="arithmatex">\(-11-12+15=-8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(C\)</span>：<span class="arithmatex">\(-22+24-10=-8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 111 Q2（10%）</p>
@@ -4438,8 +4391,6 @@ window.MathJax = {
 <p><strong>怎麼解</strong>　外積。</p>
 <p><strong>詳解</strong>　排成 <span class="arithmatex">\(\begin{bmatrix}0&amp;2&amp;-2\\1&amp;3&amp;0\end{bmatrix}\)</span>：遮第 1 欄 <span class="arithmatex">\(2\cdot0-(-2)\cdot3=6\)</span>；遮第 2 欄 <span class="arithmatex">\(0\cdot0-(-2)\cdot1=2\)</span>，變號得 <span class="arithmatex">\(-2\)</span>；遮第 3 欄 <span class="arithmatex">\(0\cdot3-2\cdot1=-2\)</span>。</p>
 <div class="arithmatex">\[\mathbf u\times\mathbf v=(6,-2,-2)\]</div>
-<p>答案卷可以寫：<span class="arithmatex">\(\mathbf u\times\mathbf v={(6,-2,-2)}\)</span> is orthogonal to both <span class="arithmatex">\(\mathbf u\)</span> and <span class="arithmatex">\(\mathbf v\)</span>. Any nonzero multiple of it, e.g. <span class="arithmatex">\({(3,-1,-1)}\)</span>, also works.</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\({(6,-2,-2)}\cdot{(0,2,-2)}=0-4+4=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\({(6,-2,-2)}\cdot{(1,3,0)}=6-6=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 113 Q1（10 分，可能多選）</p>
@@ -4464,12 +4415,6 @@ window.MathJax = {
 <li>(e) <strong>錯</strong>：(c) 在 <span class="arithmatex">\(\mathbf v\mathbf w\)</span> 平面、(d) 在 <span class="arithmatex">\(\mathbf u\mathbf v\)</span> 平面，一般不相等。外積沒有結合律。</li>
 </ul>
 <p>答案 <strong>(b)(c)(d)</strong>。</p>
-<p><strong>驗算</strong>　拿 <span class="arithmatex">\(\mathbf u={(1,0,0)}\)</span>、<span class="arithmatex">\(\mathbf v={(1,1,0)}\)</span>、<span class="arithmatex">\(\mathbf w={(0,0,-4)}\)</span> 試。<span class="arithmatex">\(\mathbf v\times\mathbf w={(-4,4,0)}\)</span>，三重積 <span class="arithmatex">\(\mathbf u\cdot{(-4,4,0)}=-4\)</span>，符合題目 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<ul>
-<li>(a)：<span class="arithmatex">\(\mathbf u\times\mathbf w={(0,4,0)}\)</span>，<span class="arithmatex">\(\mathbf v\cdot{(0,4,0)}=4\ne-4\)</span>，確實錯 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
-<li>(c)：<span class="arithmatex">\(\mathbf u\times(\mathbf v\times\mathbf w)={(0,0,4)}=-\mathbf w\)</span>，在 <span class="arithmatex">\(\mathbf v\mathbf w\)</span> 平面上 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
-<li>(e)：<span class="arithmatex">\((\mathbf u\times\mathbf v)\times\mathbf w={(0,0,1)}\times{(0,0,-4)}=\mathbf 0\)</span>，和 <span class="arithmatex">\({(0,0,4)}\)</span> 不同，確實錯 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
-</ul>
 </div>
 <h4 id="_68">換你試試</h4>
 <p><strong>T-1.</strong> 求通過 <span class="arithmatex">\({(1,0,0)}\)</span>、<span class="arithmatex">\({(0,2,0)}\)</span>、<span class="arithmatex">\({(0,0,3)}\)</span> 的平面。</p>
@@ -4500,20 +4445,17 @@ window.MathJax = {
 <p>1. (10%) Let <span class="arithmatex">\(\mathbf u={(2,0,1)}\)</span> and <span class="arithmatex">\(\mathbf a={(1,2,3)}\)</span>. Find the vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span> and the vector component of <span class="arithmatex">\(\mathbf u\)</span> orthogonal to <span class="arithmatex">\(\mathbf a\)</span>.</p>
 </div>
 <p><strong>這題在問什麼</strong>　兩題問法一樣（這是 Anton 課本的用語）：vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span> 是 <span class="arithmatex">\(\mathbf u\)</span> 在 <span class="arithmatex">\(\mathbf a\)</span> 方向的投影；vector component of <span class="arithmatex">\(\mathbf u\)</span> orthogonal to <span class="arithmatex">\(\mathbf a\)</span> 是 <span class="arithmatex">\(\mathbf u\)</span> 減掉投影，剩下垂直 <span class="arithmatex">\(\mathbf a\)</span> 的部分。兩個答案都是<strong>向量</strong>。</p>
-<p><strong>怎麼解</strong>　用 6.0 的公式：先算 <span class="arithmatex">\(\mathbf u\cdot\mathbf a\)</span> 和 <span class="arithmatex">\(\mathbf a\cdot\mathbf a\)</span>，投影是 <span class="arithmatex">\(\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\mathbf a\)</span>；垂直分量是 <span class="arithmatex">\(\mathbf u\)</span> 減掉投影；最後驗算垂直分量和 <span class="arithmatex">\(\mathbf a\)</span> 的內積是 0。</p>
+<p><strong>怎麼解</strong>　用 6.0 的公式：先算 <span class="arithmatex">\(\mathbf u\cdot\mathbf a\)</span> 和 <span class="arithmatex">\(\mathbf a\cdot\mathbf a\)</span>，投影是 <span class="arithmatex">\(\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\mathbf a\)</span>；垂直分量是 <span class="arithmatex">\(\mathbf u\)</span> 減掉投影。</p>
 <p><strong>詳解（中正 108）</strong>　<span class="arithmatex">\(\mathbf u\cdot\mathbf a=0+2-1=1\)</span>，<span class="arithmatex">\(\mathbf a\cdot\mathbf a=0+4+1=5\)</span>。</p>
 <ul>
 <li>a) 沿著 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\(\frac15{(0,2,-1)}={(0,\frac25,-\frac15)}\)</span></li>
 <li>b) 垂直 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\({(1,1,1)}-{(0,\frac25,-\frac15)}={(1,\frac35,\frac65)}\)</span></li>
 </ul>
-<p>驗算：<span class="arithmatex">\({(1,\frac35,\frac65)}\cdot{(0,2,-1)}=\frac65-\frac65=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></p>
 <p><strong>詳解（中正 111）</strong>　<span class="arithmatex">\(\mathbf u\cdot\mathbf a=2+0+3=5\)</span>，<span class="arithmatex">\(\mathbf a\cdot\mathbf a=1+4+9=14\)</span>。</p>
 <ul>
 <li>沿著 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\(\frac5{14}{(1,2,3)}={(\frac5{14},\frac57,\frac{15}{14})}\)</span></li>
 <li>垂直 <span class="arithmatex">\(\mathbf a\)</span>：<span class="arithmatex">\({(2,0,1)}-{(\frac5{14},\frac{10}{14},\frac{15}{14})}={(\frac{23}{14},-\frac57,-\frac1{14})}\)</span></li>
 </ul>
-<p>答案卷可以寫：The vector component of <span class="arithmatex">\(\mathbf u\)</span> along <span class="arithmatex">\(\mathbf a\)</span> is <span class="arithmatex">\(\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\|\mathbf a\|^2}\mathbf a=\frac5{14}{(1,2,3)}\)</span>, and the vector component of <span class="arithmatex">\(\mathbf u\)</span> orthogonal to <span class="arithmatex">\(\mathbf a\)</span> is <span class="arithmatex">\(\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u={(\frac{23}{14},-\frac57,-\frac1{14})}\)</span>.</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\({(\frac{23}{14},-\frac57,-\frac1{14})}\cdot{(1,2,3)}=\frac{23-20-3}{14}=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；兩塊加起來是 <span class="arithmatex">\({(2,0,1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 108 Q5（10%）</p>
@@ -4530,7 +4472,6 @@ window.MathJax = {
 <div class="arithmatex">\[\Big\{\tfrac1{\sqrt2}(1,-1,0),\ \tfrac1{\sqrt6}(1,1,-2)\Big\}\]</div>
 <p><strong>詳解 (b)</strong>　<span class="arithmatex">\(\mathbf v\)</span> 投影到 <span class="arithmatex">\(W\)</span>：<span class="arithmatex">\(\frac{\mathbf v\cdot\mathbf w}{\mathbf w\cdot\mathbf w}\mathbf w=\frac23{(1,1,1)}\)</span>。所以投影到 <span class="arithmatex">\(W^\perp\)</span> 是</p>
 <div class="arithmatex">\[\mathbf v-\tfrac23(1,1,1)=\Big(\frac13,-\frac23,\frac13\Big)\]</div>
-<p><strong>驗算</strong>　(a) <span class="arithmatex">\({(1,-1,0)}\cdot{(1,1,-2)}=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，兩個都和 <span class="arithmatex">\({(1,1,1)}\)</span> 垂直 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。(b) 結果和 <span class="arithmatex">\({(1,1,1)}\)</span> 垂直：<span class="arithmatex">\(\frac13-\frac23+\frac13=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。換個方法算，用 (a) 的兩個方向分別投影再相加：<span class="arithmatex">\(\frac12{(1,-1,0)}-\frac16{(1,1,-2)}={(\frac13,-\frac23,\frac13)}\)</span>，一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 110 Q3（10 分）</p>
@@ -4550,7 +4491,6 @@ window.MathJax = {
 </ul>
 <p>相加：</p>
 <div class="arithmatex">\[\frac16(1,2,1)+\frac12(1,0,-1)=\Big(\frac23,\frac13,-\frac13\Big)\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(\mathbf q\)</span> 減掉投影是 <span class="arithmatex">\({(\frac13,-\frac13,\frac13)}\)</span>，和 <span class="arithmatex">\({(1,2,1)}\)</span>、<span class="arithmatex">\({(1,0,-1)}\)</span> 的內積都是 0 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。從 <span class="arithmatex">\(\mathbf q\)</span> 到這個點的連線垂直平面，所以它確實是最近的點。</p>
 </div>
 <div class="admonition trap">
 <p class="admonition-title">投影到平面：基底要先正交</p>
@@ -4620,7 +4560,6 @@ window.MathJax = {
 <li>第 3 列：<span class="arithmatex">\(\mathbf q_3\cdot\mathbf a_3=\frac1{\sqrt2}\)</span></li>
 </ul>
 <div class="arithmatex">\[R=\begin{bmatrix}\sqrt3&amp;\frac2{\sqrt3}&amp;\frac1{\sqrt3}\\0&amp;\frac2{\sqrt6}&amp;\frac1{\sqrt6}\\0&amp;0&amp;\frac1{\sqrt2}\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(R\)</span> 的對角線就是 <span class="arithmatex">\(\|\mathbf v_1\|,\|\mathbf v_2\|,\|\mathbf v_3\|\)</span>：<span class="arithmatex">\(\sqrt3\)</span>、<span class="arithmatex">\(\frac2{\sqrt6}=\frac{\sqrt6}3\)</span>、<span class="arithmatex">\(\frac1{\sqrt2}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(QR\)</span> 的第 2 欄是 <span class="arithmatex">\(\frac2{\sqrt3}\mathbf q_1+\frac2{\sqrt6}\mathbf q_2=\frac23{(1,1,1)}+\frac13{(-2,1,1)}={(0,1,1)}=\mathbf a_2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 112 Q3（10 分）</p>
@@ -4629,16 +4568,13 @@ window.MathJax = {
 </div>
 <p><strong>這題在問什麼</strong>　題目給了 <span class="arithmatex">\(A\)</span> 和它化簡後的 RREF <span class="arithmatex">\(R\)</span>，要 <span class="arithmatex">\(A\)</span> 的 row space 的單位正交基底。</p>
 <p><strong>注意：題目印的 <span class="arithmatex">\(R\)</span> 錯了一個正負號</strong>。自己化簡一次：第 2 列減 2 倍第 1 列得 <span class="arithmatex">\({(0,0,-1,9)}\)</span>，乘 <span class="arithmatex">\(-1\)</span> 得 <span class="arithmatex">\({(0,0,1,-9)}\)</span>；第 3 列減第 1 列也是 <span class="arithmatex">\({(0,0,1,-9)}\)</span>。所以 <span class="arithmatex">\(R\)</span> 的第 2 列應該是 <span class="arithmatex">\({(0,0,1,-9)}\)</span>。印出來的 <span class="arithmatex">\({(0,0,1,9)}\)</span> 根本不在 <span class="arithmatex">\(A\)</span> 的 row space 裡。</p>
-<p><strong>怎麼解</strong>　row space 的基底是 RREF 的非零列（<a href="#u3-4">3.4</a>），再 Gram–Schmidt、正規化。考試時先花半分鐘驗一下題目給的 <span class="arithmatex">\(R\)</span>；發現印錯，就在答案卷上寫出來，用正確的列作答。</p>
+<p><strong>怎麼解</strong>　row space 的基底是 RREF 的非零列（<a href="#u3-4">3.4</a>），再 Gram–Schmidt、正規化。題目給的 <span class="arithmatex">\(R\)</span> 印錯了，用上面自己化簡出來的列作答。</p>
 <p><strong>詳解</strong>　<span class="arithmatex">\(\mathbf r_1={(1,2,0,2)}\)</span>、<span class="arithmatex">\(\mathbf r_2={(0,0,1,-9)}\)</span>。</p>
 <ul>
 <li><span class="arithmatex">\(\mathbf r_1\cdot\mathbf r_1=1+4+0+4=9\)</span>，<span class="arithmatex">\(\mathbf q_1=\frac13{(1,2,0,2)}\)</span>。</li>
 <li><span class="arithmatex">\(\mathbf r_2\cdot\mathbf r_1=-18\)</span>，所以 <span class="arithmatex">\(\mathbf r_2-\frac{-18}9\mathbf r_1=\mathbf r_2+2\mathbf r_1={(2,4,1,-5)}\)</span>，長度 <span class="arithmatex">\(\sqrt{4+16+1+25}=\sqrt{46}\)</span>。</li>
 </ul>
 <p>答案：<span class="arithmatex">\(\{\frac13{(1,2,0,2)},\ \frac1{\sqrt{46}}{(2,4,1,-5)}\}\)</span>。</p>
-<p>答案卷可以寫：Note: the RREF of <span class="arithmatex">\(A\)</span> is actually <span class="arithmatex">\(\begin{bmatrix}1&amp;2&amp;0&amp;2\\0&amp;0&amp;1&amp;-9\\0&amp;0&amp;0&amp;0\end{bmatrix}\)</span> (row 2 of the given <span class="arithmatex">\(R\)</span> has a sign error). An orthonormal basis for the row space of <span class="arithmatex">\(A\)</span> is <span class="arithmatex">\(\{\frac13{(1,2,0,2)},\ \frac1{\sqrt{46}}{(2,4,1,-5)}\}\)</span>.</p>
-<p>照印錯的 <span class="arithmatex">\(R\)</span> 硬算，第二個向量會變成 <span class="arithmatex">\(\frac1{\sqrt{46}}{(-2,-4,1,5)}\)</span>。把更正寫在答案卷上，閱卷的人就知道你會。</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\({(2,4,1,-5)}\cdot{(1,2,0,2)}=2+8+0-10=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。而且 <span class="arithmatex">\({(2,4,1,-5)}\)</span> 剛好就是 <span class="arithmatex">\(A\)</span> 的第 2 列，確定在 row space 裡 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 <p>小技巧：<strong>還沒正規化時用 <span class="arithmatex">\(\frac{\mathbf r_2\cdot\mathbf r_1}{\mathbf r_1\cdot\mathbf r_1}\)</span></strong>，避免一開始就出現根號。</p>
 </div>
 <div class="admonition example">
@@ -4658,7 +4594,6 @@ window.MathJax = {
 </ul>
 <div class="arithmatex">\[\varphi_3=x^2-\frac{2/3}{2}\cdot1-0\cdot x=x^2-\frac13\]</div>
 <p>答案 <span class="arithmatex">\(\{1,\ x,\ x^2-\frac13\}\)</span>（這就是 Legendre 多項式，只差倍數）。</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(\langle\varphi_3,1\rangle=\int_{-1}^1(x^2-\frac13)\,dx=\frac23-\frac23=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\(\langle\varphi_3,x\rangle=\int_{-1}^1(x^3-\frac x3)\,dx=0\)</span>（奇函數）<svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_71">換你試試</h4>
 <p><strong>T-1.</strong> 對 <span class="arithmatex">\(\mathbf a_1={(1,1,0)}\)</span>、<span class="arithmatex">\(\mathbf a_2={(1,0,1)}\)</span> 做 Gram–Schmidt。</p>
@@ -4736,7 +4671,6 @@ window.MathJax = {
 <p>兩式各除以公因數：<span class="arithmatex">\(3x+2y=-6\)</span>、<span class="arithmatex">\(4x+5y=-1\)</span>。第一式乘 4、第二式乘 3 再相減：<span class="arithmatex">\(-7y=-21\)</span>，<span class="arithmatex">\(y=3\)</span>，<span class="arithmatex">\(x=-4\)</span>。<span class="arithmatex">\(\hat{\mathbf x}={(-4,3)}\)</span>。</p>
 <p><strong>詳解 2.2</strong>　<span class="arithmatex">\(\hat{\mathbf b}=A\hat{\mathbf x}={(-8+3,\ 8+0,\ -8+9)}={(-5,8,1)}\)</span>。</p>
 <p>投影就是 <span class="arithmatex">\(\mathbf b\)</span> 自己！表示 <span class="arithmatex">\(\mathbf b\)</span> 本來就在 column space 裡，<span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> 其實有解，最小平方解就是真正的解，誤差 0。這題在考你知不知道「<span class="arithmatex">\(\mathbf b\)</span> 在 <span class="arithmatex">\(\operatorname{Col}(A)\)</span> 裡時，最小平方解就是解」（中正 112 Q1(j) 的選項 (1)，本節的 C-1）。</p>
-<p><strong>驗算</strong>　誤差 <span class="arithmatex">\(\mathbf b-A\hat{\mathbf x}=\mathbf 0\)</span>，當然和每一欄都垂直 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。代回原方程組：<span class="arithmatex">\(2(-4)+3=-5\)</span>、<span class="arithmatex">\(-2(-4)=8\)</span>、<span class="arithmatex">\(2(-4)+3\cdot3=1\)</span>，三條都成立 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 108 Q3（8%）</p>
@@ -4754,7 +4688,6 @@ window.MathJax = {
 <div class="arithmatex">\[\begin{bmatrix}20&amp;2\\2&amp;3\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}30\\-11\end{bmatrix}\]</div>
 <p>第一式除以 2 得 <span class="arithmatex">\(b=15-10a\)</span>，代入第二式：<span class="arithmatex">\(2a+45-30a=-11\)</span>，<span class="arithmatex">\(a=2\)</span>，<span class="arithmatex">\(b=-5\)</span>。</p>
 <div class="arithmatex">\[y=2x-5\]</div>
-<p><strong>驗算</strong>　殘差（<span class="arithmatex">\(y_i\)</span> 減直線的值）：<span class="arithmatex">\(-11-(-9)=-2\)</span>、<span class="arithmatex">\(-2-(-5)=3\)</span>、<span class="arithmatex">\(2-3=-1\)</span>。殘差加起來 <span class="arithmatex">\(-2+3-1=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；殘差和 <span class="arithmatex">\(x_i\)</span> 的內積 <span class="arithmatex">\({(-2)(-2)+0\cdot3+4(-1)=0}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。誤差和 <span class="arithmatex">\(A\)</span> 的兩欄都垂直，正是正規方程式要的。</p>
 </div>
 <h4 id="_72">換你試試</h4>
 <p><strong>T-1.</strong> 求配合 <span class="arithmatex">\({(0,1)}\)</span>、<span class="arithmatex">\({(1,3)}\)</span>、<span class="arithmatex">\({(2,4)}\)</span> 的最小平方直線。</p>
@@ -4824,7 +4757,6 @@ window.MathJax = {
 <li><span class="arithmatex">\(\|f\|=\sqrt{\int_0^1x^2\,dx}=\sqrt{\frac13}=\frac1{\sqrt3}\)</span></li>
 <li><span class="arithmatex">\(\|g\|=\sqrt{\int_0^1x^4\,dx}=\sqrt{\frac15}=\frac1{\sqrt5}\)</span></li>
 </ul>
-<p><strong>驗算</strong>　Cauchy–Schwarz：<span class="arithmatex">\(|\langle f,g\rangle|\le\|f\|\,\|g\|\)</span>。<span class="arithmatex">\(\frac14=0.25\)</span>，<span class="arithmatex">\(\frac1{\sqrt{15}}\approx0.258\)</span>，成立 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 115 Q6（10 分）</p>
@@ -4842,8 +4774,6 @@ window.MathJax = {
 <li>(2) <strong>不是</strong>：<span class="arithmatex">\(\langle-I,-I\rangle=\operatorname{tr}(-2I)=-4\lt0\)</span>，違反正定。（也不線性：<span class="arithmatex">\(\langle2A,B\rangle=\operatorname{tr}(2A+B)\)</span>，一般不等於 <span class="arithmatex">\(2\operatorname{tr}(A+B)\)</span>。）</li>
 <li>(3) <strong>不是</strong>：<span class="arithmatex">\(f=1\)</span> 時 <span class="arithmatex">\(f'=0\)</span>，<span class="arithmatex">\(\langle1,1\rangle=\int_0^10\,dx=0\)</span>，但 1 不是零多項式，違反正定。（也不對稱：<span class="arithmatex">\(\langle x,1\rangle=\int_0^11\,dx=1\)</span>，<span class="arithmatex">\(\langle1,x\rangle=\int_0^10\,dx=0\)</span>。）</li>
 </ul>
-<p>答案卷可以寫：(1) Not an inner product: <span class="arithmatex">\(\langle{(0,1)},{(0,1)}\rangle=-1\lt0\)</span> violates positivity. (2) Not an inner product: <span class="arithmatex">\(\langle-I,-I\rangle=\operatorname{tr}(-2I)=-4\lt0\)</span>. (3) Not an inner product: <span class="arithmatex">\(\langle1,1\rangle=\int_0^1 0\,dx=0\)</span> but <span class="arithmatex">\(1\ne0\)</span>.</p>
-<p><strong>驗算</strong>　反例要確認兩件事：用的不是零向量，算出來真的違反條件。<span class="arithmatex">\({(0,1)}\)</span>、<span class="arithmatex">\(-I\)</span>、常數多項式 1 都不是零 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；三個值 <span class="arithmatex">\(-1\)</span>、<span class="arithmatex">\(-4\)</span>、0 都違反「非零向量和自己的內積要大於 0」<svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 113 Q5（10 分）</p>
@@ -4856,8 +4786,6 @@ window.MathJax = {
 <p><strong>詳解</strong>　<span class="arithmatex">\(\mathbf u\cdot\mathbf u=\frac14x^2+\frac1{16}y^2=1\)</span>，也就是</p>
 <div class="arithmatex">\[\frac{x^2}{4}+\frac{y^2}{16}=1\]</div>
 <p>這是<strong>橢圓</strong>：和 <span class="arithmatex">\(x\)</span> 軸交在 <span class="arithmatex">\({(\pm2,0)}\)</span>，和 <span class="arithmatex">\(y\)</span> 軸交在 <span class="arithmatex">\({(0,\pm4)}\)</span>，圖在下面。換了內積，「圓」的形狀就變了。</p>
-<p>答案卷可以寫：The unit circle is <span class="arithmatex">\(\{(x,y):\frac{x^2}{4}+\frac{y^2}{16}=1\}\)</span>, an ellipse with <span class="arithmatex">\(x\)</span>-intercepts <span class="arithmatex">\(\pm2\)</span> and <span class="arithmatex">\(y\)</span>-intercepts <span class="arithmatex">\(\pm4\)</span>. 再附上圖。</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\({(2,0)}\)</span>：<span class="arithmatex">\(\frac14\cdot4+0=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；<span class="arithmatex">\({(0,4)}\)</span>：<span class="arithmatex">\(0+\frac1{16}\cdot16=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <p>中正 113 Q5 要畫的圖：</p>
 <figure class="fig">
@@ -5143,8 +5071,6 @@ window.MathJax = {
 <p>所以 <span class="arithmatex">\(B^TB=I\)</span>，<strong><span class="arithmatex">\(B\)</span> 是正交矩陣</strong>，而且</p>
 <div class="arithmatex">\[B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&amp;\frac12\\-\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\]</div>
 <p><span class="arithmatex">\(B\)</span> 其實是逆時針轉 30° 的旋轉矩陣（<span class="arithmatex">\(\cos30^\circ=\frac{\sqrt3}2\)</span>、<span class="arithmatex">\(\sin30^\circ=\frac12\)</span>），反矩陣就是順時針轉回 30°。</p>
-<p>答案卷可以寫：<span class="arithmatex">\(B^TB=I\)</span>, so <span class="arithmatex">\(B\)</span> is orthogonal and <span class="arithmatex">\(B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&amp;\frac12\\-\frac12&amp;\frac{\sqrt3}2\end{bmatrix}\)</span>.</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(BB^{-1}\)</span> 的 (1,1) 格：<span class="arithmatex">\(\frac{\sqrt3}2\cdot\frac{\sqrt3}2+(-\frac12)(-\frac12)=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>；(1,2) 格：<span class="arithmatex">\(\frac{\sqrt3}2\cdot\frac12+(-\frac12)\cdot\frac{\sqrt3}2=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <p>正交矩陣的其他考古題：中山 111 Q2 的旋轉矩陣在 <a href="#u4-2">4.2</a>；中正 109 Q4、110 Q4（補第三個向量，湊成單位正交基底）在 <a href="#u4-4">4.4</a>。</p>
 <h3 id="u7-2">7.2 正交對角化</h3>
@@ -5175,14 +5101,6 @@ window.MathJax = {
 <p>三個向量的長度是 <span class="arithmatex">\(\sqrt3\)</span>、<span class="arithmatex">\(\sqrt2\)</span>、<span class="arithmatex">\(\sqrt6\)</span>，正規化後排起來：</p>
 <div class="arithmatex">\[P=\begin{bmatrix}-\frac1{\sqrt3}&amp;-\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\-\frac1{\sqrt3}&amp;\frac1{\sqrt2}&amp;\frac1{\sqrt6}\\\frac1{\sqrt3}&amp;0&amp;\frac2{\sqrt6}\end{bmatrix}\]</div>
 <div class="arithmatex">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;-2&amp;0\\0&amp;0&amp;-2\end{bmatrix}\]</div>
-<p>答案卷可以寫：<span class="arithmatex">\(A=PDP^T\)</span> with the <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(D\)</span> above; the columns of <span class="arithmatex">\(P\)</span> are orthonormal eigenvectors for <span class="arithmatex">\(\lambda=1,-2,-2\)</span>.</p>
-<p><strong>驗算</strong>　兩兩垂直：</p>
-<ul>
-<li><span class="arithmatex">\({(-1,-1,1)}\cdot{(-1,1,0)}=1-1+0=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
-<li><span class="arithmatex">\({(-1,-1,1)}\cdot{(1,1,2)}=-1-1+2=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
-<li><span class="arithmatex">\({(-1,1,0)}\cdot{(1,1,2)}=-1+1+0=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
-</ul>
-<p>特徵向量：<span class="arithmatex">\(A{(-1,-1,1)}={(1-1-1,\ -1+1-1,\ 1+1-1)}={(-1,-1,1)}\)</span>，乘了 1 倍 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 104 Q5（16%）</p>
@@ -5208,7 +5126,6 @@ window.MathJax = {
 <div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt{4-2\sqrt2}}&amp;\frac1{\sqrt{4+2\sqrt2}}&amp;0\\\frac{-1+\sqrt2}{\sqrt{4-2\sqrt2}}&amp;\frac{-1-\sqrt2}{\sqrt{4+2\sqrt2}}&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
 <div class="arithmatex">\[Q^TAQ=\begin{bmatrix}-1+\sqrt2&amp;0&amp;0\\0&amp;-1-\sqrt2&amp;0\\0&amp;0&amp;3\end{bmatrix}\]</div>
 <p>數字醜沒關係，寫清楚「每一欄除以自己的長度」就拿得到分。</p>
-<p><strong>驗算</strong>　前兩個向量的內積：<span class="arithmatex">\(1+(-1+\sqrt2)(-1-\sqrt2)=1+(1-2)=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(\lambda=-1+\sqrt2\)</span> 代進第 2 條方程式 <span class="arithmatex">\(x_1+(-2-\lambda)x_2=0\)</span>：<span class="arithmatex">\(1+(-1-\sqrt2)(-1+\sqrt2)=1+(1-2)=0\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，也成立。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 108 Q4（7%）</p>
@@ -5224,7 +5141,6 @@ window.MathJax = {
 <div class="arithmatex">\[\mathbf q_2\mathbf q_2^T=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
 <div class="arithmatex">\[A=4\cdot\frac12\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}+2\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
 <div class="arithmatex">\[=\begin{bmatrix}2&amp;2&amp;0\\2&amp;2&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(A\)</span> 對稱 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。<span class="arithmatex">\(A\mathbf v_1={(4,4,0)}=4\mathbf v_1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(A\mathbf v_2={(0,0,2)}=2\mathbf v_2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(A\mathbf v_3={(0,0,0)}=0\cdot\mathbf v_3\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 115 Q4（5 分）</p>
@@ -5235,8 +5151,6 @@ window.MathJax = {
 <p><strong>怎麼解</strong>　三個特徵值都不同。對稱矩陣「不同特徵值的特徵向量一定垂直」（7.0），所以檢查這三個向量是不是兩兩垂直。</p>
 <p><strong>詳解</strong>　<span class="arithmatex">\(v_1\cdot v_3=0\cdot(-3)+1\cdot2+(-1)(-2)=4\ne0\)</span>，不垂直，所以<strong>沒有</strong>這樣的對稱矩陣。（<span class="arithmatex">\(v_2\cdot v_3=-6\)</span> 也不是 0。）</p>
 <p>其實還有更強的理由：<span class="arithmatex">\(v_3=2v_1-\frac32v_2\)</span>，三個向量線性相依。不同特徵值的特徵向量一定線性獨立（這也是 <a href="#u5-2">5.2</a>「特徵值全部不同就一定能對角化」的原因），所以<strong>任何</strong> 3×3 矩陣，對稱或不對稱，都不可能有這三組特徵值和特徵向量。</p>
-<p>答案卷可以寫：No. For a symmetric matrix, eigenvectors corresponding to distinct eigenvalues must be orthogonal, but <span class="arithmatex">\(v_1\cdot v_3=0+2+2=4\ne0\)</span>. (In fact <span class="arithmatex">\(v_3=2v_1-\frac32v_2\)</span>, so no <span class="arithmatex">\(3\times3\)</span> matrix at all can have these eigenpairs.)</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(v_3=2v_1-\frac32v_2\)</span>：<span class="arithmatex">\(2{(0,1,-1)}-\frac32{(2,0,0)}={(-3,2,-2)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。如果真的有這樣的 <span class="arithmatex">\(A\)</span>，<span class="arithmatex">\(Av_3=2(-1)v_1-\frac32\cdot3v_2={(-9,-2,2)}\)</span>，但應該等於 <span class="arithmatex">\(7v_3={(-21,14,-14)}\)</span>，矛盾 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_78">換你試試</h4>
 <p><strong>T-1.</strong> 正交對角化 <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\)</span>。</p>
@@ -5278,7 +5192,6 @@ window.MathJax = {
 <div class="arithmatex">\[U=\begin{bmatrix}\frac1{\sqrt2}&amp;\frac1{\sqrt2}&amp;0\\\frac1{\sqrt2}&amp;-\frac1{\sqrt2}&amp;0\\0&amp;0&amp;1\end{bmatrix},\quad\Sigma=\begin{bmatrix}2&amp;0\\0&amp;0\\0&amp;0\end{bmatrix}\]</div>
 <div class="arithmatex">\[V^T=\begin{bmatrix}\frac1{\sqrt2}&amp;\frac1{\sqrt2}\\\frac1{\sqrt2}&amp;-\frac1{\sqrt2}\end{bmatrix}\]</div>
 <p><span class="arithmatex">\(\Sigma\)</span> 和 <span class="arithmatex">\(A\)</span> 一樣是 <span class="arithmatex">\(3\times2\)</span>。</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(\|\mathbf u_1\|=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。reduced 形式乘回來：<span class="arithmatex">\(2\mathbf u_1\mathbf v_1^T=2\cdot\frac12\begin{bmatrix}1&amp;1\\1&amp;1\\0&amp;0\end{bmatrix}=A\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 115 Q7（10 分）</p>
@@ -5292,10 +5205,9 @@ window.MathJax = {
 <p>(2) (2 pt) Compute the rank 1 approximation of <span class="arithmatex">\(A\)</span>.</p>
 </div>
 <p><strong>這題在問什麼</strong>　已經告訴你 <span class="arithmatex">\(A^TA=QDQ^T\)</span>：<span class="arithmatex">\(D\)</span> 是 <span class="arithmatex">\(A^TA\)</span> 的特徵值，<span class="arithmatex">\(Q\)</span> 的欄是單位特徵向量。(1) 求 reduced SVD；(2) 求最接近 <span class="arithmatex">\(A\)</span> 的 rank 1 矩陣。</p>
-<p><strong>怎麼解</strong>　<span class="arithmatex">\(D\)</span> 給了 <span class="arithmatex">\(\sigma_i^2\)</span>，<span class="arithmatex">\(Q\)</span> 給了 <span class="arithmatex">\(\mathbf v_i\)</span>，剩下用 <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>。但<strong>先檢查題目給的資料是否吻合</strong>。</p>
-<p><strong>先檢查題目</strong>　用印出來的 <span class="arithmatex">\(A\)</span> 算 <span class="arithmatex">\(A^TA\)</span> 的第 (1,2) 格：<span class="arithmatex">\(A\)</span> 的第 1 欄 <span class="arithmatex">\({(2,-4)}\)</span> 和第 2 欄 <span class="arithmatex">\({(-2,-9)}\)</span> 的內積是 <span class="arithmatex">\(-4+36=32\)</span>。用 <span class="arithmatex">\(QDQ^T=144\mathbf q_1\mathbf q_1^T+9\mathbf q_2\mathbf q_2^T\)</span> 算同一格：<span class="arithmatex">\(144\cdot\frac{1\cdot2}9+9\cdot\frac{2\cdot(-2)}9=32-4=28\)</span>。<strong>對不上</strong>。</p>
-<p>如果 <span class="arithmatex">\(a_{22}=-8\)</span>，內積變成 <span class="arithmatex">\(-4+32=28\)</span>，其他格也全部吻合，所以題目的 <span class="arithmatex">\(-9\)</span> 應該是 <span class="arithmatex">\(-8\)</span> 的印刷錯誤。在答案卷上寫一句再作答：</p>
-<p>答案卷可以寫：Note: the given <span class="arithmatex">\(Q\)</span> and <span class="arithmatex">\(D\)</span> force the second row of <span class="arithmatex">\(A\)</span> to be <span class="arithmatex">\({(-4,-8,-8)}\)</span>, so the entry <span class="arithmatex">\(-9\)</span> seems to be a typo. I use <span class="arithmatex">\(a_{22}=-8\)</span> below.</p>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\(D\)</span> 給了 <span class="arithmatex">\(\sigma_i^2\)</span>，<span class="arithmatex">\(Q\)</span> 給了 <span class="arithmatex">\(\mathbf v_i\)</span>，剩下用 <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>。不過題目的 <span class="arithmatex">\(A\)</span> 有一格印錯，要先找出來。</p>
+<p><strong>題目印錯了</strong>　用印出來的 <span class="arithmatex">\(A\)</span> 算 <span class="arithmatex">\(A^TA\)</span> 的第 (1,2) 格：<span class="arithmatex">\(A\)</span> 的第 1 欄 <span class="arithmatex">\({(2,-4)}\)</span> 和第 2 欄 <span class="arithmatex">\({(-2,-9)}\)</span> 的內積是 <span class="arithmatex">\(-4+36=32\)</span>。用 <span class="arithmatex">\(QDQ^T=144\mathbf q_1\mathbf q_1^T+9\mathbf q_2\mathbf q_2^T\)</span> 算同一格：<span class="arithmatex">\(144\cdot\frac{1\cdot2}9+9\cdot\frac{2\cdot(-2)}9=32-4=28\)</span>。<strong>對不上</strong>。</p>
+<p>如果 <span class="arithmatex">\(a_{22}=-8\)</span>，內積變成 <span class="arithmatex">\(-4+32=28\)</span>，其他格也全部吻合，所以題目的 <span class="arithmatex">\(-9\)</span> 應該是 <span class="arithmatex">\(-8\)</span> 的印刷錯誤，下面用 <span class="arithmatex">\(a_{22}=-8\)</span> 作答。</p>
 <p><strong>詳解 (1)</strong>　用 <span class="arithmatex">\(A=\begin{bmatrix}2&amp;-2&amp;1\\-4&amp;-8&amp;-8\end{bmatrix}\)</span>。</p>
 <ul>
 <li>奇異值：<span class="arithmatex">\(\sigma_1=\sqrt{144}=12\)</span>、<span class="arithmatex">\(\sigma_2=\sqrt9=3\)</span>（0 不放進 reduced SVD）。</li>
@@ -5307,8 +5219,6 @@ window.MathJax = {
 <p><strong>詳解 (2)</strong>　rank 1 近似只留最大的奇異值那一項：</p>
 <div class="arithmatex">\[12\,\mathbf u_1\mathbf v_1^T=12\begin{bmatrix}0\\-1\end{bmatrix}\cdot\frac13\begin{bmatrix}1&amp;2&amp;2\end{bmatrix}\]</div>
 <div class="arithmatex">\[=\begin{bmatrix}0&amp;0&amp;0\\-4&amp;-8&amp;-8\end{bmatrix}\]</div>
-<p><strong>驗算</strong>　<span class="arithmatex">\(\mathbf u_1={(0,-1)}\)</span>、<span class="arithmatex">\(\mathbf u_2={(1,0)}\)</span> 長度都是 1、互相垂直 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。三個矩陣乘回來：第 1 列 <span class="arithmatex">\(3\cdot\frac13{(2,-2,1)}={(2,-2,1)}\)</span>，第 2 列 <span class="arithmatex">\(-12\cdot\frac13{(1,2,2)}={(-4,-8,-8)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<p>如果硬用印錯的 <span class="arithmatex">\(A\)</span>：<span class="arithmatex">\(A\mathbf v_1=\frac13{(0,-38)}\)</span>，<span class="arithmatex">\(\mathbf u_1={(0,-\frac{19}{18})}\)</span>，長度不是 1。步驟模板第 6 步的驗算就會抓到。</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 115 Q3（15%）</p>
@@ -5321,12 +5231,10 @@ window.MathJax = {
 <p><strong>怎麼解</strong>　rank 1 矩陣就是「只有一個方向」的矩陣：每一欄都是同一個向量的倍數（<span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的樣子）。最快的做法是<strong>按欄拆開</strong>：每個矩陣只留 <span class="arithmatex">\(\mathbf M\)</span> 的一欄，其他欄補 0。</p>
 <p><strong>詳解</strong></p>
 <div class="arithmatex">\[\mathbf B=\begin{bmatrix}1&amp;0\\1&amp;0\end{bmatrix},\qquad\mathbf C=\begin{bmatrix}0&amp;-1\\0&amp;1\end{bmatrix}\]</div>
-<p><span class="arithmatex">\(\mathbf B\)</span>、<span class="arithmatex">\(\mathbf C\)</span> 都不是零矩陣，而且只有一欄非零，rank 都是 1；<span class="arithmatex">\(\mathbf B+\mathbf C=\mathbf M\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。按列拆也可以：<span class="arithmatex">\(\begin{bmatrix}1&amp;-1\\0&amp;0\end{bmatrix}+\begin{bmatrix}0&amp;0\\1&amp;1\end{bmatrix}\)</span>。</p>
+<p><span class="arithmatex">\(\mathbf B\)</span>、<span class="arithmatex">\(\mathbf C\)</span> 都不是零矩陣，而且只有一欄非零，rank 都是 1；<span class="arithmatex">\(\mathbf B+\mathbf C=\mathbf M\)</span>。按列拆也可以：<span class="arithmatex">\(\begin{bmatrix}1&amp;-1\\0&amp;0\end{bmatrix}+\begin{bmatrix}0&amp;0\\1&amp;1\end{bmatrix}\)</span>。</p>
 <p><strong>用 SVD 的看法</strong>：<span class="arithmatex">\(\mathbf M^T\mathbf M=2I\)</span>，<span class="arithmatex">\(\sigma_1=\sigma_2=\sqrt2\)</span>，</p>
 <div class="arithmatex">\[\mathbf M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T\]</div>
 <p>兩項各是 rank 1。<span class="arithmatex">\(\mathbf M^T\mathbf M=2I\)</span> 時，任何一對單位正交的 <span class="arithmatex">\(\mathbf v_1,\mathbf v_2\)</span> 都可以；取 <span class="arithmatex">\(\mathbf v_1={(1,0)}\)</span>、<span class="arithmatex">\(\mathbf v_2={(0,1)}\)</span>，得 <span class="arithmatex">\(\mathbf u_1=\frac1{\sqrt2}{(1,1)}\)</span>、<span class="arithmatex">\(\mathbf u_2=\frac1{\sqrt2}{(-1,1)}\)</span>，兩項正好就是上面按欄拆的 <span class="arithmatex">\(\mathbf B\)</span>、<span class="arithmatex">\(\mathbf C\)</span>。</p>
-<p>答案卷可以寫：<span class="arithmatex">\(\mathbf B=\begin{bmatrix}1&amp;0\\1&amp;0\end{bmatrix}\)</span> and <span class="arithmatex">\(\mathbf C=\begin{bmatrix}0&amp;-1\\0&amp;1\end{bmatrix}\)</span>. Each has exactly one nonzero column, so <span class="arithmatex">\(\operatorname{rank}\mathbf B=\operatorname{rank}\mathbf C=1\)</span>, and <span class="arithmatex">\(\mathbf B+\mathbf C=\mathbf M\)</span>.</p>
-<p><strong>驗算</strong>　<span class="arithmatex">\(\det\mathbf B=0\)</span>、<span class="arithmatex">\(\det\mathbf C=0\)</span>，不是滿秩；又都不是零矩陣，所以 rank 正好是 1 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <h4 id="_79">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0\\1&amp;1\\0&amp;1\end{bmatrix}\)</span> 的奇異值和 reduced SVD。</p>
@@ -5342,9 +5250,8 @@ window.MathJax = {
 <summary>看答案</summary>
 <p><span class="arithmatex">\(U\)</span> 是 <span class="arithmatex">\(3\times3\)</span>、<span class="arithmatex">\(\Sigma\)</span> 是 <span class="arithmatex">\(3\times5\)</span>（和 <span class="arithmatex">\(A\)</span> 一樣大）、<span class="arithmatex">\(V\)</span> 是 <span class="arithmatex">\(5\times5\)</span>。非零奇異值的個數 ＝ rank <span class="arithmatex">\(\le3\)</span>。</p>
 </details>
-<h3 id="u7-4">7.4 說明題的答題範本（中正 110 Q5、112 Q2）</h3>
-<p>中正會出「簡要說明某某分解，並寫出成立條件」。題目是英文，用英文作答最保險。下面的範本背熟，考試時照抄改寫。</p>
-<p><strong>怎麼寫說明題</strong>：每一種分解都寫這四件事，閱卷的人就找得到得分點。</p>
+<h3 id="u7-4">7.4 說明題：QR、SVD、譜分解（中正 110 Q5、112 Q2）</h3>
+<p>中正會出「簡要說明某某分解，並寫出成立條件」。每一種分解都說清楚下面四件事，得分點就都有了：</p>
 <ol>
 <li><strong>對象和條件</strong>：什麼矩陣才有（constraint）。</li>
 <li><strong>形式</strong>：<span class="arithmatex">\(A=\cdots\)</span>，每個矩陣是什麼形狀、有什麼性質。</li>
@@ -5359,10 +5266,22 @@ window.MathJax = {
 <p>(b) (5 points) Singular value decomposition</p>
 </div>
 <p><strong>這題在問什麼</strong>　簡要說明 QR 分解和 SVD，並寫出各自的成立條件（constraints：什麼樣的矩陣才能這樣分解）。</p>
-<p><strong>中文重點</strong>　QR：欄獨立才有，<span class="arithmatex">\(Q\)</span> 來自 Gram–Schmidt（<a href="#u6-3">6.3</a>），<span class="arithmatex">\(R\)</span> 是上三角。SVD：每個矩陣都有，奇異值是 <span class="arithmatex">\(A^TA\)</span> 特徵值的平方根。</p>
-<p><strong>答案卷可以寫</strong></p>
-<p><strong>(a) QR decomposition.</strong> If <span class="arithmatex">\(A\)</span> is an <span class="arithmatex">\(m\times n\)</span> matrix whose columns are linearly independent, then <span class="arithmatex">\(A=QR\)</span>, where <span class="arithmatex">\(Q\)</span> is <span class="arithmatex">\(m\times n\)</span> with orthonormal columns and <span class="arithmatex">\(R\)</span> is an <span class="arithmatex">\(n\times n\)</span> invertible upper triangular matrix (with positive diagonal entries). <span class="arithmatex">\(Q\)</span> comes from applying the Gram–Schmidt process to the columns of <span class="arithmatex">\(A\)</span>, and <span class="arithmatex">\(r_{ij}=\mathbf q_i\cdot\mathbf a_j\)</span>. <em>Constraint: the columns of <span class="arithmatex">\(A\)</span> must be linearly independent.</em> Use: the least squares solution satisfies <span class="arithmatex">\(R\hat{\mathbf x}=Q^T\mathbf b\)</span>.</p>
-<p><strong>(b) Singular value decomposition.</strong> Every <span class="arithmatex">\(m\times n\)</span> matrix <span class="arithmatex">\(A\)</span> can be written as <span class="arithmatex">\(A=U\Sigma V^T\)</span>, where <span class="arithmatex">\(U\)</span> (<span class="arithmatex">\(m\times m\)</span>) and <span class="arithmatex">\(V\)</span> (<span class="arithmatex">\(n\times n\)</span>) are orthogonal and <span class="arithmatex">\(\Sigma\)</span> (<span class="arithmatex">\(m\times n\)</span>) is diagonal with <span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>. The singular values are the square roots of the eigenvalues of <span class="arithmatex">\(A^TA\)</span>; the columns of <span class="arithmatex">\(V\)</span> are orthonormal eigenvectors of <span class="arithmatex">\(A^TA\)</span>, and <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>. <em>Constraint: none; it exists for every matrix.</em> The number of nonzero singular values equals <span class="arithmatex">\(\operatorname{rank}A\)</span>, and keeping the largest <span class="arithmatex">\(k\)</span> terms gives the best rank-<span class="arithmatex">\(k\)</span> approximation.</p>
+<p><strong>怎麼解</strong>　兩種分解各照上面的四件事寫：條件、形式、怎麼算、用途。關鍵的差別在條件：QR 要欄獨立，SVD 沒有條件。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a) QR 分解</strong></p>
+<ul>
+<li><strong>條件</strong>：<span class="arithmatex">\(A\)</span> 是 <span class="arithmatex">\(m\times n\)</span>，<strong>欄（column）線性獨立</strong>。</li>
+<li><strong>形式</strong>：<span class="arithmatex">\(A=QR\)</span>。<span class="arithmatex">\(Q\)</span> 是 <span class="arithmatex">\(m\times n\)</span>，欄是單位正交（orthonormal）的；<span class="arithmatex">\(R\)</span> 是 <span class="arithmatex">\(n\times n\)</span> 的可逆上三角矩陣，對角線取正數。</li>
+<li><strong>怎麼算</strong>：對 <span class="arithmatex">\(A\)</span> 的欄做 Gram–Schmidt（<a href="#u6-3">6.3</a>），正規化後就是 <span class="arithmatex">\(Q\)</span> 的欄；<span class="arithmatex">\(R\)</span> 的元素 <span class="arithmatex">\(r_{ij}=\mathbf q_i\cdot\mathbf a_j\)</span>。</li>
+<li><strong>用途</strong>：最小平方解滿足 <span class="arithmatex">\(R\hat{\mathbf x}=Q^T\mathbf b\)</span>，上三角從最後一列往回代就解出來。</li>
+</ul>
+<p><strong>(b) SVD（奇異值分解）</strong></p>
+<ul>
+<li><strong>條件</strong>：<strong>沒有</strong>，每一個 <span class="arithmatex">\(m\times n\)</span> 矩陣都有。</li>
+<li><strong>形式</strong>：<span class="arithmatex">\(A=U\Sigma V^T\)</span>。<span class="arithmatex">\(U\)</span>（<span class="arithmatex">\(m\times m\)</span>）、<span class="arithmatex">\(V\)</span>（<span class="arithmatex">\(n\times n\)</span>）是正交矩陣；<span class="arithmatex">\(\Sigma\)</span>（<span class="arithmatex">\(m\times n\)</span>）只有對角線有值，<span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>。</li>
+<li><strong>怎麼算</strong>：奇異值是 <span class="arithmatex">\(A^TA\)</span> 特徵值的平方根；<span class="arithmatex">\(V\)</span> 的欄是 <span class="arithmatex">\(A^TA\)</span> 的單位正交特徵向量；<span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>。</li>
+<li><strong>性質</strong>：非零奇異值的個數 ＝ <span class="arithmatex">\(\operatorname{rank}A\)</span>；只留最大的 <span class="arithmatex">\(k\)</span> 項，就是最好的 rank <span class="arithmatex">\(k\)</span> 近似。</li>
+</ul>
 </div>
 <div class="admonition example">
 <p class="admonition-title">中正 112 Q2（10 分）</p>
@@ -5372,12 +5291,25 @@ window.MathJax = {
 <p>(b) (5 points) Briefly explain singular value decomposition about matrix property, singular values, diagonalization and orthonormal matrices. Then give the definition of singular value decomposition.</p>
 </div>
 <p><strong>這題在問什麼</strong>　(a) 從「矩陣要有什麼性質、特徵值、對角化」三方面說明譜分解，再寫出定義。(b) 從「矩陣性質、奇異值、對角化、單位正交矩陣」四方面說明 SVD，再寫出定義。題目列出的關鍵字就是得分點，每一個都要寫到。</p>
-<p><strong>中文重點</strong>　譜分解：對稱矩陣才有，特徵值是實數、特徵向量可以選成互相垂直，<span class="arithmatex">\(A=QDQ^T\)</span> 展開成投影的和。SVD：每個矩陣都有，被對角化的是 <span class="arithmatex">\(A^TA\)</span>。</p>
-<p><strong>答案卷可以寫</strong></p>
-<p><strong>(a) Spectral decomposition.</strong> <em>Matrix property:</em> <span class="arithmatex">\(A\)</span> is a real symmetric matrix (<span class="arithmatex">\(A=A^T\)</span>). <em>Eigenvalues:</em> all eigenvalues of <span class="arithmatex">\(A\)</span> are real, and eigenvectors from different eigenvalues are orthogonal. <em>Diagonalization:</em> <span class="arithmatex">\(A\)</span> is orthogonally diagonalizable, <span class="arithmatex">\(A=QDQ^T\)</span>, where <span class="arithmatex">\(Q\)</span> is orthogonal and <span class="arithmatex">\(D\)</span> holds the eigenvalues. <em>Definition:</em> writing it out gives the spectral decomposition</p>
-<div class="arithmatex">\[A=\lambda_1\mathbf q_1\mathbf q_1^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T,\]</div>
-<p>where each <span class="arithmatex">\(\mathbf q_i\mathbf q_i^T\)</span> is the projection onto the eigenvector <span class="arithmatex">\(\mathbf q_i\)</span>.</p>
-<p><strong>(b) Singular value decomposition.</strong> <em>Matrix property:</em> any <span class="arithmatex">\(m\times n\)</span> matrix, not necessarily square or symmetric. <em>Singular values:</em> <span class="arithmatex">\(\sigma_i=\sqrt{\lambda_i(A^TA)}\)</span>, <span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>; the number of nonzero ones is <span class="arithmatex">\(\operatorname{rank}A\)</span>. <em>Diagonalization:</em> <span class="arithmatex">\(A^TA=V(\Sigma^T\Sigma)V^T\)</span> is an orthogonal diagonalization of the symmetric matrix <span class="arithmatex">\(A^TA\)</span>. <em>Orthonormal matrices:</em> <span class="arithmatex">\(U\)</span> and <span class="arithmatex">\(V\)</span> have orthonormal columns. <em>Definition:</em> <span class="arithmatex">\(A=U\Sigma V^T=\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T\)</span>, where <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>.</p>
+<p><strong>怎麼解</strong>　照題目給的關鍵字一項一項寫，最後寫出定義的式子。差別在對象：譜分解只對<strong>對稱矩陣</strong>成立；SVD 對<strong>任何矩陣</strong>都成立，被正交對角化的是 <span class="arithmatex">\(A^TA\)</span>。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a) 譜分解（spectral decomposition）</strong></p>
+<ul>
+<li><strong>矩陣性質</strong>：<span class="arithmatex">\(A\)</span> 是實對稱矩陣（<span class="arithmatex">\(A=A^T\)</span>）。</li>
+<li><strong>特徵值</strong>：全部是實數；不同特徵值的特徵向量互相垂直。</li>
+<li><strong>對角化</strong>：<span class="arithmatex">\(A\)</span> 可以正交對角化，<span class="arithmatex">\(A=QDQ^T\)</span>。<span class="arithmatex">\(Q\)</span> 是正交矩陣，欄是單位特徵向量；<span class="arithmatex">\(D\)</span> 是特徵值排成的對角矩陣。</li>
+<li><strong>定義</strong>：把 <span class="arithmatex">\(QDQ^T\)</span> 乘開，就是譜分解：</li>
+</ul>
+<div class="arithmatex">\[A=\lambda_1\mathbf q_1\mathbf q_1^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T\]</div>
+<p>每一項的 <span class="arithmatex">\(\mathbf q_i\mathbf q_i^T\)</span> 是投影到特徵向量 <span class="arithmatex">\(\mathbf q_i\)</span> 方向的投影矩陣。</p>
+<p><strong>(b) SVD</strong></p>
+<ul>
+<li><strong>矩陣性質</strong>：任何 <span class="arithmatex">\(m\times n\)</span> 矩陣都可以，不必是方陣，也不必對稱。</li>
+<li><strong>奇異值</strong>：<span class="arithmatex">\(\sigma_i=\sqrt{\lambda_i(A^TA)}\)</span>，由大排到小，<span class="arithmatex">\(\sigma_1\ge\sigma_2\ge\cdots\ge0\)</span>；非零的個數是 <span class="arithmatex">\(\operatorname{rank}A\)</span>。</li>
+<li><strong>對角化</strong>：<span class="arithmatex">\(A^TA=V(\Sigma^T\Sigma)V^T\)</span>，這是對稱矩陣 <span class="arithmatex">\(A^TA\)</span> 的正交對角化。</li>
+<li><strong>單位正交矩陣</strong>：<span class="arithmatex">\(U\)</span>、<span class="arithmatex">\(V\)</span> 的欄都是單位正交的。</li>
+<li><strong>定義</strong>：<span class="arithmatex">\(A=U\Sigma V^T\)</span>，乘開是 <span class="arithmatex">\(\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T\)</span>，其中 <span class="arithmatex">\(\mathbf u_i=A\mathbf v_i/\sigma_i\)</span>。</li>
+</ul>
 </div>
 <table>
 <thead>
@@ -5649,10 +5581,10 @@ window.MathJax = {
 <li><strong><span class="arithmatex">\(I\)</span> 和 <span class="arithmatex">\(I\)</span></strong>：<span class="arithmatex">\(\det(I+I)=\det(2I)=2\cdot2=4\)</span>，但 <span class="arithmatex">\(\det I+\det I=2\)</span>。<span class="arithmatex">\((I+I)^{-1}=\frac12I\)</span>，但 <span class="arithmatex">\(I^{-1}+I^{-1}=2I\)</span>。</li>
 <li><strong><span class="arithmatex">\(S\)</span> 和 <span class="arithmatex">\(S^T\)</span></strong>：<span class="arithmatex">\(SS^T=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}=\begin{bmatrix}2&amp;1\\1&amp;1\end{bmatrix}\)</span>，<span class="arithmatex">\(S^TS=\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}=\begin{bmatrix}1&amp;1\\1&amp;2\end{bmatrix}\)</span>，兩個不一樣。</li>
 </ul>
-<p><strong>答題格式</strong>（題目要寫理由時）</p>
+<p><strong>是非題怎麼寫理由</strong></p>
 <ul>
-<li>錯：寫 False，給反例，<strong>把兩邊都算出來</strong>給閱卷的人看。例如 False. Counterexample: <span class="arithmatex">\(A=B=I_2\)</span>. Then <span class="arithmatex">\(\det(A+B)=4\ne2=\det A+\det B\)</span>.</li>
-<li>對：寫 True，再寫用到的定理或兩三行推導。例如 True. <span class="arithmatex">\(\det(PDP^{-1})=\det P\det D\frac{1}{\det P}=\det D\)</span>.</li>
+<li>錯的：舉一個反例，<strong>把兩邊都算出來</strong>。例如 <span class="arithmatex">\(A=B=I_2\)</span>：<span class="arithmatex">\(\det(A+B)=4\)</span>，但 <span class="arithmatex">\(\det A+\det B=2\)</span>。</li>
+<li>對的：寫出用到的定理，或兩三行推導。例如 <span class="arithmatex">\(\det(PDP^{-1})=\det P\det D\frac{1}{\det P}=\det D\)</span>。</li>
 </ul>
 <p>中山 108、109 只要選答案，但新考卷的題型還不確定，<strong>練習時一律寫理由</strong>：寫得出理由，才是真的會。</p>
 <h4 id="_85">換你試試（答案就在下面，先遮住）</h4>
@@ -5661,13 +5593,11 @@ window.MathJax = {
 <summary>看答案</summary>
 <p><strong>錯</strong>。反例 <span class="arithmatex">\(N\)</span>：<span class="arithmatex">\(N\cdot N=O\)</span>，但 <span class="arithmatex">\(N\ne O\)</span>。另一個反例：<span class="arithmatex">\(E(I-E)=O\)</span>，但 <span class="arithmatex">\(E\)</span> 和 <span class="arithmatex">\(I-E\)</span> 都不是 <span class="arithmatex">\(O\)</span>。</p>
 <p>數字的世界裡，<span class="arithmatex">\(ab=0\)</span> 一定有一個是 0；矩陣不一定。要 <span class="arithmatex">\(A\)</span> <strong>可逆</strong>才成立：兩邊左乘 <span class="arithmatex">\(A^{-1}\)</span>，得到 <span class="arithmatex">\(B=O\)</span>。</p>
-<p>答案卷可以寫：False. Counterexample: <span class="arithmatex">\(A=B=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\)</span>. Then <span class="arithmatex">\(AB=O\)</span>, but <span class="arithmatex">\(A\ne O\)</span> and <span class="arithmatex">\(B\ne O\)</span>.</p>
 </details>
 <p><strong>T-2.</strong> 「若 <span class="arithmatex">\(A\)</span> 可逆，則 <span class="arithmatex">\(A^2\)</span> 可逆」對嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
 <p><strong>對</strong>。直接寫出 <span class="arithmatex">\(A^2\)</span> 的反矩陣：<span class="arithmatex">\((A^{-1})^2\)</span>。驗證：<span class="arithmatex">\(A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I\)</span>。也可以用行列式：<span class="arithmatex">\(\det(A^2)=(\det A)^2\ne0\)</span>。</p>
-<p>答案卷可以寫：True. <span class="arithmatex">\((A^{-1})^2\)</span> is the inverse of <span class="arithmatex">\(A^2\)</span>, because <span class="arithmatex">\(A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I\)</span>.</p>
 </details>
 <div class="admonition read">
 <p class="admonition-title">還不懂？看別人怎麼講</p>
@@ -5712,13 +5642,6 @@ window.MathJax = {
 <li>更直接的反例：<span class="arithmatex">\(A=I\)</span>、<span class="arithmatex">\(B=-I\)</span>。<span class="arithmatex">\(A+B=O\)</span> 根本沒有反矩陣，左邊不存在。</li>
 </ul>
 <p><strong>#25 錯（B）</strong>。取 <span class="arithmatex">\(A=B=I_2\)</span>：<span class="arithmatex">\(\det(A+B)=\det(2I)=2\cdot2=4\)</span>，但 <span class="arithmatex">\(\det A+\det B=1+1=2\)</span>。行列式對<strong>乘法</strong>可以拆（<span class="arithmatex">\(\det(AB)=\det A\det B\)</span>），對<strong>加法</strong>不行。</p>
-<p>答案卷可以寫（要寫理由的話）：</p>
-<ul>
-<li><strong>#21</strong>　True. Columns 1 and 3 are equal, so <span class="arithmatex">\(\det A=0\)</span> and <span class="arithmatex">\(A\)</span> is not invertible.</li>
-<li><strong>#24</strong>　False. Counterexample: <span class="arithmatex">\(A=B=I_2\)</span>. Then <span class="arithmatex">\((A+B)^{-1}=\frac12I\ne2I=A^{-1}+B^{-1}\)</span>.</li>
-<li><strong>#25</strong>　False. Counterexample: <span class="arithmatex">\(A=B=I_2\)</span>. Then <span class="arithmatex">\(\det(A+B)=4\ne2=\det A+\det B\)</span>.</li>
-</ul>
-<p><strong>驗算</strong>　#21：<span class="arithmatex">\(A\begin{bmatrix}1\\0\\-1\end{bmatrix}=\begin{bmatrix}1-1\\1-1\\0\end{bmatrix}=\mathbf 0\)</span>，有非零解，確實不可逆 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。#24：<span class="arithmatex">\(2I\cdot\frac12I=I\)</span>，所以 <span class="arithmatex">\((2I)^{-1}=\frac12I\)</span> 沒有算錯 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <p><strong>第 IV 部分答案總表</strong>（淡色的題目點連結看完整解法）</p>
 <table>
@@ -5850,7 +5773,6 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<p><strong>驗算</strong>　<span class="arithmatex">\(n=2\)</span>：<span class="arithmatex">\(F^TF=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\begin{bmatrix}2&amp;0\\0&amp;2\end{bmatrix}=2I\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>（都是實數，取共軛不變）。循環矩陣 <span class="arithmatex">\(C=\begin{bmatrix}a&amp;b\\b&amp;a\end{bmatrix}\)</span>：<span class="arithmatex">\(C\begin{bmatrix}1\\1\end{bmatrix}=(a+b)\begin{bmatrix}1\\1\end{bmatrix}\)</span>、<span class="arithmatex">\(C\begin{bmatrix}1\\-1\end{bmatrix}=(a-b)\begin{bmatrix}1\\-1\end{bmatrix}\)</span>，特徵向量正好是 <span class="arithmatex">\(F\)</span> 的兩欄 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </div>
 <p>想多看一點：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/">第 26 講 Complex Matrices; Fast Fourier Transform</a> 講 DFT 矩陣（他叫 Fourier matrix）為什麼各欄互相垂直。</p>
 <h3 id="u8-2">8.2 選擇題練習（中正 112、113）</h3>
@@ -6063,8 +5985,6 @@ window.MathJax = {
 <div class="arithmatex">\[\left[\begin{array}{cccc|c}1&amp;2&amp;0&amp;2&amp;5\\0&amp;0&amp;1&amp;1&amp;2\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
 <p>pivot 在第 1、3 欄，沒有 pivot 的 <span class="arithmatex">\(x_2=s\)</span>、<span class="arithmatex">\(x_4=t\)</span> 是自由變數。第 1 列：<span class="arithmatex">\(x_1=5-2s-2t\)</span>；第 2 列：<span class="arithmatex">\(x_3=2-t\)</span>。</p>
 <div class="arithmatex">\[\mathbf x=\begin{bmatrix}5\\0\\2\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}-2\\0\\-1\\1\end{bmatrix}\]</div>
-<p>答案卷可以寫：The general solution is <span class="arithmatex">\(\mathbf x={(5,0,2,0)}+s{(-2,1,0,0)}+t{(-2,0,-1,1)}\)</span>, where <span class="arithmatex">\(s,t\in\mathbb R\)</span>.</p>
-<p>驗算（<span class="arithmatex">\(s=t=1\)</span>，得 <span class="arithmatex">\({(1,1,1,1)}\)</span>）：<span class="arithmatex">\(1+2-1+1=3\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(2+4-1+3=8\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>，<span class="arithmatex">\(1+2+1+3=7\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <p><strong>第 2 題（8 分）</strong> Let <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;0\\1&amp;1&amp;1\\0&amp;1&amp;3\end{bmatrix}\)</span>. (a) Find <span class="arithmatex">\(\det A\)</span> and <span class="arithmatex">\(A^{-1}\)</span>. (b) Use (a) to solve <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span>, where <span class="arithmatex">\(\mathbf b={(1,0,2)}^T\)</span>.</p>
 <details class="quiz">
@@ -6072,8 +5992,7 @@ window.MathJax = {
 <p><strong>題意</strong>　(a) 求 <span class="arithmatex">\(\det A\)</span> 和 <span class="arithmatex">\(A^{-1}\)</span>；(b) 用 (a) 的反矩陣解 <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span>。考點在 <a href="#u2-2">2.2</a>、<a href="#u2-3">2.3</a>。</p>
 <p>(a) 沿第 1 列展開：<span class="arithmatex">\({\det A=2(3-1)-1(3-0)+0=1}\)</span>。<span class="arithmatex">\(A^{-1}=\frac1{\det A}\operatorname{adj}A\)</span>，餘因子矩陣（<span class="arithmatex">\(A\)</span> 對稱，所以它也對稱）：</p>
 <div class="arithmatex">\[A^{-1}=\operatorname{adj}A=\begin{bmatrix}2&amp;-3&amp;1\\-3&amp;6&amp;-2\\1&amp;-2&amp;1\end{bmatrix}\]</div>
-<p>驗算：<span class="arithmatex">\(A\)</span> 的第 2 列 <span class="arithmatex">\({(1,1,1)}\)</span> 乘 <span class="arithmatex">\(A^{-1}\)</span> 的第 2 欄 <span class="arithmatex">\({(-3,6,-2)}\)</span>：<span class="arithmatex">\(-3+6-2=1\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<p>(b) <span class="arithmatex">\(\mathbf x=A^{-1}{(1,0,2)}={(2+2,\ -3-4,\ 1+2)}={(4,-7,3)}\)</span>。驗算：<span class="arithmatex">\(A{(4,-7,3)}={(8-7,\ 4-7+3,\ -7+9)}={(1,0,2)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<p>(b) <span class="arithmatex">\(\mathbf x=A^{-1}{(1,0,2)}={(2+2,\ -3-4,\ 1+2)}={(4,-7,3)}\)</span>。</p>
 </details>
 <p><strong>第 3 題（10 分）</strong> Let <span class="arithmatex">\(A=\begin{bmatrix}3&amp;0&amp;1\\0&amp;2&amp;0\\1&amp;0&amp;3\end{bmatrix}\)</span>. (a) Find the eigenvalues and eigenvectors of <span class="arithmatex">\(A\)</span>. (b) Find an orthogonal matrix <span class="arithmatex">\(Q\)</span> and a diagonal matrix <span class="arithmatex">\(D\)</span> such that <span class="arithmatex">\(A=QDQ^T\)</span>. (c) Compute <span class="arithmatex">\(A^n\)</span>.</p>
 <details class="quiz">
@@ -6085,7 +6004,6 @@ window.MathJax = {
 <div class="arithmatex">\[Q=\begin{bmatrix}\frac1{\sqrt2}&amp;0&amp;\frac1{\sqrt2}\\0&amp;1&amp;0\\\frac1{\sqrt2}&amp;0&amp;-\frac1{\sqrt2}\end{bmatrix},\quad D=\operatorname{diag}(4,2,2)\]</div>
 <p>(c) <span class="arithmatex">\(A^n=QD^nQ^T\)</span>：</p>
 <div class="arithmatex">\[A^n=\begin{bmatrix}\frac{4^n+2^n}2&amp;0&amp;\frac{4^n-2^n}2\\0&amp;2^n&amp;0\\\frac{4^n-2^n}2&amp;0&amp;\frac{4^n+2^n}2\end{bmatrix}\]</div>
-<p>驗算 <span class="arithmatex">\(n=1\)</span>：<span class="arithmatex">\(\frac{6}2=3\)</span>、<span class="arithmatex">\(\frac22=1\)</span>、<span class="arithmatex">\(2\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <p><strong>第 4 題（8 分）</strong> Let <span class="arithmatex">\(A=\begin{bmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;4\\1&amp;2&amp;1&amp;3\end{bmatrix}\)</span>. Find a basis for the null space, a basis for the row space and a basis for the column space of <span class="arithmatex">\(A\)</span>. Also find the rank and the nullity of <span class="arithmatex">\(A\)</span>.</p>
 <details class="quiz">
@@ -6108,7 +6026,6 @@ window.MathJax = {
 <p>每個點代入 <span class="arithmatex">\(y=ax+b\)</span>，得到 4 條方程式、2 個未知數 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span>：<span class="arithmatex">\(A\)</span> 的第一欄是 <span class="arithmatex">\(x_i\)</span>、第二欄全是 1，右邊是 <span class="arithmatex">\(y_i\)</span>。正規方程 <span class="arithmatex">\(A^TA\begin{bmatrix}a\\b\end{bmatrix}=A^T\mathbf y\)</span> 展開，需要的五個和是 <span class="arithmatex">\(\sum x_i^2=6\)</span>、<span class="arithmatex">\(\sum x_i=2\)</span>、<span class="arithmatex">\(n=4\)</span>、<span class="arithmatex">\({\sum x_iy_i=0+0+3+8=11}\)</span>、<span class="arithmatex">\(\sum y_i=8\)</span>：</p>
 <div class="arithmatex">\[\begin{bmatrix}6&amp;2\\2&amp;4\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}11\\8\end{bmatrix}\]</div>
 <p>第一式乘 2 減第二式：<span class="arithmatex">\(10a=14\)</span>，<span class="arithmatex">\(a=\frac75\)</span>；<span class="arithmatex">\(b=\frac{8-\frac{14}5}4=\frac{13}{10}\)</span>。答案 <span class="arithmatex">\(y=\frac75x+\frac{13}{10}\)</span>。</p>
-<p>驗算：四個點的誤差（實際 <span class="arithmatex">\(y\)</span> 減直線的值）是 <span class="arithmatex">\(0.1,\ -0.3,\ 0.3,\ -0.1\)</span>。加起來是 0，乘上 <span class="arithmatex">\(x_i\)</span> 再加起來 <span class="arithmatex">\({-0.1+0+0.3-0.2=0}\)</span> 也是 0：誤差向量和 <span class="arithmatex">\(A\)</span> 的兩欄都垂直，正是最小平方解的條件 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <p><strong>第 6 題（8 分）</strong> True or false? Justify each answer. (2 points each)<br>
 (a) If <span class="arithmatex">\(A\)</span> is a <span class="arithmatex">\(3\times3\)</span> matrix with <span class="arithmatex">\(A^2=O\)</span>, then <span class="arithmatex">\(A=O\)</span>.<br>
@@ -6122,13 +6039,6 @@ window.MathJax = {
 <p>(b) <strong>對</strong>。<span class="arithmatex">\(A=PBP^{-1}\)</span>，而 <span class="arithmatex">\(\lambda I=P(\lambda I)P^{-1}\)</span>，所以 <span class="arithmatex">\(A-\lambda I=P(B-\lambda I)P^{-1}\)</span>。取行列式：<span class="arithmatex">\(\det(A-\lambda I)=\det(B-\lambda I)\)</span>，特徵多項式相同。</p>
 <p>(c) <strong>對</strong>。若 <span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span>，則 <span class="arithmatex">\(A^TA\mathbf x=\mathbf 0\)</span>；<span class="arithmatex">\(A^TA\)</span> 可逆，所以 <span class="arithmatex">\(\mathbf x=\mathbf 0\)</span>。<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 只有零解，就是各欄獨立。</p>
 <p>(d) <strong>錯</strong>。<span class="arithmatex">\(S=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> 的特徵值是 1、1，但不是 <span class="arithmatex">\(I\)</span>。（如果再加上「可以對角化」，就會變成對的：<span class="arithmatex">\(A=PIP^{-1}=I\)</span>。）</p>
-<p>答案卷可以寫：</p>
-<ul>
-<li>(a) False. Counterexample: <span class="arithmatex">\(A=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\)</span>. Then <span class="arithmatex">\(A^2=O\)</span> but <span class="arithmatex">\(A\ne O\)</span>.</li>
-<li>(b) True. If <span class="arithmatex">\(A=PBP^{-1}\)</span>, then <span class="arithmatex">\(\det(A-\lambda I)=\det(P(B-\lambda I)P^{-1})=\det(B-\lambda I)\)</span>, so <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> have the same characteristic polynomial.</li>
-<li>(c) True. If <span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span>, then <span class="arithmatex">\(A^TA\mathbf x=\mathbf 0\)</span>, so <span class="arithmatex">\(\mathbf x=\mathbf 0\)</span> because <span class="arithmatex">\(A^TA\)</span> is invertible. Hence the columns of <span class="arithmatex">\(A\)</span> are linearly independent.</li>
-<li>(d) False. Counterexample: <span class="arithmatex">\(A=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> has eigenvalues 1, 1, but <span class="arithmatex">\(A\ne I\)</span>.</li>
-</ul>
 </details>
 <div class="admonition key">
 <p class="admonition-title">對完答案以後</p>

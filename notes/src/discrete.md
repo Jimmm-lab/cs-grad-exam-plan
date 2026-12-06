@@ -297,10 +297,6 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
 
     **答案**：$6^{20}$（不能用計算機，寫成次方就是答案）。
 
-    答案卷可以寫：Since the marbles have different colors, they are distinguishable, and so are the jars. Each of the 20 marbles can be placed in any of the 6 jars, so by the rule of product there are $6^{20}$ ways.
-
-    **驗算**　把數字改小，2 顆不同的彈珠（紅、藍）放進 2 個罐子：紅藍｜空、空｜紅藍、紅｜藍、藍｜紅，共 4 種 ＝ $2^2$ ✓。
-
 <div id="ex-113-q1"></div>
 
 !!! example "113 Q1（10%）"
@@ -322,12 +318,6 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
     $$10+8+6+4+2=30$$
 
     **答案**：30。
-
-    答案卷可以寫：Let the third bucket contain $2k$ balls, $k=0,1,2,3,4$. The remaining $9-2k$ identical balls can be put into the first two buckets in ${(9-2k)}+1$ ways. Hence the number of ways is $10+8+6+4+2=30$.
-
-    **驗算**　不加限制時是 $\binom{9+2}{2}=55$ 種。第 3 桶是奇數（1、3、5、7、9 顆）的有 $9+7+5+3+1=25$ 種，$30+25=55$ ✓。
-
-    （單元 3 會教用生成函數一行算完：$x^9$ 在 $\frac{1}{(1-x)^2}\cdot\frac{1}{1-x^2}$ 的係數。）
 
 <div id="ex-113-q5"></div>
 
@@ -356,10 +346,6 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
     **答案**：$S{(6,3)}=90$。每一種分組對應一種分解：同一組的質數乘起來就是一個因數，例如 {2,3}{7,13}{23,31} → $6\times91\times713$。質數都不同，不同的分組乘出來一定不同。
 
     $S{(6,3)}$ 用遞迴 $S{(n,k)}=S{(n-1,k-1)}+{k\,S{(n-1,k)}}$ 算：$S{(5,2)}=15$、$S{(5,3)}=25$，所以 $S{(6,3)}=15+3\times25=90$。
-
-    答案卷可以寫：$389298=2\cdot3\cdot7\cdot13\cdot23\cdot31$ is a product of six distinct primes. Each unordered factorization into three factors greater than 1 corresponds to a partition of these six primes into three nonempty subsets (multiply the primes in each subset). Hence the number is $S{(6,3)}=90$.
-
-    **驗算**　用公式再算一次 $S{(6,3)}$：$\frac{3^6-3\cdot2^6+3}{6}=\frac{729-192+3}{6}=90$ ✓。
 
 <div id="ex-114-q3"></div>
 
@@ -390,10 +376,6 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
     $3^9$ 是只用 a、b、c 的所有函數；扣掉「某一個值沒用到」的 $\binom31 2^9$；「兩個值都沒用到」被扣了兩次，加回 $\binom32 1^9$。
 
     (b) 先從 8 個裡選 3 個當像集，再 onto：$\binom83\times18150=56\times18150=1016400$。
-
-    答案卷可以寫：(a) By the inclusion–exclusion principle, the number of onto functions from $A$ to $\{a,b,c\}$ is $3^9-\binom31 2^9+\binom32 1^9=18150$. (b) Choose the 3-element image in $\binom83=56$ ways; for each choice there are 18150 onto functions as in (a). So the answer is $56\times18150=1016400$.
-
-    **驗算**　onto 個數 ＝ $3!\,S{(9,3)}$，而 $S{(9,3)}=\frac{3^9-3\cdot2^9+3}{6}=3025$，$6\times3025=18150$ ✓。
 
 ### Stirling 數：定義、公式、遞迴、查表 {#u1-stirling}
 
@@ -547,10 +529,6 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
 
     **答案**：$1680\times84=141120$。
 
-    答案卷寫：(A1) 141120
-
-    **驗算**　用小例子檢查方法：EENN 的排列中 E 不相鄰的，列出來是 ENEN、NENE、ENNE 共 3 種；插空法：NN 只有 1 種排法，3 個空隙選 2 個放 E，$\binom32=3$ ✓。
-
 <div id="ex-115-a6"></div>
 
 !!! example "115 A6（7 分）"
@@ -574,10 +552,6 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
     **原因二（平移）**：選出的 $a_1\lt a_2\lt\cdots\lt a_k$ 不相鄰 ⇔ $a_{i+1}\ge a_i+2$。令 $b_i=a_i-{(i-1)}$，則 $b_{i+1}\ge b_i+1$，只要嚴格遞增就好，而且 $b_k\le n-{(k-1)}$。所以變成從 $\{1,\dots,n-k+1\}$ 任選 $k$ 個，反過來也一一對應。
 
     **答案**：$\binom{9-3+1}{3}=\binom{7}{3}=35$。
-
-    答案卷寫：(A6) 35
-
-    **驗算**　**小例子**：$n=5$、$k=2$：$\binom42=6$，列出來 {1,3}、{1,4}、{1,5}、{2,4}、{2,5}、{3,5} ✓。
 
 ### 1.4 多項式係數 {#u1-4}
 
@@ -612,10 +586,6 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
 
     $$-\frac{25!}{6!\,8!\,5!\,5!}\cdot3^6\cdot5^8\cdot8^5$$
 
-    答案卷可以寫：By the multinomial theorem, the term containing $ab^6c^8d^5$ is $\frac{25!}{1!\,6!\,8!\,5!\,5!}(3a)^1{(-b)^6}(5c)^8(3d)^5{(-8)^5}$. Hence the coefficient is $\frac{25!}{1!\,6!\,8!\,5!\,5!}\cdot3\cdot5^8\cdot3^5\cdot{(-8)^5}$, which is negative.
-
-    **驗算**　分母的階乘 $1+6+8+5+5=25$，跟外面的次方 25 一樣 ✓。小例子檢查方法：${(a+b-2)^3}$ 中 $ab$ 的係數，用公式是 $\frac{3!}{1!\,1!\,1!}\cdot{(-2)^1}=-12$；直接乘開 ${(a+b-2)^3}$ 也是 $-12ab$ ✓。
-
 !!! trap "陷阱"
     最常見的錯誤是忘了常數項也佔一個位置。看到 ${(\cdots-8)^{25}}$，先檢查次方加總是否等於 25。
 
@@ -645,10 +615,6 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
 
     **等比級數怎麼加**：令 $S=6+6^2+\cdots+6^8$，則 $6S=6^2+\cdots+6^8+6^9$。兩式相減，中間全部消掉：$5S=6^9-6$，所以 $S=\frac{6^9-6}{5}=\frac{10077696-6}{5}=2015538$。
 
-    答案卷可以寫：A string in $A$ has $xyz$ as a proper prefix if and only if it is $xyz$ followed by a nonempty string, so its length $n$ satisfies $4\le n\le11$ and its last $n-3$ symbols are arbitrary. Hence the number is $\sum_{n=4}^{11}6^{n-3}=\frac{6^9-6}{5}=2015538$.
-
-    **驗算**　把上限 11 改成 5 檢查公式：長度 4、5 的各有 6、36 個，共 42 個；公式 $\frac{6^3-6}{5}=42$ ✓。如果把 $xyz$ 本身也算進去（只是 prefix，不是 proper prefix），會多 1 個，變成 2015539，這是最常見的錯。
-
 <div id="ex-113-q2"></div>
 
 !!! example "113 Q2（10%）"
@@ -671,10 +637,6 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     - 每個 $b$ 出現 8 次（配上 8 種 $a$）：$10\times8\times{(0+\cdots+9)}=10\times8\times45=3600$
 
     **答案**：$44440+3600=48040$。
-
-    答案卷可以寫：Each palindrome has the form $\overline{aba}=101a+10b$ with $a\in\{2,\dots,9\}$ and $b\in\{0,\dots,9\}$, so there are $8\times10=80$ palindromes. Each value of $a$ occurs 10 times and each value of $b$ occurs 8 times. Hence the sum is $101\cdot10\cdot{(2+\cdots+9)}+10\cdot8\cdot{(0+\cdots+9)}=44440+3600=48040$.
-
-    **驗算**　用平均值：$a$ 的平均是 5.5、$b$ 的平均是 4.5，平均一個回文是 $101\times5.5+10\times4.5=600.5$，80 個加起來是 $600.5\times80=48040$ ✓。
 
 <div id="ex-111-q4"></div>
 
@@ -706,10 +668,6 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
 
     **答案**：$2^{\lfloor {(n-2t)}/2\rfloor}$。$n=2t$ 時只有 $t+t$ 一種，公式剛好也給 $2^0=1$。
 
-    答案卷可以寫：A palindrome of $n$ that starts with $t$ must also end with $t$, and the part between them is a palindrome of $n-2t$ (or empty if $n=2t$). A palindrome of $m$ is determined by which of the first $\lfloor m/2\rfloor$ gaps (out of the $m-1$ gaps between $m$ ones) get a plus sign, so there are $2^{\lfloor m/2\rfloor}$ palindromes of $m$. Hence the answer is $2^{\lfloor {(n-2t)}/2\rfloor}$.
-
-    **驗算**　**小例子**：$n=6$、$t=1$：中間剩 4，4 的回文組合有 $2^2=4$ 個（4、1+2+1、2+2、1+1+1+1），所以是 1+4+1、1+1+2+1+1、1+2+2+1、1+1+1+1+1+1，共 4 個 ✓。
-
 <div id="ex-114-q1"></div>
 
 !!! example "114 Q1（10%）"
@@ -738,16 +696,12 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     1. 先算最裡面總共跑幾次（設為 $N$ 次），這是一個計數問題。
     2. increment 依序是 $1,2,\dots,N$，所以 sum ＝ $1+2+\cdots+N$。
 
-    **詳解**　**先算迴圈總共跑幾次**：${(i,j,k)}$ 滿足 $1\le k\le j\le i\le12$，就是從 $\{1,\dots,12\}$ 中可重複選 3 個並排序：可重複地選出 3 個數，由大到小排好，就是唯一的一組 ${(i,j,k)}$；反過來每一組 ${(i,j,k)}$ 也是一種選法。小例子：上限改成 2，迴圈跑 (1,1,1)、(2,1,1)、(2,2,1)、(2,2,2) 共 4 次 ＝ $\binom{2+3-1}{3}=4$ ✓。
+    **詳解**　**先算迴圈總共跑幾次**：${(i,j,k)}$ 滿足 $1\le k\le j\le i\le12$，就是從 $\{1,\dots,12\}$ 中可重複選 3 個並排序：可重複地選出 3 個數，由大到小排好，就是唯一的一組 ${(i,j,k)}$；反過來每一組 ${(i,j,k)}$ 也是一種選法。小例子：上限改成 2，迴圈跑 (1,1,1)、(2,1,1)、(2,2,1)、(2,2,2) 共 4 次 ＝ $\binom{2+3-1}{3}=4$。
     $$\binom{12+3-1}{3}=\binom{14}{3}=364$$
 
     $\binom{14}{3}=\frac{14\times13\times12}{3\times2\times1}=364$。
 
     increment 依序是 $1,2,\dots,364$，所以 $\text{sum}=1+2+\cdots+364=\dfrac{364\times365}{2}=66430$（$1+\cdots+m=\frac{m{(m+1)}}{2}$：頭尾配對，每對和是 $m+1$，共 $\frac m2$ 對）。
-
-    答案卷可以寫：The innermost statements are executed once for each triple ${(i,j,k)}$ with $1\le k\le j\le i\le12$. Such a triple is a selection of 3 numbers from $\{1,\dots,12\}$ with repetition allowed, so there are $\binom{12+3-1}{3}=364$ executions. The variable *increment* takes the values $1,2,\dots,364$, so $sum=1+2+\cdots+364=\frac{364\cdot365}{2}=66430$.
-
-    **驗算**　換一個方法數次數：外層第 $i$ 圈裡，$j=1,\dots,i$ 各跑 $j$ 次，共 $1+2+\cdots+i=\binom{i+1}{2}$ 次。12 圈加起來：$1+3+6+10+15+21+28+36+45+55+66+78=364$ ✓（這就是 [1.6](#u1-6) 的曲棍球棒恆等式 $\sum_{i=1}^{12}\binom{i+1}{2}=\binom{14}{3}$）。
 
 <div id="ex-115-a5"></div>
 
@@ -760,7 +714,7 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
 
     **這題在問什麼**　5×5 的棋盤，棋子（stone）每一步只能走到相鄰的一格，方向是右（Right）、上（Up）或右上（Right-and-Up，斜著走一格）。問從左下角 (1, 1) 走到右上角 (5, 5) 有幾條路徑。簡答題，只寫答案。
 
-    **怎麼解**　兩種方法，一種拿來算、另一種拿來驗算：
+    **怎麼解**　兩種方法都可以：
 
     1. **分類**：依「右上走了幾步」分類，每一類是有相同元素的排列。
     2. **填表**：走到每一格的路徑數 ＝ 從左邊、下面、左下三個方向來的路徑數相加。
@@ -778,20 +732,6 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     | 4 | 4 | $\frac{4!}{0!\,0!\,4!}=1$ |
 
     **答案**：$70+140+90+20+1=$ **321**。
-
-    答案卷寫：(A5) 321
-
-    **驗算（填表，比較不會錯）**：走到格子 ${(i,j)}$ 的路徑數 ＝ 從左邊來 ＋ 從下面來 ＋ 從左下來，$f{(i,j)}=f{(i-1,j)}+f{(i,j-1)}+f{(i-1,j-1)}$；最下面一列和最左邊一行都只有 1 條。
-
-    | | $i=1$ | 2 | 3 | 4 | 5 |
-    |---|---|---|---|---|---|
-    | $j=5$ | 1 | 9 | 41 | 129 | **321** |
-    | $j=4$ | 1 | 7 | 25 | 63 | 129 |
-    | $j=3$ | 1 | 5 | 13 | 25 | 41 |
-    | $j=2$ | 1 | 3 | 5 | 7 | 9 |
-    | $j=1$ | 1 | 1 | 1 | 1 | 1 |
-
-    例：$f{(2,2)}=f{(1,2)}+f{(2,1)}+f{(1,1)}=1+1+1=3$（右上一步、先右再上、先上再右）。
 
 ### 1.6 二項式係數的恆等式與證明 {#u1-6}
 
@@ -855,12 +795,6 @@ $$\begin{aligned}&\binom{n-1}{k}+\binom{n-1}{k-1}\\&=\frac{(n-1)!}{k!\,(n-1-k)!}
 
     **詳解**　寫上面的代數證明，再加上「小明被選、沒被選」的組合解釋。兩個都寫最保險：題目要求 show that 和 combinatorial explanation 兩件事。
 
-    答案卷可以寫（代數部分照上面的式子寫，再加上這一段）：
-
-    *Combinatorial explanation.* Count the $k$-element subsets of an $n$-element set $S$. Fix an element $x\in S$. The subsets that do not contain $x$ are the $k$-element subsets of $S-\{x\}$, and there are $\binom{n-1}{k}$ of them. The subsets that contain $x$ are obtained by choosing the other $k-1$ elements from $S-\{x\}$, and there are $\binom{n-1}{k-1}$ of them. These two cases are disjoint and cover all $\binom nk$ subsets, so $\binom nk=\binom{n-1}{k}+\binom{n-1}{k-1}$.
-
-    **驗算**　$n=5$、$k=2$：$\binom52=10$，$\binom42+\binom41=6+4=10$ ✓。
-
 <div id="ex-100-q8"></div>
 
 !!! example "100 Q8（20%）、106 Q7（20%）"
@@ -900,14 +834,6 @@ $$\begin{aligned}&\binom{n-1}{k}+\binom{n-1}{k-1}\\&=\frac{(n-1)!}{k!\,(n-1-k)!}
     - **分母有幾個 p**：$p!$ 裡只有 p 本身，1 個。
 
     所以 $\binom np$ 裡只有 $a-1$ 個 p，$p^a\nmid\binom np$，因此 $n\nmid\binom np$。∎
-
-    答案卷可以寫：
-
-    (a) Since $i!\,{(n-i)}!\binom ni=n!$, the prime $n$ divides the left side. Every factor of $i!$ and ${(n-i)}!$ is at most $n-1$ because $1\le i\le n-1$, so $n$ does not divide $i!\,{(n-i)}!$. A prime that divides a product must divide one of the factors, hence $n\mid\binom ni$.
-
-    (b) Let $p$ be a prime factor of $n$; then $p\lt n$. Let $p^a$ be the highest power of $p$ dividing $n$, and take $i=p$. In $\binom np=\frac{n{(n-1)}\cdots{(n-p+1)}}{p!}$, the numerator contains exactly $a$ factors of $p$ (none of $n-1,\dots,n-p+1$ is a multiple of $p$) and the denominator contains exactly one. Hence $p^a\nmid\binom np$, and therefore $n\nmid\binom np$.
-
-    **驗算**　$n=4$、$p=2$：$\binom42=6$，4 不整除 6。$n=9$、$p=3$：$\binom93=84$，9 不整除 84。用程式檢查過 4～39 所有合數，取最小的質因數都成立。
 
 #### 觀念小考
 
@@ -1107,10 +1033,6 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
     **碰到或穿過 x 軸的（120）**：用反射原理，把起點翻到 (0, −1)。從 (0, −1) 走到 (10, 3)：$U-D=4$，$U=7$、$D=3$，共 $\binom{10}{3}=120$ 條。
 
     **不碰 x 軸的（90）**：$210-120=$ **90**。
-
-    答案卷可以寫：Let $U$ and $D$ be the numbers of up and down steps. Then $U+D=10$ and $U-D=2$, so $U=6$, $D=4$, and there are $\binom{10}{4}=210$ lattice paths. By the reflection principle, the paths that touch or cross the $x$ axis are in one-to-one correspondence with the paths from ${(0,-1)}$ to ${(10,3)}$, and there are $\binom{10}{3}=120$ of them. Hence $210-120=90$ paths do not touch or cross the $x$ axis.
-
-    **驗算**　我用程式把 $2^{10}=1024$ 種走法全部跑過，終點是 (10, 3) 的有 210 條，其中高度一直大於 0 的有 90 條。
 
 #### 觀念小考
 
@@ -1821,10 +1743,6 @@ $$|\overline{A_1}\cap\cdots\cap\overline{A_n}|=\sum_{j=0}^{n}(-1)^j\binom nj N_j
 
     **3. 排容（488）**：${(300+180+128)}-{(60+43+26)}+9=608-129+9=$ **488**。
 
-    答案卷寫：(A3) 488
-
-    **驗算**　換個順序算：先在 1–999 做一次排容，$333+199+142-66-47-28+9=542$；再在 1–99 做一次，${33+19+14-6-4-2+0=54}$；相減 $542-54=488$ ✓。我也用程式從 100 數到 999 確認過。
-
 ### 2.3 有上限的整數解 {#u2-3}
 
 $x_1+\cdots+x_k=n$、$0\le x_i\le u$ 的解數：
@@ -1863,10 +1781,6 @@ $$\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}$$
 
     **4. 星星與隔板（70）**：$\binom{4+4}{4}=$ **70**。
 
-    答案卷可以寫：Since the books are given in packages of 50, let $x_i$ be the number of packages for group $i$. Then $x_1+\cdots+x_5=56$ with $4\le x_i\le12$. Put $z_i=12-x_i$. Then $z_1+\cdots+z_5=60-56=4$ with $z_i\ge0$, and $z_i\le8$ holds automatically. Hence the number of ways is $\binom{4+4}{4}=70$.
-
-    **驗算（用排容）**：直接套 $y$ 的式子，$\binom{40}{4}-5\binom{31}{4}+10\binom{22}{4}-10\binom{13}{4}+5\binom44=91390-157325+73150-7150+5=70$ ✓（我也用程式把每組 4–12 包的分法全部列過，剛好 70 種）。用第 3 步的換法，計算量小很多。
-
 <div id="ex-115-a2"></div>
 
 !!! example "115 A2（7 分）"
@@ -1892,10 +1806,6 @@ $$\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}$$
     **4. 加回兩個同時 $\ge5$ 的（0）**：至少要 10，超過 7，不可能。
 
     **答案（18）**：$36-18+0=$ **18**。
-
-    答案卷寫：(A2) 18
-
-    **驗算**　依 $x$ 分類直接數：$x=1,2,3,4,5$ 時 $y+z=9,8,7,6,5$，$y$、$z$ 都在 1 到 5 之間的分別有 2、3、4、5、4 組（例如 $y+z=9$ 只有 ${(4,5)}$、${(5,4)}$），共 $2+3+4+5+4=18$ ✓。
 
 <div id="ex-112-q6b"></div>
 
@@ -1935,10 +1845,6 @@ $$\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}$$
     **4. ${|A\cap B|}$**：沒有藍旗而且白旗 $\ge5$：同樣用反面，$3^{15}-\sum_{k=0}^{4}\binom{15}{k}2^{15-k}$。
 
     **答案**：寫成 $|A|+|B|-{|A\cap B|}$ 的式子就可以拿分；數值是 336633157 ＋ 14348907 − 8551019 ＝ **342431045**（程式算的）。
-
-    答案卷可以寫：Since there are 15 flags of each color, a signal is any sequence of 15 colors. Let $A$ be the set of signals with at least five white flags and $B$ the set of signals with no blue flags. Then $|A|=4^{15}-\sum_{k=0}^{4}\binom{15}{k}3^{15-k}$, $|B|=3^{15}$, and ${|A\cap B|}=3^{15}-\sum_{k=0}^{4}\binom{15}{k}2^{15-k}$. The answer is ${|A\cup B|}=|A|+|B|-{|A\cap B|}$.
-
-    **驗算**　整個反過來算一次：$A\cup B$ 的反面是「白旗最多 4 面，而且至少一面藍旗」，有 $\sum_{k=0}^{4}\binom{15}{k}\left(3^{15-k}-2^{15-k}\right)=731310779$ 種，$4^{15}-731310779=342431045$ ✓。
 
 ### 2.4 錯排 {#u2-4}
 
@@ -1996,11 +1902,7 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
 
     **答案（57）**：$1+8+48=$ **57**。
 
-    答案卷寫：(A9) 57
-
     **要小心**：bay 不會跟自己重疊，所以交集全是 0。換成 aba，ababa 在第 1、3 位都出現，交集就不是 0，要照排容扣掉。
-
-    **驗算**　我用程式把長度 1 到 5 的 ${4+16+64+256+1024=1364}$ 個字串全部檢查過，含有 bay 的剛好 57 個。
 
 ### 2.6 觀念小考 {#u2-concept}
 
@@ -2611,10 +2513,6 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
     **兩種情況合起來**：$n$ 偶數時 $\left(\frac n2+1\right)^2=\frac{(n+2)^2}{4}$；$n$ 奇數時 $\frac{ {(n+1)}{(n+3)}}{4}=\frac{ {(n+2)^2}-1}{4}$。所以也可以合寫成 $\left\lfloor\frac{(n+2)^2}{4}\right\rfloor$。
 
-    答案卷可以寫：The generating function is $A(x)=\frac1{ {(1-x)^2}{(1-x^2)}}$, where the two factors $\frac1{1-x}$ are for pork and chicken, and $\frac1{1-x^2}=1+x^2+x^4+\cdots$ is for beef. If Alice buys $2k$ boxes of beef, the remaining $n-2k$ boxes of pork and chicken can be chosen in $n-2k+1$ ways. Hence the answer is $\sum_{k=0}^{\lfloor n/2\rfloor}{(n-2k+1)}$, which equals $\left(\frac n2+1\right)^2$ if $n$ is even and $\frac{ {(n+1)}{(n+3)}}4$ if $n$ is odd.
-
-    **驗算**　$n=4$：牛肉 0、2、4 盒時豬雞各有 5、3、1 種，共 $9={(2+1)^2}$ ✓。$n=5$：牛肉 0、2、4 盒時各有 6、4、2 種，共 $12=\frac{6\times8}{4}$ ✓。合寫的公式也一樣：$\lfloor36/4\rfloor=9$、$\lfloor49/4\rfloor=12$。我也用程式把 $n\le30$ 的買法全部列過。
-
 <div id="ex-112-q5"></div>
 
 !!! example "112 Q5（10%）"
@@ -2649,14 +2547,6 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
     - $n$ 偶數：$\frac n2$ 組再加最後一項 $n+1$，$d_n=-\frac n2+{(n+1)}=\frac n2+1$
 
     兩種情況可以合寫成 $d_n={(-1)^n}\left(\left\lfloor\frac n2\right\rfloor+1\right)$，前幾項是 $1,-1,2,-2,3,-3,\dots$。
-
-    答案卷可以寫：Let $A(x)=\sum_{n\ge0}{(-1)^n}x^n=\frac1{1+x}$, $B(x)=\frac1{1+x}$ and $C(x)=\sum_{n\ge0}x^n=\frac1{1-x}$. The convolution $d=a*b*c$ has generating function $A(x)B(x)C(x)=\frac1{(1+x)^2}\cdot\frac1{1-x}$. Since $\frac1{(1+x)^2}=\sum_{n\ge0}{(-1)^n}{(n+1)}x^n$, multiplying by $\frac1{1-x}$ gives the partial sums $d_n=\sum_{k=0}^{n}{(-1)^k}{(k+1)}$. Hence $d_n=\frac n2+1$ if $n$ is even and $d_n=-\frac{n+1}2$ if $n$ is odd.
-
-    **驗算**　直接用定義算 $n=2$：下標加起來是 2 的 ${(i,j,k)}$ 有 6 組，每組的 $a_ib_jc_k={(-1)^{i+j}}$。(2, 0, 0)、(0, 2, 0)、(1, 1, 0)、(0, 0, 2) 是 $+1$，(1, 0, 1)、(0, 1, 1) 是 $-1$，合計 $4-2=2$，跟公式 $\frac22+1=2$ 一樣 ✓。
-
-    也可以用部分分式對答案：
-    $$\begin{aligned}&\frac1{(1+x)^2(1-x)}\\&=\frac{1/4}{1-x}+\frac{1/4}{1+x}+\frac{1/2}{(1+x)^2}\end{aligned}$$
-    $x^n$ 的係數是 $\frac14+\frac14{(-1)^n}+\frac12{(n+1)}{(-1)^n}$：$n$ 偶數得 $\frac n2+1$，$n$ 奇數得 $-\frac{n+1}2$ ✓。
 
 ### 3.2 指數生成函數 EGF：處理「有順序」和奇偶限制 {#u3-2}
 
@@ -2700,12 +2590,6 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
     長度 $n$ 的個數 $=\frac{8^n+2\cdot6^n+4^n}{4}$，除以全部的 $8^n$ 個字串，機率是：
     $$\frac{8^{28}+2\cdot6^{28}+4^{28}}{4\cdot8^{28}}$$
 
-    答案卷可以寫：Use exponential generating functions. The digits 3 and 7 must each appear an even number of times, which gives the factor $\left(\frac{e^x+e^{-x}}2\right)^2$, and each of the other six digits gives $e^x$. So the EGF is $\left(\frac{e^x+e^{-x}}2\right)^2e^{6x}=\frac14\left(e^{8x}+2e^{6x}+e^{4x}\right)$. The coefficient of $\frac{x^{28}}{28!}$ is $\frac14\left(8^{28}+2\cdot6^{28}+4^{28}\right)$. Since there are $8^{28}$ sequences in total, the probability is $\frac{8^{28}+2\cdot6^{28}+4^{28}}{4\cdot8^{28}}$.
-
-    **驗算**　把長度改小，用公式算再直接數：$n=1$ 時公式給 $\frac{8+12+4}{4}=6$，就是 3、7 以外的 6 個數字 ✓；$n=2$ 時公式給 $\frac{64+72+16}{4}=38$，直接數是完全沒有 3 和 7 的 $6^2=36$ 個，再加上 33、77，共 38 ✓。
-
-    另外，機率是 $\frac14\left[1+2\left(\frac34\right)^{28}+\left(\frac12\right)^{28}\right]\approx0.25016$，很接近 $\frac14$。這合理：3 的個數是奇是偶、7 的個數是奇是偶，大約各一半，兩個都是偶數大約是 $\frac12\times\frac12$。
-
 <div id="ex-111-q5"></div>
 
 !!! example "111 Q5（20%）"
@@ -2740,14 +2624,6 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
     $n=26$：係數 $\frac{3^{26}-1-{(-1)^{26}}+{(-3)^{26}}}{8}=\frac{3^{26}-1-1+3^{26}}{8}=\frac{3^{26}-1}{4}$，機率 $\frac{3^{26}-1}{4\cdot3^{26}}$。
 
-    答案卷可以寫：
-
-    (a) The EGF is $\left(\frac{e^x+e^{-x}}2\right)^2e^x=\frac14\left(e^{3x}+2e^x+e^{-x}\right)$. The coefficient of $\frac{x^{26}}{26!}$ is $\frac14\left(3^{26}+2+1\right)$, so the probability is $\frac{3^{26}+3}{4\cdot3^{26}}$.
-
-    (b) The EGF is $\left(\frac{e^x-e^{-x}}2\right)^2\cdot\frac{e^x+e^{-x}}2=\frac18\left(e^{3x}-e^x-e^{-x}+e^{-3x}\right)$. The coefficient of $\frac{x^{26}}{26!}$ is $\frac18\left(3^{26}-1-1+3^{26}\right)=\frac{3^{26}-1}4$, so the probability is $\frac{3^{26}-1}{4\cdot3^{26}}$.
-
-    **驗算**　把長度改成 2：(a) 公式給 $\frac{9+2+1}{4}=3$，直接數是 00、11、22 ✓（0 和 2 都出現 0 次或 2 次）。(b) 公式給 $\frac{9-1-1+9}{8}=2$，直接數是 01、10 ✓。我也用程式把長度 1 到 12 的序列全部數過。
-
 <div id="ex-112-q6a"></div>
 
 !!! example "112 Q6(a)（10%）"
@@ -2780,10 +2656,6 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
     $\sinh x\cosh x=\frac{ {(e^x-e^{-x})}{(e^x+e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}$，再乘 $e^{2x}$：$\frac{e^{4x}-1}{4}$
 
     $e^{4x}$ 貢獻 $\frac{4^n}{4}$；常數 $-\frac14$ 只影響 $n=0$。$n=15$：$\frac{4^{15}}{4}=$ **$4^{14}$**。
-
-    答案卷可以寫：Since there are 15 flags of each color, a signal is any sequence of 15 colors. Use exponential generating functions: black (odd) gives $\frac{e^x-e^{-x}}2$, red (even) gives $\frac{e^x+e^{-x}}2$, and white and blue give $e^x$ each. So the EGF is $\frac{e^x-e^{-x}}2\cdot\frac{e^x+e^{-x}}2\cdot e^{2x}=\frac{e^{4x}-1}4$. The coefficient of $\frac{x^{15}}{15!}$ is $\frac{4^{15}}4=4^{14}$.
-
-    **驗算**　把旗子數改成 2：公式給 $\frac{4^2}{4}=4$。直接數：黑旗要奇數面，只能 1 面；紅旗要偶數面，只能 0 面；另一面是白或藍。黑旗在上或在下 2 種，另一面 2 色，共 $2\times2=4$ ✓。答案 $4^{14}$ 剛好是全部 $4^{15}$ 個信號的四分之一。
 
 !!! trap "陷阱：OGF 還是 EGF？"
     問自己：「兩個答案只差在順序，算不算不同？」算不同就用 EGF（字串、信號、排列），不算就用 OGF（買東西、分配相同的球、整數解）。113 Q1（相同的球）用 OGF，114 Q8（字串）用 EGF。
@@ -2852,14 +2724,6 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     3. **係數**：$2\cdot{(-1)}-2\cdot\left(-\frac1{2^{n+1}}\right)=-2+\frac1{2^n}$。
     4. **$n=7$**：$-2+\frac1{128}=$ **$-\frac{255}{128}$**。
 
-    答案卷可以寫：
-
-    (a) Since $\frac1{(1-x)^5}=\sum_{m\ge0}\binom{m+4}{4}x^m$, the coefficient of $x^7$ in $\frac{x^2}{(1-x)^5}$ is $\binom94=126$, and in $\frac{-3x}{(1-x)^5}$ it is $-3\binom{10}4=-630$. The term $3x^7+5$ contributes 3. Hence the coefficient is $126-630+3=-501$.
-
-    (b) By partial fractions, $\frac{-2}{ {(x-1)}{(x-2)}}=\frac2{x-1}-\frac2{x-2}=-\frac2{1-x}+\frac1{1-x/2}$. So the coefficient of $x^n$ is $-2+\frac1{2^n}$, and for $n=7$ it is $-2+\frac1{128}=-\frac{255}{128}$.
-
-    **驗算**　(b) 看 $n=0$：原式在 $x=0$ 是 $\frac{-2}{ {(-1)}{(-2)}}=-1$，公式給 $-2+1=-1$ ✓。我也用程式把兩個式子都展開到 $x^7$，係數分別是 −501 和 $-\frac{255}{128}$ ✓。
-
 <div id="ex-103-q5"></div>
 
 !!! example "103 Q5（12%）"
@@ -2897,16 +2761,6 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     2. **拆開**：$\frac{4}{ {(x-3)}{(x-5)}}=\frac{A}{x-3}+\frac{B}{x-5}$，代 $x=3$：$4=A{(-2)}$，$A=-2$；代 $x=5$：$4=B(2)$，$B=2$。
     3. **換成等比級數**：$\frac1{x-a}$ 的 $x^n$ 係數是 $-\frac1{a^{n+1}}$。
     4. **答案**：$-2\cdot\left(-\frac1{3^{n+1}}\right)+2\cdot\left(-\frac1{5^{n+1}}\right)=\frac{2}{3^{n+1}}-\frac{2}{5^{n+1}}$。
-
-    答案卷可以寫：
-
-    (a) By the binomial theorem, ${(2+3x)^{1000}}=\sum_{k=0}^{1000}\binom{1000}{k}2^{1000-k}3^kx^k$, so the coefficient of $x^n$ is $\binom{1000}{n}2^{1000-n}3^n$ for $0\le n\le1000$, and 0 for $n\gt1000$.
-
-    (b) ${(x^7+x^8+\cdots)^9}=\left(\frac{x^7}{1-x}\right)^9=\frac{x^{63}}{(1-x)^9}$ and $\frac1{(1-x)^9}=\sum_{m\ge0}\binom{m+8}{8}x^m$. So the coefficient of $x^n$ is $\binom{n-55}{8}$ for $n\ge63$, and 0 for $n\lt63$.
-
-    (c) Since ${x^2-8x+15={(x-3)}{(x-5)}}$, partial fractions give $\frac{4}{x^2-8x+15}=\frac{-2}{x-3}+\frac{2}{x-5}=\frac{2/3}{1-x/3}-\frac{2/5}{1-x/5}$. So the coefficient of $x^n$ is $\frac{2}{3^{n+1}}-\frac{2}{5^{n+1}}$.
-
-    **驗算**　(c) 看 $n=0$：原式在 $x=0$ 是 $\frac4{15}$，公式給 $\frac23-\frac25=\frac4{15}$ ✓。(b) 看 $n=63$：九個因子都只能挑 $x^7$，1 種，公式給 $\binom88=1$ ✓；$n=64$：九個因子挑一個用 $x^8$，9 種，公式給 $\binom98=9$ ✓。我也用程式展開比對過：(a)、(c) 比到 $x^{11}$，(b) 比到 $x^{80}$。
 
 #### 用生成函數解遞迴
 
@@ -2948,10 +2802,6 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     部分分式的係數：令 $1-2x=\alpha{(1-5x)}+\beta{(1-3x)}$，$x=\frac13$ 得 $\alpha=-\frac12$，$x=\frac15$ 得 $\beta=\frac32$。
 
     **答案**：$a_n=\frac{3\cdot5^n-3^n}{2}$。
-
-    答案卷可以寫：Let $A(x)=\sum_{n\ge0}a_nx^n$. Multiplying the recurrence by $x^{n+2}$ and summing over $n\ge0$ gives $(A(x)-1-6x)-8x\,(A(x)-1)+15x^2A(x)=0$. So ${A(x){(1-8x+15x^2)}=1-2x}$, and $A(x)=\frac{1-2x}{ {(1-3x)}{(1-5x)}}=\frac{-1/2}{1-3x}+\frac{3/2}{1-5x}$. Therefore $a_n=\frac32\cdot5^n-\frac12\cdot3^n$ for $n\ge0$.
-
-    **驗算**　$a_0=\frac{3-1}{2}=1$ ✓、$a_1=\frac{15-3}{2}=6$ ✓。再用遞迴算 ${a_2=8a_1-15a_0=48-15=33}$，公式給 $\frac{3\cdot25-9}{2}=33$ ✓。也可以用特徵方程式對答案：$r^2-8r+15=0$ 的根是 3 和 5，跟分母 ${(1-3x)}{(1-5x)}$ 對得上。
 
 ### 3.4 整數分割的生成函數 {#u3-part}
 
@@ -3039,10 +2889,6 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
     意思是：「每個加數最多用兩次」的分割數，等於「加數都不是 3 的倍數」的分割數（跟 Euler 定理同一個道理）。
 
     **怎麼得到 n 的分割數**：n 的分割數就是 $G(x)$ 展開後 $x^n$ 的係數；只需要乘 $k=1$ 到 $n$ 的因子。
-
-    答案卷可以寫：For each positive integer $k$, the summand $k$ can appear 0, 1 or 2 times, which gives the factor $1+x^k+x^{2k}=\frac{1-x^{3k}}{1-x^k}$. Hence the generating function is $G(x)=\prod_{k=1}^{\infty}{(1+x^k+x^{2k})}=\prod_{k=1}^{\infty}\frac{1-x^{3k}}{1-x^k}$. The number of such partitions of $n$ is the coefficient of $x^n$ in $G(x)$, and only the factors with $k\le n$ are needed to compute it.
-
-    **驗算**　$n=4$ 有 4 種：4、3＋1、2＋2、2＋1＋1（1＋1＋1＋1 用了四個 1，不算）。$n=6$ 有 7 種。我用程式把 $n\le30$ 的分割全部列出來，三種算法（直接數、乘 $1+x^k+x^{2k}$、只用非 3 的倍數）都一樣，前幾項是 1, 1, 2, 2, 4, 5, 7, 9, 13。
 
 #### 觀念小考
 
@@ -3508,7 +3354,7 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
     **這題在問什麼**　一排有 $n$ 個停車位，要停機車（motorcycle，題目後面簡稱 cycle）和汽車（car）：機車佔 1 格，汽車佔 3 格。問有幾種停法。
 
     - **Find and solve**：兩件事都要做。先寫出遞迴式和初始值（find），再解出 $a_n$ 用 $n$ 表示的式子（solve）。
-    - 題目沒寫「要停滿」。課本（Grimaldi）同類題的意思是把 $n$ 格剛好停滿，102 Q4 也寫明 use up all the $n$ spaces，所以照停滿來做，答案卷開頭寫一句假設。
+    - 題目沒寫「要停滿」。課本（Grimaldi）同類題的意思是把 $n$ 格剛好停滿，102 Q4 也寫明 use up all the $n$ spaces，所以照停滿來做。
     - 機車都一樣、汽車都一樣，一種停法只看「由左到右是哪種車」。
     - (b) 汽車有 4 種顏色（four different colors），同一個位置停不同顏色的汽車算不同停法。
 
@@ -3524,7 +3370,7 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     (b) 汽車有 4 色 → $b_n={b_{n-1}+4b_{n-3}}$，$b_0=b_1=b_2=1$。
 
-    特徵方程 ${r^3-r^2-4}=0$，試 $r=2$：${8-4-4}=0$ ✓。因式分解 ${(r-2)}{(r^2+r+2)}=0$，另外兩根 $\frac{-1\pm\sqrt7 i}{2}$。
+    特徵方程 ${r^3-r^2-4}=0$，試 $r=2$：${8-4-4}=0$，是根。因式分解 ${(r-2)}{(r^2+r+2)}=0$，另外兩根 $\frac{-1\pm\sqrt7 i}{2}$。
 
     $b_n=c_1 2^n+c_2\left(\tfrac{-1+\sqrt7i}2\right)^n+c_3\left(\tfrac{-1-\sqrt7i}2\right)^n$，再代 $b_0,b_1,b_2$ 解係數。
 
@@ -3541,14 +3387,6 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
     $$b_n=2^{n-1}+(\sqrt2)^n\left(\tfrac12\cos n\theta+\tfrac{\sqrt7}{14}\sin n\theta\right)$$
 
     **另一種寫法（直接數，不用解特徵方程）**：如果停了 $k$ 台汽車，就有 $n-3k$ 台機車，一共 $n-2k$ 台車；從這 $n-2k$ 個位置挑 $k$ 個停汽車，有 $\binom{n-2k}{k}$ 種。所以 $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$，(b) 每台汽車再乘 4 種顏色，$b_n=\sum_{k=0}^{\lfloor n/3\rfloor}4^k\binom{n-2k}{k}$。特徵根不好算時，這也是一個完整的答案。
-
-    答案卷可以寫：We assume that the $n$ spaces must be filled.
-
-    (a) Let $a_n$ be the number of ways. Consider the last vehicle in the row. If it is a motorcycle, the first $n-1$ spaces can be filled in $a_{n-1}$ ways; if it is a car, the first $n-3$ spaces can be filled in $a_{n-3}$ ways. Hence $a_n={a_{n-1}+a_{n-3}}$ for $n\ge3$, with $a_0=a_1=a_2=1$. The characteristic equation is ${r^3-r^2-1}=0$; if its roots are $r_1,r_2,r_3$, then $a_n={c_1r_1^n+c_2r_2^n+c_3r_3^n}$, where $c_1,c_2,c_3$ are determined by $a_0=a_1=a_2=1$. Equivalently, $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$, where $k$ is the number of cars.
-
-    (b) Now a car in the last three spaces can have any of 4 colors, so $b_n={b_{n-1}+4b_{n-3}}$ for $n\ge3$, with $b_0=b_1=b_2=1$. The characteristic equation ${r^3-r^2-4}={(r-2)}{(r^2+r+2)}=0$ has roots $2$ and $\frac{-1\pm\sqrt7i}2=\sqrt2{(\cos\theta\pm i\sin\theta)}$, where $\cos\theta=-\frac{\sqrt2}4$. So $b_n={c\cdot2^n}+(\sqrt2)^n{(A\cos n\theta+B\sin n\theta)}$, and $b_0=b_1=b_2=1$ give $c=A=\frac12$, $B=\frac{\sqrt7}{14}$. Therefore $b_n=2^{n-1}+(\sqrt2)^n\left(\frac12\cos n\theta+\frac{\sqrt7}{14}\sin n\theta\right)$.
-
-    **驗算**　(a) 遞迴給 $a_3=2$（3 台機車，或 1 台汽車）、$a_4=3$（4 台機車；或 1 台汽車停在左邊、右邊），直接數也一樣 ✓。(b) 遞迴給 $b_3=5$（3 台機車，或 1 台汽車有 4 色）；公式 $n=3$：$\cos3\theta=\frac{5\sqrt2}8$、$\sin3\theta=-\frac{\sqrt{14}}8$，${4+2\sqrt2\left(\frac{5\sqrt2}{16}-\frac{\sqrt2}{16}\right)}={4+1}=5$ ✓。我也用程式把 $n\le20$ 的停法全部列出來數過，並用公式和求和式算到 $n=30$，都跟遞迴一樣。
 
 <div id="ex-114-q6"></div>
 
@@ -3586,14 +3424,6 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     **連續兩年考同一個模型**，116 年很可能換成「1 格與 2 格」或「三種長度」，一定要練熟。
 
-    答案卷可以寫：
-
-    (a) Let $a_n$ be the number of ways to fill $n$ seconds. Consider the last program. If it is P1, the first $n-1$ seconds can be filled in $a_{n-1}$ ways; if it is P2, the first $n-4$ seconds can be filled in $a_{n-4}$ ways. So $a_n={a_{n-1}+a_{n-4}}$ for $n\ge4$, with $a_0=a_1=a_2=a_3=1$. If $r_1,\dots,r_4$ are the roots of ${r^4-r^3-1}=0$, then $a_n=\sum_{i=1}^4c_ir_i^n$ with the $c_i$ determined by the initial values. Equivalently, if P2 runs $k$ times there are $n-3k$ programs in total, so $a_n=\sum_{k=0}^{\lfloor n/4\rfloor}\binom{n-3k}{k}$.
-
-    (b) Each P2 process can be one of 4 tasks, so $b_n={b_{n-1}+4b_{n-4}}$ for $n\ge4$, with $b_0=b_1=b_2=b_3=1$. Similarly $b_n=\sum_{i=1}^4d_is_i^n$, where $s_i$ are the roots of ${r^4-r^3-4}=0$, or $b_n=\sum_{k=0}^{\lfloor n/4\rfloor}4^k\binom{n-3k}{k}$.
-
-    **驗算**　(a) $a_4=2$（四個 P1，或一個 P2）、$a_8={a_7+a_4}={5+2}=7$；求和式 $n=8$：${\binom80+\binom51+\binom22}={1+5+1}=7$ ✓。(b) $b_8={b_7+4b_4}={17+20}=37$；求和式 ${1+4\times5+16\times1}=37$ ✓。我也用程式把 $n\le20$ 的排法全部列出來數過。
-
 <div id="ex-111-q6"></div>
 
 !!! example "111 Q6（20%）"
@@ -3628,14 +3458,6 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
     **(b) 的遞迴直接從結尾看**：最後一位是 0。倒數第二位是 0 → 前 $n-1$ 位本身就是「沒有連續 1、結尾是 0」的字串，有 $b_{n-1}$ 個；倒數第二位是 1 → 倒數第三位一定是 0，前 $n-2$ 位是「沒有連續 1、結尾是 0」的字串，有 $b_{n-2}$ 個。
 
     **(b) 的公式**：$b_n=F_{n+1}$，所以 $b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]$。
-
-    答案卷可以寫：
-
-    (a) Consider the last bit. If it is 1, the first $n-1$ bits can be any valid string, giving $a_{n-1}$ strings. If it is 0, the bit before it must be 1, and the first $n-2$ bits can be any valid string, giving $a_{n-2}$ strings. So $a_n={a_{n-1}+a_{n-2}}$ for $n\ge3$, with $a_1=2$ and $a_2=3$. The characteristic roots are $\frac{1\pm\sqrt5}2$, and the initial values give $a_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+2}-\left(\frac{1-\sqrt5}2\right)^{n+2}\right]$.
-
-    (b) The last bit is 0. If the bit before it is 0, the first $n-1$ bits form a string counted by $b_{n-1}$. If it is 1, the bit before that must be 0, and the first $n-2$ bits form a string counted by $b_{n-2}$. So $b_n={b_{n-1}+b_{n-2}}$ for $n\ge3$, with $b_1=1$ and $b_2=2$, which gives $b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]$.
-
-    **驗算**　(a) 長度 3 合法的是 010、011、101、110、111，共 5 個，$a_3={a_2+a_1}=5$ ✓。(b) 長度 4 合法的是 0000、0010、0100、1000、1010，共 5 個，$b_4={b_3+b_2}={3+2}=5$ ✓。公式 $n=1$ 也對：$a_1=F_3=2$、$b_1=F_2=1$。我也用程式把長度 1 到 20 的字串全部列出來數過。
 
 #### 常見模型：看到題目先對照
 
@@ -3705,10 +3527,6 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
 
     **答案**：$a_n={\cos\frac{n\pi}{2}+5\sin\frac{n\pi}{2}}$。$\cos\frac{n\pi}2$ 依序是 $1,0,-1,0$、$\sin\frac{n\pi}2$ 依序是 $0,1,0,-1$，每 4 項循環，所以數列是 $1,5,-1,-5,1,5,\dots$（跟直接用 $a_{n+2}=-a_n$ 算的一樣）。
 
-    答案卷可以寫：The characteristic equation is ${r^2+1}=0$, so $r=\pm i={\cos\frac\pi2\pm i\sin\frac\pi2}$. Hence $a_n={A\cos\frac{n\pi}2+B\sin\frac{n\pi}2}$. From $a_0=1$ we get $A=1$, and from $a_1=5$ we get $B=5$. Therefore $a_n={\cos\frac{n\pi}2+5\sin\frac{n\pi}2}$ for $n\ge0$.
-
-    **驗算**　遞迴給 $a_2=-a_0=-1$，公式 ${\cos\pi+5\sin\pi}=-1$ ✓；$a_3=-a_1=-5$，公式 ${\cos\frac{3\pi}2+5\sin\frac{3\pi}2}=-5$ ✓。我也用程式比對到 $n=30$。
-
 <div id="ex-111-q7"></div>
 
 !!! example "111 Q7（10%）"
@@ -3749,10 +3567,6 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
     **日期怎麼加**：8 週是 56 天。12/27 到 12/31 是 4 天，剩 52 天；1 月有 31 天，剩 21 天，落在 2 月 21 日。
 
     （數值變成負的，代表這個模型只是近似。解題時寫出你的判斷即可。）
-
-    答案卷可以寫：The characteristic equation ${r^2-r+0.3}=0$ has complex roots of modulus $\sqrt{0.3}\approx0.55\lt1$, so $p_n$ oscillates and decreases in size. Computing directly from the recurrence: $p_2=1$, $p_3=0.7$, $p_4=0.4$, $p_5=0.19$, $p_6=0.07$, $p_7=0.013$, $p_8=-0.008$. So $p_n\lt0.01$ for the first time at $n=8$, that is, 8 weeks (56 days) after December 27, 2019, which is February 21, 2020.
-
-    **驗算**　用分數重算一次（不會有四捨五入誤差）：$p_7=\frac{13}{1000}\gt0.01$、$p_8=-\frac{8}{1000}\lt0.01$ ✓，而且 $p_2$ 到 $p_7$ 都大於 0.01，所以第 8 週是第一次。日期也用程式加過：2019/12/27 加 56 天是 2020/2/21 ✓。
 
 ### 4.3 非齊次遞迴 {#u4-3}
 
@@ -3805,10 +3619,6 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}+f(n)$ → 通解 ＝ 齊次解 ＋ 一個特解。
     $$b_n=\frac{3^{n+1}-4^{n+1}+6n+5}{4}$$
 
     **注意**：$b_2=\frac{27-64+12+5}{4}=-5\lt0$，$a_2^2$ 不可能是負數，所以這題在實數範圍其實無解。考試時寫出 $b_n$ 的公式，並註明 $a_n=\pm\sqrt{b_n}$ 只在 $b_n\ge0$ 時有意義，就能拿到換元與求解的分數。
-
-    答案卷可以寫：Let $b_n=a_n^2$. Then ${b_{n+2}-7b_{n+1}+12b_n}=9n$ with $b_0=b_1=1$. The characteristic roots are 3 and 4. Since 1 is not a root, try a particular solution $An+B$: substituting gives ${6An+{(-5A+6B)}}=9n$, so $A=\frac32$ and $B=\frac54$. Hence $b_n={c_13^n+c_24^n+\frac32n+\frac54}$, and $b_0=b_1=1$ give $c_1=\frac34$, $c_2=-1$. Therefore $a_n^2=b_n=\frac{3^{n+1}-4^{n+1}+6n+5}4$, i.e. $a_n=\pm\sqrt{\frac{3^{n+1}-4^{n+1}+6n+5}4}$. Note that $b_2=-5\lt0$, so no real sequence satisfies the relation beyond $n=1$.
-
-    **驗算**　直接用遞迴算：$b_2={7b_1-12b_0+9\times0}=-5$，公式 $\frac{27-64+12+5}4=-5$ ✓；$b_3={7{(-5)}-12(1)+9}=-38$，公式 $\frac{81-256+18+5}4=-38$ ✓。我也用程式（分數）算到 $n=21$。
 
 !!! key "解常係數線性遞迴的流程"
     1. **特徵方程**：$a_n=c_1a_{n-1}+c_2a_{n-2}$ → $r^2-c_1r-c_2=0$。
@@ -3895,10 +3705,6 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
     $$T(n)=\frac{\lg n\,(\lg n+1)}{2}=\Theta(\lg^2n)$$
 
     **n 不是 2 的次方時（加分）**：設 $2^k\le n\lt2^{k+1}$，$T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$，每一項介於 $k-i$ 和 $k-i+1$ 之間，所以 $\frac{k{(k+1)}}2\le T(n)\lt{\frac{k{(k+1)}}2+k}$，一樣是 $\Theta(\lg^2n)$。
-
-    答案卷可以寫：Assume $\log$ is base 2. First let $n=2^k$ and $a_k=T(2^k)$. Since $\lfloor2^k/2\rfloor=2^{k-1}$, we get $a_k={a_{k-1}+k}$ with $a_0=T(1)=0$, so $a_k={1+2+\cdots+k}=\frac{k{(k+1)}}2$. With $k=\lg n$, $T(n)=\frac{\lg n{(\lg n+1)}}2=\Theta(\lg^2n)$. For a general $n$ with $2^k\le n\lt2^{k+1}$, $T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$, and each term lies in $[k-i,\,k-i+1)$, so $\frac{k{(k+1)}}2\le T(n)\lt{\frac{k{(k+1)}}2+k}$, where $k=\lfloor\lg n\rfloor$. Hence $T(n)=\Theta(\lg^2n)$.
-
-    **驗算**　$T(2)={T(1)+1}=1$、$T(4)={T(2)+2}=3$、$T(8)={3+3}=6$，公式 $\frac{3\times4}2=6$ ✓。我也用程式算到 $n=5000$：2 的次方都等於公式，其他的 $n$ 都在上面的範圍內。
 
 #### 觀念小考
 
@@ -4538,10 +4344,6 @@ $$\begin{aligned}&(3\cdot1)(3\cdot2)\cdots(3\cdot6)\\&\equiv1\cdot2\cdots6\pmod7
 
     **為什麼 $d$ 整除線性組合**：$d$ 整除兩個數，就能寫成 ${12n+17}=ds$、${8n+11}=dt$（$s,t$ 是整數）。${2{(12n+17)}-3{(8n+11)}}=d{(2s-3t)}$ 也是 $d$ 的倍數。
 
-    答案卷可以寫：Let ${d=\gcd(12n+17,\,8n+11)}$. Since $d$ divides both numbers, it divides every integer combination of them. In particular, $d$ divides ${2{(12n+17)}-3{(8n+11)}}={24n+34-24n-33}=1$. So $d=1$, that is, $12n+17$ and $8n+11$ are co-prime for every $n\in Z^+$. ∎
-
-    **驗算**　$n=1$：${2\times29-3\times19}={58-57}=1$ ✓。我也用程式檢查 $n=1$ 到 100000，兩數的最大公因數都是 1。
-
 <div id="ex-112-q8"></div>
 
 !!! example "112 Q8（10%）"
@@ -4566,10 +4368,6 @@ $$\begin{aligned}&(3\cdot1)(3\cdot2)\cdots(3\cdot6)\\&\equiv1\cdot2\cdots6\pmod7
     同理（$b={a-kn}$）$\gcd{(a,n)}\le\gcd{(b,n)}$。兩邊夾，相等。∎
 
     **換個角度看**：上面其實證明了「$a,n$ 的公因數」和「$b,n$ 的公因數」是同一批數，所以最大的那個也一樣。這跟歐幾里得演算法 $\gcd{(a,b)}=\gcd{(b,a\bmod b)}$ 是同一個道理（[5.2](#u5-2)）。
-
-    答案卷可以寫：Since $a\equiv b\pmod n$, we have $a={b+kn}$ for some integer $k$. Let $d=\gcd{(b,n)}$. Then $d\mid b$ and $d\mid n$, so $d\mid {b+kn}=a$. Thus $d$ is a common divisor of $a$ and $n$, and $\gcd{(b,n)}=d\le\gcd{(a,n)}$. Similarly, since $b={a-kn}$, every common divisor of $a$ and $n$ divides $b$, so $\gcd{(a,n)}\le\gcd{(b,n)}$. Therefore $\gcd{(a,n)}=\gcd{(b,n)}$. ∎
-
-    **驗算**　再舉一例：$27\equiv3\pmod{12}$，$\gcd{(27,12)}=3=\gcd{(3,12)}$ ✓。我也用程式把 $n=2$ 到 39、$a,b\lt120$ 的所有同餘組合檢查過。
 
 ### 5.2 歐幾里得演算法與模反元素 {#u5-2}
 
@@ -4606,10 +4404,6 @@ $\gcd(a,b)=\gcd(b,a\bmod b)$，一直做到餘數為 0。
 
     **每一列怎麼算**：例如第一列，${343033\times3}=1029099$，${1066601-1029099=37502}$。商大概是多少，先看前幾位估：${1066\div343}\approx3$。
 
-    答案卷寫：(A4) 1103
-
-    **驗算**　$1066601={1103\times967}$、$343033={1103\times311}$，967 和 311 都是質數，沒有公因數，所以最大公因數就是 1103 ✓。
-
 <div id="ex-113-q4"></div>
 
 !!! example "113 Q4（10%）"
@@ -4639,13 +4433,9 @@ $\gcd(a,b)=\gcd(b,a\bmod b)$，一直做到餘數為 0。
     **舉例**：求 $17^{-1}\bmod 43$。
     $43={2\cdot17+9}$、$17={1\cdot9+8}$、$9={1\cdot8+1}$。
     往回代：$1={9-8}={9-{(17-9)}}={2\cdot9-17}={2{(43-2\cdot17)}-17}={2\cdot43-5\cdot17}$。
-    所以 $17^{-1}\equiv-5\equiv38\pmod{43}$。驗算 ${17\times38}=646={15\times43+1}$ ✓。
+    所以 $17^{-1}\equiv-5\equiv38\pmod{43}$。
 
     **往回代的訣竅**：每一步只換掉一個餘數。$1={9-8}$ 裡的 8 用 $8={17-9}$ 換掉，整理成 9 和 17 的組合；再把 9 用 $9={43-2\cdot17}$ 換掉，整理成 43 和 17 的組合。不想往回代，可以用下面的「往下填表」，一路往下算就好。
-
-    答案卷可以寫：Since $\gcd{(a,b)}=1$, run the Euclidean algorithm on $a$ and $b$: $r_{i-2}={q_ir_{i-1}+r_i}$, until the remainder is 1. Each step gives $r_i={r_{i-2}-q_ir_{i-1}}$. Substituting these equations back, from the last step to the first, writes 1 as an integer combination ${ax+by}=1$ (the extended Euclidean algorithm). Taking both sides modulo $b$ gives $ax\equiv1\pmod b$, because $by\equiv0\pmod b$. Hence $a^{-1}\equiv x\pmod b$; if $x\lt0$, add $b$. For example, for $17^{-1}\bmod43$: $43={2\cdot17+9}$, $17={1\cdot9+8}$, $9={1\cdot8+1}$, so $1={9-8}={2\cdot9-17}={2\cdot43-5\cdot17}$, and $17^{-1}\equiv-5\equiv38\pmod{43}$.
-
-    **驗算**　${17\times38}=646$，${646-15\times43=646-645=1}$ ✓。
 
 #### 不想往回代：往下填表
 
@@ -4691,10 +4481,6 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
     - **為什麼 $N$ 一定有質因數**：$N$ 大於 1 的因數裡，最小的那個一定是質數（它如果能再拆，就有更小的因數）。
     - **常見的錯**：說「$N$ 是質數」。$N$ 不一定是質數，例如 ${2\cdot3\cdot5\cdot7\cdot11\cdot13+1}=30031={59\times509}$。證明只需要「$N$ 的質因數不在清單上」。
 
-    答案卷可以寫：Suppose, for contradiction, that there are only finitely many primes $p_1,p_2,\dots,p_k$. Let $N={p_1p_2\cdots p_k+1}$. Since $N\gt1$, $N$ has a prime divisor $p$, and $p=p_i$ for some $i$. Then $p$ divides both $N$ and $p_1p_2\cdots p_k$, so $p$ divides their difference ${N-p_1p_2\cdots p_k}=1$, which is impossible. Therefore the number of primes is infinite. ∎
-
-    **驗算**　拿前 6 個質數試：$N=30031={59\times509}$，59 和 509 都不在 $\{2,3,5,7,11,13\}$ 裡，正好是證明說的「新的質數」✓。
-
 <div id="ex-115-a7"></div>
 
 !!! example "115 A7（7 分）"
@@ -4717,10 +4503,6 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
     **為什麼一定整除 12**：設最小的是 $x$，把 12 寫成 $12={qx+r}$（$0\le r\lt x$）。$2^{12}={(2^x)^q\cdot2^r}\equiv2^r$，又 $2^{12}\equiv1$，所以 $2^r\equiv1$。$r$ 比 $x$ 小，又不能違反「$x$ 最小」，只能 $r=0$。
 
     $2^1=2$、$2^2=4$、$2^3=8$、$2^4=16\equiv3$、$2^6=64\equiv12$，都不是 1。**答案 12。**
-
-    答案卷寫：(A7) 12
-
-    **驗算**　把 $2^1$ 到 $2^{12}$ mod 13 全部列出來：2、4、8、3、6、12、11、9、5、10、7、1，第一次出現 1 是第 12 個 ✓。（每次乘 2 再取餘數，不用算大數：例如 $2^5\equiv{3\times2}=6$。）
 
 #### 解一次同餘 $ax\equiv b\pmod n$
 
@@ -5267,10 +5049,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     127 個子集、126 種和 → 一定有兩個子集的和相同。∎
 
-    答案卷可以寫：$S$ has ${2^7-1}=127$ nonempty subsets. Every subset sum is a positive integer. Since the seven elements of $S$ are distinct positive integers that are at most 21, every subset sum is at most ${21+20+\cdots+15}=126$. So the 127 nonempty subsets have at most 126 possible sums, and by the pigeonhole principle two different nonempty subsets have the same sum. Hence the sums cannot all be distinct. ∎
-
-    **驗算**　$S=\{15,16,\dots,21\}$ 時全部加起來剛好 126，最大的和真的可以到 126。我也用程式把 1 到 21 裡選 7 個數的 $\binom{21}7=116280$ 種 $S$ 全部試過，每一種都有兩個子集合的和相同。
-
 ### 6.2 Erdős–Szekeres 定理 {#u6-2}
 
 **任何 $n^2+1$ 個相異實數組成的序列，都含有長度 $n+1$ 的遞增或遞減子序列。** 而且 $n^2$ 個是「剛好做不到」的界線。
@@ -5297,10 +5075,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **為什麼 $a_i\lt a_j$ 推得到 $x_j\ge {x_i+1}$**：以 $a_i$ 結尾的最長遞增子序列有 $x_i$ 個數，後面接上 $a_j$（位置在後面、又比 $a_i$ 大）還是遞增，長度變成 $x_i+1$。所以以 $a_j$ 結尾的最長遞增至少是 $x_i+1$。$a_i\gt a_j$ 時看遞減，道理一樣。
 
-    答案卷可以寫：No such sequence exists. Let $a_1,a_2,\dots,a_{10}$ be any ten distinct real numbers. For each $i$, let $x_i$ and $y_i$ be the lengths of the longest increasing and the longest decreasing subsequences ending at $a_i$. Suppose there is no monotone subsequence of length 3. Then $x_i,y_i\in\{1,2\}$, so the pair ${(x_i,y_i)}$ takes at most 4 values. There are 10 indices, so by the pigeonhole principle there are $i\lt j$ with ${(x_i,y_i)}={(x_j,y_j)}$. If $a_i\lt a_j$, appending $a_j$ to a longest increasing subsequence ending at $a_i$ shows $x_j\ge {x_i+1}$; if $a_i\gt a_j$, in the same way $y_j\ge {y_i+1}$. Either way ${(x_i,y_i)}\ne{(x_j,y_j)}$, a contradiction. So every sequence of ten distinct real numbers has an increasing or a decreasing subsequence of length 3. (By the Erdős–Szekeres theorem, any 5 distinct numbers already have one.) ∎
-
-    **驗算**　5 個相異數的排法只有 $5!=120$ 種，我用程式全部檢查過，每一種都有長度 3 的遞增或遞減子序列；4 個數的 3, 1, 4, 2 則沒有，所以 5 剛好是界線。
-
 <div id="ex-112-q3"></div>
 
 !!! example "112 Q3（10%）"
@@ -5326,10 +5100,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     路線可以反著走（遞增反過來就是遞減），所以**答案是 5**。寫答案時要說明這個詮釋。
 
     **不保證 6 的排法**：把 1 到 25 分成 5 組，組內遞增、組和組之間遞減：$21,\dots,25$，$16,\dots,20$，$11,\dots,15$，$6,\dots,10$，$1,\dots,5$。遞增的只能在同一組裡挑（後面的組都比較小），最長 5；遞減的每組最多挑一個，最長也是 5。
-
-    答案卷可以寫：Answer: 5. List the warehouses in their fixed order as 25 distinct numbers (their sizes). A route may be walked in either direction, so the collection points can be taken from an increasing or a decreasing subsequence. By the Erdős–Szekeres theorem, any $n^2+1$ distinct numbers contain a monotone subsequence of length $n+1$. Since $25\ge{4^2+1}$, there is always a monotone subsequence of length 5; walking it in the right direction gives 5 collection points, each larger than the next. Six cannot be guaranteed: the order $21,\dots,25$, $16,\dots,20$, $11,\dots,15$, $6,\dots,10$, $1,\dots,5$ (five increasing blocks, each block smaller than the one before) has no monotone subsequence of length 6.
-
-    **驗算**　我用程式算過上面那個排法，最長遞增、最長遞減都剛好是 5；也把 25 個數隨機排了十萬次，每一次都有長度至少 5 的單調子序列。
 
 ### 6.3 Ramsey：R(3,3)=6 {#u6-3}
 
@@ -5360,10 +5130,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     - 如果 B、C、D 中有任兩人認識，這兩人加上 A 就是互相認識的三人組。
     - 如果 B、C、D 兩兩都不認識，他們就是互不認識的三人組。∎
-
-    答案卷可以寫：(B3) Take any one of the six people, say Adam. Each of the other five people either knows Adam or is a stranger to him. Five people fall into these two groups, so by the pigeonhole principle at least $\lceil5/2\rceil=3$ of them are in the same group. Suppose three of them, $x$, $y$, $z$, all know Adam (if all three are strangers to Adam, the same argument works with "know each other" and "strangers" swapped). If two of $x$, $y$, $z$ know each other, these two and Adam are 3 people who totally know each other. Otherwise $x$, $y$, $z$ are pairwise strangers, so they are 3 people who are totally strangers. In both cases the required subgroup of 3 people exists. ∎
-
-    **驗算**　6 個人兩兩之間有 $\binom62=15$ 對，每對是認識或不認識，共 $2^{15}=32768$ 種情況。我用程式全部檢查過，每一種都有這樣的三人組；5 個人圍成一圈（相鄰的認識、不相鄰的不認識）則沒有，所以 6 是最少的人數。
 
 用圖看這個證明（實線是認識、虛線是不認識）：
 
@@ -5498,10 +5264,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **小例子**：3, 5, 2, 7、$k=4$。前綴和 0, 3, 8, 10, 17，除以 4 的餘數 0, 3, 0, 2, 1。$S_0\equiv S_2$，所以 ${x_1+x_2}=8$ 是 4 的倍數。
 
-    答案卷可以寫：Let $S_0=0$ and $S_j={x_1+x_2+\cdots+x_j}$ for $1\le j\le n$. Fix $k$ with $1\le k\le n$ and consider the $k+1$ numbers $S_0,S_1,\dots,S_k$. Each of them leaves one of the $k$ remainders $0,1,\dots,k-1$ when divided by $k$, so by the pigeonhole principle there are $0\le i\lt j\le k$ with $S_i\equiv S_j\pmod k$. Then ${S_j-S_i}={x_{i+1}+x_{i+2}+\cdots+x_j}$ is divisible by $k$, and $x_{i+1},x_{i+2},\dots,x_j$ is a consecutive subsequence (it is not empty, since $i\lt j$). ∎
-
-    **驗算**　小例子：${S_2-S_0}={3+5}=8$，是 4 的倍數 ✓。我也用程式隨機產生一萬組整數數列，對每一個 $k$ 照這個方法找，都找得到和是 $k$ 的倍數的一段。
-
 <div id="ex-100-q7c"></div>
 
 !!! example "100 Q7(c)（10%）、110 Q3（20%）"
@@ -5558,14 +5320,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     這也是 [7.4](#u7-4) 的等價關係：「奇數部分相同」把 $1\sim n$ 分成幾類，每一類裡任兩個數都有整除關係。
 
-    答案卷可以寫：
-
-    100 Q7(c)：Every $x\in S$ can be written as $x=2^km$ with $k\ge0$ and $m$ odd; call $m$ the odd part of $x$. The odd part of a number in $S$ is an odd number in $\{1,2,\dots,n\}$, and there are exactly $\lfloor{(n+1)}/2\rfloor$ such odd numbers. If $\lfloor{(n+1)}/2\rfloor+1$ numbers are chosen from $S$, then by the pigeonhole principle two of them, say $a\gt b$, have the same odd part $m$: $a=2^im$ and $b=2^jm$ with $i\gt j$. Then $a=2^{i-j}b$, so $a$ is divisible by $b$. ∎
-
-    110 Q3：(a) Write each selected integer as $2^km$ with $k\ge0$ and $m$ odd. The odd part $m$ is one of the 168 odd numbers $1,3,\dots,335$. Since 169 integers are selected, by the pigeonhole principle two of them, $x\lt y$, have the same odd part, so $y=2^tx$ for some $t\ge1$; that is, $x\mid y$. ∎ (b) For every positive integer $n$, if $n+1$ integers are selected from $\{1,2,\dots,2n\}$, then the selection includes two integers $x,y$ with $x\mid y$ or $y\mid x$. The proof is the same as in (a), because $\{1,2,\dots,2n\}$ contains only $n$ odd numbers. The number $n+1$ cannot be lowered: the $n$ integers $n+1,n+2,\dots,2n$ contain no such pair, since twice the smallest is already larger than $2n$.
-
-    **驗算**　我用程式對 $n=1$ 到 22 找出「1 到 $n$ 裡沒有整除關係的數，最多能選幾個」，都剛好是 $\lfloor\frac{n+1}2\rfloor$；也檢查過 1 到 336 的奇數部分剛好 168 種，而 169 到 336 這 168 個數裡沒有誰整除誰。
-
 <div id="ex-101-q7"></div>
 
 !!! example "101 Q7（10%）"
@@ -5601,10 +5355,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **答案**：(b) $k={\lfloor\frac{n+1}2\rfloor+1}$（$n$ 是偶數時是 $\frac n2+1$，奇數時是 $\frac{n+3}2$）。
 
-    答案卷可以寫：(a) Let $n=2m$. Partition $S$ into the $m$ pairs $\{1,n\},{\{2,n-1\}},\dots,{\{m,m+1\}}$; the two numbers in each pair sum to $n+1$. A subset of $S$ with $m+1$ elements has, by the pigeonhole principle, two elements in the same pair, and these two numbers sum to $n+1$. ∎ (b) $k={\lfloor{(n+1)}/2\rfloor+1}$. For even $n$ this is (a). For odd $n={2m+1}$, partition $S$ into the $m$ pairs $\{1,n\},{\{2,n-1\}},\dots,{\{m,m+2\}}$ and the single set ${\{m+1\}}$, which is ${m+1}=\lfloor{(n+1)}/2\rfloor$ classes. A subset with $m+2$ elements has at most one element in ${\{m+1\}}$, so two of its elements lie in the same pair, and they sum to $n+1$. This $k$ is the smallest possible: the subset $\{1,2,\dots,\lfloor{(n+1)}/2\rfloor\}$ has $k-1$ elements, and any two of its elements sum to at most $n$.
-
-    **驗算**　$n=6$：$\{1,2,3\}$ 裡沒有兩個加起來是 7，再加 4、5、6 任何一個都會配到（$4+3$、$5+2$、$6+1$）。我也用程式對 $n=2$ 到 14 列出所有子集合，找到的最小 $k$ 都跟公式一樣。
-
 <div id="ex-105-q1"></div>
 
 !!! example "105 Q1（15%）"
@@ -5635,10 +5385,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **餘數怎麼算比較快**：下一個數是「上一個 ×10＋1」，所以餘數也這樣算：新餘數 ＝（舊餘數 ×10＋1）除以 $n$ 的餘數。例如除以 7：1 → ${1\times10+1}=11$，餘 4 → ${4\times10+1}=41$，餘 6……不用除大數。
 
-    答案卷可以寫：For $i=1,2,\dots,n+1$, let $a_i$ be the number whose decimal digits are $i$ ones, that is, $a_i=11\cdots1$ ($i$ digits). Each $a_i$ leaves one of the $n$ remainders $0,1,\dots,n-1$ when divided by $n$. There are $n+1$ numbers, so by the pigeonhole principle there are $i\lt j$ with $a_i\equiv a_j\pmod n$. Then $m={a_j-a_i}$ is a positive multiple of $n$, and its decimal digits are $j-i$ ones followed by $i$ zeros, so they are only 0 and 1. ∎ For $n=7$: the remainders of $1,11,111,1111,11111,111111$ are $1,4,6,5,2,0$, so $111111$ itself is divisible by 7, and $m=111111={7\times15873}$. For $n=12$: the remainders of $1,11,111,1111,11111$ are $1,11,3,7,11$; $11$ and $11111$ have the same remainder, so $m={11111-11}=11100={12\times925}$.
-
-    **驗算**　${7\times15873}=111111$、${12\times925}=11100$ ✓。我也用程式對 $n=1$ 到 500 照這個方法找 $m$，每一個都找得到，而且只有 0 和 1。
-
 <div id="ex-106-q5"></div>
 
 !!! example "106 Q5（10%）"
@@ -5661,10 +5407,6 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     **點剛好在切線上怎麼辦**：這個點同時屬於兩個（或四個）小正方形，隨便算進其中一個就好。每個小正方形都含邊界，「同一個小正方形裡的兩點距離 $\le\sqrt2$」照樣成立。
 
     **$\sqrt2$ 不能再小**：4 個角各放一點、中心放一點。中心到每個角剛好 $\sqrt2$，角和角之間至少 2，所以最近的兩點剛好是 $\sqrt2$。
-
-    答案卷可以寫：Join the midpoints of opposite sides to divide the square into four unit squares, each including its boundary. Assign each of the 5 points to one unit square that contains it. There are 5 points and 4 unit squares, so by the pigeonhole principle some unit square contains two of the points, $p$ and $q$. Any two points of a unit square are at distance at most its diagonal, $\sqrt{1^2+1^2}=\sqrt2$. Hence the distance between $p$ and $q$ is no more than $\sqrt2$. ∎
-
-    **驗算**　我用程式在邊長 2 的正方形裡隨機放了十萬次 5 個點，每一次最近的兩點距離都 $\le\sqrt2$；「4 個角加中心」那組剛好等於 $\sqrt2$。
 
 #### 觀念小考
 
@@ -6241,10 +5983,6 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **答案**：(a) 110 (b) 2256。
 
-    答案卷可以寫：A symmetric relation on $A$ is determined by choosing some diagonal pairs ${(x,x)}$, each giving 1 ordered pair, and some 2-element subsets $\{x,y\}$, each giving the 2 ordered pairs ${(x,y)}$ and ${(y,x)}$. There are 6 diagonal pairs and $\binom62=15$ two-element subsets. Choosing $d$ diagonal pairs and $p$ subsets gives $d+2p$ ordered pairs, in $\binom6d\binom{15}p$ ways. (a) ${d+2p}=3$ gives ${(d,p)}={(3,0)}$ or ${(1,1)}$: ${\binom63+\binom61\binom{15}1}={20+90}=110$. (b) ${d+2p}=6$ gives ${(d,p)}={(6,0)}$, ${(4,1)}$, ${(2,2)}$ or ${(0,3)}$: ${\binom66+\binom64\binom{15}1+\binom62\binom{15}2+\binom{15}3}={1+225+1575+455}=2256$.
-
-    **驗算**　我用程式從 36 個有序對裡挑 3 個、挑 6 個，全部列出來（挑 6 個的有 $\binom{36}6=1947792$ 種），一個一個檢查是不是對稱，數到的剛好是 110 和 2256。
-
 <div id="ex-111-q3"></div>
 
 !!! example "111 Q3（10%）"
@@ -6266,13 +6004,9 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     對指數 $e$ 的質數，${(a,a')}$ 滿足 $0\le a\le a'\le e$ 有 $\binom{e+2}{2}$ 種。
 
-    **為什麼是 $\binom{e+2}{2}$**：${(a,a')}$ 就是從 $\{0,1,\dots,e\}$（$e+1$ 個值）可重複選 2 個、小的放前面，重複組合 $\binom{ {(e+1)}+2-1}{2}=\binom{e+2}{2}$。例：$e=1$：(0,0)、(0,1)、(1,1) 共 3 種 ＝ $\binom32$ ✓。三個質數互不影響，相乘。
+    **為什麼是 $\binom{e+2}{2}$**：${(a,a')}$ 就是從 $\{0,1,\dots,e\}$（$e+1$ 個值）可重複選 2 個、小的放前面，重複組合 $\binom{ {(e+1)}+2-1}{2}=\binom{e+2}{2}$。例：$e=1$：(0,0)、(0,1)、(1,1) 共 3 種 ＝ $\binom32$。三個質數互不影響，相乘。
 
     **答案**：$\binom52\binom32\binom32={10\times3\times3}=90$。
-
-    答案卷可以寫：$6680={2^3\cdot5\cdot167}$, so every divisor has the form $2^a5^b167^c$ with $0\le a\le3$, $0\le b\le1$, $0\le c\le1$. For $x=2^a5^b167^c$ and $y=2^{a'}5^{b'}167^{c'}$, $x\mid y$ if and only if $a\le a'$, $b\le b'$ and $c\le c'$. The number of pairs ${(a,a')}$ with $0\le a\le a'\le e$ is $\binom{e+2}2$ (choose 2 values from $\{0,1,\dots,e\}$ with repetition). The three primes are independent, so $|R|=\binom52\binom32\binom32={10\cdot3\cdot3}=90$.
-
-    **驗算**　6680 有 ${4\times2\times2}=16$ 個因數。我用程式把 ${16\times16}=256$ 組 ${(x,y)}$ 全部檢查，$x\mid y$ 的剛好 90 組。
 
 ### 7.2 函數與二元運算 {#u7-2}
 
@@ -6305,10 +6039,6 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     - 剩下 2、4、5、6：1、3 沒有人能送去（逆像是空的）；能送到 4、6 的只有 1、3、7；能送到 7、9 的只有 8、9。所以它們不能送到 $\{1,3,4,6,7,9\}$，只能送到 $\{2,5,8\}$：$3^4$
 
     **答案**：${8\times4\times81}=2592$。
-
-    答案卷寫：(A8) 2592
-
-    **驗算**　我用程式對每個元素 $a$，把 1 到 9 每個值代進三個條件檢查：1、3、7 各有 2 個值可用，8、9 各有 2 個，2、4、5、6 各有 3 個（都是 2、5、8）。相乘 ${2^3\times2^2\times3^4}=2592$ ✓。
 
 <div id="ex-113-q6"></div>
 
@@ -6346,10 +6076,6 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **答案**：(a)、(b) 都**不交換、也不結合**。
 
-    答案卷可以寫：(a) $f{(1,0)}=7$ but $f{(0,1)}=17$, so $f$ is not commutative. $f(f{(1,0)},0)=f{(7,0)}=49$ but $f(1,f{(0,0)})=f{(1,0)}=7$, so $f$ is not associative. (b) $f{(1,2)}={1^{10}+2}=3$ but $f{(2,1)}={2^{13}+1}=8193$, so $f$ is not commutative. $f(f{(1,1)},0)=f{(2,0)}=2^{13}=8192$ but $f(1,f{(1,0)})=f{(1,1)}=2$, so $f$ is not associative. (Remark: $f{(-3,0)}={(-3)^{-2}}=1/9\notin\mathbb Z$, so strictly speaking the operation in (b) is not closed on $\mathbb Z$.)
-
-    **驗算**　$f{(1,1)}={1^{10}+1}=2$、$f{(2,0)}=2^{13}=8192$ ✓。我也用程式把上面每個值重算一次。
-
 ### 7.3 邏輯與證明 {#u7-3}
 
 <div id="ex-115-b2"></div>
@@ -6386,10 +6112,6 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **看結果欄**：$p$ 是 T 的 4 列，結果跟中括號一樣；$p$ 是 F 的 4 列，結果跟中括號相反（$\leftrightarrow$ 是「兩邊一樣才真」）。
 
-    答案卷可以寫：(B2) 把上面的表抄上去，欄名寫英文的式子：$p$、$q$、$r$、$q\wedge r$、$\neg{(p\vee r)}$、${(q\wedge r)}\to\neg{(p\vee r)}$、$p\leftrightarrow[(q\wedge r)\to\neg(p\vee r)]$。最後一欄由上到下是 F, T, T, T, T, F, F, F。
-
-    **驗算**　我用程式把 8 種組合全部算過，每一欄都跟表一樣。
-
 <div id="ex-114-q2"></div>
 
 !!! example "114 Q2（10%）"
@@ -6419,10 +6141,6 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     $P(1)$ 成立，所以 $m\ne1$，${m-1}\ge1$。$m$ 是最小的反例，所以 $P{(m-1)}$ 成立，再由歸納步驟 $P(m)$ 成立，矛盾。∎
 
     **為什麼要先說 $m\ne1$**：這樣 $m-1$ 才是正整數，才能說「$m-1$ 比 $m$ 小，不在 $S$ 裡，所以 $P{(m-1)}$ 成立」。
-
-    答案卷可以寫：Principle of mathematical induction: let $P(n)$ be a statement about positive integers $n$. If $P(1)$ is true, and $P(k)$ implies $P{(k+1)}$ for every $k\ge1$, then $P(n)$ is true for all $n\in\mathbb Z^+$. Proof: Suppose not. Then $S={\{n\in\mathbb Z^+: P(n)\text{ is false}\}}$ is a nonempty set of positive integers, so by the well-ordering principle $S$ has a least element $m$. Since $P(1)$ is true, $m\ne1$, so $m-1$ is a positive integer. Since ${m-1}\lt m$ and $m$ is the least element of $S$, ${m-1}\notin S$; that is, $P{(m-1)}$ is true. By the induction step, $P(m)$ is true, which contradicts $m\in S$. Hence $S$ is empty, and $P(n)$ is true for all $n\in\mathbb Z^+$. ∎
-
-    **驗算**　這題是證明，沒有數字可以算。檢查兩件事：用到了良序原理（$S$ 有最小元素），也用到了歸納法的兩個假設（$P(1)$ 排除 $m=1$，歸納步驟推出 $P(m)$）。少用一個，證明就有漏洞。
 
 ### 7.4 等價關係與分割 {#u7-4}
 
@@ -6495,10 +6213,6 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     類的個數 ＝ $1\sim n$ 的奇數個數 $\lfloor\frac{n+1}2\rfloor$，[(c)](#ex-100-q7c) 就是用這個當籠子。
 
-    答案卷可以寫：(a) Reflexive: $x=2^0x$, so $x\sim x$. Symmetric: if $x=2^ky$, then $y=2^{-k}x$ and $-k$ is an integer, so $y\sim x$. Transitive: if $x=2^ky$ and $y=2^lz$, then $x=2^{k+l}z$, so $x\sim z$. Hence $\sim$ is an equivalence relation. ∎ (b) Write each $x\in S$ as $2^km$ with $m$ odd. Then $x\sim y$ if and only if $x$ and $y$ have the same odd part $m$, so each class is $\{m,2m,4m,\dots\}\cap S$ for an odd $m\le n$. For $n=20$: {1, 2, 4, 8, 16}, {3, 6, 12}, {5, 10, 20}, {7, 14}, {9, 18}, {11}, {13}, {15}, {17}, {19}. For $n=25$: {1, 2, 4, 8, 16}, {3, 6, 12, 24}, {5, 10, 20}, {7, 14}, {9, 18}, {11, 22}, {13}, {15}, {17}, {19}, {21}, {23}, {25}.
-
-    **驗算**　每個數剛好出現一次：$n=20$ 的 10 類大小加起來 ${5+3+3+2+2+5\times1}=20$ ✓；$n=25$ 的 13 類 ${5+4+3+2+2+2+7\times1}=25$ ✓。我也用程式照定義（$x$ 和 $y$ 的比是不是 2 的次方）算出所有類，跟上面一樣。
-
 <div id="ex-104-q2"></div>
 
 !!! example "104 Q2（20%）"
@@ -6537,10 +6251,6 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **$B_7$ 怎麼來**：Bell 數 $B_n$ 是 $n$ 個元素的分割總數（[Stirling 數](#u1-stirling) 那節）：$B_1,\dots,B_8=1,2,5,15,52,203,877,4140$。
 
-    答案卷可以寫：(a) $R=\{(a,a)\}\cup{(\{b,c\}\times\{b,c\})}\cup{(\{d,e\}\times\{d,e\})}\cup{(\{f,g,h\}\times\{f,g,h\})}$, that is, the 18 ordered pairs (a,a), (b,b), (b,c), (c,b), (c,c), (d,d), (d,e), (e,d), (e,e), (f,f), (f,g), (f,h), (g,f), (g,g), (g,h), (h,f), (h,g), (h,h). (b) Two elements are related exactly when they lie in the same block, so $R=\bigcup_{i=1}^n{(A_i\times A_i)}$; the blocks are disjoint, so $|R|=\sum_{i=1}^n|A_i|^2$. (c) Equivalence relations on $A$ correspond one-to-one to partitions of $A$. The condition $b\in[h]$ means that $b$ and $h$ lie in the same block, so gluing $b$ and $h$ into one element gives a one-to-one correspondence with the partitions of a 7-element set. Hence the answer is the Bell number $B_7=877$.
-
-    **驗算**　(a) 每塊大小的平方加起來 ${1+4+4+9}=18$，跟列出來的個數一樣 ✓。(c) 我用程式列出 8 個元素的所有分割（共 $B_8=4140$ 種），$b,h$ 在同一塊的剛好 877 種。
-
 <div id="ex-104-q1a"></div>
 
 !!! example "104 Q1(a)（3%）"
@@ -6573,10 +6283,6 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     **詳解**　集合 A 上反身、反對稱、遞移的關係 R 叫偏序，${(A,R)}$ 叫偏序集（poset）。例：$(\mathcal P(S),\subseteq)$、正整數的整除關係。跟全序不同的地方是，不一定任兩個元素都能比較（例如 {1} 和 {2} 誰也不包含誰）。
 
     **反對稱不是「不對稱」**：反對稱（antisymmetric）是「$xRy$ 而且 $yRx$，就一定 $x=y$」，允許 $xRx$。例：整除關係裡 $2\mid4$ 但 $4\nmid2$；$3\mid3$ 也沒問題。
-
-    答案卷可以寫：(a) A relation $R$ on a set $A$ is a partial ordering relation if it is reflexive ($aRa$ for every $a\in A$), antisymmetric ($aRb$ and $bRa$ imply $a=b$), and transitive ($aRb$ and $bRc$ imply $aRc$). The pair ${(A,R)}$ is then called a partially ordered set (poset). Examples: $\subseteq$ on the power set of a set, and "divides" on $\mathbb Z^+$. Unlike a total order, two elements need not be comparable; for example, neither $\{1\}\subseteq\{2\}$ nor $\{2\}\subseteq\{1\}$.
-
-    **驗算**　拿「整除」檢查三個條件：$a\mid a$ ✓；$a\mid b$、$b\mid a$ 而且都是正整數，就 $a=b$ ✓；$a\mid b$、$b\mid c$ 就 $a\mid c$ ✓。換成所有整數（可以是負的）就不是偏序：$2\mid-2$、$-2\mid2$，但 $2\ne-2$，反對稱不成立。
 
 #### 觀念小考
 
@@ -6735,13 +6441,9 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 
     $$\begin{aligned}&b_{n+1}=b_n+\frac12,\quad b_1=\frac12\\&\Rightarrow\ b_n=\frac n2\\&\Rightarrow\ e_n=n\cdot2^{n-1}\end{aligned}$$
 
-    **直接數也可以（檢查用）**：每條線 ＝「挑一個元素 x」＋「其他 $n-1$ 個元素各自要不要放進 A」，${n\cdot2^{n-1}}$ ✓。
+    **直接數也可以**：每條線 ＝「挑一個元素 x」＋「其他 $n-1$ 個元素各自要不要放進 A」，${n\cdot2^{n-1}}$。
 
     **(b) 頂點數（$v_n=2^n$）**：每個子集合是一個點，共 $2^n$ 個。
-
-    答案卷可以寫：In the Hasse diagram of $(P(X_n),\subseteq)$, two subsets $A$ and $B$ are joined by an edge exactly when $B={A\cup\{x\}}$ for some $x\notin A$. (a) Split the subsets of $X_{n+1}$ into those not containing $n+1$ and those containing $n+1$. Each group forms a copy of the Hasse diagram of $P(X_n)$, which gives $2e_n$ edges, and the edges between the two groups join $A$ to $A\cup{\{n+1\}}$ for each $A\subseteq X_n$, which gives $2^n$ more edges. Hence $e_{n+1}={2e_n+2^n}$ for $n\ge1$, with $e_1=1$. Dividing by $2^{n+1}$ gives $\frac{e_{n+1}}{2^{n+1}}={\frac{e_n}{2^n}+\frac12}$, so $\frac{e_n}{2^n}={\frac12+\frac{n-1}2}=\frac n2$, that is, $e_n={n\cdot2^{n-1}}$. (b) Each subset of $X_n$ is a vertex, so $v_n=2^n$.
-
-    **驗算**　$e_1=1$、$e_2=4$（正方形）、$e_3=12$（上面那張 3-cube 圖有 12 條線）✓。我也用程式把 $n=1$ 到 7 的 Hasse 圖的線直接數出來：1、4、12、32、80、192、448，都等於 ${n\cdot2^{n-1}}$。
 
 #### 觀念小考
 
@@ -6912,10 +6614,6 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 
     **也可以圈 0（化成 POS）**：000 和 001 一圈（$f=0$、$g=0$ 不變）→ 括號 ${(f+g)}$；000 和 010 一圈 → ${(f+h)}$。$F={(f+g)}{(f+h)}$，展開就是 $f+gh$（分配律）。
 
-    答案卷可以寫：Let $F={(f+g+h)}{(f+g+\bar h)}{(f+\bar g+h)}$. (a) By the distributive law ${x+yz}={(x+y)}{(x+z)}$ with $x={f+g}$, ${(f+g+h)}{(f+g+\bar h)}={ {(f+g)}+h\bar h}={f+g}$, since $h\bar h=0$. Then, with $x=f$, ${(f+g)}{(f+\bar g+h)}={f+g{(\bar g+h)}}={f+g\bar g+gh}={f+gh}$, since $g\bar g=0$. So $F={f+gh}$. (b) Each factor is a maxterm, so $F=0$ exactly when $fgh=000$, $001$ or $010$, and $F=1$ in the other five cells of the Karnaugh map. Grouping the row $f=1$ (four cells) gives $f$, and grouping the column $gh=11$ (two cells) gives $gh$. So $F={f+gh}$, the same as in (a).
-
-    **驗算**　$f,g,h$ 只有 8 種組合。我用程式全部代進原式、$f+gh$、${(f+g)}{(f+h)}$ 三個式子，結果完全一樣。
-
 #### 觀念小考
 
 <div class="mcq" data-ans="3" markdown="1">
@@ -7078,10 +6776,6 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     $$\begin{aligned}&1+2+\cdots+(x+y-2)\\&=\frac{(x+y-2)(x+y-1)}{2}\end{aligned}$$
 
     （[3.1](#u3-1) 的「三個常用的和」），這就是前面那項；再加上自己在這條斜線上是第 x 個。例：${(2,3)}$ 在 ${x+y}=5$ 那條，前面 1＋2＋3 ＝ 6 個，它是第 2 個，$f=8$。
-
-    答案卷可以寫：Such a bijection exists. Define $f:S\to N$ by $f{(x,y)}=2^{x-1}{(2y-1)}$, which is a positive integer. One-to-one: suppose $2^{x-1}{(2y-1)}=2^{x'-1}{(2y'-1)}$. Since $2y-1$ and $2y'-1$ are odd, unique factorization gives ${x-1}={x'-1}$ and ${2y-1}={2y'-1}$, so ${(x,y)}={(x',y')}$. Onto: given $m\in N$, divide $m$ by 2 as long as possible to write $m={2^a\cdot o}$ with $a\ge0$ and $o$ odd. Let $x={a+1}$ and $y=\frac{o+1}2$; both are positive integers, and $f{(x,y)}={2^a\cdot o}=m$. Hence $f$ is a bijection from ${N\times N}$ onto $N$. ∎
-
-    **驗算**　表裡 6 個值照公式重算都對；例 $f{(4,3)}={2^3\times5}=40$ ✓。兩個公式我都用程式檢查過：不會有兩組 (x, y) 對到同一個數，而且前 500 個正整數都有被對到。
 
 #### 觀念小考
 
@@ -7712,10 +7406,6 @@ Grimaldi 的 FSM 是 Mealy 型：每條邊標「輸入／輸出」，輸出 1 �
 
     畫圖時就把這張表畫成兩個圓圈和四條邊。
 
-    答案卷可以寫：畫出上表的狀態圖：兩個圓圈 $s_0$、$s_1$，$s_0$ 加一個起始箭頭，四條邊各標「輸入/輸出」。圖旁邊用英文寫說明：A string is in the language if and only if it has length at least 2 and its last symbol is 1, since the second-to-last symbol may be either 0 or 1. So the machine only needs to remember whether it has already read at least one symbol. State $s_0$ (the starting state): nothing has been read yet. State $s_1$: at least one symbol has been read. Transitions (input/output): from $s_0$, input 0 gives $s_1$/0 and input 1 gives $s_1$/0; from $s_1$, input 0 gives $s_1$/0 and input 1 gives $s_1$/1. The output 1 means that the string read so far is in the language.
-
-    **驗算**　我用程式把長度 12 以內的所有 0/1 字串（共 8190 個）都丟進這台機器，每讀一個字就比對輸出跟「讀到這裡的字串是不是以 11 或 01 結尾」，全部一樣。兩個狀態也不能再少：在 $s_0$ 讀 1 輸出 0，在 $s_1$ 讀 1 輸出 1，反應不同。
-
 <div id="ex-114-q5"></div>
 
 !!! example "114 Q5（10%）"
@@ -7772,10 +7462,6 @@ Grimaldi 的 FSM 是 Mealy 型：每條邊標「輸入／輸出」，輸出 1 �
     | $q_2$ | 出現過 1，最後一個字是 0 | $q_2$/1 | $q_1$/0 |
 
     題目沒有要求最少狀態，寫 7 個的版本也對；但狀態越少，畫圖越不容易出錯。
-
-    答案卷可以寫：畫出 3 個狀態的圖（$q_0$ 加起始箭頭，6 條邊各標「輸入/輸出」），旁邊用英文寫說明：Reading the language literally, $\{0,0\}=\{0\}$ and $\{1,0\}=\{0,1\}$, so a string is in the language if and only if it is $0^k1$ for some $k\ge0$, or $0^k$ for some $k\ge1$, or it ends with 00. State $q_0$ (the starting state): every symbol read so far is 0. State $q_1$: a 1 has been read and the last symbol is 1. State $q_2$: a 1 has been read and the last symbol is 0. Transitions (input/output): from $q_0$, input 0 gives $q_0$/1 and input 1 gives $q_1$/1; from $q_1$, input 0 gives $q_2$/0 and input 1 gives $q_1$/0; from $q_2$, input 0 gives $q_2$/1 and input 1 gives $q_1$/0. The output 1 means that the string read so far is in the language.
-
-    **驗算**　兩個版本（7 個狀態、3 個狀態）我都用程式把長度 12 以內的字串全部跑過，每一步的輸出都跟語言的定義一樣。3 個也是最少：$q_0$ 讀 1 輸出 1，$q_1$、$q_2$ 讀 1 都輸出 0，所以 $q_0$ 跟另外兩個不同；$q_1$ 讀 0 輸出 0、$q_2$ 讀 0 輸出 1，所以 $q_1$、$q_2$ 也不同。
 
 ### 8.2 觀念小考 {#u8-concept}
 
@@ -8200,10 +7886,6 @@ $$\begin{aligned}&E_k=1+\frac12E_{k-1}+\frac12E_{k+1}\\&E_0=E_N=0\end{aligned}$$
 
     **答案**：$\dfrac{651}{6^5}=\dfrac{651}{7776}$，約分是 $\dfrac{217}{2592}\approx0.0837$。
 
-    答案卷可以寫：(B1) $\frac{651}{7776}=\frac{217}{2592}$. Let $x_i$ be the result of the $i$-th throw. The $6^5=7776$ ordered outcomes ${(x_1,\dots,x_5)}$ are equally likely, so we count the integer solutions of ${x_1+\cdots+x_5}=15$ with $1\le x_i\le6$. Let $y_i={x_i-1}$; then ${y_1+\cdots+y_5}=10$ with $0\le y_i\le5$. Without the upper bounds there are $\binom{14}4=1001$ solutions. For a fixed $i$, subtracting 6 from $y_i$ shows that the solutions with $y_i\ge6$ correspond to the solutions of ${y_1+\cdots+y_5}=4$, so there are $\binom84=70$ of them, and there are 5 choices of $i$. Two variables cannot both be at least 6, since ${6+6}\gt10$. By the principle of inclusion and exclusion, the number of solutions is ${1001-5\cdot70}=651$. Hence the probability is $\frac{651}{7776}=\frac{217}{2592}$.
-
-    **驗算**　我用程式把 $6^5=7776$ 種結果全部列出來，總和是 15 的剛好 651 種。約分：$651={3\times7\times31}$、$7776={2^5\times3^5}$，公因數只有 3，$\frac{651}{7776}=\frac{217}{2592}$。
-
 <div id="ex-115-a10"></div>
 
 !!! example "115 A10（7 分）"
@@ -8226,10 +7908,6 @@ $$\begin{aligned}&E_k=1+\frac12E_{k-1}+\frac12E_{k+1}\\&E_0=E_N=0\end{aligned}$$
     **答案**：${5\times5}=25$。
 
     推導：令 $E_k$ 為一方有 $k$ 元時的期望局數，$E_k={1+\frac12E_{k-1}+\frac12E_{k+1}}$，$E_0=E_{10}=0$，解得 $E_k=k{(10-k)}$，$E_5=25$。
-
-    答案卷寫：(A10) 25
-
-    **驗算**　代回遞迴：$E_4={4\times6}=24$、$E_6={6\times4}=24$，${1+\frac12\times24+\frac12\times24}=25=E_5$ ✓。我也用程式把 $E_1,\dots,E_9$ 的 9 條方程式用分數精確解出來：$E_5=25$，而且每個 $E_k$ 都等於 $k{(10-k)}$（$k=0,1,\dots,10$ 依序是 0、9、16、21、24、25、24、21、16、9、0）。
 
 ### 9.2 觀念小考 {#u9-concept}
 
@@ -8647,10 +8325,6 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 
     **(b) 不能**。路徑 $P_n$（n 個點排成一直線）是一棵樹，不管 n 多大都**只有 2 個**度數 1 的點（兩端）。所以不論 α 多大，「至少 β＞2 個」都有反例。
 
-    答案卷可以寫：(a) Let $G$ be a tree with $n\ge2$ vertices, and take a longest path $v_0,v_1,\dots,v_k$ in $G$; since $G$ is connected and $n\ge2$, $k\ge1$. Suppose $\deg(v_0)\ge2$, and let $w\ne v_1$ be another neighbor of $v_0$. If $w=v_i$ for some $i\ge2$, then $v_0,v_1,\dots,v_i,v_0$ is a cycle, which is impossible in a tree. If $w$ is not on the path, then $w,v_0,v_1,\dots,v_k$ is a longer path, a contradiction. Hence $\deg(v_0)=1$, and in the same way $\deg(v_k)=1$. Since $v_0\ne v_k$, $G$ has at least 2 vertices of degree 1. ∎ (b) No. Given any $\alpha$, take an integer $n\gt\alpha$ and the path $P_n$ with vertices $u_1,u_2,\dots,u_n$ and edges $u_iu_{i+1}$ ($1\le i\le {n-1}$). $P_n$ is a tree with more than $\alpha$ vertices, but only $u_1$ and $u_n$ have degree 1. So the stronger statement fails for every $\beta\gt2$.
-
-    **驗算**　我用程式把 2 到 8 個點的所有樹都列出來（8 個點就有 $8^6=262144$ 棵），每一棵都至少有 2 個度數 1 的點，度數總和也都是 $2n-2$。(b) 的反例：$P_n$ 不管 $n$ 多大，度數 1 的點都只有兩端 2 個。
-
 <div id="ex-101-q4"></div>
 
 !!! example "101 Q4（10%）"
@@ -8675,10 +8349,6 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
     3. $v_0$ 至少有 $k$ 個鄰居，都在 $v_1,\dots,v_\ell$ 裡面，所以 $\ell\ge k$。
 
     **詳解**　取一條最長的路徑 $v_0,v_1,\dots,v_\ell$。$v_0$ 的鄰居都在這條路徑上，不然可以接在前面變得更長。$v_0$ 至少有 k 個鄰居，簡單圖沒有 loop，鄰居不會是 $v_0$ 自己，所以這 k 個鄰居都在 $\{v_1,\dots,v_\ell\}$ 裡，因此 $\ell\ge k$。∎
-
-    答案卷可以寫：Since $G$ has finitely many vertices, it has a longest path $v_0,v_1,\dots,v_\ell$. Every neighbor of $v_0$ lies on this path: if $w$ were a neighbor of $v_0$ not on the path, then $w,v_0,v_1,\dots,v_\ell$ would be a longer path. Since $G$ is simple, $v_0$ is not adjacent to itself, and its neighbors are distinct vertices. So the at least $k$ neighbors of $v_0$ are among the $\ell$ vertices $v_1,\dots,v_\ell$, which gives $\ell\ge k$. Hence $G$ has a path of length at least $k$. ∎
-
-    **驗算**　我用程式把 1 到 6 個點的所有簡單圖（6 個點就有 $2^{15}=32768$ 個）都找出最長的路徑，長度都不小於最小度數。$K_{k+1}$（$k+1$ 個點兩兩相連）的最小度數是 $k$，最長的路徑剛好是 $k$，所以「至少 $k$」不能再加強。
 
 <div id="ex-104-q6"></div>
 
@@ -8705,10 +8375,6 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
 
     跟題目矛盾，所以 G 連通。∎
 
-    答案卷可以寫：We assume that there is at most one edge between any two vertices (with multiple edges the statement is false). Suppose, for a contradiction, that $G$ is not connected. Take vertices $x$ and $y$ in different components $C_1$ and $C_2$, where $|C_1|=a$ and $|C_2|=b$; then ${a+b}\le n$. Every neighbor of $x$ lies in $C_1$ and is different from $x$, so $\deg(x)\le {a-1}$; similarly $\deg(y)\le {b-1}$. Hence ${\deg(x)+\deg(y)}\le {a+b-2}\le {n-2}\lt {n-1}$, which contradicts the hypothesis. Therefore $G$ is connected. ∎
-
-    **驗算**　我用程式把 2 到 6 個點的所有簡單圖都檢查過：符合條件的全部連通。條件不能再放寬：兩個分開的三角形（$n=6$），不同三角形的兩點度數和是 ${2+2}=4={n-2}$，圖不連通。允許重邊就不成立：4 個點分成兩對，每對之間畫 3 條邊，每個點的度數都是 3，任兩點的度數和 $6\ge3$，圖卻不連通。
-
 <div id="ex-101-q3"></div>
 
 !!! example "101 Q3（10%）"
@@ -8729,10 +8395,6 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
     **詳解**　人當點、朋友當邊，要證明：**簡單圖至少 2 個點時，一定有兩個點度數相同**。
 
     n 個點，每個點的度數可能是 $0,1,\dots,n-1$，共 n 種。但 0 和 $n-1$ **不會同時出現**：度數 $n-1$ 的人跟每個人都是朋友，就不會有人朋友數是 0。所以實際上最多 $n-1$ 種值。n 個人放進 $n-1$ 種度數，由鴿籠，一定有兩人一樣。∎
-
-    答案卷可以寫：Let the group have $n\ge2$ people. Represent each person by a vertex, and join two people by an edge when they are friends; since friendship is symmetric and a person is not counted as their own friend, this is a simple graph, and the number of friends of a person is the degree of the vertex. Each degree is one of $0,1,\dots,n-1$. The values $0$ and $n-1$ cannot both occur: a person with $n-1$ friends is a friend of everyone else, so nobody has 0 friends. Hence the $n$ degrees take at most $n-1$ different values, and by the pigeonhole principle two people have the same number of friends. ∎
-
-    **驗算**　我用程式把 2 到 6 個點的所有簡單圖都檢查過，每一個都有兩個點度數相同；另外隨機產生 2 萬個 7 到 14 個點的圖，也都一樣。
 
 ### 10.2 二分圖 {#u10-2}
 
@@ -8782,10 +8444,6 @@ $$\sum_{v\in V}\deg(v)=2|E|$$
     要證每條邊 uw 的兩端奇偶不同。假設 $d(u)$、$d(w)$ 奇偶相同：r 到 u 的最短路徑、邊 uw、w 回到 r 的最短路徑，接起來是一條長度 $d(u)+1+d(w)$ 的**封閉路線（closed walk）**，長度是奇數。
 
     **奇數長度的封閉路線一定包含奇數環**：如果路線上沒有重複的點，它本身就是奇數環；如果有重複的點，就在那裡切成兩條比較短的封閉路線，兩段長度加起來是奇數，其中一段一定是奇數，對它繼續切，直到沒有重複的點。這跟「沒有奇數環」矛盾，所以 X、Y 是一個二分的分法。∎
-
-    答案卷可以寫：(a) Let $X$ be the set of binary strings of length $k$ with an even number of 1's, and $Y$ the set of those with an odd number of 1's. Two adjacent strings differ in exactly one bit, so their numbers of 1's differ by exactly 1 and have different parities. Hence every edge joins a vertex of $X$ and a vertex of $Y$, and the k-cube is bipartite. ∎ (b) Let $G$ be bipartite with parts $X$ and $Y$, and let $v_0,v_1,\dots,v_l=v_0$ be a cycle. Each edge $v_{i-1}v_i$ joins $X$ and $Y$, so the vertices of the cycle alternate between $X$ and $Y$, and $v_i$ is in the same part as $v_0$ if and only if $i$ is even. Since $v_l=v_0$, $l$ is even. ∎ (c) Let $G$ have no cycle of odd length. It suffices to treat each connected component separately, so assume that $G$ is connected. Fix a vertex $r$, let $d(v)$ be the length of a shortest path from $r$ to $v$, and let $X=\{v: d(v)\text{ is even}\}$ and $Y=\{v: d(v)\text{ is odd}\}$. Suppose that some edge $uw$ has $d(u)$ and $d(w)$ of the same parity. Then a shortest path from $r$ to $u$, the edge $uw$, and a shortest path from $w$ back to $r$ form a closed walk of odd length $d(u)+1+d(w)$. A closed walk of odd length contains a cycle of odd length: if a vertex is repeated, split the walk there into two shorter closed walks, one of which has odd length, and repeat; a closed walk with no repeated vertex is a cycle. This contradicts the assumption, so every edge joins $X$ and $Y$, and $G$ is bipartite. ∎
-
-    **驗算**　(a) 我用程式建出 $Q_1$ 到 $Q_7$，每條邊兩端的「1 的個數」奇偶都不同。(b)(c) 我把 1 到 6 個點的所有簡單圖都檢查過：用 BFS 塗兩色塗得成功的圖，剛好就是直接搜尋找不到奇數長度的環的圖。
 
 ### 10.3 平面圖 {#u10-3}
 
@@ -8865,10 +8523,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
     **另一種寫法**：${n^2-13n+24}={ {(n-11)}{(n-2)}+2}$，$n\ge11$ 時 ${(n-11)}{(n-2)}\ge0$，整個式子至少是 2，一定大於 0。
 
-    答案卷可以寫：(a) If $m\lt3$, then $m\lt3\le{3n-6}$ because $n\ge3$. Let $m\ge3$, and suppose first that $G$ is connected, with a plane drawing that has $f$ faces. By Euler's formula, ${n-m+f}=2$. Since $G$ is simple and $m\ge3$, every face is bounded by at least 3 edges, and every edge borders at most 2 faces; counting the pairs (face, edge on its boundary) gives $3f\le2m$. Then $2={n-m+f}\le {n-m+\frac{2m}3}$, so $m\le{3n-6}$. If $G$ is not connected, add edges between the components until the graph is connected; the new graph is still simple and planar and has $m'\ge m$ edges, so $m\le m'\le{3n-6}$. ∎ (b) Suppose that both $G$ and $G^c$ are planar, and let $m^c$ be the number of edges of $G^c$. Every pair of vertices is an edge of exactly one of $G$ and $G^c$, so ${m+m^c}=\binom n2$. By (a), $m\le{3n-6}$ and $m^c\le{3n-6}$, so $\frac{n{(n-1)}}2\le{6n-12}$, that is, ${n^2-13n+24}\le0$. But ${n^2-13n+24}={ {(n-11)}{(n-2)}+2}\ge2$ for $n\ge11$, a contradiction. Hence $G^c$ is not planar. ∎
-
-    **驗算**　(a) 我用程式（networkx 的平面圖檢查）把 3 到 7 個點的所有圖（不同構的共 1249 個）逐一檢查，是平面圖的邊數都 $\le{3n-6}$。(b) $n=11$ 到 200 都有 $\frac{n{(n-1)}}2\gt2{(3n-6)}$；另外隨機產生 300 個 11 到 14 個點的平面圖，補圖都不是平面圖。
-
 <div id="ex-105-q6"></div>
 
 !!! example "105 Q6（15%）"
@@ -8893,10 +8547,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
     圖就畫上面兩張。
 
-    答案卷可以寫：先畫出 $K_5$（5 個點、10 條邊）和 $K_{3,3}$（$a_1,a_2,a_3$ 一排、$b_1,b_2,b_3$ 一排，9 條邊），再寫：$K_5$ has $\nu=5$ vertices and $\epsilon=\binom52=10$ edges, and it contains triangles, so $g=3$. If $K_5$ were planar, then $\epsilon\le\frac{3}{3-2}{(5-2)}=9$, which contradicts $\epsilon=10$. $K_{3,3}$ has $\nu=6$ vertices and $\epsilon=9$ edges. It is bipartite, so it has no cycle of odd length, in particular no triangle, and $a_1,b_1,a_2,b_2,a_1$ is a cycle of length 4; so $g=4$. If $K_{3,3}$ were planar, then $\epsilon\le\frac{4}{4-2}{(6-2)}=8$, which contradicts $\epsilon=9$. Hence neither $K_5$ nor $K_{3,3}$ is planar. ∎
-
-    **驗算**　$K_5$ 的 girth 是 3、$K_{3,3}$ 的 girth 是 4，我用程式算過；networkx 的平面圖檢查也判定兩個都不是平面圖。
-
 <div id="ex-101-q8"></div>
 
 !!! example "101 Q8（10%）"
@@ -8918,10 +8568,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
     - **平面 → 球面**：把平面上的畫法投影到球面上，邊還是不交叉。
     - **球面 → 平面**：圖在球面上只佔有限的線條，一定找得到一點不在任何點或邊上。把球轉一下，讓這一點當 N，再投影到平面上。∎
-
-    答案卷可以寫：Place a sphere $S$ on the plane so that it touches the plane at its south pole, and let $N$ be its north pole. For each point $P\ne N$ of $S$, the line through $N$ and $P$ meets the plane at exactly one point $\pi(P)$. This stereographic projection $\pi$ is a one-to-one map from $S\setminus\{N\}$ onto the plane, and both $\pi$ and its inverse are continuous. (⇒) Given a drawing of $G$ in the plane with no crossing edges, apply $\pi^{-1}$. Vertices go to distinct points and edges go to curves on the sphere; since $\pi^{-1}$ is one-to-one, two edges meet on the sphere only where they met in the plane, that is, only at common end vertices. (⇐) Given a drawing of $G$ on the sphere with no crossing edges, the drawing consists of finitely many points and curves, which cannot cover the whole sphere, so some point of the sphere is not on the drawing. Rotate the sphere so that this point becomes $N$, and apply $\pi$; for the same reason, the image is a drawing of $G$ in the plane with no crossing edges. ∎
-
-    **驗算**　這題是證明，沒有數字可以算。檢查三件事：兩個方向都有寫；球面 → 平面那步有說明為什麼找得到 N（圖只有有限條線，蓋不滿整個球面）；投影是一對一的，所以本來不相交的邊投影之後也不會相交。
 
 ### 10.4 一筆畫：Euler 路徑與 Hamilton 環 {#u10-euler}
 
@@ -9505,10 +9151,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
     - **(c)（$\varphi(n)$ 個）**：設 $G=\langle g\rangle$。$g^k$ 的 order 是 $\frac{n}{\gcd{(k,n)}}$，等於 n ⇔ $\gcd{(k,n)}=1$。$0\le k\lt n$ 裡跟 n 互質的有 $\varphi(n)$ 個。
 
-    答案卷可以寫：(a) In ${(Z_8,+)}$ the order of $a$ is $\frac{8}{\gcd{(a,8)}}$, so $a$ is a generator if and only if $\gcd{(a,8)}=1$. The generators are 1, 3, 5, 7; for example, the multiples of 3 are 3, 6, 1, 4, 7, 2, 5, 0. (b) Modulo 5, the powers of 2 are 2, 4, 3, 1 and the powers of 3 are 3, 4, 2, 1, so 2 and 3 have order 4 and generate the group, while 1 has order 1 and 4 has order 2 ($4^2=16\equiv1$). The generators are 2 and 3. (c) Let $G=\langle g\rangle$ with $|G|=n$. Every element of $G$ is $g^k$ for some $0\le k\lt n$, and the order of $g^k$ is $\frac{n}{\gcd{(k,n)}}$. So $g^k$ is a generator if and only if $\gcd{(k,n)}=1$, and $G$ has exactly $\varphi(n)$ generators, where $\varphi$ is Euler's phi function.
-
-    **驗算**　我用程式對每個元素一直做運算，數它能產生幾個元素：(a) 只有 1、3、5、7 會產生全部 8 個，(b) 只有 2、3 會產生全部 4 個。(c) 對 $n=1$ 到 60 的 $Z_n$ 都數過生成元，個數都等於 $\varphi(n)$。
-
 <div id="ex-107-q4"></div>
 
 !!! example "107 Q4、Q5（各 10%）"
@@ -9558,11 +9200,7 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
         倒回去：$1={21-5\cdot4}={21-5{(25-21)}}={6\cdot21-5\cdot25}={6{(196-7\cdot25)}-5\cdot25}={6\cdot196-47\cdot25}$。
 
-        所以 ${25\cdot{(-47)}}\equiv1$，反元素是 ${-47+196}=149$。驗算：${25\times149}=3725={19\times196+1}$ ✓。
-
-    答案卷可以寫：Q4 (a) The multiples of 6 modulo 8 are $6$, $12\equiv4$, $18\equiv2$, $24\equiv0$, so 4 is the smallest positive integer $k$ with $6k\equiv0\pmod8$, and the order of 6 is 4. Equivalently, the order of $a$ in ${(Z_8,+)}$ is $\frac{8}{\gcd{(a,8)}}$, and $\frac{8}{\gcd{(6,8)}}=4$. (b) An element $a$ generates ${(Z_8,+)}$ if and only if its order $\frac{8}{\gcd{(a,8)}}$ is 8, that is, $\gcd{(a,8)}=1$; the generators are 1, 3, 5, 7. Q5 (a) $Z^*_{196}$ consists of the integers in $\{1,\dots,195\}$ that are relatively prime to 196, so its order is $\varphi(196)$. Since $196={2^2\cdot7^2}$, $\varphi(196)=196\left(1-\frac12\right)\left(1-\frac17\right)=84$. (b) By the Euclidean algorithm, $196={7\cdot25+21}$, $25={1\cdot21+4}$ and $21={5\cdot4+1}$. Back-substituting, $1={21-5\cdot4}={6\cdot21-5\cdot25}={6\cdot196-47\cdot25}$. Hence ${25\cdot{(-47)}}\equiv1\pmod{196}$, and the inverse of 25 is ${-47+196}=149$; indeed ${25\cdot149}=3725={19\cdot196+1}$.
-
-    **驗算**　我用程式算過：6 在 $Z_8$ 裡的 order 是 4；直接數 1 到 195 裡跟 196 互質的數，剛好 84 個；${25\times149\bmod196}=1$，歐幾里得演算法的每一步也都重算過。
+        所以 ${25\cdot{(-47)}}\equiv1$，反元素是 ${-47+196}=149$。
 
 <div id="ex-103-q7"></div>
 
@@ -9596,10 +9234,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     **y（8）**：${43-256}=-213={-13\times17+8}$，$y=8$。
 
     **答案 (w, x, y) ＝ (43, 256, 8)**。
-
-    答案卷可以寫：$w$: 97 is prime and $995={10\cdot97+25}$, so $995\equiv25\pmod{97}$. By Fermat's little theorem $25^{96}\equiv1\pmod{97}$, and $1010={10\cdot96+50}$, so $w\equiv25^{50}$. By repeated squaring modulo 97, $25^2\equiv43$, $25^4\equiv6$, $25^8\equiv36$, $25^{16}\equiv35$, $25^{32}\equiv61$. Since $50={32+16+2}$, $25^{50}\equiv{61\cdot35\cdot43}$, and ${61\cdot35}=2135={22\cdot97+1}\equiv1$; so $w=43$. $x$: $385={5\cdot7\cdot11}$ and $3866={10\cdot385+16}$, so $3866\equiv16\pmod{385}$, and $\gcd{(16,385)}=1$. By Euler's theorem $16^{\varphi(385)}\equiv1$, where $\varphi(385)={4\cdot6\cdot10}=240$. Since $2402={10\cdot240+2}$, $x=16^2=256$. $y$: ${w-x}=-213={-13\cdot17+8}$, so $y=8$. Output: ${(w,x,y)}={(43,256,8)}$.
-
-    **驗算**　我用程式直接算 $995^{1010}\bmod97$ 和 $3866^{2402}\bmod385$（程式的整數可以算到這麼大），得到 43 和 256；${ {(43-256)}\bmod17}=8$。重複平方表裡的每一格也都重算過。
 
 <div id="ex-103-q8"></div>
 
@@ -9639,10 +9273,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     4. **映成**：兩邊一樣大，$|\mathbb Z_n^*|=\varphi(pq)={(p-1)}{(q-1)}=|\mathbb Z_p^*|\cdot|\mathbb Z_q^*|$，有限集合之間一對一就是映成。
 
     所以 f 是同構。∎ 這就是**中國剩餘定理**：知道一個數除以 p、除以 q 的餘數，就能唯一決定它除以 pq 的餘數。
-
-    答案卷可以寫：(a) Closure: if $u_1,u_2$ are relatively prime to the prime $p$, so is $u_1u_2$, hence ${u_1u_2\bmod p}\in Z^*_p$; similarly for $q$. Associativity and commutativity hold in each coordinate, because multiplication of integers is associative and commutative, and reducing modulo $p$ (or $q$) is compatible with multiplication. The identity is ${(1,1)}$. For ${(u,v)}$, since $\gcd{(u,p)}=1$ there is $u'\in Z^*_p$ with $uu'\equiv1\pmod p$, and similarly $v'\in Z^*_q$ with $vv'\equiv1\pmod q$; then ${(u',v')}$ is the inverse of ${(u,v)}$. Hence ${(Z^*_p\times Z^*_q,*)}$ is a commutative group. ∎ (b) Define $f:Z^*_n\to {Z^*_p\times Z^*_q}$ by $f(a)={(a\bmod p,\ a\bmod q)}$. Well defined: $\gcd{(a,n)}=1$, so $p\nmid a$ and $q\nmid a$, and the coordinates lie in $Z^*_p$ and $Z^*_q$. Homomorphism: since $p\mid n$, ${(ab\bmod n)\bmod p}={ab\bmod p}$, and similarly for $q$; hence $f{(ab\bmod n)}={f(a)*f(b)}$. One-to-one: if $f(a)=f(b)$, then $p\mid {a-b}$ and $q\mid {a-b}$; since $p$ and $q$ are distinct primes, $n=pq\mid {a-b}$, so $a=b$ in $Z^*_n$. Onto: $|Z^*_n|=\varphi(pq)={(p-1)}{(q-1)}=|Z^*_p|\cdot|Z^*_q|$, and a one-to-one map between two finite sets of the same size is onto. Hence $f$ is an isomorphism. ∎
-
-    **驗算**　我用程式對 20 以內的所有相異質數 $p,q$ 檢查過：(a) 的封閉、結合律、單位元素、反元素、交換律都成立；(b) 的 $f$ 在 $Z^*_n$ 上一對一、映成，而且對所有 $a,b$ 都有 $f{(ab\bmod n)}={f(a)*f(b)}$。例子裡的 ${(2,3)}*{(2,4)}={(1,2)}$ 也驗過。
 
 <div id="ex-107-q6"></div>
 
@@ -9685,12 +9315,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
         所以 ${(18,22)}={4{(3,2)}\oplus5{(-2,6)}}$。同態保持運算：$h{(18,22)}={4u+5v}$（G 是加法群，$h(4{(3,2)})=4h{(3,2)}=4u$）。
 
-        **驗算**：$4{(3,2)}={(18,2)}$、$5{(-2,6)}={(-2,22)}$，${ {(18,2)}\oplus{(-2,22)}}={(18-2+2,\ 2+22-2)}={(18,22)}$ ✓。
-
-    答案卷可以寫：(a) ${ {(4,5)}\oplus{(4,5)}}={(4+4+2,\ 5+5-2)}={(10,8)}$ and ${ {(10,8)}\oplus{(4,5)}}={(16,11)}$, so $3{(4,5)}={(16,11)}$. (b) We need ${ {(a,b)}\oplus{(e_1,e_2)}}={(a+e_1+2,\ b+e_2-2)}={(a,b)}$ for all ${(a,b)}$, so $e_1=-2$ and $e_2=2$; the identity is ${(-2,2)}$. (c) We need ${(a+c+2,\ b+d-2)}={(-2,2)}$, so $c={-a-4}$ and $d={4-b}$; the inverse of ${(a,b)}$ is ${(-a-4,\ 4-b)}$. (d) Let $\phi{(a,b)}={(a+2,\ b-2)}$. Then $\phi{({(a,b)}\oplus{(c,d)})}={(a+c+4,\ b+d-4)}={\phi{(a,b)}+\phi{(c,d)}}$, so $\phi$ is an isomorphism from ${(Z\times Z,\oplus)}$ onto ${(Z\times Z,+)}$. Since $\phi{(3,2)}={(5,0)}$, $\phi{(-2,6)}={(0,4)}$ and $\phi{(18,22)}={(20,20)}={4{(5,0)}+5{(0,4)}}$, we get ${(18,22)}={4{(3,2)}\oplus5{(-2,6)}}$; indeed $4{(3,2)}={(18,2)}$, $5{(-2,6)}={(-2,22)}$ and ${ {(18,2)}\oplus{(-2,22)}}={(18,22)}$. Since $h$ is a homomorphism into the additive group $G$, $h{(18,22)}={4h{(3,2)}+5h{(-2,6)}}={4u+5v}$.
-
-    **驗算**　我用程式照 ⊕ 的定義算過 (a)(b)(c)；(d) 隨機造了 2000 個同態（先換座標成普通的加法，再接一個到 $Z$ 的線性函數），每一個都滿足 $h{(18,22)}={4u+5v}$。
-
 <div id="ex-102-q9"></div>
 
 !!! example "102 Q9（10%）"
@@ -9713,10 +9337,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     - **把 26 個字母當成 $\mathbb Z_{26}$**（$m_1+m_2$ 超過 26 時取餘數，比較符合加密的用法）：$E(m)={km\bmod26}$，k 必須跟 26 互質才解得回來。例如 $k=3$：${3\times9}=27\equiv1$，解密 $D(c)={9c\bmod26}$。
 
     答案寫出一組 E、D，並說明 k 為什麼要跟 26 互質（k 有模反元素才能解密）。
-
-    答案卷可以寫：Let $k=E(1)$. If ${E(m_1)+E(m_2)}=E{(m_1+m_2)}$ whenever $m_1,m_2,m_1+m_2\in\{1,\dots,26\}$, then by induction $E(m)={E{(m-1)}+E(1)}=\cdots=km$. So take $E(m)=3m$: then ${E(m_1)+E(m_2)}={3m_1+3m_2}=E{(m_1+m_2)}$, and the decryption function is $D(c)=c/3$, since $D(E(m))=m$. If the letters are regarded as elements of $Z_{26}$ (26 is identified with 0, and $m_1+m_2$ is computed modulo 26), take $E(m)={3m\bmod26}$; then ${E(m_1)+E(m_2)}\equiv E{(m_1+m_2)}\pmod{26}$. Since ${3\cdot9}=27\equiv1\pmod{26}$, the decryption function is $D(c)={9c\bmod26}$, and $D(E(m))\equiv27m\equiv m\pmod{26}$. In general $E(m)={km\bmod26}$ can be decrypted exactly when $\gcd{(k,26)}=1$, because then $k$ has an inverse modulo 26.
-
-    **驗算**　我用程式檢查：$E(m)=3m$ 對所有 ${m_1+m_2}\le26$ 都滿足條件，$D(E(m))=m$；在 $Z_{26}$ 裡，$E(m)={3m\bmod26}$、$D(c)={9c\bmod26}$ 對 26 個字母都解得回來。$k$ 從 1 到 25 一個一個試，$E(m)={km\bmod26}$ 一對一（解得回來）的剛好是跟 26 互質的那 12 個 $k$。
 
 <div id="ex-104-q1c"></div>
 
@@ -9751,10 +9371,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
 
     全部列出來：${0+H}=\{0,4\}$、${1+H}=\{1,5\}$、${2+H}=\{2,6\}$、${3+H}=\{3,7\}$（$4+H$ 又是 $\{0,4\}$，以此類推）。8 個元素剛好分成 4 塊、每塊 2 個，$8={4\times2}$。
 
-    答案卷可以寫：(c) Let $H$ be a subgroup of a group ${(G,*)}$ and let $a\in G$. The left coset of $H$ determined by $a$ is $aH={\{a*h: h\in H\}}$. Any two left cosets of $H$ are either equal or disjoint, and each has $|H|$ elements, so the left cosets partition $G$ into blocks of the same size; for a finite group this proves Lagrange's theorem, $|H|$ divides $|G|$. Example: in ${(Z_8,+)}$ with $H=\{0,4\}$, the left cosets are $\{0,4\}$, $\{1,5\}$, $\{2,6\}$ and $\{3,7\}$.
-
-    **驗算**　我用程式對 $n=1$ 到 30 的每個 $Z_n$、每個子群 $H$ 都把左陪集列出來：它們兩兩不是一樣就是不相交，大小都是 $|H|$，而且剛好蓋滿 $Z_n$。
-
 <div id="ex-104-q7"></div>
 
 !!! example "104 Q7（10%）"
@@ -9780,10 +9396,6 @@ $$\begin{aligned}2=v-e+f&\le v-e+\frac{2e}3\\\Rightarrow\ e&\le3v-6\end{aligned}
     - **D 是有限集合**，一對一的 $f:D\to D$ 一定是映成。所以存在 x 使得 $ax=1$，x 就是 a 的反元素。
 
     每個不是 0 的元素都有反元素，D 是體。∎ 推論：$\mathbb Z_p$（p 是質數）沒有零因子，又是有限的，所以是體。
-
-    答案卷可以寫：Let $T$ be a finite integral domain and let $a\in T$ with $a\ne0$. Define $f:T\to T$ by $f(x)=ax$. If $f(x)=f(y)$, then $a{(x-y)}=0$; since $T$ has no zero divisors and $a\ne0$, ${x-y}=0$, so $x=y$. Thus $f$ is one-to-one. Since $T$ is finite, a one-to-one function from $T$ to $T$ is also onto, so there is $x\in T$ with $ax=1$; as $T$ is commutative, also $xa=1$. Hence every nonzero element of $T$ has a multiplicative inverse, and $T$ is a field. ∎
-
-    **驗算**　我用程式檢查 $Z_n$（$n=2$ 到 60）：沒有零因子的剛好是 $n$ 是質數的那些，而它們每個不是 0 的元素都有反元素，跟定理一致。也檢查了兩個不是 $Z_n$ 的例子：$Z_2$ 係數的多項式 mod $x^2+x+1$（4 個元素）、$Z_3$ 係數的多項式 mod $x^2+1$（9 個元素），它們都沒有零因子，乘 $a$ 的函數都一對一，每個不是 0 的元素也都有反元素。
 
 ### 11.2 觀念小考 {#u11-concept}
 

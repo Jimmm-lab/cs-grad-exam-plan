@@ -342,7 +342,6 @@ $$\text{所有的解}=\text{一個特解}+\text{齊次方程組的所有解}$$
 
     1. 矩陣已經是階梯形了，找出 pivot 和自由變數。
     2. 繼續化到 RREF（把 pivot 上面清成 0），再照「四個動作」寫通解。
-    3. 代一組數字回去驗算。
 
     **詳解**　pivot 在第 1、2、4 欄（$v$、$w$、$y$），第 3、5 欄（$x$、$z$）沒有 pivot，是自由變數。**$x$ 那一欄全是 0，表示沒有任何方程式限制 $x$**，它也是自由變數，最容易漏掉。
 
@@ -357,8 +356,6 @@ $$\text{所有的解}=\text{一個特解}+\text{齊次方程組的所有解}$$
     - $y+7t=-2$，$y=-2-7t$
 
     $$\begin{bmatrix}v\\w\\x\\y\\z\end{bmatrix}=\begin{bmatrix}-32\\8\\0\\-2\\0\end{bmatrix}+s\begin{bmatrix}0\\0\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}36\\-4\\0\\-7\\1\end{bmatrix},\quad s,t\in\mathbb R$$
-
-    **驗算**：取 $s=0$、$t=1$ 得 $(4,4,0,-9,1)$。第 1 列 ${4+5(4)+0+2(-9)-2(1)=4}$ ✓，第 2 列 $4+4=8$ ✓，第 3 列 $-9+7=-2$ ✓。
 
 !!! example "中山乙組 102 Q3（25%）"
     <div class="en-q" markdown="1">
@@ -402,7 +399,7 @@ $$\text{所有的解}=\text{一個特解}+\text{齊次方程組的所有解}$$
 
     $$\xrightarrow{R_1+R_2}\left[\begin{array}{ccc|c}1&0&1&6\\0&1&0&2\\0&0&1&10\end{array}\right]\xrightarrow{R_1-R_3}\left[\begin{array}{ccc|c}1&0&0&-4\\0&1&0&2\\0&0&1&10\end{array}\right]$$
 
-    左邊變成 $I$，右邊直接讀出 $x_1=-4$、$x_2=2$、$x_3=10$。驗算見 [1.0](#u1-0)。
+    左邊變成 $I$，右邊直接讀出 $x_1=-4$、$x_2=2$、$x_3=10$。
 
     **(c) 詳解**　第 2 列開頭是 1，換到最上面當 pivot：
 
@@ -507,15 +504,11 @@ $$\begin{cases}2x_2+3x_3+4x_4=1\\x_1-3x_2+4x_3+5x_4=2\\-3x_1+10x_2-6x_3-7x_4=-4\
 
     **注意符號**：$L$ 裡放的是「**減掉**幾倍」的那個數。做的是 $R_3+4R_2$，就是減掉 $-4$ 倍，所以放 $-4$。
 
-    **檢查**：$L$ 的第 3 列乘 $U$：$2(1,-3,0)-4(0,1,3)+1(0,0,14)=(2,-10,2)$，就是 $A$ 的第 3 列 ✓。
-
     **6.2 詳解**
 
     解 $L\mathbf y=\mathbf b$（從上往下）：$y_1=-5$；$y_2=11$；$2y_1-4y_2+y_3=-12$，$y_3=-12+10+44=42$。
 
     解 $U\mathbf x=\mathbf y$（從下往上）：$14x_3=42$，$x_3=3$；$x_2+3x_3=11$，$x_2=2$；$x_1-3x_2=-5$，$x_1=1$。
-
-    **驗算**：$A(1,2,3)=(1-6,\ 2+9,\ 2-20+6)=(-5,11,-12)$ ✓。
 
 #### 換你試試
 
@@ -555,7 +548,7 @@ $$x_i=\frac{\det A_i}{\det A},\qquad A_i=\text{把 }A\text{ 的第 }i\text{ 欄�
 
     1. 算係數矩陣的行列式 $\det A$，確定不是 0。
     2. 第 1、2、3 欄輪流換成右邊的 $\mathbf b=(0,-5,-4)$，各算一個行列式。
-    3. 相除，再代回一條方程式驗算。
+    3. 各除以 $\det A$，得到 $x_1$、$x_2$、$x_3$。
 
     **詳解**　沿第 1 列展開（正負號 $+,-,+$）：
 
@@ -574,8 +567,6 @@ $$x_i=\frac{\det A_i}{\det A},\qquad A_i=\text{把 }A\text{ 的第 }i\text{ 欄�
     $$\det A_3=\begin{vmatrix}8&-4&0\\1&5&-5\\-2&6&-4\end{vmatrix}=8(-20+30)-(-4)(-4-10)+0=80-56=24$$
 
     $$x_1=\frac{-66}{132}=-\frac12,\quad x_2=\frac{-114}{132}=-\frac{19}{22},\quad x_3=\frac{24}{132}=\frac2{11}$$
-
-    **驗算第一式**：$8(-\frac12)-4(-\frac{19}{22})+3\cdot\frac2{11}=-4+\frac{38}{11}+\frac6{11}=0$ ✓。
 
 #### 換你試試
 
@@ -622,8 +613,6 @@ $$x_i=\frac{\det A_i}{\det A},\qquad A_i=\text{把 }A\text{ 的第 }i\text{ 欄�
     - $A(0,0,1)=\mathbf c_3=\mathbf 0$。
 
     $$A=\begin{bmatrix}1&-1&0\\2&-2&0\\1&-1&0\end{bmatrix}$$
-
-    **驗算**：$A(2,0,0)=(2,4,2)$ ✓；$A(1,1,0)=(1-1,\ 2-2,\ 1-1)=\mathbf 0$ ✓；第 3 欄是 0，所以 $A(0,0,1)=\mathbf 0$ ✓。
 
     **(1) 詳解**　通解有 2 個自由參數，齊次方程組的解是 2 維（nullity $=2$），所以 $\operatorname{rank}A=3-2=1$，**row space 的維度是 1**。也可以直接看 (2) 的答案：三列都是 $(1,-1,0)$ 的倍數。
 
@@ -789,7 +778,7 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
     **詳解**
 
     - **#20 錯（B）**：$HW\ne WH$。
-    - **#16 錯（B）**：正確的是 $(AB)^{-1}=B^{-1}A^{-1}$。用 $H$、$W$ 驗證：$(HW)^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}=W^{-1}H^{-1}$，但 $H^{-1}W^{-1}=\begin{bmatrix}2&-1\\-1&1\end{bmatrix}$，不一樣。
+    - **#16 錯（B）**：正確的是 $(AB)^{-1}=B^{-1}A^{-1}$。用 $H$、$W$ 來看：$(HW)^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}=W^{-1}H^{-1}$，但 $H^{-1}W^{-1}=\begin{bmatrix}2&-1\\-1&1\end{bmatrix}$，不一樣。
 
     **小心**：有些矩陣剛好可以交換（例如 $B=A$ 或 $B=I$），所以舉一個「成立的例子」不能證明它對；但舉一個「不成立的例子」就能證明它錯。
 
@@ -857,7 +846,7 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
     2. 第 1 欄：用第 1 列的 1 消掉下面的 2。
     3. 第 2 欄：想辦法讓 pivot 變成 1（避開分數），再消掉下面的數。
     4. 第 3 欄：pivot 除成 1，再由下往上把 pivot 上面清成 0。
-    5. 讀右半邊，挑兩格驗算。
+    5. 讀右半邊，就是反矩陣。
 
     **詳解**
 
@@ -876,8 +865,6 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
     左邊變成 $I$，右邊就是答案。分數提出來，比較不容易抄錯：
 
     $$A^{-1}=\frac13\begin{bmatrix}5&-1&3\\2&-1&3\\-4&2&-3\end{bmatrix}$$
-
-    **驗算**：$A$ 的第 2 列 $(2,1,3)$ 乘 $A^{-1}$ 的第 2 欄 $(-\frac13,-\frac13,\frac23)$：$-\frac23-\frac13+2=1$ ✓；乘第 3 欄 $(1,1,-1)$：$2+1-3=0$ ✓。
 
 #### 換你試試
 
@@ -969,7 +956,6 @@ $$A^{-1}=\frac1{\det A}\operatorname{adj}A,\qquad \operatorname{adj}A=(\text{餘
     1. 算 9 個餘因子，注意棋盤正負號。
     2. 用第 1 列和它的餘因子算 $\det B$（不用另外展開）。
     3. 餘因子矩陣轉置，除以 $\det B$。
-    4. 驗算 $BB^{-1}$ 的一格。
 
     **詳解**　每個餘因子是「刪掉那一列、那一欄，剩下的 2×2 行列式，再配上正負號」。例如 $C_{12}$ 刪掉第 1 列、第 2 欄：
 
@@ -986,8 +972,6 @@ $$A^{-1}=\frac1{\det A}\operatorname{adj}A,\qquad \operatorname{adj}A=(\text{餘
     **轉置再除以 10**：
 
     $$C=\begin{bmatrix}6&4&6\\0&-5&-5\\-2&-3&-7\end{bmatrix},\qquad B^{-1}=\frac1{10}C^T=\frac1{10}\begin{bmatrix}6&0&-2\\4&-5&-3\\6&-5&-7\end{bmatrix}$$
-
-    **驗算**：$B$ 的第 1 列 $(2,1,-1)$ 乘 $C^T$ 的第 1 欄 $(6,4,6)$：$12+4-6=10$，除以 10 得 1 ✓；乘第 2 欄 $(0,-5,-5)$：$0-5+5=0$ ✓。
 
 #### $(AB)^{-1}$：不用把 A、B 算出來
 
@@ -1172,7 +1156,7 @@ $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc,\qquad\det\begin{bmatrix}3&1\\1
 
     **這題在問什麼**　算一個 3×3 行列式。10% 的分數，過程要寫。
 
-    **怎麼解**　兩種方法都會，用一種算、另一種驗算：列運算化成上三角（記得交換列要變號、提出公因數要乘回去），或沿 0 最多的列展開。
+    **怎麼解**　兩種方法都要會：列運算化成上三角（記得交換列要變號、提出公因數要乘回去），或沿 0 最多的列展開。
 
     **方法一：列運算**
 
@@ -1186,7 +1170,7 @@ $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc,\qquad\det\begin{bmatrix}3&1\\1
 
     $$0\cdot C_{11}+1\cdot\left(-\begin{vmatrix}3&9\\2&1\end{vmatrix}\right)+5\cdot\begin{vmatrix}3&-6\\2&6\end{vmatrix}=-(3-18)+5(18+12)=15+150=165$$
 
-    兩種方法答案一樣 ✓。
+    兩種方法都得到 165。
 
 !!! example "中山乙組 114 Q2（16%）"
     <div class="en-q" markdown="1">
@@ -1220,10 +1204,6 @@ $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc,\qquad\det\begin{bmatrix}3&1\\1
     3. 剩下的是下三角，對角線相乘：$2\cdot2\cdot(-1)=-4$。
 
     $\det M=4(-4)=-16$，$\det A=-7(-16)=112$。
-
-    **驗算**（換一條路）：$M$ 的第 3 欄只有一個 $-1$，在位置 $(3,3)$，正號：
-
-    $$\det M=-1\cdot\begin{vmatrix}2&0&-3\\-3&2&-1\\0&0&4\end{vmatrix}=-1\cdot4\cdot\begin{vmatrix}2&0\\-3&2\end{vmatrix}=-1\cdot4\cdot4=-16\ ✓$$
 
     **2.2 詳解**（方法：列運算）第 2 列 ＝ 第 1 列 × $b$，第 3 列 ＝ 第 1 列 × $b^2$。做 $R_2-bR_1$ 得到整列 0：
 
@@ -1684,7 +1664,7 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 
     代進第三條：$50\cdot\frac1{15}+12\cdot\frac{14}{45}=\frac{150+168}{45}=\frac{318}{45}\ne5$。**矛盾，無解**，所以 $p$ **不在** span 裡。
 
-    （用 rank 說：$[p_1\ p_2\ p_3]$ 的 rank 是 3，加上 $p$ 這一欄之後 rank 變 4。也可以驗算：四個係數向量排成的 4×4 行列式是 372，不是 0，所以四個獨立，$p$ 不可能用另外三個組出來。）
+    （用 rank 說：$[p_1\ p_2\ p_3]$ 的 rank 是 3，加上 $p$ 這一欄之後 rank 變 4。也可以用行列式看：四個係數向量排成的 4×4 行列式是 372，不是 0，所以四個獨立，$p$ 不可能用另外三個組出來。）
 
 !!! example "中正 112 Q1(e)（2 分）"
     <div class="en-q" markdown="1">
@@ -1814,8 +1794,6 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 
     pivot 在第 1、2、3 欄：**基底 $\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}$**，$\dim V=3$。
 
-    **驗算**：RREF 的第 4 欄讀出 $\mathbf v_4=0\mathbf v_1-\mathbf v_2+\mathbf v_3$。$-(t^4+t^2+2t+2)+(2t^4+t^3+t+2)=t^4+t^3-t^2-t$ ✓。
-
 #### 換你試試
 
 **T-1.** $W=\{(a,b,c,d):a+b=0,\ c=2d\}$ 的維度和一組基底？
@@ -1884,9 +1862,7 @@ $$\operatorname{rank}A+\operatorname{nullity}A=n\quad(\text{欄數，也就是�
 
     (c) **column space**：**$A$ 的**第 1、4、5 欄 $(5,4,-2,-2)$、$(0,5,0,1)$、$(4,-3,-2,-5)$。
 
-    (d) rank $=3$（3 個 pivot），nullity $=2$（2 個自由變數），$3+2=5$ 欄 ✓。
-
-    **驗算 (a)**：$A(-3,1,0,0,0)=-3(5,4,-2,-2)+(15,12,-6,-6)=\mathbf 0$ ✓。
+    (d) rank $=3$（3 個 pivot），nullity $=2$（2 個自由變數）。
 
 !!! example "中正 114 Q3（15%）"
     <div class="en-q" markdown="1">
@@ -2049,8 +2025,6 @@ $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 是基底，$\mathbf v=c_1\mathbf b_1+\cdo
 
     $[\mathbf v]_S=(3,-2,-2)$。
 
-    **驗算**：$3(3,2,1)-2(-2,1,0)-2(5,0,0)=(9+4-10,\ 6-2,\ 3)=(3,4,3)$ ✓。
-
 !!! example "中正 108 Q1（15%）"
     <div class="en-q" markdown="1">
 
@@ -2066,7 +2040,7 @@ $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 是基底，$\mathbf v=c_1\mathbf b_1+\cdo
 
     **這題在問什麼**　這題的 $S$ 才是標準基底。a) 輸入 $B$ 座標、輸出標準座標的矩陣；b) 反方向；c) 已知 $\mathbf w$ 的標準座標是 $(5,-3,1)$，求它的 $B$ 座標（用幾份 $\mathbf u_1,\mathbf u_2,\mathbf u_3$ 組出 $\mathbf w$）。
 
-    **怎麼解**　a) $\mathbf u_1,\mathbf u_2,\mathbf u_3$ 直接排成欄。b) 求 a) 的反矩陣（[2.1](#u2-1) 的 $[A\mid I]$）。c) 用 b) 的矩陣乘 $(5,-3,1)$，再用 $\mathbf u_1,\mathbf u_2,\mathbf u_3$ 組回去驗算。
+    **怎麼解**　a) $\mathbf u_1,\mathbf u_2,\mathbf u_3$ 直接排成欄。b) 求 a) 的反矩陣（[2.1](#u2-1) 的 $[A\mid I]$）。c) 用 b) 的矩陣乘 $(5,-3,1)$。
 
     **a) 詳解**
 
@@ -2085,8 +2059,6 @@ $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 是基底，$\mathbf v=c_1\mathbf b_1+\cdo
     **c) 詳解**
 
     $$[\mathbf w]_B=P_{S\to B}\begin{bmatrix}5\\-3\\1\end{bmatrix}=\begin{bmatrix}-200-48+9\\65+15-3\\25+6-1\end{bmatrix}=\begin{bmatrix}-239\\77\\30\end{bmatrix}$$
-
-    **驗算**：照配方組回去：$-239(1,2,1)+77(2,5,0)+30(3,3,8)=(-239+154+90,\ -478+385+90,\ -239+240)=(5,-3,1)$ ✓。
 
 #### 換你試試
 
@@ -2388,8 +2360,6 @@ $\mathbf v_1$、$\mathbf v_2$ 必須線性獨立，反矩陣才存在；不獨�
 
     $$\mathbf A=\begin{bmatrix}2&-5\\3&4\end{bmatrix}$$
 
-    **驗算**　隨便代一個向量，例如 ${(1,1)}$：公式給 ${(2-5,\ 3+4)=(-3,7)}$；矩陣給 $\begin{bmatrix}2&-5\\3&4\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}-3\\7\end{bmatrix}$ ✓。
-
 !!! example "中正 114 Q1（10%）"
     <div class="en-q" markdown="1">
 
@@ -2415,8 +2385,6 @@ $\mathbf v_1$、$\mathbf v_2$ 必須線性獨立，反矩陣才存在；不獨�
 
     $$=\begin{bmatrix}1&-2\\-2&5\end{bmatrix}\begin{bmatrix}3&-2\\-1&1\end{bmatrix}=\begin{bmatrix}5&-4\\-11&9\end{bmatrix}$$
 
-    **驗算**　$A{(1,1)}={(5-4,\ -11+9)}={(1,-2)}$ ✓；$A{(2,3)}={(10-12,\ -22+27)}={(-2,5)}$ ✓。
-
 !!! example "中正 112 Q4（10 分）"
     <div class="en-q" markdown="1">
 
@@ -2430,7 +2398,7 @@ $\mathbf v_1$、$\mathbf v_2$ 必須線性獨立，反矩陣才存在；不獨�
 
     **這題在問什麼**　和上一題同一型：只知道 $\mathbf v_1={(1,1)}$、$\mathbf v_2={(1,0)}$ 被送到哪裡。(a) 算 ${(5,-3)}$ 被送到哪裡；(b) 寫出 $T$ 的一般公式，等於是找標準矩陣。linear operator 是「從 $\mathbb R^2$ 送回 $\mathbb R^2$」的線性轉換。
 
-    **題目印錯了**：兩個都寫 $T(\mathbf v_1)$。同一個向量不可能被送到兩個地方，第二個應該是 $T(\mathbf v_2)={(-4,1)}$。**考試遇到這種情況，在答案卷上寫出你的假設**，例如「Assume the second condition is $T(\mathbf v_2)={(-4,1)}^T$.」，再照假設算。
+    **題目印錯了**：兩個都寫 $T(\mathbf v_1)$。同一個向量不可能被送到兩個地方，第二個應該是 $T(\mathbf v_2)={(-4,1)}$，下面照這個算。
 
     **怎麼解**　(a) 用做法一：把 ${(5,-3)}$ 拆成 $\mathbf v_1$、$\mathbf v_2$ 的組合，不必先求矩陣。(b) 把一般的 ${(x_1,x_2)}$ 也照樣拆。
 
@@ -2451,8 +2419,6 @@ $\mathbf v_1$、$\mathbf v_2$ 必須線性獨立，反矩陣才存在；不獨�
     $$\begin{bmatrix}1&-4\\-2&1\end{bmatrix}\begin{bmatrix}1&1\\1&0\end{bmatrix}^{-1}=\begin{bmatrix}1&-4\\-2&1\end{bmatrix}\begin{bmatrix}0&1\\1&-1\end{bmatrix}$$
 
     $$=\begin{bmatrix}-4&5\\1&-3\end{bmatrix}$$
-
-    **驗算**　$T(\mathbf v_1)=T{(1,1)}={(-4+5,\ 1-3)}={(1,-2)}$ ✓；$T(\mathbf v_2)=T{(1,0)}={(-4,1)}$ ✓。用 (b) 的公式算 $T{(5,-3)}={(-20-15,\ 5+9)}={(-35,14)}$，和 (a) 一樣 ✓。
 
 !!! example "中山乙組 109 #22（2%，是非題）"
     <div class="en-q" markdown="1">
@@ -2476,8 +2442,6 @@ $\mathbf v_1$、$\mathbf v_2$ 必須線性獨立，反矩陣才存在；不獨�
     $$[S]=\begin{bmatrix}\cos180^\circ&-\sin180^\circ\\\sin180^\circ&\cos180^\circ\end{bmatrix}=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$$
 
     兩個一樣，答案**對（A）**。
-
-    **驗算**　拿一個點跑一次：${(1,2)}$ 對 $x$ 軸鏡射得 ${(1,-2)}$，再對 $y$ 軸鏡射得 ${(-1,-2)}$；${(1,2)}$ 轉 180° 也是 ${(-1,-2)}$ ✓。
 
 #### 換你試試
 
@@ -2537,8 +2501,6 @@ $$R(\theta)^n=R(n\theta)$$
 
     **詳解 2.1**　對角線兩格都是 $-\frac{\sqrt3}2$，另外兩格 $-\frac12$、$\frac12$ 互為相反數，而且 ${\big(\frac{\sqrt3}2\big)^2+\big(\frac12\big)^2=1}$，是旋轉矩陣。第一欄 ${(\cos\theta,\sin\theta)=\big(-\frac{\sqrt3}2,\frac12\big)}$：cos 負、sin 正，在第二象限，${\theta=180^\circ-30^\circ=150^\circ}$。
 
-    答案卷可以寫：$T$ rotates every vector counterclockwise about the origin by $150^\circ$.（$T$ 把每個向量繞原點逆時針轉 150°。）
-
     **詳解 2.2**　轉幾次會回到原位？$150^\circ\times k$ 要是 $360^\circ$ 的倍數，最小的是 $k=12$（${12\times150^\circ=1800^\circ=5\times360^\circ}$），所以 $A^{12}=I$。$2011=12\times167+7$，
 
     $$A^{2011}=(A^{12})^{167}A^7=A^7=R(1050^\circ)=R(330^\circ)$$
@@ -2546,8 +2508,6 @@ $$R(\theta)^n=R(n\theta)$$
     （${1050^\circ-2\times360^\circ=330^\circ}$。）
 
     $$A^{2011}=\begin{bmatrix}\cos330^\circ&-\sin330^\circ\\\sin330^\circ&\cos330^\circ\end{bmatrix}=\begin{bmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{bmatrix}$$
-
-    **驗算**　直接算總角度：${2011\times150^\circ=301650^\circ}$，${301650-837\times360=330}$，一樣是 $330^\circ$ ✓。再抽查一格：$A\cdot A$ 的左上角是 ${\frac34-\frac14=\frac12}$，正好是 $R(300^\circ)$ 的左上角 $\cos300^\circ=\frac12$ ✓。
 
 !!! example "中山乙組 105 Q4（20%）"
     <div class="en-q" markdown="1">
@@ -2605,8 +2565,6 @@ $$R(\theta)^n=R(n\theta)$$
         - 左下：$-\sin k\theta\cos\theta-\cos k\theta\sin\theta=-\sin(k+1)\theta$
         - 右下：$-\sin k\theta\sin\theta+\cos k\theta\cos\theta=\cos(k+1)\theta$
     3. 所以 $k+1$ 也成立。由數學歸納法，猜測對所有正整數 $k$ 成立（prove）。
-
-    **驗算**　取 $\theta=90^\circ$：$A=\begin{bmatrix}0&1\\-1&0\end{bmatrix}$，直接乘得 $A^2=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$；公式給 $\begin{bmatrix}\cos180^\circ&\sin180^\circ\\-\sin180^\circ&\cos180^\circ\end{bmatrix}$，一樣 ✓。
 
 #### 換你試試
 
@@ -2685,8 +2643,6 @@ $$R(\theta)^n=R(n\theta)$$
 
     **詳解**　${(x,0)}={(0,0)}$ ⟺ $x=0$，$y$ 任意。kernel 是 $\{(0,y)\}=\operatorname{span}\{(0,1)\}$，是 $y$ 軸，不是 $x$ 軸。答案**錯（B）**。$\operatorname{span}\{(1,0)\}$ 其實是 range，這題在考你分不分得清 kernel 和 range。
 
-    **驗算**　$T{(1,0)}={(1,0)}\ne\mathbf 0$，所以 ${(1,0)}$ 根本不在 kernel 裡；$T{(0,1)}={(0,0)}$，${(0,1)}$ 才在 ✓。
-
 !!! example "中正 115 Q2（5 分）"
     <div class="en-q" markdown="1">
 
@@ -2699,8 +2655,6 @@ $$R(\theta)^n=R(n\theta)$$
     **怎麼解**　可逆 ⟹ 一對一（kernel 只有 $\mathbf 0$）。一對一的意思就是「不同的點不會被送到同一個點」，所以兩個沒有共同點的集合，送過去也不會有共同點。用反證法寫。
 
     **詳解**　**不存在。** 假設像重疊，也就是有 $\mathbf p\in P$、$\mathbf q\in Q$ 使 $T(\mathbf p)=T(\mathbf q)$。則 ${T(\mathbf p-\mathbf q)=T(\mathbf p)-T(\mathbf q)=\mathbf 0}$，$\mathbf p-\mathbf q$ 在 kernel 裡。$T$ 可逆，kernel 只有 $\mathbf 0$，所以 $\mathbf p=\mathbf q$：這個點同時在 $P$ 和 $Q$ 裡，和「不重疊」矛盾。
-
-    答案卷可以寫：No. An invertible $T$ is one-to-one. If $T(\mathbf p)=T(\mathbf q)$ with $\mathbf p\in P$ and $\mathbf q\in Q$, then applying $T^{-1}$ gives $\mathbf p=\mathbf q$, which contradicts that $P$ and $Q$ do not overlap.
 
     **直覺**　可逆的轉換可以把球拉成橢球、轉方向、翻面，但不會讓兩個不同的點撞在一起。**不可逆**就不一定了：例如投影到 $xy$ 平面，上下疊著的兩顆球會被壓成同一個圓盤。
 
@@ -2788,8 +2742,6 @@ $$P\begin{bmatrix}1&0\\0&0\end{bmatrix}P^{-1}=\begin{bmatrix}1&0\\1&0\end{bmatri
 
     **詳解**　$\det(PDP^{-1})=\det P\cdot\det D\cdot\frac1{\det P}=\det D$。答案**對（A）**。也可以用上面的說法：相似矩陣是同一個轉換，面積（體積）的放大倍率一樣。
 
-    **驗算**　$P=\begin{bmatrix}1&1\\0&1\end{bmatrix}$、$D=\begin{bmatrix}2&0\\0&3\end{bmatrix}$：$PDP^{-1}=\begin{bmatrix}2&1\\0&3\end{bmatrix}$，行列式 $6=\det D$ ✓。
-
 !!! example "中正 110 Q4（10 分）"
     <div class="en-q" markdown="1">
 
@@ -2813,7 +2765,7 @@ $$P\begin{bmatrix}1&0\\0&0\end{bmatrix}P^{-1}=\begin{bmatrix}1&0\\1&0\end{bmatri
 
     **怎麼解**　(a) 同時垂直兩個向量：用外積（[6.1](#u6-1)）。(b) 照上面的步驟模板，$T(\mathbf v_j)$ 的 $B$ 座標排成第 $j$ 欄。(c) 用 ${[T]_S=P[T]_BP^{-1}}$，而且欄是單位正交的矩陣有 $P^{-1}=P^T$（[7.1](#u7-1)）。
 
-    **詳解 (a)**　先確認 $\mathbf v_1$、$\mathbf v_2$ 符合條件：${\mathbf v_1\cdot\mathbf v_2=-\frac{\sqrt2}3+0+\frac{\sqrt2}3=0}$，${\|\mathbf v_1\|^2=\frac49+\frac19+\frac49=1}$，${\|\mathbf v_2\|^2=\frac12+\frac12=1}$ ✓。
+    **詳解 (a)**　用外積：
 
     $$\mathbf v_1\times\mathbf v_2=\Big(\tfrac{\sqrt2}6,\ \tfrac{2\sqrt2}3,\ -\tfrac{\sqrt2}6\Big)=\tfrac{\sqrt2}6(1,4,-1)$$
 
@@ -2834,8 +2786,6 @@ $$P\begin{bmatrix}1&0\\0&0\end{bmatrix}P^{-1}=\begin{bmatrix}1&0\\1&0\end{bmatri
     $$[T]_S=P\,[T]_B\,P^T$$
 
     $$P=\begin{bmatrix}\frac23&-\frac{\sqrt2}2&\frac{\sqrt2}6\\-\frac13&0&\frac{2\sqrt2}3\\-\frac23&-\frac{\sqrt2}2&-\frac{\sqrt2}6\end{bmatrix}$$
-
-    **驗算**　讓 $P[T]_BP^T$ 作用在 $\mathbf v_2$ 上：$P^T\mathbf v_2$ 是 $\mathbf v_1,\mathbf v_2,\mathbf v_3$ 各自和 $\mathbf v_2$ 的內積，等於 ${(0,1,0)}$；${[T]_B(0,1,0)=(0,-5,0)}$；${P(0,-5,0)=-5\mathbf v_2}$ ✓，正是 $\mathbf v_2$ 該去的地方。
 
 !!! example "中正 109 Q4（6%）"
     <div class="en-q" markdown="1">
@@ -3077,7 +3027,7 @@ $$A^2=PD\underbrace{P^{-1}P}_{I}DP^{-1}=PD^2P^{-1}$$
 
     $$\det(\lambda I-A)=\lambda^3-5\lambda^2+2\lambda+8$$
 
-    **詳解 3.2**　常數項 8 的因數試 $\lambda=-1$：$-1-5-2+8=0$ ✓。用綜合除法除以 $(\lambda+1)$：
+    **詳解 3.2**　常數項 8 的因數試 $\lambda=-1$：$-1-5-2+8=0$，是根。用綜合除法除以 $(\lambda+1)$：
 
     | | $\lambda^3$ | $\lambda^2$ | $\lambda$ | 常數 |
     |---|---|---|---|---|
@@ -3089,19 +3039,11 @@ $$A^2=PD\underbrace{P^{-1}P}_{I}DP^{-1}=PD^2P^{-1}$$
 
     $$\lambda=-1,\ 2,\ 4$$
 
-    驗算：和 $-1+2+4=5=\operatorname{tr}A$ ✓，積 $(-1)\cdot2\cdot4=-8=\det A$ ✓。
-
     **詳解 3.3**（用外積捷徑）
 
     - $\lambda=4$：$A-4I=\begin{bmatrix}-2&1&2\\2&-2&-2\\3&1&-3\end{bmatrix}$，前兩列外積 ${(2,0,2)}$，取 $\mathbf v={(1,0,1)}$。
     - $\lambda=2$：$A-2I=\begin{bmatrix}0&1&2\\2&0&-2\\3&1&-1\end{bmatrix}$，前兩列外積 ${(-2,4,-2)}$，取 $\mathbf v={(1,-2,1)}$。
     - $\lambda=-1$：$A+I=\begin{bmatrix}3&1&2\\2&3&-2\\3&1&2\end{bmatrix}$，第 1、3 列一樣，改用第 1、2 列：外積 ${(-8,10,7)}$。
-
-    **驗算**　$\lambda=-1$ 代回去：
-
-    $$A\begin{bmatrix}-8\\10\\7\end{bmatrix}=\begin{bmatrix}-16+10+14\\-16+20-14\\-24+10+7\end{bmatrix}=\begin{bmatrix}8\\-10\\-7\end{bmatrix}$$
-
-    正好是 $-1\cdot{(-8,10,7)}$ ✓。
 
 !!! example "中山乙組 113 Q1（15%）"
     <div class="en-q" markdown="1">
@@ -3121,8 +3063,6 @@ $$A^2=PD\underbrace{P^{-1}P}_{I}DP^{-1}=PD^2P^{-1}$$
     $$\det(A-\lambda I)=(5-\lambda)\begin{vmatrix}1-\lambda&-2\\-2&4-\lambda\end{vmatrix}$$
 
     2×2 的部分：$(1-\lambda)(4-\lambda)-4=\lambda^2-5\lambda=\lambda(\lambda-5)$。所以 $\det(A-\lambda I)=-\lambda(\lambda-5)^2$，特徵值 $0,5,5$。
-
-    **驗算**　和 $0+5+5=10=1+5+4$ ✓。有特徵值 0，表示 $\det A=0$：確實第 1 列 ${(1,0,-2)}$ 和第 3 列 ${(-2,0,4)}$ 成比例 ✓。
 
 !!! example "中山乙組 110 Q2（15%）"
     <div class="en-q" markdown="1">
@@ -3148,8 +3088,6 @@ $$A^2=PD\underbrace{P^{-1}P}_{I}DP^{-1}=PD^2P^{-1}$$
     $$=(3-\lambda)(\lambda-1)(\lambda-3)$$
 
     特徵多項式寫成 $\det(\lambda I-A)=(\lambda-3)^2(\lambda-1)$。兩種寫法差一個負號（3×3 時 $\det(A-\lambda I)=-\det(\lambda I-A)$），都算對，**寫清楚你用的是哪一個**。特徵值 $3,3,1$。
-
-    **驗算**　和 $3+3+1=7=\operatorname{tr}A$ ✓；積 $9=\det A=3(4-1)$ ✓。
 
 #### 換你試試
 
@@ -3259,8 +3197,6 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
 
     答案 **(B)**。
 
-    **驗算**　(B) 的三個特徵值和 $1+2+3=6=4-1+3=\operatorname{tr}$ ✓。
-
 !!! example "中山乙組 107 Q5（30%）"
     <div class="en-q" markdown="1">
 
@@ -3299,10 +3235,6 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
 
     - $A^T$：$A=PDP^{-1}$ 兩邊轉置，$A^T=(P^{-1})^TD^TP^T=(P^T)^{-1}DP^T$（$D$ 是對角矩陣，$D^T=D$）。令 $Q=(P^T)^{-1}$，就是 $A^T=QDQ^{-1}$。
     - $A^{-1}$：特徵值沒有 0，所以 $A$ 可逆。$A^{-1}=(PDP^{-1})^{-1}=PD^{-1}P^{-1}$，$D^{-1}=\operatorname{diag}{(\frac12,\frac12,\frac14)}$ 也是對角矩陣。
-
-    答案卷可以寫：Yes. Since $A=PDP^{-1}$, we have $A^T=(P^T)^{-1}DP^T$, so $A^T$ is diagonalized by $(P^T)^{-1}$. Since 0 is not an eigenvalue, $A$ is invertible and $A^{-1}=PD^{-1}P^{-1}$, so $A^{-1}$ is diagonalized by the same $P$.
-
-    **驗算**　$A{(1,2,-1)}={(3+2-1,\ 2+8-2,\ -1-2-1)}={(4,8,-4)}=4{(1,2,-1)}$ ✓；$A{(-1,1,0)}={(-2,2,0)}=2{(-1,1,0)}$ ✓。
 
 #### 換你試試
 
@@ -3373,8 +3305,6 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
 
     $$A^{13}=\begin{bmatrix}-8190&0&-16382\\8191&8192&8191\\8191&0&16383\end{bmatrix}$$
 
-    **驗算**　$n=1$ 代進 $A^n$ 的公式：$\begin{bmatrix}0&0&-2\\1&2&1\\1&0&3\end{bmatrix}=A$ ✓。
-
 !!! example "中正 114 Q4（15%）"
     <div class="en-q" markdown="1">
 
@@ -3401,8 +3331,6 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
     再右乘 $P^{-1}$，得到 $A^{11}=PD^{11}P^{-1}$：
 
     $$A^{11}=\begin{bmatrix}-1&10237&-2047\\0&1&0\\0&10245&-2048\end{bmatrix}$$
-
-    **驗算**　$A$ 的第 2 列是 ${(0,1,0)}$：不管乘幾次，第 2 列都保持 ${(0,1,0)}$，答案的第 2 列確實是 ${(0,1,0)}$ ✓。$A$ 的第 1 欄是 ${(-1,0,0)}$，表示 ${(1,0,0)}$ 是特徵值 $-1$ 的特徵向量，所以 $A^{11}$ 的第 1 欄是 $(-1)^{11}{(1,0,0)}={(-1,0,0)}$ ✓。
 
 !!! example "中山乙組 100 Q4（20%）"
     <div class="en-q" markdown="1">
@@ -3436,8 +3364,6 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
     **詳解 4.2**　$B$ 的特徵值是 1、2，所以 $f(B)$ 的特徵值是 $f(1)=4$、$f(2)=18$。
 
     **詳解 4.3**　行列式是特徵值的乘積：$4\times18=72$。
-
-    **驗算**　直接算行列式：$32(-10)-28(-14)=-320+392=72$ ✓；trace ${32-10=22=4+18}$ ✓。
 
 #### 換你試試
 
@@ -3505,8 +3431,6 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
 
     （這題剛好 $A=PD$：$P^{-1}$ 和 $I$ 只差在第 2 列，而 $PD$ 的第 2 欄全是 0，所以乘上 $P^{-1}$ 不會變。一般不會這樣，還是要乘。）
 
-    **驗算**　$As_1={(-1,-1,0)}=-s_1$ ✓，$As_2=\mathbf 0=0\cdot s_2$ ✓，$As_3={(0,1,1)}=s_3$ ✓。
-
 !!! example "中正 109 Q5（9%）"
     <div class="en-q" markdown="1">
 
@@ -3539,8 +3463,6 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
     $$=3^{100}\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$$
 
     第二個特徵值是 0，只剩第一項：$P$ 的第 1 欄乘上 $P^{-1}$ 的第 1 列，再乘 $3^{100}$。
-
-    **驗算**　$A{(2,-1)}={(10-6,\ -6+4)}={(4,-2)}=2{(2,-1)}$ ✓。另一個看法：$A+I=\begin{bmatrix}6&6\\-3&-3\end{bmatrix}=3\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$，而 $\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$ 平方還是自己，所以 $(A+I)^{100}=3^{100}\begin{bmatrix}2&2\\-1&-1\end{bmatrix}$ ✓。
 
 #### 換你試試
 
@@ -3635,8 +3557,6 @@ $n\times n$ 的 $A$ 可以對角化 ⟺ 有 $n$ 個線性獨立的特徵向量 �
 
     也就是特徵值 1 的特徵向量 ${(6,7)}$ 調成總和 1。
 
-    **驗算**　$n=2$ 代進公式：${\frac6{13}+\frac7{13}(0.09)=\frac{6.63}{13}=0.51}$，和 (b) 一樣 ✓。
-
 !!! trap "轉移矩陣有兩種寫法"
     有些書用「第 $i$ **列**是從狀態 $i$ 出發」（每一列加起來是 1），寫成 $\mathbf x_{k+1}^T=\mathbf x_k^TA$。兩種都對，**在答案上寫清楚你用哪一種**，算出來的機率一樣。
 
@@ -3695,9 +3615,7 @@ $A\mathbf v=\lambda\mathbf v$ 時：
     | 9. adjoint 矩陣 ${A^+}$ 的行列式是 6 | 看定義 | adjoint 指伴隨矩陣 $\operatorname{adj}A$（國內課本最常見的用法）：${\det=6^{4-1}=216}$，**錯**。指共軛轉置 $A^H$（物理寫成 $A^\dagger$）：${\det=\overline{6}=6}$，**對** |
     | 10. $A$ 是 simple matrix | **錯（B）** | simple 指可以對角化（也有書指特徵值全部相異）。有重根，兩種定義下都不能說一定成立 |
 
-    第 9 題的符號不常見，兩種解讀都說得通。遇到這種定義不明確的題目，在答案卷上寫出你採用的定義再作答。
-
-    **驗算**　第 8 題的兩種情況都舉得出例子：${\operatorname{diag}(1,1,2,3)}$ 的 ${\operatorname{rank}(A-I)=2}$；把左上角換成 $\begin{bmatrix}1&1\\0&1\end{bmatrix}$，${\operatorname{rank}(A-I)=3}$。兩個矩陣的特徵值都是 1、1、2、3。
+    第 9 題的符號不常見，兩種解讀都說得通。
 
 !!! example "中山乙組 108 Q3（10%）"
     <div class="en-q" markdown="1">
@@ -3729,8 +3647,6 @@ $A\mathbf v=\lambda\mathbf v$ 時：
 
     答案 **(A)**。
 
-    **驗算**　(A) 的特徵方程式 $\lambda^2-\lambda+1=0$ 判別式 $1-4<0$，特徵值是複數 $\frac{1\pm\sqrt3\,i}2$，兩個矩陣一樣，所以「相同」成立。
-
 !!! example "中正 113 Q4（10 分）"
     <div class="en-q" markdown="1">
 
@@ -3747,8 +3663,6 @@ $A\mathbf v=\lambda\mathbf v$ 時：
     **怎麼解**　$A$ 是下三角，特徵值直接讀對角線；$A^7$ 的特徵值是 $\lambda^7$。不用真的算 $A^7$。
 
     **詳解**　$A$ 的特徵值 $2,-1,0.5,0$。$A^7$ 的特徵值是 $2^7=128$、$(-1)^7=-1$、$0.5^7=\frac1{128}$、$0$。選項裡有的是 $-1$ 和 128，答案 **(b)(e)**。
-
-    **驗算**　陷阱選項：(a) 1 是 $(-1)$ 的偶次方才會出現；(c) 2 是 $A$ 的特徵值，不是 $A^7$ 的；(d) 64 是 $2^6$，次方算錯才會選。
 
 #### 觀念小考
 
@@ -4004,10 +3918,6 @@ $W^\perp$（讀作 W perp）＝ 和 $W$ 裡**每個**向量都垂直的所有向
 
     $$\theta=\cos^{-1}\frac{3\sqrt{154}}{55}\approx47.4^\circ$$
 
-    答案卷可以寫：$\theta=\cos^{-1}\frac{42}{\sqrt{3850}}=\cos^{-1}\frac{3\sqrt{154}}{55}$.
-
-    **驗算**　$\cos\theta\approx0.677$，在 $-1$ 和 1 之間 ✓；是正的，和內積 21 是正的（夾角小於 90°）一致 ✓。
-
 !!! example "中山乙組 103 Q3（10%）"
     <div class="en-q" markdown="1">
 
@@ -4017,7 +3927,7 @@ $W^\perp$（讀作 W perp）＝ 和 $W$ 裡**每個**向量都垂直的所有向
 
     **這題在問什麼**　求通過三個點的平面方程式。提示：$\overrightarrow{AB}\times\overrightarrow{AC}$ 同時垂直這兩個向量，也就是垂直整個平面，可以當法向量。
 
-    **怎麼解**　(1) 兩個邊向量。(2) 外積得法向量 $\mathbf n={(a,b,c)}$。(3) 平面 $ax+by+cz=\mathbf n\cdot A$。(4) 代另外兩點驗算。
+    **怎麼解**　(1) 兩個邊向量。(2) 外積得法向量 $\mathbf n={(a,b,c)}$。(3) 平面 $ax+by+cz=\mathbf n\cdot A$。
 
     **詳解**　$\overrightarrow{AB}={(-2,-1,2)}$、$\overrightarrow{AC}={(-3,-4,-3)}$。排成兩列：
 
@@ -4030,8 +3940,6 @@ $W^\perp$（讀作 W perp）＝ 和 $W$ 裡**每個**向量都垂直的所有向
     $\mathbf n={(11,-12,5)}$，$\mathbf n\cdot A=11-24+5=-8$。平面是
 
     $$11x-12y+5z=-8$$
-
-    **驗算**　$B$：$-11-12+15=-8$ ✓；$C$：$-22+24-10=-8$ ✓。
 
 !!! example "中正 111 Q2（10%）"
     <div class="en-q" markdown="1">
@@ -4047,10 +3955,6 @@ $W^\perp$（讀作 W perp）＝ 和 $W$ 裡**每個**向量都垂直的所有向
     **詳解**　排成 $\begin{bmatrix}0&2&-2\\1&3&0\end{bmatrix}$：遮第 1 欄 $2\cdot0-(-2)\cdot3=6$；遮第 2 欄 $0\cdot0-(-2)\cdot1=2$，變號得 $-2$；遮第 3 欄 $0\cdot3-2\cdot1=-2$。
 
     $$\mathbf u\times\mathbf v=(6,-2,-2)$$
-
-    答案卷可以寫：$\mathbf u\times\mathbf v={(6,-2,-2)}$ is orthogonal to both $\mathbf u$ and $\mathbf v$. Any nonzero multiple of it, e.g. ${(3,-1,-1)}$, also works.
-
-    **驗算**　${(6,-2,-2)}\cdot{(0,2,-2)}=0-4+4=0$ ✓，${(6,-2,-2)}\cdot{(1,3,0)}=6-6=0$ ✓。
 
 !!! example "中正 113 Q1（10 分，可能多選）"
     <div class="en-q" markdown="1">
@@ -4086,12 +3990,6 @@ $W^\perp$（讀作 W perp）＝ 和 $W$ 裡**每個**向量都垂直的所有向
     - (e) **錯**：(c) 在 $\mathbf v\mathbf w$ 平面、(d) 在 $\mathbf u\mathbf v$ 平面，一般不相等。外積沒有結合律。
 
     答案 **(b)(c)(d)**。
-
-    **驗算**　拿 $\mathbf u={(1,0,0)}$、$\mathbf v={(1,1,0)}$、$\mathbf w={(0,0,-4)}$ 試。$\mathbf v\times\mathbf w={(-4,4,0)}$，三重積 $\mathbf u\cdot{(-4,4,0)}=-4$，符合題目 ✓。
-
-    - (a)：$\mathbf u\times\mathbf w={(0,4,0)}$，$\mathbf v\cdot{(0,4,0)}=4\ne-4$，確實錯 ✓。
-    - (c)：$\mathbf u\times(\mathbf v\times\mathbf w)={(0,0,4)}=-\mathbf w$，在 $\mathbf v\mathbf w$ 平面上 ✓。
-    - (e)：$(\mathbf u\times\mathbf v)\times\mathbf w={(0,0,1)}\times{(0,0,-4)}=\mathbf 0$，和 ${(0,0,4)}$ 不同，確實錯 ✓。
 
 #### 換你試試
 
@@ -4137,23 +4035,17 @@ $$c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\f
 
     **這題在問什麼**　兩題問法一樣（這是 Anton 課本的用語）：vector component of $\mathbf u$ along $\mathbf a$ 是 $\mathbf u$ 在 $\mathbf a$ 方向的投影；vector component of $\mathbf u$ orthogonal to $\mathbf a$ 是 $\mathbf u$ 減掉投影，剩下垂直 $\mathbf a$ 的部分。兩個答案都是**向量**。
 
-    **怎麼解**　用 6.0 的公式：先算 $\mathbf u\cdot\mathbf a$ 和 $\mathbf a\cdot\mathbf a$，投影是 $\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\mathbf a$；垂直分量是 $\mathbf u$ 減掉投影；最後驗算垂直分量和 $\mathbf a$ 的內積是 0。
+    **怎麼解**　用 6.0 的公式：先算 $\mathbf u\cdot\mathbf a$ 和 $\mathbf a\cdot\mathbf a$，投影是 $\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\mathbf a$；垂直分量是 $\mathbf u$ 減掉投影。
 
     **詳解（中正 108）**　$\mathbf u\cdot\mathbf a=0+2-1=1$，$\mathbf a\cdot\mathbf a=0+4+1=5$。
 
     - a) 沿著 $\mathbf a$：$\frac15{(0,2,-1)}={(0,\frac25,-\frac15)}$
     - b) 垂直 $\mathbf a$：${(1,1,1)}-{(0,\frac25,-\frac15)}={(1,\frac35,\frac65)}$
 
-    驗算：${(1,\frac35,\frac65)}\cdot{(0,2,-1)}=\frac65-\frac65=0$ ✓
-
     **詳解（中正 111）**　$\mathbf u\cdot\mathbf a=2+0+3=5$，$\mathbf a\cdot\mathbf a=1+4+9=14$。
 
     - 沿著 $\mathbf a$：$\frac5{14}{(1,2,3)}={(\frac5{14},\frac57,\frac{15}{14})}$
     - 垂直 $\mathbf a$：${(2,0,1)}-{(\frac5{14},\frac{10}{14},\frac{15}{14})}={(\frac{23}{14},-\frac57,-\frac1{14})}$
-
-    答案卷可以寫：The vector component of $\mathbf u$ along $\mathbf a$ is $\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\|\mathbf a\|^2}\mathbf a=\frac5{14}{(1,2,3)}$, and the vector component of $\mathbf u$ orthogonal to $\mathbf a$ is $\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u={(\frac{23}{14},-\frac57,-\frac1{14})}$.
-
-    **驗算**　${(\frac{23}{14},-\frac57,-\frac1{14})}\cdot{(1,2,3)}=\frac{23-20-3}{14}=0$ ✓；兩塊加起來是 ${(2,0,1)}$ ✓。
 
 !!! example "中正 108 Q5（10%）"
     <div class="en-q" markdown="1">
@@ -4182,8 +4074,6 @@ $$c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\f
 
     $$\mathbf v-\tfrac23(1,1,1)=\Big(\frac13,-\frac23,\frac13\Big)$$
 
-    **驗算**　(a) ${(1,-1,0)}\cdot{(1,1,-2)}=0$ ✓，兩個都和 ${(1,1,1)}$ 垂直 ✓。(b) 結果和 ${(1,1,1)}$ 垂直：$\frac13-\frac23+\frac13=0$ ✓。換個方法算，用 (a) 的兩個方向分別投影再相加：$\frac12{(1,-1,0)}-\frac16{(1,1,-2)}={(\frac13,-\frac23,\frac13)}$，一樣 ✓。
-
 !!! example "中正 110 Q3（10 分）"
     <div class="en-q" markdown="1">
 
@@ -4211,8 +4101,6 @@ $$c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\f
     相加：
 
     $$\frac16(1,2,1)+\frac12(1,0,-1)=\Big(\frac23,\frac13,-\frac13\Big)$$
-
-    **驗算**　$\mathbf q$ 減掉投影是 ${(\frac13,-\frac13,\frac13)}$，和 ${(1,2,1)}$、${(1,0,-1)}$ 的內積都是 0 ✓。從 $\mathbf q$ 到這個點的連線垂直平面，所以它確實是最近的點。
 
 !!! trap "投影到平面：基底要先正交"
     「投影 ＝ 各方向的投影相加」只有在基底**互相垂直**時才對。例如中正 108 Q5 的 ${(1,-1,0)}$、${(1,0,-1)}$ 不垂直，直接相加會得到 ${(\frac12,-\frac12,0)}$，是錯的。基底不垂直時，先用 Gram–Schmidt 變垂直，或改用最小平方的正規方程式（[6.4](#u6-4)）。
@@ -4297,8 +4185,6 @@ $$c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\f
 
     $$R=\begin{bmatrix}\sqrt3&\frac2{\sqrt3}&\frac1{\sqrt3}\\0&\frac2{\sqrt6}&\frac1{\sqrt6}\\0&0&\frac1{\sqrt2}\end{bmatrix}$$
 
-    **驗算**　$R$ 的對角線就是 $\|\mathbf v_1\|,\|\mathbf v_2\|,\|\mathbf v_3\|$：$\sqrt3$、$\frac2{\sqrt6}=\frac{\sqrt6}3$、$\frac1{\sqrt2}$ ✓。$QR$ 的第 2 欄是 $\frac2{\sqrt3}\mathbf q_1+\frac2{\sqrt6}\mathbf q_2=\frac23{(1,1,1)}+\frac13{(-2,1,1)}={(0,1,1)}=\mathbf a_2$ ✓。
-
 !!! example "中正 112 Q3（10 分）"
     <div class="en-q" markdown="1">
 
@@ -4310,7 +4196,7 @@ $$c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\f
 
     **注意：題目印的 $R$ 錯了一個正負號**。自己化簡一次：第 2 列減 2 倍第 1 列得 ${(0,0,-1,9)}$，乘 $-1$ 得 ${(0,0,1,-9)}$；第 3 列減第 1 列也是 ${(0,0,1,-9)}$。所以 $R$ 的第 2 列應該是 ${(0,0,1,-9)}$。印出來的 ${(0,0,1,9)}$ 根本不在 $A$ 的 row space 裡。
 
-    **怎麼解**　row space 的基底是 RREF 的非零列（[3.4](#u3-4)），再 Gram–Schmidt、正規化。考試時先花半分鐘驗一下題目給的 $R$；發現印錯，就在答案卷上寫出來，用正確的列作答。
+    **怎麼解**　row space 的基底是 RREF 的非零列（[3.4](#u3-4)），再 Gram–Schmidt、正規化。題目給的 $R$ 印錯了，用上面自己化簡出來的列作答。
 
     **詳解**　$\mathbf r_1={(1,2,0,2)}$、$\mathbf r_2={(0,0,1,-9)}$。
 
@@ -4318,12 +4204,6 @@ $$c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\f
     - $\mathbf r_2\cdot\mathbf r_1=-18$，所以 $\mathbf r_2-\frac{-18}9\mathbf r_1=\mathbf r_2+2\mathbf r_1={(2,4,1,-5)}$，長度 $\sqrt{4+16+1+25}=\sqrt{46}$。
 
     答案：$\{\frac13{(1,2,0,2)},\ \frac1{\sqrt{46}}{(2,4,1,-5)}\}$。
-
-    答案卷可以寫：Note: the RREF of $A$ is actually $\begin{bmatrix}1&2&0&2\\0&0&1&-9\\0&0&0&0\end{bmatrix}$ (row 2 of the given $R$ has a sign error). An orthonormal basis for the row space of $A$ is $\{\frac13{(1,2,0,2)},\ \frac1{\sqrt{46}}{(2,4,1,-5)}\}$.
-
-    照印錯的 $R$ 硬算，第二個向量會變成 $\frac1{\sqrt{46}}{(-2,-4,1,5)}$。把更正寫在答案卷上，閱卷的人就知道你會。
-
-    **驗算**　${(2,4,1,-5)}\cdot{(1,2,0,2)}=2+8+0-10=0$ ✓。而且 ${(2,4,1,-5)}$ 剛好就是 $A$ 的第 2 列，確定在 row space 裡 ✓。
 
     小技巧：**還沒正規化時用 $\frac{\mathbf r_2\cdot\mathbf r_1}{\mathbf r_1\cdot\mathbf r_1}$**，避免一開始就出現根號。
 
@@ -4351,8 +4231,6 @@ $$c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\f
     $$\varphi_3=x^2-\frac{2/3}{2}\cdot1-0\cdot x=x^2-\frac13$$
 
     答案 $\{1,\ x,\ x^2-\frac13\}$（這就是 Legendre 多項式，只差倍數）。
-
-    **驗算**　$\langle\varphi_3,1\rangle=\int_{-1}^1(x^2-\frac13)\,dx=\frac23-\frac23=0$ ✓；$\langle\varphi_3,x\rangle=\int_{-1}^1(x^3-\frac x3)\,dx=0$（奇函數）✓。
 
 #### 換你試試
 
@@ -4450,8 +4328,6 @@ $$A^T\mathbf y=\begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}$$
 
     投影就是 $\mathbf b$ 自己！表示 $\mathbf b$ 本來就在 column space 裡，$A\mathbf x=\mathbf b$ 其實有解，最小平方解就是真正的解，誤差 0。這題在考你知不知道「$\mathbf b$ 在 $\operatorname{Col}(A)$ 裡時，最小平方解就是解」（中正 112 Q1(j) 的選項 (1)，本節的 C-1）。
 
-    **驗算**　誤差 $\mathbf b-A\hat{\mathbf x}=\mathbf 0$，當然和每一欄都垂直 ✓。代回原方程組：$2(-4)+3=-5$、$-2(-4)=8$、$2(-4)+3\cdot3=1$，三條都成立 ✓。
-
 !!! example "中正 108 Q3（8%）"
     <div class="en-q" markdown="1">
 
@@ -4475,8 +4351,6 @@ $$A^T\mathbf y=\begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}$$
     第一式除以 2 得 $b=15-10a$，代入第二式：$2a+45-30a=-11$，$a=2$，$b=-5$。
 
     $$y=2x-5$$
-
-    **驗算**　殘差（$y_i$ 減直線的值）：$-11-(-9)=-2$、$-2-(-5)=3$、$2-3=-1$。殘差加起來 $-2+3-1=0$ ✓；殘差和 $x_i$ 的內積 ${(-2)(-2)+0\cdot3+4(-1)=0}$ ✓。誤差和 $A$ 的兩欄都垂直，正是正規方程式要的。
 
 #### 換你試試
 
@@ -4566,8 +4440,6 @@ $$A^T\mathbf y=\begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}$$
     - $\|f\|=\sqrt{\int_0^1x^2\,dx}=\sqrt{\frac13}=\frac1{\sqrt3}$
     - $\|g\|=\sqrt{\int_0^1x^4\,dx}=\sqrt{\frac15}=\frac1{\sqrt5}$
 
-    **驗算**　Cauchy–Schwarz：$|\langle f,g\rangle|\le\|f\|\,\|g\|$。$\frac14=0.25$，$\frac1{\sqrt{15}}\approx0.258$，成立 ✓。
-
 !!! example "中正 115 Q6（10 分）"
     <div class="en-q" markdown="1">
 
@@ -4591,10 +4463,6 @@ $$A^T\mathbf y=\begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}$$
     - (2) **不是**：$\langle-I,-I\rangle=\operatorname{tr}(-2I)=-4\lt0$，違反正定。（也不線性：$\langle2A,B\rangle=\operatorname{tr}(2A+B)$，一般不等於 $2\operatorname{tr}(A+B)$。）
     - (3) **不是**：$f=1$ 時 $f'=0$，$\langle1,1\rangle=\int_0^10\,dx=0$，但 1 不是零多項式，違反正定。（也不對稱：$\langle x,1\rangle=\int_0^11\,dx=1$，$\langle1,x\rangle=\int_0^10\,dx=0$。）
 
-    答案卷可以寫：(1) Not an inner product: $\langle{(0,1)},{(0,1)}\rangle=-1\lt0$ violates positivity. (2) Not an inner product: $\langle-I,-I\rangle=\operatorname{tr}(-2I)=-4\lt0$. (3) Not an inner product: $\langle1,1\rangle=\int_0^1 0\,dx=0$ but $1\ne0$.
-
-    **驗算**　反例要確認兩件事：用的不是零向量，算出來真的違反條件。${(0,1)}$、$-I$、常數多項式 1 都不是零 ✓；三個值 $-1$、$-4$、0 都違反「非零向量和自己的內積要大於 0」✓。
-
 !!! example "中正 113 Q5（10 分）"
     <div class="en-q" markdown="1">
 
@@ -4613,10 +4481,6 @@ $$A^T\mathbf y=\begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}$$
     $$\frac{x^2}{4}+\frac{y^2}{16}=1$$
 
     這是**橢圓**：和 $x$ 軸交在 ${(\pm2,0)}$，和 $y$ 軸交在 ${(0,\pm4)}$，圖在下面。換了內積，「圓」的形狀就變了。
-
-    答案卷可以寫：The unit circle is $\{(x,y):\frac{x^2}{4}+\frac{y^2}{16}=1\}$, an ellipse with $x$-intercepts $\pm2$ and $y$-intercepts $\pm4$. 再附上圖。
-
-    **驗算**　${(2,0)}$：$\frac14\cdot4+0=1$ ✓；${(0,4)}$：$0+\frac1{16}\cdot16=1$ ✓。
 
 中正 113 Q5 要畫的圖：
 
@@ -4894,10 +4758,6 @@ $$A=\underbrace{\begin{bmatrix}1&0\\0&-1\end{bmatrix}}_{U}\underbrace{\begin{bma
 
     $B$ 其實是逆時針轉 30° 的旋轉矩陣（$\cos30^\circ=\frac{\sqrt3}2$、$\sin30^\circ=\frac12$），反矩陣就是順時針轉回 30°。
 
-    答案卷可以寫：$B^TB=I$, so $B$ is orthogonal and $B^{-1}=B^T=\begin{bmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{bmatrix}$.
-
-    **驗算**　$BB^{-1}$ 的 (1,1) 格：$\frac{\sqrt3}2\cdot\frac{\sqrt3}2+(-\frac12)(-\frac12)=1$ ✓；(1,2) 格：$\frac{\sqrt3}2\cdot\frac12+(-\frac12)\cdot\frac{\sqrt3}2=0$ ✓。
-
 正交矩陣的其他考古題：中山 111 Q2 的旋轉矩陣在 [4.2](#u4-2)；中正 109 Q4、110 Q4（補第三個向量，湊成單位正交基底）在 [4.4](#u4-4)。
 
 ### 7.2 正交對角化 {#u7-2}
@@ -4945,16 +4805,6 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     $$D=\begin{bmatrix}1&0&0\\0&-2&0\\0&0&-2\end{bmatrix}$$
 
-    答案卷可以寫：$A=PDP^T$ with the $P$ and $D$ above; the columns of $P$ are orthonormal eigenvectors for $\lambda=1,-2,-2$.
-
-    **驗算**　兩兩垂直：
-
-    - ${(-1,-1,1)}\cdot{(-1,1,0)}=1-1+0=0$ ✓
-    - ${(-1,-1,1)}\cdot{(1,1,2)}=-1-1+2=0$ ✓
-    - ${(-1,1,0)}\cdot{(1,1,2)}=-1+1+0=0$ ✓
-
-    特徵向量：$A{(-1,-1,1)}={(1-1-1,\ -1+1-1,\ 1+1-1)}={(-1,-1,1)}$，乘了 1 倍 ✓。
-
 !!! example "中山乙組 104 Q5（16%）"
     <div class="en-q" markdown="1">
 
@@ -4995,8 +4845,6 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     數字醜沒關係，寫清楚「每一欄除以自己的長度」就拿得到分。
 
-    **驗算**　前兩個向量的內積：$1+(-1+\sqrt2)(-1-\sqrt2)=1+(1-2)=0$ ✓。$\lambda=-1+\sqrt2$ 代進第 2 條方程式 $x_1+(-2-\lambda)x_2=0$：$1+(-1-\sqrt2)(-1+\sqrt2)=1+(1-2)=0$ ✓，也成立。
-
 !!! example "中正 108 Q4（7%）"
     <div class="en-q" markdown="1">
 
@@ -5022,8 +4870,6 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     $$=\begin{bmatrix}2&2&0\\2&2&0\\0&0&2\end{bmatrix}$$
 
-    **驗算**　$A$ 對稱 ✓。$A\mathbf v_1={(4,4,0)}=4\mathbf v_1$ ✓，$A\mathbf v_2={(0,0,2)}=2\mathbf v_2$ ✓，$A\mathbf v_3={(0,0,0)}=0\cdot\mathbf v_3$ ✓。
-
 !!! example "中正 115 Q4（5 分）"
     <div class="en-q" markdown="1">
 
@@ -5038,10 +4884,6 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
     **詳解**　$v_1\cdot v_3=0\cdot(-3)+1\cdot2+(-1)(-2)=4\ne0$，不垂直，所以**沒有**這樣的對稱矩陣。（$v_2\cdot v_3=-6$ 也不是 0。）
 
     其實還有更強的理由：$v_3=2v_1-\frac32v_2$，三個向量線性相依。不同特徵值的特徵向量一定線性獨立（這也是 [5.2](#u5-2)「特徵值全部不同就一定能對角化」的原因），所以**任何** 3×3 矩陣，對稱或不對稱，都不可能有這三組特徵值和特徵向量。
-
-    答案卷可以寫：No. For a symmetric matrix, eigenvectors corresponding to distinct eigenvalues must be orthogonal, but $v_1\cdot v_3=0+2+2=4\ne0$. (In fact $v_3=2v_1-\frac32v_2$, so no $3\times3$ matrix at all can have these eigenpairs.)
-
-    **驗算**　$v_3=2v_1-\frac32v_2$：$2{(0,1,-1)}-\frac32{(2,0,0)}={(-3,2,-2)}$ ✓。如果真的有這樣的 $A$，$Av_3=2(-1)v_1-\frac32\cdot3v_2={(-9,-2,2)}$，但應該等於 $7v_3={(-21,14,-14)}$，矛盾 ✓。
 
 #### 換你試試
 
@@ -5099,8 +4941,6 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     $\Sigma$ 和 $A$ 一樣是 $3\times2$。
 
-    **驗算**　$\|\mathbf u_1\|=1$ ✓。reduced 形式乘回來：$2\mathbf u_1\mathbf v_1^T=2\cdot\frac12\begin{bmatrix}1&1\\1&1\\0&0\end{bmatrix}=A$ ✓。
-
 !!! example "中正 115 Q7（10 分）"
     <div class="en-q" markdown="1">
 
@@ -5122,13 +4962,11 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     **這題在問什麼**　已經告訴你 $A^TA=QDQ^T$：$D$ 是 $A^TA$ 的特徵值，$Q$ 的欄是單位特徵向量。(1) 求 reduced SVD；(2) 求最接近 $A$ 的 rank 1 矩陣。
 
-    **怎麼解**　$D$ 給了 $\sigma_i^2$，$Q$ 給了 $\mathbf v_i$，剩下用 $\mathbf u_i=A\mathbf v_i/\sigma_i$。但**先檢查題目給的資料是否吻合**。
+    **怎麼解**　$D$ 給了 $\sigma_i^2$，$Q$ 給了 $\mathbf v_i$，剩下用 $\mathbf u_i=A\mathbf v_i/\sigma_i$。不過題目的 $A$ 有一格印錯，要先找出來。
 
-    **先檢查題目**　用印出來的 $A$ 算 $A^TA$ 的第 (1,2) 格：$A$ 的第 1 欄 ${(2,-4)}$ 和第 2 欄 ${(-2,-9)}$ 的內積是 $-4+36=32$。用 $QDQ^T=144\mathbf q_1\mathbf q_1^T+9\mathbf q_2\mathbf q_2^T$ 算同一格：$144\cdot\frac{1\cdot2}9+9\cdot\frac{2\cdot(-2)}9=32-4=28$。**對不上**。
+    **題目印錯了**　用印出來的 $A$ 算 $A^TA$ 的第 (1,2) 格：$A$ 的第 1 欄 ${(2,-4)}$ 和第 2 欄 ${(-2,-9)}$ 的內積是 $-4+36=32$。用 $QDQ^T=144\mathbf q_1\mathbf q_1^T+9\mathbf q_2\mathbf q_2^T$ 算同一格：$144\cdot\frac{1\cdot2}9+9\cdot\frac{2\cdot(-2)}9=32-4=28$。**對不上**。
 
-    如果 $a_{22}=-8$，內積變成 $-4+32=28$，其他格也全部吻合，所以題目的 $-9$ 應該是 $-8$ 的印刷錯誤。在答案卷上寫一句再作答：
-
-    答案卷可以寫：Note: the given $Q$ and $D$ force the second row of $A$ to be ${(-4,-8,-8)}$, so the entry $-9$ seems to be a typo. I use $a_{22}=-8$ below.
+    如果 $a_{22}=-8$，內積變成 $-4+32=28$，其他格也全部吻合，所以題目的 $-9$ 應該是 $-8$ 的印刷錯誤，下面用 $a_{22}=-8$ 作答。
 
     **詳解 (1)**　用 $A=\begin{bmatrix}2&-2&1\\-4&-8&-8\end{bmatrix}$。
 
@@ -5144,10 +4982,6 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
     $$12\,\mathbf u_1\mathbf v_1^T=12\begin{bmatrix}0\\-1\end{bmatrix}\cdot\frac13\begin{bmatrix}1&2&2\end{bmatrix}$$
 
     $$=\begin{bmatrix}0&0&0\\-4&-8&-8\end{bmatrix}$$
-
-    **驗算**　$\mathbf u_1={(0,-1)}$、$\mathbf u_2={(1,0)}$ 長度都是 1、互相垂直 ✓。三個矩陣乘回來：第 1 列 $3\cdot\frac13{(2,-2,1)}={(2,-2,1)}$，第 2 列 $-12\cdot\frac13{(1,2,2)}={(-4,-8,-8)}$ ✓。
-
-    如果硬用印錯的 $A$：$A\mathbf v_1=\frac13{(0,-38)}$，$\mathbf u_1={(0,-\frac{19}{18})}$，長度不是 1。步驟模板第 6 步的驗算就會抓到。
 
 !!! example "中山乙組 115 Q3（15%）"
     <div class="en-q" markdown="1">
@@ -5168,17 +5002,13 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     $$\mathbf B=\begin{bmatrix}1&0\\1&0\end{bmatrix},\qquad\mathbf C=\begin{bmatrix}0&-1\\0&1\end{bmatrix}$$
 
-    $\mathbf B$、$\mathbf C$ 都不是零矩陣，而且只有一欄非零，rank 都是 1；$\mathbf B+\mathbf C=\mathbf M$ ✓。按列拆也可以：$\begin{bmatrix}1&-1\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\1&1\end{bmatrix}$。
+    $\mathbf B$、$\mathbf C$ 都不是零矩陣，而且只有一欄非零，rank 都是 1；$\mathbf B+\mathbf C=\mathbf M$。按列拆也可以：$\begin{bmatrix}1&-1\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\1&1\end{bmatrix}$。
 
     **用 SVD 的看法**：$\mathbf M^T\mathbf M=2I$，$\sigma_1=\sigma_2=\sqrt2$，
 
     $$\mathbf M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T$$
 
     兩項各是 rank 1。$\mathbf M^T\mathbf M=2I$ 時，任何一對單位正交的 $\mathbf v_1,\mathbf v_2$ 都可以；取 $\mathbf v_1={(1,0)}$、$\mathbf v_2={(0,1)}$，得 $\mathbf u_1=\frac1{\sqrt2}{(1,1)}$、$\mathbf u_2=\frac1{\sqrt2}{(-1,1)}$，兩項正好就是上面按欄拆的 $\mathbf B$、$\mathbf C$。
-
-    答案卷可以寫：$\mathbf B=\begin{bmatrix}1&0\\1&0\end{bmatrix}$ and $\mathbf C=\begin{bmatrix}0&-1\\0&1\end{bmatrix}$. Each has exactly one nonzero column, so $\operatorname{rank}\mathbf B=\operatorname{rank}\mathbf C=1$, and $\mathbf B+\mathbf C=\mathbf M$.
-
-    **驗算**　$\det\mathbf B=0$、$\det\mathbf C=0$，不是滿秩；又都不是零矩陣，所以 rank 正好是 1 ✓。
 
 #### 換你試試
 
@@ -5198,11 +5028,9 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 ??? quiz "看答案"
     $U$ 是 $3\times3$、$\Sigma$ 是 $3\times5$（和 $A$ 一樣大）、$V$ 是 $5\times5$。非零奇異值的個數 ＝ rank $\le3$。
 
-### 7.4 說明題的答題範本（中正 110 Q5、112 Q2） {#u7-4}
+### 7.4 說明題：QR、SVD、譜分解（中正 110 Q5、112 Q2） {#u7-4}
 
-中正會出「簡要說明某某分解，並寫出成立條件」。題目是英文，用英文作答最保險。下面的範本背熟，考試時照抄改寫。
-
-**怎麼寫說明題**：每一種分解都寫這四件事，閱卷的人就找得到得分點。
+中正會出「簡要說明某某分解，並寫出成立條件」。每一種分解都說清楚下面四件事，得分點就都有了：
 
 1. **對象和條件**：什麼矩陣才有（constraint）。
 2. **形式**：$A=\cdots$，每個矩陣是什麼形狀、有什麼性質。
@@ -5222,13 +5050,23 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     **這題在問什麼**　簡要說明 QR 分解和 SVD，並寫出各自的成立條件（constraints：什麼樣的矩陣才能這樣分解）。
 
-    **中文重點**　QR：欄獨立才有，$Q$ 來自 Gram–Schmidt（[6.3](#u6-3)），$R$ 是上三角。SVD：每個矩陣都有，奇異值是 $A^TA$ 特徵值的平方根。
+    **怎麼解**　兩種分解各照上面的四件事寫：條件、形式、怎麼算、用途。關鍵的差別在條件：QR 要欄獨立，SVD 沒有條件。
 
-    **答案卷可以寫**
+    **詳解**
 
-    **(a) QR decomposition.** If $A$ is an $m\times n$ matrix whose columns are linearly independent, then $A=QR$, where $Q$ is $m\times n$ with orthonormal columns and $R$ is an $n\times n$ invertible upper triangular matrix (with positive diagonal entries). $Q$ comes from applying the Gram–Schmidt process to the columns of $A$, and $r_{ij}=\mathbf q_i\cdot\mathbf a_j$. *Constraint: the columns of $A$ must be linearly independent.* Use: the least squares solution satisfies $R\hat{\mathbf x}=Q^T\mathbf b$.
+    **(a) QR 分解**
 
-    **(b) Singular value decomposition.** Every $m\times n$ matrix $A$ can be written as $A=U\Sigma V^T$, where $U$ ($m\times m$) and $V$ ($n\times n$) are orthogonal and $\Sigma$ ($m\times n$) is diagonal with $\sigma_1\ge\sigma_2\ge\cdots\ge0$. The singular values are the square roots of the eigenvalues of $A^TA$; the columns of $V$ are orthonormal eigenvectors of $A^TA$, and $\mathbf u_i=A\mathbf v_i/\sigma_i$. *Constraint: none; it exists for every matrix.* The number of nonzero singular values equals $\operatorname{rank}A$, and keeping the largest $k$ terms gives the best rank-$k$ approximation.
+    - **條件**：$A$ 是 $m\times n$，**欄（column）線性獨立**。
+    - **形式**：$A=QR$。$Q$ 是 $m\times n$，欄是單位正交（orthonormal）的；$R$ 是 $n\times n$ 的可逆上三角矩陣，對角線取正數。
+    - **怎麼算**：對 $A$ 的欄做 Gram–Schmidt（[6.3](#u6-3)），正規化後就是 $Q$ 的欄；$R$ 的元素 $r_{ij}=\mathbf q_i\cdot\mathbf a_j$。
+    - **用途**：最小平方解滿足 $R\hat{\mathbf x}=Q^T\mathbf b$，上三角從最後一列往回代就解出來。
+
+    **(b) SVD（奇異值分解）**
+
+    - **條件**：**沒有**，每一個 $m\times n$ 矩陣都有。
+    - **形式**：$A=U\Sigma V^T$。$U$（$m\times m$）、$V$（$n\times n$）是正交矩陣；$\Sigma$（$m\times n$）只有對角線有值，$\sigma_1\ge\sigma_2\ge\cdots\ge0$。
+    - **怎麼算**：奇異值是 $A^TA$ 特徵值的平方根；$V$ 的欄是 $A^TA$ 的單位正交特徵向量；$\mathbf u_i=A\mathbf v_i/\sigma_i$。
+    - **性質**：非零奇異值的個數 ＝ $\operatorname{rank}A$；只留最大的 $k$ 項，就是最好的 rank $k$ 近似。
 
 !!! example "中正 112 Q2（10 分）"
     <div class="en-q" markdown="1">
@@ -5243,17 +5081,28 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     **這題在問什麼**　(a) 從「矩陣要有什麼性質、特徵值、對角化」三方面說明譜分解，再寫出定義。(b) 從「矩陣性質、奇異值、對角化、單位正交矩陣」四方面說明 SVD，再寫出定義。題目列出的關鍵字就是得分點，每一個都要寫到。
 
-    **中文重點**　譜分解：對稱矩陣才有，特徵值是實數、特徵向量可以選成互相垂直，$A=QDQ^T$ 展開成投影的和。SVD：每個矩陣都有，被對角化的是 $A^TA$。
+    **怎麼解**　照題目給的關鍵字一項一項寫，最後寫出定義的式子。差別在對象：譜分解只對**對稱矩陣**成立；SVD 對**任何矩陣**都成立，被正交對角化的是 $A^TA$。
 
-    **答案卷可以寫**
+    **詳解**
 
-    **(a) Spectral decomposition.** *Matrix property:* $A$ is a real symmetric matrix ($A=A^T$). *Eigenvalues:* all eigenvalues of $A$ are real, and eigenvectors from different eigenvalues are orthogonal. *Diagonalization:* $A$ is orthogonally diagonalizable, $A=QDQ^T$, where $Q$ is orthogonal and $D$ holds the eigenvalues. *Definition:* writing it out gives the spectral decomposition
+    **(a) 譜分解（spectral decomposition）**
 
-    $$A=\lambda_1\mathbf q_1\mathbf q_1^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T,$$
+    - **矩陣性質**：$A$ 是實對稱矩陣（$A=A^T$）。
+    - **特徵值**：全部是實數；不同特徵值的特徵向量互相垂直。
+    - **對角化**：$A$ 可以正交對角化，$A=QDQ^T$。$Q$ 是正交矩陣，欄是單位特徵向量；$D$ 是特徵值排成的對角矩陣。
+    - **定義**：把 $QDQ^T$ 乘開，就是譜分解：
 
-    where each $\mathbf q_i\mathbf q_i^T$ is the projection onto the eigenvector $\mathbf q_i$.
+    $$A=\lambda_1\mathbf q_1\mathbf q_1^T+\cdots+\lambda_n\mathbf q_n\mathbf q_n^T$$
 
-    **(b) Singular value decomposition.** *Matrix property:* any $m\times n$ matrix, not necessarily square or symmetric. *Singular values:* $\sigma_i=\sqrt{\lambda_i(A^TA)}$, $\sigma_1\ge\sigma_2\ge\cdots\ge0$; the number of nonzero ones is $\operatorname{rank}A$. *Diagonalization:* $A^TA=V(\Sigma^T\Sigma)V^T$ is an orthogonal diagonalization of the symmetric matrix $A^TA$. *Orthonormal matrices:* $U$ and $V$ have orthonormal columns. *Definition:* $A=U\Sigma V^T=\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T$, where $\mathbf u_i=A\mathbf v_i/\sigma_i$.
+    每一項的 $\mathbf q_i\mathbf q_i^T$ 是投影到特徵向量 $\mathbf q_i$ 方向的投影矩陣。
+
+    **(b) SVD**
+
+    - **矩陣性質**：任何 $m\times n$ 矩陣都可以，不必是方陣，也不必對稱。
+    - **奇異值**：$\sigma_i=\sqrt{\lambda_i(A^TA)}$，由大排到小，$\sigma_1\ge\sigma_2\ge\cdots\ge0$；非零的個數是 $\operatorname{rank}A$。
+    - **對角化**：$A^TA=V(\Sigma^T\Sigma)V^T$，這是對稱矩陣 $A^TA$ 的正交對角化。
+    - **單位正交矩陣**：$U$、$V$ 的欄都是單位正交的。
+    - **定義**：$A=U\Sigma V^T$，乘開是 $\sigma_1\mathbf u_1\mathbf v_1^T+\cdots+\sigma_r\mathbf u_r\mathbf v_r^T$，其中 $\mathbf u_i=A\mathbf v_i/\sigma_i$。
 
 | 分解 | 對象 | 條件 | 形式 |
 |---|---|---|---|
@@ -5410,10 +5259,10 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 - **$I$ 和 $I$**：$\det(I+I)=\det(2I)=2\cdot2=4$，但 $\det I+\det I=2$。$(I+I)^{-1}=\frac12I$，但 $I^{-1}+I^{-1}=2I$。
 - **$S$ 和 $S^T$**：$SS^T=\begin{bmatrix}1&1\\0&1\end{bmatrix}\begin{bmatrix}1&0\\1&1\end{bmatrix}=\begin{bmatrix}2&1\\1&1\end{bmatrix}$，$S^TS=\begin{bmatrix}1&0\\1&1\end{bmatrix}\begin{bmatrix}1&1\\0&1\end{bmatrix}=\begin{bmatrix}1&1\\1&2\end{bmatrix}$，兩個不一樣。
 
-**答題格式**（題目要寫理由時）
+**是非題怎麼寫理由**
 
-- 錯：寫 False，給反例，**把兩邊都算出來**給閱卷的人看。例如 False. Counterexample: $A=B=I_2$. Then $\det(A+B)=4\ne2=\det A+\det B$.
-- 對：寫 True，再寫用到的定理或兩三行推導。例如 True. $\det(PDP^{-1})=\det P\det D\frac{1}{\det P}=\det D$.
+- 錯的：舉一個反例，**把兩邊都算出來**。例如 $A=B=I_2$：$\det(A+B)=4$，但 $\det A+\det B=2$。
+- 對的：寫出用到的定理，或兩三行推導。例如 $\det(PDP^{-1})=\det P\det D\frac{1}{\det P}=\det D$。
 
 中山 108、109 只要選答案，但新考卷的題型還不確定，**練習時一律寫理由**：寫得出理由，才是真的會。
 
@@ -5426,14 +5275,10 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     數字的世界裡，$ab=0$ 一定有一個是 0；矩陣不一定。要 $A$ **可逆**才成立：兩邊左乘 $A^{-1}$，得到 $B=O$。
 
-    答案卷可以寫：False. Counterexample: $A=B=\begin{bmatrix}0&1\\0&0\end{bmatrix}$. Then $AB=O$, but $A\ne O$ and $B\ne O$.
-
 **T-2.** 「若 $A$ 可逆，則 $A^2$ 可逆」對嗎？
 
 ??? quiz "看答案"
     **對**。直接寫出 $A^2$ 的反矩陣：$(A^{-1})^2$。驗證：$A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I$。也可以用行列式：$\det(A^2)=(\det A)^2\ne0$。
-
-    答案卷可以寫：True. $(A^{-1})^2$ is the inverse of $A^2$, because $A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I$.
 
 !!! read "還不懂？看別人怎麼講"
     - **互動教科書（英文）**：〈Interactive Linear Algebra〉的 [The Invertible Matrix Theorem](https://textbooks.math.gatech.edu/ila/invertible-matrix-thm.html) 把十幾個「和可逆等價」的敘述排成一張清單，是非題、選擇題最常用（[LibreTexts 版](https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/03%3A_Linear_Transformations_and_Matrix_Algebra/3.06%3A_The_Invertible_Matrix_Theorem)）；[Determinants: Definition](https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/04%3A_Determinants/4.01%3A_Determinants-_Definition) 一節證明 $\det(AB)=\det A\det B$ 和 $\det A^T=\det A$。
@@ -5502,14 +5347,6 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
 
     **#25 錯（B）**。取 $A=B=I_2$：$\det(A+B)=\det(2I)=2\cdot2=4$，但 $\det A+\det B=1+1=2$。行列式對**乘法**可以拆（$\det(AB)=\det A\det B$），對**加法**不行。
 
-    答案卷可以寫（要寫理由的話）：
-
-    - **#21**　True. Columns 1 and 3 are equal, so $\det A=0$ and $A$ is not invertible.
-    - **#24**　False. Counterexample: $A=B=I_2$. Then $(A+B)^{-1}=\frac12I\ne2I=A^{-1}+B^{-1}$.
-    - **#25**　False. Counterexample: $A=B=I_2$. Then $\det(A+B)=4\ne2=\det A+\det B$.
-
-    **驗算**　#21：$A\begin{bmatrix}1\\0\\-1\end{bmatrix}=\begin{bmatrix}1-1\\1-1\\0\end{bmatrix}=\mathbf 0$，有非零解，確實不可逆 ✓。#24：$2I\cdot\frac12I=I$，所以 $(2I)^{-1}=\frac12I$ 沒有算錯 ✓。
-
 **第 IV 部分答案總表**（淡色的題目點連結看完整解法）
 
 | 題號 | 敘述 | 答案 | 理由 |
@@ -5565,8 +5402,6 @@ $$A(a\mathbf x+b\mathbf y)=a\lambda\mathbf x+b\lambda\mathbf y=\lambda(a\mathbf 
     | 3. DFT 矩陣是 unitary | **對（A）** | 各欄長度都是 $\sqrt n$、兩兩垂直：${\bar F^TF=nI}$。除以 $\sqrt n$ 就是 unitary（出題者的意思） |
     | 4. DFT 是線性轉換 | **對（A）** | DFT 就是乘一個矩陣：${\mathbf x\mapsto F\mathbf x}$ |
     | 5. 正交性不是 DFT 矩陣的性質 | **錯（B）** | 各欄兩兩垂直，就是第 3 題的理由 |
-
-    **驗算**　$n=2$：$F^TF=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\begin{bmatrix}2&0\\0&2\end{bmatrix}=2I$ ✓（都是實數，取共軛不變）。循環矩陣 $C=\begin{bmatrix}a&b\\b&a\end{bmatrix}$：$C\begin{bmatrix}1\\1\end{bmatrix}=(a+b)\begin{bmatrix}1\\1\end{bmatrix}$、$C\begin{bmatrix}1\\-1\end{bmatrix}=(a-b)\begin{bmatrix}1\\-1\end{bmatrix}$，特徵向量正好是 $F$ 的兩欄 ✓。
 
 想多看一點：Strang〈18.06〉[第 26 講 Complex Matrices; Fast Fourier Transform](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/) 講 DFT 矩陣（他叫 Fourier matrix）為什麼各欄互相垂直。
 
@@ -5765,10 +5600,6 @@ $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end
 
     $$\mathbf x=\begin{bmatrix}5\\0\\2\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}-2\\0\\-1\\1\end{bmatrix}$$
 
-    答案卷可以寫：The general solution is $\mathbf x={(5,0,2,0)}+s{(-2,1,0,0)}+t{(-2,0,-1,1)}$, where $s,t\in\mathbb R$.
-
-    驗算（$s=t=1$，得 ${(1,1,1,1)}$）：$1+2-1+1=3$ ✓，$2+4-1+3=8$ ✓，$1+2+1+3=7$ ✓。
-
 **第 2 題（8 分）** Let $A=\begin{bmatrix}2&1&0\\1&1&1\\0&1&3\end{bmatrix}$. (a) Find $\det A$ and $A^{-1}$. (b) Use (a) to solve $A\mathbf x=\mathbf b$, where $\mathbf b={(1,0,2)}^T$.
 
 ??? quiz "看參考答案"
@@ -5778,9 +5609,7 @@ $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end
 
     $$A^{-1}=\operatorname{adj}A=\begin{bmatrix}2&-3&1\\-3&6&-2\\1&-2&1\end{bmatrix}$$
 
-    驗算：$A$ 的第 2 列 ${(1,1,1)}$ 乘 $A^{-1}$ 的第 2 欄 ${(-3,6,-2)}$：$-3+6-2=1$ ✓。
-
-    (b) $\mathbf x=A^{-1}{(1,0,2)}={(2+2,\ -3-4,\ 1+2)}={(4,-7,3)}$。驗算：$A{(4,-7,3)}={(8-7,\ 4-7+3,\ -7+9)}={(1,0,2)}$ ✓。
+    (b) $\mathbf x=A^{-1}{(1,0,2)}={(2+2,\ -3-4,\ 1+2)}={(4,-7,3)}$。
 
 **第 3 題（10 分）** Let $A=\begin{bmatrix}3&0&1\\0&2&0\\1&0&3\end{bmatrix}$. (a) Find the eigenvalues and eigenvectors of $A$. (b) Find an orthogonal matrix $Q$ and a diagonal matrix $D$ such that $A=QDQ^T$. (c) Compute $A^n$.
 
@@ -5798,8 +5627,6 @@ $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end
     (c) $A^n=QD^nQ^T$：
 
     $$A^n=\begin{bmatrix}\frac{4^n+2^n}2&0&\frac{4^n-2^n}2\\0&2^n&0\\\frac{4^n-2^n}2&0&\frac{4^n+2^n}2\end{bmatrix}$$
-
-    驗算 $n=1$：$\frac{6}2=3$、$\frac22=1$、$2$ ✓。
 
 **第 4 題（8 分）** Let $A=\begin{bmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{bmatrix}$. Find a basis for the null space, a basis for the row space and a basis for the column space of $A$. Also find the rank and the nullity of $A$.
 
@@ -5828,8 +5655,6 @@ $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end
 
     第一式乘 2 減第二式：$10a=14$，$a=\frac75$；$b=\frac{8-\frac{14}5}4=\frac{13}{10}$。答案 $y=\frac75x+\frac{13}{10}$。
 
-    驗算：四個點的誤差（實際 $y$ 減直線的值）是 $0.1,\ -0.3,\ 0.3,\ -0.1$。加起來是 0，乘上 $x_i$ 再加起來 ${-0.1+0+0.3-0.2=0}$ 也是 0：誤差向量和 $A$ 的兩欄都垂直，正是最小平方解的條件 ✓。
-
 **第 6 題（8 分）** True or false? Justify each answer. (2 points each)<br>
 (a) If $A$ is a $3\times3$ matrix with $A^2=O$, then $A=O$.<br>
 (b) Similar matrices have the same eigenvalues.<br>
@@ -5846,13 +5671,6 @@ $$\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2-x_3+3x_4=8\\x_1+2x_2+x_3+3x_4=7\end
     (c) **對**。若 $A\mathbf x=\mathbf 0$，則 $A^TA\mathbf x=\mathbf 0$；$A^TA$ 可逆，所以 $\mathbf x=\mathbf 0$。$A\mathbf x=\mathbf 0$ 只有零解，就是各欄獨立。
 
     (d) **錯**。$S=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ 的特徵值是 1、1，但不是 $I$。（如果再加上「可以對角化」，就會變成對的：$A=PIP^{-1}=I$。）
-
-    答案卷可以寫：
-
-    - (a) False. Counterexample: $A=\begin{bmatrix}0&1&0\\0&0&0\\0&0&0\end{bmatrix}$. Then $A^2=O$ but $A\ne O$.
-    - (b) True. If $A=PBP^{-1}$, then $\det(A-\lambda I)=\det(P(B-\lambda I)P^{-1})=\det(B-\lambda I)$, so $A$ and $B$ have the same characteristic polynomial.
-    - (c) True. If $A\mathbf x=\mathbf 0$, then $A^TA\mathbf x=\mathbf 0$, so $\mathbf x=\mathbf 0$ because $A^TA$ is invertible. Hence the columns of $A$ are linearly independent.
-    - (d) False. Counterexample: $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has eigenvalues 1, 1, but $A\ne I$.
 
 !!! key "對完答案以後"
     - 錯的題目回到對應的單元（每題參考答案開頭都有連結），把那一節的「換你試試」重做一次。
