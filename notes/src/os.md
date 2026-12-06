@@ -30,6 +30,7 @@
 | CPU 排程（Gantt chart、turnaround、平均等待、priority 隨時間改變） | 100、101 | [1.2](#u1-2) |
 | 磁碟排程（SSTF、SCAN、LOOK 等的移動距離） | 101、102、104、107、110 | [5.4](#u5-sched) |
 | fork、thread、pipe 的程式印出什麼 | 106、110 | [1.3](#u1-fork) |
+| 有效存取時間（TLB 的 hit rate、page fault rate 的上限） | 100、101、102、104、106、107、110 | [4.2](#u4-2) |
 | 二維陣列的 page fault、page fault 次數的上下界 | 103、106、110 | [4.4](#u4-pf) |
 | 同步、死結的經典題（priority inversion、哲學家、磁帶機、wait-die） | 100、103、104、105、107 | [2.2](#u2-more)、[3.2](#u3-more) |
 | 記憶體配置（first／best fit、segmentation、buddy） | 100、104、105 | [4.5](#u4-alloc) |
@@ -562,7 +563,7 @@ CPU 從行程 P0 換到 P1 的過程：
 
     </div>
 
-    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(1) 的描述是：CPU 使用（CPU utilization）的最小單位，作業系統可以獨立地執行它（can be executed independently by OS）。淡色的 (2)～(5) 在別的單元，答案也都在框框裡：(2) 在 [4.0](#u4-0)、(3) 在 [6.0](#u6-0)、(4) 在 [6.2](#u6-more)、(5) 在 [5.0](#u5-0)。
+    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(1) 的描述是：CPU 使用（CPU utilization）的最小單位，作業系統可以獨立地執行它（can be executed independently by OS）。淡色的 (2)～(5) 在別的單元，答案也都在框框裡：(2) 在 [4.0](#ex-102-q6-2)、(3) 在 [6.0](#u6-0)、(4) 在 [6.2](#u6-more)、(5) 在 [5.0](#u5-0)。
 
     **怎麼解**
 
@@ -1231,7 +1232,7 @@ P1、P2、P3、P4 的到達時間 0、1、2、3，burst 8、4、9、5。
     - shortest job first（SJF）：burst 短的先跑，不搶先。
     - non-preemptive priority：priority 高的先跑，不搶先。
 
-    最後的 [Note] 說要列出計算過程，否則不給分。它寫在 (b) 後面，但 (a) 也要列出 Gantt chart 和算式。淡色的 (b) 在 [4.2](#u4-2)。
+    最後的 [Note] 說要列出計算過程，否則不給分。它寫在 (b) 後面，但 (a) 也要列出 Gantt chart 和算式。淡色的 (b) 在 [4.2](#ex-113-q6b)。
 
     **怎麼解**
 
@@ -4531,7 +4532,7 @@ circular wait 是一圈 process：$P_0$ 等 $P_1$ 手上的資源、$P_1$ 等 $P
 
     </div>
 
-    **這題在問什麼**　作業系統處理死結問題常見的三種方式（three common ways to handle）。6 分三種，每種 2 分：名稱加一兩句怎麼做。淡色的 (b) 問 copy-on-write，在 [4.3](#u4-3)。
+    **這題在問什麼**　作業系統處理死結問題常見的三種方式（three common ways to handle）。6 分三種，每種 2 分：名稱加一兩句怎麼做。淡色的 (b) 問 copy-on-write，在 [4.3](#ex-115-q3b)。
 
     **怎麼解**
 
@@ -5746,6 +5747,43 @@ void transaction(Account from, Account to, double amount) {
 
 只在用到時才載入 page，叫 **demand paging**。
 
+<div id="ex-102-q6-2"></div>
+
+!!! example "102 Q6(2)（2%）"
+    <div class="en-q" markdown="1">
+
+    6\. **Choice questions (total 10%; each subquestion deserves 2%):**
+
+    Please select the **BEST ONE ANSWER** for each subquestion from the following box:
+
+    <div class="opts"><span>A. page fault</span><span>B. process</span><span>C. page replacement</span><span>D. worm</span><span>E. virus</span><span>F. authentication</span><span>G. Trojan horse</span><span>H. encryption</span><span>I. class</span><span>J. bnode</span><span>K. demand paging</span><span>L. inode</span><span>M. thread</span><span>N. cnode</span><span>O. decryption</span></div>
+
+    <div class="dim" markdown="1">
+
+    (1) The smallest unit of CPU utilization, which can be executed independently by OS
+
+    </div>
+
+    (2) The technique that loads pages only as they are needed
+
+    <div class="dim" markdown="1">
+
+    (3) A code fragment embedded in a legitimate program, which is designed to self-replicate & infect other programs
+
+    (4) The security technique that supports nonrepudiation
+
+    (5) A file-control block in most UNIX file systems
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　第 6 題是選擇題：框框裡有 15 個名詞（A～O），5 個小題各給一段描述，從框框裡選出最符合的一個（the BEST ONE ANSWER），每小題 2 分。(2) 的描述是：只在需要的時候（only as they are needed）才把 page 載入記憶體的技術。淡色的小題在別的單元：(1) 在 [1.1](#ex-102-q6-1)、(3) 在 [6.0](#u6-0)、(4) 在 [6.2](#u6-more)、(5) 在 [5.0](#u5-0)。
+
+    **怎麼解**　框框裡跟 page 有關的有三個：A. page fault、C. page replacement、K. demand paging。描述講的是一種「載入 page 的方式」：用到才載入。page fault 是「要用的 page 不在記憶體」這個事件；page replacement 是「沒有空的 frame 時挑一個 page 踢出去」。兩個都不是載入的方式。
+
+    **詳解**　答案是 **K. demand paging**。程式開始執行時不把整個程式載入，存取到某個 page、發生 page fault 時，才把那一頁從磁碟讀進來（上面的六個步驟）。從來沒用到的 page 不會被載入，所以省記憶體，行程也啟動得比較快。
+
 <div class="mcq" data-ans="1" data-qid="u4-0-restart" markdown="1">
 
 **觀念題 2.** page fault 處理完之後，為什麼要**重新執行**剛剛那條指令，而不是接著執行下一條？
@@ -5803,7 +5841,7 @@ OPT 的過程（看**未來**誰最晚才用到）：存取 2 時，未來是 0,
 4. 它會有 Belady's anomaly；用來示範這個現象
 
 ??? quiz "看解析"
-    **A**。OPT 踢「未來最晚才會用到」的 page，可是作業系統不知道程式之後會存取什麼。它保證 page fault 最少，所以拿來當比較的基準：例如某個演算法比 OPT 多不到幾個百分點，就算很好了。OPT 和 LRU 都不會有 Belady's anomaly（[4.5](#u4-alloc)）。
+    **A**。OPT 踢「未來最晚才會用到」的 page，可是作業系統不知道程式之後會存取什麼。它保證 page fault 最少，所以拿來當比較的基準：例如某個演算法比 OPT 多不到幾個百分點，就算很好了。[107 Q2(3)](#ex-107-q2) 問的就是這件事。OPT 和 LRU 都不會有 Belady's anomaly（[4.5 的 105 Q3](#ex-105-q3)）。
 
 </div>
 
@@ -5913,22 +5951,48 @@ $$0.999\times100+0.001\times10^7\approx10100\text{ ns}$$
 
 | 觀念 | 考過的題目 |
 |---|---|
-| compile、load、execution time 的位址繫結 | 112 Q6a |
-| 邏輯位址、實體位址與 MMU | 113 Q8d 填空；102 Q5(3) 是非 |
-| TLB 和它的運作步驟 | 113 Q8c 填空；114 Q7 |
-| inverted page table 為什麼要存 ASID | 114 Q8f 填空 |
-| reentrant code | 114 Q8e 填空 |
-| real-time system 的三種位址轉換 | 113 Q5a |
-| page table 太大怎麼辦 | 111 Q9 |
+| compile、load、execution time 的位址繫結 | [112 Q6a](#ex-112-q6a) |
+| 邏輯位址、實體位址與 MMU | [113 Q8d](#ex-113-q8d) 填空；[102 Q5(3)](#ex-102-q5-3) 是非；[107 Q2(1)](#ex-107-q2) 問答 |
+| TLB 和它的運作步驟 | [113 Q8c](#ex-113-q8c) 填空；[114 Q7](#ex-114-q7) |
+| MMU 和 TLB 的用途 | [105 Q3(2)](#ex-105-q3) |
+| inverted page table 為什麼要存 ASID | [114 Q8f](#ex-114-q8f) 填空 |
+| reentrant code | [114 Q8e](#ex-114-q8e) 填空；[102 Q9(1)](#ex-102-q9)、[107 Q2(5)](#ex-107-q2) 問答 |
+| real-time system 的三種位址轉換 | [113 Q5a](#ex-113-q5a) |
+| page table 太大怎麼辦 | [111 Q9](#ex-111-q9) |
 
 #### 位址繫結：什麼時候決定放在哪裡（112 Q6a）
 
 程式裡的變數、函式一開始只是名字（例如 `count`），要變成真正的記憶體位址，這個「決定位址」的動作叫 **binding**。差別在什麼時候做：
 
-!!! example "112 Q6a（6%）：compile time、load time、execution time 的位址繫結差別"
-    - **compile time**：編譯時就知道程式會放在哪，產生**絕對位址**。位置改了就要重新編譯。
-    - **load time**：編譯產生**可重定位**的位址，載入時才決定實際位址。載入後就不能再移動。
-    - **execution time**：執行時才轉換，process 在執行中可以被搬動。需要硬體（MMU）支援，現代 OS 都用這種。
+<div id="ex-112-q6a"></div>
+
+!!! example "112 Q6a（6%）"
+    <div class="en-q" markdown="1">
+
+    6\. (a) (6%) What is the difference of the binding of instructions and data to memory addresses in compile time, load time, and execution time?
+
+    <div class="dim" markdown="1">
+
+    (b) (4%) How to solve the thrashing problem by using the working-set model?
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　把程式的指令和資料對應到記憶體位址（binding of instructions and data to memory addresses），可以在三個時間點做：compile time、load time、execution time。問這三種差在哪（What is the difference）。6 分三種，每種 2 分：要寫出每一種在什麼時候決定位址、產生什麼樣的位址、程式的位置之後能不能改。淡色的 (b) 問 working-set model，在 [4.3](#ex-112-q6b)。
+
+    **怎麼解**
+
+    1. 三種照時間先後排，每種回答三件事：什麼時候知道程式要放在哪、產生的是哪一種位址（絕對位址、可重定位的位址、邏輯位址）、程式之後能不能搬家。
+    2. 最後一種要點出它需要硬體（MMU）幫忙，而且只有它的邏輯位址和實體位址不一樣。
+
+    **詳解**
+
+    - **compile time**：編譯時就知道程式會放在記憶體的哪裡，編譯器直接產生**絕對位址**（absolute code）。程式的起始位置一改，就要重新編譯。
+    - **load time**：編譯時還不知道會放在哪，編譯器產生**可重定位的位址**（relocatable code，例如「從程式開頭算起第 14 個 byte」）；載入時才決定起始位置、換算出實際位址。載入之後就不能再移動，要搬就得重新載入。
+    - **execution time**：程式執行到一半可以被搬到記憶體的別處（例如被 swap 出去，回來時放到不同位置），所以位址要到**真的存取時**才轉換。這需要硬體 MMU 在每次存取時做轉換，現代的作業系統都用這一種。
+
+    前兩種產生的邏輯位址和實體位址相同；只有 execution time 的兩種位址不同（下面的 MMU）。
 
 越晚繫結越有彈性：compile time 寫死位址，程式只能放在固定的地方；load time 每次載入可以放不同位置，但載入後就固定；execution time 每次存取才轉換，process 被 swap 出去再回來時，可以放到別的地方。
 
@@ -5946,13 +6010,50 @@ $$0.999\times100+0.001\times10^7\approx10100\text{ ns}$$
 
 </div>
 
-#### 邏輯位址、實體位址與 MMU（113 Q8d）
+#### 邏輯位址、實體位址與 MMU（113 Q8d、102 Q5(3)）
 
 - **邏輯位址（logical address，也叫 virtual address）**：CPU 產生、程式看到的位址。
 - **實體位址（physical address）**：真正送到記憶體的位址。
 - **MMU（memory-management unit）**：執行時把邏輯位址轉成實體位址的**硬體**。最簡單的 MMU 只有一個 **relocation register**：實體位址 ＝ 邏輯位址 ＋ relocation register。
 
 程式永遠只看到邏輯位址，不知道自己實際放在哪裡。compile time、load time 繫結時兩種位址一樣；execution time 繫結時才不一樣。
+
+<div id="ex-113-q8d"></div>
+
+!!! example "113 Q8d（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (d) The \_\_\_\_\_\_ unit can map logical pages to physical page frames in memory.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(d) 說：＿＿ unit 可以把邏輯的 page 對應（map）到記憶體裡實體的 page frame，問這個單元（unit）叫什麼。
+
+    **怎麼解**　空格後面接著 unit，要填的是「＿＿ unit」這個名稱的前半。執行時把邏輯位址轉成實體位址的硬體就是上面的 MMU，全名 memory-management unit。
+
+    **詳解**　答案是 **memory-management**（MMU，memory-management unit）。paging 時它拿 page 號碼查 page table，得到 frame 號碼；最簡單的 MMU 只有一個 relocation register（下一題）。
+
+<div id="ex-102-q5-3"></div>
+
+!!! example "102 Q5(3)（2%）"
+    <div class="en-q" markdown="1">
+
+    5\. True-false questions (total 14%; each subquestion deserves 2%): Please mark either ‘O’ or ‘X’ to respectively answer “yes” or “no” for each subquestion. Notice that you will get -2 point for each wrong answer until no point can be deducted from this question.
+
+    (3) We can realize a dynamic relocation by using a relocation register in memory management. For example, suppose that the CPU asks a logical address of 123 and the relocation register has a value of 1877. Then, the physical address will be 2000.
+
+    </div>
+
+    **這題在問什麼**　102 Q5 是 7 小題是非，每題 2 分、答錯倒扣 2 分（扣到這一題 0 分為止），各小題互不相關（整題在 [6.2](#u6-more)）。(3) 說：記憶體管理可以用一個 relocation register 做到動態重定位（dynamic relocation）；例如 CPU 要存取邏輯位址 123，relocation register 的值是 1877，那麼實體位址就是 2000。問對不對。
+
+    **怎麼解**　前後兩半分開看：
+
+    1. 觀念：relocation register 是最簡單的 MMU，每次存取都把它加到邏輯位址上。程式搬家時只要改這個暫存器，這就是 dynamic relocation（execution time 的繫結）。
+    2. 數字：實體位址 ＝ 邏輯位址 ＋ relocation register。
+
+    **詳解**　答案是 **O**。觀念對：relocation register 就是用來在執行時重定位的。數字也對：$123+1877=2000$。程式自己只看得到 123，不知道自己實際放在 2000。
 
 <div class="mcq" data-ans="3" data-qid="u4-1-mmu" markdown="1">
 
@@ -5964,7 +6065,7 @@ $$0.999\times100+0.001\times10^7\approx10100\text{ ns}$$
 4. 13654
 
 ??? quiz "看解析"
-    **C**。$14000+346=14346$。程式自己只看得到 346。102 Q5(3) 的是非題「relocation register 是 1877、邏輯位址 123，實體位址是 2000」也是這樣算，是對的。
+    **C**。$14000+346=14346$。程式自己只看得到 346。上面的 [102 Q5(3)](#ex-102-q5-3) 也是這樣算。
 
 </div>
 
@@ -5976,12 +6077,51 @@ page table 放在記憶體裡，每次存取資料都要先讀一次 page table�
 - **TLB miss**：照常去記憶體查 page table，查到後把這組對應放進 TLB，下次就會 hit。
 - 程式常常存取附近的位址（locality），所以 TLB 只有幾十到幾千個 entry，hit rate 也能很高。
 
-!!! example "114 Q7（10%）：TLB 運作的五個步驟"
-    1. CPU 產生邏輯位址，取出 page number。
-    2. 把 page number 送到 TLB 比對。
-    3. TLB hit：直接取得 frame number，組成實體位址存取記憶體。
-    4. TLB miss：到記憶體裡的 page table 查 frame number。
-    5. 把這組 (page number, frame number) 放進 TLB（滿了就依策略置換一個），再存取記憶體。
+<div id="ex-114-q7"></div>
+
+!!! example "114 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. (10%) Please explain the five steps of TLB (translation look-aside buffer) operation.
+
+    </div>
+
+    **這題在問什麼**　用五個步驟說明 TLB（translation look-aside buffer）怎麼運作（five steps of TLB operation）：CPU 產生一個邏輯位址之後，TLB 怎麼參與位址轉換，hit 和 miss 各怎麼處理。10 分五步，每步 2 分。
+
+    **怎麼解**　照一次記憶體存取的順序走：
+
+    1. 邏輯位址拆成 page 號碼和 offset。
+    2. 拿 page 號碼去 TLB 找。
+    3. 找到（hit）怎麼做。
+    4. 找不到（miss）怎麼做。
+    5. miss 之後 TLB 怎麼更新，滿了怎麼辦。
+
+    **詳解**
+
+    1. **拆位址**：CPU 產生邏輯位址，拆成 page 號碼 p 和 offset d。
+    2. **查 TLB**：把 p 送進 TLB。TLB 是 associative memory，所有 entry 同時比對，一次就知道有沒有 p。
+    3. **TLB hit**：直接拿到 frame 號碼 f，實體位址 ＝ f × page 大小 ＋ d，去記憶體存取資料。不用讀 page table，只存取記憶體一次。
+    4. **TLB miss**：到記憶體裡的 page table 查 p 的 frame 號碼（多一次記憶體存取），再用 f 和 d 組成實體位址存取資料。如果 page table 說這一頁不在記憶體（valid ＝ 0），就是 page fault，交給作業系統處理（[4.0](#u4-0)）。
+    5. **更新 TLB**：把剛查到的（p, f）放進 TLB，下次存取同一頁就會 hit。TLB 滿了就照置換策略（例如 LRU 或隨機）踢掉一個 entry；kernel 重要的 entry 可以鎖住（wired down），不會被踢掉。
+
+    有些 TLB 的 entry 還存 ASID（屬於哪個 process），切換 process 時就不用把整個 TLB 清掉；下面的 inverted page table 也用到 ASID。
+
+<div id="ex-113-q8c"></div>
+
+!!! example "113 Q8c（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (c) A \_\_\_\_\_\_ buffer can be viewed as a cache for a page table.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(c) 說：有一種 ＿＿ buffer 可以看成 page table 的 cache（can be viewed as a cache for a page table），問這種 buffer 叫什麼。
+
+    **怎麼解**　空格後面接著 buffer，要填「＿＿ buffer」的前半。page table 的 cache 就是 TLB，全名 translation look-aside buffer，所以填 translation look-aside。
+
+    **詳解**　答案是 **translation look-aside**（TLB，translation look-aside buffer）。它在 CPU 裡，記住最近用過的「page 號碼 → frame 號碼」，hit 時就不用去記憶體讀 page table（上面 114 Q7 的步驟 3）。
 
 <div class="mcq" data-ans="2" data-qid="u4-1-tlb" markdown="1">
 
@@ -6006,6 +6146,23 @@ inverted page table 反過來：**整個系統只有一張**，**每個實體 fr
 - **好處**：表的大小跟實體記憶體成正比，虛擬位址空間再大也不會爆掉。
 - **壞處**：要搜尋整張表（通常配雜湊表加速）；兩個 process 也很難共用同一個 frame。
 
+<div id="ex-114-q8f"></div>
+
+!!! example "114 Q8f（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (f) Inverted page tables require that an \_\_\_\_\_\_ identifier be stored in each entry of page table.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(f) 說：inverted page table 的每個 entry 都要存一個 ＿＿ identifier（識別碼），問是哪一種識別碼。
+
+    **怎麼解**　inverted page table 全系統只有一張，每個 frame 一個 entry；不同的 process 都可能有第 5 頁，所以 entry 裡要記「這是哪個 process 的」（上面的說明）。代表 process 的識別碼叫 address-space identifier。空格前面是 an，填進去的字要以母音開頭，address 剛好符合。
+
+    **詳解**　答案是 **address-space**（ASID，address-space identifier）。每個 entry 存（ASID, page 號碼）；查表時拿（目前 process 的 ASID, p）去找，找到第 i 個 entry，frame 號碼就是 i。
+
 <div class="mcq" data-ans="2" data-qid="u4-1-inv" markdown="1">
 
 **觀念題 9.** inverted page table 有幾個 entry？
@@ -6026,6 +6183,23 @@ inverted page table 反過來：**整個系統只有一張**，**每個實體 fr
 
 例：40 個人同時用同一個編輯器，程式碼 150 KB、每人的資料 50 KB。不共用要 $40\times200=8000$ KB；共用程式碼只要 $150+40\times50=2150$ KB。
 
+<div id="ex-114-q8e"></div>
+
+!!! example "114 Q8e（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (e) The \_\_\_\_\_\_ code is non-self-modifying code; it never changes during execution.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(e) 說：＿＿ code 是不會修改自己的程式碼（non-self-modifying code），執行期間永遠不會改變（never changes during execution），問這種程式碼叫什麼。
+
+    **怎麼解**　「不會修改自己、執行中不變」就是上面 reentrant code 的定義。這句幾乎是恐龍書的原句：Reentrant code is non-self-modifying code; it never changes during execution.
+
+    **詳解**　答案是 **reentrant**（也叫 pure code）。程式碼永遠不變，每個 process 的資料放在自己的暫存器、stack 和資料區，所以很多 process 可以共用同一份程式碼的 frame（上面編輯器的例子）。
+
 <div class="mcq" data-ans="2" data-qid="u4-1-reent" markdown="1">
 
 **觀念題 10.** 30 個人同時用同一個 reentrant 的程式，程式碼 120 KB、每人自己的資料 40 KB。共用程式碼時，總共要多少記憶體？
@@ -6044,10 +6218,30 @@ inverted page table 反過來：**整個系統只有一張**，**每個實體 fr
 
 real-time system 最在意的是**時間可以預測**：一定要在期限內做完。
 
-!!! example "113 Q5a（6%）：real-time system 的三種位址轉換方法"
-    1. **real-addressing mode**：程式直接使用實體位址，不轉換，最快、最可預測。
-    2. **relocation register mode**：用一個 relocation register，實體位址 ＝ 暫存器值 ＋ 邏輯位址。
-    3. **full virtual memory**：完整的 page table 與 TLB，彈性最大，但轉換時間不確定，對即時系統不利。
+<div id="ex-113-q5a"></div>
+
+!!! example "113 Q5a（6%）"
+    <div class="en-q" markdown="1">
+
+    5\. (a) (6%) Explain the three methods to translate addresses in a real-time system.
+
+    <div class="dim" markdown="1">
+
+    (b) (4%) What is the difference between non-maskable and maskable interrupts?
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　real-time system（即時系統）裡，把邏輯位址轉成實體位址（translate addresses）的三種方法，每種都要解釋。6 分三種，每種 2 分：名稱、怎麼轉、適不適合即時系統。淡色的 (b) 問 interrupt，在 [5.3](#u5-3)。
+
+    **怎麼解**　三種照「轉換做得越來越多」排：完全不轉、加一個暫存器、完整的虛擬記憶體。每種寫一句怎麼轉，再寫它對「時間可以預測」的影響。
+
+    **詳解**
+
+    1. **real-addressing mode**：程式直接產生實體位址，不做任何轉換。最快、時間最可預測，但沒有記憶體保護，常見於小型的嵌入式系統。
+    2. **relocation register mode**：CPU 有一個 relocation register，實體位址 ＝ relocation register 的值 ＋ 邏輯位址。程式可以載入到記憶體的任何地方，轉換只多一次加法，時間仍然固定。
+    3. **full virtual memory**：完整的 paging，用 page table 和 TLB 轉換，彈性最大、也有保護。但 TLB miss、page fault 讓存取時間不固定，對即時系統不利；要用的話，通常把即時工作的 page 鎖在記憶體裡，不讓它們發生 page fault。
 
 <div class="mcq" data-ans="2" data-qid="u4-1-rt" markdown="1">
 
@@ -6094,7 +6288,7 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 
 #### page table 太大怎麼辦
 
-111 Q9 的 48-bit 位址、4 KB page，一張表有 $2^{36}$ 個 entry，每個 4 bytes 就要 256 GB，根本放不下。三種解法：
+[111 Q9](#ex-111-q9) 的 48-bit 位址、4 KB page，一張表有 $2^{36}$ 個 entry，每個 4 bytes 就要 256 GB，根本放不下。三種解法：
 
 - **多層 page table**：把 page 號碼再切成幾段，外層表指向內層表，沒用到的區域不用建內層表（[計結 3.0](arch.html#u3-0) 有兩層的算例）。代價是 TLB miss 時要多查幾次記憶體。
 - **hashed page table**：用 page 號碼做雜湊，同一格掛一串，適合 64-bit 的位址空間。
@@ -6116,19 +6310,21 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 
 ### 4.2 計算模板 {#u4-2}
 
-| 題目 | 公式 |
-|---|---|
-| page table 有幾個 entry | $2^{\text{虛擬位址位元}-\text{offset 位元}}$ |
-| bitmap 大小 | 記憶體 ÷ 配置單位 ＝ 位元數 |
-| 有 TLB 的有效存取時間 | $h\times t_{\text{TLB hit}}+(1-h)\times t_{\text{miss}}$ |
-| demand paging 的 EAT | $(1-p)\times t_{\text{mem}}+p\times t_{\text{fault}}$ |
+| 題目 | 公式 | 考過的題目 |
+|---|---|---|
+| page table 有幾個 entry | $2^{\text{虛擬位址位元}-\text{offset 位元}}$ | [111 Q9](#ex-111-q9) |
+| bitmap 大小 | 記憶體 ÷ 配置單位 ＝ 位元數 | [111 Q8](#ex-111-q8) |
+| 有 TLB 的有效存取時間 | $h\times t_{\text{TLB hit}}+(1-h)\times t_{\text{miss}}$ | [104 Q7(1)](#ex-104-q7-1)、[102 Q9](#ex-102-q9)、[111 Q6、110 Q3、106 Q3](#ex-111-q6) |
+| demand paging 的 EAT | $(1-p)\times t_{\text{mem}}+p\times t_{\text{fault}}$ | [113 Q6b](#ex-113-q6b)、[101 Q3](#ex-101-q3)、[107 Q2](#ex-107-q2)、[100 Q2](#ex-100-q2) |
+
+#### 有 TLB 的有效存取時間
 
 **有 TLB 的 EAT 怎麼算**（單層 page table）：每次都先查 TLB。
 
 - **TLB hit**（機率 $h$）：TLB 時間 ＋ 1 次記憶體（拿資料）。
 - **TLB miss**（機率 $1-h$）：TLB 時間 ＋ 1 次記憶體（查 page table）＋ 1 次記憶體（拿資料）。
 
-兩種情況乘上機率相加。$k$ 層 page table 時，miss 要多查 $k$ 次記憶體。題目只問「轉換的開銷」（111 Q6）時，就不算拿資料的那一次。
+兩種情況乘上機率相加。$k$ 層 page table 時，miss 要多查 $k$ 次記憶體。題目只問「轉換的開銷」（[111 Q6](#ex-111-q6)）時，就不算拿資料的那一次。
 
 <div class="mcq" data-ans="2" data-qid="u4-2-tlb" markdown="1">
 
@@ -6144,8 +6340,175 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 
 </div>
 
-!!! example "111 Q9（10%）：48-bit 虛擬位址、32-bit 實體位址、4 KB page，page table 有幾個 entry"
-    $2^{48}/2^{12}=2^{36}$ 個（每個 process 一張單層 page table 時）。
+<div id="ex-104-q7-1"></div>
+
+!!! example "104 Q7(1)（3%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[Memory: 15%]**
+
+    (1) Let the time to search the TLB and to access memory is 25 ns and 95 ns, respectively. Supposing that the TLB has 80% hit ratio, what is the effective memory-access time? Notice that you have to give the calculation. (3%)
+
+    <div class="dim" markdown="1">
+
+    (2) Please explain both external and internal fragmentation in memory allocation. (4%)
+
+    (3) From the viewpoint of a process, what is thrashing? (2%)
+
+    (4) What is memory-mapped I/O? Why do we need it? (3%)
+
+    (5) Why can virtual memory speed up process creation? (3%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　查 TLB 要 25 ns、存取一次記憶體要 95 ns，TLB 的 hit ratio 是 80%，問有效的記憶體存取時間（effective memory-access time）。題目要求寫出計算過程（Notice that you have to give the calculation），3 分。題目沒說 page table 幾層，照一般的單層算。淡色的小題在別處：(2) 在 [4.5](#ex-104-q7-2)、(3) 在 [4.3](#ex-104-q7-3)、(4) 在 [5.5](#u5-more)、(5) 在 [4.3](#ex-104-q7-5)。
+
+    **怎麼解**　照上面的模板，每次都先查 TLB：
+
+    1. hit：查 TLB ＋ 讀資料一次。
+    2. miss：查 TLB ＋ 讀 page table 一次 ＋ 讀資料一次。
+    3. 兩種時間乘上各自的機率相加。
+
+    **詳解**
+
+    - **hit**（80%）：$25+95=120$ ns。
+    - **miss**（20%）：$25+95+95=215$ ns。
+
+    $$\begin{aligned}\text{EAT}&=0.8\times120+0.2\times215\\&=96+43=139\text{ ns}\end{aligned}$$
+
+    有效存取時間是 **139 ns**。
+
+<div id="ex-102-q9"></div>
+
+!!! example "102 Q9（10%）"
+    <div class="en-q" markdown="1">
+
+    9\. Memory management (total 10%):
+
+    (1) What is a reentrant code? (2%)
+
+    (2) How does the CPU know whether a page is available or not from the page table? (2%)
+
+    (3) Suppose that it takes 20 nanoseconds to search the TLB (translation look-aside buffer) and 100 nanoseconds to access memory. If we want the effective memory-access time no longer than 122 nanoseconds, what is the hit ratio for the TLB? (6%)
+
+    </div>
+
+    **這題在問什麼**　記憶體管理的三小題：
+
+    - (1) 2 分：什麼是 reentrant code。
+    - (2) 2 分：CPU 怎麼從 page table 知道一個 page 能不能用（is available or not），也就是這一頁現在在不在記憶體裡。
+    - (3) 6 分：查 TLB 20 ns、存取記憶體 100 ns，希望有效存取時間不超過（no longer than）122 ns，TLB 的 hit ratio 要多少。題目沒說 page table 幾層，照單層算；問的是 hit ratio 至少要多少。
+
+    **怎麼解**
+
+    1. (1) 照 [4.1](#u4-1) 的定義寫：不會修改自己的程式碼，所以可以讓很多 process 共用。
+    2. (2) 答 page table 每個 entry 的 valid–invalid bit：說明 1、0 各代表什麼，以及存取到 invalid 的 page 時會怎樣。
+    3. (3) 把 hit ratio 設成 $h$，照上面的模板寫出有效存取時間，令它 ≤ 122，解出 $h$。
+
+    **詳解**
+
+    **(1)** reentrant code（pure code）是不會修改自己的程式碼，執行時永遠不變。每個 process 的資料放在自己的暫存器和資料區，所以很多 process 可以同時執行、共用同一份程式碼：各自的 page table 把程式碼的 page 對到同一組 frame。
+
+    **(2)** page table 的每個 entry 有一個 **valid–invalid bit**：
+
+    - valid（1）：這一頁屬於這個 process 的位址空間，而且現在在記憶體裡，entry 裡的 frame 號碼可以用。
+    - invalid（0）：這一頁不在這個 process 的位址空間裡，或是合法、但還在磁碟上。
+
+    存取到 invalid 的 page 時，硬體產生 trap（page fault）交給作業系統：位址不合法就終止 process，合法就把這一頁讀進來（[4.0](#u4-0) 的六個步驟）。
+
+    **(3)** hit 時 $20+100=120$ ns，miss 時 $20+100+100=220$ ns：
+
+    $$\begin{aligned}120h+220(1-h)&\le122\\220-100h&\le122\\h&\ge0.98\end{aligned}$$
+
+    TLB 的 hit ratio 至少要 **98%**。
+
+<div id="ex-111-q6"></div>
+
+!!! example "111 Q6（10%）、110 Q3（10%）、106 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. (10%) A computer whose processes have 4096 pages in their address spaces keeps its page tables in memory. The overhead required for reading a word from the page table is 500 nsec. To reduce this overhead, the computer has a TLB, which holds 128 (page, frame) pairs and can do a lookup in 50 nsec. What hit rate is needed to reduce the mean overhead to 100 nsec or less, *assuming that the page table is consulted only if there is a miss*?
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    3\. (10%) A computer whose processes have 2048 pages in their address spaces keeps its page tables in memory. The overhead required for reading a word from the page table is 500 nsec. To reduce this overhead, the computer has a TLB, which holds 32 (page, frame) pairs and can do a lookup in 50 nsec. What hit rate is needed to reduce the mean overhead to 150 nsec or less, assuming that TLB is looked up first before the page table is read?
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    *INSTRUCTIONS: If any question is unclear or you believe some assumptions need to be made, state your assumptions clearly at the beginning of your answer.*
+
+    3\. (10%) A computer whose processes have 2048 pages in their address spaces keeps its page tables in memory. The overhead required for reading a word from the page table is 600 nsec. To reduce this overhead, the computer has a TLB, which holds 64 (page, frame) pairs and can do a lookup in 100 nsec. What hit rate is needed to reduce the mean overhead to 200 nsec or less?
+
+    </div>
+
+    **這題在問什麼**　三題是同一題換數字，三個框依序是 111 Q6、110 Q3、106 Q3。電腦把 page table 放在記憶體裡，每次位址轉換都要從 page table 讀一個 word，這段時間就是轉換的開銷（overhead）。為了減少開銷，加了一個 TLB，放一些（page, frame）對應，查 TLB 比讀 page table 快。問 TLB 的 hit rate 至少要多少，平均開銷（mean overhead）才會降到某個值以下。
+
+    | | 讀 page table | 查 TLB | 平均開銷要 ≤ | 假設 |
+    |---|---|---|---|---|
+    | 111 Q6 | 500 ns | 50 ns | 100 ns | miss 時才讀 page table（斜體那句） |
+    | 110 Q3 | 500 ns | 50 ns | 150 ns | 先查 TLB，再讀 page table |
+    | 106 Q3 | 600 ns | 100 ns | 200 ns | 沒寫，要自己寫出假設（考卷開頭的 INSTRUCTIONS） |
+
+    page 數（4096、2048）和 TLB 放幾組對應（128、32、64）都跟答案無關。題目問的是**位址轉換的開銷**，不包含之後讀資料的那一次記憶體存取。
+
+    **怎麼解**
+
+    1. 每次都先查 TLB。hit 時開銷只有查 TLB 的時間；miss 時查完 TLB 再讀 page table，兩段時間都要算。111、110 的假設說的就是這件事。
+    2. 平均開銷 ＝ 查 TLB 的時間 ＋ $(1-h)$ × 讀 page table 的時間，令它 ≤ 目標，解出 $h$。
+    3. 106 沒寫假設：先在答案開頭寫出採用的假設，再用同一個方法算。
+
+    **詳解**
+
+    **111 Q6**：
+
+    $$\begin{aligned}50+(1-h)\times500&\le100\\(1-h)\times500&\le50\\1-h&\le0.1\end{aligned}$$
+
+    hit rate 至少 **90%**。
+
+    **110 Q3**：
+
+    $$\begin{aligned}50+(1-h)\times500&\le150\\(1-h)\times500&\le100\\1-h&\le0.2\end{aligned}$$
+
+    hit rate 至少 **80%**。
+
+    **106 Q3**：先寫假設「先查 TLB，miss 時才讀 page table」，跟 110、111 一樣：
+
+    $$\begin{aligned}100+(1-h)\times600&\le200\\(1-h)\times600&\le100\\1-h&\le\frac16\end{aligned}$$
+
+    hit rate 至少 $\frac56$，約 **83.3%**。
+
+    另一種讀法是 TLB 和 page table **同時**查：hit 時開銷 100 ns，miss 時 600 ns（查 TLB 的時間被讀 page table 的時間蓋過去）。這樣是 $100h+600(1-h)\le200$，$500h\ge400$，hit rate 至少 **80%**。106 沒有指定是哪一種，所以答案開頭要寫清楚用的是哪一種。
+
+#### page table、bitmap 有多大
+
+<div id="ex-111-q9"></div>
+
+!!! example "111 Q9（10%）"
+    <div class="en-q" markdown="1">
+
+    9\. (10%) A machine has 48-bit virtual addresses and 32-bit physical addresses. Pages are 4 KB. How many entries are needed for the page table?
+
+    </div>
+
+    **這題在問什麼**　機器的虛擬位址 48 位元、實體位址 32 位元，page 大小 4 KB。問 page table 需要幾個 entry（每個 process 一張單層的 page table）。
+
+    **怎麼解**
+
+    1. page table 用**虛擬**的 page 號碼當索引，每個虛擬 page 一個 entry，所以只看虛擬位址。
+    2. 4 KB ＝ $2^{12}$ bytes，offset 佔 12 位元。
+    3. page 號碼的位元數 ＝ 48 − 12 ＝ 36，entry 數就是 $2^{36}$。
+
+    **詳解**　page 號碼有 $48-12=36$ 位元，所以需要
+
+    $$\begin{aligned}2^{48}\div2^{12}&=2^{36}\\&=68{,}719{,}476{,}736\end{aligned}$$
+
+    個 entry（大約 687 億個）。32 位元的實體位址決定的是 frame 數（$2^{32}\div2^{12}=2^{20}$ 個），也就是每個 entry 裡的 frame 號碼要 20 位元，不影響 entry 的數目。這麼大的表放不下，實際上要改用多層、hashed 或 inverted page table（[4.1](#u4-1) 最後一段）。
 
 <div class="mcq" data-ans="2" data-qid="u4-2-size" markdown="1">
 
@@ -6163,31 +6526,200 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 
 **bitmap**：記憶體切成固定大小的單位，每個單位用 1 個位元記錄它是空的（0）還是被用了（1）。單位越小越精細，bitmap 就越大。
 
-!!! example "111 Q8（10%）：8 GB RAM 以 4 KB 為單位配置，用 bitmap 記錄空閒記憶體要幾 KB"
-    單位數 $=2^{33}/2^{12}=2^{21}$，每單位 1 位元 → $2^{21}$ 位元 $=2^{18}$ bytes $=256$ KB。
+<div id="ex-111-q8"></div>
 
-!!! example "111 Q6（10%）：讀 page table 500 ns、TLB 查詢 50 ns，miss 時才查 page table。平均開銷 ≤ 100 ns 需要多少 hit rate"
-    每次都要查 TLB（50 ns），miss 時才多花 500 ns 查 page table，所以平均開銷是 $50+(1-h)\times500$ ns。要它 ≤ 100：
+!!! example "111 Q8（10%）"
+    <div class="en-q" markdown="1">
 
-    $$\begin{aligned}50+(1-h)\times500&\le100\\(1-h)\times500&\le50\\1-h&\le0.1\end{aligned}$$
+    8\. (10%) A computer has 8 GB of RAM allocated in units of 4 KB. How many KB are needed if a bit map is used to keep track of free memory?
 
-    所以 **$h\ge0.9$**，hit rate 至少 90%。
+    </div>
 
-!!! example "113 Q6b（4%）：記憶體存取 150 ns、page fault 處理 60000 ns，EAT < 175 ns 時 page fault rate 上限"
-    $$(1-p)\times150+p\times60000<175$$
+    **這題在問什麼**　電腦有 8 GB 的記憶體，以 4 KB 為單位配置（allocated in units of 4 KB）。如果用 bitmap 記錄哪些單位是空的（keep track of free memory），bitmap 要幾 KB。答案的單位要寫 KB。
 
-    展開：$150-150p+60000p<175$ → $59850p<25$ → $p<\frac{25}{59850}\approx4.18\times10^{-4}$。
+    **怎麼解**
 
-    也就是大約每 2400 次存取才能有 1 次 page fault。
+    1. 單位數 ＝ 記憶體大小 ÷ 單位大小。
+    2. 每個單位 1 個位元，bitmap 的位元數 ＝ 單位數。
+    3. 位元 ÷ 8 變成 bytes，再 ÷ 1024 變成 KB。全部寫成 2 的次方最好算。
+
+    **詳解**
+
+    - **單位數**：$8\text{ GB}\div4\text{ KB}=2^{33}\div2^{12}=2^{21}$ 個。
+    - **bitmap 大小**：每個單位 1 位元，共 $2^{21}$ 位元 ＝ $2^{18}$ bytes ＝ $2^{8}$ KB。
+
+    答案是 **256 KB**。
+
+#### page fault rate 要多低
+
+<div id="ex-113-q6b"></div>
+
+!!! example "113 Q6b（4%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    6\. (a) (6%) Given five processes arriving at time 0, processes P1, P2, P3, P4, and P5 have burst times of 10, 1, 2, 1, and 5 and are assigned with priority of 3, 1, 3, 4, and 2, respectively. A smaller priority number indicates a higher priority. Calculate the average waiting time of processes using the round-robin (with quantum = 1), the shortest job first, and the non-preemptive priority scheduling schemes.
+
+    </div>
+
+    (b) (4%) Suppose that the memory access time is 150 nanoseconds and the average page fault time is 60,000 nanoseconds. What is the expected page fault rate to keep the effective access time for demand paging lower than 175 nanoseconds?
+
+    [Note] *You need to list the calculation in your answer; otherwise, no points will be awarded.*
+
+    </div>
+
+    **這題在問什麼**　demand paging 的記憶體存取時間 150 ns，平均處理一次 page fault 要 60,000 ns。要讓有效存取時間（effective access time）低於 175 ns，page fault rate 要多少，也就是 page fault rate 的上限，4 分。最後的 [Note] 說一定要列出計算過程，沒列就不給分。淡色的 (a) 是 CPU 排程，在 [1.2](#ex-113-q6a)。
+
+    **怎麼解**
+
+    1. 設 page fault rate 為 $p$。有效存取時間是兩種情況的加權平均（[4.0](#u4-0)）：沒有 fault（機率 $1-p$）花 150 ns，fault（機率 $p$）花 60,000 ns。
+    2. 令這個加權平均 ＜ 175，把 $p$ 解出來。
+    3. 答案寫成分數或科學記號，再換成「大約每幾次存取才能有 1 次 page fault」。
+
+    **詳解**
+
+    $$\begin{aligned}(1-p)\times150+p\times60000&<175\\150+59850p&<175\\59850p&<25\\p&<\frac{25}{59850}=\frac1{2394}\end{aligned}$$
+
+    page fault rate 要低於 $\frac1{2394}\approx4.18\times10^{-4}$，也就是大約每 2394 次存取最多只能有 1 次 page fault。
+
+<div id="ex-101-q3"></div>
+
+!!! example "101 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. In virtual-memory management, demand paging plays an important role.
+
+    (a) (2%) Please explain what is demand paging?
+
+    (b) (4%) To support demand paging, what are the two types of hardware will you require? Note that you should give the functionality of each hardware.
+
+    (c) (4%) Suppose that you design demand paging for an operating system. Assume that the memory-access time is 200 nanoseconds and the average page-fault time is 75 microseconds. If you want the effective access time for demand paging no larger than 230 nanoseconds, what will be the expected page-fault rate? You need to give your calculation.
+
+    </div>
+
+    **這題在問什麼**　虛擬記憶體裡 demand paging 的三小題：
+
+    - (a) 2 分：什麼是 demand paging。
+    - (b) 4 分：要支援 demand paging，需要哪兩種硬體，而且每種都要寫出功能（give the functionality of each hardware）。
+    - (c) 4 分：記憶體存取 200 ns、平均處理一次 page fault 75 μs，希望有效存取時間不超過（no larger than）230 ns，page fault rate 要多少（上限）；要寫計算過程。
+
+    **怎麼解**
+
+    1. (a) 一句話定義：用到才載入；再補上沒用到的 page 不會被讀進來，以及 page fault 怎麼觸發載入。
+    2. (b) 恐龍書列的兩種硬體：有 valid–invalid bit 的 page table，和存放不在記憶體裡的 page 的 secondary memory（swap space）。
+    3. (c) 單位先統一：75 μs ＝ 75,000 ns。再照 [113 Q6b](#ex-113-q6b) 的方法解不等式。
+
+    **詳解**
+
+    **(a)** demand paging：程式執行時不把整個程式載入記憶體，**用到某個 page 時才把它載入**。存取到不在記憶體的 page 會發生 page fault，作業系統再從磁碟把那一頁讀進來；從來沒用到的 page 就不會被載入。這樣省記憶體，也能執行比實體記憶體還大的程式。
+
+    **(b)** 兩種硬體：
+
+    1. **page table（有 valid–invalid bit）**：每個 entry 用 valid–invalid bit 標出這一頁在不在記憶體。存取到 invalid 的 page 時，硬體產生 page fault 的 trap，交給作業系統。
+    2. **secondary memory（swap space）**：存放不在記憶體裡的 page 的高速磁碟（swap device）。page fault 時從這裡把 page 讀進來，被換出去的 page 也寫回這裡。
+
+    **(c)** $75\ \mu\text{s}=75000$ ns，設 page fault rate 為 $p$：
+
+    $$\begin{aligned}(1-p)\times200+p\times75000&\le230\\200+74800p&\le230\\p&\le\frac{30}{74800}=\frac{3}{7480}\end{aligned}$$
+
+    page fault rate 最多 $\frac3{7480}\approx4.0\times10^{-4}$，大約每 2493 次存取最多只能有 1 次 page fault。
+
+<div id="ex-107-q2"></div>
+
+!!! example "107 Q2（15%）"
+    <div class="en-q" markdown="1">
+
+    2\. **[Memory Management: 15%]**
+
+    (1) What device deals with address translation? In which case we will not use this device? (3%)
+
+    (2) Please give two benefits of using paging. (4%)
+
+    (3) Does any system use the optimal page replacement method? Why or why not? (2%)
+
+    (4) Let average page-fault time and memory-access time be 70μs and 250ns, respectively. What is the expected page-fault rate if we want to get effective access time smaller than 285ns? List your calculation. (4%)
+
+    (5) What is reentrant code? (2%)
+
+    </div>
+
+    **這題在問什麼**　記憶體管理的五小題，各小題互不相關：
+
+    - (1) 3 分：負責位址轉換的是什麼裝置（device）？什麼情況下不會用到它？
+    - (2) 4 分：使用 paging 的兩個好處。
+    - (3) 2 分：有沒有系統真的用最佳（optimal，OPT）置換法？為什麼？
+    - (4) 4 分：平均處理一次 page fault 70 μs、記憶體存取 250 ns，希望有效存取時間小於 285 ns，page fault rate 要多少（上限）；要列出計算。
+    - (5) 2 分：什麼是 reentrant code。
+
+    **怎麼解**
+
+    1. (1) 裝置是 MMU。不用它的情況：位址在 compile time 或 load time 就決定好，程式產生的已經是實體位址（[112 Q6a](#ex-112-q6a)）。
+    2. (2) 挑兩個講清楚：沒有外部碎片；程式看到連續的位址空間，實際放在不連續的 frame（因此能共用 page、能做 demand paging）。
+    3. (3) 回答「沒有」，理由是它要知道未來；再補一句它拿來做什麼。
+    4. (4) 單位統一成 ns（70 μs ＝ 70,000 ns），照 [113 Q6b](#ex-113-q6b) 的方法解不等式。
+    5. (5) 照 [4.1](#u4-1) 的定義寫。
+
+    **詳解**
+
+    **(1)** 負責位址轉換的是 **MMU**（memory-management unit），它在執行時把每個邏輯位址轉成實體位址。如果位址在 compile time 或 load time 就繫結好，程式產生的位址已經是實體位址，就不需要 MMU 轉換；例如 real-time system 的 real-addressing mode（[113 Q5a](#ex-113-q5a)）。
+
+    **(2)** 兩個好處：
+
+    1. **沒有外部碎片**：任何空的 frame 都能放任何 page，只要空的 frame 數量夠就放得下，不需要 compaction。
+    2. **邏輯和實體位址分開**：程式看到從 0 開始、連續的位址空間，實際上可以放在記憶體裡不連續的 frame。也因此能把共用的程式碼對到同一組 frame（共用 reentrant code），並支援 demand paging。
+
+    **(3)** **沒有**。OPT 要踢「未來最晚才會用到」的 page，可是作業系統不知道程式之後會存取哪些 page，所以做不出來。它拿來當比較的基準：模擬時先記下整個 reference string，算出 OPT 的 page fault 次數，看其他演算法離最好還差多少。
+
+    **(4)** $70\ \mu\text{s}=70000$ ns，設 page fault rate 為 $p$：
+
+    $$\begin{aligned}(1-p)\times250+p\times70000&<285\\250+69750p&<285\\p&<\frac{35}{69750}=\frac{7}{13950}\end{aligned}$$
+
+    page fault rate 要小於 $\frac7{13950}\approx5.0\times10^{-4}$，大約每 1993 次存取最多只能有 1 次 page fault。
+
+    **(5)** reentrant code（pure code）是不會修改自己的程式碼，執行時永遠不變，所以很多 process 可以同時共用同一份（同 [102 Q9](#ex-102-q9) 的 (1)）。
+
+<div id="ex-100-q2"></div>
+
+!!! example "100 Q2（15%）"
+    <div class="en-q" markdown="1">
+
+    **[Virtual-Memory Management 15%]**
+
+    2\. Assume we have a demand-paged memory. The page table is held in registers. It takes 8 milliseconds to service a page fault if an empty page is available or the replaced page is not modified, and 20 milliseconds if the replaced page is modified. Memory access time is 100 nanoseconds. Assume that the page to be replaced is modified 70 percent of the time. What is the maximum acceptable page-fault rate for an effective access time of no more than 200 nanoseconds?
+
+    </div>
+
+    **這題在問什麼**　demand paging 的記憶體，page table 放在暫存器裡（查 page table 不用多花一次記憶體存取）。處理一次 page fault 的時間有兩種：有空的 frame、或要踢掉的 page 沒被改過時，是 8 ms；要踢掉的 page 被改過（要先寫回磁碟）時，是 20 ms。記憶體存取 100 ns，要踢掉的 page 有 70% 的機率被改過。問有效存取時間不超過 200 ns 時，最大可接受的 page fault rate（maximum acceptable page-fault rate），15 分。
+
+    **怎麼解**
+
+    1. 先算**平均**處理一次 page fault 的時間：兩種情況各乘上機率再相加（30% 是 8 ms、70% 是 20 ms）。這就是 [4.3](#u4-3) dirty bit 的用處：沒改過的 page 不用寫回，比較快。
+    2. 單位統一成 ns：1 ms ＝ $10^6$ ns。
+    3. 代入 EAT ＝ $(1-p)\times100+p\times$ 平均 page fault 時間，令它 ≤ 200，解出 $p$。
+
+    **詳解**
+
+    **平均 page fault 時間**（單位 ms）：
+
+    $$0.3\times8+0.7\times20=2.4+14=16.4$$
+
+    16.4 ms 也就是 $16{,}400{,}000$ ns。
+
+    **解不等式**：
+
+    $$\begin{aligned}(1-p)\times100+16400000p&\le200\\100+16399900p&\le200\\p&\le\frac{100}{16399900}\end{aligned}$$
+
+    $\frac{100}{16399900}=\frac1{163999}\approx6.1\times10^{-6}$，這就是最大可接受的 page fault rate：大約每 16 萬 4 千次存取，最多只能有 1 次 page fault。
 
 ### 4.3 置換與 thrashing {#u4-3}
 
 | 觀念 | 考過的題目 |
 |---|---|
-| dirty bit | 115 Q1b 填空 |
-| thrashing | 113 Q8e 填空 |
-| working-set model | 112 Q6b |
-| copy-on-write | 115 Q3b |
+| dirty bit | [115 Q1b](#ex-115-q1b) 填空 |
+| thrashing | [113 Q8e](#ex-113-q8e) 填空；[104 Q7(3)](#ex-104-q7-3) 問答 |
+| working-set model | [112 Q6b](#ex-112-q6b) |
+| copy-on-write | [115 Q3b](#ex-115-q3b)；[104 Q7(5)](#ex-104-q7-5) |
 
 #### dirty bit：被踢的 page 要不要寫回（115 Q1b）
 
@@ -6197,6 +6729,23 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 - dirty ＝ 1：要先寫回磁碟，再讀新的 page（兩次磁碟 I/O）。
 
 所以挑 victim 時，同樣條件下踢沒改過的比較省（clock 的改良版就這樣做，見[猜題](#u4-bank)）。
+
+<div id="ex-115-q1b"></div>
+
+!!! example "115 Q1b（2%）"
+    <div class="en-q" markdown="1">
+
+    1\. (20%) Fill-in questions (2 points each)
+
+    (b) The modify bit (also called \_\_\_\_\_\_ bit) is set when page content is changed.
+
+    </div>
+
+    **這題在問什麼**　第 1 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(b) 說：page 的內容被改過時（when page content is changed），modify bit 會被設成 1（is set）；它也叫做 ＿＿ bit，問它的另一個名字。
+
+    **怎麼解**　上面剛講過：page 被寫入時硬體設成 1 的位元，叫 modify bit，也叫 dirty bit。page 被改過、跟磁碟上的副本不一樣了，就說它「髒了」（dirty）。
+
+    **詳解**　答案是 **dirty**。被選為 victim 的 page，dirty bit 是 1 才要先寫回磁碟；是 0 的話，磁碟上的副本還是最新的，直接蓋掉就好。
 
 <div class="mcq" data-ans="2" data-qid="u4-3-dirty" markdown="1">
 
@@ -6208,20 +6757,97 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 4. 不用讀磁碟
 
 ??? quiz "看解析"
-    **B**。處理 page fault 的時間幾乎都花在磁碟 I/O。dirty ＝ 1 時多一次寫回，I/O 從一次變兩次。[4.7](#u4-drill) 有一題就是照「改過的比例」算平均的 page fault 時間。
+    **B**。處理 page fault 的時間幾乎都花在磁碟 I/O。dirty ＝ 1 時多一次寫回，I/O 從一次變兩次。[4.2 的 100 Q2](#ex-100-q2) 和 [4.7](#u4-drill) 的一題，都是照「改過的比例」算平均的 page fault 時間。
 
 </div>
 
-#### thrashing 和 working-set model（113 Q8e、112 Q6b）
+#### thrashing 和 working-set model（113 Q8e、104 Q7(3)、112 Q6b）
 
 **thrashing**：process 花在 paging 的時間比執行還多。[4.0](#u4-0) 講過怎麼發生：每個 process 分到的 frame 比它「正在用的 page」少，剛踢掉的 page 馬上又要用。
 
+<div id="ex-113-q8e"></div>
+
+!!! example "113 Q8e（2%）"
+    <div class="en-q" markdown="1">
+
+    8\. (20%) Fill-in questions (2 points each)
+
+    (e) \_\_\_\_\_\_ means that a process is spending more time paging than executing.
+
+    </div>
+
+    **這題在問什麼**　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 [單元 7](#u7) 的總表）。(e) 說：＿＿ 的意思是一個 process 花在 paging（換頁）的時間比執行的時間還多，問這個現象叫什麼。
+
+    **怎麼解**　這句就是恐龍書對 thrashing 的定義：A process is thrashing if it is spending more time paging than executing.
+
+    **詳解**　答案是 **thrashing**。process 分到的 frame 比它正在用的 page 少，剛踢掉的 page 馬上又要用，於是一直 page fault、一直等磁碟（[4.0](#u4-0) 的圖）。
+
+<div id="ex-104-q7-3"></div>
+
+!!! example "104 Q7(3)（2%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[Memory: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Let the time to search the TLB and to access memory is 25 ns and 95 ns, respectively. Supposing that the TLB has 80% hit ratio, what is the effective memory-access time? Notice that you have to give the calculation. (3%)
+
+    (2) Please explain both external and internal fragmentation in memory allocation. (4%)
+
+    </div>
+
+    (3) From the viewpoint of a process, what is thrashing? (2%)
+
+    <div class="dim" markdown="1">
+
+    (4) What is memory-mapped I/O? Why do we need it? (3%)
+
+    (5) Why can virtual memory speed up process creation? (3%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　從一個 process 的角度（from the viewpoint of a process）來看，什麼是 thrashing，2 分。重點是這個 process 自己發生了什麼事，不是整個系統的 CPU 使用率。淡色的小題在別處：(1) 在 [4.2](#ex-104-q7-1)、(2) 在 [4.5](#ex-104-q7-2)、(4) 在 [5.5](#u5-more)、(5) 在 [4.3](#ex-104-q7-5)。
+
+    **怎麼解**　先寫定義（上一題的那句），再寫原因：它分到的 frame 放不下它正在用的 page。
+
+    **詳解**　對一個 process 來說，thrashing 是它**花在 paging 的時間比執行還多**。它分到的 frame 比目前正在使用的 page（它的 locality、working set）還少，所以每次 page fault 換進一頁，就得踢掉一頁等一下又要用的 page，接著又 page fault。結果它大部分時間都在等磁碟，幾乎沒有進度。
+
 **working set** 就是「正在用的 page」的估計：最近 $\Delta$ 次存取用到的 page 集合。例如 $\Delta=4$，最近四次存取是 3, 4, 4, 3，working set 就是 {3, 4}，大小 2。$\Delta$ 太小抓不到整段 locality，太大會把好幾段 locality 都算進去。
 
-!!! example "112 Q6b（4%）：用 working-set model 解決 thrashing"
-    定義 working-set window $\Delta$（最近 $\Delta$ 次存取），process $i$ 在這段時間用到的 page 集合大小是 $WSS_i$。
+<div id="ex-112-q6b"></div>
 
-    總需求 $D=\sum WSS_i$。如果 $D$ 大於可用的 frame 數 $m$，就會 thrashing，OS **暫停（swap out）某個 process**，把它的 frame 分給其他人；$D$ 夠小時再載入新的 process。這樣既能避免 thrashing，又能維持最高的 multiprogramming 程度。
+!!! example "112 Q6b（4%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    6\. (a) (6%) What is the difference of the binding of instructions and data to memory addresses in compile time, load time, and execution time?
+
+    </div>
+
+    (b) (4%) How to solve the thrashing problem by using the working-set model?
+
+    </div>
+
+    **這題在問什麼**　怎麼用 working-set model 解決 thrashing（How to solve the thrashing problem），4 分。要寫出 working set 是什麼、作業系統拿它判斷什麼、判斷之後怎麼處理。淡色的 (a) 問位址繫結，在 [4.1](#ex-112-q6a)。
+
+    **怎麼解**
+
+    1. 定義 working set：最近 $\Delta$ 次存取用到的 page 集合，大小記作 $WSS_i$。
+    2. 把所有 process 的需求加起來 $D=\sum WSS_i$，跟可用的 frame 數 $m$ 比。
+    3. $D>m$ 就暫停某個 process，把它的 frame 分給別人；$D$ 夠小時再讓新的 process 進來。
+
+    **詳解**
+
+    1. **working set**：選一個 working-set window $\Delta$（最近 $\Delta$ 次存取）。process $i$ 在這段時間用到的 page 集合就是它的 working set，大小 $WSS_i$，代表它現在需要幾個 frame。作業系統持續觀察每個 process 的 working set，給它足夠放下 working set 的 frame。
+    2. **總需求**：$D=\sum WSS_i$。
+    3. **$D>m$（可用的 frame 數）**：frame 不夠所有人用，就會 thrashing。作業系統**暫停（swap out）某個 process**，把它的 frame 分給其他 process，之後再讓它回來。
+    4. **$D$ 比 $m$ 小很多**：還有多的 frame，可以再載入新的 process。
+
+    這樣既能避免 thrashing，又能讓 multiprogramming 的程度盡量高。
 
 <div class="mcq" data-ans="1" data-qid="u4-3-ws" markdown="1">
 
@@ -6237,7 +6863,7 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 
 </div>
 
-#### copy-on-write：fork 時先共用，寫的時候才複製（115 Q3b）
+#### copy-on-write：fork 時先共用，寫的時候才複製（115 Q3b、104 Q7(5)）
 
 `fork()` 要給子行程一份跟父行程一樣的位址空間。直接把每一頁都複製一份很浪費，因為子行程常常馬上呼叫 `exec()`，複製來的東西立刻被丟掉。copy-on-write 的做法：
 
@@ -6246,6 +6872,70 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 3. 作業系統這時才複製那一頁，讓寫的那一方指到新的副本、可以寫；另一方還是用原本那頁。
 
 沒被寫的 page（例如程式碼）就一直共用，不會被複製。
+
+<div id="ex-115-q3b"></div>
+
+!!! example "115 Q3b（4%）"
+    <div class="en-q" markdown="1">
+
+    <div class="dim" markdown="1">
+
+    3\. (a) (6%) Please give three common ways to handle a deadlock problem in operating systems.
+
+    </div>
+
+    (b) (4%) Explain copy-on-write from the perspective of memory management.
+
+    </div>
+
+    **這題在問什麼**　從記憶體管理的角度（from the perspective of memory management）解釋 copy-on-write，4 分。要寫它用在哪裡（`fork()`）、怎麼運作、省下了什麼。淡色的 (a) 問處理死結的三種方法，在 [3.1](#ex-115-q3a)。
+
+    **怎麼解**　照上面的三個步驟寫：`fork()` 時共用、標成唯讀；有人寫入就 trap；作業系統這時才複製那一頁。最後補一句好處。
+
+    **詳解**　copy-on-write 用在 `fork()` 建立子行程的時候：
+
+    1. `fork()` 時不複製父行程的 page，只複製 page table，讓父子的 page 都對到**同一組 frame**，並把這些 page 標成唯讀、copy-on-write。
+    2. 父或子任何一方**寫入**某一頁時，因為是唯讀，會 trap 給作業系統。
+    3. 作業系統這時才複製那一頁，讓寫入的那一方指到新的副本、可以寫；另一方繼續用原本那一頁。
+
+    只有被寫到的 page 才會被複製，沒被寫的（例如程式碼）一直共用。所以 `fork()` 很快、也省記憶體；子行程如果馬上呼叫 `exec()`，幾乎不用複製任何 page。
+
+<div id="ex-104-q7-5"></div>
+
+!!! example "104 Q7(5)（3%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[Memory: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Let the time to search the TLB and to access memory is 25 ns and 95 ns, respectively. Supposing that the TLB has 80% hit ratio, what is the effective memory-access time? Notice that you have to give the calculation. (3%)
+
+    (2) Please explain both external and internal fragmentation in memory allocation. (4%)
+
+    (3) From the viewpoint of a process, what is thrashing? (2%)
+
+    (4) What is memory-mapped I/O? Why do we need it? (3%)
+
+    </div>
+
+    (5) Why can virtual memory speed up process creation? (3%)
+
+    </div>
+
+    **這題在問什麼**　為什麼虛擬記憶體可以讓建立 process（process creation）變快，3 分。要說出虛擬記憶體提供的機制，以及它們省掉了建立 process 時的哪些工作。淡色的小題在別處：(1) 在 [4.2](#ex-104-q7-1)、(2) 在 [4.5](#ex-104-q7-2)、(3) 在 [4.3](#ex-104-q7-3)、(4) 在 [5.5](#u5-more)。
+
+    **怎麼解**　建立 process 最花時間的是準備它的記憶體：把程式載入，或是 `fork()` 時複製父行程的位址空間。虛擬記憶體讓這兩件事都可以延後、只做需要的部分：
+
+    1. demand paging：不用先把整個程式載入。
+    2. copy-on-write：`fork()` 不用複製整個位址空間。
+
+    **詳解**
+
+    1. **demand paging**：新的 process 不用先把整個程式讀進記憶體，只要建好 page table（所有 page 先標成 invalid）就能開始執行；用到哪一頁，才發生 page fault、讀進那一頁（[4.0](#u4-0)）。從來沒用到的部分（例如處理錯誤的程式碼）就不會被讀進來。
+    2. **copy-on-write**：`fork()` 時父子共用同一組 frame，只有被寫入的 page 才複製（上面的 115 Q3b）。子行程如果馬上 `exec()`，幾乎不用複製任何 page。
+
+    兩者都把「載入、複製」延後到真的需要時才做，沒用到的部分就完全省掉，所以建立 process 比較快。
 
 <div class="mcq" data-ans="2" data-qid="u4-3-cow" markdown="1">
 
@@ -6257,7 +6947,7 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 4. 只複製 heap
 
 ??? quiz "看解析"
-    **B**。copy-on-write 只在「寫」的時候複製。子行程很快就 `exec()`，換成新程式的位址空間，原本共用的 page 根本沒被寫過。這正是 115 Q3b 說的「省下複製整個位址空間的時間和記憶體」。
+    **B**。copy-on-write 只在「寫」的時候複製。子行程很快就 `exec()`，換成新程式的位址空間，原本共用的 page 根本沒被寫過。這正是 [115 Q3b](#ex-115-q3b) 說的「省下複製整個位址空間的時間和記憶體」。
 
 </div>
 
@@ -6288,7 +6978,7 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 
 ### 4.4 程式寫法與 page fault：二維陣列、次數的上下界 {#u4-pf}
 
-103、110 年各考一題「初始化二維陣列會發生幾次 page fault」（10%），兩題幾乎一樣，只換了數字和存放方式。103、106 年也各考一題 page fault 次數的上下界（10%）。
+103、110 年各考一題「初始化二維陣列會發生幾次 page fault」（10%，[103 Q2](#ex-103-q2)、[110 Q5](#ex-110-q5)），兩題幾乎一樣，只換了數字和存放方式。103、106 年也各考一題 page fault 次數的上下界（10%，[103 Q3、106 Q2](#ex-103-q3)）。
 
 #### 陣列在記憶體裡是一長條
 
@@ -6343,23 +7033,98 @@ $n\times n$ 的陣列裡，A[i][j] 是第幾個元素（從 0 數）：row-major
 
 </div>
 
-!!! example "103 Q2（10%）：double A[200][200]，column-major，A[0][0] 在位置 200，page 200 bytes，3 個 frame（frame 0 放程式），LRU"
-    **條件**：double 8 bytes；frame 0 一直放程式（page 0），另外兩個一開始是空的。
+<div id="ex-103-q2"></div>
 
-    - **一頁放幾個元素（25）**：200 ÷ 8。
-    - **陣列佔幾頁（1600）**：$200\times200=40000$ 個元素 ÷ 25。
-    - **(a) i 在外、j 在內（40000 次）**：column-major 要 j 在外才是連續的，這題相反。內層 j 每加 1，位置跳 200 個元素 ＝ 8 頁；內層一圈碰到 200 個不同的頁，只有 2 個 frame 可以用，回來時早被換掉 → **每次存取都 fault**，共 40000 次。
-    - **(b) j 在外、i 在內（1600 次）**：跟 column-major 一致，連續存取，每頁的 25 個元素用完才換頁 → 每頁 fault 一次，共 1600 次。
+!!! example "103 Q2（10%）"
+    <div class="en-q" markdown="1">
 
-    用程式照 LRU 跑過全部 40000 次存取（含每次讀 page 0 的指令），結果是 40000 和 1600。
+    2\. (10%) Consider the two-dimensional array A:
 
-!!! example "110 Q5（10%）：double a[400][400]，row-major，a[0][0] 在位置 400，page 400 bytes，其他條件同 103 Q2"
-    - **一頁放幾個元素（50）**：400 ÷ 8。
-    - **陣列佔幾頁（3200）**：$400\times400=160000$ 個元素 ÷ 50。
-    - **(a) j 在外、i 在內（160000 次）**：row-major 要 i 在外才連續，這題相反。i 每加 1 跳 400 個元素 ＝ 8 頁，每次都 fault。
-    - **(b) i 在外、j 在內（3200 次）**：連續存取，每頁 fault 一次。
+    ```java
+    double A[][] = new double[200][200];
+    ```
 
-    這題換成 row-major，所以答案跟 103 Q2 的 (a)、(b) 反過來：**哪個順序快要看排法，不是固定的**。
+    where each double occupies 8 bytes and A[0][0] is at location 200, in a paged system with pages of size 200 bytes. A small process is in page 0 (locations 0 to 199) for manipulating the matrix; thus, every instruction fetch will be from page 0. For three page frames, how many page faults are generated by the following array initialization loops, using LRU replacement and assuming (1) page frame 0 has the process in it, (2) the other two are initially empty, and (3) the array is stored in memory column-major?
+
+    (a) (5%)
+
+    ```java
+    for (int i = 0; i < 200; i++)
+        for (int j = 0; j < 200; j++)
+            A[i][j] = 0;
+    ```
+
+    (b) (5%)
+
+    ```java
+    for (int j = 0; j < 200; j++)
+        for (int i = 0; i < 200; i++)
+            A[i][j] = 0;
+    ```
+
+    </div>
+
+    **這題在問什麼**　一個 200×200 的 double 陣列 A（每個 double 8 bytes），A[0][0] 放在位址 200；page 大小 200 bytes。操作陣列的程式很小，放在 page 0（位址 0～199），所以每次抓指令都從 page 0 抓。一共 3 個 page frame，用 LRU 置換，並假設：(1) frame 0 放的是這個程式；(2) 另外兩個 frame 一開始是空的；(3) 陣列在記憶體裡是 **column-major**（一行接一行）存放。問 (a)、(b) 兩種初始化迴圈各會產生幾次 page fault，各 5 分。
+
+    **怎麼解**　照上面的解題步驟：
+
+    1. 一頁放 $200\div8=25$ 個元素；陣列共 $200\times200=40000$ 個元素，佔 $40000\div25=1600$ 頁。
+    2. 程式在 page 0，每個指令都要讀它，LRU 永遠不會換掉它，陣列只能用 2 個 frame。
+    3. A[0][0] 在位址 200，剛好是一頁的開頭，每頁剛好裝 25 個連續的元素。
+    4. column-major 時，記憶體裡連在一起的是同一行（j 相同）的元素，所以 j 在外、i 在內才是照記憶體的順序存取。
+
+    **詳解**
+
+    **(a) i 在外、j 在內：40000 次**。內層的 j 每加 1，就跳到下一行，位置差 200 個元素 ＝ 8 頁。內層跑一圈（j 從 0 到 199）碰到 200 個不同的頁，只有 2 個 frame，等 i 加 1、回到同一頁時，它早就被換掉了，所以**每次存取都 page fault**：$200\times200=40000$ 次。
+
+    **(b) j 在外、i 在內：1600 次**。跟 column-major 的順序一致，一頁的 25 個元素連續用完才換到下一頁，每頁只在第一次用到時 fault 一次，共 **1600** 次。
+
+<div id="ex-110-q5"></div>
+
+!!! example "110 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. (10%) Consider the two-dimensional array a:
+
+    ```java
+    double a[][] = new double[400][400];
+    ```
+
+    where each double occupies 8 bytes and `a[0][0]` is at location 400, in a paged system with pages of size 400 bytes. A small process is in page 0 (locations 0 to 399) for manipulating the matrix; thus, every instruction fetch will be from page 0. For three page frames, how many page faults are generated by the following array initialization loops, using LRU replacement and assuming (1) page frame 0 has the process in it, (2) the other two are initially empty, and (3) the array is stored in memory row-major.
+
+    (a) (5%)
+
+    ```java
+    for (int j = 0; j < 400; j++)
+        for (int i = 0; i < 400; i++)
+            a[i][j] = 0;
+    ```
+
+    (b) (5%)
+
+    ```java
+    for (int i = 0; i < 400; i++)
+        for (int j = 0; j < 400; j++)
+            a[i][j] = 0;
+    ```
+
+    </div>
+
+    **這題在問什麼**　跟上一題 [103 Q2](#ex-103-q2) 幾乎一樣，改了幾個地方：陣列變成 400×400、page 大小 400 bytes、`a[0][0]` 在位址 400，而且陣列是 **row-major**（一列接一列）存放。(a)、(b) 的迴圈也跟 103 對調：(a) 是 j 在外，(b) 是 i 在外。問兩種迴圈各會產生幾次 page fault，各 5 分。
+
+    **怎麼解**
+
+    1. 一頁放 $400\div8=50$ 個元素；陣列共 $400\times400=160000$ 個元素，佔 $160000\div50=3200$ 頁。
+    2. 程式一樣佔住一個 frame，陣列只能用 2 個 frame；`a[0][0]` 在位址 400，剛好是一頁的開頭。
+    3. row-major 時，記憶體裡連在一起的是同一列（i 相同）的元素，所以 i 在外、j 在內才是照記憶體的順序存取。
+
+    **詳解**
+
+    **(a) j 在外、i 在內：160000 次**。順序跟 row-major 相反：內層的 i 每加 1，就跳到下一列，位置差 400 個元素 ＝ 8 頁。內層跑一圈碰到 400 個不同的頁，只有 2 個 frame，回到同一頁時早就被換掉，**每次存取都 page fault**：$400\times400=160000$ 次。
+
+    **(b) i 在外、j 在內：3200 次**。照記憶體的順序存取，每頁的 50 個元素用完才換頁，每頁 fault 一次，共 **3200** 次。
+
+    跟 103 Q2 比：同樣是「i 在外、j 在內」，103（column-major）每次都 fault，這題（row-major）每頁才 fault 一次。**哪一種迴圈快，要看陣列怎麼存放，不是固定的**。
 
 <div class="mcq" data-qid="u4-pf-2" data-ans="2" markdown="1">
 
@@ -6377,11 +7142,43 @@ $n\times n$ 的陣列裡，A[i][j] 是第幾個元素（從 0 數）：row-major
 
 #### page fault 次數的上下界
 
-!!! example "103 Q3、106 Q2（各 10%）：m 個 frame（一開始全空），reference string 長度 n、出現 p 個不同的 page。不管用哪一種置換演算法，page fault 次數的下界和上界？"
-    - **下界（p）**：一開始記憶體是空的，每個不同的 page 第一次出現時一定不在記憶體裡，所以至少 p 次。
-    - **上界（n）**：最壞的情況是每一次存取都 fault，n 次。
+<div id="ex-103-q3"></div>
 
-    **補充**：如果 $p\le m$，所有 page 都裝得下，不會有任何 page 被換掉，剛好 p 次。上界 n 要在 $p>m$ 時才可能發生，例如只有 1 個 frame、reference string 每次都換一個 page。
+!!! example "103 Q3（10%）、106 Q2（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. (10%) Assume a page reference string for a process with *m* frames (initially all empty). The page reference string has length *n* with *p* distinct page numbers occurring in it. For any page-replacement algorithms,
+
+    (a) (5%) What is a lower bound on the number of page faults?
+
+    (b) (5%) What is an upper bound on the number of page faults?
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    2\. (10%; 5% each) Assume a page reference string for a process with *m* frames (initially all empty). The page reference string has length *n* with *p* distinct page numbers occurring in it. For any page-replacement algorithms,
+
+    (a) What is an upper bound on the number of page faults?
+
+    (b) What is a lower bound on the number of page faults?
+
+    </div>
+
+    **這題在問什麼**　兩題是同一題，第一個框是 103 Q3、第二個框是 106 Q2。一個 process 有 $m$ 個 frame（一開始全空），它的 page reference string（依序存取的 page 號碼）長度是 $n$，裡面出現 $p$ 個不同的 page 號碼。不管用哪一種置換演算法（for any page-replacement algorithms），page fault 次數的下界（lower bound）和上界（upper bound）各是多少，各 5 分。注意兩題的順序相反：103 的 (a) 問下界、(b) 問上界；106 的 (a) 問上界、(b) 問下界。
+
+    **怎麼解**
+
+    1. 下界：想「最好的情況也躲不掉的 fault」。一開始記憶體是空的，每個不同的 page 第一次出現時一定不在記憶體裡。
+    2. 上界：想「最壞的情況」。一次存取最多 fault 一次，總共 $n$ 次存取。
+    3. 答案用題目給的符號 $m$、$n$、$p$ 寫。
+
+    **詳解**
+
+    - **下界是 $p$**：每個不同的 page 第一次被存取時都不在記憶體（frame 一開始全空），不管用什麼演算法都會 fault，所以至少 $p$ 次。
+    - **上界是 $n$**：每次存取最多 fault 一次，最壞是每次都 fault，最多 $n$ 次。
+
+    103 的答案是 (a) $p$、(b) $n$；106 的答案是 (a) $n$、(b) $p$。如果 $p\le m$，所有 page 都放得下，不會有 page 被換掉，fault 剛好 $p$ 次；上界 $n$ 要在 $p>m$ 時才可能發生，例如只有 1 個 frame、每次存取的 page 都跟前一次不同。
 
 <div class="mcq" data-qid="u4-pf-4" data-ans="1" markdown="1">
 
@@ -6399,7 +7196,7 @@ $n\times n$ 的陣列裡，A[i][j] 是第幾個元素（從 0 數）：row-major
 
 ### 4.5 記憶體配置：連續配置、segmentation、buddy system {#u4-alloc}
 
-100、104、105 年考過：first／best／worst fit、內部和外部碎片、segment table 的位址轉換、buddy system、為什麼 stack algorithm 不會有 Belady's anomaly。
+100、104、105 年考過（[100 Q4](#ex-100-q4)、[104 Q7(2)](#ex-104-q7-2)、[105 Q3](#ex-105-q3)）：first／best／worst fit、內部和外部碎片、segment table 的位址轉換、buddy system、為什麼 stack algorithm 不會有 Belady's anomaly。
 
 #### 連續配置：每個 process 佔一整段
 
@@ -6408,7 +7205,7 @@ $n\times n$ 的陣列裡，A[i][j] 是第幾個元素（從 0 數）：row-major
 - **relocation register**（base）：這段記憶體從哪裡開始。實體位址 ＝ 邏輯位址 ＋ base。
 - **limit register**：這段有多長，邏輯位址超過就 trap（存取違規）。
 
-102 Q5(3) 的是非題「relocation register 是 1877、邏輯位址 123，實體位址是 2000」是**對**的。
+[4.1 的 102 Q5(3)](#ex-102-q5-3) 的是非題考的就是這個：relocation register 是 1877、邏輯位址 123，實體位址 $123+1877=2000$，是**對**的。
 
 #### 有一堆空洞時，要放哪一個
 
@@ -6475,14 +7272,46 @@ process 來來去去，記憶體裡會有很多大小不一的空洞（hole）�
 2. 檢查 $d<\text{limit}$，否則 **trap**（定址錯誤）。
 3. 實體位址 ＝ base ＋ d。
 
-!!! example "100 Q4（15%）：用下面的 segment table 算實體位址"
-    | segment | base | length |
+<div id="ex-100-q4"></div>
+
+!!! example "100 Q4（15%）"
+    <div class="en-q" markdown="1">
+
+    **[Memory-Management Strategies 15%]**
+
+    4\. Consider the following segment table:
+
+    | Segment | Base | Length |
     |---|---|---|
     | 0 | 219 | 700 |
     | 1 | 2315 | 15 |
     | 2 | 100 | 90 |
     | 3 | 1327 | 580 |
     | 4 | 1917 | 100 |
+
+    What are the physical addresses for the following logical addresses?
+
+    (a) Segment 4, byte 50. (3%)
+
+    (b) Segment 1, byte 20. (3%)
+
+    (c) Segment 3, byte 500. (3%)
+
+    (d) Segment 2, byte 400. (3%)
+
+    (e) Segment 0, byte 112. (3%)
+
+    </div>
+
+    **這題在問什麼**　給一張 segment table：每一段（segment）有 base（這一段在實體記憶體從哪裡開始）和 length（這一段有多長）。邏輯位址寫成（段號, 段內第幾個 byte），問 (a)～(e) 五個邏輯位址各對到哪個實體位址，每個 3 分。有些位移超過那一段的長度，要回答會 trap，不能硬算出一個位址。
+
+    **怎麼解**　照上面的三個步驟：
+
+    1. 查 segment table 第 s 列，得到 base 和 length。
+    2. 檢查位移 d ＜ length；合法的位移是 0 到 length − 1，不合法就 trap（定址錯誤）。
+    3. 合法的話，實體位址 ＝ base ＋ d。
+
+    **詳解**
 
     | 邏輯位址 | 檢查 | 實體位址 |
     |---|---|---|
@@ -6492,7 +7321,7 @@ process 來來去去，記憶體裡會有很多大小不一的空洞（hole）�
     | (d) 段 2、位移 400 | 400 ≥ 90 | **trap** |
     | (e) 段 0、位移 112 | 112 ＜ 700 | 219 ＋ 112 ＝ **331** |
 
-    **注意**：位移等於 length 也要 trap，因為合法的位移是 0 到 length − 1。
+    (b)、(d) 的位移超過那一段的長度，MMU 產生 trap 交給作業系統，沒有實體位址。位移剛好等於 length 也要 trap，因為合法的位移只到 length − 1。
 
 <div class="mcq" data-qid="u4-alloc-4" data-ans="3" markdown="1">
 
@@ -6532,18 +7361,66 @@ kernel 自己要記憶體時常用 buddy system：
 
 </div>
 
-!!! example "105 Q3（15%）：(1) 動態記憶體配置的三種常見做法 (2) MMU 和 TLB 的用途 (3) 證明 stack algorithm 不會有 Belady's anomaly (4) buddy system 怎麼配置 kernel 記憶體"
-    **(1)** first fit、best fit、worst fit（上面的表）。
+<div id="ex-105-q3"></div>
 
-    **(2)** **MMU**（memory-management unit）：執行時把邏輯位址轉成實體位址，並檢查權限（越界就 trap）。**TLB**：page table 的快取，存最近用過的 page → frame 對應，大部分轉換不用再去記憶體查 page table。
+!!! example "105 Q3（15%）"
+    <div class="en-q" markdown="1">
 
-    **(3)** **stack algorithm** 的定義：任何時刻，n 個 frame 時記憶體裡的 page 集合，一定是 n＋1 個 frame 時的集合的**子集合**。
+    3\. **[Memory Management: 15%]**
 
-    LRU 是 stack algorithm：n 個 frame 時記憶體裡放的是「最近用過的 n 個不同 page」，n＋1 個 frame 時是「最近用過的 n＋1 個」，前者一定包含在後者裡。
+    (1) Please explain the three common solutions to the dynamic storage allocation problem in memory. (6%)
 
-    所以 n 個 frame 時會 hit 的存取，n＋1 個 frame 時也一定 hit；frame 變多，page fault 不會變多，不會有 Belady's anomaly。∎ FIFO 不是 stack algorithm，所以可能發生（[4.0](#u4-0) 的例子）。
+    (2) What are the purposes of MMU and TLB? (2%)
 
-    **(4)** buddy system：見上面。
+    (3) Show that a stack algorithm will never encounter the Belady’s anomaly. (4%)
+
+    (4) How does the Buddy system work to allocate kernel memory? (3%)
+
+    </div>
+
+    **這題在問什麼**　記憶體管理的四小題，各小題互不相關：
+
+    - (1) 6 分：動態記憶體配置問題（dynamic storage allocation problem：記憶體裡有一堆大小不一的空洞，新的要求該放進哪一個）的三種常見解法，每種 2 分。
+    - (2) 2 分：MMU 和 TLB 各是做什麼用的（purposes）。
+    - (3) 4 分：證明（show that）stack algorithm 不會發生 Belady's anomaly（frame 變多、page fault 反而變多的現象）。
+    - (4) 3 分：buddy system 怎麼配置 kernel 的記憶體。
+
+    **怎麼解**
+
+    1. (1) first fit、best fit、worst fit，每種寫「挑哪一個洞」和一個特點（上面的表）。
+    2. (2) 各一句：MMU 做位址轉換和保護；TLB 是 page table 的 cache。
+    3. (3) 先寫 stack algorithm 的定義（$n$ 個 frame 時記憶體裡的 page 是 $n+1$ 個 frame 時的子集合），推出「frame 變多，原本會 hit 的還是 hit」，所以 fault 不會變多；再用 LRU 當例子。
+    4. (4) 寫出對半切、給剛好夠的 2 的次方、釋放時跟 buddy 合併，再舉一個數字例子。
+
+    **詳解**
+
+    **(1)** 三種方法都是從空洞（hole）的串列裡挑一個夠大的洞：
+
+    - **first fit**：挑**第一個**夠大的洞。找到就停，最快。
+    - **best fit**：挑夠大的洞裡**最小**的。剩下的碎片最小，但要找遍整個串列（除非串列照大小排好）。
+    - **worst fit**：挑**最大**的洞。剩下的洞比較大、比較可能再用上，但實際效果通常最差。
+
+    模擬的結果是 first fit 和 best fit 在時間和記憶體使用率上都比 worst fit 好，first fit 通常比較快。
+
+    **(2)** **MMU**（memory-management unit）：執行時把邏輯位址轉成實體位址，同時檢查存取合不合法（越界就 trap），提供記憶體保護。**TLB**（translation look-aside buffer）：page table 的快取，存最近用過的 page → frame 對應；hit 時不用到記憶體讀 page table，位址轉換比較快。
+
+    **(3)** **定義**：一個置換演算法是 stack algorithm，如果對任何 reference string、任何時刻，用 $n$ 個 frame 時記憶體裡的 page 集合，一定是用 $n+1$ 個 frame 時的集合的**子集合**。
+
+    **證明**：看任何一次存取。如果它在 $n$ 個 frame 時 hit，代表存取之前那個 page 就在 $n$ 個 frame 的集合裡；這個集合包含在 $n+1$ 個 frame 的集合裡，所以 $n+1$ 個 frame 時也 hit。換句話說，$n+1$ 個 frame 時 fault 的存取，$n$ 個 frame 時也一定 fault，所以
+
+    $$\text{fault 次數}(n+1)\le\text{fault 次數}(n)$$
+
+    frame 變多，page fault 不會變多，不會有 Belady's anomaly。∎
+
+    **例子**：LRU 是 stack algorithm。$n$ 個 frame 時，記憶體裡放的是「最近用過的 $n$ 個不同 page」；$n+1$ 個 frame 時是「最近用過的 $n+1$ 個」，前者一定包含在後者裡。FIFO 不符合這個定義，所以可能發生 Belady's anomaly（[4.0](#u4-0) 延伸練習的例子）。
+
+    **(4)** buddy system 從一塊 2 的次方大小的連續記憶體開始：
+
+    1. 有要求時，把區塊**對半切**，切出來的兩半互為 buddy；一直切到「再切一半就不夠」為止，把那一塊給它，所以大小都是 2 的次方。
+    2. 例：從 256 KB 開始要 21 KB，切成 128、64、32 KB，給 **32 KB**（再切成 16 KB 就不夠了）。
+    3. 釋放時，如果它的 buddy 也是空的，就**合併**成大一倍的區塊，一路往上合併。
+
+    優點是合併很快（buddy 的位址一算就知道）；缺點是大小都要湊成 2 的次方，有內部碎片（要 21 KB 給 32 KB，浪費 11 KB）。
 
 <div class="mcq" data-ans="2" data-qid="u4-alloc-stack" markdown="1">
 
@@ -6559,8 +7436,41 @@ kernel 自己要記憶體時常用 buddy system：
 
 </div>
 
-!!! example "104 Q7(2)（4%）：外部碎片和內部碎片的差別"
-    外部碎片：空的記憶體總量夠，但被切成很多不連續的小洞，放不下新的要求。內部碎片：分配出去的區塊比實際需要的大，多出來的部分在區塊裡面沒用到、別人也不能用。
+<div id="ex-104-q7-2"></div>
+
+!!! example "104 Q7(2)（4%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[Memory: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Let the time to search the TLB and to access memory is 25 ns and 95 ns, respectively. Supposing that the TLB has 80% hit ratio, what is the effective memory-access time? Notice that you have to give the calculation. (3%)
+
+    </div>
+
+    (2) Please explain both external and internal fragmentation in memory allocation. (4%)
+
+    <div class="dim" markdown="1">
+
+    (3) From the viewpoint of a process, what is thrashing? (2%)
+
+    (4) What is memory-mapped I/O? Why do we need it? (3%)
+
+    (5) Why can virtual memory speed up process creation? (3%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　解釋記憶體配置裡的外部碎片（external fragmentation）和內部碎片（internal fragmentation），兩個都要（both），4 分，每個 2 分：各是什麼、在哪種配置方式下出現。淡色的小題在別處：(1) 在 [4.2](#ex-104-q7-1)、(3) 在 [4.3](#ex-104-q7-3)、(4) 在 [5.5](#u5-more)、(5) 在 [4.3](#ex-104-q7-5)。
+
+    **怎麼解**　照上面「兩種碎片」的表：各寫一句定義，再補出現在哪裡、怎麼解決。關鍵的差別是浪費的空間在**分配出去的區塊外面**，還是**裡面**。
+
+    **詳解**
+
+    - **外部碎片**：空的記憶體加起來夠大，但被切成很多**不連續**的小洞，每個洞都放不下新的要求。發生在連續配置和 segmentation；解法是 compaction（把使用中的區塊搬在一起，空間併成一大塊），或改用 paging。
+    - **內部碎片**：分配出去的區塊比實際需要的大，多出來的部分在**區塊裡面**，沒用到、別人也不能用。發生在 paging（最後一頁沒用滿）和 buddy system（要 21 KB 給 32 KB）。
 
 ### 4.6 練習：簡單觀念題 {#u4-concept}
 
@@ -6687,7 +7597,7 @@ kernel 自己要記憶體時常用 buddy system：
 **簡單 9.** 用自己的話說明：為什麼迴圈順序跟陣列的排法相反時，**每一次**存取都會 page fault？
 
 ??? quiz "看參考答案"
-    順序相反時，內層迴圈每走一步就跳到另一頁，走一圈會碰到很多不同的頁（103 Q2 是 200 頁）。陣列只有 2 個 frame，等到下一圈回到同一頁時，它早就被後面的頁換掉了，所以每次都要重新載入。
+    順序相反時，內層迴圈每走一步就跳到另一頁，走一圈會碰到很多不同的頁（[103 Q2](#ex-103-q2) 是 200 頁）。陣列只有 2 個 frame，等到下一圈回到同一頁時，它早就被後面的頁換掉了，所以每次都要重新載入。
 
     **自我檢查**：有沒有比較「內層一圈碰到幾頁」和「可用的 frame 數」？前者比較多，才會每次都 fault。
 
@@ -7064,7 +7974,7 @@ kernel 自己要記憶體時常用 buddy system：
         - t ＝ 4：1, 2, 1, 3 → **{1, 2, 3}**，WSS ＝ 3。
         - t ＝ 7：3, 4, 4, 3 → **{3, 4}**，WSS ＝ 2。
         - t ＝ 10：3, 2, 2, 1 → **{1, 2, 3}**，WSS ＝ 3。
-    - **(b)** 總需求 $D=3+3=6>5$，frame 不夠，會 thrashing。作業系統**暫停其中一個 process**（swap out），把它的 frame 給另一個；等 $D$ 夠小再讓它回來（[4.3](#u4-3) 112 Q6b）。
+    - **(b)** 總需求 $D=3+3=6>5$，frame 不夠，會 thrashing。作業系統**暫停其中一個 process**（swap out），把它的 frame 給另一個；等 $D$ 夠小再讓它回來（[4.3 的 112 Q6b](#ex-112-q6b)）。
 
     我用程式照定義算過三個時間點的 working set。
 
@@ -7072,11 +7982,11 @@ kernel 自己要記憶體時常用 buddy system：
 
 ### 4.8 練習：考古題變化題 {#u4-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
 <div data-qid="u4-exam-1" markdown="1">
 
-**考古變化 1.**（改自 112 Q6a・判斷）下面三種情況，位址各在什麼時候繫結（compile time、load time、execution time）？(a) 洗衣機的控制程式，永遠放在記憶體的固定位址 (b) 程式每次載入的位置都不一樣，但載入之後就不會再移動 (c) 程式執行到一半會被 swap 出去，回來時可能放在不同的位置
+**考古變化 1.**（改自 [112 Q6a](#ex-112-q6a)・判斷）下面三種情況，位址各在什麼時候繫結（compile time、load time、execution time）？(a) 洗衣機的控制程式，永遠放在記憶體的固定位址 (b) 程式每次載入的位置都不一樣，但載入之後就不會再移動 (c) 程式執行到一半會被 swap 出去，回來時可能放在不同的位置
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題問三種繫結的差別；這題給情境，要判斷是哪一種。
@@ -7088,7 +7998,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-2" markdown="1">
 
-**考古變化 2.**（改自 114 Q7・量化）TLB 查詢 20 ns、記憶體存取 100 ns、TLB hit rate 80%。(1) 單層 page table 的有效存取時間 (2) 兩層 page table 呢？(3) 兩層時 hit rate 要多少，有效存取時間才會 ≤ 130 ns？
+**考古變化 2.**（改自 [114 Q7](#ex-114-q7)・量化）TLB 查詢 20 ns、記憶體存取 100 ns、TLB hit rate 80%。(1) 單層 page table 的有效存取時間 (2) 兩層 page table 呢？(3) 兩層時 hit rate 要多少，有效存取時間才會 ≤ 130 ns？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要你講 TLB 的五個步驟；這題把步驟換成時間算出來（hit 走步驟 3，miss 走步驟 4、5）。
@@ -7102,7 +8012,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-3" markdown="1">
 
-**考古變化 3.**（改自 111 Q9・換數字・延伸）39 位元虛擬位址、34 位元實體位址、4 KB page、每個 PTE 8 bytes。(1) 單層 page table 有幾個 entry？占多少記憶體？(2) 改成多層，每一層的表剛好一個 page，要幾層？
+**考古變化 3.**（改自 [111 Q9](#ex-111-q9)・換數字・延伸）39 位元虛擬位址、34 位元實體位址、4 KB page、每個 PTE 8 bytes。(1) 單層 page table 有幾個 entry？占多少記憶體？(2) 改成多層，每一層的表剛好一個 page，要幾層？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：數字換了；(2) 多問多層 page table（這正是 RISC-V Sv39 的設計）。
@@ -7115,7 +8025,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-4" markdown="1">
 
-**考古變化 4.**（改自 111 Q8・換數字）32 GB 的記憶體以 4 KB 為單位配置，用 bitmap 記錄哪些單位是空的，bitmap 要多大？改成 8 KB 為單位呢？
+**考古變化 4.**（改自 [111 Q8](#ex-111-q8)・換數字）32 GB 的記憶體以 4 KB 為單位配置，用 bitmap 記錄哪些單位是空的，bitmap 要多大？改成 8 KB 為單位呢？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：記憶體和單位都換了，多問「單位變大」的效果。
@@ -7128,7 +8038,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-5" markdown="1">
 
-**考古變化 5.**（改自 111 Q6・換數字）TLB 查詢 20 ns，miss 時才去讀 page table（200 ns）。希望位址轉換的平均開銷 ≤ 30 ns，TLB hit rate 至少要多少？
+**考古變化 5.**（改自 [111 Q6](#ex-111-q6)・換數字）TLB 查詢 20 ns，miss 時才去讀 page table（200 ns）。希望位址轉換的平均開銷 ≤ 30 ns，TLB hit rate 至少要多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：數字換了，算法一樣：每次都要查 TLB，miss 時才多花查 page table 的時間。
@@ -7141,7 +8051,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-6" markdown="1">
 
-**考古變化 6.**（改自 113 Q6b・換數字）記憶體存取 100 ns，處理一次 page fault 要 8 ms。希望有效存取時間最多比 100 ns 慢 10%，page fault rate 上限是多少？
+**考古變化 6.**（改自 [113 Q6b](#ex-113-q6b)・換數字）記憶體存取 100 ns，處理一次 page fault 要 8 ms。希望有效存取時間最多比 100 ns 慢 10%，page fault rate 上限是多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：數字換了，而且 page fault 的時間單位是 ms，要先換成 ns。
@@ -7155,7 +8065,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-7" markdown="1">
 
-**考古變化 7.**（改自 103 Q2、110 Q5・換數字）`int A[100][100]`（int 4 bytes），row-major，A[0][0] 在一個 page 的開頭，page 800 bytes；程式另外佔一個 frame，資料只有 2 個 frame，LRU。(a) j 在外層、i 在內層 (b) i 在外層、j 在內層，各會發生幾次 page fault？
+**考古變化 7.**（改自 [103 Q2](#ex-103-q2)、[110 Q5](#ex-110-q5)・換數字）`int A[100][100]`（int 4 bytes），row-major，A[0][0] 在一個 page 的開頭，page 800 bytes；程式另外佔一個 frame，資料只有 2 個 frame，LRU。(a) j 在外層、i 在內層 (b) i 在外層、j 在內層，各會發生幾次 page fault？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題一頁剛好放不滿一列；這題一頁放**兩列**，所以 (a) 不再是每次都 fault，要多想一步。
@@ -7169,7 +8079,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-8" markdown="1">
 
-**考古變化 8.**（改自 105 Q3(3)、103 Q3・實際算）reference string：1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5。(1) FIFO 用 3 個、4 個 frame 各幾次 page fault？(2) LRU 呢？(3) 對照原題的上下界
+**考古變化 8.**（改自 [105 Q3(3)](#ex-105-q3)、[103 Q3](#ex-103-q3)・實際算）reference string：1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5。(1) FIFO 用 3 個、4 個 frame 各幾次 page fault？(2) LRU 呢？(3) 對照原題的上下界
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題用證明說明 LRU 不會有 Belady's anomaly；這題用一個具體的字串，親眼看到 FIFO 有、LRU 沒有。
@@ -7183,7 +8093,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-9" markdown="1">
 
-**考古變化 9.**（改自 100 Q4・換數字）segment table：0 號 base 1400、length 1000；1 號 6300、400；2 號 4300、400；3 號 3200、1100；4 號 4700、1000。下面的邏輯位址各對到哪個實體位址？(a) (2, 53) (b) (3, 852) (c) (1, 500) (d) (0, 999) (e) (4, 1000)
+**考古變化 9.**（改自 [100 Q4](#ex-100-q4)・換數字）segment table：0 號 base 1400、length 1000；1 號 6300、400；2 號 4300、400；3 號 3200、1100；4 號 4700、1000。下面的邏輯位址各對到哪個實體位址？(a) (2, 53) (b) (3, 852) (c) (1, 500) (d) (0, 999) (e) (4, 1000)
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：表和位址換了；多了 offset 剛好等於 length 的邊界情況。
@@ -7200,7 +8110,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-10" markdown="1">
 
-**考古變化 10.**（改自 105 Q3(1)・實際算）記憶體的空洞依序是 150K、350K、200K、500K、100K。依序來了 180K、90K、320K、210K 四個要求。first fit、best fit、worst fit 各會怎麼放？哪一種放得下全部？（從空洞的開頭切，剩下的部分還是空洞）
+**考古變化 10.**（改自 [105 Q3(1)](#ex-105-q3)・實際算）記憶體的空洞依序是 150K、350K、200K、500K、100K。依序來了 180K、90K、320K、210K 四個要求。first fit、best fit、worst fit 各會怎麼放？哪一種放得下全部？（從空洞的開頭切，剩下的部分還是空洞）
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要說出三種方法；這題用一組數字跑一次，看出三種方法的結果真的不一樣。
@@ -7215,7 +8125,7 @@ kernel 自己要記憶體時常用 buddy system：
 
 <div data-qid="u4-exam-11" markdown="1">
 
-**考古變化 11.**（改自 105 Q3(4)・實際算）kernel 用 buddy system 管理一塊 512 KB 的記憶體（位址 0 開始）。依序：A 要 60 KB、B 要 30 KB、C 要 100 KB，然後釋放 A、再釋放 B。每一步配到哪一塊？最後剩下哪些空的區塊？
+**考古變化 11.**（改自 [105 Q3(4)](#ex-105-q3)・實際算）kernel 用 buddy system 管理一塊 512 KB 的記憶體（位址 0 開始）。依序：A 要 60 KB、B 要 30 KB、C 要 100 KB，然後釋放 A、再釋放 B。每一步配到哪一塊？最後剩下哪些空的區塊？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要說明 buddy system；這題實際切一次、合併一次。
@@ -9596,7 +10506,7 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
 !!! example "102 Q5（14%，每小題 2%，答錯倒扣）：是非題"
     1. 「need-to-know 原則：程式、使用者、甚至系統只給剛好夠的權限……」：**錯**。這段話是 principle of **least privilege** 的定義（見上面的表）。
     2. 「四個條件任一個成立就一定死結」：**錯**，要四個**同時**成立（[3.2](#u3-more)）。
-    3. 「relocation register 是 1877、邏輯位址 123，實體位址 2000」：**對**（[4.5](#u4-alloc)）。
+    3. 「relocation register 是 1877、邏輯位址 123，實體位址 2000」：**對**（[4.1](#ex-102-q5-3)）。
     4. 「編譯器裡藏了 trap door，仔細檢查被編譯的程式的原始碼還是找得到」：**錯**。後門在**編譯器**裡，被編譯的程式原始碼完全正常，看它的原始碼找不到（Ken Thompson 的〈Reflections on Trusting Trust〉）。
     5. 「通訊的一方假裝成別人叫 man-in-the-middle」：**錯**，假裝成別人是 **masquerading**；中間人是攻擊者夾在兩方中間。
     6. 「RAID 0+1 兼顧效能（RAID 0）和可靠度（RAID 1），通常比 RAID 5 快」：**對**。
