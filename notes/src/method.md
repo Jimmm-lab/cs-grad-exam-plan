@@ -269,8 +269,8 @@ Dunlosky 等人在 2013 年整理了十種常見讀書方法的研究證據。�
 4. [Google Cloud Console](https://console.cloud.google.com/) 建一個專案 → **Google Auth Platform** → Get started：App name 隨意、User support email 選自己、Audience 選 **External**。
 5. **Branding**：Application home page 填 `https://jimmm-lab.github.io/cs-grad-exam-plan/`、Application privacy policy link 填 `https://jimmm-lab.github.io/cs-grad-exam-plan/privacy.html`，Authorized domains 加 `jimmm-lab.github.io` 和 `專案代號.supabase.co`，**不要上傳 logo**（上傳 logo 就要送 Google 審核）。接著 **Audience** → Publishing status 按 **Publish app**，改成 In production，任何 Google 帳號都能登入（只用到 email、基本資料，不需要 Google 審核）。如果只想讓特定的人用，就保持 Testing，把他們的 Gmail 加進 Test users（最多 100 個）。
 6. **Clients** → Create client → **Web application**：
-   - Authorized JavaScript origins：`https://jimmm-lab.github.io`
-   - Authorized redirect URIs：`https://專案代號.supabase.co/auth/v1/callback`（Supabase 的 Google 設定頁會顯示這個網址）
+    - Authorized JavaScript origins：`https://jimmm-lab.github.io`
+    - Authorized redirect URIs：`https://專案代號.supabase.co/auth/v1/callback`（Supabase 的 Google 設定頁會顯示這個網址）
 7. 複製 **Client ID** 和 **Client secret**，貼到 Supabase 的 **Authentication** → Sign In / Providers → **Google**，打開開關、Save。Client secret 只貼在這裡，不要給任何人。
 8. Supabase **Authentication** → **URL Configuration**：Site URL 填 `https://jimmm-lab.github.io/cs-grad-exam-plan/`，Redirect URLs 加 `https://jimmm-lab.github.io/cs-grad-exam-plan/**`。
 9. Supabase **Authentication** → Sign In / Providers：**Allow new users to sign up 保持開著**（每個人第一次用 Google 登入時會自動建立帳號）；**Email 關掉**（不然有人可以繞過 Google 直接註冊）。

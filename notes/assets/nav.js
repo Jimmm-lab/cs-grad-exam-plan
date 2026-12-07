@@ -14,6 +14,20 @@
   var slug = body.getAttribute("data-slug") || "";
   var aside = document.querySelector("aside.toc");
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // 標題搬到目錄、換單元按鈕用的內容：公式保留原始 TeX、包在 .arithmatex 裡（之後交給 MathJax 排版），
+  // 其他（包括程式碼）都當純文字。直接拿 textContent 的話，公式會以 \( \) 原始碼的樣子露出來
+  function label(el) {
+    var s = "";
+    Array.prototype.forEach.call(el.childNodes, function (n) {
+      if (n.nodeType === 3) s += esc(n.data);
+      else if (n.nodeType !== 1) return;
+      else if (n.classList.contains("arithmatex")) s += '<span class="arithmatex">' + esc(n.textContent) + "</span>";
+      else s += label(n);
+    });
+    return s.trim();
+  }
+  // 按鈕的說明文字（aria-label）只能是純文字：公式拿掉 \( \) 和大括號，例如 (AB)^-1
+  function plain(el) { return el.textContent.replace(/\\[()[\]]/g, "").replace(/[{}]/g, "").replace(/\s+/g, " ").trim(); }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
@@ -89,6 +103,9 @@
         // 沒有分單元的頁面（學習方法）：收集這個 ## 底下、到下一個 ## 之前的 ### 小節
         for (var n = h.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) if (n.tagName === "H3" && n.id) subs.push(n);
       }
+      // 單元標題裡有公式的話，目錄的連結也換成會排版的版本（build 產生的目錄只有原始 TeX）
+      if (h && h.querySelector(".arithmatex")) a.innerHTML = label(h);
+      li.dataset.name = plain(h || a);
       tocItems.push({ li: li, a: a, sec: sec });
       if (!subs.length) return;
       li.classList.add("has-sub");
@@ -97,13 +114,13 @@
       tg.className = "toc-tg";
       tg.setAttribute("aria-expanded", "false");
       tg.setAttribute("aria-controls", "tsub-" + id);
-      tg.setAttribute("aria-label", "展開「" + a.textContent.trim() + "」的小節");
+      tg.setAttribute("aria-label", "展開「" + li.dataset.name + "」的小節");
       tg.innerHTML = I("chevron");
       var wrap = document.createElement("div");
       wrap.className = "toc-subw";
       wrap.id = "tsub-" + id;
       wrap.innerHTML = '<div class="toc-subi"><ul class="toc-sub">' + Array.prototype.map.call(subs, function (x) {
-        return '<li><a href="#' + esc(x.id) + '">' + esc(x.textContent.trim()) + "</a></li>";
+        return '<li><a href="#' + esc(x.id) + '">' + label(x) + "</a></li>";
       }).join("") + "</ul></div>";
       li.appendChild(tg);
       li.appendChild(wrap);
@@ -125,7 +142,7 @@
     var tg = li.querySelector(".toc-tg");
     if (tg) {
       tg.setAttribute("aria-expanded", String(open));
-      tg.setAttribute("aria-label", (open ? "收起" : "展開") + "「" + li.querySelector("a").textContent.trim() + "」的小節");
+      tg.setAttribute("aria-label", (open ? "收起" : "展開") + "「" + (li.dataset.name || plain(li.querySelector("a"))) + "」的小節");
     }
   }
   function setDrawer(open) {
@@ -224,6 +241,15 @@
       if (w < (c.closest("td, th") ? cell : limit)) c.classList.add("mj-keep");
     });
   }
+  // 目錄裡的公式（例如「2.2 伴隨矩陣、(AB)⁻¹」）：MathJax 載入後排版一次；都很短，不讓它在中間換行
+  function typesetToc() {
+    if (!aside || !aside.querySelector(".arithmatex")) return;
+    typeset(aside).then(function (ok) {
+      if (ok) aside.querySelectorAll("mjx-container").forEach(function (c) { c.classList.add("mj-keep"); });
+    });
+  }
+  document.addEventListener("cgep:mathjax", typesetToc);
+  typesetToc();
   // 收起來的解答（details）裡的表，打開後才量得到寬度；單元還沒排版好就等排版完再一起處理
   document.addEventListener("toggle", function (e) {
     var d = e.target;
@@ -345,7 +371,8 @@
 
   /* ---------- 一次只顯示一個單元 ---------- */
   var KEY = "cgep:unit:" + slug;
-  var title = function (s) { var h = s.querySelector("h2"); return h ? h.textContent.trim() : ""; };
+  // 單元標題（HTML，裡面的公式跟著單元一起排版）
+  var title = function (s) { var h = s.querySelector("h2"); return h ? label(h) : ""; };
 
   // 每個單元最後加「上一單元／下一單元」
   secs.forEach(function (s, i) {
@@ -354,8 +381,8 @@
     pg.className = "pager";
     pg.setAttribute("aria-label", "換單元");
     pg.innerHTML =
-      (prev ? '<a class="pg-prev" href="#' + esc(prev.dataset.unit) + '">' + I("prev") + "<span><small>上一單元</small>" + esc(title(prev)) + "</span></a>" : "<span></span>") +
-      (next ? '<a class="pg-next" href="#' + esc(next.dataset.unit) + '"><span><small>下一單元</small>' + esc(title(next)) + "</span>" + I("next") + "</a>" : "<span></span>");
+      (prev ? '<a class="pg-prev" href="#' + esc(prev.dataset.unit) + '">' + I("prev") + "<span><small>上一單元</small>" + title(prev) + "</span></a>" : "<span></span>") +
+      (next ? '<a class="pg-next" href="#' + esc(next.dataset.unit) + '"><span><small>下一單元</small>' + title(next) + "</span>" + I("next") + "</a>" : "<span></span>");
     s.appendChild(pg);
   });
 

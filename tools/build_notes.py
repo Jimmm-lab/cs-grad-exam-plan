@@ -176,7 +176,10 @@ if __name__ == "__main__":
     if bust(t, ROOT) != t:
         idx.write_text(bust(t, ROOT), encoding="utf-8")
         print("updated asset versions in index.html")
-    # 手寫筆跡和作答紀錄是用題目 id 存的：建完檢查舊題目的 id 有沒有被挪動（tools/check_quiz_ids.py）
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    # 原始檔裡會排錯、畫面上露出原始符號的寫法（清單前少空行、縮排不對、表格裡公式的 | ……）：列出來（tools/check_markdown.py）
+    import check_markdown
+    check_markdown.main()
+    # 手寫筆跡和作答紀錄是用題目 id 存的：建完檢查舊題目的 id 有沒有被挪動（tools/check_quiz_ids.py）
     import check_quiz_ids
     sys.exit(check_quiz_ids.main())

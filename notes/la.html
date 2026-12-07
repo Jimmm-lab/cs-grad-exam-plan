@@ -6074,7 +6074,8 @@ window.MathJax = {
     // 選擇題整題包在 .mcq 裡：題號從外框的第一段拿，往前找標題也從外框開始
     var box = d.closest(".mcq");
     var prev = box ? box.querySelector("p") : d.previousElementSibling;
-    if (prev) { var s = prev.querySelector("strong"); if (s) label = s.textContent.replace(/[.．。:：]$/, "").slice(0, 16); }
+    // 錯題清單的標籤是純文字：粗體裡有公式的話拿掉 \( \)，不然會看到原始碼
+    if (prev) { var s = prev.querySelector("strong"); if (s) label = s.textContent.replace(/\\[()]/g, "").replace(/[.．。:：]$/, "").slice(0, 16); }
     // 穩定的 id：前一個有 id 的標題 + 在該標題下的第幾題（之後插入新內容也不會打亂舊紀錄）。
     // 後來插進舊題目前面的題目，用 <div data-qid="..."> 給固定的 id，不算進編號，舊題目的 id 就不會變
     var fixed = d.closest("[data-qid]"), id;
@@ -6108,7 +6109,7 @@ window.MathJax = {
     bar.hidden = false;
     document.getElementById("qb-num").textContent = done + " / " + quizzes.length;
     document.getElementById("qb-txt").textContent = "已作答，答錯 " + wrong.length + " 題";
-    document.getElementById("qb-wrong").innerHTML = wrong.map(function (d) { return '<a href="#' + d.id + '">' + d.dataset.label + "</a>"; }).join("");
+    document.getElementById("qb-wrong").innerHTML = wrong.map(function (d) { return '<a href="#' + d.id + '">' + d.dataset.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</a>"; }).join("");
   }
   // 選擇題：.mcq 裡的編號清單變成可以點的選項，選了馬上對答案，並記成「答對／答錯」（跟小考紀錄一樣）
   var mcqs = [];
@@ -6165,7 +6166,7 @@ window.MathJax = {
 <script src="assets/ink.js?v=8db01c9f"></script>
 <script src="assets/viz.js?v=1e5c289a"></script>
 <script src="assets/glide.js?v=93f8e086"></script>
-<script src="assets/nav.js?v=d2fdf3b7"></script>
+<script src="assets/nav.js?v=8aa8af52"></script>
 <script src="assets/avatars.js?v=9ec06a79"></script>
 <script src="assets/supabase-config.js?v=c59adce0"></script>
 <script src="assets/sync.js?v=ec20ed5f"></script>

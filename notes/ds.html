@@ -1125,7 +1125,7 @@ f(3) 回來，印 3</code></pre>
 </div>
 <h3 id="u1-3">1.3 遞迴</h3>
 <div class="admonition example">
-<p class="admonition-title">111 Q1b（10%）：<code>g(a,0,2)</code> 對 \"abcde\" 做交換遞迴</p>
+<p class="admonition-title">111 Q1b（10%）：<code>g(a,0,2)</code> 對 "abcde" 做交換遞迴</p>
 <p>這是<strong>產生排列</strong>的經典寫法：位置 <span class="arithmatex">\(k\)</span> 輪流和 <span class="arithmatex">\(k..m\)</span> 交換，遞迴處理 <span class="arithmatex">\(k+1\)</span>，再換回來。<span class="arithmatex">\(m=2\)</span>，所以只排前 3 個字母。</p>
 <p>呼叫樹（只寫印出的結果）：</p>
 <ul>
@@ -1195,7 +1195,7 @@ f(3) 回來，印 3</code></pre>
 <p class="admonition-title">113 Q1b（10%）：分治求最大值 <code>max(1,5)</code>，每次呼叫結束都 <code>cout &lt;&lt; b</code></p>
 <p>x[1..5] ＝ 5, 3, 9, 7, 4。<strong>陷阱</strong>：<code>if (c &gt; max(mid+1,right))</code> 不成立時，<code>else</code> 又呼叫一次 <code>max(mid+1,right)</code>，那個子樹會<strong>被執行兩次、印兩次</strong>。</p>
 <ul>
-<li>max(1,5)：mid 3</li>
+<li>max(1,5)：mid 3<ul>
 <li>max(1,3)：mid 2<ul>
 <li>max(1,2)：mid 1 → max(1,1) 印 <strong>5</strong>、max(2,2) 印 <strong>3</strong>，5&gt;3 → 印 <strong>5</strong></li>
 <li>max(3,3) 印 <strong>9</strong>；5&gt;9 不成立 → 再呼叫 max(3,3) 印 <strong>9</strong>；印 <strong>9</strong></li>
@@ -1203,6 +1203,8 @@ f(3) 回來，印 3</code></pre>
 </li>
 <li>max(4,5)：max(4,4) 印 <strong>7</strong>、max(5,5) 印 <strong>4</strong>，7&gt;4 → 印 <strong>7</strong></li>
 <li>9&gt;7 成立 → 印 <strong>9</strong></li>
+</ul>
+</li>
 </ul>
 <p><strong>答案</strong>：<code>5 3 5 9 9 9 7 4 7 9</code></p>
 </div>
@@ -2611,7 +2613,7 @@ swap(A[i + 1], A[r]);</code></pre>
 <p><strong>T-2.</strong> 0-based heap 陣列中，index 5 的父節點是幾號？index 1 的子節點呢？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p>父節點 <span class="arithmatex">\(\lfloor(5-1)/2\rfloor=\lfloor4/2\rfloor=\)</span> <strong>2</strong>；index 1 的子節點是 <span class="arithmatex">\(2\cdot1+1=\)</span> <strong>3</strong> 和 <span class="arithmatex">\(2\cdot1+2=\)</span> <strong>4</strong>。檢查：index 2 的子節點是 <span class="arithmatex">\(5、6\)</span>，所以 5 的父節點確實是 2。</p>
+<p>父節點 <span class="arithmatex">\(\lfloor(5-1)/2\rfloor=\lfloor4/2\rfloor=\)</span> <strong>2</strong>；index 1 的子節點是 <span class="arithmatex">\(2\cdot1+1=\)</span> <strong>3</strong> 和 <span class="arithmatex">\(2\cdot1+2=\)</span> <strong>4</strong>。檢查：index 2 的子節點是 <span class="arithmatex">\(5\)</span>、<span class="arithmatex">\(6\)</span>，所以 5 的父節點確實是 2。</p>
 </details>
 <p><strong>T-3.</strong> 為什麼 quick sort 對「已經排好」的資料最慢？</p>
 <details class="quiz">
@@ -4090,11 +4092,15 @@ swap(A[i + 1], A[r]);</code></pre>
 <p class="admonition-title">115 Q6（10%）：inorder ABCDEFGHIJ、postorder ABDCGIHJFE，求 preorder</p>
 <ol>
 <li>postorder 最後是 <strong>E</strong> → 根。inorder 切成左 ABCD、右 FGHIJ。</li>
-<li>左子樹的 postorder 是 ABDC，根 <strong>C</strong>；inorder ABCD 切成左 AB、右 D。
-   - AB 的 postorder 是 AB，根 <strong>B</strong>，左子節點 A。</li>
-<li>右子樹的 postorder 是 GIHJF，根 <strong>F</strong>；inorder FGHIJ → 左空、右 GHIJ。
-   - GHIJ 的 postorder GIHJ，根 <strong>J</strong>；inorder 左 GHI。
-   - GHI 的 postorder GIH，根 <strong>H</strong>，左 G、右 I。</li>
+<li>左子樹的 postorder 是 ABDC，根 <strong>C</strong>；inorder ABCD 切成左 AB、右 D。<ul>
+<li>AB 的 postorder 是 AB，根 <strong>B</strong>，左子節點 A。</li>
+</ul>
+</li>
+<li>右子樹的 postorder 是 GIHJF，根 <strong>F</strong>；inorder FGHIJ → 左空、右 GHIJ。<ul>
+<li>GHIJ 的 postorder GIHJ，根 <strong>J</strong>；inorder 左 GHI。</li>
+<li>GHI 的 postorder GIH，根 <strong>H</strong>，左 G、右 I。</li>
+</ul>
+</li>
 </ol>
 <p>preorder（根左右）：<strong>E C B A D F J H G I</strong></p>
 </div>
@@ -10295,7 +10301,7 @@ swap(A[i + 1], A[r]);</code></pre>
 <p class="admonition-title">105 Q7(3)（3%）、107 Q6(2)（2%）：B⁺-tree、B*-tree、2-3-4 tree</p>
 <ul>
 <li><strong>B⁺-tree</strong>：所有資料都放在<strong>葉子</strong>，內部節點只放 key 的副本當索引（分支數更大）；葉子用指標串成一條，<strong>範圍查詢、依序讀取</strong>很快。資料庫和檔案系統最常用。</li>
-<li>**B<em>-tree</em><strong>節點至少要</strong>*2/3 滿**（一般 B-tree 是 1/2）。節點滿了先把 key 分給旁邊的兄弟，兩個都滿了才把兩個節點切成三個。空間利用率比較高、樹比較矮。</li>
+<li><strong>B*-tree</strong>：節點至少要 <strong>2/3 滿</strong>（一般 B-tree 是 1/2）。節點滿了先把 key 分給旁邊的兄弟，兩個都滿了才把兩個節點切成三個。空間利用率比較高、樹比較矮。</li>
 <li><strong>2-3-4 tree</strong>：<span class="arithmatex">\(t=2\)</span> 的 B-tree，每個節點 1～3 個 key、2～4 個孩子。它跟紅黑樹可以互相轉換：一個 2-3-4 節點 ＝ 一個黑色節點加上最多兩個紅色孩子。</li>
 </ul>
 </div>
@@ -11590,7 +11596,8 @@ swap(A[i + 1], A[r]);</code></pre>
     // 選擇題整題包在 .mcq 裡：題號從外框的第一段拿，往前找標題也從外框開始
     var box = d.closest(".mcq");
     var prev = box ? box.querySelector("p") : d.previousElementSibling;
-    if (prev) { var s = prev.querySelector("strong"); if (s) label = s.textContent.replace(/[.．。:：]$/, "").slice(0, 16); }
+    // 錯題清單的標籤是純文字：粗體裡有公式的話拿掉 \( \)，不然會看到原始碼
+    if (prev) { var s = prev.querySelector("strong"); if (s) label = s.textContent.replace(/\\[()]/g, "").replace(/[.．。:：]$/, "").slice(0, 16); }
     // 穩定的 id：前一個有 id 的標題 + 在該標題下的第幾題（之後插入新內容也不會打亂舊紀錄）。
     // 後來插進舊題目前面的題目，用 <div data-qid="..."> 給固定的 id，不算進編號，舊題目的 id 就不會變
     var fixed = d.closest("[data-qid]"), id;
@@ -11624,7 +11631,7 @@ swap(A[i + 1], A[r]);</code></pre>
     bar.hidden = false;
     document.getElementById("qb-num").textContent = done + " / " + quizzes.length;
     document.getElementById("qb-txt").textContent = "已作答，答錯 " + wrong.length + " 題";
-    document.getElementById("qb-wrong").innerHTML = wrong.map(function (d) { return '<a href="#' + d.id + '">' + d.dataset.label + "</a>"; }).join("");
+    document.getElementById("qb-wrong").innerHTML = wrong.map(function (d) { return '<a href="#' + d.id + '">' + d.dataset.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</a>"; }).join("");
   }
   // 選擇題：.mcq 裡的編號清單變成可以點的選項，選了馬上對答案，並記成「答對／答錯」（跟小考紀錄一樣）
   var mcqs = [];
@@ -11681,7 +11688,7 @@ swap(A[i + 1], A[r]);</code></pre>
 <script src="assets/ink.js?v=8db01c9f"></script>
 <script src="assets/viz.js?v=1e5c289a"></script>
 <script src="assets/glide.js?v=93f8e086"></script>
-<script src="assets/nav.js?v=d2fdf3b7"></script>
+<script src="assets/nav.js?v=8aa8af52"></script>
 <script src="assets/avatars.js?v=9ec06a79"></script>
 <script src="assets/supabase-config.js?v=c59adce0"></script>
 <script src="assets/sync.js?v=ec20ed5f"></script>

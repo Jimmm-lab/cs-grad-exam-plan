@@ -925,9 +925,11 @@ window.MathJax = {
 <ol start="4">
 <li><a href="https://console.cloud.google.com/">Google Cloud Console</a> 建一個專案 → <strong>Google Auth Platform</strong> → Get started：App name 隨意、User support email 選自己、Audience 選 <strong>External</strong>。</li>
 <li><strong>Branding</strong>：Application home page 填 <code>https://jimmm-lab.github.io/cs-grad-exam-plan/</code>、Application privacy policy link 填 <code>https://jimmm-lab.github.io/cs-grad-exam-plan/privacy.html</code>，Authorized domains 加 <code>jimmm-lab.github.io</code> 和 <code>專案代號.supabase.co</code>，<strong>不要上傳 logo</strong>（上傳 logo 就要送 Google 審核）。接著 <strong>Audience</strong> → Publishing status 按 <strong>Publish app</strong>，改成 In production，任何 Google 帳號都能登入（只用到 email、基本資料，不需要 Google 審核）。如果只想讓特定的人用，就保持 Testing，把他們的 Gmail 加進 Test users（最多 100 個）。</li>
-<li><strong>Clients</strong> → Create client → <strong>Web application</strong>：
-   - Authorized JavaScript origins：<code>https://jimmm-lab.github.io</code>
-   - Authorized redirect URIs：<code>https://專案代號.supabase.co/auth/v1/callback</code>（Supabase 的 Google 設定頁會顯示這個網址）</li>
+<li><strong>Clients</strong> → Create client → <strong>Web application</strong>：<ul>
+<li>Authorized JavaScript origins：<code>https://jimmm-lab.github.io</code></li>
+<li>Authorized redirect URIs：<code>https://專案代號.supabase.co/auth/v1/callback</code>（Supabase 的 Google 設定頁會顯示這個網址）</li>
+</ul>
+</li>
 <li>複製 <strong>Client ID</strong> 和 <strong>Client secret</strong>，貼到 Supabase 的 <strong>Authentication</strong> → Sign In / Providers → <strong>Google</strong>，打開開關、Save。Client secret 只貼在這裡，不要給任何人。</li>
 <li>Supabase <strong>Authentication</strong> → <strong>URL Configuration</strong>：Site URL 填 <code>https://jimmm-lab.github.io/cs-grad-exam-plan/</code>，Redirect URLs 加 <code>https://jimmm-lab.github.io/cs-grad-exam-plan/**</code>。</li>
 <li>Supabase <strong>Authentication</strong> → Sign In / Providers：<strong>Allow new users to sign up 保持開著</strong>（每個人第一次用 Google 登入時會自動建立帳號）；<strong>Email 關掉</strong>（不然有人可以繞過 Google 直接註冊）。</li>
@@ -1119,7 +1121,8 @@ window.MathJax = {
     // 選擇題整題包在 .mcq 裡：題號從外框的第一段拿，往前找標題也從外框開始
     var box = d.closest(".mcq");
     var prev = box ? box.querySelector("p") : d.previousElementSibling;
-    if (prev) { var s = prev.querySelector("strong"); if (s) label = s.textContent.replace(/[.．。:：]$/, "").slice(0, 16); }
+    // 錯題清單的標籤是純文字：粗體裡有公式的話拿掉 \( \)，不然會看到原始碼
+    if (prev) { var s = prev.querySelector("strong"); if (s) label = s.textContent.replace(/\\[()]/g, "").replace(/[.．。:：]$/, "").slice(0, 16); }
     // 穩定的 id：前一個有 id 的標題 + 在該標題下的第幾題（之後插入新內容也不會打亂舊紀錄）。
     // 後來插進舊題目前面的題目，用 <div data-qid="..."> 給固定的 id，不算進編號，舊題目的 id 就不會變
     var fixed = d.closest("[data-qid]"), id;
@@ -1153,7 +1156,7 @@ window.MathJax = {
     bar.hidden = false;
     document.getElementById("qb-num").textContent = done + " / " + quizzes.length;
     document.getElementById("qb-txt").textContent = "已作答，答錯 " + wrong.length + " 題";
-    document.getElementById("qb-wrong").innerHTML = wrong.map(function (d) { return '<a href="#' + d.id + '">' + d.dataset.label + "</a>"; }).join("");
+    document.getElementById("qb-wrong").innerHTML = wrong.map(function (d) { return '<a href="#' + d.id + '">' + d.dataset.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</a>"; }).join("");
   }
   // 選擇題：.mcq 裡的編號清單變成可以點的選項，選了馬上對答案，並記成「答對／答錯」（跟小考紀錄一樣）
   var mcqs = [];
@@ -1210,7 +1213,7 @@ window.MathJax = {
 <script src="assets/ink.js?v=8db01c9f"></script>
 <script src="assets/viz.js?v=1e5c289a"></script>
 <script src="assets/glide.js?v=93f8e086"></script>
-<script src="assets/nav.js?v=d2fdf3b7"></script>
+<script src="assets/nav.js?v=8aa8af52"></script>
 <script src="assets/avatars.js?v=9ec06a79"></script>
 <script src="assets/supabase-config.js?v=c59adce0"></script>
 <script src="assets/sync.js?v=ec20ed5f"></script>

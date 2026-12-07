@@ -3389,10 +3389,12 @@ for i = 1 to 12
 <li><strong>另一個看法（長除法）</strong>：<span class="arithmatex">\(1\div{(1-x)}\)</span>，商的第一項是 1、餘 <span class="arithmatex">\(x\)</span>；再除，商 <span class="arithmatex">\(x\)</span>、餘 <span class="arithmatex">\(x^2\)</span>；再除，商 <span class="arithmatex">\(x^2\)</span>、餘 <span class="arithmatex">\(x^3\)</span>……商就是 <span class="arithmatex">\(1+x+x^2+\cdots\)</span>，永遠除不完。</li>
 <li><strong>不用擔心收斂</strong>：生成函數裡的 <span class="arithmatex">\(x\)</span> 只是用來「標記第幾項」的記號，我們只看係數，從來不把 <span class="arithmatex">\(x\)</span> 代成數字，所以不需要 <span class="arithmatex">\(|x|\lt 1\)</span> 這種條件。（真的代 <span class="arithmatex">\(x=\frac12\)</span> 也對得上：<span class="arithmatex">\(1+\frac12+\frac14+\cdots=2=\frac{1}{1-\frac12}\)</span>。）</li>
 </ul>
-<p><strong>表格的其他列都從它變出來</strong>：
-- 把 <span class="arithmatex">\(x\)</span> 換成 <span class="arithmatex">\(x^2\)</span>：<span class="arithmatex">\(\frac1{1-x^2}=1+x^2+x^4+\cdots\)</span>，只剩偶數次方 → 「偶數個」。
-- 整個乘上 <span class="arithmatex">\(x\)</span>：<span class="arithmatex">\(\frac{x}{1-x}=x+x^2+x^3+\cdots\)</span>，每一項往後移一格，少了 <span class="arithmatex">\(x^0\)</span> → 「至少 1 個」。
-- 把 <span class="arithmatex">\(x\)</span> 換成 <span class="arithmatex">\(ax\)</span>：<span class="arithmatex">\(\frac1{1-ax}=1+ax+a^2x^2+\cdots\)</span>，<span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(a^n\)</span>（<a href="#u3-3">3.3</a> 的部分分式一直用到它）。</p>
+<p><strong>表格的其他列都從它變出來</strong>：</p>
+<ul>
+<li>把 <span class="arithmatex">\(x\)</span> 換成 <span class="arithmatex">\(x^2\)</span>：<span class="arithmatex">\(\frac1{1-x^2}=1+x^2+x^4+\cdots\)</span>，只剩偶數次方 → 「偶數個」。</li>
+<li>整個乘上 <span class="arithmatex">\(x\)</span>：<span class="arithmatex">\(\frac{x}{1-x}=x+x^2+x^3+\cdots\)</span>，每一項往後移一格，少了 <span class="arithmatex">\(x^0\)</span> → 「至少 1 個」。</li>
+<li>把 <span class="arithmatex">\(x\)</span> 換成 <span class="arithmatex">\(ax\)</span>：<span class="arithmatex">\(\frac1{1-ax}=1+ax+a^2x^2+\cdots\)</span>，<span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(a^n\)</span>（<a href="#u3-3">3.3</a> 的部分分式一直用到它）。</li>
+</ul>
 <p><strong>兩種東西都不限</strong>：<span class="arithmatex">\(\frac1{(1-x)^2}={(1+x+x^2+\cdots)}{(1+x+x^2+\cdots)}\)</span>。要湊出 <span class="arithmatex">\(x^n\)</span>，第一個因子挑 <span class="arithmatex">\(x^i\)</span>、第二個因子就要挑 <span class="arithmatex">\(x^{n-i}\)</span>，<span class="arithmatex">\(i=0,1,\dots,n\)</span> 共 <span class="arithmatex">\(n+1\)</span> 種挑法，所以</p>
 <div class="arithmatex">\[\frac1{(1-x)^2}=1+2x+3x^2+4x^3+\cdots\]</div>
 <p><span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(n+1\)</span>，跟星星與隔板一樣（<span class="arithmatex">\(n\)</span> 顆星、1 根隔板，<span class="arithmatex">\(\binom{n+1}{1}=n+1\)</span>）。<span class="arithmatex">\(k\)</span> 種東西的一般公式在 <a href="#u3-1">3.1</a>。</p>
@@ -3582,10 +3584,12 @@ for i = 1 to 12
 </tbody>
 </table>
 <p>例如 <span class="arithmatex">\(\frac1{(1-x)^4}\)</span> 的 <span class="arithmatex">\(x^5\)</span>：公式給 <span class="arithmatex">\(\binom{5+3}{3}=\binom83=56\)</span>；用表格算，是上一列從 <span class="arithmatex">\(x^0\)</span> 加到 <span class="arithmatex">\(x^5\)</span>：<span class="arithmatex">\({1+3+6+10+15+21=56}\)</span>，兩種算法一樣。這些數就是巴斯卡三角形的斜線。</p>
-<p><strong>常見的變形</strong>：
-- <span class="arithmatex">\(\frac1{(1-ax)^k}\)</span>：把 <span class="arithmatex">\(x\)</span> 換成 <span class="arithmatex">\(ax\)</span>，係數是 <span class="arithmatex">\(\binom{n+k-1}{n}a^n\)</span>。例：<span class="arithmatex">\(\frac1{(1-2x)^3}\)</span> 的 <span class="arithmatex">\(x^2\)</span> 係數是 <span class="arithmatex">\(\binom42\times2^2=24\)</span>。
-- <span class="arithmatex">\(\frac1{(1+x)^k}\)</span>：<span class="arithmatex">\(a=-1\)</span>，係數是 <span class="arithmatex">\(\binom{n+k-1}{n}{(-1)^n}\)</span>，正負交替。
-- <span class="arithmatex">\(\frac{x^m}{(1-x)^k}\)</span>：先往後移 <span class="arithmatex">\(m\)</span> 格（<a href="#u3-3">3.3</a>），<span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(\binom{n-m+k-1}{k-1}\)</span>（<span class="arithmatex">\(n\ge m\)</span>；<span class="arithmatex">\(n\lt m\)</span> 時是 0）。</p>
+<p><strong>常見的變形</strong>：</p>
+<ul>
+<li><span class="arithmatex">\(\frac1{(1-ax)^k}\)</span>：把 <span class="arithmatex">\(x\)</span> 換成 <span class="arithmatex">\(ax\)</span>，係數是 <span class="arithmatex">\(\binom{n+k-1}{n}a^n\)</span>。例：<span class="arithmatex">\(\frac1{(1-2x)^3}\)</span> 的 <span class="arithmatex">\(x^2\)</span> 係數是 <span class="arithmatex">\(\binom42\times2^2=24\)</span>。</li>
+<li><span class="arithmatex">\(\frac1{(1+x)^k}\)</span>：<span class="arithmatex">\(a=-1\)</span>，係數是 <span class="arithmatex">\(\binom{n+k-1}{n}{(-1)^n}\)</span>，正負交替。</li>
+<li><span class="arithmatex">\(\frac{x^m}{(1-x)^k}\)</span>：先往後移 <span class="arithmatex">\(m\)</span> 格（<a href="#u3-3">3.3</a>），<span class="arithmatex">\(x^n\)</span> 的係數是 <span class="arithmatex">\(\binom{n-m+k-1}{k-1}\)</span>（<span class="arithmatex">\(n\ge m\)</span>；<span class="arithmatex">\(n\lt m\)</span> 時是 0）。</li>
+</ul>
 <p><strong>怎麼記</strong>：「<span class="arithmatex">\(k\)</span> 種東西、可以重複、選 <span class="arithmatex">\(n\)</span> 個」有 <span class="arithmatex">\(\binom{n+k-1}{n}\)</span> 種。<span class="arithmatex">\(k\)</span> 是分母的次方（幾種東西），<span class="arithmatex">\(n\)</span> 是要的次方（選幾個）。</p>
 <p>（有些課本用<strong>廣義二項式定理</strong>：<span class="arithmatex">\({(1-x)^{-k}}=\sum_n\binom{-k}{n}{(-x)^n}\)</span>，而 <span class="arithmatex">\(\binom{-k}{n}{(-1)^n}=\frac{k{(k+1)}\cdots{(k+n-1)}}{n!}=\binom{n+k-1}{n}\)</span>，結果一樣。考試寫星星與隔板的理由就夠了。）</p>
 <h4 id="_26">三個常用的和</h4>
@@ -8316,7 +8320,7 @@ for i = 1 to 12
 </ol>
 <details class="quiz">
 <summary>看解析</summary>
-<p><strong>A</strong>。$\lt $ 不反身（<span class="arithmatex">\(a\lt a\)</span> 不成立）。它叫嚴格偏序（strict order），Hasse 圖畫的就是它，但偏序的定義要求反身。</p>
+<p><strong>A</strong>。<span class="arithmatex">\(\lt\)</span> 不反身（<span class="arithmatex">\(a\lt a\)</span> 不成立）。它叫嚴格偏序（strict order），Hasse 圖畫的就是它，但偏序的定義要求反身。</p>
 </details>
 </div>
 <div class="mcq" data-ans="4">
@@ -9138,7 +9142,7 @@ for i = 1 to 12
 </ul>
 <p>我用程式把 7 的所有分割列出來，平方和是 17 的只有 3＋2＋2。</p>
 </details>
-<p><strong>考古變化 9.</strong>（改自 <a href="#ex-104-q1a">104 Q1(a)</a>・延伸判斷）下面哪些是偏序？不是的話，說出哪個性質不成立。(a) <span class="arithmatex">\(\mathbb Z\)</span> 上的 <span class="arithmatex">\(\le\)</span> (b) <span class="arithmatex">\(\mathbb Z\)</span> 上的 $\lt $ (c) <span class="arithmatex">\(\mathbb Z^+\)</span> 上的整除 (d) <span class="arithmatex">\(\mathbb Z-\{0\}\)</span> 上的整除</p>
+<p><strong>考古變化 9.</strong>（改自 <a href="#ex-104-q1a">104 Q1(a)</a>・延伸判斷）下面哪些是偏序？不是的話，說出哪個性質不成立。(a) <span class="arithmatex">\(\mathbb Z\)</span> 上的 <span class="arithmatex">\(\le\)</span> (b) <span class="arithmatex">\(\mathbb Z\)</span> 上的 <span class="arithmatex">\(\lt\)</span> (c) <span class="arithmatex">\(\mathbb Z^+\)</span> 上的整除 (d) <span class="arithmatex">\(\mathbb Z-\{0\}\)</span> 上的整除</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -10631,7 +10635,7 @@ for i = 1 to 12
 <tbody>
 <tr>
 <td>邊數、度數</td>
-<td>握手定理 $\sum\deg=2</td>
+<td>握手定理 <span class="arithmatex">\(\sum\deg=2\lvert E\rvert\)</span>；奇數度的點有偶數個</td>
 </tr>
 <tr>
 <td>樹</td>
@@ -12205,7 +12209,8 @@ for i = 1 to 12
     // 選擇題整題包在 .mcq 裡：題號從外框的第一段拿，往前找標題也從外框開始
     var box = d.closest(".mcq");
     var prev = box ? box.querySelector("p") : d.previousElementSibling;
-    if (prev) { var s = prev.querySelector("strong"); if (s) label = s.textContent.replace(/[.．。:：]$/, "").slice(0, 16); }
+    // 錯題清單的標籤是純文字：粗體裡有公式的話拿掉 \( \)，不然會看到原始碼
+    if (prev) { var s = prev.querySelector("strong"); if (s) label = s.textContent.replace(/\\[()]/g, "").replace(/[.．。:：]$/, "").slice(0, 16); }
     // 穩定的 id：前一個有 id 的標題 + 在該標題下的第幾題（之後插入新內容也不會打亂舊紀錄）。
     // 後來插進舊題目前面的題目，用 <div data-qid="..."> 給固定的 id，不算進編號，舊題目的 id 就不會變
     var fixed = d.closest("[data-qid]"), id;
@@ -12239,7 +12244,7 @@ for i = 1 to 12
     bar.hidden = false;
     document.getElementById("qb-num").textContent = done + " / " + quizzes.length;
     document.getElementById("qb-txt").textContent = "已作答，答錯 " + wrong.length + " 題";
-    document.getElementById("qb-wrong").innerHTML = wrong.map(function (d) { return '<a href="#' + d.id + '">' + d.dataset.label + "</a>"; }).join("");
+    document.getElementById("qb-wrong").innerHTML = wrong.map(function (d) { return '<a href="#' + d.id + '">' + d.dataset.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</a>"; }).join("");
   }
   // 選擇題：.mcq 裡的編號清單變成可以點的選項，選了馬上對答案，並記成「答對／答錯」（跟小考紀錄一樣）
   var mcqs = [];
@@ -12296,7 +12301,7 @@ for i = 1 to 12
 <script src="assets/ink.js?v=8db01c9f"></script>
 <script src="assets/viz.js?v=1e5c289a"></script>
 <script src="assets/glide.js?v=93f8e086"></script>
-<script src="assets/nav.js?v=d2fdf3b7"></script>
+<script src="assets/nav.js?v=8aa8af52"></script>
 <script src="assets/avatars.js?v=9ec06a79"></script>
 <script src="assets/supabase-config.js?v=c59adce0"></script>
 <script src="assets/sync.js?v=ec20ed5f"></script>

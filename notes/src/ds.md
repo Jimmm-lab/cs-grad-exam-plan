@@ -292,7 +292,7 @@ f(2): 回來，印 2
 
 ### 1.3 遞迴 {#u1-3}
 
-!!! example "111 Q1b（10%）：`g(a,0,2)` 對 \"abcde\" 做交換遞迴"
+!!! example "111 Q1b（10%）：`g(a,0,2)` 對 "abcde" 做交換遞迴"
     這是**產生排列**的經典寫法：位置 $k$ 輪流和 $k..m$ 交換，遞迴處理 $k+1$，再換回來。$m=2$，所以只排前 3 個字母。
 
     呼叫樹（只寫印出的結果）：
@@ -323,11 +323,11 @@ f(2): 回來，印 2
     x[1..5] ＝ 5, 3, 9, 7, 4。**陷阱**：`if (c > max(mid+1,right))` 不成立時，`else` 又呼叫一次 `max(mid+1,right)`，那個子樹會**被執行兩次、印兩次**。
 
     - max(1,5)：mid 3
-      - max(1,3)：mid 2
-        - max(1,2)：mid 1 → max(1,1) 印 **5**、max(2,2) 印 **3**，5>3 → 印 **5**
-        - max(3,3) 印 **9**；5>9 不成立 → 再呼叫 max(3,3) 印 **9**；印 **9**
-      - max(4,5)：max(4,4) 印 **7**、max(5,5) 印 **4**，7>4 → 印 **7**
-      - 9>7 成立 → 印 **9**
+        - max(1,3)：mid 2
+            - max(1,2)：mid 1 → max(1,1) 印 **5**、max(2,2) 印 **3**，5>3 → 印 **5**
+            - max(3,3) 印 **9**；5>9 不成立 → 再呼叫 max(3,3) 印 **9**；印 **9**
+        - max(4,5)：max(4,4) 印 **7**、max(5,5) 印 **4**，7>4 → 印 **7**
+        - 9>7 成立 → 印 **9**
 
     **答案**：`5 3 5 9 9 9 7 4 7 9`
 
@@ -1430,7 +1430,7 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
 **T-2.** 0-based heap 陣列中，index 5 的父節點是幾號？index 1 的子節點呢？
 
 ??? quiz "看答案"
-    父節點 $\lfloor(5-1)/2\rfloor=\lfloor4/2\rfloor=$ **2**；index 1 的子節點是 $2\cdot1+1=$ **3** 和 $2\cdot1+2=$ **4**。檢查：index 2 的子節點是 $5、6$，所以 5 的父節點確實是 2。
+    父節點 $\lfloor(5-1)/2\rfloor=\lfloor4/2\rfloor=$ **2**；index 1 的子節點是 $2\cdot1+1=$ **3** 和 $2\cdot1+2=$ **4**。檢查：index 2 的子節點是 $5$、$6$，所以 5 的父節點確實是 2。
 
 **T-3.** 為什麼 quick sort 對「已經排好」的資料最慢？
 
@@ -2356,10 +2356,10 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
 !!! example "115 Q6（10%）：inorder ABCDEFGHIJ、postorder ABDCGIHJFE，求 preorder"
     1. postorder 最後是 **E** → 根。inorder 切成左 ABCD、右 FGHIJ。
     2. 左子樹的 postorder 是 ABDC，根 **C**；inorder ABCD 切成左 AB、右 D。
-       - AB 的 postorder 是 AB，根 **B**，左子節點 A。
+        - AB 的 postorder 是 AB，根 **B**，左子節點 A。
     3. 右子樹的 postorder 是 GIHJF，根 **F**；inorder FGHIJ → 左空、右 GHIJ。
-       - GHIJ 的 postorder GIHJ，根 **J**；inorder 左 GHI。
-       - GHI 的 postorder GIH，根 **H**，左 G、右 I。
+        - GHIJ 的 postorder GIHJ，根 **J**；inorder 左 GHI。
+        - GHI 的 postorder GIH，根 **H**，左 G、右 I。
 
     preorder（根左右）：**E C B A D F J H G I**
 
@@ -6103,7 +6103,7 @@ CLRS 的做法是**往下走的時候，遇到滿的節點（$2t-1$ 個 key）�
 
 !!! example "105 Q7(3)（3%）、107 Q6(2)（2%）：B⁺-tree、B*-tree、2-3-4 tree"
     - **B⁺-tree**：所有資料都放在**葉子**，內部節點只放 key 的副本當索引（分支數更大）；葉子用指標串成一條，**範圍查詢、依序讀取**很快。資料庫和檔案系統最常用。
-    - **B*-tree**：節點至少要 **2/3 滿**（一般 B-tree 是 1/2）。節點滿了先把 key 分給旁邊的兄弟，兩個都滿了才把兩個節點切成三個。空間利用率比較高、樹比較矮。
+    - **B\*-tree**：節點至少要 **2/3 滿**（一般 B-tree 是 1/2）。節點滿了先把 key 分給旁邊的兄弟，兩個都滿了才把兩個節點切成三個。空間利用率比較高、樹比較矮。
     - **2-3-4 tree**：$t=2$ 的 B-tree，每個節點 1～3 個 key、2～4 個孩子。它跟紅黑樹可以互相轉換：一個 2-3-4 節點 ＝ 一個黑色節點加上最多兩個紅色孩子。
 
 ### 7.3 binomial heap {#u7-3}
