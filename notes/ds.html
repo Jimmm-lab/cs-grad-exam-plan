@@ -615,27 +615,27 @@ window.MathJax = {
 <tbody>
 <tr>
 <td>C 程式追蹤（指標、位元運算、遞迴）</td>
-<td>Q1（15%）</td>
-<td>Q1（15%）</td>
-<td>Q1（15%）</td>
-<td>Q1（15%）</td>
-<td>Q5（10%）</td>
+<td><a href="#ex-111-q1a">Q1</a>（15%）</td>
+<td><a href="#ex-112-q1a">Q1</a>（15%）</td>
+<td><a href="#ex-113-q1a">Q1</a>（15%）</td>
+<td><a href="#ex-114-q1">Q1</a>（15%）</td>
+<td><a href="#ex-115-q5a">Q5</a>（10%）</td>
 </tr>
 <tr>
 <td>排序</td>
-<td>Q4 heap sort</td>
-<td>Q2 insertion</td>
-<td>Q3 穩定性</td>
-<td>Q2 radix</td>
-<td>Q9 複雜度</td>
+<td><a href="#ex-111-q4">Q4</a> heap sort</td>
+<td><a href="#ex-112-q2">Q2</a> insertion</td>
+<td><a href="#ex-113-q3">Q3</a> 穩定性</td>
+<td><a href="#ex-114-q2">Q2</a> radix</td>
+<td><a href="#ex-115-q9">Q9</a> 複雜度</td>
 </tr>
 <tr>
 <td>樹（BST、heap、AVL、走訪、optimal BST）</td>
-<td>Q3, Q4</td>
-<td>Q3</td>
+<td><a href="#ex-111-q3">Q3</a>, <a href="#ex-111-q4">Q4</a></td>
+<td><a href="#ex-112-q3">Q3</a></td>
 <td>—</td>
-<td>Q3</td>
-<td>Q6</td>
+<td><a href="#ex-114-q3">Q3</a></td>
+<td><a href="#ex-115-q6">Q6</a></td>
 </tr>
 <tr>
 <td>遞迴計數與 DP（Catalan、硬幣、鋪磚、陣列規律）</td>
@@ -1061,35 +1061,96 @@ f(3) 回來，印 3</code></pre>
 </tbody>
 </table>
 <p><strong>口訣</strong>：算術（乘除先於加減）→ 位移 → 比較 → <code>&amp;</code> → <code>^</code> → <code>|</code> → 邏輯。</p>
+<div id="ex-115-q5a"></div>
+
 <div class="admonition example">
-<p class="admonition-title">115 Q5a（5%）：<code>x=12, y=25</code>，<code>x ^ y &amp; ~x | y &lt;&lt; 2</code></p>
-<p>依優先順序加括號：<code>(x ^ (y &amp; ~x)) | (y &lt;&lt; 2)</code></p>
+<p class="admonition-title">115 Q5a（5%）</p>
+<div class="en-q" markdown="1">
+<p>5. What is printed by each of the following C programs?</p>
+<p>(a) (5%)</p>
+<pre class="highlight"><code class="language-c">int x = 12;
+int y = 25;
+printf("%d\n", x ^ y &amp; ~x | y &lt;&lt; 2);
+// ^: bitwise XOR; &amp;: bitwise AND; ~: bitwise NOT; |: bitwise OR; &lt;&lt;: left shift</code></pre>
+</div>
+<p><strong>這題在問什麼</strong>　第 5 題問每段 C 程式印出什麼，(b) 在 <a href="#ex-115-q5b">1.3</a>。(a) 只有一行運算式，註解已經說明每個符號：<code>^</code> 是 XOR、<code>&amp;</code> 是 AND、<code>~</code> 是 NOT（每個位元反過來）、<code>|</code> 是 OR、<code>&lt;&lt;</code> 是左移（left shift）。式子<strong>沒有加括號</strong>，考的是這五個運算子誰先算。</p>
+<p><strong>怎麼解</strong>　照上面的優先順序表加括號：一元的 <code>~</code> 最先，再來是 <code>&lt;&lt;</code>，然後 <code>&amp;</code> → <code>^</code> → <code>|</code>，式子其實是 <code>(x ^ (y &amp; ~x)) | (y &lt;&lt; 2)</code>。再把 12、25 寫成二進位，一段一段算。</p>
+<p><strong>詳解</strong>　12 ＝ <code>01100</code>，25 ＝ <code>11001</code>。</p>
 <ul>
-<li><code>y &lt;&lt; 2</code> ＝ 100（<code>1100100</code>）</li>
-<li><code>~x</code> ＝ …11110011，<code>y &amp; ~x</code> ＝ <code>11001 &amp; 10011</code> ＝ <code>10001</code> ＝ 17</li>
+<li><code>y &lt;&lt; 2</code> ＝ 25 × 4 ＝ 100（<code>1100100</code>）</li>
+<li><code>~x</code> ＝ …11110011，y 只有低 5 位，看低 5 位 <code>10011</code> 就好：<code>y &amp; ~x</code> ＝ <code>11001 &amp; 10011</code> ＝ <code>10001</code> ＝ 17</li>
 <li><code>x ^ 17</code> ＝ <code>01100 ^ 10001</code> ＝ <code>11101</code> ＝ 29</li>
-<li><code>29 | 100</code> ＝ <code>0011101 | 1100100</code> ＝ <code>1111101</code> ＝ <strong>125</strong></li>
+<li><code>29 | 100</code> ＝ <code>0011101 | 1100100</code> ＝ <code>1111101</code> ＝ 125</li>
 </ul>
+<p>印出 <strong>125</strong>。</p>
 </div>
+<div id="ex-112-q1a"></div>
+
 <div class="admonition example">
-<p class="admonition-title">112 Q1a（5%）：<code>a=40, b=24</code>，<code>(a &amp; ~b) | (~a &amp; b)</code></p>
-<p>這個式子就是 <strong>XOR</strong>：<code>40 ^ 24</code> ＝ <code>101000 ^ 011000</code> ＝ <code>110000</code> ＝ <strong>48</strong>。</p>
+<p class="admonition-title">112 Q1a（5%）</p>
+<div class="en-q" markdown="1">
+<p>1. What are printed by each of the following C program?</p>
+<p>(a) (5%)</p>
+<pre class="highlight"><code class="language-c">int a=40, b=24;
+printf("%d \n",(a&amp;(~b))|((~a)&amp; b));
+    // ~: bitwise NOT; &amp;: bitwise AND; |: bitwise OR</code></pre>
 </div>
+<p><strong>這題在問什麼</strong>　第 1 題問每段 C 程式印出什麼，(b) 在 <a href="#ex-112-q1b">1.3</a>。(a) 的式子已經加滿括號，不用管優先順序；要看出 <code>(a &amp; ~b) | (~a &amp; b)</code> 這個組合在做什麼。</p>
+<p><strong>怎麼解</strong>　一個位元一個位元看：<code>a &amp; ~b</code> 留下「a 是 1、b 是 0」的位元，<code>~a &amp; b</code> 留下「a 是 0、b 是 1」的位元，兩個 OR 起來就是「a、b 不一樣」的位元，也就是 <strong>XOR</strong>。所以直接算 <code>40 ^ 24</code>。</p>
+<p><strong>詳解</strong>　40 ＝ <code>101000</code>，24 ＝ <code>011000</code>，<code>101000 ^ 011000</code> ＝ <code>110000</code> ＝ 32 ＋ 16 ＝ 48。</p>
+<p>沒認出是 XOR 也可以照式子算：<code>a &amp; ~b</code> ＝ <code>101000 &amp; 100111</code> ＝ <code>100000</code> ＝ 32，<code>~a &amp; b</code> ＝ <code>010111 &amp; 011000</code> ＝ <code>010000</code> ＝ 16，OR 起來一樣是 48。</p>
+<p>印出 <strong>48</strong>。</p>
+</div>
+<div id="ex-113-q1a"></div>
+
 <div class="admonition example">
-<p class="admonition-title">113 Q1a（5%）：<code>d=48</code>，<code>(d &amp; (-d+1)) + 3</code></p>
-<p>二補數：<code>-d</code> ＝ <code>~d + 1</code>，所以 <code>-d + 1</code> ＝ <code>~d + 2</code>。</p>
-<p>48 ＝ <code>00110000</code>，<code>-48</code> ＝ <code>11010000</code>，<code>-48+1</code> ＝ <code>11010001</code>。</p>
-<p><code>00110000 &amp; 11010001</code> ＝ <code>00010000</code> ＝ 16，加 3 得 <strong>19</strong>。</p>
-<p>（<code>d &amp; -d</code> 是取出最低位的 1，這題故意加 1 讓你算錯。）</p>
+<p class="admonition-title">113 Q1a（5%）</p>
+<div class="en-q" markdown="1">
+<p>1. What is printed by each of the following C program?</p>
+<p>(a) (5%)</p>
+<pre class="highlight"><code class="language-c">int d=48;
+printf("%d \n", (d&amp;(-d+1)) + 3); // &amp;: bitwise AND;</code></pre>
+</div>
+<p><strong>這題在問什麼</strong>　第 1 題問每段 C 程式印出什麼，(b) 在 <a href="#ex-113-q1b">1.3</a>。(a) 要算 <code>(d &amp; (-d+1)) + 3</code>。負數在電腦裡用<strong>二補數</strong>表示，要先寫出 <code>-d+1</code> 的位元，才能跟 d 做 AND。</p>
+<p><strong>怎麼解</strong>　二補數：<code>-d</code> ＝ <code>~d + 1</code>（每個位元反過來再加 1）。寫出 <code>-48</code>，加 1，跟 48 逐位元 AND，最後加 3。看 8 個位元就夠了：48 更高的位元都是 0，AND 完也是 0。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>48 ＝ <code>00110000</code></li>
+<li><code>-48</code> ＝ <code>~48 + 1</code> ＝ <code>11001111 + 1</code> ＝ <code>11010000</code></li>
+<li><code>-48 + 1</code> ＝ <code>11010001</code></li>
+<li><code>00110000 &amp; 11010001</code> ＝ <code>00010000</code> ＝ 16</li>
+</ul>
+<p>16 ＋ 3，印出 <strong>19</strong>。</p>
+<p><code>d &amp; -d</code> 是「取出最低位的 1」的常用技巧（48 的最低位的 1 是 16）。這題多加了 1：<code>-48</code> 的最低位是 0，加 1 只把它變成 1、不會進位；48 的最低位也是 0，所以 AND 的結果還是 16。看到 <code>+1</code> 不要急著套公式，自己寫出位元算一次。</p>
 </div>
 <h3 id="u1-2">1.2 指標與陣列</h3>
 <p><code>p[i]</code> 等於 <code>*(p+i)</code>。把每個指標換成「它指向原陣列的第幾格」，就不會亂。</p>
+<div id="ex-111-q1a"></div>
+
 <div class="admonition example">
-<p class="admonition-title">111 Q1a（5%）：<code>e[]={10,…,20}</code>，呼叫 <code>f(&amp;e[2]+4, &amp;e[2+4], e, e+4, &amp;e[2])</code>，先 <code>w[2] += 4</code> 再印 <code>v[0], w[2], x[5], *(y+3), z[2]</code></p>
+<p class="admonition-title">111 Q1a（5%）</p>
+<div class="en-q" markdown="1">
+<p>1. What are printed by each of the following C program?</p>
+<p>(a) (5%)</p>
+<pre class="highlight"><code class="language-c">void f(int v[ ], int *w, int *x, int y[ ], int z[ ])
+{
+   w[2] += 4;
+   printf("%d  %d  %d  %d %d \n", v[0], w[2],x[5],*(y+3),z[2]);
+}
+int main( )
+{
+   int e[ ]={10,11,12,13,14,15,16,17,18,19,20};
+   f(&amp;e[2]+4, &amp;e[2+4], e, e+4, &amp;e[2]);
+}</code></pre>
+</div>
+<p><strong>這題在問什麼</strong>　第 1 題問每段程式印出什麼，(b) 在 <a href="#ex-111-q1b">1.3</a>。(a) 把同一個陣列 e 的五個位置傳進 f。f 的五個參數 v、w、x、y、z 都是指標：參數寫成 <code>int v[ ]</code> 跟 <code>int *v</code> 完全一樣。f 先透過 w 改掉陣列裡的一格，再透過五個指標各印一格。</p>
+<p><strong>怎麼解</strong>　把每個參數換成「它指向 e 的第幾格」：<code>&amp;e[2]+4</code> 是 e[2] 的位址再往後 4 格，也就是 e[6]；<code>e</code> 就是 e[0]；<code>e+4</code> 是 e[4]。之後 <code>p[k]</code> 和 <code>*(p+k)</code> 都是「往後 k 格」，全部換成 e 的 index 再查值。e[i] 的值剛好是 10 ＋ i。</p>
+<p><strong>詳解</strong></p>
 <table>
 <thead>
 <tr>
 <th>參數</th>
+<th>傳進去的</th>
 <th>指向</th>
 <th>所以 <code>p[k]</code> 是</th>
 </tr>
@@ -1097,50 +1158,131 @@ f(3) 回來，印 3</code></pre>
 <tbody>
 <tr>
 <td>v</td>
+<td><code>&amp;e[2]+4</code></td>
 <td>e[6]</td>
 <td>e[6+k]</td>
 </tr>
 <tr>
 <td>w</td>
+<td><code>&amp;e[2+4]</code></td>
 <td>e[6]</td>
 <td>e[6+k]</td>
 </tr>
 <tr>
 <td>x</td>
+<td><code>e</code></td>
 <td>e[0]</td>
 <td>e[k]</td>
 </tr>
 <tr>
 <td>y</td>
+<td><code>e+4</code></td>
 <td>e[4]</td>
 <td>e[4+k]</td>
 </tr>
 <tr>
 <td>z</td>
+<td><code>&amp;e[2]</code></td>
 <td>e[2]</td>
 <td>e[2+k]</td>
 </tr>
 </tbody>
 </table>
-<p><code>w[2] += 4</code> → e[8] 從 18 變 22。</p>
-<p>印出 <code>v[0]</code>＝e[6]＝16、<code>w[2]</code>＝e[8]＝22、<code>x[5]</code>＝e[5]＝15、<code>*(y+3)</code>＝e[7]＝17、<code>z[2]</code>＝e[4]＝14。</p>
-<p><strong>答案</strong>：<code>16 22 15 17 14</code></p>
+<p><code>w[2] += 4</code> 改的是 e[8]：18 變 22。</p>
+<ul>
+<li><code>v[0]</code> ＝ e[6] ＝ 16</li>
+<li><code>w[2]</code> ＝ e[8] ＝ 22（剛改過）</li>
+<li><code>x[5]</code> ＝ e[5] ＝ 15</li>
+<li><code>*(y+3)</code> ＝ e[7] ＝ 17</li>
+<li><code>z[2]</code> ＝ e[4] ＝ 14</li>
+</ul>
+<p>印出 <strong>16 22 15 17 14</strong>。數字之間的空白照格式字串，前四個數後面各有兩個空格。</p>
 </div>
 <h3 id="u1-3">1.3 遞迴</h3>
+<div id="ex-111-q1b"></div>
+
 <div class="admonition example">
-<p class="admonition-title">111 Q1b（10%）：<code>g(a,0,2)</code> 對 "abcde" 做交換遞迴</p>
-<p>這是<strong>產生排列</strong>的經典寫法：位置 <span class="arithmatex">\(k\)</span> 輪流和 <span class="arithmatex">\(k..m\)</span> 交換，遞迴處理 <span class="arithmatex">\(k+1\)</span>，再換回來。<span class="arithmatex">\(m=2\)</span>，所以只排前 3 個字母。</p>
-<p>呼叫樹（只寫印出的結果）：</p>
-<ul>
-<li>k=0 換 a↔a：k=1 換 b↔b → <code>a b c</code>；換 b↔c → <code>a c b</code></li>
-<li>k=0 換 a↔b（變 bac）：→ <code>b a c</code>、<code>b c a</code></li>
-<li>k=0 換 a↔c（變 cba）：→ <code>c b a</code>、<code>c a b</code></li>
-</ul>
-<p><strong>答案</strong>：<code>a b c</code> / <code>a c b</code> / <code>b a c</code> / <code>b c a</code> / <code>c b a</code> / <code>c a b</code>（每組一行）</p>
-<p>注意第 5、6 行是 <code>c b a</code>、<code>c a b</code>，不是字典序，因為交換後陣列是 cba。</p>
+<p class="admonition-title">111 Q1b（10%）</p>
+<div class="en-q" markdown="1">
+<p>1. What are printed by each of the following C program?</p>
+<p>(b) (10%)</p>
+<pre class="highlight"><code class="language-c">void g(char a[ ], int k, int m)
+{
+   if (k == m) {
+      for (int i = 0; i &lt;= m; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+         cout &lt;&lt; endl;
+   }
+   else
+      for (int i = k; i &lt;= m; i++) {
+        swap(a[k], a[i]); // exchange
+        g(a, k+1, m);
+        swap(a[k], a[i]);
+      }
+}
+int main( )
+{
+   char a[ ]="abcde";
+   g(a,0,2);
+}</code></pre>
 </div>
+<p><strong>這題在問什麼</strong>　(a) 在 <a href="#ex-111-q1a">1.2</a>。(b) 的 g 是遞迴：k 等於 m 時印出 a[0..m]；否則讓位置 k 輪流跟位置 k..m 的每一個交換（swap，exchange 是互換），遞迴處理 k+1，回來後再換回去。<code>cout &lt;&lt; x</code> 是 C++ 的輸出，跟 printf 一樣是把東西印出來，<code>endl</code> 是換行。for 後面沒有大括號，迴圈只包含 <code>cout &lt;&lt; a[i] &lt;&lt; " ";</code> 這一句；下一行的 <code>cout &lt;&lt; endl;</code> 縮排比較深，但在迴圈<strong>外面</strong>，印完一整組才換一次行。</p>
+<p><strong>怎麼解</strong>　這是<strong>產生排列</strong>的經典寫法：g(a, 0, 2) 會印出前 3 個字母的全部排列，共 <span class="arithmatex">\(3!=6\)</span> 行。順序要照遞迴真正執行的順序追，不能直接寫字典序。畫呼叫樹：第一層決定位置 0 放誰，第二層決定位置 1 放誰，k ＝ 2 ＝ m 時印出來。</p>
+<p><strong>詳解</strong>　m ＝ 2，只動 a[0..2]，後面的 d、e 不會印出來。</p>
+<ul>
+<li>k ＝ 0，i ＝ 0：a↔a 不變（abc）<ul>
+<li>k ＝ 1，i ＝ 1：b↔b → 印 <code>a b c</code></li>
+<li>k ＝ 1，i ＝ 2：b↔c → 印 <code>a c b</code>，再換回 abc</li>
+</ul>
+</li>
+<li>k ＝ 0，i ＝ 1：a↔b，變成 bac<ul>
+<li>印 <code>b a c</code>、<code>b c a</code>，第一層再換回 abc</li>
+</ul>
+</li>
+<li>k ＝ 0，i ＝ 2：a↔c，變成 cba<ul>
+<li>印 <code>c b a</code>、<code>c a b</code></li>
+</ul>
+</li>
+</ul>
+<p>印出 6 行（每個字母後面都跟著一個空白）：</p>
+<pre class="highlight"><code class="language-text">a b c
+a c b
+b a c
+b c a
+c b a
+c a b</code></pre>
+<p>最後兩行是 <code>c b a</code>、<code>c a b</code>，不是字典序的 <code>c a b</code>、<code>c b a</code>：位置 0 和位置 2 交換後陣列是 cba，第二層是從 cba 開始排的。</p>
+</div>
+<div id="ex-112-q1b"></div>
+
 <div class="admonition example">
-<p class="admonition-title">112 Q1b（10%）：<code>b[]={30,…,42}</code>，<code>h(9)</code>：奇數 → <code>b[i+1]++</code> 後呼叫 <code>h(i+1)</code>；偶數 → 印 <code>b[i]</code>、<code>b[i/2] += i/2</code> 後呼叫 <code>h(i/2)</code>；<code>i==1</code> → 印 <code>b[1]</code></p>
+<p class="admonition-title">112 Q1b（10%）</p>
+<div class="en-q" markdown="1">
+<p>1. What are printed by each of the following C program?</p>
+<p>(b) (10%)</p>
+<pre class="highlight"><code class="language-c">int b[ ]={ 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42};
+int h(int i) {
+  if (i==1)  {
+    printf("%d  ", b[i]);
+    return (b[1]);
+  }
+  else  if (i % 2 == 0) {
+    printf("%d   ", b[i]);
+    b[i/2] += i/2;
+    return (h(i/2));
+  }
+  else {
+    b[i+1] ++;
+    return (h(i+1));
+  }
+}
+int main( )
+{
+    h(9);
+}</code></pre>
+</div>
+<p><strong>這題在問什麼</strong>　(a) 在 <a href="#ex-112-q1a">1.1</a>。(b) 的 h 是遞迴，依 i 分三種情況：i 是 1 就印 b[1] 結束；i 是偶數就印 b[i]、把 b[i/2] 加上 i/2，再呼叫 h(i/2)；i 是奇數就把 b[i+1] 加 1，再呼叫 h(i+1)。b[i] 一開始是 30 ＋ i。陷阱是前面的呼叫會<strong>改掉陣列</strong>，後面印出的是改過的值。</p>
+<p><strong>怎麼解</strong>　畫一張表，一列是一次呼叫：寫下 i、做了什麼（哪一格從多少變成多少）、印出什麼。每次要印之前，先查這一格有沒有被前面改過。</p>
+<p><strong>詳解</strong></p>
 <table>
 <thead>
 <tr>
@@ -1192,28 +1334,77 @@ f(3) 回來，印 3</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>答案</strong>：<code>41 37 35 34 32</code></p>
+<p>印出 <strong>41 37 35 34 32</strong>。格式字串裡 <code>%d</code> 後面有好幾個空格，所以數字之間不只一格空白。</p>
 </div>
+<div id="ex-113-q1b"></div>
+
 <div class="admonition example">
-<p class="admonition-title">113 Q1b（10%）：分治求最大值 <code>max(1,5)</code>，每次呼叫結束都 <code>cout &lt;&lt; b</code></p>
-<p>x[1..5] ＝ 5, 3, 9, 7, 4。<strong>陷阱</strong>：<code>if (c &gt; max(mid+1,right))</code> 不成立時，<code>else</code> 又呼叫一次 <code>max(mid+1,right)</code>，那個子樹會<strong>被執行兩次、印兩次</strong>。</p>
+<p class="admonition-title">113 Q1b（10%）</p>
+<div class="en-q" markdown="1">
+<p>1. What is printed by each of the following C program?</p>
+<p>(b) (10%)</p>
+<pre class="highlight"><code class="language-c">int x[ ]={ 8, 5, 3, 9, 7, 4, 6, 2};
+int max(int left, int right) {
+   int mid=(int) (left+right)/2;       // e.g. 7/2=3, 6/2=3
+   int b;
+   if (left==right)
+      b=x[mid];
+   else {
+      int c=max(left, mid);
+      if (c &gt; max(mid+1, right))
+         b=c;
+      else
+         b=max(mid+1, right);
+   }
+   cout &lt;&lt; b &lt;&lt; endl;
+   return b;
+}
+int main( ) {
+   max(1,5);
+}</code></pre>
+</div>
+<p><strong>這題在問什麼</strong>　(a) 在 <a href="#ex-113-q1a">1.1</a>。(b) 的 max(left, right) 用分治法找 x[left..right] 的最大值：切成左右兩半，各自遞迴求最大值再比較。<code>cout &lt;&lt; b &lt;&lt; endl</code> 是印出 b 再換行，<strong>每一次呼叫在 return 之前都會印出自己的 b</strong>，所以要寫出所有呼叫印的值，順序也要對。x 從 index 0 開始，max(1,5) 只看 x[1..5] ＝ 5, 3, 9, 7, 4，x[0] 的 8 不在範圍裡。</p>
+<p><strong>怎麼解</strong>　畫遞迴樹，照執行順序寫下每次呼叫印出的值。<strong>陷阱</strong>：<code>if (c &gt; max(mid+1, right))</code> 已經呼叫過一次右半邊；條件不成立時，<code>else</code> 又呼叫一次 <code>max(mid+1, right)</code>，右半邊會<strong>整個再執行一次、再印一次</strong>。</p>
+<p><strong>詳解</strong>　x[1..5] ＝ 5, 3, 9, 7, 4。</p>
 <ul>
 <li>max(1,5)：mid 3<ul>
 <li>max(1,3)：mid 2<ul>
-<li>max(1,2)：mid 1 → max(1,1) 印 <strong>5</strong>、max(2,2) 印 <strong>3</strong>，5&gt;3 → 印 <strong>5</strong></li>
-<li>max(3,3) 印 <strong>9</strong>；5&gt;9 不成立 → 再呼叫 max(3,3) 印 <strong>9</strong>；印 <strong>9</strong></li>
+<li>max(1,2)：mid 1 → max(1,1) 印 <strong>5</strong>、max(2,2) 印 <strong>3</strong>；5 &gt; 3 成立，b ＝ 5，印 <strong>5</strong></li>
+<li>if 裡的 max(3,3) 印 <strong>9</strong>；5 &gt; 9 不成立 → else 再呼叫 max(3,3)，又印 <strong>9</strong>；b ＝ 9，印 <strong>9</strong></li>
 </ul>
 </li>
-<li>max(4,5)：max(4,4) 印 <strong>7</strong>、max(5,5) 印 <strong>4</strong>，7&gt;4 → 印 <strong>7</strong></li>
-<li>9&gt;7 成立 → 印 <strong>9</strong></li>
+<li>if 裡的 max(4,5)：mid 4 → max(4,4) 印 <strong>7</strong>、max(5,5) 印 <strong>4</strong>；7 &gt; 4 成立，印 <strong>7</strong></li>
+<li>9 &gt; 7 成立，b ＝ 9，印 <strong>9</strong>（這次不用再跑右半邊）</li>
 </ul>
 </li>
 </ul>
-<p><strong>答案</strong>：<code>5 3 5 9 9 9 7 4 7 9</code></p>
+<p>一個數一行，依序印出 <strong>5 3 5 9 9 9 7 4 7 9</strong>。</p>
 </div>
+<div id="ex-115-q5b"></div>
+
 <div class="admonition example">
-<p class="admonition-title">115 Q5b（5%）：<code>static int count</code> 的遞迴 <code>mystery(arr,3)</code>，arr＝{15,5,20,8,30}</p>
-<p><code>static</code> 變數在所有呼叫之間<strong>共用同一份</strong>，只初始化一次。</p>
+<p class="admonition-title">115 Q5b（5%）</p>
+<div class="en-q" markdown="1">
+<p>5. What is printed by each of the following C programs?</p>
+<p>(b) (5%)</p>
+<pre class="highlight"><code class="language-c">int mystery(int *p, int n) {
+  static int count = 0;
+  count++;
+  if (n &lt;= 0) return count;
+  if (*p &gt; 10)
+    return *p + mystery (p + 1, n - 1);
+  else
+    return mystery(p + 1, n - 1);
+}
+int main() {
+  int arr[] = {15, 5, 20, 8, 30};
+  printf("%d\n", mystery(arr, 3));
+  return 0;
+}</code></pre>
+</div>
+<p><strong>這題在問什麼</strong>　(a) 在 <a href="#ex-115-q5a">1.1</a>。(b) 的 mystery 從 p 指的位置往後看 n 個數，大於 10 的就加進回傳值；看完（n ≤ 0）時回傳 count。count 是 <code>static</code> 變數，這題考的就是它。</p>
+<p><strong>怎麼解</strong>　<code>static</code> 區域變數只在第一次執行時初始化成 0，之後<strong>所有呼叫共用同一份</strong>，值會一直累加，不會每次呼叫都歸零。所以 count 等於「到目前為止 mystery 被呼叫了幾次」。一層一層往下追，記下每一層的 count、<code>*p</code> 和回傳的式子，最後從最底層往回加。</p>
+<p><strong>詳解</strong></p>
 <table>
 <thead>
 <tr>
@@ -1225,37 +1416,60 @@ f(3) 回來，印 3</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>mystery(p, 3)</td>
+<td>mystery(arr, 3)</td>
 <td>1</td>
 <td>15 &gt; 10</td>
 <td>15 ＋ 下一層</td>
 </tr>
 <tr>
-<td>mystery(p+1, 2)</td>
+<td>mystery(arr+1, 2)</td>
 <td>2</td>
 <td>5</td>
 <td>下一層</td>
 </tr>
 <tr>
-<td>mystery(p+2, 1)</td>
+<td>mystery(arr+2, 1)</td>
 <td>3</td>
 <td>20 &gt; 10</td>
 <td>20 ＋ 下一層</td>
 </tr>
 <tr>
-<td>mystery(p+3, 0)</td>
+<td>mystery(arr+3, 0)</td>
 <td>4</td>
-<td>—</td>
+<td>不看</td>
 <td>n ≤ 0，回傳 count ＝ 4</td>
 </tr>
 </tbody>
 </table>
-<p><strong>答案</strong>：<span class="arithmatex">\(15+20+4=\)</span> <strong>39</strong>。</p>
+<p>往回加：<span class="arithmatex">\(15+20+4=39\)</span>，印出 <strong>39</strong>。後面的 8、30 都沒有看到，因為 n 只有 3。</p>
 </div>
 <h3 id="u1-4">1.4 迴圈</h3>
+<div id="ex-114-q1"></div>
+
 <div class="admonition example">
-<p class="admonition-title">114 Q1（15%）：(a) 快速冪 (b) 倍增累加</p>
-<p>(a) 程式是 <code>for (c = 1; b &gt; 0; b = b &gt;&gt; 1) { if (b % 2 == 1) c = c * a; a = a * a; }</code>，<code>a=2, b=13</code>。每一輪看 b 的最低位，再把 b 右移一位：</p>
+<p class="admonition-title">114 Q1（15%）</p>
+<div class="en-q" markdown="1">
+<p>1. What is printed by each of the following C program?</p>
+<p>(a) (6%)</p>
+<pre class="highlight"><code class="language-c">int a=2, b=13, c;
+for (c=1; b&gt;0; b = b&gt;&gt;1) {
+   if (b%2 == 1) c = c*a;
+   a = a*a;
+}
+printf("%d \n", c);</code></pre>
+<p>(b) (9%)</p>
+<pre class="highlight"><code class="language-c">int a[64]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
+int c=1;
+for (int i=1; i&lt;=3; i++) {
+    for(int j=0; j&lt;=15; j++)
+        a[j] = a[j]+a[j+c];
+    c *= 2;
+}
+printf("%d %d %d \n", a[0], a[5], a[14]);</code></pre>
+</div>
+<p><strong>這題在問什麼</strong>　兩段迴圈各印出什麼。(a) 每一輪看 b 是不是奇數（<code>b%2 == 1</code>），是就把 c 乘上 a；接著 a 自乘、b 右移一位（<code>b&gt;&gt;1</code> 等於除以 2 取整數），b 變成 0 時停。(b) 陣列宣告 64 格、只給前 16 個初值 0～15，<strong>其餘自動補 0</strong>；外層跑 3 輪，c 依序是 1、2、4，每一輪把 <code>a[j]</code> 換成 <code>a[j]+a[j+c]</code>，最後印 a[0]、a[5]、a[14]。</p>
+<p><strong>怎麼解</strong>　(a) 列表追每一輪的 b、c、a。(b) 不用硬算 3 × 16 次，先想通「一輪做了什麼」：j 由小到大，算 <code>a[j]</code> 時用到的 <code>a[j+c]</code> 在 j 的右邊，這一輪<strong>還沒被改過</strong>，所以每一輪都是「舊的 a[j] ＋ 舊的 a[j+c]」。</p>
+<p><strong>(a) 詳解</strong></p>
 <table>
 <thead>
 <tr>
@@ -1292,19 +1506,20 @@ f(3) 回來，印 3</code></pre>
 </tr>
 </tbody>
 </table>
-<p>b 變成 0 停止，印出 <strong>8192</strong>。a 依序是 <span class="arithmatex">\(2^1, 2^2, 2^4, 2^8\)</span>；13 ＝ <code>1101</code> 的 1 在第 0、2、3 位，所以 c ＝ <span class="arithmatex">\(2^1\cdot2^4\cdot2^8=2^{13}\)</span>（這叫 exponentiation by squaring）。</p>
-<p>(b) <code>a[64]={0,…,15}</code>（其餘 0），三輪分別做 <code>a[j] += a[j+c]</code>，c ＝ 1、2、4，j 從 0 到 15。因為 j 由小到大，加的 <code>a[j+c]</code> 在這一輪還沒被改過：</p>
+<p>b 變成 0 停止，印出 <strong>8192</strong>。a 依序是 <span class="arithmatex">\(2^1, 2^2, 2^4, 2^8\)</span>；13 ＝ <code>1101</code> 的 1 在第 0、2、3 位，所以 c ＝ <span class="arithmatex">\(2^1\cdot2^4\cdot2^8=2^{13}\)</span>。這個寫法叫 exponentiation by squaring（快速冪），只要跑 <span class="arithmatex">\(\log_2 b\)</span> 輪左右。</p>
+<p><strong>(b) 詳解</strong></p>
 <ul>
-<li>第 1 輪（c＝1）：<code>a[j]</code> ＝ 原 <code>a[j]+a[j+1]</code>，連續 2 個的和。</li>
-<li>第 2 輪（c＝2）：<code>a[j]+a[j+2]</code> ＝（原 j、j+1）＋（原 j+2、j+3），連續 4 個的和。</li>
-<li>第 3 輪（c＝4）：同理變成連續 8 個的和。</li>
+<li>第 1 輪（c ＝ 1）：<code>a[j]</code> ＝ 原 <code>a[j]+a[j+1]</code>，連續 2 個的和。</li>
+<li>第 2 輪（c ＝ 2）：<code>a[j]+a[j+2]</code> ＝（原 j、j+1）＋（原 j+2、j+3），連續 4 個的和。</li>
+<li>第 3 輪（c ＝ 4）：同理變成連續 8 個的和。</li>
 </ul>
-<p>所以三輪後 <code>a[j]</code> ＝ 原 <code>a[j..j+7]</code> 的和（index 超過 15 的都是 0）：</p>
+<p>所以三輪後 <code>a[j]</code> ＝ 原 <code>a[j..j+7]</code> 的和，index 超過 15 的都是 0：</p>
 <ul>
-<li>a[0] ＝ 0＋1＋…＋7 ＝ <strong>28</strong></li>
-<li>a[5] ＝ 5＋…＋12 ＝ <strong>68</strong></li>
-<li>a[14] ＝ 14＋15 ＝ <strong>29</strong></li>
+<li>a[0] ＝ 0 ＋ 1 ＋ … ＋ 7 ＝ 28</li>
+<li>a[5] ＝ 5 ＋ 6 ＋ … ＋ 12 ＝ 68</li>
+<li>a[14] ＝ 14 ＋ 15 ＝ 29</li>
 </ul>
+<p>印出 <strong>28 68 29</strong>。</p>
 </div>
 <h3 id="u1-concept">1.5 觀念小考</h3>
 <p>選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。</p>
@@ -1696,8 +1911,8 @@ printf("%c %c %s",
 </ul>
 </details>
 <h3 id="u1-exam">1.7 考古題變化題</h3>
-<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
-<p><strong>考古變化 1.</strong>（改自 115 Q5a・換數字・換運算子）<code>int x = 21, y = 10;</code> 印出 <code>x | y &amp; ~x ^ y &gt;&gt; 1</code> 的值。</p>
+<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
+<p><strong>考古變化 1.</strong>（改自 <a href="#ex-115-q5a">115 Q5a</a>・換數字・換運算子）<code>int x = 21, y = 10;</code> 印出 <code>x | y &amp; ~x ^ y &gt;&gt; 1</code> 的值。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -1714,7 +1929,7 @@ printf("%c %c %s",
 </ul>
 <p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
 </details>
-<p><strong>考古變化 2.</strong>（改自 112 Q1a・換式子）<code>int a = 45, b = 27;</code> 求 (a) <code>(a | b) &amp; ~(a &amp; b)</code> (b) <code>a &amp; ~b</code> (c) <code>(a ^ b) ^ b</code></p>
+<p><strong>考古變化 2.</strong>（改自 <a href="#ex-112-q1a">112 Q1a</a>・換式子）<code>int a = 45, b = 27;</code> 求 (a) <code>(a | b) &amp; ~(a &amp; b)</code> (b) <code>a &amp; ~b</code> (c) <code>(a ^ b) ^ b</code></p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -1726,7 +1941,7 @@ printf("%c %c %s",
 </ul>
 <p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
 </details>
-<p><strong>考古變化 3.</strong>（改自 113 Q1a・換式子）<code>int d = 40;</code> 求 <code>(d &amp; -d) + (d &amp; (d - 1))</code>。</p>
+<p><strong>考古變化 3.</strong>（改自 <a href="#ex-113-q1a">113 Q1a</a>・換式子）<code>int d = 40;</code> 求 <code>(d &amp; -d) + (d &amp; (d - 1))</code>。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -1739,7 +1954,7 @@ printf("%c %c %s",
 <p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
 </details>
 <div>
-<p><strong>考古變化 4.</strong>（改自 111 Q1a・換參數）下面的程式印出什麼？</p>
+<p><strong>考古變化 4.</strong>（改自 <a href="#ex-111-q1a">111 Q1a</a>・換參數）下面的程式印出什麼？</p>
 <pre class="highlight"><code class="language-c">void f(int *v, int *w, int *x, int *y, int *z) {
     w[1] += 5;
     printf("%d %d %d %d %d\n", v[1], w[0], x[-2], *(y + 2), z[4]);
@@ -1802,7 +2017,7 @@ int main(void) {
 <p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
 </details>
 <div>
-<p><strong>考古變化 5.</strong>（改自 111 Q1b・換參數）同一個排列產生程式，改成呼叫 <code>g(s, 1, 3)</code>，<code>s</code> 是 "abcd"。印出什麼？</p>
+<p><strong>考古變化 5.</strong>（改自 <a href="#ex-111-q1b">111 Q1b</a>・換參數）同一個排列產生程式，改成呼叫 <code>g(s, 1, 3)</code>，<code>s</code> 是 "abcd"。印出什麼？</p>
 <pre class="highlight"><code class="language-c">void swap(char *a, int i, int j) { char t = a[i]; a[i] = a[j]; a[j] = t; }
 void g(char *a, int k, int m) {
     if (k == m) {
@@ -1840,7 +2055,7 @@ a d b c</code></pre></li>
 <p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
 </details>
 <div>
-<p><strong>考古變化 6.</strong>（改自 112 Q1b・換數字）同一個遞迴 <code>h(i)</code>（奇數 → <code>b[i+1]++</code> 後呼叫 <code>h(i+1)</code>；偶數 → 印 <code>b[i]</code>、<code>b[i/2] += i/2</code> 後呼叫 <code>h(i/2)</code>；<code>i==1</code> → 印 <code>b[1]</code>），改成 <code>b[k] = 50 + k</code>（k ＝ 0..15），呼叫 <code>h(11)</code>。印出什麼？</p>
+<p><strong>考古變化 6.</strong>（改自 <a href="#ex-112-q1b">112 Q1b</a>・換數字）同一個遞迴 <code>h(i)</code>（奇數 → <code>b[i+1]++</code> 後呼叫 <code>h(i+1)</code>；偶數 → 印 <code>b[i]</code>、<code>b[i/2] += i/2</code> 後呼叫 <code>h(i/2)</code>；<code>i==1</code> → 印 <code>b[1]</code>），改成 <code>b[k] = 50 + k</code>（k ＝ 0..15），呼叫 <code>h(11)</code>。印出什麼？</p>
 <pre class="highlight"><code class="language-c">int b[16];
 void h(int i) {
     if (i == 1) { printf("%d ", b[1]); return; }
@@ -1908,7 +2123,7 @@ int main(void) { for (int k = 0; k &lt; 16; k++) b[k] = 50 + k; h(11); return 0;
 <p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
 </details>
 <div>
-<p><strong>考古變化 7.</strong>（改自 113 Q1b・換數字）同一個分治求最大值的程式（每次呼叫結束都印 b），x[1..5] 改成 3, 1, 2, 8, 5，呼叫 <code>max(1, 5)</code>。印出什麼？</p>
+<p><strong>考古變化 7.</strong>（改自 <a href="#ex-113-q1b">113 Q1b</a>・換數字）同一個分治求最大值的程式（每次呼叫結束都印 b），x[1..5] 改成 3, 1, 2, 8, 5，呼叫 <code>max(1, 5)</code>。印出什麼？</p>
 <pre class="highlight"><code class="language-c">int x[6] = {0, 3, 1, 2, 8, 5};
 int max(int left, int right) {
     int b;
@@ -1947,7 +2162,7 @@ int main(void) { max(1, 5); return 0; }</code></pre>
 <p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
 </details>
 <div>
-<p><strong>考古變化 8.</strong>（改自 115 Q5b・改條件）同一個有 <code>static int count</code> 的遞迴，連續呼叫兩次。印出什麼？</p>
+<p><strong>考古變化 8.</strong>（改自 <a href="#ex-115-q5b">115 Q5b</a>・改條件）同一個有 <code>static int count</code> 的遞迴，連續呼叫兩次。印出什麼？</p>
 <pre class="highlight"><code class="language-c">int mystery(int *p, int n) {
     static int count = 0;
     count++;
@@ -2022,7 +2237,7 @@ int main(void) {
 <p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
 </details>
 <div>
-<p><strong>考古變化 9.</strong>（改自 114 Q1・換數字・改順序）(a) 快速冪 <code>for (c = 1; b &gt; 0; b = b &gt;&gt; 1) { if (b % 2 == 1) c = c * a; a = a * a; }</code>，<code>a = 3, b = 11</code>，印出 c (b) 陣列 <code>s[j] = j</code>（j ＝ 0..15，其餘 0），只做一輪 <code>s[j] += s[j+1]</code>，但 <strong>j 由 15 往 0</strong>。印出 s[0]、s[5]、s[14]。</p>
+<p><strong>考古變化 9.</strong>（改自 <a href="#ex-114-q1">114 Q1</a>・換數字・改順序）(a) 快速冪 <code>for (c = 1; b &gt; 0; b = b &gt;&gt; 1) { if (b % 2 == 1) c = c * a; a = a * a; }</code>，<code>a = 3, b = 11</code>，印出 c (b) 陣列 <code>s[j] = j</code>（j ＝ 0..15，其餘 0），只做一輪 <code>s[j] += s[j+1]</code>，但 <strong>j 由 15 往 0</strong>。印出 s[0]、s[5]、s[14]。</p>
 <pre class="highlight"><code class="language-c">int main(void) {
     int a = 3, b = 11, c;
     for (c = 1; b &gt; 0; b = b &gt;&gt; 1) {
@@ -2700,33 +2915,117 @@ swap(A[i + 1], A[r]);</code></pre>
 <li>selection <strong>永遠 <span class="arithmatex">\(O(n^2)\)</span></strong>：每一輪都要掃過剩下的全部元素才知道誰最小，比較次數固定是 <span class="arithmatex">\((n-1)+(n-2)+\cdots+1=\frac{n(n-1)}{2}\)</span>，跟資料長什麼樣無關。</li>
 <li>quick 的<strong>額外空間 <span class="arithmatex">\(O(\log n)\)</span></strong>：是遞迴的深度（平均切 <span class="arithmatex">\(\log n\)</span> 層）；最差情況深度是 <span class="arithmatex">\(n\)</span>。</li>
 <li>heap <strong><span class="arithmatex">\(O(n\log n)\)</span></strong>：建 heap <span class="arithmatex">\(O(n)\)</span>，之後拿 <span class="arithmatex">\(n\)</span> 次根，每次 sift-down 最多走樹高 <span class="arithmatex">\(\log n\)</span> 層。</li>
-<li>
-<p>radix <strong><span class="arithmatex">\(O(d(n+r))\)</span></strong>：做 <span class="arithmatex">\(d\)</span> 輪（位數），每輪把 <span class="arithmatex">\(n\)</span> 個數分進 <span class="arithmatex">\(r\)</span> 個桶子再收回。</p>
-</li>
-<li>
-<p><strong>115 Q9（10%）</strong>：最差複雜度 bubble <span class="arithmatex">\(O(n^2)\)</span>、insertion <span class="arithmatex">\(O(n^2)\)</span>、quick <span class="arithmatex">\(O(n^2)\)</span>、merge <span class="arithmatex">\(O(n\log n)\)</span>、heap <span class="arithmatex">\(O(n\log n)\)</span>。</p>
-</li>
-<li><strong>113 Q3（10%）</strong>：穩定的是 bubble、merge、radix；不穩定的是 heap、quick。</li>
+<li>radix <strong><span class="arithmatex">\(O(d(n+r))\)</span></strong>：做 <span class="arithmatex">\(d\)</span> 輪（位數），每輪把 <span class="arithmatex">\(n\)</span> 個數分進 <span class="arithmatex">\(r\)</span> 個桶子再收回。</li>
 </ul>
+<div id="ex-115-q9"></div>
+
+<div class="admonition example">
+<p class="admonition-title">115 Q9（10%）</p>
+<div class="en-q" markdown="1">
+<p>9. For each of the following sorting algorithms, state its worst-case time complexity using Big-O notation (e.g., <span class="arithmatex">\(O(n)\)</span>).</p>
+<p>(a) (2%) Bubble sort</p>
+<p>(b) (2%) Insertion sort</p>
+<p>(c) (2%) Quick sort</p>
+<p>(d) (2%) Merge sort</p>
+<p>(e) (2%) Heap sort</p>
+</div>
+<p><strong>這題在問什麼</strong>　寫出五種排序的最壞情況（worst-case）時間複雜度，用 Big-O 表示，例如 <span class="arithmatex">\(O(n)\)</span>。只問最壞，不用寫平均和最好。</p>
+<p><strong>怎麼解</strong>　查上面比較表的「最差」那一欄。最容易錯的是 quick sort：它平均很快，最壞卻是 <span class="arithmatex">\(O(n^2)\)</span>。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>(a) Bubble sort：<strong><span class="arithmatex">\(O(n^2)\)</span></strong></li>
+<li>(b) Insertion sort：<strong><span class="arithmatex">\(O(n^2)\)</span></strong></li>
+<li>(c) Quick sort：<strong><span class="arithmatex">\(O(n^2)\)</span></strong>，pivot 每次都選到最大或最小的時候（例如資料已經排好、每次選最後一個當 pivot）</li>
+<li>(d) Merge sort：<strong><span class="arithmatex">\(O(n\log n)\)</span></strong></li>
+<li>(e) Heap sort：<strong><span class="arithmatex">\(O(n\log n)\)</span></strong></li>
+</ul>
+</div>
+<div id="ex-113-q3"></div>
+
+<div class="admonition example">
+<p class="admonition-title">113 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. (10%) Please indicate whether each of the following sorting algorithms is a stable sort or not: bubble sort, heap sort, quick sort, merge sort, radix sort.</p>
+</div>
+<p><strong>這題在問什麼</strong>　判斷五種排序各是不是 stable sort（穩定排序）。穩定的意思是：<strong>值相同的兩筆資料，排序後的前後順序跟排序前一樣</strong>。例如依成績排序，甲、乙都考 80 分，原本甲在乙前面，穩定的排序保證排完甲還在乙前面。</p>
+<p><strong>怎麼解</strong>　看演算法會不會讓相同的值「跳過彼此」：只交換相鄰的元素，或合併時相同的值先拿左邊的，就是穩定；會把元素一次搬很遠（跟遠處的元素交換）的，通常不穩定。說它不穩定時，舉一個反例最清楚。</p>
+<p><strong>詳解</strong>　下面用 <span class="arithmatex">\(2_a\)</span>、<span class="arithmatex">\(2_b\)</span> 標出兩個相同的 2，原本 <span class="arithmatex">\(2_a\)</span> 在前面。</p>
+<table>
+<thead>
+<tr>
+<th>演算法</th>
+<th>穩定？</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bubble sort</td>
+<td><strong>stable</strong></td>
+<td>只交換相鄰的兩個，相等時不交換</td>
+</tr>
+<tr>
+<td>heap sort</td>
+<td><strong>not stable</strong></td>
+<td>根和最後一個交換，元素一次搬很遠。<span class="arithmatex">\(2_a, 2_b, 1\)</span> 本身就是 max heap，第一步 <span class="arithmatex">\(2_a\)</span> 就被換到最後，結果是 <span class="arithmatex">\(1, 2_b, 2_a\)</span></td>
+</tr>
+<tr>
+<td>quick sort</td>
+<td><strong>not stable</strong></td>
+<td>partition 時跟遠處的元素交換。<span class="arithmatex">\(2_a, 2_b, 1\)</span> 用最後一個當 pivot，第一次 partition 就把 <span class="arithmatex">\(2_a\)</span> 換到最後，結果也是 <span class="arithmatex">\(1, 2_b, 2_a\)</span></td>
+</tr>
+<tr>
+<td>merge sort</td>
+<td><strong>stable</strong></td>
+<td>合併時兩邊相等，就先拿左半邊的</td>
+</tr>
+<tr>
+<td>radix sort</td>
+<td><strong>stable</strong></td>
+<td>每一輪都用穩定的方法分桶，否則上一輪排好的順序會被打亂（<a href="#u2-4">2.4</a>）</td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="admonition trap">
 <p class="admonition-title">陷阱</p>
 <p>quick sort 的<strong>最差</strong>是 <span class="arithmatex">\(O(n^2)\)</span>（已排序的資料、每次選到最大或最小當 pivot）。考最差複雜度時很多人寫成 <span class="arithmatex">\(O(n\log n)\)</span>。</p>
 </div>
 <h3 id="u2-2">2.2 insertion sort 與逆序數</h3>
 <p><strong>insertion sort 的 swap 次數 ＝ 逆序對（inversion）數</strong>：每次 swap 剛好消掉一個逆序對。</p>
+<div id="ex-112-q2"></div>
+
 <div class="admonition example">
-<p class="admonition-title">112 Q2（15%）：insertion sort 的 swap 次數</p>
-<p>(a) 3, 9, 6, 5, 8, 2：數逆序對（前面比後面大的對數）</p>
+<p class="admonition-title">112 Q2（15%）</p>
+<div class="en-q" markdown="1">
+<p>2. The pseudo code for the insertion sort is given as follows.</p>
+<pre class="highlight"><code class="language-text">Read input elements into a[ ]; //stored in a[1], a[2], ..., a[n]
+for i = 2 to n do
+{
+   j = i;
+   while (j &gt;= 2) and  (a[j] &lt; a[j-1]) do
+   {
+       Swap(a[j], a[j-1]); // exchange a[j] and a[j-1]
+       j = j-1;
+   }
+}</code></pre>
+<p>(a) (5%) Suppose that the input elements are 3, 9, 6, 5, 8, 2. How many times (counts) are needed for the execution of <code>Swap( )</code>?</p>
+<p>(b) (5%) Suppose that the input is a permutation of <span class="arithmatex">\(\{1,2,3,\dots,n\}\)</span>. What permutation will make <code>Swap( )</code> be executed the least times? How many times?</p>
+<p>(c) (5%) Suppose that the input is a permutation of <span class="arithmatex">\(\{1,2,3,\dots,n\}\)</span>. What permutation will make <code>Swap( )</code> be executed the most times? How many times?</p>
+</div>
+<p><strong>這題在問什麼</strong>　題目給 insertion sort 的虛擬碼（pseudo code）：第 i 個數一路往左跟前一個比，比前一個小就交換（Swap，exchange 是互換），直到不比前一個小為止。三小題都問 Swap 執行幾次：(a) 輸入 3, 9, 6, 5, 8, 2 時是幾次；(b)(c) 輸入是 1～n 的某一種排列（permutation），哪一種排列交換<strong>最少</strong>、哪一種<strong>最多</strong>，各是幾次。</p>
+<p><strong>怎麼解</strong>　每次 Swap 交換相鄰的兩個、而且是前面比後面大，剛好消掉一個<strong>逆序對</strong>（inversion：前面的數比後面的數大的一對），其他數對的前後關係都不變。排好時逆序對是 0，所以 <strong>Swap 的次數 ＝ 一開始的逆序對個數</strong>。(a) 直接數逆序對；(b)(c) 找逆序對最少、最多的排列。</p>
+<p><strong>(a) 詳解</strong>　每個數，數它後面有幾個比它小：</p>
 <ul>
-<li>3 後面比它小的：2 → 1</li>
-<li>9：6, 5, 8, 2 → 4</li>
-<li>6：5, 2 → 2</li>
-<li>5：2 → 1</li>
-<li>8：2 → 1</li>
+<li>3：後面的 2 → 1 個</li>
+<li>9：6, 5, 8, 2 → 4 個</li>
+<li>6：5, 2 → 2 個</li>
+<li>5：2 → 1 個</li>
+<li>8：2 → 1 個</li>
 </ul>
-<p>共 <strong>9 次</strong>。</p>
-<p>(b) 最少：已排好的 <span class="arithmatex">\(1,2,\dots,n\)</span>，<strong>0 次</strong>。</p>
-<p>(c) 最多：完全反序 <span class="arithmatex">\(n,n-1,\dots,1\)</span>，任兩個都是逆序對，<strong><span class="arithmatex">\(\binom n2=\frac{n(n-1)}{2}\)</span> 次</strong>。</p>
+<p>共 <span class="arithmatex">\(1+4+2+1+1=9\)</span>，Swap 執行 <strong>9 次</strong>。</p>
+<p><strong>(b) 詳解</strong>　已經排好的 <strong><span class="arithmatex">\(1,2,\dots,n\)</span></strong> 沒有逆序對，while 每次第一個比較就停，Swap <strong>0 次</strong>。</p>
+<p><strong>(c) 詳解</strong>　完全反過來的 <strong><span class="arithmatex">\(n,n-1,\dots,1\)</span></strong>，任兩個數都是逆序對，共 <span class="arithmatex">\(\binom n2\)</span> 個，Swap <strong><span class="arithmatex">\(\frac{n(n-1)}{2}\)</span> 次</strong>。也可以這樣看：第 i 個數要一路換到最前面，換 <span class="arithmatex">\(i-1\)</span> 次，<span class="arithmatex">\(1+2+\cdots+(n-1)=\frac{n(n-1)}2\)</span>。</p>
 </div>
 <div class="viz" data-viz="insertion" data-nums="3,9,6,5,8,2" data-title="112 Q2 的數列：swap 次數 ＝ 逆序對數"></div>
 
@@ -2734,9 +3033,17 @@ swap(A[i + 1], A[r]);</code></pre>
 <p><strong>建 heap</strong>：從最後一個非葉節點往前，每個做 sift-down。最後一個非葉節點在 0-based 是 index <span class="arithmatex">\(\lfloor n/2\rfloor-1\)</span>（1-based 是 <span class="arithmatex">\(\lfloor n/2\rfloor\)</span>），因為它後面的節點 <span class="arithmatex">\(2i+1\ge n\)</span>，都沒有子節點。</p>
 <p><strong>為什麼建 heap 只要 <span class="arithmatex">\(O(n)\)</span></strong>：一半的節點是葉子，不用動；四分之一的節點最多往下 1 層；八分之一最多 2 層……加起來 <span class="arithmatex">\(\frac n4\cdot1+\frac n8\cdot2+\frac n{16}\cdot3+\cdots\)</span> 不超過 <span class="arithmatex">\(n\)</span>。</p>
 <p><strong>輸出</strong>：把根（最大）和最後一個交換，heap 大小減 1，對根做 sift-down。</p>
+<div id="ex-111-q4"></div>
+
 <div class="admonition example">
-<p class="admonition-title">111 Q4（15%）：heap sort 14, 4, 19, 2, 18, 7, 17, 9, 16, 13</p>
-<p>(a) <span class="arithmatex">\(n=10\)</span>，最後一個非葉節點是 index <span class="arithmatex">\(\lfloor10/2\rfloor-1=4\)</span>（值 18）。從 index 4 往前，每個做 sift-down：</p>
+<p class="admonition-title">111 Q4（15%）</p>
+<div class="en-q" markdown="1">
+<p>4. (a) (10%) If we use the heap sort method to sort 14, 4, 19, 2, 18, 7, 17, 9, 16, 13 into increasing order, the first phase is to build a maximum heap. Please draw the heap tree after the first phase finishes.</p>
+<p>(b) (5%) The second phase of the heap sort is to output the solution. Please draw the heap tree after the first maximum is output and the heap is restored.</p>
+</div>
+<p><strong>這題在問什麼</strong>　用 heap sort 把 10 個數排成遞增（increasing order）。heap sort 分兩個階段（phase）：(a) 第一階段建一個 max heap，畫出建好的 heap；(b) 第二階段開始輸出，畫出輸出第一個最大值、heap 恢復（restored）成 max heap 之後的樣子。</p>
+<p><strong>怎麼解</strong>　(a) 用 bottom-up 建 heap：從最後一個非葉節點往前，每個做 sift-down（跟較大的子節點交換，一路往下，直到比兩個子節點都大）。(b) 根（最大值）和最後一個交換，heap 大小減 1，再對新的根做 sift-down。</p>
+<p><strong>(a) 詳解</strong>　<span class="arithmatex">\(n=10\)</span>，最後一個非葉節點是 index <span class="arithmatex">\(\lfloor10/2\rfloor-1=4\)</span>（值 18），從 index 4 往前做：</p>
 <table>
 <thead>
 <tr>
@@ -2773,23 +3080,63 @@ swap(A[i + 1], A[r]);</code></pre>
 </tr>
 </tbody>
 </table>
-<p>max heap：<code>19, 18, 17, 16, 13, 7, 14, 9, 2, 4</code></p>
-<p>畫成樹：19 的子節點 18、17；18 的子節點 16、13；17 的子節點 7、14；16 的子節點 9、2；13 的左子節點 4。</p>
-<p>(b) 輸出 19：和最後的 4 交換，heap 剩 9 個，對根的 4 做 sift-down：4 的子節點 18、17 → 和 18 交換；4 到 index 1，子節點 16、13 → 和 16 交換；4 到 index 3，子節點 9、2 → 和 9 交換。</p>
-<p><code>18, 16, 17, 9, 13, 7, 14, 4, 2</code>（後面的 19 已經排好）</p>
-<p>建 heap 要用 <strong>bottom-up</strong>（從 index 4 往前 sift-down），<strong>不是一個一個插入</strong>。兩種方法結果可能不同，題目說 heap sort 的第一階段，就用 bottom-up。</p>
+<p>建好的 max heap 是 <code>19, 18, 17, 16, 13, 7, 14, 9, 2, 4</code>：</p>
+<pre class="highlight"><code class="language-text">            19
+         /       \
+      18           17
+    /    \        /   \
+  16      13     7     14
+ /  \    /
+9    2  4</code></pre>
+<p><strong>(b) 詳解</strong>　輸出 19：19 和最後的 4 交換，heap 剩 9 個，對根的 4 做 sift-down：</p>
+<ul>
+<li>4 的子節點 18、17 → 和 18 交換</li>
+<li>4 到 index 1，子節點 16、13 → 和 16 交換</li>
+<li>4 到 index 3，子節點 9、2 → 和 9 交換</li>
+</ul>
+<p>恢復後的 heap 是 <code>18, 16, 17, 9, 13, 7, 14, 4, 2</code>（19 已經排好，留在陣列最後，不算在 heap 裡）：</p>
+<pre class="highlight"><code class="language-text">            18
+         /       \
+      16           17
+    /    \        /   \
+   9      13     7     14
+ /  \
+4    2</code></pre>
+<p>建 heap 要用 <strong>bottom-up</strong>（從 index 4 往前 sift-down），不是一個一個插入。兩種方法的結果可能不同；題目說的是 heap sort 的第一階段，就用 bottom-up。</p>
 </div>
 <div class="viz" data-viz="heap" data-nums="14,4,19,2,18,7,17,9,16,13" data-sort="sort" data-title="111 Q4：建 heap 再做 heap sort"></div>
 
 <h3 id="u2-4">2.4 radix sort</h3>
 <p>LSD radix sort：從個位數開始，每一輪依該位數<strong>穩定地</strong>分到 0–9 的桶子，再依序收回。</p>
+<div id="ex-114-q2"></div>
+
 <div class="admonition example">
-<p class="admonition-title">114 Q2（10%）：642, 374, 73, 29, 284, 252，基數 10</p>
-<p>(a) 第一輪（個位數）：個位 2 → 642, 252；3 → 73；4 → 374, 284；9 → 29
-<code>642, 252, 73, 374, 284, 29</code></p>
-<p>(b) 第二輪（十位數）：十位 2 → 29；4 → 642；5 → 252；7 → 73, 374；8 → 284
-<code>29, 642, 252, 73, 374, 284</code></p>
-<p>同一個桶子裡<strong>保持上一輪的順序</strong>，這就是為什麼 radix sort 需要穩定。</p>
+<p class="admonition-title">114 Q2（10%）</p>
+<div class="en-q" markdown="1">
+<p>2. The input elements for radix sort are 642, 374, 73, 29, 284, 252. Assume the radix base is 10.</p>
+<p>(a) (5%) What is the sequence after the first pass finishes?</p>
+<p>(b) (5%) What is the sequence after the second pass finishes?</p>
+</div>
+<p><strong>這題在問什麼</strong>　用 radix sort 排 6 個數，基數（radix base）是 10，也就是一位一位看十進位的數字。radix sort 要做好幾輪（pass），每一輪依一個位數分桶；問第一輪、第二輪做完後的順序。</p>
+<p><strong>怎麼解</strong>　題目沒說從哪一位開始，用最常見的 LSD（least significant digit）radix sort：第一輪看個位數、第二輪看十位數，作答時寫一句這個假設。每一輪把數字依那一位分到 0～9 號桶子，<strong>同一個桶子裡保持上一輪的順序</strong>，再從 0 號桶依序收回。位數不夠的前面補 0（73 ＝ 073、29 ＝ 029）。</p>
+<p><strong>(a) 詳解</strong>　看個位數：</p>
+<ul>
+<li>2 號桶：642, 252</li>
+<li>3 號桶：73</li>
+<li>4 號桶：374, 284</li>
+<li>9 號桶：29</li>
+</ul>
+<p>第一輪後是 <strong>642, 252, 73, 374, 284, 29</strong>。</p>
+<p><strong>(b) 詳解</strong>　拿第一輪的結果，看十位數：</p>
+<ul>
+<li>2 號桶：29</li>
+<li>4 號桶：642</li>
+<li>5 號桶：252</li>
+<li>7 號桶：73, 374（第一輪 73 排在 374 前面，保持這個順序）</li>
+<li>8 號桶：284</li>
+</ul>
+<p>第二輪後是 <strong>29, 642, 252, 73, 374, 284</strong>。</p>
+<p>同一個桶子裡保持上一輪的順序，這就是 radix sort 每一輪都要用<strong>穩定</strong>方法的原因：十位數一樣的數，要靠上一輪排好的個位數決定先後。</p>
 </div>
 <div class="viz" data-viz="radix" data-nums="642,374,73,29,284,252" data-title="114 Q2：每個數飛進桶子、再依序收回"></div>
 
@@ -2850,28 +3197,117 @@ swap(A[i + 1], A[r]);</code></pre>
 <li><strong>最好</strong>：遞迴樹有 <span class="arithmatex">\(\lg n\)</span> 層，每層加起來都是 n，總共 <span class="arithmatex">\(n\lg n\)</span>。</li>
 <li><strong>最壞</strong>：<span class="arithmatex">\(n+(n-1)+\cdots+1=\frac{n(n+1)}2=\Theta(n^2)\)</span>。</li>
 </ul>
+<div id="ex-104-q1"></div>
+
 <div class="admonition example">
-<p class="admonition-title">104 Q1（10%）：證明任何比較排序在最壞情況下需要 <span class="arithmatex">\(\Omega(n\lg n)\)</span> 的時間</p>
-<p>寫上面決策樹的三步：(1) 至少 <span class="arithmatex">\(n!\)</span> 片葉子；(2) 高度 h 的二元樹最多 <span class="arithmatex">\(2^h\)</span> 片葉子，<span class="arithmatex">\(h\ge\lg(n!)\)</span>；(3) <span class="arithmatex">\(\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\lg n)\)</span>。最壞情況的比較次數就是樹高，所以至少 <span class="arithmatex">\(\Omega(n\lg n)\)</span>。∎</p>
+<p class="admonition-title">104 Q1（10%）</p>
+<div class="en-q" markdown="1">
+<p>1. <strong>[Sorting: 10%]</strong></p>
+<p>Please prove that any comparison-based sorting algorithm requires <span class="arithmatex">\(O(n\lg n)\)</span> computation time in the worst case, where <span class="arithmatex">\(n\)</span> is the number of objects to be sorted.</p>
 </div>
-<div class="admonition example">
-<p class="admonition-title">101 Q7（10%）：(a) insertion、merge、heap、quick sort 的最壞與平均時間 (b) 有人說發明了比較排序 Supersort，最壞 <span class="arithmatex">\(O(n)\)</span>，可能嗎？</p>
-<p><strong>(a)</strong> insertion：最壞、平均都是 <span class="arithmatex">\(O(n^2)\)</span>；merge、heap：都是 <span class="arithmatex">\(O(n\lg n)\)</span>；quick：最壞 <span class="arithmatex">\(O(n^2)\)</span>、平均 <span class="arithmatex">\(O(n\lg n)\)</span>（<a href="#u2-1">2.1</a> 的表）。</p>
-<p><strong>(b) 不可能</strong>。比較排序的最壞情況至少 <span class="arithmatex">\(\Omega(n\lg n)\)</span>（104 Q1 的證明），<span class="arithmatex">\(O(n)\)</span> 低於這個下界。除非它不是只靠比較（例如 radix sort），那就不叫比較排序。</p>
+<p><strong>這題在問什麼</strong>　證明：只靠比較來排序的演算法（comparison-based sorting algorithm），在最壞情況（worst case）下一定要花 <span class="arithmatex">\(n\lg n\)</span> 這個量級的時間，<span class="arithmatex">\(n\)</span> 是要排序的個數。題目寫 <span class="arithmatex">\(O\)</span>，但「至少要花多少」是<strong>下界</strong>，正確的符號是 <span class="arithmatex">\(\Omega\)</span>（<span class="arithmatex">\(O\)</span> 是上界）。作答時寫成 <span class="arithmatex">\(\Omega(n\lg n)\)</span>，可以順便註明題目的 <span class="arithmatex">\(O\)</span> 應該是 <span class="arithmatex">\(\Omega\)</span>。</p>
+<p><strong>怎麼解</strong>　用上面的決策樹：任何比較排序都可以畫成一棵決策樹，最壞情況的比較次數就是樹高。證明樹高至少 <span class="arithmatex">\(\lg(n!)\)</span>，再證明 <span class="arithmatex">\(\lg(n!)=\Omega(n\lg n)\)</span>。</p>
+<p><strong>詳解</strong></p>
+<ol>
+<li>把演算法對 <span class="arithmatex">\(n\)</span> 個數做的比較畫成決策樹：每個內部節點是一次比較，兩種結果各走一邊，每片葉子是一種排好的順序。<span class="arithmatex">\(n\)</span> 個數有 <span class="arithmatex">\(n!\)</span> 種排列，每一種都要排對，不同的排列要走到不同的葉子，所以至少有 <span class="arithmatex">\(n!\)</span> 片葉子。</li>
+<li>高度 <span class="arithmatex">\(h\)</span> 的二元樹最多 <span class="arithmatex">\(2^h\)</span> 片葉子，所以 <span class="arithmatex">\(2^h\ge n!\)</span>，<span class="arithmatex">\(h\ge\lg(n!)\)</span>。</li>
+<li><span class="arithmatex">\(n!\)</span> 的後一半 <span class="arithmatex">\(\frac n2\)</span> 個因數都 <span class="arithmatex">\(\ge\frac n2\)</span>，所以 <span class="arithmatex">\(n!\ge(\frac n2)^{n/2}\)</span>：</li>
+</ol>
+<div class="arithmatex">\[h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\lg n)\]</div>
+<p>最壞情況的比較次數就是樹高 <span class="arithmatex">\(h\)</span>，每次比較至少花常數時間，所以任何比較排序在最壞情況下都需要 <strong><span class="arithmatex">\(\Omega(n\lg n)\)</span></strong> 的時間。∎</p>
 </div>
+<div id="ex-101-q7"></div>
+
 <div class="admonition example">
-<p class="admonition-title">105 Q6(3)（3%）、107 Q5(5)（3%）：證明 quicksort 最好是 <span class="arithmatex">\(O(n\lg n)\)</span>、最壞是 <span class="arithmatex">\(O(n^2)\)</span></p>
+<p class="admonition-title">101 Q7（10%）</p>
+<div class="en-q" markdown="1">
+<p>7. (a) (8%) Given <span class="arithmatex">\(n\)</span> objects to be sorted, please give the worst-case and the average-case running time of the following algorithms: Insertion sort, merge sort, heap sort, and quick sort.</p>
+<p>(b) (2%) One guy said that he has invented a comparison-based sorting algorithm, called Supersort, with the worst-case running time of <span class="arithmatex">\(O(n)\)</span>. Do you think that Supersort is possible? Please give your reason.</p>
+</div>
+<p><strong>這題在問什麼</strong>　(a) 排 <span class="arithmatex">\(n\)</span> 個東西，寫出四種排序的最壞情況（worst-case）和平均情況（average-case）執行時間。(b) 有人說他發明了一種比較排序（comparison-based），叫 Supersort，最壞情況只要 <span class="arithmatex">\(O(n)\)</span>。問你覺得可不可能，要說理由。</p>
+<p><strong>怎麼解</strong>　(a) 查 <a href="#u2-1">2.1</a> 的比較表。(b) 用上面的下界：比較排序在最壞情況下至少要 <span class="arithmatex">\(\Omega(n\lg n)\)</span>。</p>
+<p><strong>(a) 詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>演算法</th>
+<th>最壞</th>
+<th>平均</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>insertion sort</td>
+<td><span class="arithmatex">\(O(n^2)\)</span></td>
+<td><span class="arithmatex">\(O(n^2)\)</span></td>
+</tr>
+<tr>
+<td>merge sort</td>
+<td><span class="arithmatex">\(O(n\lg n)\)</span></td>
+<td><span class="arithmatex">\(O(n\lg n)\)</span></td>
+</tr>
+<tr>
+<td>heap sort</td>
+<td><span class="arithmatex">\(O(n\lg n)\)</span></td>
+<td><span class="arithmatex">\(O(n\lg n)\)</span></td>
+</tr>
+<tr>
+<td>quick sort</td>
+<td><span class="arithmatex">\(O(n^2)\)</span></td>
+<td><span class="arithmatex">\(O(n\lg n)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>(b) 詳解</strong>　<strong>不可能</strong>。任何比較排序在最壞情況下都至少要做 <span class="arithmatex">\(\lg(n!)=\Omega(n\lg n)\)</span> 次比較（<a href="#ex-104-q1">104 Q1</a> 的決策樹證明），<span class="arithmatex">\(O(n)\)</span> 比這個下界還低。除非它不是只靠比較（例如 radix sort 直接看每一位數字），那就不是題目說的比較排序。</p>
+</div>
+<div id="ex-105-q6-3"></div>
+
+<div id="ex-107-q5-5"></div>
+
+<div class="admonition example">
+<p class="admonition-title">105 Q6(3)（3%）、107 Q5(5)（3%）</p>
+<div class="en-q" markdown="1">
+<p>6. <strong>[Search and Sort: 10%]</strong></p>
+<div class="dim" markdown="1">
+<p>(1) What is the major property of a binary search tree? (2%)</p>
+<p>(2) Given a set of numbers 8, 2, 7, 9, 14, 16, 3, 1, 4, and 10, draw the heap used by the heapsort method. (5%)</p>
+</div>
+<p>(3) Prove that the best-case complexity of the quicksort method is <span class="arithmatex">\(O(n\lg n)\)</span>. (3%)</p>
+</div>
+<div class="en-q" markdown="1">
+<p>5. <strong>[Basic Data Structures: 15%]</strong></p>
+<div class="dim" markdown="1">
+<p>(1) Consider a binary tree. Suppose that its DFS result is “c, b, e, f, d, h, i, g, k, a, j” while BFS result is “c, b, g, e, d, k, j, f, h, i, a”. Please draw the tree. (3%)</p>
+<p>(2) Given the postfix of an equation “2 4 + 6 × 9 8 − 3 5 + × −”, please compute its result. List your calculation. (3%)</p>
+<p>(3) What is a binary search tree? Explain its property. (2%)</p>
+<p>(4) Except that every node is either red or black, how can you make a binary search tree become a red-black tree? (4%)</p>
+</div>
+<p>(5) Show that the worst-case complexity of quicksort is <span class="arithmatex">\(O(n^2)\)</span>. (3%)</p>
+</div>
+<p><strong>這題在問什麼</strong>　兩個框依序是 105 Q6 和 107 Q5，各用到一小題：105 Q6(3) 要證明 quicksort 的最好情況（best-case）是 <span class="arithmatex">\(O(n\lg n)\)</span>，107 Q5(5) 要證明最壞情況（worst-case）是 <span class="arithmatex">\(O(n^2)\)</span>。Prove、Show 都是「證明」，要寫出推導，不能只寫答案。</p>
+<p>其他小題：105 Q6(1)、107 Q5(3) 問 BST 的定義和性質，就是 <a href="#u3-0">3.0</a> 的「左子樹所有值 &lt; 節點 &lt; 右子樹所有值」，每個節點都成立；105 Q6(2) 建 heap 的做法同 <a href="#ex-111-q4">111 Q4</a>，bottom-up 建出來是 16, 14, 8, 9, 10, 7, 3, 1, 4, 2。107 Q5(1) 在 <a href="#u5-bfs">5.2</a>，(2) 在 <a href="#ex-107-q5-2">3.5</a>，(4) 在 <a href="#u7-1">7.1</a>。</p>
+<p><strong>怎麼解</strong>　每一層 partition 都要把這一段的元素和 pivot 比一次，花 <span class="arithmatex">\(cn\)</span> 的時間。時間取決於 pivot 每次把陣列切成多大的兩段：寫出遞迴式，用遞迴樹把每一層的工作加起來。</p>
+<p><strong>詳解</strong></p>
 <ul>
-<li><strong>最好</strong>：每次 pivot 剛好切一半，<span class="arithmatex">\(T(n)=2T(n/2)+cn\)</span>。遞迴樹每一層的工作加起來都是 cn，共 <span class="arithmatex">\(\lg n\)</span> 層，<span class="arithmatex">\(T(n)=cn\lg n=O(n\lg n)\)</span>。</li>
-<li><strong>最壞</strong>：每次 pivot 都是最大或最小（例如已排序的資料、選最後一個當 pivot），切成 <span class="arithmatex">\(n-1\)</span> 和 0 個，<span class="arithmatex">\(T(n)=T(n-1)+cn=c(n+(n-1)+\cdots+1)=c\frac{n(n+1)}2=O(n^2)\)</span>。</li>
+<li><strong>最好（105 Q6(3)）</strong>：每次 pivot 剛好切成一半，<span class="arithmatex">\(T(n)=2T(n/2)+cn\)</span>。遞迴樹每一層的工作加起來都是 <span class="arithmatex">\(cn\)</span>，共 <span class="arithmatex">\(\lg n\)</span> 層，<span class="arithmatex">\(T(n)=cn\lg n=\)</span> <strong><span class="arithmatex">\(O(n\lg n)\)</span></strong>。</li>
+<li><strong>最壞（107 Q5(5)）</strong>：每次 pivot 都是最大或最小（例如資料已經排好、每次選最後一個當 pivot），切成 <span class="arithmatex">\(n-1\)</span> 和 0 個，<span class="arithmatex">\(T(n)=T(n-1)+cn=c(n+(n-1)+\cdots+1)=c\frac{n(n+1)}2=\)</span> <strong><span class="arithmatex">\(O(n^2)\)</span></strong>。</li>
 </ul>
 </div>
+<div id="ex-106-q9"></div>
+
 <div class="admonition example">
-<p class="admonition-title">106 Q9（10%）：如果每隔一次 pivot 就是最好的（一次最好、一次最壞輪流），quicksort 要多久？</p>
-<p>設 <span class="arithmatex">\(L(n)\)</span> 是「這一層切得好」的時間、<span class="arithmatex">\(U(n)\)</span> 是「這一層切得差」的時間：</p>
+<p class="admonition-title">106 Q9（10%）</p>
+<div class="en-q" markdown="1">
+<p>9. (10%) Analyze the behavior of QUICKSORT in the case where a schizophrenic adversary picks the best possible splitter (partitioning element) instead of the worst, every other time (i.e., he alternates between best and worst). What running time is induced by this “adversary?”</p>
+</div>
+<p><strong>這題在問什麼</strong>　adversary 是「對手」：想像有個對手替 quicksort 挑 pivot（splitter、partitioning element 都是 pivot 的意思）。一般的對手每次都挑最差的，quicksort 就變成 <span class="arithmatex">\(O(n^2)\)</span>；這個對手精神分裂（schizophrenic），每隔一次（every other time）改挑最好的，也就是最好、最差輪流（alternates between best and worst）。問這樣 quicksort 要花多少時間（running time）。</p>
+<p><strong>怎麼解</strong>　把「這一層切得好」和「這一層切得差」分開寫成兩個遞迴式，互相代入消掉一個，剩一個遞迴式，再跟最好情況的遞迴式比較。</p>
+<p><strong>詳解</strong>　設 <span class="arithmatex">\(L(n)\)</span> 是「這一層切得好」的時間、<span class="arithmatex">\(U(n)\)</span> 是「這一層切得差」的時間，partition 一次花 <span class="arithmatex">\(\Theta(n)\)</span>：</p>
 <div class="arithmatex">\[\begin{aligned}L(n)&amp;=2U(n/2)+\Theta(n)\\U(n)&amp;=L(n-1)+\Theta(n)\end{aligned}\]</div>
-<p>把 U 代進 L：<span class="arithmatex">\(L(n)=2\big[L(n/2-1)+\Theta(n/2)\big]+\Theta(n)=2L(n/2-1)+\Theta(n)\)</span>，跟最好情況的遞迴式差不多，<strong>結果還是 <span class="arithmatex">\(\Theta(n\lg n)\)</span></strong>。</p>
-<p><strong>直覺</strong>：切得差的那一層只多花 <span class="arithmatex">\(\Theta(n)\)</span>，下一層切得好時就把它吸收掉了，只是常數變大（大約多一倍的層數），不會變成 <span class="arithmatex">\(n^2\)</span>。</p>
+<p>切得好：切成兩個 <span class="arithmatex">\(n/2\)</span>，下一層輪到切得差；切得差：切成 0 和 <span class="arithmatex">\(n-1\)</span>，下一層輪到切得好。把 U 代進 L：</p>
+<div class="arithmatex">\[L(n)=2\big[L(n/2-1)+\Theta(n/2)\big]+\Theta(n)=2L(n/2-1)+\Theta(n)\]</div>
+<p>跟最好情況的 <span class="arithmatex">\(T(n)=2T(n/2)+\Theta(n)\)</span> 幾乎一樣，所以結果還是 <strong><span class="arithmatex">\(\Theta(n\lg n)\)</span></strong>。</p>
+<p><strong>直覺</strong>：切得差的那一層只多花 <span class="arithmatex">\(\Theta(n)\)</span>，下一層切得好時就把它吸收掉了。層數大約多一倍、常數變大，但不會變成 <span class="arithmatex">\(n^2\)</span>。</p>
 </div>
 <h4 id="_13">觀念小考</h4>
 <div class="mcq" data-ans="3">
@@ -3702,8 +4138,8 @@ swap(A[i + 1], A[r]);</code></pre>
 <p>用動畫對答案：把 <code>504,81,9,470,65,18,300</code> 貼進 <a href="#u2-4">2.4 的動畫</a>。</p>
 </details>
 <h3 id="u2-exam">2.8 考古題變化題</h3>
-<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
-<p><strong>考古變化 1.</strong>（改自 112 Q2・換數字・延伸）(a) insertion sort 排 7, 2, 9, 4, 1, 8（由小到大），一共 swap 幾次？(b) 6 個不同的數，swap 次數最多是多少？什麼樣的輸入會達到？</p>
+<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
+<p><strong>考古變化 1.</strong>（改自 <a href="#ex-112-q2">112 Q2</a>・換數字・延伸）(a) insertion sort 排 7, 2, 9, 4, 1, 8（由小到大），一共 swap 幾次？(b) 6 個不同的數，swap 次數最多是多少？什麼樣的輸入會達到？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -3721,7 +4157,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式實際跑 insertion sort 數 swap，也把 6 個數的 720 種排列都試過，最多就是 15 次。</p>
 </details>
-<p><strong>考古變化 2.</strong>（改自 111 Q4・換數字）heap sort 排 6, 15, 3, 12, 9, 20, 1, 17（由小到大）。(a) 用 bottom-up 建 max-heap，寫出每一步之後的陣列 (b) 再做兩次「最大值換到最後、heap 縮小、sift-down」之後的陣列</p>
+<p><strong>考古變化 2.</strong>（改自 <a href="#ex-111-q4">111 Q4</a>・換數字）heap sort 排 6, 15, 3, 12, 9, 20, 1, 17（由小到大）。(a) 用 bottom-up 建 max-heap，寫出每一步之後的陣列 (b) 再做兩次「最大值換到最後、heap 縮小、sift-down」之後的陣列</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -3766,7 +4202,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式照 bottom-up 建 heap 和 sift-down 跑過，每一步都一樣。</p>
 </details>
-<p><strong>考古變化 3.</strong>（改自 114 Q2・換數字）用 LSD radix sort（基數 10）排 523, 158, 46, 307, 891, 72, 260。寫出每一輪之後的順序。</p>
+<p><strong>考古變化 3.</strong>（改自 <a href="#ex-114-q2">114 Q2</a>・換數字）用 LSD radix sort（基數 10）排 523, 158, 46, 307, 891, 72, 260。寫出每一輪之後的順序。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -3781,7 +4217,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式模擬過三輪分配，答案一樣。</p>
 </details>
-<p><strong>考古變化 4.</strong>（改自 104 Q1・量化）用原題的決策樹論證：比較排序在最壞情況下，(a) 排 5 個數至少要比較幾次？(b) 排 12 個數呢？</p>
+<p><strong>考古變化 4.</strong>（改自 <a href="#ex-104-q1">104 Q1</a>・量化）用原題的決策樹論證：比較排序在最壞情況下，(a) 排 5 個數至少要比較幾次？(b) 排 12 個數呢？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -3793,7 +4229,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式重算過每一步，答案一樣。</p>
 </details>
-<p><strong>考古變化 5.</strong>（改自 101 Q7・反過來問）有人說他能在 <span class="arithmatex">\(O(n)\)</span> 時間內排好 <span class="arithmatex">\(n\)</span> 個介於 0 到 <span class="arithmatex">\(n^2-1\)</span> 之間的整數。這跟原題「比較排序最壞至少 <span class="arithmatex">\(\Omega(n\lg n)\)</span>」矛盾嗎？說明怎麼做到。</p>
+<p><strong>考古變化 5.</strong>（改自 <a href="#ex-101-q7">101 Q7</a>・反過來問）有人說他能在 <span class="arithmatex">\(O(n)\)</span> 時間內排好 <span class="arithmatex">\(n\)</span> 個介於 0 到 <span class="arithmatex">\(n^2-1\)</span> 之間的整數。這跟原題「比較排序最壞至少 <span class="arithmatex">\(\Omega(n\lg n)\)</span>」矛盾嗎？說明怎麼做到。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -3803,7 +4239,7 @@ swap(A[i + 1], A[r]);</code></pre>
 <li><strong>對照</strong>：如果直接對 0 到 <span class="arithmatex">\(n^2-1\)</span> 做 counting sort，要開 <span class="arithmatex">\(n^2\)</span> 個桶子，是 <span class="arithmatex">\(O(n^2)\)</span>，反而慢。</li>
 </ul>
 </details>
-<p><strong>考古變化 6.</strong>（改自 105 Q6(3)、107 Q5(5)・實際算）quicksort 用「最後一個元素當 pivot」（Lomuto partition，每次分割比較 pivot 以外的每個元素一次）。排 8 個數 1, 2, …, 8（已經排好），一共比較幾次？如果輸入是 8, 7, …, 1 呢？</p>
+<p><strong>考古變化 6.</strong>（改自 <a href="#ex-105-q6-3">105 Q6(3)</a>、<a href="#ex-107-q5-5">107 Q5(5)</a>・實際算）quicksort 用「最後一個元素當 pivot」（Lomuto partition，每次分割比較 pivot 以外的每個元素一次）。排 8 個數 1, 2, …, 8（已經排好），一共比較幾次？如果輸入是 8, 7, …, 1 呢？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -3814,7 +4250,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式實際跑了這個版本的 quicksort，數到的比較次數一樣。</p>
 </details>
-<p><strong>考古變化 7.</strong>（改自 106 Q9・換條件）如果 quicksort 的 pivot 每次都把陣列切成 1 : 9（一邊 10%、一邊 90%），時間複雜度是多少？<span class="arithmatex">\(n=10^6\)</span> 時，遞迴樹大約有幾層？</p>
+<p><strong>考古變化 7.</strong>（改自 <a href="#ex-106-q9">106 Q9</a>・換條件）如果 quicksort 的 pivot 每次都把陣列切成 1 : 9（一邊 10%、一邊 90%），時間複雜度是多少？<span class="arithmatex">\(n=10^6\)</span> 時，遞迴樹大約有幾層？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -4091,32 +4527,69 @@ swap(A[i + 1], A[r]);</code></pre>
 <li><strong>inorder ＋ preorder 或 postorder 可以唯一決定一棵二元樹</strong>；只有 preorder ＋ postorder 不行。</li>
 <li>重建方法：preorder 的第一個（或 postorder 的最後一個）是根，在 inorder 中找到根，左邊是左子樹、右邊是右子樹，遞迴。</li>
 </ul>
+<div id="ex-115-q6"></div>
+
 <div class="admonition example">
-<p class="admonition-title">115 Q6（10%）：inorder ABCDEFGHIJ、postorder ABDCGIHJFE，求 preorder</p>
+<p class="admonition-title">115 Q6（10%）</p>
+<div class="en-q" markdown="1">
+<p>6. (10%) Given the inorder traversal ABCDEFGHIJ and the postorder traversal ABDCGIHJFE of a binary tree, determine the preorder traversal.</p>
+</div>
+<p><strong>這題在問什麼</strong>　給一棵二元樹的 inorder（中序：左、根、右）和 postorder（後序：左、右、根）走訪（traversal）結果，求出（determine）它的 preorder（前序：根、左、右）。</p>
+<p><strong>怎麼解</strong>　inorder 加上 postorder 可以唯一決定一棵二元樹，先把樹重建出來，再做 preorder。postorder 的<strong>最後一個</strong>是根；在 inorder 裡找到根，左邊是左子樹、右邊是右子樹；兩邊各自用同樣的方法遞迴。</p>
+<p><strong>詳解</strong></p>
 <ol>
 <li>postorder 最後是 <strong>E</strong> → 根。inorder 切成左 ABCD、右 FGHIJ。</li>
-<li>左子樹的 postorder 是 ABDC，根 <strong>C</strong>；inorder ABCD 切成左 AB、右 D。<ul>
+<li>左子樹的 postorder 是 ABDC（postorder 的前 4 個），根 <strong>C</strong>；inorder ABCD 切成左 AB、右 D。<ul>
 <li>AB 的 postorder 是 AB，根 <strong>B</strong>，左子節點 A。</li>
 </ul>
 </li>
-<li>右子樹的 postorder 是 GIHJF，根 <strong>F</strong>；inorder FGHIJ → 左空、右 GHIJ。<ul>
-<li>GHIJ 的 postorder GIHJ，根 <strong>J</strong>；inorder 左 GHI。</li>
-<li>GHI 的 postorder GIH，根 <strong>H</strong>，左 G、右 I。</li>
+<li>右子樹的 postorder 是 GIHJF，根 <strong>F</strong>；inorder FGHIJ → 左邊空、右邊 GHIJ。<ul>
+<li>GHIJ 的 postorder 是 GIHJ，根 <strong>J</strong>；inorder 中 J 的左邊是 GHI。</li>
+<li>GHI 的 postorder 是 GIH，根 <strong>H</strong>，左 G、右 I。</li>
 </ul>
 </li>
 </ol>
-<p>preorder（根左右）：<strong>E C B A D F J H G I</strong></p>
+<p>重建出來的樹：</p>
+<pre class="highlight"><code class="language-text">        E
+      /   \
+     C     F
+    / \     \
+   B   D     J
+  /         /
+ A         H
+          / \
+         G   I</code></pre>
+<p>preorder（根、左、右）是 <strong>E C B A D F J H G I</strong>。</p>
 </div>
 <div class="viz" data-viz="rebuild" data-inorder="ABCDEFGHIJ" data-other="ABDCGIHJFE" data-kind="post" data-title="115 Q6：一步一步切開 inorder"></div>
 
 <p>動畫裡青綠色是左子樹、橘色是右子樹（下面的圖例也有標）。節點畫在它的 inorder 字母正下方，所以樹的左右位置一定跟 inorder 一致。</p>
 <h3 id="u3-2">3.2 BST</h3>
 <p>刪除節點的三種情況：葉節點直接刪；只有一個子節點就讓子節點接上；有兩個子節點就用 <strong>inorder successor</strong>（右子樹最小）或 predecessor 取代。</p>
+<div id="ex-111-q3"></div>
+
 <div class="admonition example">
-<p class="admonition-title">111 Q3（10%）：依序插入 3, 6, 4, 5, 2, 7, 1，再刪除 3（用 inorder successor）</p>
-<p>插入後：3 的左邊 2（2 的左邊 1），右邊 6（6 的左邊 4、4 的右邊 5，6 的右邊 7）。</p>
-<p>刪除 3：inorder successor 是右子樹最小的 <strong>4</strong>。4 搬到根，原本 4 的位置由它的右子節點 5 接上。</p>
-<p>結果：根 4，左子樹 2（左子 1），右子樹 6（左子 5、右子 7）。</p>
+<p class="admonition-title">111 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. (10%) The following numbers are input into an empty binary search tree sequentially: 3, 6, 4, 5, 2, 7, 1. And, then 3 is deleted from the tree. When a nonleaf node is deleted, its inorder successor will replace its position. Please draw the tree after the deletion of 3.</p>
+</div>
+<p><strong>這題在問什麼</strong>　把 3, 6, 4, 5, 2, 7, 1 依序（sequentially）插入一棵空的 BST，再刪除 3。題目規定：刪除非葉節點（nonleaf node）時，用它的 inorder successor 取代它的位置。inorder successor 是 inorder 走訪時排在它下一個的節點，也就是比它大的數裡最小的那個。畫出刪除 3 之後的樹。</p>
+<p><strong>怎麼解</strong>　先一個一個插入，畫出 BST。3 是根、有兩個子節點，它的 inorder successor 是<strong>右子樹裡最小的</strong>：從右子節點開始一直往左走，走到不能再走。把那個節點搬上來取代 3，它原本的位置由它的右子節點接上（successor 不會有左子節點）。</p>
+<p><strong>詳解</strong>　插入後的樹：</p>
+<pre class="highlight"><code class="language-text">      3
+    /   \
+   2     6
+  /     / \
+ 1     4   7
+        \
+         5</code></pre>
+<p>3 的右子節點是 6，往左走到 4，4 沒有左子節點，所以 inorder successor 是 <strong>4</strong>。4 搬到根；4 原本的位置由它的右子節點 5 接上：</p>
+<pre class="highlight"><code class="language-text">      4
+    /   \
+   2     6
+  /     / \
+ 1     5   7</code></pre>
+<p>刪除後的樹：根 <strong>4</strong>，左子樹 2（左子 1），右子樹 6（左子 5、右子 7）。</p>
 </div>
 <div class="viz" data-viz="bst" data-keys="3,6,4,5,2,7,1" data-del="3" data-title="111 Q3：插入後刪除 3"></div>
 
@@ -4154,12 +4627,34 @@ swap(A[i + 1], A[r]);</code></pre>
 </tr>
 </tbody>
 </table>
+<div id="ex-114-q3"></div>
+
 <div class="admonition example">
-<p class="admonition-title">114 Q3（10%）：AVL 樹 8（左 3：子節點 2、6；右 9）</p>
-<p>(a) 插入 1：1 在 2 的左邊。節點 8 的左子樹高 3、右子樹高 1，不平衡，<strong>LL</strong> → 對 8 右旋。</p>
-<p>結果：根 <strong>3</strong>，左子樹 2（左子 1），右子樹 8（左子 6、右子 9）。</p>
-<p>(b) 插入 4（不插 1）：4 在 6 的左邊。8 不平衡，新節點在左子樹（3）的右邊（6），<strong>LR</strong> → 先對 3 左旋、再對 8 右旋。</p>
-<p>結果：根 <strong>6</strong>，左子樹 3（左 2、右 4），右子樹 8（右子 9）。</p>
+<p class="admonition-title">114 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. The following figure is an AVL tree.</p>
+<p>(a) (5%) Draw the AVL tree after a new element 1 is inserted.</p>
+<p>(b) (5%) Draw the AVL tree after a new element 4 is inserted (1 is not inserted).</p>
+<pre class="highlight"><code class="language-text">      8
+    /   \
+   3     9
+  / \
+ 2   6</code></pre>
+</div>
+<p><strong>這題在問什麼</strong>　圖是一棵 AVL tree（每個節點左右子樹的高度差都不超過 1 的 BST）。(a) 插入 1 之後要變成什麼樣子；(b) 從原本的樹重新開始，改成插入 4（1 沒有插入），變成什麼樣子。兩小題都從題目的圖開始，互不影響。</p>
+<p><strong>怎麼解</strong>　先照 BST 的規則插入，再從新節點往上找第一個不平衡（左右高度差 &gt; 1）的節點，看新節點在它的哪一側，用上面的表決定旋轉（LL、RR、LR、RL）。</p>
+<p><strong>(a) 詳解</strong>　1 比 8、3、2 都小，插在 2 的左邊。往上檢查：2、3 都還平衡；8 的左子樹高 3、右子樹高 1，不平衡。新節點在 8 的<strong>左</strong>子樹（3）的<strong>左</strong>邊（2 那一側），是 <strong>LL</strong> → 對 8 右旋：3 變成根，8 變成 3 的右子節點，3 原本的右子樹 6 改接到 8 的左邊。</p>
+<pre class="highlight"><code class="language-text">      3
+    /   \
+   2     8
+  /     / \
+ 1     6   9</code></pre>
+<p><strong>(b) 詳解</strong>　4 比 8 小、比 3 大、比 6 小，插在 6 的左邊。8 不平衡（左高 3、右高 1）。新節點在 8 的<strong>左</strong>子樹（3）的<strong>右</strong>邊（6 那一側），是 <strong>LR</strong> → 先對 3 左旋：6 上來，3 變成 6 的左子節點，6 原本的左子節點 4 改接到 3 的右邊；再對 8 右旋，6 變成根：</p>
+<pre class="highlight"><code class="language-text">      6
+    /   \
+   3     8
+  / \     \
+ 2   4     9</code></pre>
 </div>
 <div class="viz" data-viz="avl" data-base="8,3,9,2,6" data-keys="1" data-title="114 Q3(a)：插入 1（LL）"></div>
 
@@ -4205,9 +4700,16 @@ swap(A[i + 1], A[r]);</code></pre>
 <li>每個 <span class="arithmatex">\(r\)</span> 都試，取最小。空的區間 <span class="arithmatex">\(c(i,i-1)=0\)</span>。</li>
 </ul>
 <p>所以填表要<strong>從短的區間填到長的</strong>：算長度 3 的區間時，會用到長度 0、1、2 的答案。</p>
+<div id="ex-112-q3"></div>
+
 <div class="admonition example">
-<p class="admonition-title">112 Q3（10%）：A–F 的搜尋頻率 4, 9, 1, 6, 8, 7</p>
-<p>頻率 A 4、B 9、C 1、D 6、E 8、F 7。從長度 1 的區間開始，每一格寫「最小成本（根）」：</p>
+<p class="admonition-title">112 Q3（10%）</p>
+<div class="en-q" markdown="1">
+<p>3. (10%) Suppose that there are 6 data elements <span class="arithmatex">\(A, B, C, D, E, F\)</span> with their searching frequencies 4, 9, 1, 6, 8, 7, respectively, where <span class="arithmatex">\(A\lt B\lt C\lt D\lt E\lt F\)</span>. Please present the optimal binary search tree built with these 6 elements such that the searching cost is minimized.</p>
+</div>
+<p><strong>這題在問什麼</strong>　6 個資料 A～F 照字母由小到大排（<span class="arithmatex">\(A\lt B\lt\cdots\lt F\)</span>），各自被搜尋的頻率（searching frequencies）依序是 4, 9, 1, 6, 8, 7。要你畫出 optimal binary search tree：用這 6 個資料建 BST，讓搜尋成本 <span class="arithmatex">\(\sum(\text{頻率}\times\text{深度})\)</span> 最小（根的深度算 1）。題目只給搜尋成功的頻率，沒有搜尋失敗的機率，用上面的遞迴式就可以。</p>
+<p><strong>怎麼解</strong>　不能只把頻率最高的放在根（這種貪心法不一定最好），要用上面的動態規劃：從長度 1 的區間開始，算出每個區間的最小成本 <span class="arithmatex">\(c(i,j)\)</span> 和它的根，一路填到 A～F。</p>
+<p><strong>詳解</strong>　頻率 A 4、B 9、C 1、D 6、E 8、F 7。每一格寫「最小成本（根）」：</p>
 <table>
 <thead>
 <tr>
@@ -4285,14 +4787,16 @@ swap(A[i + 1], A[r]);</code></pre>
 </tr>
 </tbody>
 </table>
-<p>最小總成本 <strong>74</strong>，根是 E。再查表往下拆：AD 的根是 B（左 A、右 CD），CD 的根是 D（左 C）。樹的形狀：</p>
-<ul>
-<li>根 <strong>E</strong></li>
-<li>E 的左子 <strong>B</strong>：B 的左子 A，右子 <strong>D</strong>（D 的左子 C）</li>
-<li>E 的右子 <strong>F</strong></li>
-</ul>
-<p>檢查：深度 E1、B2、F2、A3、D3、C4 → <span class="arithmatex">\(8\times1+9\times2+7\times2+4\times3+6\times3+1\times4=8+18+14+12+18+4=74\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<p>考試時 DP 表很大，至少要寫出遞迴式、填表順序和最後的根，就能拿到大部分分數。</p>
+<p>最小總成本 <strong>74</strong>，根是 <strong>E</strong>。再查表往下拆：E 的左邊是 A～D，AD 的根是 B（左 A、右 CD）；CD 的根是 D（左 C）；E 的右邊只有 F。</p>
+<pre class="highlight"><code class="language-text">      E
+    /   \
+   B     F
+  / \
+ A   D
+    /
+   C</code></pre>
+<p>深度 E 1、B 2、F 2、A 3、D 3、C 4，成本 <span class="arithmatex">\(8\times1+9\times2+7\times2+4\times3+6\times3+1\times4=74\)</span>。</p>
+<p>考試時 DP 表很大，至少要寫出遞迴式、填表順序和最後的樹，就能拿到大部分分數。</p>
 </div>
 <h3 id="u3-expr">3.5 運算式樹：前序、中序、後序式</h3>
 <p>100、102、103、104、106、107 年都考過（六年），題型只有三種：由運算式樹寫出三種式子、中序式轉前序／後序、用 stack 算出後序式（或前序式）的值。</p>
@@ -4339,32 +4843,70 @@ swap(A[i + 1], A[r]);</code></pre>
 </ol>
 <p>例：A − B ＋ C，同優先順序由左往右算，是 (A − B) ＋ C，所以後序式是 <strong>A B − C ＋</strong>，不是 A B C ＋ −。</p>
 <p>另一種方法是先畫運算式樹再走訪。電腦的做法是用一個<strong>運算子 stack</strong>：運算元直接輸出；讀到運算子時，先把 stack 頂端優先順序<strong>大於或等於</strong>它的運算子 pop 出來輸出，再 push 它；左括號直接 push，右括號就一直 pop 到左括號為止。下面的動畫可以切換成「中序式轉後序式」看這個過程。</p>
+<div id="ex-100-q7"></div>
+
 <div class="admonition example">
-<p class="admonition-title">100 Q7（15%）：由運算式樹寫出後序、中序、前序式</p>
-<p>樹：根是 ÷；左子樹是 −（它的左邊是 A ÷ C，右邊是 D × E）；右子樹是 B ＋ F。下面的動畫就是這棵樹（<code>/</code> 是 ÷、<code>*</code> 是 ×），切換三種走訪對照答案。</p>
+<p class="admonition-title">100 Q7（15%）</p>
+<div class="en-q" markdown="1">
+<p>[Tree 15%]</p>
+<p>7. Use the expression tree</p>
+<pre class="highlight"><code class="language-text">             [/]
+          /       \
+       [-]         [+]
+      /   \       /   \
+   [/]     [*]  [B]   [F]
+   / \     / \
+ [A] [C] [D] [E]</code></pre>
+<p>(a). find postfix expressions. (5%)</p>
+<p>(b). find infix expressions. (5%)</p>
+<p>(c). find prefix expressions. (5%)</p>
+</div>
+<p><strong>這題在問什麼</strong>　給一棵運算式樹（expression tree），寫出它的 (a) 後序式（postfix）、(b) 中序式（infix）、(c) 前序式（prefix）。方括號裡的是節點：<code>/</code> 是除法、<code>*</code> 是乘法、<code>-</code> 是減法（原圖沒有方括號，這裡加上去，免得和樹枝的斜線混在一起）。</p>
+<p><strong>怎麼解</strong>　對樹做 postorder（左、右、根）、inorder（左、根、右）、preorder（根、左、右）走訪。中序式要加括號：子樹的運算子優先順序比父節點低，就要括起來。</p>
+<p><strong>詳解</strong>　樹的根是 <code>/</code>；左子樹是 <code>-</code>，它的左邊是 <code>A / C</code>、右邊是 <code>D * E</code>；右子樹是 <code>B + F</code>。下面的動畫就是這棵樹，可以切換三種走訪對照。</p>
 <ul>
-<li><strong>後序式（左右根）</strong>：A C ÷ D E × − B F ＋ ÷</li>
-<li><strong>中序式（左根右，加括號）</strong>：((A ÷ C) − (D × E)) ÷ (B ＋ F)，可以省成 (A ÷ C − D × E) ÷ (B ＋ F)</li>
-<li><strong>前序式（根左右）</strong>：÷ − ÷ A C × D E ＋ B F</li>
+<li><strong>(a) 後序式</strong>：<code>A C / D E * - B F + /</code></li>
+<li><strong>(b) 中序式</strong>：<code>((A / C) - (D * E)) / (B + F)</code>，括號可以省成 <code>(A / C - D * E) / (B + F)</code></li>
+<li><strong>(c) 前序式</strong>：<code>/ - / A C * D E + B F</code></li>
 </ul>
-<p><strong>中序式的括號怎麼決定</strong>：子樹的運算子優先順序比父親低，就要加括號。根是 ÷，左子樹的 − 比 ÷ 低，所以 A ÷ C − D × E 整段要括起來；右子樹的 ＋ 也比 ÷ 低，也要括。</p>
+<p><strong>中序式的括號怎麼決定</strong>：根是 <code>/</code>，左子樹的 <code>-</code> 比 <code>/</code> 低，所以 <code>A / C - D * E</code> 整段要括起來；右子樹的 <code>+</code> 也比 <code>/</code> 低，也要括。</p>
 </div>
 <div class="viz" data-viz="traverse" data-tree="/,−,+,/,*,B,F,A,C,D,E" data-order="post" data-title="100 Q7 的運算式樹：切換 preorder、inorder、postorder"></div>
 
+<div id="ex-106-q10"></div>
+
 <div class="admonition example">
-<p class="admonition-title">106 Q10（10%）：(A ＋ B) × (C ＋ D − E) × F 轉成前序式和後序式</p>
-<p><strong>全部加括號</strong>：C ＋ D − E 同優先順序由左往右，是 (C ＋ D) − E；兩個 × 也由左往右。</p>
-<div class="arithmatex">\[((A+B)\times((C+D)-E))\times F\]</div>
+<p class="admonition-title">106 Q10（10%）</p>
+<div class="en-q" markdown="1">
+<p>10. (10%) Transform the following expression to prefix and postfix.</p>
+<div class="arithmatex">\[(A+B)*(C+D-E)*F\]</div>
+</div>
+<p><strong>這題在問什麼</strong>　把平常寫法（中序式）的 <span class="arithmatex">\((A+B)*(C+D-E)*F\)</span> 轉成前序式（prefix）和後序式（postfix），式子裡的 <span class="arithmatex">\(*\)</span> 是乘法。</p>
+<p><strong>怎麼解</strong>　用上面的加括號法：照優先順序、同優先順序由左往右，把每個運算都加上括號；再把運算子搬到它那組括號的左括號（前序）或右括號（後序）位置，拿掉括號。</p>
+<p><strong>詳解</strong>　C ＋ D − E 同優先順序由左往右，是 (C ＋ D) − E；兩個乘法也由左往右，先算左邊那個。全部加上括號：</p>
+<div class="arithmatex">\[((A+B)*((C+D)-E))*F\]</div>
 <ul>
-<li><strong>後序式</strong>：A B ＋ C D ＋ E − × F ×</li>
-<li><strong>前序式</strong>：× × ＋ A B − ＋ C D E F</li>
+<li><strong>前序式</strong>：<code>* * + A B - + C D E F</code></li>
+<li><strong>後序式</strong>：<code>A B + C D + E - * F *</code></li>
 </ul>
-<p><strong>驗算</strong>：後序式裡運算元的順序一定跟原式一樣（A B C D E F），只有運算子的位置變了。</p>
+<p>兩種寫法裡運算元的順序都跟原式一樣（A B C D E F），變的只有運算子的位置。</p>
 </div>
 <div class="viz" data-viz="expr" data-expr="(A+B)*(C+D-E)*F" data-mode="in2post" data-title="106 Q10：用運算子 stack 把中序式轉成後序式"></div>
 
+<div id="ex-103-q7-2"></div>
+
 <div class="admonition example">
-<p class="admonition-title">103 Q7(2)（4%）：後序式 8 3 2 ＋ − 4 9 3 ÷ ＋ × 3 × 7 ＋ 轉成中序式並算出結果</p>
+<p class="admonition-title">103 Q7(2)（4%）</p>
+<div class="en-q" markdown="1">
+<p>7. <strong>Tree Search &amp; Expression Tree (10%):</strong></p>
+<div class="dim" markdown="1">
+<p>(1) (6%) Suppose that each internal node of a tree has at most three children. Given the BFS sequence “iceodlmfhjbgna” and the DFS sequence “icdbglemnofhaj” of the tree, please draw that tree.</p>
+</div>
+<p>(2) (4%) Given a postfix expression “8 3 2 + - 4 9 3 / + * 3 * 7 +”, please translate it into an infix expression and give the calculation result.</p>
+</div>
+<p><strong>這題在問什麼</strong>　(2) 給一個後序式（postfix expression），轉成中序式（infix expression），並算出結果（calculation result）。<code>/</code> 是除法、<code>*</code> 是乘法。(1) 由 BFS、DFS 畫回樹，在 <a href="#u5-bfs">5.2</a>。</p>
+<p><strong>怎麼解</strong>　由左往右讀，用 stack：數字 push；運算子 pop 兩個，<strong>先 pop 出來的是右運算元</strong>，算完 push 回去。每次 push 回去時順便記下「它是由哪兩個東西組成的」並加上括號，讀完就同時得到中序式和結果。</p>
+<p><strong>詳解</strong></p>
 <table>
 <thead>
 <tr>
@@ -4432,37 +4974,80 @@ swap(A[i + 1], A[r]);</code></pre>
 </tbody>
 </table>
 <ul>
-<li><strong>結果（70）</strong></li>
-<li><strong>中序式</strong>：<span class="arithmatex">\((8-(3+2))\times(4+9\div3)\times3+7\)</span>。算的時候每一步記下「它是由哪兩個東西組成的」，就同時得到中序式。</li>
+<li><strong>中序式</strong>：<code>(8 - (3 + 2)) * (4 + 9 / 3) * 3 + 7</code></li>
+<li><strong>結果</strong>：<strong>70</strong></li>
 </ul>
 </div>
 <div class="viz" data-viz="expr" data-expr="8 3 2 + - 4 9 3 / + * 3 * 7 +" data-mode="post" data-title="103 Q7(2)：用 stack 算後序式"></div>
 
+<div id="ex-107-q5-2"></div>
+
 <div class="admonition example">
-<p class="admonition-title">107 Q5(2)（3%）：算出後序式 2 4 ＋ 6 × 9 8 − 3 5 ＋ × − 的值</p>
+<p class="admonition-title">107 Q5(2)（3%）</p>
+<div class="en-q" markdown="1">
+<p>5. <strong>[Basic Data Structures: 15%]</strong></p>
+<div class="dim" markdown="1">
+<p>(1) Consider a binary tree. Suppose that its DFS result is “c, b, e, f, d, h, i, g, k, a, j” while BFS result is “c, b, g, e, d, k, j, f, h, i, a”. Please draw the tree. (3%)</p>
+</div>
+<p>(2) Given the postfix of an equation “2 4 + 6 × 9 8 − 3 5 + × −”, please compute its result. List your calculation. (3%)</p>
+<div class="dim" markdown="1">
+<p>(3) What is a binary search tree? Explain its property. (2%)</p>
+<p>(4) Except that every node is either red or black, how can you make a binary search tree become a red-black tree? (4%)</p>
+<p>(5) Show that the worst-case complexity of quicksort is <span class="arithmatex">\(O(n^2)\)</span>. (3%)</p>
+</div>
+</div>
+<p><strong>這題在問什麼</strong>　107 Q5 是五小題基本資料結構，這裡是 (2)：給一個式子（equation）的後序式（postfix），算出結果，而且要列出計算過程（List your calculation）。(1) 在 <a href="#u5-bfs">5.2</a>，(3) 是 <a href="#u3-0">3.0</a> 的 BST 定義，(4) 在 <a href="#u7-1">7.1</a>，(5) 在 <a href="#ex-107-q5-5">2.5</a>。</p>
+<p><strong>怎麼解</strong>　由左往右讀，用 stack：數字 push；運算子 pop 兩個，<strong>先 pop 出來的是右運算元</strong>，算完 push 回去。</p>
+<p><strong>詳解</strong></p>
 <ul>
 <li>2 4 ＋ → 6；6 6 × → 36</li>
 <li>9 8 − → 1（9 − 8，不是 8 − 9）</li>
 <li>3 5 ＋ → 8；1 8 × → 8</li>
-<li>36 8 − → <strong>28</strong></li>
+<li>36 8 − → 28</li>
 </ul>
-<p>中序式：<span class="arithmatex">\((2+4)\times6-(9-8)\times(3+5)=36-8=28\)</span>。</p>
+<p>結果是 <strong>28</strong>。對應的中序式是 <span class="arithmatex">\((2+4)\times6-(9-8)\times(3+5)=36-8=28\)</span>。</p>
 </div>
+<div id="ex-104-q2-2"></div>
+
 <div class="admonition example">
-<p class="admonition-title">104 Q2(2)（2%）：前序式 ＋ ＋ 2 × 3 4 × ＋ × 5 6 7 8 轉成中序式並算出結果</p>
-<p><strong>由右往左用 stack</strong>（先 pop 出來的是左運算元）：8、7、6、5 push；× → 5 × 6 ＝ 30；＋ → 30 ＋ 7 ＝ 37；× → 37 × 8 ＝ 296；4、3 push；× → 3 × 4 ＝ 12；2 push；＋ → 2 ＋ 12 ＝ 14；＋ → 14 ＋ 296 ＝ <strong>310</strong>。</p>
-<p><strong>或由左往右切</strong>：最前面的 ＋ 有兩個運算元，第一個是「＋ 2 × 3 4」＝ 2 ＋ 3 × 4，第二個是「× ＋ × 5 6 7 8」＝ (5 × 6 ＋ 7) × 8。</p>
-<p>中序式：<span class="arithmatex">\((2+3\times4)+(5\times6+7)\times8=14+296=310\)</span>。</p>
+<p class="admonition-title">104 Q2(2)（2%）</p>
+<div class="en-q" markdown="1">
+<p>2. <strong>[Basic Data Structures: 10%]</strong></p>
+<div class="dim" markdown="1">
+<p>(1) From the viewpoint of an operating system, please give practical applications of using a stack, queue, and linked list. (3%)</p>
+</div>
+<p>(2) Given a prefix expression “+ + (2) × (3) (4) × + × (5) (6) (7) (8)”, please convert it to the infix expression and calculate the result. (2%)</p>
+<div class="dim" markdown="1">
+<p>(3) What is the assumption of simple uniform hashing? Under this assumption, given a hash table with <span class="arithmatex">\(m\)</span> slots that stores <span class="arithmatex">\(n\)</span> elements, what is the expected time taken by an unsuccessful search when the hash collisions are resolved by chaining? (3%)</p>
+<p>(4) Please explain the property of a binary search tree. (2%)</p>
+</div>
+</div>
+<p><strong>這題在問什麼</strong>　(2) 給一個前序式（prefix expression），轉成中序式（infix expression）並算出結果。括號裡的是運算元，寫成 (2) 只是為了跟運算子分清楚，不是加括號的意思。</p>
+<p>其他小題：(1) 問作業系統裡用到 stack、queue、linked list 的例子，例如 stack 存函式呼叫的參數和區域變數（每個 thread 一個）、queue 是排程用的 ready queue 和等 I/O 的 device queue、linked list 把 PCB 串起來，或記錄還沒用到的記憶體區塊、磁碟區塊；(3) 在 <a href="#u4-theory">4.2</a>；(4) 是 <a href="#u3-0">3.0</a> 的 BST 性質。</p>
+<p><strong>怎麼解</strong>　前序式<strong>由右往左</strong>讀，用 stack：數字 push；運算子 pop 兩個，<strong>先 pop 出來的是左運算元</strong>（跟後序式相反）。也可以由左往右切：每個運算子後面接著它的兩個運算元。</p>
+<p><strong>詳解</strong>　由右往左：8、7、6、5 push；× → 5 × 6 ＝ 30；＋ → 30 ＋ 7 ＝ 37；× → 37 × 8 ＝ 296；4、3 push；× → 3 × 4 ＝ 12；2 push；＋ → 2 ＋ 12 ＝ 14；＋ → 14 ＋ 296 ＝ 310。</p>
+<p>由左往右切也可以：最前面的 ＋ 有兩個運算元，第一個是「＋ 2 × 3 4」＝ 2 ＋ 3 × 4，第二個是「× ＋ × 5 6 7 8」＝ (5 × 6 ＋ 7) × 8。</p>
+<p>中序式是 <span class="arithmatex">\((2+3\times4)+(5\times6+7)\times8\)</span>，結果 <strong>310</strong>。</p>
 </div>
 <div class="viz" data-viz="expr" data-expr="+ + 2 × 3 4 × + × 5 6 7 8" data-mode="pre" data-title="104 Q2(2)：前序式由右往左讀"></div>
 
+<div id="ex-102-q1-5"></div>
+
 <div class="admonition example">
-<p class="admonition-title">102 Q1(5)（4%，答案可能有 0 到多個）：關於運算式的敘述，哪些對？</p>
+<p class="admonition-title">102 Q1(5)（4%）</p>
+<div class="en-q" markdown="1">
+<p>1. <strong>Multiple-choice questions (total 20%; each subquestion deserves 4%):</strong></p>
+<p>There may be <strong>ZERO or MORE correct answers</strong> in each subquestion. If there is no correct answer, please give the answer “None”.</p>
+<p>(5) Which statement(s) is correct for arithmetic expressions? (A) There is no parenthesis in a postfix expression. (B) The first symbol in a prefix expression must be an operator. (C) The first symbol in a postfix expression must be an operator. (D) The amount of operands in a prefix is more than that of operators.</p>
+</div>
+<p><strong>這題在問什麼</strong>　102 Q1 是 5 小題選擇題，每小題 4%，正確答案<strong>可能沒有、也可能好幾個</strong>，都不對要寫 None。(1)～(4) 問 BST、AVL tree、stack、binary search，各自獨立。(5) 問關於運算式（arithmetic expressions）的四個敘述哪些對：(A) 後序式（postfix）沒有括號；(B) 前序式（prefix）的第一個符號一定是運算子（operator）；(C) 後序式的第一個符號一定是運算子；(D) 前序式裡運算元（operand）的個數比運算子多。</p>
+<p><strong>怎麼解</strong>　每個敘述都想成「運算式樹的走訪」：前序式的第一個是根、後序式的最後一個是根；根是最後算的運算子，葉子是運算元。</p>
+<p><strong>詳解</strong></p>
 <ul>
-<li><strong>(A) 後序式沒有括號：對</strong>。運算子的位置已經決定運算順序。</li>
-<li><strong>(B) 前序式的第一個符號一定是運算子：對</strong>（只要式子裡至少有一個運算子；只有一個運算元時例外，可以註明）。根一定是最後算的運算子，前序式第一個就是根。</li>
-<li><strong>(C) 後序式的第一個符號一定是運算子：錯</strong>。第一個一定是運算元，因為運算子前面要先有東西可以算。</li>
-<li><strong>(D) 前序式裡運算元比運算子多：對</strong>。都是二元運算子時，運算元剛好比運算子多 1。</li>
+<li><strong>(A) 對</strong>。後序式的運算子出現時，它的兩個運算元已經在前面，運算順序被位置固定住了，不需要括號。</li>
+<li><strong>(B) 對</strong>。前序式的第一個符號是樹根，根是最後算的運算子。只有一個運算元、沒有運算子的式子是例外，作答時可以註明。</li>
+<li><strong>(C) 錯</strong>。後序式的第一個符號一定是運算元：運算子前面要先有兩個東西給它算。</li>
+<li><strong>(D) 對</strong>。都是二元運算子時，運算子是內部節點、運算元是葉子，葉子剛好比內部節點多 1 個，所以運算元比運算子多 1 個。</li>
 </ul>
 <p>答案 <strong>A、B、D</strong>。</p>
 </div>
@@ -4561,10 +5146,26 @@ swap(A[i + 1], A[r]);</code></pre>
 <li>頻率相同時挑哪一個、誰放左邊，會改變<strong>樹的樣子和個別編碼</strong>，但<strong>不會改變總位元數</strong>。</li>
 <li>題目有給規則就照規則（102 Q4）；沒給就寫出自己的規則，例如「頻率小的放左邊，相同時字母小的放左邊」。</li>
 </ul>
+<div id="ex-101-q8"></div>
+
 <div class="admonition example">
-<p class="admonition-title">101 Q8（10%）：12000 個字元的文章只有 I、J、K、L、M、N，各出現 5400、1560、1440、1920、1080、600 次。畫出固定長度和變動長度的編碼樹</p>
-<p><strong>固定長度（36000 位元）</strong>：6 個符號要 3 位元。樹是三層的二元樹，前 6 片葉子放 I～N：I＝000、J＝001、K＝010、L＝011、M＝100、N＝101（110、111 沒用到）。共 <span class="arithmatex">\(12000\times3=36000\)</span> 位元。</p>
-<p><strong>變動長度（Huffman，26880 位元）</strong>：規則用「頻率小的放左邊」。</p>
+<p class="admonition-title">101 Q8（10%）</p>
+<div class="en-q" markdown="1">
+<p>8. (10%) Suppose that a 12000-character article is composed of only alphabets I, J, K, L, M, and N, which appear 5400, 1560, 1440, 1920, 1080, and 600 times, respectively. Please draw the Huffman coding trees for fixed-length codeword and variable-length codeword.</p>
+</div>
+<p><strong>這題在問什麼</strong>　一篇 12000 個字元的文章只用到 I、J、K、L、M、N 六個字母，依序出現 5400、1560、1440、1920、1080、600 次。要你畫兩棵編碼樹：固定長度編碼（fixed-length codeword，每個字母的編碼一樣長）和變動長度編碼（variable-length codeword，就是 Huffman 編碼）。</p>
+<p><strong>怎麼解</strong>　固定長度：6 個符號要 <span class="arithmatex">\(\lceil\lg6\rceil=3\)</span> 位元，畫三層的二元樹。變動長度：用 Huffman 演算法，每次合併頻率最小的兩棵。題目沒規定平手時挑誰、左右怎麼擺，自己訂一個規則寫在答案上，這裡用「頻率小的放左邊」。</p>
+<p><strong>詳解</strong></p>
+<p><strong>固定長度（36000 位元）</strong>：往左是 0、往右是 1，前 6 片葉子放 I～N，110、111 沒用到：</p>
+<pre class="highlight"><code class="language-text">              o
+        _____/ \_____
+       o             o
+     /   \          /
+   o       o       o
+  / \     / \     / \
+ I   J   K   L   M   N</code></pre>
+<p>I＝000、J＝001、K＝010、L＝011、M＝100、N＝101，共 <span class="arithmatex">\(12000\times3=36000\)</span> 位元。</p>
+<p><strong>變動長度（Huffman，26880 位元）</strong>：</p>
 <table>
 <thead>
 <tr>
@@ -4612,15 +5213,28 @@ swap(A[i + 1], A[r]);</code></pre>
                      N 600  M 1080</code></pre>
 <ul>
 <li><strong>編碼</strong>：I＝0、K＝100、J＝101、N＝1100、M＝1101、L＝111。</li>
-<li><strong>總位元數（26880）</strong>：<span class="arithmatex">\(5400\times1+(1440+1560+1920)\times3+(600+1080)\times4\)</span>。用捷徑驗算：<span class="arithmatex">\(1680+3000+3600+6600+12000=26880\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
+<li><strong>總位元數</strong>：<span class="arithmatex">\(5400\times1+(1440+1560+1920)\times3+(600+1080)\times4=26880\)</span>，也等於每次合併產生的新頻率加起來：<span class="arithmatex">\(1680+3000+3600+6600+12000=26880\)</span>。</li>
 <li><strong>比固定長度少約 25%</strong>：<span class="arithmatex">\(\frac{36000-26880}{36000}\approx25\%\)</span>。</li>
 </ul>
 <p>這組數字剛好是 CLRS 課本範例（a 45、b 13、c 12、d 16、e 9、f 5）的 120 倍。</p>
 </div>
 <div class="viz" data-viz="huffman" data-freq="I 5400, J 1560, K 1440, L 1920, M 1080, N 600" data-left="freq" data-title="101 Q8：一步一步合併"></div>
 
+<div id="ex-102-q4"></div>
+
 <div class="admonition example">
-<p class="admonition-title">102 Q4（10%）：A～G 的頻率是 8、15、1、6、15、3、7。規則：內部節點的標籤是左右子標籤接起來；合併時標籤字母順序小的當左子；最小頻率相同時，挑標籤字母順序小的</p>
+<p class="admonition-title">102 Q4（10%）</p>
+<div class="en-q" markdown="1">
+<p>4. <strong>Huffman tree (total 10%):</strong></p>
+<p>Huffman algorithm is a variable-length encoding method, in which a Huffman tree is constructed. Suppose seven symbols A, B, C, D, E, F, G with frequencies 8, 15, 1, 6, 15, 3, 7, respectively, are given. You have to obey the following rules for constructing the Huffman tree:</p>
+<p>(1) The label of each leaf node is a single symbol. The label of each internal node is the concatenation of the labels of its left child and right child.</p>
+<p>(2) When two nodes are merged, always set the node of label with less lexical order as the left child, and the other as the right child.</p>
+<p>(3) If more than two nodes have the same least frequency, then you have to merge the two that have the least and the second least label in lexical order.</p>
+<p>Please draw the full Huffman tree.</p>
+</div>
+<p><strong>這題在問什麼</strong>　七個符號 A～G 的頻率依序是 8, 15, 1, 6, 15, 3, 7，畫出完整的 Huffman 樹，而且要遵守三條規則：(1) 葉子的標籤（label）是一個符號，內部節點的標籤是左子、右子的標籤接起來（concatenation）；(2) 合併兩個節點時，標籤字典序（lexical order）比較小的當左子；(3) 如果超過兩個節點的頻率同樣是最小，挑標籤字典序最小和第二小的兩個合併。</p>
+<p><strong>怎麼解</strong>　照 Huffman 演算法，每次挑頻率最小的兩個合併，用規則 (2) 決定左右、規則 (3) 處理平手。比較標籤的字典序是從第一個字母開始比：AG 比 B 小，因為 A 在 B 前面；CF 比 D 小，因為 C 在 D 前面。</p>
+<p><strong>詳解</strong></p>
 <table>
 <thead>
 <tr>
@@ -4681,7 +5295,7 @@ swap(A[i + 1], A[r]);</code></pre>
 <ul>
 <li><strong>編碼</strong>：A＝000、G＝001、C＝0100、F＝0101、D＝011、B＝10、E＝11。</li>
 <li><strong>總位元數（139）</strong>：<span class="arithmatex">\(4+10+15+25+30+55=139\)</span>。</li>
-<li><strong>第 4 步的假設</strong>：題目的規則 (3) 只說「最小頻率相同」時怎麼挑，第 4 步最小的 CFD 只有一個，相同的是第二小的 15。把同一條規則延伸到第二個，挑 AG，答案寫出這個假設。</li>
+<li><strong>第 4 步的假設</strong>：規則 (3) 只說「最小頻率相同」時怎麼挑；第 4 步最小的 CFD 只有一個，相同的是第二小的 15。把同一條規則延伸到第二個，挑 AG，答案寫出這個假設。</li>
 </ul>
 </div>
 <div class="viz" data-viz="huffman" data-freq="A 8, B 15, C 1, D 6, E 15, F 3, G 7" data-left="lex" data-title="102 Q4：照題目的規則合併"></div>
@@ -5564,8 +6178,8 @@ swap(A[i + 1], A[r]);</code></pre>
 <p>用動畫對答案：把 <code>W 40, X 25, Y 9, Z 13, V 4, U 6</code> 貼進 <a href="#u3-huff">3.6 的動畫</a>，選「頻率小的放左邊」。</p>
 </details>
 <h3 id="u3-exam">3.9 考古題變化題</h3>
-<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
-<p><strong>考古變化 1.</strong>（改自 115 Q6・換資料・換組合）inorder 是 H D I B E A F C G，<strong>preorder</strong> 是 A B D H I E C F G，求 postorder。</p>
+<p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
+<p><strong>考古變化 1.</strong>（改自 <a href="#ex-115-q6">115 Q6</a>・換資料・換組合）inorder 是 H D I B E A F C G，<strong>preorder</strong> 是 A B D H I E C F G，求 postorder。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5580,7 +6194,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式由兩種走訪重建這棵樹，再輸出 postorder，答案一樣。</p>
 </details>
-<p><strong>考古變化 2.</strong>（改自 111 Q3・換數字）依序插入 8, 3, 10, 1, 6, 14, 4, 7, 13 建 BST，再刪除 3、接著刪除 8（刪除有兩個孩子的點時，用 inorder successor 取代）。寫出每次刪除後的樹。</p>
+<p><strong>考古變化 2.</strong>（改自 <a href="#ex-111-q3">111 Q3</a>・換數字）依序插入 8, 3, 10, 1, 6, 14, 4, 7, 13 建 BST，再刪除 3、接著刪除 8（刪除有兩個孩子的點時，用 inorder successor 取代）。寫出每次刪除後的樹。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5598,7 +6212,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式照同樣的規則插入、刪除，每一步的樹都一樣。</p>
 </details>
-<p><strong>考古變化 3.</strong>（改自 114 Q3・換數字）AVL 樹：根 20，左子 10（10 的孩子 5、15），右子 30。(a) 插入 12 (b) 插入 3（不插 12）。各需要哪一種旋轉？寫出結果。</p>
+<p><strong>考古變化 3.</strong>（改自 <a href="#ex-114-q3">114 Q3</a>・換數字）AVL 樹：根 20，左子 10（10 的孩子 5、15），右子 30。(a) 插入 12 (b) 插入 3（不插 12）。各需要哪一種旋轉？寫出結果。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5615,7 +6229,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式實作 AVL 插入（含四種旋轉）跑過，兩題的結果都一樣。</p>
 </details>
-<p><strong>考古變化 4.</strong>（改自 112 Q3・換數字）A～E 的搜尋頻率是 3, 1, 4, 2, 5。用動態規劃建 optimal BST（成本 ＝ 每個節點的頻率 × 深度，根的深度是 1），寫出每個區間的最小成本和根，以及整棵樹。</p>
+<p><strong>考古變化 4.</strong>（改自 <a href="#ex-112-q3">112 Q3</a>・換數字）A～E 的搜尋頻率是 3, 1, 4, 2, 5。用動態規劃建 optimal BST（成本 ＝ 每個節點的頻率 × 深度，根的深度是 1），寫出每個區間的最小成本和根，以及整棵樹。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5662,7 +6276,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式跑過這個動態規劃，也把所有可能的 BST 都算過成本，最小值一樣是 29。</p>
 </details>
-<p><strong>考古變化 5.</strong>（改自 106 Q10、100 Q7・換式子）把 A × (B ＋ C) − D ÷ (E − F) 轉成後序式和前序式，並說明運算式樹的根是哪個運算子。</p>
+<p><strong>考古變化 5.</strong>（改自 <a href="#ex-106-q10">106 Q10</a>、<a href="#ex-100-q7">100 Q7</a>・換式子）把 A × (B ＋ C) − D ÷ (E − F) 轉成後序式和前序式，並說明運算式樹的根是哪個運算子。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5674,7 +6288,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式（stack 版的中序轉後序）轉換過，再由後序式建樹輸出前序式，答案一樣。</p>
 </details>
-<p><strong>考古變化 6.</strong>（改自 103 Q7(2)、107 Q5(2)・換式子）算出後序式的值，並寫出中序式：(a) 5 1 2 ＋ 4 × ＋ 3 − (b) 9 3 − 2 ÷ 4 6 × ＋</p>
+<p><strong>考古變化 6.</strong>（改自 <a href="#ex-103-q7-2">103 Q7(2)</a>、<a href="#ex-107-q5-2">107 Q5(2)</a>・換式子）算出後序式的值，並寫出中序式：(a) 5 1 2 ＋ 4 × ＋ 3 − (b) 9 3 − 2 ÷ 4 6 × ＋</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5696,7 +6310,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式（stack）算過兩個後序式，答案一樣。</p>
 </details>
-<p><strong>考古變化 7.</strong>（改自 104 Q2(2)・換式子）前序式 − × ＋ 2 3 4 ÷ 8 2 轉成中序式並算出結果。</p>
+<p><strong>考古變化 7.</strong>（改自 <a href="#ex-104-q2-2">104 Q2(2)</a>・換式子）前序式 − × ＋ 2 3 4 ÷ 8 2 轉成中序式並算出結果。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5707,7 +6321,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式（由右往左的 stack）算過，答案一樣。</p>
 </details>
-<p><strong>考古變化 8.</strong>（改自 102 Q1(5)・換敘述）關於運算式的敘述，哪些對？(A) 同一個運算式的前序式和後序式，運算元的出現順序一樣 (B) 把後序式整串反過來，就是前序式 (C) 後序式的最後一個符號一定是運算子（式子裡至少一個運算子時）(D) 中序式不加括號，有些運算順序表示不出來</p>
+<p><strong>考古變化 8.</strong>（改自 <a href="#ex-102-q1-5">102 Q1(5)</a>・換敘述）關於運算式的敘述，哪些對？(A) 同一個運算式的前序式和後序式，運算元的出現順序一樣 (B) 把後序式整串反過來，就是前序式 (C) 後序式的最後一個符號一定是運算子（式子裡至少一個運算子時）(D) 中序式不加括號，有些運算順序表示不出來</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5720,7 +6334,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式拿上一題的式子檢查過 (A)、(B)。</p>
 </details>
-<p><strong>考古變化 9.</strong>（改自 101 Q8・換數字）10000 個字元的文章只有 A～F 六種字元，各出現 4000、2000、1500、1500、600、400 次。固定長度編碼和 Huffman 編碼各要幾個位元？</p>
+<p><strong>考古變化 9.</strong>（改自 <a href="#ex-101-q8">101 Q8</a>・換數字）10000 個字元的文章只有 A～F 六種字元，各出現 4000、2000、1500、1500、600、400 次。固定長度編碼和 Huffman 編碼各要幾個位元？</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
@@ -5739,7 +6353,7 @@ swap(A[i + 1], A[r]);</code></pre>
 </ul>
 <p>我用程式跑過 Huffman，總位元數一樣。</p>
 </details>
-<p><strong>考古變化 10.</strong>（改自 102 Q4・換數字）A～F 的頻率是 4、7、4、2、7、10。照原題的規則：內部節點的標籤是左右子標籤接起來；合併時標籤字母順序小的當左子；最小頻率相同時，挑標籤字母順序小的。寫出每一步，並求每個字元的碼。</p>
+<p><strong>考古變化 10.</strong>（改自 <a href="#ex-102-q4">102 Q4</a>・換數字）A～F 的頻率是 4、7、4、2、7、10。照原題的規則：內部節點的標籤是左右子標籤接起來；合併時標籤字母順序小的當左子；最小頻率相同時，挑標籤字母順序小的。寫出每一步，並求每個字元的碼。</p>
 <details class="quiz">
 <summary>看完整解答</summary>
 <ul>
