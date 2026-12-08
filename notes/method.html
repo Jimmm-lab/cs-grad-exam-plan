@@ -433,6 +433,9 @@ details.qa[open] .qa-chev { transform: rotate(180deg); }
 .qa-md .qa-h3 { font-size: 1.04em; }
 .qa-md .md-a { color: var(--ex); text-decoration: underline; text-underline-offset: .15em; }
 .qa-md .md-img, .qa-empty { color: var(--muted); }
+/* 回答裡直接貼的 SVG 圖（inkx.js 轉成圖片）：照圖本身的寬度、置中，畫面放不下就縮小；外框跟教材的插圖一樣。
+   底色固定白色：AI 畫的圖多半是白底黑字、沒有底色，深色模式下才看得到 */
+.qa-md img.md-svg { display: block; box-sizing: border-box; max-width: 100%; height: auto; margin: 6px auto 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .qa-md li.md-task { list-style: none; margin-left: -1.2em; }
 .qa-md .md-cb { display: inline-block; width: .85em; height: .85em; margin: 0 .4em -.08em 0; border: 2px solid var(--muted); border-radius: 3px; }
 .qa-md .md-cb.on { background: var(--muted); }
@@ -1208,8 +1211,8 @@ window.MathJax = {
 </script>
 <script src="assets/icons.js?v=3b70b64d"></script>
 <script src="assets/inkdb.js?v=09c43a0b"></script>
-<script src="assets/inkx.js?v=c494e292"></script>
-<script src="assets/qa.js?v=03052b49"></script>
+<script src="assets/inkx.js?v=c0006f61"></script>
+<script src="assets/qa.js?v=6cc86961"></script>
 <script src="assets/ink.js?v=8db01c9f"></script>
 <script src="assets/viz.js?v=1e5c289a"></script>
 <script src="assets/glide.js?v=93f8e086"></script>

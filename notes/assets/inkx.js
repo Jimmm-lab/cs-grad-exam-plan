@@ -1,8 +1,8 @@
 /* 手寫板的附加功能，給 ink.js 用：
  * - fitShape、shapePoints：筆停住時認出畫的是直線、圓、橢圓、三角形、矩形還是多邊形，換成標準的圖形
  * - scribble、inHull：認出「在字上畫圈圈、來回亂畫」（畫圈塗掉），和它蓋住的範圍
- * - mdToHtml：把 .md 筆記轉成 HTML（標題、清單、表格、程式碼、引用、數學式）；原文裡的 HTML 除了 <br>、
- *   幾個不帶屬性的格式標籤（上下標、粗體…）和字元寫法（&nbsp; 這種），一律當成文字顯示
+ * - mdToHtml：把 .md 筆記轉成 HTML（標題、清單、表格、程式碼、引用、數學式、直接貼的 <svg> 圖）；原文裡其他的 HTML
+ *   除了 <br>、幾個不帶屬性的格式標籤（上下標、粗體…）和字元寫法（&nbsp; 這種），一律當成文字顯示
  * - renderCard：把 .md 排版成一張卡片圖（數學式用網頁上的 MathJax 排），手寫板把它畫在紙上
  * - prepImage：插入的圖片縮到最長邊 1600 px、壓成 JPEG 或 PNG，再用內容算出 id（同一張圖只存一份）
  */
@@ -299,6 +299,57 @@ window.CGEP_INKX = (function () {
   function mathSpan(tex, display) {
     return display ? '<div class="arithmatex">\\[' + esc(tex) + "\\]</div>" : '<span class="arithmatex">\\(' + esc(tex) + "\\)</span>";
   }
+  /* 直接貼在回答裡的 SVG 圖（AI 畫示意圖常這樣給）：轉成 <img>（data 網址）顯示。
+   * 當成圖片顯示，SVG 裡就算有 <script>、onload 也不會執行，也不會去載入外面的東西。
+   * 原文先用瀏覽器的 HTML 解析器讀（只是讀，不會執行；寫法鬆散的也讀得懂，例如沒寫 xmlns、用了 &nbsp;），
+   * 再存成標準的 SVG。圖的大小：有寫寬就照寫的；寫 100% 的話用 max-width，再沒有就用 viewBox 的寬，
+   * 畫面放不下再縮小。讀不懂就回傳空字串 */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgFigure(src) {
+    var svg = null;
+    try { svg = new DOMParser().parseFromString(src, "text/html").querySelector("svg"); } catch (e) {}
+    if (!svg || svg.namespaceURI !== SVGNS) return "";
+    Array.prototype.forEach.call(svg.querySelectorAll("script"), function (n) { n.remove(); });
+    [svg].concat(Array.prototype.slice.call(svg.querySelectorAll("*"))).forEach(function (n) {
+      Array.prototype.slice.call(n.attributes).forEach(function (a) { if (/^on/i.test(a.name)) n.removeAttribute(a.name); });
+    });
+    function px(v) { var m = /^\s*(\d+(?:\.\d+)?)\s*(px)?\s*$/i.exec(v || ""); return m ? parseFloat(m[1]) : 0; }
+    var st = svg.getAttribute("style") || "", w = px(svg.getAttribute("width")), h = px(svg.getAttribute("height"));
+    var vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+    if (!(vb.length === 4 && vb.every(isFinite) && vb[2] > 0 && vb[3] > 0)) {
+      vb = [0, 0, w || 600, h || Math.round((w || 600) * 0.75)];
+      svg.setAttribute("viewBox", vb.join(" "));
+    }
+    var mw = /(?:^|;)\s*max-width\s*:\s*(\d+(?:\.\d+)?)px/i.exec(st);
+    var W = w || (mw ? parseFloat(mw[1]) : vb[2]), H = w && h ? h : W * vb[3] / vb[2];
+    svg.setAttribute("width", String(Math.round(W)));
+    svg.setAttribute("height", String(Math.round(H)));
+    // 外框寫的寬高（100%、max-width）拿掉，大小照上面算的；框線、圓角、留白也拿掉（在圖片裡會超出邊界、
+    // 只畫出一半），外框改由網頁統一畫。背景色、字型這些照留
+    st = st.split(";").filter(function (d) {
+      return d.trim() && !/^\s*((max-|min-)?(width|height)|border[\w-]*|margin[\w-]*|padding[\w-]*|outline[\w-]*|box-shadow)\s*:/i.test(d);
+    }).join(";");
+    if (st) svg.setAttribute("style", st); else svg.removeAttribute("style");
+    var t = svg.querySelector(":scope > title");
+    var alt = (svg.getAttribute("aria-label") || (t ? t.textContent : "")).replace(/\s+/g, " ").trim() || "示意圖";
+    return '<img class="md-svg" alt="' + esc(alt.slice(0, 200)) + '" width="' + Math.round(W) + '" height="' + Math.round(H) +
+      '" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg)) + '">';
+  }
+  // 從第 i 行的 <svg 收到對應的 </svg>（中間可以有空行，裡面可以再包 <svg>），回傳 { html, next：下一個要看的行 }。
+  // 找不到結尾就回傳 null，照一般文字處理，不會把後面的內容吃掉。</svg> 後面同一行還有字的話，那些字照常排
+  function svgBlock(lines, i) {
+    var text = lines.slice(i).join("\n"), re = /<svg(?=[\s>])|<\/svg\s*>/gi, depth = 0, m;
+    while ((m = re.exec(text))) {
+      depth += m[0].charAt(1) === "/" ? -1 : 1;
+      if (depth > 0) continue;
+      var end = m.index + m[0].length, src = text.slice(0, end);
+      var last = i + src.split("\n").length - 1, after = text.slice(end).split("\n")[0].trim();
+      var html = svgFigure(src) || "<pre><code>" + esc(src.trim()) + "</code></pre>";
+      if (after) { lines[last] = after; return { html: html, next: last }; }
+      return { html: html, next: last + 1 };
+    }
+    return null;
+  }
   // 粗體、斜體、刪除線、螢光標記
   function emph(s) {
     s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, "<strong>$1</strong>").replace(/__(?=\S)([\s\S]*?\S)__/g, "<strong>$1</strong>");
@@ -370,9 +421,10 @@ window.CGEP_INKX = (function () {
     cells.push(cur.trim());
     return cells;
   }
+  var SVGLINE = /^\s*<svg(?=[\s>])/i;
   function isBlockStart(l) {
     return /^ {0,3}#{1,6}\s/.test(l) || FENCE.test(l) || /^ {0,3}>/.test(l) || LIST.test(l) || /^ *(\$\$|\\\[)/.test(l) ||
-      /^ {0,3}([-*_])( *\1){2,} *$/.test(l);
+      /^ {0,3}([-*_])( *\1){2,} *$/.test(l) || SVGLINE.test(l);
   }
   function blocks(lines) {
     var out = [], i = 0, m;
@@ -386,6 +438,7 @@ window.CGEP_INKX = (function () {
         out.push("<pre><code>" + esc(body.join("\n")) + "</code></pre>");
         continue;
       }
+      if (SVGLINE.test(l) && (m = svgBlock(lines, i))) { out.push(m.html); i = m.next; continue; }
       if (/^ *(\$\$|\\\[)/.test(l)) {
         // 獨立一行的公式；結尾 $$ 後面同一行還有字的話，那些字照常排成下一段（不能丟掉）
         var open = /^ *\$\$/.test(l) ? "$$" : "\\[", close = open === "$$" ? "$$" : "\\]";
@@ -564,6 +617,8 @@ window.CGEP_INKX = (function () {
       ".mdc hr{border:0;border-top:3px solid " + c.line + ";margin:.9em 0}" +
       ".mdc strong{font-weight:700}.mdc del{opacity:.7}.mdc mark{background:" + c.mark + ";color:inherit;padding:0 .1em}" +
       ".mdc .md-a{color:" + c.acc + ";text-decoration:underline;text-underline-offset:.15em}.mdc .md-img{color:" + c.mute + "}" +
+      // 回答裡的 SVG 圖：卡片的字很大，圖放滿整個寬度；底色固定白色（AI 的圖多半是白底黑字，深色卡片上才看得到）
+      ".mdc img.md-svg{display:block;width:100%;height:auto;margin:.3em 0 .8em;background:#fff;border:2px solid " + c.line + ";border-radius:12px}" +
       ".mdc mjx-container{color:inherit}.mdc mjx-container svg{overflow:visible}" +
       '.mdc mjx-container[display="true"]{display:block;text-align:center;margin:.5em 0;max-width:100%}' +
       '.mdc mjx-container[display="true"] svg{max-width:100%}';
