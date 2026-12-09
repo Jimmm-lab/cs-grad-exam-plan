@@ -92,6 +92,15 @@ def number_code_lines(html_text):
     return _CODE_LN.sub(rep, html_text)
 
 
+# 寫在 admonition 裡（例如英文原題框）的示意圖：縮排的 HTML 不會被當成區塊，
+# Markdown 會把整個 <figure> 包進 <p>，這裡把外面那層 <p> 拿掉。
+_FIG_IN_P = re.compile(r'<p>(<figure class="fig">(?:(?!</figure>).)*</figure>)</p>', re.S)
+
+
+def unwrap_figures(html_text):
+    return _FIG_IN_P.sub(r"\1", html_text)
+
+
 def sectionize(body):
     """每個 <h2> 到下一個 <h2> 之前包成一個 <section class="unit">；h1 和開頭介紹併進第一節。"""
     parts = re.split(r'(?=<h2[ >])', body)
@@ -147,7 +156,9 @@ def build(slug, label):
         "pymdownx.arithmatex": {"generic": True},
         "toc": {"toc_depth": "2-2", "permalink": False},
     })
-    body = number_code_lines(iconize(md.convert(src)))
+    body = unwrap_figures(number_code_lines(iconize(md.convert(src))))
+    for m in re.finditer(r'<p><figure class="fig">', body):
+        print(f"排版警告 {slug}.html：第 {body.count(chr(10), 0, m.start()) + 1} 行的圖被包進段落（前面可能有沒關好的 HTML 或公式裡的 <）")
     split = slug in SPLIT
     if split:
         body = sectionize(body)

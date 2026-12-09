@@ -152,11 +152,16 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 .fig .lc { fill: none; stroke: var(--ok); stroke-width: 2.2; }
 .fig .dot { fill: var(--ink); }
 .fig .grid { fill: none; stroke: var(--ex); stroke-width: 1.1; stroke-opacity: .6; }
+.fig .k { font: 600 13px var(--font-mono); }
+/* 邊上的權重：白邊蓋住線，數字才看得清楚；.on 是被選到的邊 */
+.fig .wt { font: 700 13px var(--font-mono); fill: var(--muted); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.fig .wt.on { fill: var(--accent); }
 /* 考古題英文原題：<div class="en-q" markdown="1">；別處才解的小題包在 <div class="dim" markdown="1"> */
 .en-q { margin: 10px 0 12px; padding: 10px 14px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-family: "Times New Roman", Times, "Noto Serif", serif; line-height: 1.65; }
 .en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
 .en-q p { margin: 4px 0; }
 .en-q .dim { opacity: .5; }
+.en-q .fig { margin: 8px 0; padding: 2px 0; border: 0; background: none; }
 /* 選擇題的選項框（<div class="opts"><span>A. ...</span>...）：照原題由左到右排，寬的螢幕 3 欄、手機 2 欄 */
 .en-q .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px 14px; margin: 6px 0 10px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; }
 .en-q .opts span { padding-left: 1.5em; text-indent: -1.5em; }
@@ -1263,7 +1268,7 @@ int main(void) {
 <p>7. <strong>[True/False Question: 10%]</strong> Please mark ‘O’ or ‘X’ to answer each question.</p>
 <p>(7) In any case, a user process is prohibited to use kernel data structures. (1%)</p>
 </div>
-<p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構，(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (6)、(8)、(9) 分別在 <a href="#ex-107-q7-6">1.1 的 thread</a>、<a href="#ex-107-q7-8">1.2</a>、<a href="#ex-104-q8-2">3.2</a>。(7) 說：在任何情況下（in any case），user process 都不准使用（is prohibited to use）kernel 的資料結構（kernel data structures），問對不對。</p>
+<p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構（在<a href="ds.html#ex-107-q7">資結 7.1</a>），(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (6)、(8)、(9) 分別在 <a href="#ex-107-q7-6">1.1 的 thread</a>、<a href="#ex-107-q7-8">1.2</a>、<a href="#ex-104-q8-2">3.2</a>。(7) 說：在任何情況下（in any case），user process 都不准使用（is prohibited to use）kernel 的資料結構（kernel data structures），問對不對。</p>
 <p><strong>怎麼解</strong>　看到 in any case、always、never 這種「絕對」的字眼，先找反例。user process 雖然不能<strong>直接</strong>讀寫 kernel 的記憶體，但可以透過 system call <strong>間接</strong>使用 kernel 的資料結構，這就是反例。</p>
 <p><strong>詳解</strong>　答案是 <strong>X</strong>。</p>
 <ul>
@@ -1448,7 +1453,7 @@ int main(void) {
 <p>7. <strong>[True/False Question: 10%]</strong> Please mark ‘O’ or ‘X’ to answer each question.</p>
 <p>(6) Threads in the same process can directly share memory and common variables. (1%)</p>
 </div>
-<p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構，(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (7)、(8)、(9) 分別在 <a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-107-q7-8">1.2</a>、<a href="#ex-104-q8-2">3.2</a>。(6) 說：同一個 process 裡的 threads 可以直接（directly）共用記憶體和共同的變數（common variables），問對不對。</p>
+<p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構（在<a href="ds.html#ex-107-q7">資結 7.1</a>），(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (7)、(8)、(9) 分別在 <a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-107-q7-8">1.2</a>、<a href="#ex-104-q8-2">3.2</a>。(6) 說：同一個 process 裡的 threads 可以直接（directly）共用記憶體和共同的變數（common variables），問對不對。</p>
 <p><strong>怎麼解</strong>　回想同一個 process 的 threads 共用什麼（上面定義的後半句）：程式碼、全域變數、heap、開啟的檔案大家共用；每個 thread 自己有的是 PC、暫存器、stack。</p>
 <p><strong>詳解</strong>　答案是 <strong>O</strong>。同一個 process 的 threads 在同一個位址空間裡，一個 thread 改了全域變數或 heap 上的資料，其他 thread 直接讀得到，不用經過 kernel。兩個 process 就不行：要交換資料得先建立 shared memory，或用 message passing（<a href="#ex-114-q6b">114 Q6b</a>）。<a href="#u1-fork">1.3 的規則 3</a> 的程式就是靠這一點：thread 改了變數，main 看得到。</p>
 </div>
@@ -2049,7 +2054,7 @@ int main(void) {
 <p>7. <strong>[True/False Question: 10%]</strong> Please mark ‘O’ or ‘X’ to answer each question.</p>
 <p>(8) A hard real-time OS can be implemented by preemptive, priority-based scheduling. (1%)</p>
 </div>
-<p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構，(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (6)、(7)、(9) 分別在 <a href="#ex-107-q7-6">1.1 的 thread</a>、<a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-104-q8-2">3.2</a>。(8) 說：hard real-time 的作業系統，可以用 preemptive、priority-based 的排程做出來（can be implemented by），問對不對。</p>
+<p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構（在<a href="ds.html#ex-107-q7">資結 7.1</a>），(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (6)、(7)、(9) 分別在 <a href="#ex-107-q7-6">1.1 的 thread</a>、<a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-104-q8-2">3.2</a>。(8) 說：hard real-time 的作業系統，可以用 preemptive、priority-based 的排程做出來（can be implemented by），問對不對。</p>
 <p><strong>怎麼解</strong>　分清楚「需要」和「足夠」：preemptive、priority-based 的排程是 real-time 系統<strong>一定要有</strong>的，但它只保證重要的工作先做，不保證每個工作都趕上期限。hard real-time 要的是後者。</p>
 <p><strong>詳解</strong>　答案是 <strong>X</strong>。恐龍書的說法：providing a preemptive, priority-based scheduler only guarantees <strong>soft</strong> real-time functionality。重要的工作一進來就能搶到 CPU，但很多工作同時要趕期限時，還是可能有工作來不及。hard real-time 必須<strong>保證</strong>每個工作都在期限內做完，還要再加上：</p>
 <ul>
@@ -6244,7 +6249,7 @@ void *worker(void *p) {
 <p>(9) The wait-die scheme is a preemptive-based solution for deadlock prevention. (1%)</p>
 </div>
 <p><strong>這題在問什麼</strong>　104 Q8(2)：三個 process P1、P2、P3 的 timestamp 分別是 17、25、30（越小越老），P2 拿著一個資源，P1 和 P3 都在申請它。問用 wait-die 和 wound-wait 這兩種處理死結的方法時，結果各是什麼（誰等、誰被 rollback），4 分。淡色的 (1)、(3) 在 <a href="#ex-104-q8-1">2.2</a>。</p>
-<p>107 Q7 是 10 小題是非，每題 1 分，各小題互不相關。(1)～(5) 是資料結構，(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (6)、(7)、(8) 在單元 1：<a href="#ex-107-q7-6">1.1 的 thread</a>、<a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-107-q7-8">1.2</a>。(9) 說：wait-die 是一種搶先式（preemptive-based）的死結預防方法，問對不對。</p>
+<p>107 Q7 是 10 小題是非，每題 1 分，各小題互不相關。(1)～(5) 是資料結構（在<a href="ds.html#ex-107-q7">資結 7.1</a>），(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (6)、(7)、(8) 在單元 1：<a href="#ex-107-q7-6">1.1 的 thread</a>、<a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-107-q7-8">1.2</a>。(9) 說：wait-die 是一種搶先式（preemptive-based）的死結預防方法，問對不對。</p>
 <p><strong>怎麼解</strong></p>
 <ol>
 <li>先排老少：timestamp 越小越老，所以 P1（17）比 P2（25）老，P3（30）比 P2 年輕。</li>
@@ -7163,7 +7168,7 @@ lock(second.lock);</code></pre>
 <p><strong>3-1.</strong> 為什麼「依編號遞增順序申請資源」能防止死結？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p>假設有循環 <span class="arithmatex">\(P_0\to P_1\to\cdots\to P_0\)</span>，<span class="arithmatex">\(P_i\)</span> 持有 <span class="arithmatex">\(R_i\)</span> 在等 <span class="arithmatex">\(R_{i+1}\)</span>，就得到 <span class="arithmatex">\(R_0&lt;R_1&lt;\cdots&lt;R_0\)</span>，矛盾。所以不可能有 circular wait。</p>
+<p>假設有循環 <span class="arithmatex">\(P_0\to P_1\to\cdots\to P_0\)</span>，<span class="arithmatex">\(P_i\)</span> 持有 <span class="arithmatex">\(R_i\)</span> 在等 <span class="arithmatex">\(R_{i+1}\)</span>，就得到 <span class="arithmatex">\(R_0\lt R_1\lt\cdots\lt R_0\)</span>，矛盾。所以不可能有 circular wait。</p>
 </details>
 
 </section>
@@ -7182,7 +7187,7 @@ lock(second.lock);</code></pre>
 <li><strong>沒有外部碎片</strong>：任何空的 frame 都能放任何 page，只要空的 frame 數量夠就放得下，不用找一整段連續的空間。</li>
 <li><strong>有內部碎片</strong>：程式大小通常不是 page 大小的整數倍，最後一頁會用不滿。</li>
 </ul>
-<div class="mcq" data-ans="2" data-qid="u4-0-frag" markdown="1">
+<div class="mcq" data-ans="2" data-qid="u4-0-frag">
 <p><strong>觀念題 1.</strong> page 大小 2 KB（2048 bytes）。一個 process 大小 72,766 bytes，要用幾個 frame？最後一頁浪費多少？</p>
 <ol>
 <li>35 個 frame，沒有浪費</li>
@@ -12152,7 +12157,7 @@ lock(second.lock);</code></pre>
 <p>7. <strong>[True/False Question: 10%]</strong> Please mark ‘O’ or ‘X’ to answer each question.</p>
 <p>(10) Write-through policy is more reliable than write-back policy for caches. (1%)</p>
 </div>
-<p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構；OS 的 (6)、(7)、(8)、(9) 分別在 <a href="#ex-107-q7-6">1.1 的 thread</a>、<a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-107-q7-8">1.2</a>、<a href="#ex-104-q8-2">3.2</a>。(10) 說：對 cache 來說，write-through 的寫入策略比 write-back 可靠（more reliable），問對不對。</p>
+<p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構（在<a href="ds.html#ex-107-q7">資結 7.1</a>）；OS 的 (6)、(7)、(8)、(9) 分別在 <a href="#ex-107-q7-6">1.1 的 thread</a>、<a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-107-q7-8">1.2</a>、<a href="#ex-104-q8-2">3.2</a>。(10) 說：對 cache 來說，write-through 的寫入策略比 write-back 可靠（more reliable），問對不對。</p>
 <p><strong>怎麼解</strong>　先分清楚兩種策略：write-through 每次寫入都同時寫 cache 和下一層（例如主記憶體）；write-back 只寫 cache，等這一塊要被換出去時才寫回下一層。「可靠」指的是 cache 的內容突然不見（斷電、當機）時，資料會不會遺失。</p>
 <p><strong>詳解</strong>　答案是 <strong>O</strong>。write-through 每次寫入都馬上寫到下一層，下一層的資料永遠是最新的，cache 的內容不見了也不會遺失修改。write-back 改過的資料（dirty）只在 cache 裡，還沒寫回之前出事，這些修改就不見了。代價是 write-through 每次寫入都要寫下一層，比較慢，所以常搭配 write buffer。</p>
 <p>恐龍書講分散式檔案系統的 cache 更新策略時，也是同樣的取捨：write-through 的優點就是可靠，client 當機時幾乎不會遺失資料，但每次寫入都要等資料送到 server；delayed-write（也就是 write-back）比較快，但 client 當機時，還沒寫回的資料就不見了。硬體 cache 的寫入策略在計算機結構的 <a href="arch.html#u2-write">2.5</a>。</p>

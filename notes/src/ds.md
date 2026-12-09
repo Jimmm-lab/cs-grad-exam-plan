@@ -1,6 +1,6 @@
 # 資料結構：從中山考古題學
 
-「作業系統與資料結構」的另一半。中山的資料結構題目有一個很明顯的特色：**每年第 1 題都是「這段 C 程式印出什麼」**，其他題目則是要你**手動模擬**排序、樹、雜湊、圖的演算法。這份教材把 111–115 年的資結題目全部拆進各單元，所有程式題的答案都實際編譯執行驗證過。
+「作業系統與資料結構」的另一半。中山的資料結構題目有一個很明顯的特色：**每年第 1 題都是「這段 C 程式印出什麼」**，其他題目則是要你**手動模擬**排序、樹、雜湊、圖的演算法。這份教材把 100–115 年的資結題目（108、109 留作模考）全部拆進各單元，所有程式題的答案都實際編譯執行驗證過。
 
 !!! key "看不懂的時候"
     1. 先讀單元開頭的「觀念課」（每個單元的第 0 節）：用比喻和小例子把每種情況列出來，再推出公式。讀完先做觀念課最後的「換你試試」。
@@ -14,9 +14,9 @@
 | C 程式追蹤（指標、位元運算、遞迴） | [Q1](#ex-111-q1a)（15%） | [Q1](#ex-112-q1a)（15%） | [Q1](#ex-113-q1a)（15%） | [Q1](#ex-114-q1)（15%） | [Q5](#ex-115-q5a)（10%） |
 | 排序 | [Q4](#ex-111-q4) heap sort | [Q2](#ex-112-q2) insertion | [Q3](#ex-113-q3) 穩定性 | [Q2](#ex-114-q2) radix | [Q9](#ex-115-q9) 複雜度 |
 | 樹（BST、heap、AVL、走訪、optimal BST） | [Q3](#ex-111-q3), [Q4](#ex-111-q4) | [Q3](#ex-112-q3) | — | [Q3](#ex-114-q3) | [Q6](#ex-115-q6) |
-| 遞迴計數與 DP（Catalan、硬幣、鋪磚、陣列規律） | Q2 | Q4 | Q2, Q4 | Q4 | — |
-| 雜湊 | — | — | — | — | Q7 |
-| 圖（MST） | — | — | — | — | Q8 |
+| 遞迴計數與 DP（Catalan、硬幣、鋪磚、陣列規律） | [Q2](#ex-111-q2) | [Q4](#ex-112-q4) | [Q2](#ex-113-q2), [Q4](#ex-113-q4) | [Q4](#ex-114-q4) | — |
+| 雜湊 | — | — | — | — | [Q7](#ex-115-q7) |
+| 圖（MST） | — | — | — | — | [Q8](#ex-115-q8) |
 
 !!! key "一句話重點"
     資結題不考你「寫程式」，考你**一步一步模擬**。準備方法是：每個演算法都要能在紙上畫出每一步的狀態，而且畫得又快又不會錯。
@@ -25,13 +25,34 @@
 
 | 題型 | 年份 | 教材 |
 |---|---|---|
+| C 程式追蹤（位元運算、指標、遞迴） | 102、106、110 | [單元 1](#u1) |
 | 運算式：前序、中序、後序互換，用 stack 求值 | 100、102、103、104、106、107 | [3.5](#u3-expr) |
+| 二元樹：BST、AVL、heap、由走訪畫回樹 | 100、102、110 | [2.3](#u2-3)、[單元 3](#u3) |
 | BFS、DFS 的走訪順序，由 BFS＋DFS 畫回樹 | 103、104、105、107 | [5.2](#u5-bfs) |
+| 最小生成樹（Prim、Kruskal） | 101、104、105 | [5.1](#u5-1) |
+| 雜湊：依序插入（linear probing、rehash） | 100、110 | [4.1](#u4-1) |
+| 雜湊的理論（chaining、universal、perfect hashing） | 103、104、105 | [4.2](#u4-theory) |
 | Huffman 編碼 | 101、102 | [3.6](#u3-huff) |
 | 紅黑樹、B-tree、binomial／Fibonacci heap | 101、103、104、105、107 | [單元 7](#u7) |
-| 比較排序的下界、quicksort 的分析 | 101、104、105、106、107 | [2.5](#u2-theory) |
-| 雜湊的理論（chaining、universal、perfect hashing） | 103、104、105 | [4.2](#u4-theory) |
+| 比較排序的下界、quicksort 的分析、解遞迴式 | 101、104、105、106、107 | [2.5](#u2-theory) |
 | treap（BST 加上 heap） | 103 | [7.5](#u7-treap) |
+
+**每一年的每一題在哪裡**（點題號跳到英文原題和解法；108、109 留作模考，不列）：
+
+- **100**：[Q5](#ex-100-q5) max heap、[Q6](#ex-100-q6) 雜湊 linear probing、[Q7](#ex-100-q7) 運算式樹
+- **101**：[Q7](#ex-101-q7) 排序的複雜度、[Q8](#ex-101-q8) Huffman、[Q9](#ex-101-q9) B-tree 插入、[Q10](#ex-101-q10) 最小生成樹
+- **102**：Q1 複選題（[(1)](#ex-102-q1-1) BST、[(2)](#ex-102-q1-2) AVL、[(3)](#ex-102-q1-3) stack、[(4)](#ex-102-q1-4) 二元搜尋、[(5)](#ex-102-q1-5) 運算式）、[Q2](#ex-102-q2) C 程式、[Q3](#ex-102-q3) two-way insertion sort、[Q4](#ex-102-q4) Huffman
+- **103**：[Q6](#ex-103-q6) 紅黑樹、Q7（[(1)](#ex-103-q7-1) 由 BFS＋DFS 畫回樹、[(2)](#ex-103-q7-2) 後序式）、[Q8](#ex-103-q8) treap、[Q9](#ex-103-q9) 雜湊、[Q10](#ex-103-q10) binomial／Fibonacci heap
+- **104**：[Q1](#ex-104-q1) 比較排序的下界、Q2（[(1)(2)](#ex-104-q2-2) 前序式、[(3)](#ex-104-q2-3) chaining）、[Q3](#ex-104-q3) BFS／DFS／Prim、Q4（[(1)](#ex-104-q4-1) binomial tree、[(2)](#ex-104-q4-2) Fibonacci heap、[(3)](#ex-104-q4-3) B-tree）
+- **105**：Q5（[(1)](#ex-105-q5-1) universal hashing、[(2)](#ex-105-q5-2) binomial heap）、[Q6](#ex-105-q6-3) BST／heap／quicksort、Q7（[(1)(2)](#ex-105-q7-2) 紅黑樹的高度、[(3)](#ex-105-q7-3) B-tree 的變形）、[Q8](#ex-105-q8) BFS／DFS／MST
+- **106**：[Q6](#ex-106-q6) 指標、[Q7](#ex-106-q7) Ackermann 函數、[Q8](#ex-106-q8) 解遞迴式、[Q9](#ex-106-q9) quicksort、[Q10](#ex-106-q10) 運算式
+- **107**：Q5（[(1)](#ex-107-q5-1) 由 BFS＋DFS 畫回樹、[(2)](#ex-107-q5-2) 後序式、[(5)](#ex-107-q5-5) quicksort 最壞）、Q6（[(1)](#ex-107-q6-1) B-tree 的高度、[(2)](#ex-107-q6-2) B\*-tree、[(3)](#ex-107-q6-3) binomial tree）、[Q7](#ex-107-q7) 是非題
+- **110**：[Q6](#ex-110-q6) 位元運算、[Q7](#ex-110-q7) 走訪、[Q8](#ex-110-q8) rehash、[Q9](#ex-110-q9) AVL
+- **111**：Q1 C 程式（[(a)](#ex-111-q1a)、[(b)](#ex-111-q1b)）、[Q2](#ex-111-q2) stack 輸出、[Q3](#ex-111-q3) BST 刪除、[Q4](#ex-111-q4) heap sort
+- **112**：Q1 C 程式（[(a)](#ex-112-q1a)、[(b)](#ex-112-q1b)）、[Q2](#ex-112-q2) insertion sort、[Q3](#ex-112-q3) optimal BST、[Q4](#ex-112-q4) 郵票組合
+- **113**：Q1 C 程式（[(a)](#ex-113-q1a)、[(b)](#ex-113-q1b)）、[Q2](#ex-113-q2) 陣列的規律、[Q3](#ex-113-q3) 穩定排序、[Q4](#ex-113-q4) 方塊切法
+- **114**：[Q1](#ex-114-q1) C 程式、[Q2](#ex-114-q2) radix sort、[Q3](#ex-114-q3) AVL、[Q4](#ex-114-q4) 括號 Catalan
+- **115**：Q5 C 程式（[(a)](#ex-115-q5a)、[(b)](#ex-115-q5b)）、[Q6](#ex-115-q6) 走訪、[Q7](#ex-115-q7) double hashing、[Q8](#ex-115-q8) Prim、[Q9](#ex-115-q9) 排序的複雜度
 
 **建議讀的順序**：單元 1 C 程式追蹤 → 2 排序 → 3 樹 → 4 雜湊 → 5 圖 → 6 遞迴計數與 DP → 7 進階資料結構。
 
@@ -2390,7 +2411,7 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
 
     **這題在問什麼**　兩個框依序是 105 Q6 和 107 Q5，各用到一小題：105 Q6(3) 要證明 quicksort 的最好情況（best-case）是 $O(n\lg n)$，107 Q5(5) 要證明最壞情況（worst-case）是 $O(n^2)$。Prove、Show 都是「證明」，要寫出推導，不能只寫答案。
 
-    其他小題：105 Q6(1)、107 Q5(3) 問 BST 的定義和性質，就是 [3.0](#u3-0) 的「左子樹所有值 < 節點 < 右子樹所有值」，每個節點都成立；105 Q6(2) 建 heap 的做法同 [111 Q4](#ex-111-q4)，bottom-up 建出來是 16, 14, 8, 9, 10, 7, 3, 1, 4, 2。107 Q5(1) 在 [5.2](#u5-bfs)，(2) 在 [3.5](#ex-107-q5-2)，(4) 在 [7.1](#u7-1)。
+    其他小題：105 Q6(1)、107 Q5(3) 問 BST 的定義和性質，就是 [3.0](#u3-0) 的「左子樹所有值 < 節點 < 右子樹所有值」，每個節點都成立；105 Q6(2) 建 heap 的做法同 [111 Q4](#ex-111-q4)，bottom-up 建出來是 16, 14, 8, 9, 10, 7, 3, 1, 4, 2。107 Q5(1) 在 [5.2](#ex-107-q5-1)，(2) 在 [3.5](#ex-107-q5-2)，(4) 在 [7.1](#u7-1)。
 
     **怎麼解**　每一層 partition 都要把這一段的元素和 pivot 比一次，花 $cn$ 的時間。時間取決於 pivot 每次把陣列切成多大的兩段：寫出遞迴式，用遞迴樹把每一層的工作加起來。
 
@@ -2987,7 +3008,7 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題的 Supersort 是比較排序，不可能；這題的資料有範圍限制，可以不用比較。
     - **不矛盾**：$\Omega(n\lg n)$ 只限制「只靠比較」的排序。知道數字的範圍時，可以用數字本身當索引（counting sort、radix sort），不受這個下界限制。
-    - **做法**：把每個數寫成 $n$ 進位的兩位數（$0\le x<n^2$ ⇒ $x=a\cdot n+b$，$0\le a,b<n$），做兩輪 counting sort（先按 $b$、再按 $a$，每輪都穩定）。每輪 $O(n+n)=O(n)$，兩輪還是 $O(n)$。
+    - **做法**：把每個數寫成 $n$ 進位的兩位數（$0\le x\lt n^2$ ⇒ $x=a\cdot n+b$，$0\le a,b\lt n$），做兩輪 counting sort（先按 $b$、再按 $a$，每輪都穩定）。每輪 $O(n+n)=O(n)$，兩輪還是 $O(n)$。
     - **對照**：如果直接對 0 到 $n^2-1$ 做 counting sort，要開 $n^2$ 個桶子，是 $O(n^2)$，反而慢。
 
 
@@ -3796,7 +3817,7 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
 
     </div>
 
-    **這題在問什麼**　(2) 給一個後序式（postfix expression），轉成中序式（infix expression），並算出結果（calculation result）。`/` 是除法、`*` 是乘法。(1) 由 BFS、DFS 畫回樹，在 [5.2](#u5-bfs)。
+    **這題在問什麼**　(2) 給一個後序式（postfix expression），轉成中序式（infix expression），並算出結果（calculation result）。`/` 是除法、`*` 是乘法。(1) 由 BFS、DFS 畫回樹，在 [5.2](#ex-103-q7-1)。
 
     **怎麼解**　由左往右讀，用 stack：數字 push；運算子 pop 兩個，**先 pop 出來的是右運算元**，算完 push 回去。每次 push 回去時順便記下「它是由哪兩個東西組成的」並加上括號，讀完就同時得到中序式和結果。
 
@@ -3848,7 +3869,7 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
 
     </div>
 
-    **這題在問什麼**　107 Q5 是五小題基本資料結構，這裡是 (2)：給一個式子（equation）的後序式（postfix），算出結果，而且要列出計算過程（List your calculation）。(1) 在 [5.2](#u5-bfs)，(3) 是 [3.0](#u3-0) 的 BST 定義，(4) 在 [7.1](#u7-1)，(5) 在 [2.5](#ex-107-q5-5)。
+    **這題在問什麼**　107 Q5 是五小題基本資料結構，這裡是 (2)：給一個式子（equation）的後序式（postfix），算出結果，而且要列出計算過程（List your calculation）。(1) 在 [5.2](#ex-107-q5-1)，(3) 是 [3.0](#u3-0) 的 BST 定義，(4) 在 [7.1](#u7-1)，(5) 在 [2.5](#ex-107-q5-5)。
 
     **怎麼解**　由左往右讀，用 stack：數字 push；運算子 pop 兩個，**先 pop 出來的是右運算元**，算完 push 回去。
 
@@ -3888,7 +3909,7 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
 
     **這題在問什麼**　(2) 給一個前序式（prefix expression），轉成中序式（infix expression）並算出結果。括號裡的是運算元，寫成 (2) 只是為了跟運算子分清楚，不是加括號的意思。
 
-    其他小題：(1) 問作業系統裡用到 stack、queue、linked list 的例子，例如 stack 存函式呼叫的參數和區域變數（每個 thread 一個）、queue 是排程用的 ready queue 和等 I/O 的 device queue、linked list 把 PCB 串起來，或記錄還沒用到的記憶體區塊、磁碟區塊；(3) 在 [4.2](#u4-theory)；(4) 是 [3.0](#u3-0) 的 BST 性質。
+    其他小題：(1) 問作業系統裡用到 stack、queue、linked list 的例子，例如 stack 存函式呼叫的參數和區域變數（每個 thread 一個）、queue 是排程用的 ready queue 和等 I/O 的 device queue、linked list 把 PCB 串起來，或記錄還沒用到的記憶體區塊、磁碟區塊；(3) 在 [4.2](#ex-104-q2-3)；(4) 是 [3.0](#u3-0) 的 BST 性質。
 
     **怎麼解**　前序式**由右往左**讀，用 stack：數字 push；運算子 pop 兩個，**先 pop 出來的是左運算元**（跟後序式相反）。也可以由左往右切：每個運算子後面接著它的兩個運算元。
 
@@ -5140,6 +5161,8 @@ open addressing 搜尋時，是沿著探測路線一直走，**走到空格就�
 
 ### 4.1 考古題與重點整理 {#u4-1}
 
+100、110、115 年都考「依序插入幾個 key，畫出最後的表」，差別只在碰撞時往哪裡找：
+
 | 方法 | 第 $i$ 次探測位置 |
 |---|---|
 | linear probing | $(h(k)+i)\bmod M$ |
@@ -5150,20 +5173,104 @@ open addressing 搜尋時，是沿著探測路線一直走，**走到空格就�
 - quadratic probing 依序跳 $1,4,9,\dots$ 格，越跳越遠，不會擠成一整塊；但 $h(k)$ 相同的 key 走的路線完全一樣（**secondary clustering**）。double hashing 連這個都避開，因為不同 key 的 $h_2$ 不同。
 - double hashing 的 $h_2(k)$ 不能是 0，而且最好和 $M$ 互質（$M$ 取質數最簡單）。
 
-!!! example "115 Q7（10%）：$M=11$，$h_1=k\bmod11$、$h_2=7-(k\bmod7)$，插入 11, 33, 66, 7, 77"
+<div id="ex-115-q7"></div>
+
+!!! example "115 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. (10%) Consider a hash table of size $M=11$, where each bucket can hold only one key. The table uses double hashing. The primary hash function is $h_1(k)=(k\bmod 11)$, and the secondary hash function is $h_2(k)=7-(k\bmod 7)$. Insert the keys 11, 33, 66, 7, 77 (in this order) into the empty hash table. Show the final state of the hash table after all insertions.
+
+    </div>
+
+    **這題在問什麼**　雜湊表（hash table）有 $M=11$ 格，每格（bucket）只放一個 key。碰撞時用 double hashing：主要的雜湊函數（primary hash function）$h_1$ 決定第一個位置，第二個雜湊函數（secondary hash function）$h_2$ 決定撞了之後每次往後跳幾格。依序插入 11, 33, 66, 7, 77，寫出最後的表（final state）。
+
+    **怎麼解**　第 $i$ 次探測（$i=0,1,2,\dots$）的位置是 $(h_1(k)+i\cdot h_2(k))\bmod11$：先試 $h_1(k)$，被佔了就加一次 $h_2(k)$，再被佔就再加一次，每次都要 mod 11。
+
+    **詳解**
+
     | key | $h_1$ | $h_2$ | 探測 | 放在 |
     |---|---|---|---|---|
     | 11 | 0 | 3 | 0 | 0 |
     | 33 | 0 | 2 | 0 佔用 → 2 | 2 |
     | 66 | 0 | 4 | 0 佔用 → 4 | 4 |
     | 7 | 7 | 7 | 7 | 7 |
-    | 77 | 0 | 7 | 0 佔用 → 7 佔用 → $14\bmod11=3$ | 3 |
+    | 77 | 0 | 7 | 0、7 佔用 → 3 | 3 |
 
-    $h_2$ 的算法：例如 33，$33\bmod7=5$，$h_2=7-5=2$；第 1 次探測 $(0+1\times2)\bmod11=2$。77 的 $h_2=7-0=7$：$(0+7)\bmod11=7$ 被 7 佔，$(0+2\times7)\bmod11=14\bmod11=3$ 空的。
+    $h_2$ 的算法：例如 33，$33\bmod7=5$，$h_2=7-5=2$；第 1 次探測 $(0+1\times2)\bmod11=2$。77 的 $h_2=7-0=7$：$(0+7)\bmod11=7$ 被 7 佔了，$(0+2\times7)\bmod11=14\bmod11=3$ 是空的。
 
-    最後：`[0]=11, [2]=33, [3]=77, [4]=66, [7]=7`，其他空。
+    最後的表：`[0]=11, [2]=33, [3]=77, [4]=66, [7]=7`，其他格空。
 
 <div class="viz" data-viz="hash" data-keys="11,33,66,7,77" data-m="11" data-method="double" data-r="7" data-title="115 Q7：double hashing"></div>
+
+<div id="ex-100-q6"></div>
+
+!!! example "100 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    [Hash Method 10%]
+
+    6\. Use ( x MOD 8 ) to be the hashing function and show the final hash table with linear probing ( where every bucket has only one slot ) after inserting keys 10, 32, 15, 58, 18, 21, 9 into an initially empty hash table.
+
+    </div>
+
+    **這題在問什麼**　雜湊函數（hashing function）是 $h(x)=x\bmod8$，所以表有 8 格（0～7），每格（bucket）只放一個 key（only one slot）。碰撞用 linear probing 解決。依序插入 10, 32, 15, 58, 18, 21, 9，畫出最後的表。
+
+    **怎麼解**　每個 key 先算 $x\bmod8$；那一格被佔了就往下一格找（第 7 格的下一格繞回第 0 格），直到找到空格。
+
+    **詳解**
+
+    | key | $x\bmod8$ | 探測 | 放在 |
+    |---|---|---|---|
+    | 10 | 2 | 2 | 2 |
+    | 32 | 0 | 0 | 0 |
+    | 15 | 7 | 7 | 7 |
+    | 58 | 2 | 2 佔用 → 3 | 3 |
+    | 18 | 2 | 2、3 佔用 → 4 | 4 |
+    | 21 | 5 | 5 | 5 |
+    | 9 | 1 | 1 | 1 |
+
+    最後的表：`[0]=32, [1]=9, [2]=10, [3]=58, [4]=18, [5]=21, [7]=15`，第 6 格空。
+
+    58、18 都算到 2，只好排在 10 後面，2～5 連成一整塊（primary clustering）。之後只要算到 2～5 的 key，都要走到第 6 格才放得下。
+
+<div class="viz" data-viz="hash" data-keys="10,32,15,58,18,21,9" data-m="8" data-method="linear" data-title="100 Q6：linear probing"></div>
+
+#### rehashing：撞了就換下一個雜湊函數（110 Q8）
+
+有些課本把 open addressing 寫成「準備一串雜湊函數 $h_1,h_2,h_3,\dots$」：先用 $h_1$，撞了改用 $h_2$，再撞就用 $h_3$……這串函數叫 **rehash function**。它其實就是探測順序的另一種寫法：
+
+- $h_i(x)=(x+i)\bmod M$：每次往後一格，就是 linear probing。
+- $h_i(x)=(x+c\cdot i)\bmod M$：每次往後跳 $c$ 格。$c$ 和 $M$ 互質時（例如 $M$ 是質數），連跳 $M$ 次剛好每一格都走過一次，只要表還有空格就一定找得到。
+- 注意 $i$ 從 1 開始的話，**第一次就要加 $c$**，不是直接 $x\bmod M$。
+
+<div id="ex-110-q8"></div>
+
+!!! example "110 Q8（15%）"
+    <div class="en-q" markdown="1">
+
+    8\. (15%) In the hash method, suppose that a rehash function $h_i(x)=(5i+x)\bmod 13$ is applied sequentially when a new element is inserted into the hash table, but a hash collision occurs. In other words, $h_1(\ )$ is applied for the first time; $h_2(\ )$ is applied if a hash collision occurs; $h_3(\ )$ is applied if a hash collision occurs again; and so on. What is the content of the hash table after the elements 35, 22, 9, 24, 16, 19, 3, are inserted sequentially into an empty hash table of size 13, indexed as 0 through 12?
+
+    </div>
+
+    **這題在問什麼**　雜湊表有 13 格（編號 0～12）。插入一個元素時先用 $h_1(x)=(5+x)\bmod13$；那一格已經有東西（碰撞）就改用 $h_2(x)=(10+x)\bmod13$，再撞就用 $h_3$，依此類推。依序插入 35, 22, 9, 24, 16, 19, 3，寫出最後每一格的內容（content）。
+
+    **怎麼解**　$h_{i+1}(x)$ 比 $h_i(x)$ 多 5，所以撞了就**往後跳 5 格**（超過 12 就繞回去，也就是 mod 13）。每個元素先算 $h_1$，被佔就一直加 5，直到空格。5 和 13 互質，跳 13 次會走遍每一格，一定找得到空位。
+
+    **詳解**
+
+    | 元素 | $h_1$ | 撞了就加 5 | 放在 |
+    |---|---|---|---|
+    | 35 | 1 | | 1 |
+    | 22 | 1 | 1 佔用 → 6 | 6 |
+    | 9 | 1 | 1、6 佔用 → 11 | 11 |
+    | 24 | 3 | | 3 |
+    | 16 | 8 | | 8 |
+    | 19 | 11 | 11、3、8 佔用 → 0 | 0 |
+    | 3 | 8 | 8、0 佔用 → 5 | 5 |
+
+    $h_1$ 的算法：例如 35：$5+35=40$，$40\bmod13=1$。最麻煩的是 19：$h_1=24\bmod13=11$（被 9 佔）→ $h_2=29\bmod13=3$（被 24 佔）→ $h_3=34\bmod13=8$（被 16 佔）→ $h_4=39\bmod13=0$，空的。
+
+    最後的表：`[0]=19, [1]=35, [3]=24, [5]=3, [6]=22, [8]=16, [11]=9`，第 2、4、7、9、10、12 格空。
 
 #### quadratic probing 算一次
 
@@ -5181,7 +5288,7 @@ linear probing 擠成 0–3 一整塊；quadratic 跳開了，但四個 key 走�
 #### 雜湊函數怎麼設計
 
 - **除法（division）**：$h(k)=k\bmod M$，$M$ 選**不靠近 2 的次方的質數**。$M=2^p$ 時只看得到 $k$ 的最低 $p$ 個位元，其他位元完全沒用到；$M=100$ 也只看最後兩位數。
-- **乘法（multiplication）**：$h(k)=\lfloor M\cdot(kA\bmod1)\rfloor$，$0<A<1$（常用 $A\approx\frac{\sqrt5-1}2\approx0.618$）。$M$ 不挑，常取 2 的次方。
+- **乘法（multiplication）**：$h(k)=\lfloor M\cdot(kA\bmod1)\rfloor$，$0\lt A\lt 1$（常用 $A\approx\frac{\sqrt5-1}2\approx0.618$）。$M$ 不挑，常取 2 的次方。
 - **其他課本常見的**：mid-square（平方後取中間幾位）、folding（切成幾段相加）、digit analysis（挑分布最平均的幾位數字）。
 
 ### 4.2 雜湊的理論：chaining、universal、perfect hashing {#u4-theory}
@@ -5265,7 +5372,7 @@ $1$ 是算雜湊值的時間，$\alpha$ 是走串列的時間。只要 m 跟 n �
 key 的集合**固定不變**（例如程式語言的保留字）時，可以做到最壞情況 $O(1)$ 的搜尋：
 
 1. 第一層：用 universal hashing 把 n 個 key 分到 n 格。
-2. 第二層：第 j 格有 $n_j$ 個 key，就給它一個大小 $n_j^2$ 的小表，再挑一個雜湊函數讓這 $n_j$ 個 key **完全不碰撞**（下面 105 Q5 證明隨機挑成功的機率至少一半，試幾次就成功）。
+2. 第二層：第 j 格有 $n_j$ 個 key，就給它一個大小 $n_j^2$ 的小表，再挑一個雜湊函數讓這 $n_j$ 個 key **完全不碰撞**（下面 [105 Q5(1)](#ex-105-q5-1) 證明隨機挑成功的機率超過一半，試幾次就成功）。
 
 總空間期望值仍然是 $O(n)$，每次搜尋只算兩次雜湊。
 
@@ -5278,24 +5385,98 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
 
 所以傳訊息時附上摘要，對方重算一次比對，訊息被改過就對不上（搭配金鑰就是 [OS 6.2](os.html#u6-more) 的 MAC 和數位簽章）。
 
-!!! example "104 Q2(3)（3%）：什麼是 simple uniform hashing 假設？m 格放 n 個 key、用 chaining 時，失敗的搜尋平均要多久？"
-    **假設**：每個 key 等機率雜湊到 m 格中的任一格，與其他 key 無關。
+<div id="ex-104-q2-3"></div>
 
-    **失敗的搜尋（$\Theta(1+\alpha)$，$\alpha=\frac nm$）**：算雜湊值 $O(1)$，再把那一格的串列整條走完。串列的平均長度是 $\alpha$，所以平均 $\Theta(1+\alpha)$。
+!!! example "104 Q2(3)（3%）"
+    <div class="en-q" markdown="1">
 
-!!! example "105 Q5(1)（5%）：用 universal hashing 把 n 個 key 放進大小 $n^2$ 的表，證明發生碰撞的機率小於 0.5"
-    n 個 key 共有 $\binom n2$ 對。universal 的定義：每一對碰撞的機率 $\le\frac1m=\frac1{n^2}$。令 X ＝ 碰撞的對數，期望值
+    2\. **[Basic Data Structures: 10%]**
+
+    <div class="dim" markdown="1">
+
+    (1) From the viewpoint of an operating system, please give practical applications of using a stack, queue, and linked list. (3%)
+
+    (2) Given a prefix expression “+ + (2) × (3) (4) × + × (5) (6) (7) (8)”, please convert it to the infix expression and calculate the result. (2%)
+
+    </div>
+
+    (3) What is the assumption of simple uniform hashing? Under this assumption, given a hash table with $m$ slots that stores $n$ elements, what is the expected time taken by an unsuccessful search when the hash collisions are resolved by chaining? (3%)
+
+    <div class="dim" markdown="1">
+
+    (4) Please explain the property of a binary search tree. (2%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　104 Q2 是四小題基本資料結構，這裡是 (3)：什麼是 simple uniform hashing（簡單均勻雜湊）假設？在這個假設下，有 $m$ 格（slot）的雜湊表放了 $n$ 個元素，碰撞用 chaining 解決，一次失敗的搜尋（unsuccessful search，要找的 key 不在表裡）平均要多久（expected time）？(1)、(2) 在 [3.5](#ex-104-q2-2)，(4) 是 [3.0](#u3-0) 的 BST 性質。
+
+    **怎麼解**　先寫出假設的兩個重點：等機率、互相獨立。再算時間：失敗的搜尋要把那一格的串列整條走完，串列的平均長度就是 load factor $\alpha=\frac nm$。
+
+    **詳解**
+
+    - **假設**：每個 key **等機率**被雜湊到 $m$ 格中的任何一格，而且跟其他 key 落在哪一格**無關**。
+    - **失敗的搜尋：$\Theta(1+\alpha)$，$\alpha=\frac nm$**。算雜湊值要 $O(1)$；要確定 key 不在，得把那一格的串列整條走完。$n$ 個 key 平均分到 $m$ 格，每條串列平均長 $\alpha$，所以期望時間是 $\Theta(1+\alpha)$。
+    - $m$ 跟 $n$ 成正比時（例如 $m=n$），$\alpha$ 是常數，失敗的搜尋也只要 $O(1)$。
+
+<div id="ex-105-q5-1"></div>
+
+!!! example "105 Q5(1)（5%）"
+    <div class="en-q" markdown="1">
+
+    5\. **[Hash and Heap: 10%]**
+
+    (1) Supposing that we store $n$ keys in a hash table with size of $n^2$ by a universal hash function, prove that the collision probability is less than 0.5. (5%)
+
+    <div class="dim" markdown="1">
+
+    (2) Given a binomial heap below, please show the result of extracting the node with minimum key. (5%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　用 universal hash function 把 $n$ 個 key 放進大小 $n^2$ 的雜湊表，證明「發生碰撞」（至少有兩個 key 撞在同一格）的機率小於 0.5。prove 是證明，要寫出推導。(2) 的 binomial heap 圖和解法在 [7.3](#ex-105-q5-2)。
+
+    **怎麼解**　universal 的定義：任兩個不同的 key 撞在一起的機率最多 $\frac1m$。先算「平均有幾對 key 撞在一起」（期望值），再說明期望值小於 $\frac12$ 時，至少撞一次的機率也小於 $\frac12$。
+
+    **詳解**　$n$ 個 key 共有 $\binom n2$ 對。表的大小 $m=n^2$，由 universal 的定義，每一對碰撞的機率最多 $\frac1{n^2}$。令 $X$ ＝ 碰撞的對數，期望值是每一對碰撞機率的總和：
 
     $$E[X]\le\binom n2\cdot\frac1{n^2}=\frac{n(n-1)}{2n^2}<\frac12$$
 
-    **Markov 不等式**：X 是非負整數，$\Pr[X\ge1]\le E[X]<\frac12$。所以至少發生一次碰撞的機率小於 0.5。∎
+    **為什麼這樣就夠**：$X$ 是非負整數，只要有碰撞，$X$ 至少是 1，所以 $E[X]\ge1\cdot\Pr[X\ge1]$（這就是 Markov 不等式）。因此
 
-    這就是 perfect hashing 第二層用 $n_j^2$ 大小的原因：隨機挑一個雜湊函數，至少一半的機會完全不碰撞。
+    $$\Pr[X\ge1]\le E[X]<\frac12$$
 
-!!! example "103 Q9（10%）：(1) 雜湊函數用在認證時的兩個重要特性 (2) 什麼是碰撞？chaining 怎麼解決？(3) 什麼是 perfect hashing？"
-    1. **單向**（從摘要推不回訊息）和**抗碰撞**（找不到兩個不同的訊息有相同的摘要）。
-    2. **碰撞**：兩個不同的 key 算出同一個雜湊值。**chaining**：每一格掛一條 linked list，撞在同一格的 key 都串在那條串列上，搜尋時走那一條。
-    3. **perfect hashing**：key 集合固定時，兩層雜湊，第二層用大小 $n_j^2$ 的表讓每一格裡完全沒有碰撞，最壞情況 $O(1)$ 搜尋、空間 $O(n)$。
+    也就是至少發生一次碰撞的機率小於 0.5。∎
+
+    這就是 perfect hashing 第二層用大小 $n_j^2$ 的表的原因：隨機挑一個雜湊函數，超過一半的機會完全不碰撞，平均試不到兩次就成功。
+
+<div id="ex-103-q9"></div>
+
+!!! example "103 Q9（10%）"
+    <div class="en-q" markdown="1">
+
+    9\. **Hash Functions (10%):**
+
+    (1) (4%) What are the two major characteristics of hash functions to make them be widely adopted in authentication applications?
+
+    (2) (4%) What is a hash collision? How can you solve this problem by chaining?
+
+    (3) (2%) What is a perfect hashing?
+
+    </div>
+
+    **這題在問什麼**　三小題觀念：(1) 雜湊函數被廣泛用在認證（authentication，確認訊息沒被改過、確認是誰傳的），靠的是哪兩個主要特性（characteristics）？(2) 什麼是雜湊碰撞（hash collision）？怎麼用 chaining 解決？(3) 什麼是 perfect hashing？
+
+    **怎麼解**　(1) 是密碼學用的雜湊函數，見上面「用在認證的雜湊函數」。(2)、(3) 是上面 chaining 和 perfect hashing 的定義，用自己的話寫出來，附一個小例子最清楚。
+
+    **詳解**
+
+    1. **單向（one-way）**：從摘要 $h(m)$ 推不回原本的訊息 $m$。**抗碰撞（collision resistant）**：很難找到兩個不同的訊息 $m\ne m'$ 使 $h(m)=h(m')$，所以訊息被改過，摘要一定對不上。
+    2. **碰撞**：兩個不同的 key 算出同一個雜湊值，要放進同一格。**chaining**：每一格掛一條 linked list，撞在同一格的 key 都串在那條串列上（像上圖 $M=5$ 時，7、12、2 都串在第 2 格）；搜尋時先算出格子，再走那一條串列。
+    3. **perfect hashing**：key 的集合固定不變時，用兩層雜湊：第一層把 key 分到 $n$ 格，第二層每一格用大小 $n_j^2$ 的小表，挑一個讓這 $n_j$ 個 key 完全不碰撞的雜湊函數。最壞情況搜尋也只要 $O(1)$（算兩次雜湊），總空間期望值仍是 $O(n)$。
 
 #### open addressing 要探測幾次
 
@@ -5576,9 +5757,9 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
 
 ### 4.5 考古題變化題 {#u4-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 115 Q7・換數字）表的大小 $M=13$，double hashing：$h_1=k\bmod13$、$h_2=7-(k\bmod7)$，第 $i$ 次探測的位置是 $(h_1+i\cdot h_2)\bmod13$。依序插入 18, 41, 22, 44, 59, 32, 31, 73，每個 key 放在哪？
+**考古變化 1.**（改自 [115 Q7](#ex-115-q7)・換數字）表的大小 $M=13$，double hashing：$h_1=k\bmod13$、$h_2=7-(k\bmod7)$，第 $i$ 次探測的位置是 $(h_1+i\cdot h_2)\bmod13$。依序插入 18, 41, 22, 44, 59, 32, 31, 73，每個 key 放在哪？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：表變大、key 變多，會出現探測兩次以上的情況（31）。
@@ -5601,7 +5782,7 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
     我用程式照同樣的公式插入過，每個 key 的位置都一樣。
 
 
-**考古變化 2.**（改自 104 Q2(3)・量化）用 chaining，表有 $m=1000$ 格，放了 $n=2000$ 個 key（simple uniform hashing）。(a) 失敗的搜尋平均要檢查幾個元素？(b) 成功的搜尋呢？(c) 想讓失敗的搜尋平均只檢查 0.5 個元素，表至少要幾格？
+**考古變化 2.**（改自 [104 Q2(3)](#ex-104-q2-3)・量化）用 chaining，表有 $m=1000$ 格，放了 $n=2000$ 個 key（simple uniform hashing）。(a) 失敗的搜尋平均要檢查幾個元素？(b) 成功的搜尋呢？(c) 想讓失敗的搜尋平均只檢查 0.5 個元素，表至少要幾格？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要說出 $\Theta(1+\alpha)$；這題代數字，並反過來問表的大小。
@@ -5613,7 +5794,7 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
     我用程式重算過每一步，答案一樣。
 
 
-**考古變化 3.**（改自 105 Q5(1)・改條件）用 universal hashing 把 $n$ 個 key 放進表裡。(a) 表的大小是 $2n^2$ 時，至少發生一次碰撞的機率上限是多少？(b) 表的大小只有 $n$ 時，碰撞的對數期望值是多少？
+**考古變化 3.**（改自 [105 Q5(1)](#ex-105-q5-1)・改條件）用 universal hashing 把 $n$ 個 key 放進表裡。(a) 表的大小是 $2n^2$ 時，至少發生一次碰撞的機率上限是多少？(b) 表的大小只有 $n$ 時，碰撞的對數期望值是多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題表的大小是 $n^2$、上限 $\frac12$；這題換兩種大小，看出表越大越不容易碰撞。
@@ -5623,7 +5804,7 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
     - **用途**：perfect hashing 的第二層選平方大小，就是為了讓「完全不碰撞」的機率夠高，試幾次就找得到。
 
 
-**考古變化 4.**（改自 103 Q9・延伸）用 linear probing（$h(k)=k\bmod10$）依序插入 5、15、25。如果刪除 15 時直接把那一格清空，接著搜尋 25 會發生什麼事？應該怎麼刪除？
+**考古變化 4.**（改自 [103 Q9](#ex-103-q9)・延伸）用 linear probing（$h(k)=k\bmod10$）依序插入 5、15、25。如果刪除 15 時直接把那一格清空，接著搜尋 25 會發生什麼事？應該怎麼刪除？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題問 chaining 怎麼解決碰撞；這題換成 open addressing，看它刪除時的麻煩。
@@ -5849,24 +6030,175 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
 
 再加兩個技巧：**union by rank**（矮的樹接到高的樹下面）和 **path compression**（find 時把路上的點直接接到根），每次操作幾乎是常數時間，所以 Kruskal 的時間主要花在排序。
 
-!!! example "115 Q8（10%）：鄰接矩陣的無向圖，從 A 開始用 Prim"
-    邊：AB 2、AC 4、AE 5、BC 1、BD 9、BF 7、CE 6、CF 10、DF 8、EF 3。
+<div id="ex-115-q8"></div>
 
-    每一步選「已在樹內的點」連到「樹外的點」最小的邊：
+!!! example "115 Q8（10%）"
+    <div class="en-q" markdown="1">
 
-    | 步驟 | 樹內 | 選的邊 |
-    |---|---|---|
-    | 1 | A | AB（2） |
-    | 2 | A, B | BC（1） |
-    | 3 | A, B, C | AE（5）（AC 4 會成環，CE 6、BF 7 較大） |
-    | 4 | A, B, C, E | EF（3） |
-    | 5 | A, B, C, E, F | FD（8） |
+    8\. Consider the adjacency matrix of an undirected graph as follows:
 
-    (a) 加入順序：**2, 1, 5, 3, 8**，總權重 19。
+    | | A | B | C | D | E | F |
+    |---|---|---|---|---|---|---|
+    | **A** | 0 | 2 | 4 | 0 | 5 | 0 |
+    | **B** | 2 | 0 | 1 | 9 | 0 | 7 |
+    | **C** | 4 | 1 | 0 | 0 | 6 | 10 |
+    | **D** | 0 | 9 | 0 | 0 | 0 | 8 |
+    | **E** | 5 | 0 | 6 | 0 | 0 | 3 |
+    | **F** | 0 | 7 | 10 | 8 | 3 | 0 |
 
-    (b) adjacency list ＋ binary heap：**$O(E\log V)$**。
+    (a) (8%) Starting from vertex A, show the order in which the edges are added into the minimum spanning tree using Prim’s algorithm. Use the weight to represent edges in your answer.
+
+    (b) (2%) Let $V$ and $E$ denote the number of vertices and edges in a graph, respectively. What is the time complexity of Prim’s algorithm when it is implemented using an adjacency list and a binary heap?
+
+    </div>
+
+    **這題在問什麼**　給一張無向圖（undirected graph）的鄰接矩陣（adjacency matrix）：第 X 列第 Y 欄的數字是邊 X–Y 的權重，0 表示沒有這條邊。(a) 從 A 開始用 Prim 演算法建最小生成樹（minimum spanning tree），依序寫出加進樹裡的邊，用權重代表邊。(b) $V$ 個點、$E$ 條邊，用鄰接串列（adjacency list）加 binary heap 實作 Prim，時間複雜度是多少？
+
+    **怎麼解**　先把矩陣畫成圖：只看右上半，每條邊只出現一次。Prim 的樹一開始只有 A；每一步在「一端在樹內、一端在樹外」的邊裡選最小的加進去，6 個點要選 $V-1=5$ 條邊。
+
+    **詳解**　矩陣裡的邊：AB 2、AC 4、AE 5、BC 1、BD 9、BF 7、CE 6、CF 10、DF 8、EF 3。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 240" role="img" aria-label="115 Q8 的鄰接矩陣畫成圖：A–B 2、A–C 4、A–E 5、B–C 1、B–D 9、B–F 7、C–E 6、C–F 10、D–F 8、E–F 3。粗線是 Prim 從 A 開始選到的 5 條邊。">
+    <line class="la" x1="58.4" y1="109.6" x2="157.6" y2="42.4"/>
+    <line class="ln" x1="61" y1="119.2" x2="155" y2="126.8"/>
+    <line class="la" x1="53.8" y1="130.8" x2="96.2" y2="201.2"/>
+    <line class="la" x1="170" y1="49" x2="170" y2="113"/>
+    <line class="ln" x1="184" y1="39.5" x2="304" y2="86.5"/>
+    <line class="ln" x1="176.2" y1="47.7" x2="245.8" y2="200.3"/>
+    <line class="ln" x1="160.9" y1="139.9" x2="113.1" y2="202.1"/>
+    <line class="ln" x1="180.4" y1="138.9" x2="241.6" y2="203.1"/>
+    <line class="la" x1="310.9" y1="105.2" x2="259.1" y2="200.8"/>
+    <line class="la" x1="119" y1="214" x2="237" y2="214"/>
+    <text x="108" y="76" text-anchor="middle" dominant-baseline="central" class="wt on">2</text>
+    <text x="108" y="123" text-anchor="middle" dominant-baseline="central" class="wt">4</text>
+    <text x="75" y="166" text-anchor="middle" dominant-baseline="central" class="wt on">5</text>
+    <text x="170" y="81" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+    <text x="244" y="63" text-anchor="middle" dominant-baseline="central" class="wt">9</text>
+    <text x="204.4" y="109.6" text-anchor="middle" dominant-baseline="central" class="wt">7</text>
+    <text x="137" y="171" text-anchor="middle" dominant-baseline="central" class="wt">6</text>
+    <text x="215.1" y="175.3" text-anchor="middle" dominant-baseline="central" class="wt">10</text>
+    <text x="285" y="153" text-anchor="middle" dominant-baseline="central" class="wt on">8</text>
+    <text x="178" y="214" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+    <circle class="box" cx="46" cy="118" r="15"/>
+    <text x="46" y="118" text-anchor="middle" dominant-baseline="central">A</text>
+    <circle class="box" cx="170" cy="34" r="15"/>
+    <text x="170" y="34" text-anchor="middle" dominant-baseline="central">B</text>
+    <circle class="box" cx="170" cy="128" r="15"/>
+    <text x="170" y="128" text-anchor="middle" dominant-baseline="central">C</text>
+    <circle class="box" cx="318" cy="92" r="15"/>
+    <text x="318" y="92" text-anchor="middle" dominant-baseline="central">D</text>
+    <circle class="box" cx="104" cy="214" r="15"/>
+    <text x="104" y="214" text-anchor="middle" dominant-baseline="central">E</text>
+    <circle class="box" cx="252" cy="214" r="15"/>
+    <text x="252" y="214" text-anchor="middle" dominant-baseline="central">F</text>
+    </svg>
+    <figcaption>粗線是 Prim 從 A 開始依序選到的 2、1、5、3、8，總權重 19</figcaption>
+    </figure>
+
+    從 A 開始，每一步的候選邊（一端在樹內、一端在樹外）：
+
+    1. 樹內 {A}：候選 AB 2、AC 4、AE 5 → 選 **2**（A–B）。
+    2. 樹內 {A, B}：候選 AC 4、AE 5、BC 1、BD 9、BF 7 → 選 **1**（B–C）。
+    3. 樹內 {A, B, C}：AC 4 雖然最小，但 A、C 都已經在樹裡，加了會成環，不算候選；候選 AE 5、BD 9、BF 7、CE 6、CF 10 → 選 **5**（A–E）。
+    4. 樹內 {A, B, C, E}：候選 BD 9、BF 7、CF 10、EF 3 → 選 **3**（E–F）。
+    5. 樹內 {A, B, C, E, F}：只剩 D，候選 BD 9、DF 8 → 選 **8**（D–F）。
+
+    - **(a)** 加入順序：**2, 1, 5, 3, 8**，總權重 19。
+    - **(b)** **$O(E\log V)$**。每個點從 heap 拿出來一次（$V$ 次 extract-min），每條邊最多讓 heap 更新一次（$E$ 次 decrease-key），每次 $O(\log V)$，合起來 $O((V+E)\log V)$；圖連通時 $E\ge V-1$，可以寫成 $O(E\log V)$。
 
 <div class="viz" data-viz="graph" data-edges="A-B 2, A-C 4, A-E 5, B-C 1, B-D 9, B-F 7, C-E 6, C-F 10, D-F 8, E-F 3" data-order="A,B,D,F,E,C" data-algo="prim" data-start="A" data-title="115 Q8：Prim（可以切換成 Kruskal 對照 5-1）"></div>
+
+<div id="ex-101-q10"></div>
+
+!!! example "101 Q10（10%）"
+    <div class="en-q" markdown="1">
+
+    10\. Consider the adjacency matrix of an undirected graph as follows:
+
+    | | A | B | C | D | E | F |
+    |---|---|---|---|---|---|---|
+    | **A** | 0 | 36 | 0 | 0 | 0 | 25 |
+    | **B** | 36 | 0 | 12 | 0 | 6 | 11 |
+    | **C** | 0 | 12 | 0 | 15 | 3 | 0 |
+    | **D** | 0 | 0 | 15 | 0 | 20 | 0 |
+    | **E** | 0 | 6 | 3 | 20 | 0 | 9 |
+    | **F** | 25 | 11 | 0 | 0 | 9 | 0 |
+
+    (a) (5%) Please show the order in which the edges are added to the minimum spanning tree using the Kruskal’s algorithm.
+
+    (b) (5%) Assuming that vertex A is the root, please show the order in which the edges are added to the minimum spanning tree using the Prim’s algorithm.
+
+    *(Notice: In your answer, you can use weights to represent edges.)*
+
+    </div>
+
+    **這題在問什麼**　給一張無向圖的鄰接矩陣（0 表示沒有邊）。(a) 用 Kruskal 演算法、(b) 以 A 為根（從 A 開始）用 Prim 演算法建最小生成樹，分別寫出邊加進去的順序。答案可以用權重代表邊。
+
+    **怎麼解**　先把矩陣畫成圖。Kruskal：所有邊由小到大排好，一條一條看，**不會成環就加**，加滿 $V-1=5$ 條為止。Prim：從 A 開始，每一步選「一端在樹內、一端在樹外」最小的邊。
+
+    **詳解**　矩陣裡的邊：AB 36、AF 25、BC 12、BE 6、BF 11、CD 15、CE 3、DE 20、EF 9。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 210" role="img" aria-label="101 Q10 的鄰接矩陣畫成圖：A–B 36、A–F 25、B–C 12、B–E 6、B–F 11、C–D 15、C–E 3、D–E 20、E–F 9。粗線是最小生成樹的 5 條邊，總權重 58。">
+    <line class="ln" x1="61" y1="40" x2="165" y2="40"/>
+    <line class="la" x1="46" y1="55" x2="46" y2="155"/>
+    <line class="ln" x1="195" y1="40" x2="299" y2="40"/>
+    <line class="la" x1="180" y1="55" x2="180" y2="155"/>
+    <line class="ln" x1="169.2" y1="50.4" x2="56.8" y2="159.6"/>
+    <line class="la" x1="314" y1="55" x2="314" y2="155"/>
+    <line class="la" x1="303.2" y1="50.4" x2="190.8" y2="159.6"/>
+    <line class="ln" x1="299" y1="170" x2="195" y2="170"/>
+    <line class="la" x1="165" y1="170" x2="61" y2="170"/>
+    <text x="113" y="40" text-anchor="middle" dominant-baseline="central" class="wt">36</text>
+    <text x="46" y="105" text-anchor="middle" dominant-baseline="central" class="wt on">25</text>
+    <text x="247" y="40" text-anchor="middle" dominant-baseline="central" class="wt">12</text>
+    <text x="180" y="105" text-anchor="middle" dominant-baseline="central" class="wt on">6</text>
+    <text x="126.4" y="92" text-anchor="middle" dominant-baseline="central" class="wt">11</text>
+    <text x="314" y="105" text-anchor="middle" dominant-baseline="central" class="wt on">15</text>
+    <text x="260.4" y="92" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+    <text x="247" y="170" text-anchor="middle" dominant-baseline="central" class="wt">20</text>
+    <text x="113" y="170" text-anchor="middle" dominant-baseline="central" class="wt on">9</text>
+    <circle class="box" cx="46" cy="40" r="15"/>
+    <text x="46" y="40" text-anchor="middle" dominant-baseline="central">A</text>
+    <circle class="box" cx="180" cy="40" r="15"/>
+    <text x="180" y="40" text-anchor="middle" dominant-baseline="central">B</text>
+    <circle class="box" cx="314" cy="40" r="15"/>
+    <text x="314" y="40" text-anchor="middle" dominant-baseline="central">C</text>
+    <circle class="box" cx="46" cy="170" r="15"/>
+    <text x="46" y="170" text-anchor="middle" dominant-baseline="central">F</text>
+    <circle class="box" cx="180" cy="170" r="15"/>
+    <text x="180" y="170" text-anchor="middle" dominant-baseline="central">E</text>
+    <circle class="box" cx="314" cy="170" r="15"/>
+    <text x="314" y="170" text-anchor="middle" dominant-baseline="central">D</text>
+    </svg>
+    <figcaption>粗線是最小生成樹的 5 條邊：Kruskal 和 Prim 選到的是同一棵，總權重 58</figcaption>
+    </figure>
+
+    **(a) Kruskal：3, 6, 9, 15, 25**
+
+    邊由小到大一條一條看：
+
+    - **C–E 3**：加
+    - **B–E 6**：加
+    - **E–F 9**：加
+    - B–F 11：跳過，B、F 已經透過 E 連通，加了會成環 B–E–F
+    - B–C 12：跳過，會成環 B–E–C
+    - **C–D 15**：加
+    - D–E 20：跳過，會成環 C–D–E
+    - **A–F 25**：加，已經 5 條，完成
+
+    **(b) Prim（從 A）：25, 9, 3, 6, 15**
+
+    1. 樹內 {A}：候選 AB 36、AF 25 → 選 **25**（A–F）。
+    2. 樹內 {A, F}：候選 AB 36、FB 11、FE 9 → 選 **9**（F–E）。
+    3. 樹內 {A, F, E}：候選 AB 36、FB 11、EB 6、EC 3、ED 20 → 選 **3**（E–C）。
+    4. 樹內 {A, F, E, C}：候選 EB 6、FB 11、CB 12、CD 15、ED 20、AB 36 → 選 **6**（E–B）。
+    5. 樹內 {A, F, E, C, B}：只剩 D，候選 CD 15、ED 20 → 選 **15**（C–D）。
+
+    兩種方法選到同一棵樹（每條邊的權重都不一樣時，最小生成樹只有一棵），總權重 $3+6+9+15+25=58$，只是加入的順序不同。
+
+<div class="viz" data-viz="graph" data-edges="A-B 36, A-F 25, B-C 12, B-E 6, B-F 11, C-D 15, C-E 3, D-E 20, E-F 9" data-algo="kruskal" data-start="A" data-pos="A:0,0 B:1,0 C:2,0 F:0,1 E:1,1 D:2,1" data-title="101 Q10：Kruskal（可以切換成 Prim，起點 A）"></div>
 
 ### 5.2 BFS 與 DFS 的走訪順序 {#u5-bfs}
 
@@ -5897,18 +6229,88 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
 
 **鄰接矩陣怎麼讀**：第 X 列裡不是 0 的欄，就是 X 的鄰居（數字是權重，BFS、DFS 不管權重）。
 
-!!! example "104 Q3（15%）：無向圖的鄰接矩陣（A～F、S），從 S 出發；(2) BFS (3) DFS（照字母順序）(4) Prim"
+<div id="ex-104-q3"></div>
+
+!!! example "104 Q3（15%）"
+    <div class="en-q" markdown="1">
+
+    3\. **[Graph: 15%]**
+
+    You are given the adjacency matrix of an undirected graph:
+
     | | A | B | C | D | E | F | S |
     |---|---|---|---|---|---|---|---|
-    | A | 0 | 4 | 7 | 0 | 0 | 0 | 0 |
-    | B | 4 | 0 | 9 | 8 | 0 | 0 | 0 |
-    | C | 7 | 9 | 0 | 11 | 6 | 1 | 0 |
-    | D | 0 | 8 | 11 | 0 | 0 | 10 | 0 |
-    | E | 0 | 0 | 6 | 0 | 0 | 3 | 5 |
-    | F | 0 | 0 | 1 | 10 | 3 | 0 | 2 |
-    | S | 0 | 0 | 0 | 0 | 5 | 2 | 0 |
+    | **A** | 0 | 4 | 7 | 0 | 0 | 0 | 0 |
+    | **B** | 4 | 0 | 9 | 8 | 0 | 0 | 0 |
+    | **C** | 7 | 9 | 0 | 11 | 6 | 1 | 0 |
+    | **D** | 0 | 8 | 11 | 0 | 0 | 10 | 0 |
+    | **E** | 0 | 0 | 6 | 0 | 0 | 3 | 5 |
+    | **F** | 0 | 0 | 1 | 10 | 3 | 0 | 2 |
+    | **S** | 0 | 0 | 0 | 0 | 5 | 2 | 0 |
 
-    **(2) BFS（S, E, F, C, D, A, B）**：
+    Starting from node S, please answer the following questions.
+
+    (1) Draw the corresponding graph. (3%)
+
+    (2) Write down the sequence of nodes that you visit by using breadth-first search. If there are multiple choices to select nodes, just follow the alphabetical order. (4%)
+
+    (3) Write down the sequence of nodes that you visit by using depth-first search. If there are multiple choices to select nodes, just follow the alphabetical order. (4%)
+
+    (4) Show the sequence of edges added to the minimum spanning tree based on the Prim’s algorithm. Please use the edge weight to represent each edge in your answer. (4%)
+
+    </div>
+
+    **這題在問什麼**　給一張無向圖的鄰接矩陣，從 S 出發：(1) 畫出這張圖 (2) 寫出 BFS（breadth-first search，廣度優先）拜訪點的順序 (3) 寫出 DFS（depth-first search，深度優先）拜訪點的順序；有好幾個點可以選時，照字母順序 (4) 用 Prim 演算法建最小生成樹，依序寫出加進去的邊，用權重代表邊。
+
+    **怎麼解**　矩陣第 X 列不是 0 的欄就是 X 的鄰居（BFS、DFS 不管權重）。BFS 用 queue 一層一層往外；DFS 遇到第一個還沒拜訪的鄰居就立刻走過去，走不下去才退回。兩種都照字母順序看鄰居（上面的手算規則）。Prim 從 S 開始。
+
+    **詳解**
+
+    **(1)** 只看矩陣的右上半，每條邊出現一次：A–B 4、A–C 7、B–C 9、B–D 8、C–D 11、C–E 6、C–F 1、D–F 10、E–F 3、E–S 5、F–S 2。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 262" role="img" aria-label="104 Q3 的鄰接矩陣畫成圖：A–B 4、A–C 7、B–C 9、B–D 8、C–D 11、C–E 6、C–F 1、D–F 10、E–F 3、E–S 5、F–S 2。粗線是 Prim 從 S 開始選到的 6 條邊。">
+    <line class="la" x1="85" y1="26" x2="195" y2="26"/>
+    <line class="la" x1="80.6" y1="36.6" x2="129.4" y2="85.4"/>
+    <line class="ln" x1="199.4" y1="36.6" x2="150.6" y2="85.4"/>
+    <line class="la" x1="221.8" y1="35.2" x2="288.2" y2="86.8"/>
+    <line class="ln" x1="155" y1="96" x2="285" y2="96"/>
+    <line class="ln" x1="129.4" y1="106.6" x2="80.6" y2="155.4"/>
+    <line class="la" x1="150.6" y1="106.6" x2="199.4" y2="155.4"/>
+    <line class="ln" x1="288.2" y1="105.2" x2="221.8" y2="156.8"/>
+    <line class="la" x1="85" y1="166" x2="195" y2="166"/>
+    <line class="ln" x1="80.6" y1="176.6" x2="129.4" y2="225.4"/>
+    <line class="la" x1="199.4" y1="176.6" x2="150.6" y2="225.4"/>
+    <text x="140" y="26" text-anchor="middle" dominant-baseline="central" class="wt on">4</text>
+    <text x="105" y="61" text-anchor="middle" dominant-baseline="central" class="wt on">7</text>
+    <text x="175" y="61" text-anchor="middle" dominant-baseline="central" class="wt">9</text>
+    <text x="255" y="61" text-anchor="middle" dominant-baseline="central" class="wt on">8</text>
+    <text x="220" y="96" text-anchor="middle" dominant-baseline="central" class="wt">11</text>
+    <text x="105" y="131" text-anchor="middle" dominant-baseline="central" class="wt">6</text>
+    <text x="175" y="131" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+    <text x="255" y="131" text-anchor="middle" dominant-baseline="central" class="wt">10</text>
+    <text x="140" y="166" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+    <text x="105" y="201" text-anchor="middle" dominant-baseline="central" class="wt">5</text>
+    <text x="175" y="201" text-anchor="middle" dominant-baseline="central" class="wt on">2</text>
+    <circle class="box" cx="70" cy="26" r="15"/>
+    <text x="70" y="26" text-anchor="middle" dominant-baseline="central">A</text>
+    <circle class="box" cx="210" cy="26" r="15"/>
+    <text x="210" y="26" text-anchor="middle" dominant-baseline="central">B</text>
+    <circle class="box" cx="140" cy="96" r="15"/>
+    <text x="140" y="96" text-anchor="middle" dominant-baseline="central">C</text>
+    <circle class="box" cx="300" cy="96" r="15"/>
+    <text x="300" y="96" text-anchor="middle" dominant-baseline="central">D</text>
+    <circle class="box" cx="70" cy="166" r="15"/>
+    <text x="70" y="166" text-anchor="middle" dominant-baseline="central">E</text>
+    <circle class="box" cx="210" cy="166" r="15"/>
+    <text x="210" y="166" text-anchor="middle" dominant-baseline="central">F</text>
+    <circle class="box" cx="140" cy="236" r="15"/>
+    <text x="140" y="236" text-anchor="middle" dominant-baseline="central">S</text>
+    </svg>
+    <figcaption>(1) 畫出來的圖；粗線是 (4) Prim 從 S 開始選到的 6 條邊，總權重 25</figcaption>
+    </figure>
+
+    **(2) BFS：S, E, F, C, D, A, B**
 
     | 拿出 | 鄰居（字母順序） | 放進 queue | queue（左邊先出） |
     |---|---|---|---|
@@ -5920,22 +6322,230 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
     | A | B, C | — | B |
     | B | A, C, D | — | （空） |
 
-    **(3) DFS（S, E, C, A, B, D, F）**：S 的鄰居 E、F，先走 E；E 的鄰居 C、F、S，走 C；C 的鄰居 A、B、D、E、F，走 A；A 的鄰居 B、C，走 B；B 的鄰居 A、C 拜訪過了，走 D；D 的鄰居 B、C 拜訪過了，走 F。F 的鄰居全部拜訪過，一路退回 S，結束。
+    **(3) DFS：S, E, C, A, B, D, F**
 
-    **(4) Prim（從 S）**：依序加入 2（S–F）、1（C–F）、3（E–F）、7（A–C）、4（A–B）、8（B–D），總權重 25。
+    S 的鄰居 E、F，先走 E；E 的鄰居 C、F、S，走 C；C 的鄰居 A、B、D、E、F，走 A；A 的鄰居 B、C，走 B；B 的鄰居 A、C 拜訪過了，走 D；D 的鄰居 B、C 拜訪過了，走 F。F 的鄰居全部拜訪過，一路退回 S，結束。
+
+    **(4) Prim（從 S）：2, 1, 3, 7, 4, 8**
+
+    1. 樹內 {S}：S–E 5、S–F 2 → 選 **2**（S–F）。
+    2. 加入 F：候選多了 F–C 1、F–D 10、F–E 3 → 選 **1**（F–C）。
+    3. 加入 C：候選 S–E 5、F–E 3、C–E 6、C–A 7、C–B 9、F–D 10、C–D 11 → 選 **3**（F–E）。
+    4. 加入 E：E 已經在樹裡，S–E、C–E 不算了；候選 C–A 7、C–B 9、F–D 10、C–D 11 → 選 **7**（C–A）。
+    5. 加入 A：多了 A–B 4 → 選 **4**（A–B）。
+    6. 加入 B：只剩 D，候選 B–D 8、F–D 10、C–D 11 → 選 **8**（B–D）。
+
+    總權重 $2+1+3+7+4+8=25$。
 
 <div class="viz" data-viz="graph" data-edges="A-B 4, A-C 7, B-C 9, B-D 8, C-D 11, C-E 6, C-F 1, D-F 10, E-F 3, E-S 5, F-S 2" data-algo="bfs" data-start="S" data-pos="A:0,0 B:1.5,0 C:0.75,1 D:2.4,0.9 E:0.2,2 F:1.6,1.9 S:0.9,2.9" data-title="104 Q3：BFS（可以切換成 DFS、Prim）"></div>
 
-!!! example "105 Q8（15%）：照圖回答；邊寫成 (i, j)"
-    圖的邊（權重）：(A,B) 10、(A,C) 9、(B,C) 14、(B,D) 3、(B,E) 5、(C,E) 7、(D,F) 6、(D,G) 1、(E,F) 2、(E,H) 8、(F,G) 7、(G,H) 11、(G,I) 8、(H,I) 4。
+<div id="ex-105-q8"></div>
 
-    - **(1) 從 E 做 BFS（E, B, C, F, H, A, D, G, I）**：E 的鄰居照字母 B、C、F、H；接著 B 帶出 A、D，C 沒有新的，F 帶出 G，H 帶出 I。
-    - **(2) 從 D 做 DFS（D, B, A, C, E, F, G, H, I）**：D → B（D 的鄰居 B、F、G 裡最小）→ A → C → E → F → G → H → I。
-    - **(3) Kruskal（總權重 39）**：由小到大考慮：(D,G) 1、(E,F) 2、(B,D) 3、(H,I) 4、(B,E) 5 加入；(D,F) 6 會成環，跳過；(C,E) 7 加入；(F,G) 7 成環，跳過；(E,H) 8 加入；(G,I) 8 成環，跳過；(A,C) 9 加入，已經 8 條邊。
-    - **(4) 從 I 做 Prim（總權重 39）**：(H,I) 4、(E,H) 8、(E,F) 2、(B,E) 5、(B,D) 3、(D,G) 1、(C,E) 7、(A,C) 9。
-    - **(5) 最小連通支配集（3 個點，例如 {B, D, G}）**：支配集（dominating set）是一群點，其他每個點都至少跟其中一個相鄰；連通是這群點彼此連得起來。{B, D, G} 裡 B–D–G 相連，B 管 A、C、E，D 管 F，G 管 H、I。兩個點不夠：度數最大的 B、E、G 各只管得到 5 個點（含自己），相鄰的 B、E 合起來也只有 7 個，漏掉 G、I。
+!!! example "105 Q8（15%）"
+    <div class="en-q" markdown="1">
 
-    **最小生成樹不唯一**：(E,H) 和 (G,I) 權重都是 8。Kruskal 如果先考慮 (G,I)，就會加 (G,I)、跳過 (E,H)，樹不一樣，但總權重一樣是 39。考試寫出你同權重時的挑法。
+    8\. **[Graphs: 15%]**
+
+    Given a graph below, please answer the following questions, where you should denote an edge between two vertices $i$ and $j$ by $(i, j)$.
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 200" role="img" aria-label="105 Q8 的圖：A 到 I 九個點，邊上的數字是權重。A–B 10、A–C 9、B–C 14、B–D 3、B–E 5、C–E 7、D–F 6、D–G 1、E–F 2、E–H 8、F–G 7、G–H 11、G–I 8、H–I 4。">
+    <line class="ln" x1="32.6" y1="89.4" x2="77.4" y2="44.6"/>
+    <line class="ln" x1="32.6" y1="110.6" x2="77.4" y2="155.4"/>
+    <line class="ln" x1="88" y1="49" x2="88" y2="151"/>
+    <line class="ln" x1="103" y1="34" x2="145" y2="34"/>
+    <line class="ln" x1="95.2" y1="47.2" x2="152.8" y2="152.8"/>
+    <line class="ln" x1="103" y1="166" x2="145" y2="166"/>
+    <line class="ln" x1="170.4" y1="44.8" x2="213.6" y2="89.2"/>
+    <line class="ln" x1="175" y1="34" x2="275" y2="34"/>
+    <line class="ln" x1="170.4" y1="155.2" x2="213.6" y2="110.8"/>
+    <line class="ln" x1="175" y1="166" x2="275" y2="166"/>
+    <line class="ln" x1="234.6" y1="89.4" x2="279.4" y2="44.6"/>
+    <line class="ln" x1="290" y1="49" x2="290" y2="151"/>
+    <line class="ln" x1="298.8" y1="46.1" x2="329.2" y2="87.9"/>
+    <line class="ln" x1="298.8" y1="153.9" x2="329.2" y2="112.1"/>
+    <text x="55" y="67" text-anchor="middle" dominant-baseline="central" class="wt">10</text>
+    <text x="55" y="133" text-anchor="middle" dominant-baseline="central" class="wt">9</text>
+    <text x="88" y="100" text-anchor="middle" dominant-baseline="central" class="wt">14</text>
+    <text x="124" y="34" text-anchor="middle" dominant-baseline="central" class="wt">3</text>
+    <text x="124" y="100" text-anchor="middle" dominant-baseline="central" class="wt">5</text>
+    <text x="124" y="166" text-anchor="middle" dominant-baseline="central" class="wt">7</text>
+    <text x="192" y="67" text-anchor="middle" dominant-baseline="central" class="wt">6</text>
+    <text x="225" y="34" text-anchor="middle" dominant-baseline="central" class="wt">1</text>
+    <text x="192" y="133" text-anchor="middle" dominant-baseline="central" class="wt">2</text>
+    <text x="225" y="166" text-anchor="middle" dominant-baseline="central" class="wt">8</text>
+    <text x="257" y="67" text-anchor="middle" dominant-baseline="central" class="wt">7</text>
+    <text x="290" y="100" text-anchor="middle" dominant-baseline="central" class="wt">11</text>
+    <text x="314" y="67" text-anchor="middle" dominant-baseline="central" class="wt">8</text>
+    <text x="314" y="133" text-anchor="middle" dominant-baseline="central" class="wt">4</text>
+    <circle class="box" cx="22" cy="100" r="15"/>
+    <text x="22" y="100" text-anchor="middle" dominant-baseline="central">A</text>
+    <circle class="box" cx="88" cy="34" r="15"/>
+    <text x="88" y="34" text-anchor="middle" dominant-baseline="central">B</text>
+    <circle class="box" cx="88" cy="166" r="15"/>
+    <text x="88" y="166" text-anchor="middle" dominant-baseline="central">C</text>
+    <circle class="box" cx="160" cy="34" r="15"/>
+    <text x="160" y="34" text-anchor="middle" dominant-baseline="central">D</text>
+    <circle class="box" cx="160" cy="166" r="15"/>
+    <text x="160" y="166" text-anchor="middle" dominant-baseline="central">E</text>
+    <circle class="box" cx="224" cy="100" r="15"/>
+    <text x="224" y="100" text-anchor="middle" dominant-baseline="central">F</text>
+    <circle class="box" cx="290" cy="34" r="15"/>
+    <text x="290" y="34" text-anchor="middle" dominant-baseline="central">G</text>
+    <circle class="box" cx="290" cy="166" r="15"/>
+    <text x="290" y="166" text-anchor="middle" dominant-baseline="central">H</text>
+    <circle class="box" cx="338" cy="100" r="15"/>
+    <text x="338" y="100" text-anchor="middle" dominant-baseline="central">I</text>
+    </svg>
+    </figure>
+
+    (1) Starting from node E, give the sequence by bread-first-search. If you have multiple choices, just follow the alphabetical order. (3%)
+
+    (2) Starting from node D, give the sequence by depth-first-search. If you have multiple choices, just follow the alphabetical order. (3%)
+
+    (3) Show the result by the Kruskal’s algorithm. (3%)
+
+    (4) Starting from node I, show the result by the Prim’s algorithm. (3%)
+
+    (5) Show the minimum connected dominating set. (3%)
+
+    </div>
+
+    **這題在問什麼**　照圖回答，邊要寫成 $(i, j)$。(1) 從 E 開始做 BFS（原題的 bread-first-search 是 breadth-first search 的筆誤），寫出拜訪順序 (2) 從 D 開始做 DFS (3) 用 Kruskal 求最小生成樹 (4) 從 I 開始用 Prim 求最小生成樹 (5) 找出最小的 connected dominating set（連通支配集）。有好幾個選擇時照字母順序。
+
+    **怎麼解**　(1)、(2) 照上面的手算規則。(3)、(4) 寫出加邊的順序和最後的樹。(5) **dominating set（支配集）**：挑一群點，圖上**每個點不是在這群裡，就是跟這群裡的某個點相鄰**；**connected** 是這群點自己要連得起來。先看度數大的點能「管」到幾個點，找出一組，再說明更少的點做不到。
+
+    **詳解**
+
+    **(1) BFS：E, B, C, F, H, A, D, G, I**
+
+    | 拿出 | 鄰居（字母順序） | 放進 queue | queue（左邊先出） |
+    |---|---|---|---|
+    | E | B, C, F, H | B, C, F, H | B C F H |
+    | B | A, C, D, E | A, D | C F H A D |
+    | C | A, B, E | — | F H A D |
+    | F | D, E, G | G | H A D G |
+    | H | E, G, I | I | A D G I |
+    | A、D、G、I | 鄰居都發現過了 | — | （空） |
+
+    **(2) DFS：D, B, A, C, E, F, G, H, I**
+
+    D 的鄰居 B、F、G，走 B；B 的鄰居 A、C、D、E，走 A；A 的鄰居 B、C，走 C；C 的鄰居 A、B、E，走 E；E 的鄰居 B、C、F、H，走 F；F 的鄰居 D、E、G，走 G；G 的鄰居 D、F、H、I，走 H；H 的鄰居 E、G、I，走 I。全部拜訪過，一路退回 D。
+
+    **(3) Kruskal（總權重 39）**：由小到大考慮：(D,G) 1、(E,F) 2、(B,D) 3、(H,I) 4、(B,E) 5 加入；(D,F) 6 會成環，跳過；(C,E) 7 加入；(F,G) 7 成環，跳過；(E,H) 8 加入；(G,I) 8 成環，跳過；(A,C) 9 加入，已經 8 條邊（9 個點），完成。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 200" role="img" aria-label="105 Q8 的圖，粗線是 Kruskal 選到的 8 條邊：(D,G) 1、(E,F) 2、(B,D) 3、(H,I) 4、(B,E) 5、(C,E) 7、(E,H) 8、(A,C) 9，總權重 39。">
+    <line class="ln" x1="32.6" y1="89.4" x2="77.4" y2="44.6"/>
+    <line class="la" x1="32.6" y1="110.6" x2="77.4" y2="155.4"/>
+    <line class="ln" x1="88" y1="49" x2="88" y2="151"/>
+    <line class="la" x1="103" y1="34" x2="145" y2="34"/>
+    <line class="la" x1="95.2" y1="47.2" x2="152.8" y2="152.8"/>
+    <line class="la" x1="103" y1="166" x2="145" y2="166"/>
+    <line class="ln" x1="170.4" y1="44.8" x2="213.6" y2="89.2"/>
+    <line class="la" x1="175" y1="34" x2="275" y2="34"/>
+    <line class="la" x1="170.4" y1="155.2" x2="213.6" y2="110.8"/>
+    <line class="la" x1="175" y1="166" x2="275" y2="166"/>
+    <line class="ln" x1="234.6" y1="89.4" x2="279.4" y2="44.6"/>
+    <line class="ln" x1="290" y1="49" x2="290" y2="151"/>
+    <line class="ln" x1="298.8" y1="46.1" x2="329.2" y2="87.9"/>
+    <line class="la" x1="298.8" y1="153.9" x2="329.2" y2="112.1"/>
+    <text x="55" y="67" text-anchor="middle" dominant-baseline="central" class="wt">10</text>
+    <text x="55" y="133" text-anchor="middle" dominant-baseline="central" class="wt on">9</text>
+    <text x="88" y="100" text-anchor="middle" dominant-baseline="central" class="wt">14</text>
+    <text x="124" y="34" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+    <text x="124" y="100" text-anchor="middle" dominant-baseline="central" class="wt on">5</text>
+    <text x="124" y="166" text-anchor="middle" dominant-baseline="central" class="wt on">7</text>
+    <text x="192" y="67" text-anchor="middle" dominant-baseline="central" class="wt">6</text>
+    <text x="225" y="34" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+    <text x="192" y="133" text-anchor="middle" dominant-baseline="central" class="wt on">2</text>
+    <text x="225" y="166" text-anchor="middle" dominant-baseline="central" class="wt on">8</text>
+    <text x="257" y="67" text-anchor="middle" dominant-baseline="central" class="wt">7</text>
+    <text x="290" y="100" text-anchor="middle" dominant-baseline="central" class="wt">11</text>
+    <text x="314" y="67" text-anchor="middle" dominant-baseline="central" class="wt">8</text>
+    <text x="314" y="133" text-anchor="middle" dominant-baseline="central" class="wt on">4</text>
+    <circle class="box" cx="22" cy="100" r="15"/>
+    <text x="22" y="100" text-anchor="middle" dominant-baseline="central">A</text>
+    <circle class="box" cx="88" cy="34" r="15"/>
+    <text x="88" y="34" text-anchor="middle" dominant-baseline="central">B</text>
+    <circle class="box" cx="88" cy="166" r="15"/>
+    <text x="88" y="166" text-anchor="middle" dominant-baseline="central">C</text>
+    <circle class="box" cx="160" cy="34" r="15"/>
+    <text x="160" y="34" text-anchor="middle" dominant-baseline="central">D</text>
+    <circle class="box" cx="160" cy="166" r="15"/>
+    <text x="160" y="166" text-anchor="middle" dominant-baseline="central">E</text>
+    <circle class="box" cx="224" cy="100" r="15"/>
+    <text x="224" y="100" text-anchor="middle" dominant-baseline="central">F</text>
+    <circle class="box" cx="290" cy="34" r="15"/>
+    <text x="290" y="34" text-anchor="middle" dominant-baseline="central">G</text>
+    <circle class="box" cx="290" cy="166" r="15"/>
+    <text x="290" y="166" text-anchor="middle" dominant-baseline="central">H</text>
+    <circle class="box" cx="338" cy="100" r="15"/>
+    <text x="338" y="100" text-anchor="middle" dominant-baseline="central">I</text>
+    </svg>
+    <figcaption>粗線是 Kruskal 選到的 8 條邊，總權重 39；(4) 的 Prim 選到的也是這一棵</figcaption>
+    </figure>
+
+    **最小生成樹不唯一**：(E,H) 和 (G,I) 權重都是 8。Kruskal 如果先考慮 (G,I)，就會加 (G,I)、跳過 (E,H)，樹不一樣，但總權重一樣是 39。考試寫出你在同權重時怎麼挑就好。
+
+    **(4) Prim（從 I，總權重 39）**：依序加入 (H,I) 4、(E,H) 8、(E,F) 2、(B,E) 5、(B,D) 3、(D,G) 1、(C,E) 7、(A,C) 9。第 2 步 (E,H) 和 (G,I) 都是 8，照字母順序先選 (E,H)，得到的就是上圖那一棵。
+
+    **(5) 最小連通支配集：3 個點，例如 {B, D, G}**
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 200" role="img" aria-label="{B, D, G} 三個點塗色，B–D、D–G 兩條邊是粗線：三個點連成一條，其他六個點都跟其中一個相鄰。">
+    <line class="ln" x1="32.6" y1="89.4" x2="77.4" y2="44.6"/>
+    <line class="ln" x1="32.6" y1="110.6" x2="77.4" y2="155.4"/>
+    <line class="ln" x1="88" y1="49" x2="88" y2="151"/>
+    <line class="la" x1="103" y1="34" x2="145" y2="34"/>
+    <line class="ln" x1="95.2" y1="47.2" x2="152.8" y2="152.8"/>
+    <line class="ln" x1="103" y1="166" x2="145" y2="166"/>
+    <line class="ln" x1="170.4" y1="44.8" x2="213.6" y2="89.2"/>
+    <line class="la" x1="175" y1="34" x2="275" y2="34"/>
+    <line class="ln" x1="170.4" y1="155.2" x2="213.6" y2="110.8"/>
+    <line class="ln" x1="175" y1="166" x2="275" y2="166"/>
+    <line class="ln" x1="234.6" y1="89.4" x2="279.4" y2="44.6"/>
+    <line class="ln" x1="290" y1="49" x2="290" y2="151"/>
+    <line class="ln" x1="298.8" y1="46.1" x2="329.2" y2="87.9"/>
+    <line class="ln" x1="298.8" y1="153.9" x2="329.2" y2="112.1"/>
+    <text x="55" y="67" text-anchor="middle" dominant-baseline="central" class="wt">10</text>
+    <text x="55" y="133" text-anchor="middle" dominant-baseline="central" class="wt">9</text>
+    <text x="88" y="100" text-anchor="middle" dominant-baseline="central" class="wt">14</text>
+    <text x="124" y="34" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+    <text x="124" y="100" text-anchor="middle" dominant-baseline="central" class="wt">5</text>
+    <text x="124" y="166" text-anchor="middle" dominant-baseline="central" class="wt">7</text>
+    <text x="192" y="67" text-anchor="middle" dominant-baseline="central" class="wt">6</text>
+    <text x="225" y="34" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+    <text x="192" y="133" text-anchor="middle" dominant-baseline="central" class="wt">2</text>
+    <text x="225" y="166" text-anchor="middle" dominant-baseline="central" class="wt">8</text>
+    <text x="257" y="67" text-anchor="middle" dominant-baseline="central" class="wt">7</text>
+    <text x="290" y="100" text-anchor="middle" dominant-baseline="central" class="wt">11</text>
+    <text x="314" y="67" text-anchor="middle" dominant-baseline="central" class="wt">8</text>
+    <text x="314" y="133" text-anchor="middle" dominant-baseline="central" class="wt">4</text>
+    <circle class="box" cx="22" cy="100" r="15"/>
+    <text x="22" y="100" text-anchor="middle" dominant-baseline="central">A</text>
+    <circle class="fa" cx="88" cy="34" r="15"/>
+    <text x="88" y="34" text-anchor="middle" dominant-baseline="central">B</text>
+    <circle class="box" cx="88" cy="166" r="15"/>
+    <text x="88" y="166" text-anchor="middle" dominant-baseline="central">C</text>
+    <circle class="fa" cx="160" cy="34" r="15"/>
+    <text x="160" y="34" text-anchor="middle" dominant-baseline="central">D</text>
+    <circle class="box" cx="160" cy="166" r="15"/>
+    <text x="160" y="166" text-anchor="middle" dominant-baseline="central">E</text>
+    <circle class="box" cx="224" cy="100" r="15"/>
+    <text x="224" y="100" text-anchor="middle" dominant-baseline="central">F</text>
+    <circle class="fa" cx="290" cy="34" r="15"/>
+    <text x="290" y="34" text-anchor="middle" dominant-baseline="central">G</text>
+    <circle class="box" cx="290" cy="166" r="15"/>
+    <text x="290" y="166" text-anchor="middle" dominant-baseline="central">H</text>
+    <circle class="box" cx="338" cy="100" r="15"/>
+    <text x="338" y="100" text-anchor="middle" dominant-baseline="central">I</text>
+    </svg>
+    <figcaption>{B, D, G}：自己連成一條（粗線），B 管 A、C、E，D 管 F，G 管 H、I</figcaption>
+    </figure>
+
+    - **{B, D, G} 可以**：B–D–G 連成一條；B 管 A、C、E，D 管 F，G 管 H、I，九個點都管到了。（{B, E, H} 也可以：B–E–H 相連，B 管 A、C、D，E 管 F，H 管 G、I。）
+    - **2 個點不夠**：一個點「管得到」的是自己加上鄰居，度數最大的 B、E、G 各管 5 個點。兩個點要連通就一定相鄰，互相都算在對方的 5 個裡，合起來最多 $5+5-2=8<9$ 個。1 個點更不夠。
 
 <div class="viz" data-viz="graph" data-edges="A-B 10, A-C 9, B-C 14, B-D 3, B-E 5, C-E 7, D-F 6, D-G 1, E-F 2, E-H 8, F-G 7, G-H 11, G-I 8, H-I 4" data-algo="bfs" data-start="E" data-pos="A:0,1 B:1,0 C:1,2 D:2,0 E:2,2 F:3,1 G:4,0 H:4,2 I:5,1" data-title="105 Q8：從 E 做 BFS（起點改成 D、切換成 DFS 對照 (2)）"></div>
 
@@ -5950,7 +6560,35 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
 3. 都不是，y 就是 x 的**第一個孩子**。
 4. 畫完自己做一次 BFS 和 DFS 驗算，也要符合「每個點最多幾個孩子」。少數情況兩種畫法都對得上（例如 BFS 和 DFS 都是 r a b c），考題會避開。
 
-!!! example "107 Q5(1)（3%）：二元樹的 DFS 是 c, b, e, f, d, h, i, g, k, a, j，BFS 是 c, b, g, e, d, k, j, f, h, i, a。畫出這棵樹"
+<div id="ex-107-q5-1"></div>
+
+!!! example "107 Q5(1)（3%）"
+    <div class="en-q" markdown="1">
+
+    5\. **[Basic Data Structures: 15%]**
+
+    (1) Consider a binary tree. Suppose that its DFS result is “c, b, e, f, d, h, i, g, k, a, j” while BFS result is “c, b, g, e, d, k, j, f, h, i, a”. Please draw the tree. (3%)
+
+    <div class="dim" markdown="1">
+
+    (2) Given the postfix of an equation “2 4 + 6 × 9 8 − 3 5 + × −”, please compute its result. List your calculation. (3%)
+
+    (3) What is a binary search tree? Explain its property. (2%)
+
+    (4) Except that every node is either red or black, how can you make a binary search tree become a red-black tree? (4%)
+
+    (5) Show that the worst-case complexity of quicksort is $O(n^2)$. (3%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　107 Q5 是五小題基本資料結構，這裡是 (1)：一棵二元樹的 DFS 結果（這裡就是 preorder：根、左子樹、右子樹）是 c, b, e, f, d, h, i, g, k, a, j，BFS 結果（一層一層、由左到右）是 c, b, g, e, d, k, j, f, h, i, a，畫出這棵樹。(2) 在 [3.5](#ex-107-q5-2)，(3) 是 [3.0](#u3-0) 的 BST 定義，(4) 在 [7.1](#u7-1)，(5) 在 [2.5](#ex-107-q5-5)。
+
+    **怎麼解**　用上面「由 BFS 和 DFS 畫回樹」的方法：照 DFS 的順序一個一個把點接上去；每接一個點，用 BFS 判斷它是往下（當孩子）還是往旁邊（當某個祖先的兄弟）。
+
+    **詳解**
+
     | DFS 的下一個 | 檢查（BFS 裡誰後面接它） | 結果 |
     |---|---|---|
     | b | 根 c 沒有兄弟 | c 的孩子 |
@@ -5974,12 +6612,48 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
        f   h   i a
     ```
 
-    e 和 k 都只有一個孩子，只看 BFS、DFS 分不出是左邊還是右邊，畫在左邊並註明就好。驗算：一層一層讀是 c｜b g｜e d k j｜f h i a ✓。
+    一層一層讀是 c｜b g｜e d k j｜f h i a，就是題目的 BFS。e 和 k 都只有一個孩子，只看 BFS、DFS 分不出是左邊還是右邊，畫在左邊並註明就好。
 
 <div class="viz" data-viz="traverse" data-tree="c,b,g,e,d,k,j,f,#,h,i,a" data-order="pre" data-title="107 Q5(1) 的答案：切換 preorder、level order 驗算"></div>
 
-!!! example "103 Q7(1)（6%）：每個點最多 3 個孩子；BFS 是 iceodlmfhjbgna，DFS 是 icdbglemnofhaj。畫出這棵樹"
-    用同樣的方法：c 是 i 的孩子；d 是 c 的孩子（c 後面是 e）；b 是 d 的孩子；g 接在 b 後面 → b 的兄弟；l 接在 d 後面 → d 的兄弟；e 接在 c 後面 → c 的兄弟；m、n 往下接；o 接在 e 後面；f 是 o 的孩子；h 接在 f 後面；a 是 h 的孩子；j 接在 h 後面。
+<div id="ex-103-q7-1"></div>
+
+!!! example "103 Q7(1)（6%）"
+    <div class="en-q" markdown="1">
+
+    7\. **Tree Search & Expression Tree (10%):**
+
+    (1) (6%) Suppose that each internal node of a tree has at most three children. Given the BFS sequence “iceodlmfhjbgna” and the DFS sequence “icdbglemnofhaj” of the tree, please draw that tree.
+
+    <div class="dim" markdown="1">
+
+    (2) (4%) Given a postfix expression “8 3 2 + - 4 9 3 / + \* 3 \* 7 +”, please translate it into an infix expression and give the calculation result.
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　(1) 一棵樹的每個內部節點最多有 3 個孩子（不是二元樹）。BFS 結果是 iceodlmfhjbgna，DFS 結果是 icdbglemnofhaj（每個字母是一個節點），畫出這棵樹。(2) 在 [3.5](#ex-103-q7-2)。
+
+    **怎麼解**　跟上面 107 Q5(1) 一樣：照 DFS 的順序接上去，用 BFS 判斷往下還是往旁邊。孩子可以有 3 個，所以「兄弟」可能接很多次。
+
+    **詳解**　BFS 裡每個字母的下一個：i→c、c→e、e→o、o→d、d→l、l→m、m→f、f→h、h→j、j→b、b→g、g→n、n→a。
+
+    | DFS 的下一個 | 檢查（從目前的點往上看） | 結果 |
+    |---|---|---|
+    | c | 目前在根 i | i 的孩子 |
+    | d | c 後面是 e | c 的孩子 |
+    | b | d 後面是 l、c 後面是 e | d 的孩子 |
+    | g | b 後面是 **g** | b 的兄弟（d 的孩子） |
+    | l | g 後面是 n、d 後面是 **l** | d 的兄弟（c 的孩子） |
+    | e | l 後面是 m、c 後面是 **e** | c 的兄弟（i 的孩子） |
+    | m | e 後面是 o | e 的孩子 |
+    | n | m 後面是 f、e 後面是 o | m 的孩子 |
+    | o | n 後面是 a、m 後面是 f、e 後面是 **o** | e 的兄弟（i 的孩子） |
+    | f | o 後面是 d | o 的孩子 |
+    | h | f 後面是 **h** | f 的兄弟（o 的孩子） |
+    | a | h 後面是 j、o 後面是 d | h 的孩子 |
+    | j | a 是最後一個、h 後面是 **j** | h 的兄弟（o 的孩子） |
 
     ```text
                   i
@@ -5991,7 +6665,7 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
        b   g      n      a
     ```
 
-    驗算：一層一層讀是 i｜c e o｜d l m f h j｜b g n a ✓；preorder 是 i c d b g l e m n o f h a j ✓。用程式試過所有可能的樹，只有這一棵兩個序列都對得上。
+    一層一層讀是 i｜c e o｜d l m f h j｜b g n a，就是題目的 BFS；preorder 是 i c d b g l e m n o f h a j，就是題目的 DFS。每個點最多 3 個孩子的限制下，兩個序列只對得上這一棵樹。
 
 #### 觀念小考
 
@@ -6472,9 +7146,9 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
 
 ### 5.6 考古題變化題 {#u5-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 115 Q8・換起點・換演算法）同一張圖（邊：AB 2、AC 4、AE 5、BC 1、BD 9、BF 7、CE 6、CF 10、DF 8、EF 3）。(a) 用 Kruskal 找最小生成樹，寫出每條邊加入或跳過的理由 (b) 改從 D 開始用 Prim，邊的加入順序是什麼？
+**考古變化 1.**（改自 [115 Q8](#ex-115-q8)・換起點・換演算法）同一張圖（邊：AB 2、AC 4、AE 5、BC 1、BD 9、BF 7、CE 6、CF 10、DF 8、EF 3）。(a) 用 Kruskal 找最小生成樹，寫出每條邊加入或跳過的理由 (b) 改從 D 開始用 Prim，邊的加入順序是什麼？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題從 A 用 Prim；這題換 Kruskal，再換起點，確認兩種方法得到同樣的總權重。
@@ -6490,7 +7164,7 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
     我用程式跑過 Kruskal 和 Prim，加入的邊和總權重都一樣。
 
 
-**考古變化 2.**（改自 105 Q8・換起點）同一張圖（(A,B) 10、(A,C) 9、(B,C) 14、(B,D) 3、(B,E) 5、(C,E) 7、(D,F) 6、(D,G) 1、(E,F) 2、(E,H) 8、(F,G) 7、(G,H) 11、(G,I) 8、(H,I) 4），鄰居照字母順序。(1) 從 A 做 BFS (2) 從 I 做 DFS (3) 從 A 做 Prim
+**考古變化 2.**（改自 [105 Q8](#ex-105-q8)・換起點）同一張圖（(A,B) 10、(A,C) 9、(B,C) 14、(B,D) 3、(B,E) 5、(C,E) 7、(D,F) 6、(D,G) 1、(E,F) 2、(E,H) 8、(F,G) 7、(G,H) 11、(G,I) 8、(H,I) 4），鄰居照字母順序。(1) 從 A 做 BFS (2) 從 I 做 DFS (3) 從 A 做 Prim
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：起點全部換了；DFS 從 I 出發會一路往深處走，跟 BFS 的順序差很多。
@@ -6504,7 +7178,7 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
     我用程式跑過 BFS、DFS（鄰居照字母順序）和 Prim，答案一樣。
 
 
-**考古變化 3.**（改自 107 Q5(1)、103 Q7(1)・換資料）一棵二元樹（每個內部節點都有兩個孩子）的 BFS 是 a, b, c, d, e, f, g, h, i，DFS（preorder）是 a, b, d, e, h, i, c, f, g。畫出這棵樹。
+**考古變化 3.**（改自 [107 Q5(1)](#ex-107-q5-1)、[103 Q7(1)](#ex-103-q7-1)・換資料）一棵二元樹（每個內部節點都有兩個孩子）的 BFS 是 a, b, c, d, e, f, g, h, i，DFS（preorder）是 a, b, d, e, h, i, c, f, g。畫出這棵樹。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：資料換了；這題每個內部節點都有兩個孩子，左右不會有歧義。
@@ -6656,14 +7330,53 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
 
 檢查 $n=3$：$\binom63-\binom62=20-15=5$ ✓。
 
-!!! example "114 Q4（15%）：$n$ 對合法括號 $p(n)$"
-    (a) $p(3)=5$：`((()))`、`(()())`、`(())()`、`()(())`、`()()()`。
+<div id="ex-114-q4"></div>
 
-    (b) 看**第一個左括號配對的右括號**：裡面有 $k$ 對、外面右邊有 $n-1-k$ 對。
+!!! example "114 Q4（15%）"
+    <div class="en-q" markdown="1">
+
+    4\. A simple rule for the valid parenthesis format in a string consisting of left and right parentheses is that, for each pair of left parenthesis and right parenthesis, the left should appear first, followed by the right, possibly interrupted by zero or more pairs of left and right parentheses. For example, `()()`, `(())`, and `(())()` are valid. But, `)(`, `())(`, and `))()((` are invalid. Let $p(n)$, $n\ge0$, denote the number of valid parenthesis strings for $n$ pairs of left and right parentheses. It is assumed that $p(0)=1$. Additionally, $p(1)=1$; $p(2)=2$, representing `()()` and `(())`.
+
+    (a) (5%) What is the value of $p(3)$?
+
+    (b) (10%) Please give the recurrence relation for calculating $p(n)$, for $n\ge3$.
+
+    </div>
+
+    **這題在問什麼**　合法的括號字串：每一對括號都是左括號在前、右括號在後，中間可以夾 0 對或好幾對括號。$p(n)$ 是 $n$ 對括號能排出幾種合法字串，已知 $p(0)=1$、$p(1)=1$、$p(2)=2$。(a) 求 $p(3)$。(b) 寫出計算 $p(n)$（$n\ge3$）的遞迴式（recurrence relation）。
+
+    **怎麼解**　(a) 直接列出來。(b) 看**第一個左括號和跟它配對的右括號**：這一對把字串切成「括號裡面」和「括號後面」兩段，兩段各自都是合法字串。裡面有 $k$ 對、後面就有 $n-1-k$ 對，$k$ 從 0 到 $n-1$ 全部加起來。
+
+    **詳解**
+
+    **(a)** $p(3)=$ **5**：`((()))`、`(()())`、`(())()`、`()(())`、`()()()`。
+
+    **(b)** 合法字串一定長成 `(A)B`：最前面的左括號和它配對的右括號包住 A，後面接 B，A、B 都是合法字串（可以是空的）。A 有 $k$ 對（$p(k)$ 種）、B 有 $n-1-k$ 對（$p(n-1-k)$ 種）：
+
     $$p(n)=\sum_{k=0}^{n-1}p(k)\,p(n-1-k)$$
 
-!!! example "111 Q2（10%）：A, B, C, D 依序 push，不可能的輸出依開頭字母分別有幾個"
-    合法輸出共 $C_4=14$ 個，全部排列 24 個，不可能的 10 個。依開頭：
+    用 $n=3$ 看看每一項對應哪些字串：
+
+    - $k=0$（A 空的、B 有 2 對）：`()(())`、`()()()`，$p(0)p(2)=2$ 個
+    - $k=1$（A 有 1 對、B 有 1 對）：`(())()`，$p(1)p(1)=1$ 個
+    - $k=2$（A 有 2 對、B 空的）：`((()))`、`(()())`，$p(2)p(0)=2$ 個
+
+    合起來 $2+1+2=5$，就是 (a) 列出來的 5 個。這個數列是 Catalan 數。
+
+<div id="ex-111-q2"></div>
+
+!!! example "111 Q2（10%）"
+    <div class="en-q" markdown="1">
+
+    2\. (10%) Suppose four symbols A, B, C, D are input into a stack sequentially. Four PUSH operations and four POP operations are used for the stack. There are some sequences are impossible output from the all possible combinations of PUSH and POP. Please give the number of each impossible case with AXXX, BXXX, CXXX, DXXX separately.
+
+    </div>
+
+    **這題在問什麼**　A, B, C, D 依序 push 進 stack，中間可以隨時 pop，總共 4 次 PUSH、4 次 POP，pop 出來的順序就是輸出。4 個字母的排列有 24 種，有些是不可能的輸出。分別回答：A 開頭（AXXX）、B 開頭、C 開頭、D 開頭的排列裡，各有幾個不可能？
+
+    **怎麼解**　判斷一個輸出可不可能：輸出某個字母 X 的時候，比 X 早 push、但還沒輸出的字母都壓在 stack 裡，之後一定要**倒過來**（後 push 的先出來）。每種開頭各有 6 個排列，照這個規則逐一檢查。
+
+    **詳解**　可能的輸出共 $C_4=14$ 個，24 個排列裡不可能的有 10 個。依開頭字母：
 
     | 開頭 | 不可能的序列 | 個數 |
     |---|---|---|
@@ -6672,7 +7385,12 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
     | C | CABD、CADB、CDAB | 3 |
     | D | 除了 DCBA 以外的 5 個 | 5 |
 
-    **判斷技巧**：輸出某個字母 $X$ 時，比 $X$ 早 push 但還沒輸出的字母，之後必須**倒序**輸出。例如 C 開頭時 A、B 還在 stack 裡，B 一定要在 A 前面，所以 CA… 都不可能。
+    - **A 開頭**：A push 了馬上 pop，剩下 B、C、D 就是 3 個字母的同一個問題，可能的有 $C_3=5$ 個。不可能的是 ADBC：D 出來時 B、C 都還在 stack 裡（C 在上面），C 要比 B 早出來。
+    - **B 開頭**：A 壓在 stack 底下。BDAC 不可能：D 出來時 A、C 都在 stack 裡（C 在上面），要先 C 後 A。其他 5 個都做得到。
+    - **C 開頭**：A、B 都在 stack 裡，B 在上面，B 一定要比 A 早出來：CA 開頭的 CABD、CADB 都不可能；CD 開頭時 A、B 還在裡面，只能 CDBA，CDAB 不可能。
+    - **D 開頭**：A、B、C 全部在 stack 裡，只能照 C、B、A 的順序出來，6 個裡只有 DCBA 做得到。
+
+    答案：AXXX **1** 個、BXXX **1** 個、CXXX **3** 個、DXXX **5** 個，共 10 個。
 
 <div class="viz" data-viz="stack" data-input="ABCD" data-output="CABD" data-title="111 Q2：CABD 為什麼不可能（改成 CBDA 看看做得到的）"></div>
 
@@ -6691,7 +7409,7 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
 
     **這題在問什麼**　102 Q1 是 5 小題複選題（其他小題在 [3.2](#ex-102-q1-1)、[3.3](#ex-102-q1-2)、[3.5](#ex-102-q1-5)）。(3) 1、2、3 依序進 stack，u 表示 push、o 表示 pop，一共 3 次 push、3 次 pop，pop 出來的順序就是輸出。例如 uouuoo：push 1、pop 1、push 2、push 3、pop 3、pop 2，輸出 132。問 213、231、312、321 哪些**做不到**。
 
-    **怎麼解**　用上面 111 Q2 的判斷技巧：輸出某個數 X 的時候，比 X 早 push、但還沒輸出的數都還壓在 stack 裡，之後一定要**倒過來**輸出。做得到的，直接寫出 u、o 的順序；做不到的，指出哪裡卡住。
+    **怎麼解**　用上面 [111 Q2](#ex-111-q2) 的判斷技巧：輸出某個數 X 的時候，比 X 早 push、但還沒輸出的數都還壓在 stack 裡，之後一定要**倒過來**輸出。做得到的，直接寫出 u、o 的順序；做不到的，指出哪裡卡住。
 
     **詳解**
 
@@ -6706,27 +7424,83 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
 
 ### 6.2 寫遞迴式 {#u6-2}
 
-!!! example "112 Q4（10%）：郵票組合數 $g(i,j)$：用 1 到 $i$ 元的郵票湊 $j$ 元，3 元和 4 元賣完了"
-    考慮「有沒有用到 $i$ 元郵票」：沒用到 → $g(i-1,j)$；用到至少一張 → $g(i,j-i)$。3 元、4 元缺貨時就沒有第二種情況。
+<div id="ex-112-q4"></div>
 
-    $$g(i,j)=\begin{cases}g(i-1,j)+g(i,j-i)\\\qquad(i=1,2,5)\\[2pt]g(i-1,j)\\\qquad(i=3,4)\end{cases}$$
+!!! example "112 Q4（10%）"
+    <div class="en-q" markdown="1">
 
-    邊界：$g(i,0)=1$、$j<0$ 時 $g(i,j)=0$、$g(0,j)=0$（$j>0$）。
+    4\. (10%) The stamp cost problem (SCP) is to stick the exact cost of stamps on an envelope. In the post office, there are five types of stamps: 1, 2, 3, 4, 5 dollars. You are asked to calculate all possible combination ways for getting $j$ dollars. Let $g(i,j)$ denote the number of combination ways for $j$ dollars, where only stamps with $1, 2, \dots, i$ dollars are used. Note that $i$ and $j$ are both positive integers, $1\le i\le5$ and $1\le j\le n$ (an integer constant). For example, $g(2,3)=2$, since there are two ways for constituting 3 dollars with 1-dollar and 2-dollar stamps: 1+1+1 and 1+2. As another example, $g(3,4)=4$, since four ways can be used to get 4 dollars with 1-dollar, 2-dollar and 3-dollar stamps: 1+1+1+1, 1+1+2, 2+2 and 1+3. However, the stamps with 3-dollar and 4-dollar have been sold out (no such stamps) today. Other stamps are assumed to be unlimited. Please give the recursive formula to calculate $g(i,j)$. You can assume that $g(i,0)=1$, $g(i,j)=0$ for $1\le i\le5$ and $j\le-1$.
 
-    這是經典的**硬幣找零（coin change）**組合數。
+    </div>
 
-!!! example "113 Q4（15%）：$2\times m$ 方塊用 L 形（3 格）和 $1\times1$ 正方形分解，$d(1)=1$、$d(2)=5$"
-    (a) $d(3)=$ **11**。
+    **這題在問什麼**　郵局有 1、2、3、4、5 元五種郵票，要貼出剛好 $j$ 元。$g(i,j)$ ＝ 只用 1 到 $i$ 元的郵票湊出 $j$ 元的組合數，不計順序（1+2 和 2+1 算同一種）。例子 $g(2,3)=2$、$g(3,4)=4$ 是還沒賣完時的算法；但**今天 3 元和 4 元的郵票賣完了**，其他郵票無限量。寫出計算 $g(i,j)$ 的遞迴式；可以假設 $g(i,0)=1$（湊 0 元只有「什麼都不貼」一種），$j<0$ 時 $g(i,j)=0$。
 
-    (b) 看最右邊怎麼結束：
+    **怎麼解**　把組合分成兩類：**完全沒用到 $i$ 元郵票**的，和**至少用了一張 $i$ 元郵票**的。第一類就是 $g(i-1,j)$；第二類先拿掉一張 $i$ 元，剩下的 $j-i$ 元還是可以用 1 到 $i$ 元，所以是 $g(i,j-i)$。3 元、4 元賣完了，$i=3,4$ 時沒有第二類。
 
-    - 最右一行用兩個正方形 → $d(m-1)$
-    - 最右兩行用「L 形 ＋ 1 個正方形」填滿，L 有 4 種方向 → $4\,d(m-2)$
-    - 最右三行用兩個 L 形互相咬合 → 2 種 → $2\,d(m-3)$
+    **詳解**
+
+    $$g(i,j)=\begin{cases}g(i-1,j)+g(i,j-i)\\\quad\text{if } i=2\text{ or }5\\[2pt]g(i-1,j)\\\quad\text{if } i=3\text{ or }4\\[2pt]1\\\quad\text{if } i=1\end{cases}$$
+
+    加上題目給的邊界：$g(i,0)=1$，$j<0$ 時 $g(i,j)=0$。$i=1$ 時只有 1 元郵票，湊任何 $j\ge0$ 元都只有一種（全部貼 1 元）。
+
+    **代一個數字**：湊 5 元，可以用 1、2、5 元，答案應該是 4 種（5；2+2+1；2+1+1+1；1+1+1+1+1）。用遞迴式：
+
+    $$\begin{aligned}g(5,5)&=g(4,5)+g(5,0)\\&=g(2,5)+1\\&=g(1,5)+g(2,3)+1\\&=1+2+1=4\end{aligned}$$
+
+    其中 $g(4,5)=g(3,5)=g(2,5)$，因為 4 元、3 元都沒有。這就是經典的**硬幣找零（coin change）**組合數。
+
+<div id="ex-113-q4"></div>
+
+!!! example "113 Q4（15%）"
+    <div class="en-q" markdown="1">
+
+    4\. A large block with a height of 2 units and a width of $m$ units, denoted by $2\times m$, can be decomposed into small pieces of two possible types: L-shape (with three units) and square (with one unit). For example, a block of $2\times1$ has only one decomposition method, which is decomposed into two squares. A block of $2\times2$ has five decomposition methods, as shown in the following figure. Let $d(m)$ represent the number of decomposition methods for a block of $2\times m$, $m\ge0$. For initialization, we have $d(1)=1$ and $d(2)=5$. We also assume that $d(0)=1$.
+
+    (a) (5%) What is the value of $d(3)$?
+
+    (b) (10%) We can express $d(m)$ with a recurrence formula:
+
+    $$\begin{aligned}d(m)&=a\times d(m-1)\\&\quad+b\times d(m-2)\\&\quad+c\times d(m-3)\end{aligned}$$
+
+    for $m\ge4$. What are the values of $a$, $b$ and $c$?
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 70" role="img" aria-label="2 × 2 的方塊有 5 種分法：前 4 種是一個 L 形加一個正方形，正方形分別在右下、左下、右上、左上；第 5 種是 4 個正方形。">
+    <polygon class="fa" points="11.6,58.4 34.4,58.4 34.4,32.4 60.4,32.4 60.4,9.6 11.6,9.6"/>
+    <rect class="fc" x="37.6" y="35.6" width="22.8" height="22.8"/>
+    <polygon class="fa" points="130.4,58.4 107.6,58.4 107.6,32.4 81.6,32.4 81.6,9.6 130.4,9.6"/>
+    <rect class="fc" x="81.6" y="35.6" width="22.8" height="22.8"/>
+    <polygon class="fa" points="151.6,9.6 174.4,9.6 174.4,35.6 200.4,35.6 200.4,58.4 151.6,58.4"/>
+    <rect class="fc" x="177.6" y="9.6" width="22.8" height="22.8"/>
+    <polygon class="fa" points="270.4,9.6 247.6,9.6 247.6,35.6 221.6,35.6 221.6,58.4 270.4,58.4"/>
+    <rect class="fc" x="221.6" y="9.6" width="22.8" height="22.8"/>
+    <rect class="fc" x="291.6" y="9.6" width="22.8" height="22.8"/>
+    <rect class="fc" x="317.6" y="9.6" width="22.8" height="22.8"/>
+    <rect class="fc" x="291.6" y="35.6" width="22.8" height="22.8"/>
+    <rect class="fc" x="317.6" y="35.6" width="22.8" height="22.8"/>
+    </svg>
+    </figure>
+
+    </div>
+
+    **這題在問什麼**　高 2、寬 $m$ 的方塊（$2\times m$），要切成兩種小塊：L 形（3 格）和正方形（1 格）。$d(m)$ 是 $2\times m$ 方塊的切法數：$d(0)=1$、$d(1)=1$（兩個正方形）、$d(2)=5$（圖上的 5 種）。(a) 求 $d(3)$。(b) 求 $a$、$b$、$c$，讓 $m\ge4$ 時下面的遞迴式成立：
+
+    $$\begin{aligned}d(m)&=a\,d(m-1)+b\,d(m-2)\\&\quad+c\,d(m-3)\end{aligned}$$
+
+    **怎麼解**　只看**最右邊**是怎麼被蓋住的：把最右邊那幾行拿掉，剩下的左邊就是更小的同一個問題。把所有「結束方式」分類，看每一類拿掉幾行、有幾種，就是 $d(m-1)$、$d(m-2)$、$d(m-3)$ 前面的係數。
+
+    **詳解**　最右邊只有三種結束方式（下面的圖）：
+
+    - 最右一行是兩個正方形 → 左邊剩 $2\times(m-1)$：$d(m-1)$
+    - 最右兩行是「L 形 ＋ 1 個正方形」，L 有 4 種擺法（就是題目圖的前 4 種）→ $4\,d(m-2)$
+    - 最右三行是兩個 L 形互相咬在一起，有 2 種 → $2\,d(m-3)$
+
+    其他蓋法都可以在中間切一刀分開，會被上面三類算到。所以
 
     $$\begin{aligned}d(m)&=d(m-1)+4d(m-2)\\&\quad+2d(m-3)\end{aligned}$$
 
-    所以 $a=1$、$b=4$、$c=2$。驗算：$d(3)=5+4\times1+2\times1=11$ ✓、$d(4)=11+20+2=33$。
+    - **(a)** $d(3)=d(2)+4d(1)+2d(0)$，也就是 $5+4+2=$ **11**
+    - **(b)** $a=1$、$b=4$、$c=2$
 
 113 Q4 的三種結束方式畫出來（同一個顏色的三格是一個 L 形，單獨一格的綠色是正方形）：
 
@@ -6772,14 +7546,196 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
 <figcaption>只看最右邊被什麼蓋住：剩下左邊的部分，就是更小的同一個問題</figcaption>
 </figure>
 
-我用程式把 $2\times1$ 到 $2\times6$ 的鋪法全部列出來數，個數是 1, 5, 11, 33, 87, 241，跟遞迴算的一樣。
+照這個遞迴式往下算，$d(1)$ 到 $d(6)$ 是 1, 5, 11, 33, 87, 241：例如 $d(4)=11+4\times5+2\times1=33$。
 
-!!! example "113 Q2（10%）：二維陣列的蛇形編號，求 $N[i][j]$"
-    觀察：$m=\max(i,j)$ 相同的格子形成一個「L 形殼」，裡面的數字是 $m^2$ 到 $m^2+2m$。$m$ 是偶數時從右上 $(0,m)$ 往下再往左；$m$ 是奇數時從左下 $(m,0)$ 往右再往上。
+<div id="ex-113-q2"></div>
+
+!!! example "113 Q2（10%）"
+    <div class="en-q" markdown="1">
+
+    2\. (10%) A two-dimensional array $N$ stores the nonnegative integers with the style shown in the following table. For example, $N[0][0]=0$, then $N[0][1]=3$, $N[0][2]=4$, $N[1][0]=2$, and so on. Please present a formula for the value stored in $N[i][j]$, expressed in terms of $i$ and $j$.
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 276" role="img" aria-label="二維陣列 N 的前 5 列 5 行：第 0 列 0 3 4 15 16，第 1 列 1 2 5 14 17，第 2 列 8 7 6 13 18，第 3 列 9 10 11 12 19，第 4 列 24 23 22 21 20，後面還有。">
+    <rect class="box" x="30" y="6" width="44" height="44"/>
+    <text x="52" y="28" text-anchor="middle" dominant-baseline="central" class="k">0</text>
+    <rect class="box" x="74" y="6" width="44" height="44"/>
+    <text x="96" y="28" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+    <rect class="box" x="118" y="6" width="44" height="44"/>
+    <text x="140" y="28" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+    <rect class="box" x="162" y="6" width="44" height="44"/>
+    <text x="184" y="28" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+    <rect class="box" x="206" y="6" width="44" height="44"/>
+    <text x="228" y="28" text-anchor="middle" dominant-baseline="central" class="k">16</text>
+    <rect class="box" x="250" y="6" width="44" height="44"/>
+    <text x="272" y="28" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="30" y="50" width="44" height="44"/>
+    <text x="52" y="72" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+    <rect class="box" x="74" y="50" width="44" height="44"/>
+    <text x="96" y="72" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+    <rect class="box" x="118" y="50" width="44" height="44"/>
+    <text x="140" y="72" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+    <rect class="box" x="162" y="50" width="44" height="44"/>
+    <text x="184" y="72" text-anchor="middle" dominant-baseline="central" class="k">14</text>
+    <rect class="box" x="206" y="50" width="44" height="44"/>
+    <text x="228" y="72" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+    <rect class="box" x="250" y="50" width="44" height="44"/>
+    <text x="272" y="72" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="30" y="94" width="44" height="44"/>
+    <text x="52" y="116" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+    <rect class="box" x="74" y="94" width="44" height="44"/>
+    <text x="96" y="116" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+    <rect class="box" x="118" y="94" width="44" height="44"/>
+    <text x="140" y="116" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+    <rect class="box" x="162" y="94" width="44" height="44"/>
+    <text x="184" y="116" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+    <rect class="box" x="206" y="94" width="44" height="44"/>
+    <text x="228" y="116" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+    <rect class="box" x="250" y="94" width="44" height="44"/>
+    <text x="272" y="116" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="30" y="138" width="44" height="44"/>
+    <text x="52" y="160" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+    <rect class="box" x="74" y="138" width="44" height="44"/>
+    <text x="96" y="160" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+    <rect class="box" x="118" y="138" width="44" height="44"/>
+    <text x="140" y="160" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+    <rect class="box" x="162" y="138" width="44" height="44"/>
+    <text x="184" y="160" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+    <rect class="box" x="206" y="138" width="44" height="44"/>
+    <text x="228" y="160" text-anchor="middle" dominant-baseline="central" class="k">19</text>
+    <rect class="box" x="250" y="138" width="44" height="44"/>
+    <text x="272" y="160" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="30" y="182" width="44" height="44"/>
+    <text x="52" y="204" text-anchor="middle" dominant-baseline="central" class="k">24</text>
+    <rect class="box" x="74" y="182" width="44" height="44"/>
+    <text x="96" y="204" text-anchor="middle" dominant-baseline="central" class="k">23</text>
+    <rect class="box" x="118" y="182" width="44" height="44"/>
+    <text x="140" y="204" text-anchor="middle" dominant-baseline="central" class="k">22</text>
+    <rect class="box" x="162" y="182" width="44" height="44"/>
+    <text x="184" y="204" text-anchor="middle" dominant-baseline="central" class="k">21</text>
+    <rect class="box" x="206" y="182" width="44" height="44"/>
+    <text x="228" y="204" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+    <rect class="box" x="250" y="182" width="44" height="44"/>
+    <text x="272" y="204" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="30" y="226" width="44" height="44"/>
+    <text x="52" y="248" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="74" y="226" width="44" height="44"/>
+    <text x="96" y="248" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="118" y="226" width="44" height="44"/>
+    <text x="140" y="248" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="162" y="226" width="44" height="44"/>
+    <text x="184" y="248" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="206" y="226" width="44" height="44"/>
+    <text x="228" y="248" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="250" y="226" width="44" height="44"/>
+    <text x="272" y="248" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    </svg>
+    </figure>
+
+    </div>
+
+    **這題在問什麼**　二維陣列 $N$ 照表上的規律放非負整數，第 $i$ 列第 $j$ 行就是 $N[i][j]$：$N[0][0]=0$、$N[0][1]=3$、$N[0][2]=4$……寫出 $N[i][j]$ 的公式，用 $i$、$j$ 表示。（題目寫 $N[1][0]=2$，但表上第 1 列第 0 行是 1，2 在 $N[1][1]$，應該是筆誤，照表來做。）
+
+    **怎麼解**　把 $m=\max(i,j)$ 一樣的格子圈起來，會是一層一層的 L 形（下圖同一個顏色）。第 $m$ 層有 $2m+1$ 格；裡面的 $m$ 層一共 $m^2$ 格，放的是 0 到 $m^2-1$，所以第 $m$ 層放 $m^2$ 到 $m^2+2m$。再看每一層從哪裡開始、往哪個方向走。
+
+    **詳解**
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 296" role="img" aria-label="二維陣列 N 的前 5 列 5 行：第 0 列 0 3 4 15 16，第 1 列 1 2 5 14 17，第 2 列 8 7 6 13 18，第 3 列 9 10 11 12 19，第 4 列 24 23 22 21 20，後面還有。同一個 max(i, j) 的格子塗同一種顏色，形成一層一層的 L 形。">
+    <text x="68" y="12" text-anchor="middle" dominant-baseline="central" class="sm">j=0</text>
+    <text x="112" y="12" text-anchor="middle" dominant-baseline="central" class="sm">1</text>
+    <text x="156" y="12" text-anchor="middle" dominant-baseline="central" class="sm">2</text>
+    <text x="200" y="12" text-anchor="middle" dominant-baseline="central" class="sm">3</text>
+    <text x="244" y="12" text-anchor="middle" dominant-baseline="central" class="sm">4</text>
+    <text x="38" y="48" text-anchor="end" dominant-baseline="central" class="sm">i=0</text>
+    <text x="38" y="92" text-anchor="end" dominant-baseline="central" class="sm">1</text>
+    <text x="38" y="136" text-anchor="end" dominant-baseline="central" class="sm">2</text>
+    <text x="38" y="180" text-anchor="end" dominant-baseline="central" class="sm">3</text>
+    <text x="38" y="224" text-anchor="end" dominant-baseline="central" class="sm">4</text>
+    <rect class="fa" x="46" y="26" width="44" height="44"/>
+    <text x="68" y="48" text-anchor="middle" dominant-baseline="central" class="k">0</text>
+    <rect class="fb" x="90" y="26" width="44" height="44"/>
+    <text x="112" y="48" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+    <rect class="fc" x="134" y="26" width="44" height="44"/>
+    <text x="156" y="48" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+    <rect class="fk" x="178" y="26" width="44" height="44"/>
+    <text x="200" y="48" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+    <rect class="ft" x="222" y="26" width="44" height="44"/>
+    <text x="244" y="48" text-anchor="middle" dominant-baseline="central" class="k">16</text>
+    <rect class="box" x="266" y="26" width="44" height="44"/>
+    <text x="288" y="48" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="fb" x="46" y="70" width="44" height="44"/>
+    <text x="68" y="92" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+    <rect class="fb" x="90" y="70" width="44" height="44"/>
+    <text x="112" y="92" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+    <rect class="fc" x="134" y="70" width="44" height="44"/>
+    <text x="156" y="92" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+    <rect class="fk" x="178" y="70" width="44" height="44"/>
+    <text x="200" y="92" text-anchor="middle" dominant-baseline="central" class="k">14</text>
+    <rect class="ft" x="222" y="70" width="44" height="44"/>
+    <text x="244" y="92" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+    <rect class="box" x="266" y="70" width="44" height="44"/>
+    <text x="288" y="92" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="fc" x="46" y="114" width="44" height="44"/>
+    <text x="68" y="136" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+    <rect class="fc" x="90" y="114" width="44" height="44"/>
+    <text x="112" y="136" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+    <rect class="fc" x="134" y="114" width="44" height="44"/>
+    <text x="156" y="136" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+    <rect class="fk" x="178" y="114" width="44" height="44"/>
+    <text x="200" y="136" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+    <rect class="ft" x="222" y="114" width="44" height="44"/>
+    <text x="244" y="136" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+    <rect class="box" x="266" y="114" width="44" height="44"/>
+    <text x="288" y="136" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="fk" x="46" y="158" width="44" height="44"/>
+    <text x="68" y="180" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+    <rect class="fk" x="90" y="158" width="44" height="44"/>
+    <text x="112" y="180" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+    <rect class="fk" x="134" y="158" width="44" height="44"/>
+    <text x="156" y="180" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+    <rect class="fk" x="178" y="158" width="44" height="44"/>
+    <text x="200" y="180" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+    <rect class="ft" x="222" y="158" width="44" height="44"/>
+    <text x="244" y="180" text-anchor="middle" dominant-baseline="central" class="k">19</text>
+    <rect class="box" x="266" y="158" width="44" height="44"/>
+    <text x="288" y="180" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="ft" x="46" y="202" width="44" height="44"/>
+    <text x="68" y="224" text-anchor="middle" dominant-baseline="central" class="k">24</text>
+    <rect class="ft" x="90" y="202" width="44" height="44"/>
+    <text x="112" y="224" text-anchor="middle" dominant-baseline="central" class="k">23</text>
+    <rect class="ft" x="134" y="202" width="44" height="44"/>
+    <text x="156" y="224" text-anchor="middle" dominant-baseline="central" class="k">22</text>
+    <rect class="ft" x="178" y="202" width="44" height="44"/>
+    <text x="200" y="224" text-anchor="middle" dominant-baseline="central" class="k">21</text>
+    <rect class="ft" x="222" y="202" width="44" height="44"/>
+    <text x="244" y="224" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+    <rect class="box" x="266" y="202" width="44" height="44"/>
+    <text x="288" y="224" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="46" y="246" width="44" height="44"/>
+    <text x="68" y="268" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="90" y="246" width="44" height="44"/>
+    <text x="112" y="268" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="134" y="246" width="44" height="44"/>
+    <text x="156" y="268" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="178" y="246" width="44" height="44"/>
+    <text x="200" y="268" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="222" y="246" width="44" height="44"/>
+    <text x="244" y="268" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    <rect class="box" x="266" y="246" width="44" height="44"/>
+    <text x="288" y="268" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+    </svg>
+    <figcaption>同一個顏色是同一層（m ＝ max(i, j) 一樣），第 m 層放 m² 到 m² ＋ 2m</figcaption>
+    </figure>
+
+    - $m$ 是**偶數**：從右上角 $(0,m)$ 開始往下走到 $(m,m)$，再往左走到 $(m,0)$。例如 $m=2$：4、5、6 往下，7、8 往左。
+    - $m$ 是**奇數**：從左下角 $(m,0)$ 開始往右走到 $(m,m)$，再往上走到 $(0,m)$。例如 $m=3$：9、10、11、12 往右，13、14、15 往上。
+
+    往下或往右走的那一段，第幾格就加幾；往回走的那一段，從最大的 $m^2+2m$ 倒著減：
 
     $$\begin{aligned}&N[i][j]=\\&m\text{ 偶數：}\begin{cases}m^2+i & j=m\\ m^2+2m-j & i=m\end{cases}\\[4pt]&m\text{ 奇數：}\begin{cases}m^2+j & i=m\\ m^2+2m-i & j=m\end{cases}\end{aligned}$$
 
-    驗算：$N[0][2]=4$、$N[2][0]=4+4-0=8$、$N[3][3]=9+3=12$、$N[0][3]=9+6-0=15$ ✓。
+    其中 $m=\max(i,j)$。對角線上的格子 $(m,m)$ 兩種寫法都是 $m^2+m$。代幾格看看：$N[0][2]$（$m=2$，$j=m$）$=4+0=4$；$N[2][0]$（$i=m$）$=4+4-0=8$；$N[3][3]=9+3=12$；$N[0][3]$（$j=m$）$=9+6-0=15$，都跟表一樣。
 
 ### 6.3 經典 DP：LCS 與 0/1 背包 {#u6-classic}
 
@@ -7187,9 +8143,9 @@ $$\begin{aligned}&K[i][w]=\max\big(K[i-1][w],\\&\qquad K[i-1][w-w_i]+v_i\big)\en
 
 ### 6.6 考古題變化題 {#u6-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 114 Q4・換數字・改條件）(a) 用原題的遞迴式算 $p(4)$、$p(5)$ (b) 4 對括號的合法序列中，有幾個**不是**「整串被一對括號包起來」的形式（也就是不能寫成 `(S)`）？
+**考古變化 1.**（改自 [114 Q4](#ex-114-q4)・換數字・改條件）(a) 用原題的遞迴式算 $p(4)$、$p(5)$ (b) 4 對括號的合法序列中，有幾個**不是**「整串被一對括號包起來」的形式（也就是不能寫成 `(S)`）？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：(a) 往下多算兩項；(b) 改條件，要用原題「看第一個左括號配對的右括號」的想法拆解。
@@ -7201,7 +8157,7 @@ $$\begin{aligned}&K[i][w]=\max\big(K[i-1][w],\\&\qquad K[i-1][w-w_i]+v_i\big)\en
     我用程式把 4 對、5 對括號的合法序列全部列出來數過，答案一樣。
 
 
-**考古變化 2.**（改自 111 Q2・換數字）A, B, C, D, E 依序 push（中間可以隨時 pop）。(a) 合法的輸出序列有幾個？不可能的有幾個？(b) 不可能的序列依開頭字母分別有幾個？
+**考古變化 2.**（改自 [111 Q2](#ex-111-q2)・換數字）A, B, C, D, E 依序 push（中間可以隨時 pop）。(a) 合法的輸出序列有幾個？不可能的有幾個？(b) 不可能的序列依開頭字母分別有幾個？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：4 個字母換成 5 個，總數變大，要用公式和「開頭字母決定 stack 裡剩什麼」的想法數，不能一個一個列。
@@ -7214,7 +8170,7 @@ $$\begin{aligned}&K[i][w]=\max\big(K[i-1][w],\\&\qquad K[i-1][w-w_i]+v_i\big)\en
     我用程式模擬 stack，把 120 種排列逐一檢查過，答案一樣。
 
 
-**考古變化 3.**（改自 112 Q4・換數字）郵局有 1 到 6 元的郵票，但 2 元和 5 元賣完了。湊出剛好 10 元有幾種組合（不計順序）？用原題的 $g(i,j)$ 遞迴式的想法說明。
+**考古變化 3.**（改自 [112 Q4](#ex-112-q4)・換數字）郵局有 1 到 6 元的郵票，但 2 元和 5 元賣完了。湊出剛好 10 元有幾種組合（不計順序）？用原題的 $g(i,j)$ 遞迴式的想法說明。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：缺貨的面額和總額都換了；遞迴式的寫法一樣，缺貨的面額只能走「不用它」那條路。
@@ -7229,7 +8185,7 @@ $$\begin{aligned}&K[i][w]=\max\big(K[i-1][w],\\&\qquad K[i-1][w-w_i]+v_i\big)\en
     我用動態規劃算過，也把所有張數組合列出來數過，都是 11 種。
 
 
-**考古變化 4.**（改自 113 Q4・往下算）$2\times m$ 的方塊用 L 形（3 格，4 種方向）和 $1\times1$ 正方形填滿，$d(1)=1$、$d(2)=5$、$d(3)=11$。用原題的遞迴式算 $d(4)$、$d(5)$，並說明最後一項為什麼是 $2\,d(m-3)$。
+**考古變化 4.**（改自 [113 Q4](#ex-113-q4)・往下算）$2\times m$ 的方塊用 L 形（3 格，4 種方向）和 $1\times1$ 正方形填滿，$d(1)=1$、$d(2)=5$、$d(3)=11$。用原題的遞迴式算 $d(4)$、$d(5)$，並說明最後一項為什麼是 $2\,d(m-3)$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要寫出遞迴式；這題要用它往下算，並解釋最難想到的那一項。
@@ -7242,7 +8198,7 @@ $$\begin{aligned}&K[i][w]=\max\big(K[i-1][w],\\&\qquad K[i-1][w-w_i]+v_i\big)\en
     我用程式把 $m\le6$ 的所有填法暴力列出來數過，跟遞迴式算的完全一樣（1、5、11、33、87、241）。
 
 
-**考古變化 5.**（改自 113 Q2・換數字）同一個蛇形編號（$m=\max(i,j)$ 的 L 形殼裡放 $m^2$ 到 $m^2+2m$；$m$ 偶數時從右上往下再往左，$m$ 奇數時從左下往右再往上）。求 $N[4][1]$、$N[2][5]$、$N[5][5]$、$N[3][6]$。
+**考古變化 5.**（改自 [113 Q2](#ex-113-q2)・換數字）同一個蛇形編號（$m=\max(i,j)$ 的 L 形殼裡放 $m^2$ 到 $m^2+2m$；$m$ 偶數時從右上往下再往左，$m$ 奇數時從左下往右再往上）。求 $N[4][1]$、$N[2][5]$、$N[5][5]$、$N[3][6]$。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要你推出公式；這題用公式代值，四個格子剛好涵蓋公式的四種情況。
@@ -7303,7 +8259,7 @@ $$\begin{aligned}&K[i][w]=\max\big(K[i-1][w],\\&\qquad K[i-1][w-w_i]+v_i\big)\en
 
 **B-tree 有多矮**：每個節點放 1000 個 key（1001 個孩子），高度 2 的 B-tree 就能放超過 10 億個 key，找任何一個最多讀 3 次磁碟。
 
-**樹的兩個基本性質**（105 Q7(1)）：(1) 有一個特別的節點叫根；(2) 其他節點分成 $n\ge0$ 個互不相交的集合，每一個也是一棵樹（子樹）。用圖論的說法就是**連通、沒有環**（[離散 10.0](discrete.html#u10-0)）。
+**樹的兩個基本性質**（[105 Q7(1)](#ex-105-q7-2)）：(1) 有一個特別的節點叫根；(2) 其他節點分成 $n\ge0$ 個互不相交的集合，每一個也是一棵樹（子樹）。用圖論的說法就是**連通、沒有環**（[離散 10.0](discrete.html#u10-0)）。
 
 !!! key "進階結構題要做什麼"
     | 題目問 | 怎麼答 |
@@ -7356,45 +8312,133 @@ $$\begin{aligned}&K[i][w]=\max\big(K[i-1][w],\\&\qquad K[i-1][w-w_i]+v_i\big)\en
 <text x="330" y="40" text-anchor="end" dominant-baseline="central" class="sm">黑色：2 個</text>
 <text x="330" y="58" text-anchor="end" dominant-baseline="central" class="sm">（每條路徑）</text>
 </svg>
-<figcaption>103 Q6 的例子：每條往下的路徑都經過 2 個黑色節點；最長的 20 → 30 → 40 → 35 剛好是最短的 20 → 10 的兩倍</figcaption>
+<figcaption>7 個內部節點的紅黑樹：每條往下的路徑都經過 2 個黑色節點；最長的 20 → 30 → 40 → 35 剛好是最短的 20 → 10 的兩倍</figcaption>
 </figure>
 
 #### 高度最多 $2\lg(n+1)$
 
-!!! example "105 Q7(2)（10%）：證明有 k 個內部節點的紅黑樹，高度不超過 $2\lg(k+1)$"
-    **第一步：以 x 為根的子樹至少有 $2^{bh(x)}-1$ 個內部節點**。對 x 的高度做歸納：
+<div id="ex-105-q7-2"></div>
 
-    - x 是葉子（NIL）：$bh(x)=0$，$2^0-1=0$ ✓。
-    - 否則 x 的每個孩子的 black-height 至少是 $bh(x)-1$（孩子是紅色時一樣，是黑色時少 1），由歸納假設每個孩子的子樹至少 $2^{bh(x)-1}-1$ 個內部節點。加上 x 自己：
+!!! example "105 Q7(2)（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[Trees: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) What are the two major properties of a tree? (2%)
+
+    </div>
+
+    (2) Prove that any red-black tree with $k$ internal nodes can have a height no more than $2\lg(k+1)$. (10%)
+
+    <div class="dim" markdown="1">
+
+    (3) Explain three variants of a B-tree: B⁺-tree, B\*-tree, and 2-3-4 tree. (3%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　105 Q7 三小題都跟樹有關，這裡是 (2)：證明任何有 $k$ 個內部節點（internal node，不算 NIL 葉子）的紅黑樹，高度不超過 $2\lg(k+1)$。(1) 樹的兩個主要性質在 [7.0](#u7-0)，(3) 在 [7.2](#ex-105-q7-3)。
+
+    **怎麼解**　分兩步（CLRS 的證法）。$bh(x)$ 是 x 的 black-height：從 x 往下走到葉子，經過幾個黑色節點（不算 x 自己）。
+
+    1. 用歸納法證「以 x 為根的子樹至少有 $2^{bh(x)}-1$ 個內部節點」。
+    2. 用性質 4（紅色不連續）說明根的 black-height 至少是高度的一半。
+
+    兩個合起來移項。
+
+    **詳解**　**第一步：以 x 為根的子樹至少有 $2^{bh(x)}-1$ 個內部節點**。對 x 的高度做歸納：
+
+    - x 是葉子（NIL）：$bh(x)=0$，子樹有 $0=2^0-1$ 個內部節點，成立。
+    - 否則 x 的每個孩子的 black-height 至少是 $bh(x)-1$（孩子是紅色時一樣是 $bh(x)$，是黑色時少 1）。由歸納假設，每個孩子的子樹至少 $2^{bh(x)-1}-1$ 個內部節點，兩個孩子加上 x 自己：
 
     $$\ge2\left(2^{bh(x)-1}-1\right)+1=2^{bh(x)}-1$$
 
-    **第二步：$bh(\text{root})\ge\frac h2$**。性質 4：任何一條從根到葉子的路徑上，紅色不能連續，所以至少一半是黑色。
+    **第二步：$bh(\text{root})\ge\frac h2$**。取一條最長的、從根走到葉子的路徑，長度是 $h$。性質 4 說紅色節點的孩子一定是黑色，紅色不能連續，所以這條路徑上至少一半是黑色。
 
-    **合起來**：$k\ge2^{h/2}-1$，移項 $h\le2\lg(k+1)$。∎
+    **合起來**：$k\ge2^{bh(\text{root})}-1\ge2^{h/2}-1$，移項得 $2^{h/2}\le k+1$，兩邊取 $\lg$：$h\le2\lg(k+1)$。∎
 
-!!! example "103 Q6（10%）：(1) 四個性質 (2) 7 個內部節點時，最大高度？搜尋一個值、找最大值要多久？(3) 紅黑樹算平衡嗎？"
-    **(1)** 性質 2～5（見上面）。
+<div id="ex-103-q6"></div>
 
-    **(2)** 套公式 $h\le2\lg(7+1)=6$，這是**上界**。實際上 7 個點的紅黑樹最高只有 **4 層**（用程式列出所有 7 個點的紅黑樹確認過），例如：
+!!! example "103 Q6（10%）"
+    <div class="en-q" markdown="1">
 
-    ```text
-    20(B)
-    +-- 10(B)
-    |   +-- 5(R)
-    `-- 30(R)
-        +-- 25(B)
-        `-- 40(B)
-            +-- 35(R)
-    ```
+    6\. **Red-Black Tree (10%):**
 
-    每條路徑上的黑色都是 2 個（不算 NIL），紅色的孩子都是黑色，20 → 30 → 40 → 35 共 4 層。考試寫「由定理 $h\le2\lg(n+1)=6$」也合理，能補上實際最多 4 層更好。
+    (1) (4%) A red-black tree is a binary search tree where every node is either red or black. What are the four properties of a red-black tree?
 
-    搜尋一個值、找最大值（一直往右走）都是 $O(\lg n)$，因為高度是 $O(\lg n)$。
+    (2) (3%) Suppose that a red-black tree contains $n$ internal nodes. What is its maximum height? What is the time to search one value? What is the time to find the maximum value?
 
-    **(3) 算平衡**：最長的路徑不超過最短的兩倍，高度 $O(\lg n)$。它沒有 AVL 那麼嚴格（AVL 左右高度差 ≤ 1），所以搜尋稍慢，但插入、刪除需要的旋轉比較少（插入最多 2 次、刪除最多 3 次）。
+    (3) (3%) Do you think whether a red-black tree is balanced or not? Please give your reason.
+
+    </div>
+
+    **這題在問什麼**　(1) 紅黑樹是每個節點都是紅色或黑色的 BST，除了這一點，還有哪四個性質？(2) 有 $n$ 個內部節點的紅黑樹，最大高度是多少？搜尋一個值要多久？找最大值要多久？(3) 紅黑樹算不算平衡（balanced）？說明理由。
+
+    **怎麼解**　(1) 就是上面五個性質的 2～5。(2) 用 [105 Q7(2)](#ex-105-q7-2) 證明的高度上界；搜尋和找最大值都是從根往下走一條路，時間跟高度成正比。(3) 由性質 4、5 推出「最長的路徑不超過最短的兩倍」。
+
+    **詳解**
+
+    **(1)** 根是黑色；每片葉子（NIL）是黑色；紅色節點的兩個孩子都是黑色；從任何一個節點往下走到每片葉子，經過的黑色節點數都一樣。
+
+    **(2)**
+
+    - 最大高度：**$2\lg(n+1)$**（105 Q7(2) 證明的上界）。
+    - 搜尋一個值：從根往下比較，最多走高度那麼多步，**$O(\lg n)$**。
+    - 找最大值：從根一直往右走到底，也是 **$O(\lg n)$**。
+
+    這個上界不一定碰得到：例如 $n=7$ 時上界是 $2\lg8=6$，但 7 個點的紅黑樹，最長的路徑最多只有 4 個點（高度 3），上圖就是一棵（20 → 30 → 40 → 35）。
+
+    **(3) 算平衡**：性質 5 讓每條往下的路徑黑色節點一樣多；性質 4 讓紅色不能連續，紅色最多跟黑色一樣多。所以**最長的路徑不超過最短的兩倍**，高度一直是 $O(\lg n)$。它沒有 AVL 那麼嚴格（AVL 要求左右子樹高度差 ≤ 1），搜尋可能多走幾步，但插入、刪除需要的旋轉比較少（插入最多 2 次、刪除最多 3 次）。
 
 **插入的大概**（考題沒考過細節，知道流程就好）：照 BST 插入，新節點塗**紅色**（不改變 black-height）；如果它的父親也是紅色，看叔叔：叔叔紅 → 父親和叔叔改黑、祖父改紅，問題往上推；叔叔黑 → 旋轉一次或兩次再改色。
+
+<div id="ex-107-q7"></div>
+
+!!! example "107 Q7(1)～(5)（各 1%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[True/False Question: 10%]** Please mark ‘O’ or ‘X’ to answer each question.
+
+    (1) The average-case time complexity of selection sort is $O(n\lg n)$. (1%)
+
+    (2) LIFO and FIFO policies can be implemented by queues and stacks, respectively. (1%)
+
+    (3) A hash has no inverse functions. (1%)
+
+    (4) A red-black tree with $k$ internal nodes has height no more than $2\lg(k-1)$. (1%)
+
+    (5) A tree contains no cycles. (1%)
+
+    <div class="dim" markdown="1">
+
+    (6) Threads in the same process can directly share memory and common variables. (1%)
+
+    (7) In any case, a user process is prohibited to use kernel data structures. (1%)
+
+    (8) A hard real-time OS can be implemented by preemptive, priority-based scheduling. (1%)
+
+    (9) The wait-die scheme is a preemptive-based solution for deadlock prevention. (1%)
+
+    (10) Write-through policy is more reliable than write-back policy for caches. (1%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　10 小題是非，每題 1 分，對的標 O、錯的標 X，各小題互不相關。(1)～(5) 是資料結構：(1) selection sort 的平均時間複雜度是 $O(n\lg n)$ (2) LIFO（後進先出）和 FIFO（先進先出）可以分別（respectively）用 queue 和 stack 實作 (3) 雜湊函數沒有反函數（inverse function） (4) 有 $k$ 個內部節點的紅黑樹，高度不超過 $2\lg(k-1)$ (5) 樹沒有環（cycle）。(6)～(10) 是作業系統，在 OS 筆記：[(6)](os.html#ex-107-q7-6)、[(7)](os.html#ex-107-q7-7)、[(8)](os.html#ex-107-q7-8)、[(9)](os.html#ex-104-q8-2)、[(10)](os.html#ex-107-q7-10)。
+
+    **怎麼解**　是非題要看清楚每個字：數字（$k+1$ 還是 $k-1$）、順序（respectively 是「照順序一一對應」）最常出陷阱。拿不準時找一個反例。
+
+    **詳解**
+
+    - **(1) X**：selection sort 不管資料長怎樣，每一輪都要把剩下的全部看一遍找最小值，比較次數固定是 $\frac{n(n-1)}2$，平均（也是最好、最壞）都是 $O(n^2)$。
+    - **(2) X**：順序反了。LIFO（last in, first out）用 **stack**，FIFO（first in, first out）用 **queue**。
+    - **(3) O**：雜湊函數把很多不同的 key 對到同一個值（多對一），所以沒有反函數；用在密碼學時還要求單向（one-way），從雜湊值推不回原本的資料（[4.2](#u4-theory)）。
+    - **(4) X**：正確的上界是 $2\lg(k+1)$（[105 Q7(2)](#ex-105-q7-2)）。$2\lg(k-1)$ 太小：$k=1$ 時 $\lg0$ 沒有定義；$k=2$ 時是 $2\lg1=0$，但兩個節點的紅黑樹高度是 1。
+    - **(5) O**：樹的定義就是**連通、沒有環**的圖（[離散 10.0](discrete.html#u10-0)）。
 
 ### 7.2 B-tree 與它的變形 {#u7-2}
 
@@ -7457,84 +8501,424 @@ CLRS 的做法是**往下走的時候，遇到滿的節點（$2t-1$ 個 key）�
 <figcaption>101 Q9(c) 插入 Q 時的那一次切開：父親一定還有空位，因為走下來的路上，滿的節點都已經先切過了</figcaption>
 </figure>
 
-!!! example "101 Q9（10%）：minimum degree t ＝ 3 的 B-tree，依序插入 B、Q、L、F"
-    原本的樹（這就是 CLRS 課本 B-tree 那一章的範例）：
+<div id="ex-101-q9"></div>
 
-    ```text
-    [G M P X]
-    +-- [A C D E]
-    +-- [J K]
-    +-- [N O]
-    +-- [R S T U V]
-    `-- [Y Z]
-    ```
+!!! example "101 Q9（10%）"
+    <div class="en-q" markdown="1">
 
-    **(a) 每個節點能放幾個 key（2～5 個）**：$t-1=2$ 到 $2t-1=5$；根可以只有 1 個。
+    9\. Consider a B-tree as follows, where the minimum degree $t$ for this B-tree is three.
 
-    **(b) 插入 B**：往下走到 [A C D E]，只有 4 個沒滿，直接放進去 → **[A B C D E]**。
+    (a) (2%) How many keys can be held in each node? Please give your calculation.
 
-    **(c) 插入 Q**：根 [G M P X] 有 4 個，沒滿。Q 在 P 和 X 之間，要往 [R S T U V] 走，它有 5 個（滿了），先切開：中間的 **T 往上**，切成 [R S] 和 [U V]；Q 放進 [R S]。
+    (b) (2%) Please draw the new tree by inserting B.
 
-    ```text
-    [G M P T X]
-    +-- [A B C D E]
-    +-- [J K]
-    +-- [N O]
-    +-- [Q R S]
-    +-- [U V]
-    `-- [Y Z]
-    ```
+    (c) (2%) Please draw the new tree by inserting Q in the tree formed by question (b).
 
-    **(d) 插入 L**：根 [G M P T X] 滿了，先切開：**P 往上變成新的根**，左 [G M]、右 [T X]，樹長高一層。L 往左走，放進 [J K]。
+    (d) (2%) Please draw the new tree by inserting L in the tree formed by question (c).
 
-    ```text
-    [P]
-    +-- [G M]
-    |   +-- [A B C D E]
-    |   +-- [J K L]
-    |   `-- [N O]
-    `-- [T X]
-        +-- [Q R S]
-        +-- [U V]
-        `-- [Y Z]
-    ```
+    (e) (2%) Please draw the new tree by inserting F in the tree formed by question (d).
 
-    **(e) 插入 F**：往左走到 [G M]（沒滿），F 要去 [A B C D E]，它滿了，先切開：**C 往上**到 [G M] 變成 [C G M]，切成 [A B] 和 [D E]；F 放進 [D E]。
+    <figure class="fig">
+    <svg viewBox="0 0 360 94" role="img" aria-label="101 Q9 的 B-tree：根是 G M P X，五個孩子依序是 A C D E、J K、N O、R S T U V、Y Z。">
+    <rect class="box" x="144" y="6" width="18" height="24"/>
+    <text x="153" y="18" text-anchor="middle" dominant-baseline="central" class="k">G</text>
+    <rect class="box" x="162" y="6" width="18" height="24"/>
+    <text x="171" y="18" text-anchor="middle" dominant-baseline="central" class="k">M</text>
+    <rect class="box" x="180" y="6" width="18" height="24"/>
+    <text x="189" y="18" text-anchor="middle" dominant-baseline="central" class="k">P</text>
+    <rect class="box" x="198" y="6" width="18" height="24"/>
+    <text x="207" y="18" text-anchor="middle" dominant-baseline="central" class="k">X</text>
+    <line class="ln" x1="144" y1="30" x2="61" y2="64"/>
+    <rect class="box" x="25" y="64" width="18" height="24"/>
+    <text x="34" y="76" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+    <rect class="box" x="43" y="64" width="18" height="24"/>
+    <text x="52" y="76" text-anchor="middle" dominant-baseline="central" class="k">C</text>
+    <rect class="box" x="61" y="64" width="18" height="24"/>
+    <text x="70" y="76" text-anchor="middle" dominant-baseline="central" class="k">D</text>
+    <rect class="box" x="79" y="64" width="18" height="24"/>
+    <text x="88" y="76" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+    <line class="ln" x1="162" y1="30" x2="125" y2="64"/>
+    <rect class="box" x="107" y="64" width="18" height="24"/>
+    <text x="116" y="76" text-anchor="middle" dominant-baseline="central" class="k">J</text>
+    <rect class="box" x="125" y="64" width="18" height="24"/>
+    <text x="134" y="76" text-anchor="middle" dominant-baseline="central" class="k">K</text>
+    <line class="ln" x1="180" y1="30" x2="171" y2="64"/>
+    <rect class="box" x="153" y="64" width="18" height="24"/>
+    <text x="162" y="76" text-anchor="middle" dominant-baseline="central" class="k">N</text>
+    <rect class="box" x="171" y="64" width="18" height="24"/>
+    <text x="180" y="76" text-anchor="middle" dominant-baseline="central" class="k">O</text>
+    <line class="ln" x1="198" y1="30" x2="244" y2="64"/>
+    <rect class="box" x="199" y="64" width="18" height="24"/>
+    <text x="208" y="76" text-anchor="middle" dominant-baseline="central" class="k">R</text>
+    <rect class="box" x="217" y="64" width="18" height="24"/>
+    <text x="226" y="76" text-anchor="middle" dominant-baseline="central" class="k">S</text>
+    <rect class="box" x="235" y="64" width="18" height="24"/>
+    <text x="244" y="76" text-anchor="middle" dominant-baseline="central" class="k">T</text>
+    <rect class="box" x="253" y="64" width="18" height="24"/>
+    <text x="262" y="76" text-anchor="middle" dominant-baseline="central" class="k">U</text>
+    <rect class="box" x="271" y="64" width="18" height="24"/>
+    <text x="280" y="76" text-anchor="middle" dominant-baseline="central" class="k">V</text>
+    <line class="ln" x1="216" y1="30" x2="317" y2="64"/>
+    <rect class="box" x="299" y="64" width="18" height="24"/>
+    <text x="308" y="76" text-anchor="middle" dominant-baseline="central" class="k">Y</text>
+    <rect class="box" x="317" y="64" width="18" height="24"/>
+    <text x="326" y="76" text-anchor="middle" dominant-baseline="central" class="k">Z</text>
+    </svg>
+    </figure>
 
-    ```text
-    [P]
-    +-- [C G M]
-    |   +-- [A B]
-    |   +-- [D E F]
-    |   +-- [J K L]
-    |   `-- [N O]
-    `-- [T X]
-        +-- [Q R S]
-        +-- [U V]
-        `-- [Y Z]
-    ```
+    </div>
 
-    用程式照 CLRS 的插入演算法跑過一遍，四步的結果都一樣。
+    **這題在問什麼**　圖上是一棵 minimum degree（最小分支度）$t=3$ 的 B-tree（這就是 CLRS 課本 B-tree 那一章的範例）。(a) 每個節點可以放幾個 key？寫出算法。(b)～(e) 依序插入 B、Q、L、F，每一步都在上一步的結果上做，各畫出新的樹。
+
+    **怎麼解**　用上面 CLRS 的插入法：從根往下走，**路上遇到滿的節點（$2t-1=5$ 個 key）就先切開**，中間的 key 搬到父親，左右各剩 $t-1=2$ 個；走到葉子再把新的 key 放進去。根滿了切開時，樹長高一層。
+
+    **詳解**
+
+    **(a) 2～5 個**：根以外的節點至少 $t-1=2$ 個、最多 $2t-1=5$ 個 key；根至少 1 個、最多 5 個。
+
+    **(b) 插入 B**：根 [G M P X] 沒滿，B < G 往最左邊走到 [A C D E]，只有 4 個沒滿，直接放進去 → [A B C D E]。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 94" role="img" aria-label="插入 B 之後：第一個孩子變成 A B C D E，其他不變。">
+    <rect class="box" x="144" y="6" width="18" height="24"/>
+    <text x="153" y="18" text-anchor="middle" dominant-baseline="central" class="k">G</text>
+    <rect class="box" x="162" y="6" width="18" height="24"/>
+    <text x="171" y="18" text-anchor="middle" dominant-baseline="central" class="k">M</text>
+    <rect class="box" x="180" y="6" width="18" height="24"/>
+    <text x="189" y="18" text-anchor="middle" dominant-baseline="central" class="k">P</text>
+    <rect class="box" x="198" y="6" width="18" height="24"/>
+    <text x="207" y="18" text-anchor="middle" dominant-baseline="central" class="k">X</text>
+    <line class="ln" x1="144" y1="30" x2="61" y2="64"/>
+    <rect class="box" x="16" y="64" width="18" height="24"/>
+    <text x="25" y="76" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+    <rect class="fa" x="34" y="64" width="18" height="24"/>
+    <text x="43" y="76" text-anchor="middle" dominant-baseline="central" class="k">B</text>
+    <rect class="box" x="52" y="64" width="18" height="24"/>
+    <text x="61" y="76" text-anchor="middle" dominant-baseline="central" class="k">C</text>
+    <rect class="box" x="70" y="64" width="18" height="24"/>
+    <text x="79" y="76" text-anchor="middle" dominant-baseline="central" class="k">D</text>
+    <rect class="box" x="88" y="64" width="18" height="24"/>
+    <text x="97" y="76" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+    <line class="ln" x1="162" y1="30" x2="134" y2="64"/>
+    <rect class="box" x="116" y="64" width="18" height="24"/>
+    <text x="125" y="76" text-anchor="middle" dominant-baseline="central" class="k">J</text>
+    <rect class="box" x="134" y="64" width="18" height="24"/>
+    <text x="143" y="76" text-anchor="middle" dominant-baseline="central" class="k">K</text>
+    <line class="ln" x1="180" y1="30" x2="180" y2="64"/>
+    <rect class="box" x="162" y="64" width="18" height="24"/>
+    <text x="171" y="76" text-anchor="middle" dominant-baseline="central" class="k">N</text>
+    <rect class="box" x="180" y="64" width="18" height="24"/>
+    <text x="189" y="76" text-anchor="middle" dominant-baseline="central" class="k">O</text>
+    <line class="ln" x1="198" y1="30" x2="253" y2="64"/>
+    <rect class="box" x="208" y="64" width="18" height="24"/>
+    <text x="217" y="76" text-anchor="middle" dominant-baseline="central" class="k">R</text>
+    <rect class="box" x="226" y="64" width="18" height="24"/>
+    <text x="235" y="76" text-anchor="middle" dominant-baseline="central" class="k">S</text>
+    <rect class="box" x="244" y="64" width="18" height="24"/>
+    <text x="253" y="76" text-anchor="middle" dominant-baseline="central" class="k">T</text>
+    <rect class="box" x="262" y="64" width="18" height="24"/>
+    <text x="271" y="76" text-anchor="middle" dominant-baseline="central" class="k">U</text>
+    <rect class="box" x="280" y="64" width="18" height="24"/>
+    <text x="289" y="76" text-anchor="middle" dominant-baseline="central" class="k">V</text>
+    <line class="ln" x1="216" y1="30" x2="326" y2="64"/>
+    <rect class="box" x="308" y="64" width="18" height="24"/>
+    <text x="317" y="76" text-anchor="middle" dominant-baseline="central" class="k">Y</text>
+    <rect class="box" x="326" y="64" width="18" height="24"/>
+    <text x="335" y="76" text-anchor="middle" dominant-baseline="central" class="k">Z</text>
+    </svg>
+    <figcaption>(b) 插入 B</figcaption>
+    </figure>
+
+    **(c) 插入 Q**：根 [G M P X] 有 4 個，沒滿。Q 在 P 和 X 之間，要往 [R S T U V] 走，它有 5 個（滿了），先切開：中間的 **T 搬到根**，切成 [R S] 和 [U V]；Q 放進 [R S]。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 94" role="img" aria-label="插入 Q 之後：根變成 G M P T X，孩子依序是 A B C D E、J K、N O、Q R S、U V、Y Z。">
+    <rect class="box" x="135" y="6" width="18" height="24"/>
+    <text x="144" y="18" text-anchor="middle" dominant-baseline="central" class="k">G</text>
+    <rect class="box" x="153" y="6" width="18" height="24"/>
+    <text x="162" y="18" text-anchor="middle" dominant-baseline="central" class="k">M</text>
+    <rect class="box" x="171" y="6" width="18" height="24"/>
+    <text x="180" y="18" text-anchor="middle" dominant-baseline="central" class="k">P</text>
+    <rect class="fa" x="189" y="6" width="18" height="24"/>
+    <text x="198" y="18" text-anchor="middle" dominant-baseline="central" class="k">T</text>
+    <rect class="box" x="207" y="6" width="18" height="24"/>
+    <text x="216" y="18" text-anchor="middle" dominant-baseline="central" class="k">X</text>
+    <line class="ln" x1="135" y1="30" x2="56" y2="64"/>
+    <rect class="box" x="11" y="64" width="18" height="24"/>
+    <text x="20" y="76" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+    <rect class="box" x="29" y="64" width="18" height="24"/>
+    <text x="38" y="76" text-anchor="middle" dominant-baseline="central" class="k">B</text>
+    <rect class="box" x="47" y="64" width="18" height="24"/>
+    <text x="56" y="76" text-anchor="middle" dominant-baseline="central" class="k">C</text>
+    <rect class="box" x="65" y="64" width="18" height="24"/>
+    <text x="74" y="76" text-anchor="middle" dominant-baseline="central" class="k">D</text>
+    <rect class="box" x="83" y="64" width="18" height="24"/>
+    <text x="92" y="76" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+    <line class="ln" x1="153" y1="30" x2="129" y2="64"/>
+    <rect class="box" x="111" y="64" width="18" height="24"/>
+    <text x="120" y="76" text-anchor="middle" dominant-baseline="central" class="k">J</text>
+    <rect class="box" x="129" y="64" width="18" height="24"/>
+    <text x="138" y="76" text-anchor="middle" dominant-baseline="central" class="k">K</text>
+    <line class="ln" x1="171" y1="30" x2="175" y2="64"/>
+    <rect class="box" x="157" y="64" width="18" height="24"/>
+    <text x="166" y="76" text-anchor="middle" dominant-baseline="central" class="k">N</text>
+    <rect class="box" x="175" y="64" width="18" height="24"/>
+    <text x="184" y="76" text-anchor="middle" dominant-baseline="central" class="k">O</text>
+    <line class="ln" x1="189" y1="30" x2="230" y2="64"/>
+    <rect class="fa" x="203" y="64" width="18" height="24"/>
+    <text x="212" y="76" text-anchor="middle" dominant-baseline="central" class="k">Q</text>
+    <rect class="box" x="221" y="64" width="18" height="24"/>
+    <text x="230" y="76" text-anchor="middle" dominant-baseline="central" class="k">R</text>
+    <rect class="box" x="239" y="64" width="18" height="24"/>
+    <text x="248" y="76" text-anchor="middle" dominant-baseline="central" class="k">S</text>
+    <line class="ln" x1="207" y1="30" x2="285" y2="64"/>
+    <rect class="box" x="267" y="64" width="18" height="24"/>
+    <text x="276" y="76" text-anchor="middle" dominant-baseline="central" class="k">U</text>
+    <rect class="box" x="285" y="64" width="18" height="24"/>
+    <text x="294" y="76" text-anchor="middle" dominant-baseline="central" class="k">V</text>
+    <line class="ln" x1="225" y1="30" x2="331" y2="64"/>
+    <rect class="box" x="313" y="64" width="18" height="24"/>
+    <text x="322" y="76" text-anchor="middle" dominant-baseline="central" class="k">Y</text>
+    <rect class="box" x="331" y="64" width="18" height="24"/>
+    <text x="340" y="76" text-anchor="middle" dominant-baseline="central" class="k">Z</text>
+    </svg>
+    <figcaption>(c) 插入 Q：先把滿的 R S T U V 切開，T 上去</figcaption>
+    </figure>
+
+    **(d) 插入 L**：根 [G M P T X] 滿了，先切開：**P 變成新的根**，左邊 [G M]、右邊 [T X]，樹長高一層。L 在 G 和 M 之間，往 [J K] 走，放進去 → [J K L]。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 152" role="img" aria-label="插入 L 之後：根只剩 P；左孩子 G M（底下 A B C D E、J K L、N O），右孩子 T X（底下 Q R S、U V、Y Z）。">
+    <rect class="fa" x="171" y="6" width="18" height="24"/>
+    <text x="180" y="18" text-anchor="middle" dominant-baseline="central" class="k">P</text>
+    <line class="ln" x1="171" y1="30" x2="102" y2="64"/>
+    <rect class="box" x="84" y="64" width="18" height="24"/>
+    <text x="93" y="76" text-anchor="middle" dominant-baseline="central" class="k">G</text>
+    <rect class="box" x="102" y="64" width="18" height="24"/>
+    <text x="111" y="76" text-anchor="middle" dominant-baseline="central" class="k">M</text>
+    <line class="ln" x1="84" y1="88" x2="47" y2="122"/>
+    <rect class="box" x="2" y="122" width="18" height="24"/>
+    <text x="11" y="134" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+    <rect class="box" x="20" y="122" width="18" height="24"/>
+    <text x="29" y="134" text-anchor="middle" dominant-baseline="central" class="k">B</text>
+    <rect class="box" x="38" y="122" width="18" height="24"/>
+    <text x="47" y="134" text-anchor="middle" dominant-baseline="central" class="k">C</text>
+    <rect class="box" x="56" y="122" width="18" height="24"/>
+    <text x="65" y="134" text-anchor="middle" dominant-baseline="central" class="k">D</text>
+    <rect class="box" x="74" y="122" width="18" height="24"/>
+    <text x="83" y="134" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+    <line class="ln" x1="102" y1="88" x2="129" y2="122"/>
+    <rect class="box" x="102" y="122" width="18" height="24"/>
+    <text x="111" y="134" text-anchor="middle" dominant-baseline="central" class="k">J</text>
+    <rect class="box" x="120" y="122" width="18" height="24"/>
+    <text x="129" y="134" text-anchor="middle" dominant-baseline="central" class="k">K</text>
+    <rect class="fa" x="138" y="122" width="18" height="24"/>
+    <text x="147" y="134" text-anchor="middle" dominant-baseline="central" class="k">L</text>
+    <line class="ln" x1="120" y1="88" x2="184" y2="122"/>
+    <rect class="box" x="166" y="122" width="18" height="24"/>
+    <text x="175" y="134" text-anchor="middle" dominant-baseline="central" class="k">N</text>
+    <rect class="box" x="184" y="122" width="18" height="24"/>
+    <text x="193" y="134" text-anchor="middle" dominant-baseline="central" class="k">O</text>
+    <line class="ln" x1="189" y1="30" x2="285" y2="64"/>
+    <rect class="box" x="267" y="64" width="18" height="24"/>
+    <text x="276" y="76" text-anchor="middle" dominant-baseline="central" class="k">T</text>
+    <rect class="box" x="285" y="64" width="18" height="24"/>
+    <text x="294" y="76" text-anchor="middle" dominant-baseline="central" class="k">X</text>
+    <line class="ln" x1="267" y1="88" x2="239" y2="122"/>
+    <rect class="box" x="212" y="122" width="18" height="24"/>
+    <text x="221" y="134" text-anchor="middle" dominant-baseline="central" class="k">Q</text>
+    <rect class="box" x="230" y="122" width="18" height="24"/>
+    <text x="239" y="134" text-anchor="middle" dominant-baseline="central" class="k">R</text>
+    <rect class="box" x="248" y="122" width="18" height="24"/>
+    <text x="257" y="134" text-anchor="middle" dominant-baseline="central" class="k">S</text>
+    <line class="ln" x1="285" y1="88" x2="294" y2="122"/>
+    <rect class="box" x="276" y="122" width="18" height="24"/>
+    <text x="285" y="134" text-anchor="middle" dominant-baseline="central" class="k">U</text>
+    <rect class="box" x="294" y="122" width="18" height="24"/>
+    <text x="303" y="134" text-anchor="middle" dominant-baseline="central" class="k">V</text>
+    <line class="ln" x1="303" y1="88" x2="340" y2="122"/>
+    <rect class="box" x="322" y="122" width="18" height="24"/>
+    <text x="331" y="134" text-anchor="middle" dominant-baseline="central" class="k">Y</text>
+    <rect class="box" x="340" y="122" width="18" height="24"/>
+    <text x="349" y="134" text-anchor="middle" dominant-baseline="central" class="k">Z</text>
+    </svg>
+    <figcaption>(d) 插入 L：根滿了先切開，P 變成新的根</figcaption>
+    </figure>
+
+    **(e) 插入 F**：往左走到 [G M]（沒滿）；F 比 G 小，要去 [A B C D E]，它滿了，先切開：**C 搬到 [G M]** 變成 [C G M]，切成 [A B] 和 [D E]；F 比 C 大，放進 [D E] → [D E F]。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 152" role="img" aria-label="插入 F 之後：根 P；左孩子 C G M（底下 A B、D E F、J K L、N O），右孩子 T X（底下 Q R S、U V、Y Z）。">
+    <rect class="box" x="171" y="6" width="18" height="24"/>
+    <text x="180" y="18" text-anchor="middle" dominant-baseline="central" class="k">P</text>
+    <line class="ln" x1="171" y1="30" x2="102" y2="64"/>
+    <rect class="fa" x="75" y="64" width="18" height="24"/>
+    <text x="84" y="76" text-anchor="middle" dominant-baseline="central" class="k">C</text>
+    <rect class="box" x="93" y="64" width="18" height="24"/>
+    <text x="102" y="76" text-anchor="middle" dominant-baseline="central" class="k">G</text>
+    <rect class="box" x="111" y="64" width="18" height="24"/>
+    <text x="120" y="76" text-anchor="middle" dominant-baseline="central" class="k">M</text>
+    <line class="ln" x1="75" y1="88" x2="15" y2="122"/>
+    <rect class="box" x="-3" y="122" width="18" height="24"/>
+    <text x="6" y="134" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+    <rect class="box" x="15" y="122" width="18" height="24"/>
+    <text x="24" y="134" text-anchor="middle" dominant-baseline="central" class="k">B</text>
+    <line class="ln" x1="93" y1="88" x2="70" y2="122"/>
+    <rect class="box" x="43" y="122" width="18" height="24"/>
+    <text x="52" y="134" text-anchor="middle" dominant-baseline="central" class="k">D</text>
+    <rect class="box" x="61" y="122" width="18" height="24"/>
+    <text x="70" y="134" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+    <rect class="fa" x="79" y="122" width="18" height="24"/>
+    <text x="88" y="134" text-anchor="middle" dominant-baseline="central" class="k">F</text>
+    <line class="ln" x1="111" y1="88" x2="134" y2="122"/>
+    <rect class="box" x="107" y="122" width="18" height="24"/>
+    <text x="116" y="134" text-anchor="middle" dominant-baseline="central" class="k">J</text>
+    <rect class="box" x="125" y="122" width="18" height="24"/>
+    <text x="134" y="134" text-anchor="middle" dominant-baseline="central" class="k">K</text>
+    <rect class="box" x="143" y="122" width="18" height="24"/>
+    <text x="152" y="134" text-anchor="middle" dominant-baseline="central" class="k">L</text>
+    <line class="ln" x1="129" y1="88" x2="189" y2="122"/>
+    <rect class="box" x="171" y="122" width="18" height="24"/>
+    <text x="180" y="134" text-anchor="middle" dominant-baseline="central" class="k">N</text>
+    <rect class="box" x="189" y="122" width="18" height="24"/>
+    <text x="198" y="134" text-anchor="middle" dominant-baseline="central" class="k">O</text>
+    <line class="ln" x1="189" y1="30" x2="290" y2="64"/>
+    <rect class="box" x="272" y="64" width="18" height="24"/>
+    <text x="281" y="76" text-anchor="middle" dominant-baseline="central" class="k">T</text>
+    <rect class="box" x="290" y="64" width="18" height="24"/>
+    <text x="299" y="76" text-anchor="middle" dominant-baseline="central" class="k">X</text>
+    <line class="ln" x1="272" y1="88" x2="244" y2="122"/>
+    <rect class="box" x="217" y="122" width="18" height="24"/>
+    <text x="226" y="134" text-anchor="middle" dominant-baseline="central" class="k">Q</text>
+    <rect class="box" x="235" y="122" width="18" height="24"/>
+    <text x="244" y="134" text-anchor="middle" dominant-baseline="central" class="k">R</text>
+    <rect class="box" x="253" y="122" width="18" height="24"/>
+    <text x="262" y="134" text-anchor="middle" dominant-baseline="central" class="k">S</text>
+    <line class="ln" x1="290" y1="88" x2="299" y2="122"/>
+    <rect class="box" x="281" y="122" width="18" height="24"/>
+    <text x="290" y="134" text-anchor="middle" dominant-baseline="central" class="k">U</text>
+    <rect class="box" x="299" y="122" width="18" height="24"/>
+    <text x="308" y="134" text-anchor="middle" dominant-baseline="central" class="k">V</text>
+    <line class="ln" x1="308" y1="88" x2="345" y2="122"/>
+    <rect class="box" x="327" y="122" width="18" height="24"/>
+    <text x="336" y="134" text-anchor="middle" dominant-baseline="central" class="k">Y</text>
+    <rect class="box" x="345" y="122" width="18" height="24"/>
+    <text x="354" y="134" text-anchor="middle" dominant-baseline="central" class="k">Z</text>
+    </svg>
+    <figcaption>(e) 插入 F：先把滿的 A B C D E 切開，C 上去</figcaption>
+    </figure>
 
 #### 高度上界
 
-!!! example "107 Q6(1)（8%）：n 個 key、minimum degree t 的 B-tree，高度最多多少？證明"
-    **答案**：$h\le\log_t\frac{n+1}2$。
+<div id="ex-107-q6-1"></div>
 
-    **證明**：要讓樹盡量高，每個節點都放最少的 key。根至少 1 個 key、2 個孩子；第 1 層至少 2 個節點，之後每個節點至少 t 個孩子，所以第 i 層（$i\ge1$）至少 $2t^{i-1}$ 個節點，每個至少 $t-1$ 個 key：
+!!! example "107 Q6(1)（8%）"
+    <div class="en-q" markdown="1">
+
+    6\. **[Advanced Data Structures: 15%]**
+
+    (1) Given an $n$-key B-tree with minimum degree $t$, what is the upper bound of tree height? Prove the correctness of your answer. (8%)
+
+    <div class="dim" markdown="1">
+
+    (2) What is a B\*-tree? (2%)
+
+    (3) Given a binomial tree $B_k$, show that there are exactly $C(k, i)$ nodes at depth $i$, where $C(k, i)$ denotes a combination function. (5%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　107 Q6 三小題進階資料結構，這裡是 (1)：有 $n$ 個 key、minimum degree $t$ 的 B-tree，高度最多是多少（upper bound）？證明你的答案。(2) B\*-tree 在 [下面](#ex-105-q7-3)，(3) 在 [7.3](#ex-107-q6-3)。
+
+    **怎麼解**　要樹「最高」，每個節點就放**最少**的 key：根至少 1 個 key（2 個孩子），其他節點至少 $t-1$ 個 key（$t$ 個孩子）。數出高度 $h$ 時最少有幾個 key，再反過來解 $h$。高度是根到葉子的邊數，根在深度 0。
+
+    **詳解**　**答案**：$h\le\log_t\frac{n+1}2$。
+
+    **證明**：深度 1 至少 2 個節點（根的 2 個孩子），之後每個節點至少 $t$ 個孩子，所以深度 $i$（$i\ge1$）至少 $2t^{i-1}$ 個節點，每個至少 $t-1$ 個 key。加上根的 1 個：
 
     $$\begin{aligned}n&\ge1+(t-1)\sum_{i=1}^{h}2t^{i-1}\\&=1+2(t-1)\cdot\frac{t^h-1}{t-1}\\&=2t^h-1\end{aligned}$$
 
-    所以 $t^h\le\frac{n+1}2$，$h\le\log_t\frac{n+1}2$。∎
+    所以 $t^h\le\frac{n+1}2$，兩邊取 $\log_t$：$h\le\log_t\frac{n+1}2$。∎
 
-!!! example "104 Q4(3)（5%）：B-tree 為什麼能減少讀磁碟的成本？"
-    讀磁碟的時間主要花在 seek 和 rotational latency（[OS 5.0](os.html#u5-0)），一次讀一整個區塊（page），讀幾個 byte 和讀一整頁差不多慢。B-tree 的一個節點就是一頁，放很多 key，所以**分支數很大、樹很矮**（$\log_tn$），找一個 key 只要讀很少頁。讀進記憶體之後，在節點裡找 key 很快。
+<div id="ex-104-q4-3"></div>
+
+!!! example "104 Q4(3)（5%）"
+    <div class="en-q" markdown="1">
+
+    4\. **[Advanced Data Structures: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Please give the five properties of a binomial tree. (5%)
+
+    (2) Consider a Fibonacci heap as follows:（圖在 [7.4](#ex-104-q4-2)）The number in each node indicates its key value. Suppose that we decrease key 48 to 17 and then decrease key 37 to 7. Please show the final result of the revised heap. (5%)
+
+    </div>
+
+    (3) Why does a B-tree can help reduce the cost of disk access? (5%)
+
+    </div>
+
+    **這題在問什麼**　104 Q4 三小題進階資料結構，這裡是 (3)：為什麼 B-tree 能降低讀磁碟的成本（cost of disk access）？（原文 Why does a B-tree can help 文法不對，意思是 why can a B-tree help。）(1) 在 [7.3](#ex-104-q4-1)，(2) 在 [7.4](#ex-104-q4-2)。
+
+    **怎麼解**　先說讀磁碟慢在哪裡（每次讀一整個區塊，而且要移動讀寫頭），再說 B-tree 怎麼配合：一個節點剛好放一個磁碟區塊。
+
+    **詳解**　讀磁碟的時間主要花在 seek 和 rotational latency（[OS 5.0](os.html#u5-0)），而且一次讀一整個區塊（page），讀幾個 byte 和讀一整頁差不多慢。B-tree 的一個節點就是一頁，裡面放很多 key，所以**分支數很大、樹很矮**（高度約 $\log_tn$），找一個 key 只要讀很少頁。讀進記憶體之後，在節點裡找 key 很快。
+
+    例如每個節點放 1000 個 key，高度 2 的 B-tree 就放得下超過 10 億個 key，找任何一個最多讀 3 次磁碟；同樣的資料放在二元搜尋樹，每讀一個節點才往下一層，要讀大約 30 次。
 
 #### 三種變形
 
-!!! example "105 Q7(3)（3%）、107 Q6(2)（2%）：B⁺-tree、B*-tree、2-3-4 tree"
-    - **B⁺-tree**：所有資料都放在**葉子**，內部節點只放 key 的副本當索引（分支數更大）；葉子用指標串成一條，**範圍查詢、依序讀取**很快。資料庫和檔案系統最常用。
-    - **B\*-tree**：節點至少要 **2/3 滿**（一般 B-tree 是 1/2）。節點滿了先把 key 分給旁邊的兄弟，兩個都滿了才把兩個節點切成三個。空間利用率比較高、樹比較矮。
+<div id="ex-105-q7-3"></div>
+
+<div id="ex-107-q6-2"></div>
+
+!!! example "105 Q7(3)（3%）、107 Q6(2)（2%）"
+    <div class="en-q" markdown="1">
+
+    7\. **[Trees: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) What are the two major properties of a tree? (2%)
+
+    (2) Prove that any red-black tree with $k$ internal nodes can have a height no more than $2\lg(k+1)$. (10%)
+
+    </div>
+
+    (3) Explain three variants of a B-tree: B⁺-tree, B\*-tree, and 2-3-4 tree. (3%)
+
+    </div>
+
+    <div class="en-q" markdown="1">
+
+    6\. **[Advanced Data Structures: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Given an $n$-key B-tree with minimum degree $t$, what is the upper bound of tree height? Prove the correctness of your answer. (8%)
+
+    </div>
+
+    (2) What is a B\*-tree? (2%)
+
+    <div class="dim" markdown="1">
+
+    (3) Given a binomial tree $B_k$, show that there are exactly $C(k, i)$ nodes at depth $i$, where $C(k, i)$ denotes a combination function. (5%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　兩個框依序是 105 Q7 和 107 Q6，各用到一小題：105 Q7(3) 要說明 B-tree 的三種變形：B⁺-tree、B\*-tree、2-3-4 tree；107 Q6(2) 只問 B\*-tree。105 Q7 的 (1) 在 [7.0](#u7-0)、(2) 在 [7.1](#ex-105-q7-2)；107 Q6 的 (1) 在 [上面](#ex-107-q6-1)、(3) 在 [7.3](#ex-107-q6-3)。
+
+    **怎麼解**　每一種都寫出「跟一般 B-tree 哪裡不一樣」和「好處是什麼」。
+
+    **詳解**
+
+    - **B⁺-tree**：所有資料都放在**葉子**，內部節點只放 key 的副本當索引，所以一個節點放得下更多 key、分支數更大；葉子用指標串成一條，**範圍查詢、依序讀取**很快。資料庫和檔案系統最常用。
+    - **B\*-tree**：節點至少要 **2/3 滿**（一般 B-tree 是 1/2）。節點滿了先把 key 分給旁邊的兄弟，兄弟也滿了才把兩個節點切成三個。空間利用率比較高、樹比較矮。
     - **2-3-4 tree**：$t=2$ 的 B-tree，每個節點 1～3 個 key、2～4 個孩子。它跟紅黑樹可以互相轉換：一個 2-3-4 節點 ＝ 一個黑色節點加上最多兩個紅色孩子。
 
 ### 7.3 binomial heap {#u7-3}
@@ -7583,21 +8967,67 @@ $B_0$ 是一個點；$B_k$ 是兩棵 $B_{k-1}$ 連起來：其中一棵的根變
 <figcaption>B₃ 有 8 ＝ 2³ 個點、高度 3；各深度的點數 1、3、3、1 就是 C(3, i)</figcaption>
 </figure>
 
-!!! example "104 Q4(1)（5%）：binomial tree $B_k$ 的五個性質"
-    1. 有 $2^k$ 個節點。
-    2. 高度是 k。
-    3. 深度 i 的地方剛好有 $\binom ki$ 個節點。
-    4. 根的度數是 k，比其他節點都大。
-    5. 根的孩子從左到右依序是 $B_{k-1},B_{k-2},\dots,B_0$ 的根。
+<div id="ex-104-q4-1"></div>
 
-!!! example "107 Q6(3)（5%）：證明 $B_k$ 在深度 i 剛好有 $\binom ki$ 個節點"
-    令 $D(k,i)$ 是 $B_k$ 在深度 i 的節點數，對 k 做歸納。$B_0$：$D(0,0)=1=\binom00$ ✓。
+!!! example "104 Q4(1)（5%）"
+    <div class="en-q" markdown="1">
 
-    $B_k$ 由兩棵 $B_{k-1}$ 組成：當根的那一棵，深度 i 的節點還在深度 i；接在下面的那一棵，所有節點都往下移一層，它原本深度 $i-1$ 的節點現在在深度 i。所以
+    4\. **[Advanced Data Structures: 15%]**
+
+    (1) Please give the five properties of a binomial tree. (5%)
+
+    <div class="dim" markdown="1">
+
+    (2) Consider a Fibonacci heap as follows:（圖在 [7.4](#ex-104-q4-2)）The number in each node indicates its key value. Suppose that we decrease key 48 to 17 and then decrease key 37 to 7. Please show the final result of the revised heap. (5%)
+
+    (3) Why does a B-tree can help reduce the cost of disk access? (5%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　104 Q4 三小題進階資料結構，這裡是 (1)：寫出 binomial tree 的五個性質。(2) 的 Fibonacci heap 圖和解法在 [7.4](#ex-104-q4-2)，(3) 在 [7.2](#ex-104-q4-3)。
+
+    **怎麼解**　從定義推：$B_k$ 是兩棵 $B_{k-1}$ 連起來（一棵的根變成另一棵的根最左邊的孩子）。每個性質都能從 $B_{k-1}$ 推到 $B_k$，對照上面 $B_0$～$B_3$ 的圖。
+
+    **詳解**
+
+    1. **有 $2^k$ 個節點**：兩棵 $B_{k-1}$ 各 $2^{k-1}$ 個。
+    2. **高度是 $k$**：接在下面的那一棵整棵往下移一層，高度 $(k-1)+1$。
+    3. **深度 $i$ 剛好有 $\binom ki$ 個節點**（證明在 [107 Q6(3)](#ex-107-q6-3)）。
+    4. **根的度數是 $k$，比其他所有節點都大**：每連一次，根就多一個孩子。
+    5. **根的孩子從左到右依序是 $B_{k-1},B_{k-2},\dots,B_0$ 的根**。
+
+<div id="ex-107-q6-3"></div>
+
+!!! example "107 Q6(3)（5%）"
+    <div class="en-q" markdown="1">
+
+    6\. **[Advanced Data Structures: 15%]**
+
+    <div class="dim" markdown="1">
+
+    (1) Given an $n$-key B-tree with minimum degree $t$, what is the upper bound of tree height? Prove the correctness of your answer. (8%)
+
+    (2) What is a B\*-tree? (2%)
+
+    </div>
+
+    (3) Given a binomial tree $B_k$, show that there are exactly $C(k, i)$ nodes at depth $i$, where $C(k, i)$ denotes a combination function. (5%)
+
+    </div>
+
+    **這題在問什麼**　107 Q6 這裡是 (3)：證明 binomial tree $B_k$ 在深度 $i$ 剛好有 $C(k,i)$ 個節點，$C(k,i)$ 就是組合數 $\binom ki$。show 是證明。(1)、(2) 在 [7.2](#ex-107-q6-1)。
+
+    **怎麼解**　對 $k$ 做歸納法：$B_k$ 由兩棵 $B_{k-1}$ 組成，深度 $i$ 的節點分別從這兩棵的哪一層來？最後用 Pascal 恆等式 $\binom{k-1}i+\binom{k-1}{i-1}=\binom ki$。
+
+    **詳解**　令 $D(k,i)$ 是 $B_k$ 在深度 $i$ 的節點數。$k=0$ 時只有根：$D(0,0)=1=\binom00$，成立。
+
+    $B_k$ 由兩棵 $B_{k-1}$ 組成：當根的那一棵，深度 $i$ 的節點還在深度 $i$；接在下面的那一棵，所有節點都往下移一層，它原本深度 $i-1$ 的節點現在在深度 $i$。所以
 
     $$\begin{aligned}&D(k,i)\\&=D(k-1,i)+D(k-1,i-1)\\&=\binom{k-1}i+\binom{k-1}{i-1}=\binom ki\end{aligned}$$
 
-    最後一步是 Pascal 恆等式（[離散 1.6](discrete.html#u1-6)）。∎
+    最後一步是 Pascal 恆等式（[離散 1.6](discrete.html#u1-6)）。$i=0$ 或 $i=k$ 時，其中一項的節點數是 0（$\binom{k-1}{-1}=\binom{k-1}k=0$），式子一樣成立。∎
 
 #### binomial heap
 
@@ -7611,80 +9041,222 @@ $B_0$ 是一個點；$B_k$ 是兩棵 $B_{k-1}$ 連起來：其中一棵的根變
 - **合併（union）**：把兩邊的根照度數排好，度數一樣的兩棵就連起來（key 小的當根），像二進位加法的進位。有 $n_1$、$n_2$ 個節點時是 $O(\lg n)$，$n=n_1+n_2$（103 Q10(3)）。
 - **extract-min**：最小值一定在某個根，找出來拿掉；它的孩子（倒過來排）自己形成一個 heap，再跟剩下的 union，$O(\lg n)$。
 
-!!! example "105 Q5(2)（5%）：對下面的 binomial heap 做 extract-min"
-    原本的 heap（三棵：$B_1$、$B_2$、$B_4$）：
+<div id="ex-105-q5-2"></div>
 
-    ```text
-    head: 40 -> 13 -> 4
-    40
-    `-- 44
-    13
-    +-- 31
-    |   `-- 80
-    `-- 16
-    4
-    +-- 9
-    |   +-- 11
-    |   |   +-- 14
-    |   |   |   `-- 30
-    |   |   `-- 20
-    |   +-- 17
-    |   |   `-- 41
-    |   `-- 32
-    +-- 19
-    |   +-- 29
-    |   |   `-- 45
-    |   `-- 26
-    +-- 15
-    |   `-- 21
-    `-- 28
-    ```
+!!! example "105 Q5(2)（5%）"
+    <div class="en-q" markdown="1">
 
-    **1. 找最小（4）**：最小值一定在根，40、13、4 裡最小是 4。
+    5\. **[Hash and Heap: 10%]**
 
-    **2. 拿掉 4**：它的孩子倒過來排，成為新的 heap：28（$B_0$）、15（$B_1$）、19（$B_2$）、9（$B_3$）。
+    <div class="dim" markdown="1">
+
+    (1) Supposing that we store $n$ keys in a hash table with size of $n^2$ by a universal hash function, prove that the collision probability is less than 0.5. (5%)
+
+    </div>
+
+    (2) Given a binomial heap below, please show the result of extracting the node with minimum key. (5%)
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 244" role="img" aria-label="105 Q5 的 binomial heap：head 指向 40 → 13 → 4 三棵樹。40 底下是 44；13 底下是 31（31 底下 80）和 16；4 底下是 9、19、15、28；9 底下是 11、17、32，11 底下是 14（14 底下 30）和 20，17 底下 41；19 底下是 29（29 底下 45）和 26；15 底下 21。">
+    <line class="ln" x1="34" y1="60" x2="34" y2="82"/>
+    <line class="ln" x1="76" y1="106" x2="76" y2="128"/>
+    <line class="ln" x1="86.5" y1="59.5" x2="79.5" y2="82.5"/>
+    <line class="ln" x1="93.5" y1="59.5" x2="100.5" y2="82.5"/>
+    <line class="ln" x1="146" y1="198" x2="146" y2="220"/>
+    <line class="ln" x1="156.5" y1="151.5" x2="149.5" y2="174.5"/>
+    <line class="ln" x1="163.5" y1="151.5" x2="170.5" y2="174.5"/>
+    <line class="ln" x1="187.7" y1="103.5" x2="167.3" y2="130.5"/>
+    <line class="ln" x1="202" y1="152" x2="202" y2="174"/>
+    <line class="ln" x1="196.8" y1="105.9" x2="200.2" y2="128.1"/>
+    <line class="ln" x1="202.3" y1="103.5" x2="222.7" y2="130.5"/>
+    <line class="ln" x1="258.3" y1="54.4" x2="205.2" y2="87.6"/>
+    <line class="ln" x1="258" y1="152" x2="258" y2="174"/>
+    <line class="ln" x1="268.5" y1="105.5" x2="261.5" y2="128.5"/>
+    <line class="ln" x1="275.5" y1="105.5" x2="282.5" y2="128.5"/>
+    <line class="ln" x1="269.4" y1="60" x2="271.1" y2="82"/>
+    <line class="ln" x1="314" y1="106" x2="314" y2="128"/>
+    <line class="ln" x1="276.9" y1="56.5" x2="305.6" y2="85.5"/>
+    <line class="ln" x1="278.7" y1="54.4" x2="331.8" y2="87.6"/>
+    <circle class="box" cx="34" cy="94" r="12"/>
+    <text x="34" y="94" text-anchor="middle" dominant-baseline="central" class="k">44</text>
+    <circle class="box" cx="34" cy="48" r="12"/>
+    <text x="34" y="48" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+    <circle class="box" cx="76" cy="140" r="12"/>
+    <text x="76" y="140" text-anchor="middle" dominant-baseline="central" class="k">80</text>
+    <circle class="box" cx="76" cy="94" r="12"/>
+    <text x="76" y="94" text-anchor="middle" dominant-baseline="central" class="k">31</text>
+    <circle class="box" cx="104" cy="94" r="12"/>
+    <text x="104" y="94" text-anchor="middle" dominant-baseline="central" class="k">16</text>
+    <circle class="box" cx="90" cy="48" r="12"/>
+    <text x="90" y="48" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+    <circle class="box" cx="146" cy="232" r="12"/>
+    <text x="146" y="232" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+    <circle class="box" cx="146" cy="186" r="12"/>
+    <text x="146" y="186" text-anchor="middle" dominant-baseline="central" class="k">14</text>
+    <circle class="box" cx="174" cy="186" r="12"/>
+    <text x="174" y="186" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+    <circle class="box" cx="160" cy="140" r="12"/>
+    <text x="160" y="140" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+    <circle class="box" cx="202" cy="186" r="12"/>
+    <text x="202" y="186" text-anchor="middle" dominant-baseline="central" class="k">41</text>
+    <circle class="box" cx="202" cy="140" r="12"/>
+    <text x="202" y="140" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+    <circle class="box" cx="230" cy="140" r="12"/>
+    <text x="230" y="140" text-anchor="middle" dominant-baseline="central" class="k">32</text>
+    <circle class="box" cx="195" cy="94" r="12"/>
+    <text x="195" y="94" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+    <circle class="box" cx="258" cy="186" r="12"/>
+    <text x="258" y="186" text-anchor="middle" dominant-baseline="central" class="k">45</text>
+    <circle class="box" cx="258" cy="140" r="12"/>
+    <text x="258" y="140" text-anchor="middle" dominant-baseline="central" class="k">29</text>
+    <circle class="box" cx="286" cy="140" r="12"/>
+    <text x="286" y="140" text-anchor="middle" dominant-baseline="central" class="k">26</text>
+    <circle class="box" cx="272" cy="94" r="12"/>
+    <text x="272" y="94" text-anchor="middle" dominant-baseline="central" class="k">19</text>
+    <circle class="box" cx="314" cy="140" r="12"/>
+    <text x="314" y="140" text-anchor="middle" dominant-baseline="central" class="k">21</text>
+    <circle class="box" cx="314" cy="94" r="12"/>
+    <text x="314" y="94" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+    <circle class="box" cx="342" cy="94" r="12"/>
+    <text x="342" y="94" text-anchor="middle" dominant-baseline="central" class="k">28</text>
+    <circle class="box" cx="268.5" cy="48" r="12"/>
+    <text x="268.5" y="48" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+    <text x="34" y="9" text-anchor="middle" dominant-baseline="central" class="sm">head</text>
+    <line class="arw" x1="34" y1="17" x2="34" y2="28"/>
+    <polygon class="ah" points="34,35 30.1,28 37.9,28"/>
+    <line class="arw" x1="47" y1="48" x2="70" y2="48"/>
+    <polygon class="ah" points="77,48 70,51.9 70,44.1"/>
+    <line class="arw" x1="103" y1="48" x2="248.5" y2="48"/>
+    <polygon class="ah" points="255.5,48 248.5,51.9 248.5,44.1"/>
+    </svg>
+    </figure>
+
+    </div>
+
+    **這題在問什麼**　105 Q5 這裡是 (2)：對圖上的 binomial heap 做 extract-min（拿掉 key 最小的節點），畫出結果。head 指向 root list：三棵樹的根 40 → 13 → 4，分別是 $B_1$、$B_2$、$B_4$。(1) 在 [4.2](#ex-105-q5-1)。
+
+    **怎麼解**　三步：
+
+    1. 最小值一定在某一棵樹的根，比較 root list 找出最小的。
+    2. 拿掉它，它的孩子倒過來排，自己形成一個 binomial heap。
+    3. 這個 heap 跟剩下的樹做 union：照度數排在一起，度數一樣的兩棵連起來（key 小的當根），像二進位加法的進位。
+
+    **詳解**
+
+    **1. 找最小**：40、13、4 裡最小是 **4**。
+
+    **2. 拿掉 4**：它的孩子 9、19、15、28 倒過來排，成為新的 heap：28（$B_0$）、15（$B_1$）、19（$B_2$）、9（$B_3$）。
 
     **3. union**：兩邊照度數排在一起：28（$B_0$）、40（$B_1$）、15（$B_1$）、13（$B_2$）、19（$B_2$）、9（$B_3$）。
 
-    | 步 | 度數一樣的 | 做什麼 | 結果 |
-    |---|---|---|---|
-    | 1 | 40、15（$B_1$） | 15 比較小，40 接到 15 下面 | 15 變成 $B_2$ |
-    | 2 | 15、13、19（三棵 $B_2$） | CLRS 的規則：三棵一樣時留下第一棵，連後面兩棵；13 比較小，19 接到 13 下面 | 13 變成 $B_3$ |
-    | 3 | 13、9（$B_3$） | 9 比較小，13 接到 9 下面 | 9 變成 $B_4$ |
+    1. 40、15 都是 $B_1$：15 比較小，40 接到 15 下面，15 變成 $B_2$。
+    2. 現在 15、13、19 三棵都是 $B_2$。CLRS 的規則：三棵一樣時留下第一棵（15），連後面兩棵；13 比較小，19 接到 13 下面，13 變成 $B_3$。
+    3. 13、9 都是 $B_3$：9 比較小，13 接到 9 下面，9 變成 $B_4$。
 
-    **結果**：head: 28 → 15 → 9。
+    **結果**：head → 28 → 15 → 9。
 
-    ```text
-    28
-    15
-    +-- 40
-    |   `-- 44
-    `-- 21
-    9
-    +-- 13
-    |   +-- 19
-    |   |   +-- 29
-    |   |   |   `-- 45
-    |   |   `-- 26
-    |   +-- 31
-    |   |   `-- 80
-    |   `-- 16
-    +-- 11
-    |   +-- 14
-    |   |   `-- 30
-    |   `-- 20
-    +-- 17
-    |   `-- 41
-    `-- 32
-    ```
+    <figure class="fig">
+    <svg viewBox="0 0 360 244" role="img" aria-label="extract-min 之後：head 指向 28 → 15 → 9。15 底下是 40（40 底下 44）和 21；9 底下是 13、11、17、32；13 底下是 19、31、16，19 底下 29、26，29 底下 45，31 底下 80；11 底下 14、20，14 底下 30；17 底下 41。">
+    <line class="ln" x1="76" y1="106" x2="76" y2="128"/>
+    <line class="ln" x1="86.5" y1="59.5" x2="79.5" y2="82.5"/>
+    <line class="ln" x1="93.5" y1="59.5" x2="100.5" y2="82.5"/>
+    <line class="ln" x1="146" y1="198" x2="146" y2="220"/>
+    <line class="ln" x1="156.5" y1="151.5" x2="149.5" y2="174.5"/>
+    <line class="ln" x1="163.5" y1="151.5" x2="170.5" y2="174.5"/>
+    <line class="ln" x1="187.7" y1="103.5" x2="167.3" y2="130.5"/>
+    <line class="ln" x1="202" y1="152" x2="202" y2="174"/>
+    <line class="ln" x1="196.8" y1="105.9" x2="200.2" y2="128.1"/>
+    <line class="ln" x1="202.3" y1="103.5" x2="222.7" y2="130.5"/>
+    <line class="ln" x1="258.3" y1="54.4" x2="205.2" y2="87.6"/>
+    <line class="ln" x1="258" y1="152" x2="258" y2="174"/>
+    <line class="ln" x1="268.5" y1="105.5" x2="261.5" y2="128.5"/>
+    <line class="ln" x1="275.5" y1="105.5" x2="282.5" y2="128.5"/>
+    <line class="ln" x1="269.4" y1="60" x2="271.1" y2="82"/>
+    <line class="ln" x1="314" y1="106" x2="314" y2="128"/>
+    <line class="ln" x1="276.9" y1="56.5" x2="305.6" y2="85.5"/>
+    <line class="ln" x1="278.7" y1="54.4" x2="331.8" y2="87.6"/>
+    <circle class="box" cx="34" cy="48" r="12"/>
+    <text x="34" y="48" text-anchor="middle" dominant-baseline="central" class="k">28</text>
+    <circle class="box" cx="76" cy="140" r="12"/>
+    <text x="76" y="140" text-anchor="middle" dominant-baseline="central" class="k">44</text>
+    <circle class="box" cx="76" cy="94" r="12"/>
+    <text x="76" y="94" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+    <circle class="box" cx="104" cy="94" r="12"/>
+    <text x="104" y="94" text-anchor="middle" dominant-baseline="central" class="k">21</text>
+    <circle class="box" cx="90" cy="48" r="12"/>
+    <text x="90" y="48" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+    <circle class="box" cx="146" cy="232" r="12"/>
+    <text x="146" y="232" text-anchor="middle" dominant-baseline="central" class="k">45</text>
+    <circle class="box" cx="146" cy="186" r="12"/>
+    <text x="146" y="186" text-anchor="middle" dominant-baseline="central" class="k">29</text>
+    <circle class="box" cx="174" cy="186" r="12"/>
+    <text x="174" y="186" text-anchor="middle" dominant-baseline="central" class="k">26</text>
+    <circle class="box" cx="160" cy="140" r="12"/>
+    <text x="160" y="140" text-anchor="middle" dominant-baseline="central" class="k">19</text>
+    <circle class="box" cx="202" cy="186" r="12"/>
+    <text x="202" y="186" text-anchor="middle" dominant-baseline="central" class="k">80</text>
+    <circle class="box" cx="202" cy="140" r="12"/>
+    <text x="202" y="140" text-anchor="middle" dominant-baseline="central" class="k">31</text>
+    <circle class="box" cx="230" cy="140" r="12"/>
+    <text x="230" y="140" text-anchor="middle" dominant-baseline="central" class="k">16</text>
+    <circle class="box" cx="195" cy="94" r="12"/>
+    <text x="195" y="94" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+    <circle class="box" cx="258" cy="186" r="12"/>
+    <text x="258" y="186" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+    <circle class="box" cx="258" cy="140" r="12"/>
+    <text x="258" y="140" text-anchor="middle" dominant-baseline="central" class="k">14</text>
+    <circle class="box" cx="286" cy="140" r="12"/>
+    <text x="286" y="140" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+    <circle class="box" cx="272" cy="94" r="12"/>
+    <text x="272" y="94" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+    <circle class="box" cx="314" cy="140" r="12"/>
+    <text x="314" y="140" text-anchor="middle" dominant-baseline="central" class="k">41</text>
+    <circle class="box" cx="314" cy="94" r="12"/>
+    <text x="314" y="94" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+    <circle class="box" cx="342" cy="94" r="12"/>
+    <text x="342" y="94" text-anchor="middle" dominant-baseline="central" class="k">32</text>
+    <circle class="box" cx="268.5" cy="48" r="12"/>
+    <text x="268.5" y="48" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+    <text x="34" y="9" text-anchor="middle" dominant-baseline="central" class="sm">head</text>
+    <line class="arw" x1="34" y1="17" x2="34" y2="28"/>
+    <polygon class="ah" points="34,35 30.1,28 37.9,28"/>
+    <line class="arw" x1="47" y1="48" x2="70" y2="48"/>
+    <polygon class="ah" points="77,48 70,51.9 70,44.1"/>
+    <line class="arw" x1="103" y1="48" x2="248.5" y2="48"/>
+    <polygon class="ah" points="255.5,48 248.5,51.9 248.5,44.1"/>
+    </svg>
+    <figcaption>結果：28（B₀）、15（B₂）、9（B₄），共 21 個節點</figcaption>
+    </figure>
 
-    驗算：21 個節點 ＝ 1＋4＋16，$21=10101_2$，剛好是 $B_0$、$B_2$、$B_4$。用程式照 CLRS 的 union 演算法跑過，結果一樣。
+    剩下 21 個節點，$21=10101_2$，所以結果一定是 $B_0$、$B_2$、$B_4$ 各一棵：28、15、9 剛好是這三種。
 
-!!! example "103 Q10（10%）：binomial heap 是什麼？它的兩個性質？合併 $n_1$、$n_2$ 個節點的兩個 heap，最壞要多久？Fibonacci heap 是什麼？"
-    - **binomial heap**：一群 binomial tree 組成的 heap，支援快速合併。
-    - **兩個性質**：每棵都是 min-heap；每種度數最多一棵。
-    - **合併**：$O(\lg n)$，$n=n_1+n_2$（每邊最多 $\lg n$ 棵樹，照度數走一遍、進位）。
-    - **Fibonacci heap**：見 7.4，一群 min-heap 樹，比 binomial heap 更「懶」，插入、合併、decrease-key 均攤 $O(1)$。
+<div id="ex-103-q10"></div>
+
+!!! example "103 Q10（10%）"
+    <div class="en-q" markdown="1">
+
+    10\. **Heaps (10%):**
+
+    (1) (2%) What is a binomial heap?
+
+    (2) (4%) Please explain the two binomial-heap properties.
+
+    (3) (2%) Suppose that two binomial heap $H_1$ and $H_2$ have $n_1$ and $n_2$ nodes, respectively. Then, what is the worst-case running time to unite $H_1$ and $H_2$?
+
+    (4) (2%) What is a Fibonacci heap?
+
+    </div>
+
+    **這題在問什麼**　四小題觀念：(1) 什麼是 binomial heap？(2) 說明 binomial heap 的兩個性質 (3) 兩個 binomial heap $H_1$、$H_2$ 分別有 $n_1$、$n_2$ 個節點，合併（unite）最壞要多久？(4) 什麼是 Fibonacci heap？
+
+    **怎麼解**　(1)、(2) 是上面 binomial heap 的定義和兩個性質；(3) 合併就像二進位加法，看兩邊最多各有幾棵樹；(4) 見 [7.4](#u7-4)。
+
+    **詳解**
+
+    1. **binomial heap**：一群 binomial tree 組成的 heap（每棵樹的節點數都是 2 的次方），特點是兩個 heap 可以很快合併。
+    2. **兩個性質**：(a) 每一棵都是 min-heap（父親的 key ≤ 孩子）；(b) 每種度數最多一棵（$B_k$ 最多一棵）。所以 $n$ 個節點時有哪幾棵樹，看 $n$ 的二進位就知道。
+    3. **$O(\lg n)$**，$n=n_1+n_2$：每個 heap 最多 $\lfloor\lg n\rfloor+1$ 棵樹，合併時照度數走一遍，度數一樣的連起來（像二進位加法的進位），每次連接 $O(1)$。
+    4. **Fibonacci heap**：一群 min-heap 樹，根串成一條 root list，有指標指向最小的根。它很「懶」：插入、合併只是把串列接起來（$O(1)$），整理留到 extract-min 才做；decrease-key 均攤 $O(1)$，適合 Dijkstra、Prim 這種要做很多次 decrease-key 的演算法。
 
 ### 7.4 Fibonacci heap {#u7-4}
 
@@ -7712,50 +9284,140 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
 
 **為什麼要 mark**：一個節點失去兩個孩子就被剪掉，樹才不會變得太稀疏，度數才能保持 $O(\lg n)$。
 
-!!! example "104 Q4(2)（5%）：下面的 Fibonacci heap，先把 48 改成 17，再把 37 改成 7"
-    原本（root list：9、20、40，最小 9；圖上沒有被 mark 的節點）：
+<div id="ex-104-q4-2"></div>
 
-    ```text
-    9
-    +-- 26
-    |   +-- 28
-    |   |   `-- 37
-    |   `-- 48
-    +-- 19
-    |   `-- 32
-    `-- 25
-    20
-    +-- 23
-    |   `-- 54
-    `-- 41
-    40
-    `-- 43
-    ```
+!!! example "104 Q4(2)（5%）"
+    <div class="en-q" markdown="1">
 
-    **48 → 17**：17 比父親 26 小 → 把 17 剪到 root list。26 不是根、還沒被 mark → **mark 26**。
+    4\. **[Advanced Data Structures: 15%]**
 
-    **37 → 7**：7 比父親 28 小 → 把 7 剪到 root list。28 不是根、還沒被 mark → **mark 28**。最小值改成 **7**。
+    <div class="dim" markdown="1">
 
-    **結果**（root list：9、20、40、17、7，min 指向 7；* 是被 mark 的節點）：
+    (1) Please give the five properties of a binomial tree. (5%)
 
-    ```text
-    9
-    +-- 26*
-    |   `-- 28*
-    +-- 19
-    |   `-- 32
-    `-- 25
-    20
-    +-- 23
-    |   `-- 54
-    `-- 41
-    40
-    `-- 43
-    17
-    7   <- min
-    ```
+    </div>
 
-    如果題目的 26 原本就被 mark 了，第一步還會再把 26 剪到 root list（cascading cut）。用程式照 CLRS 的演算法跑過。
+    (2) Consider a Fibonacci heap as follows:
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 200" role="img" aria-label="104 Q4 的 Fibonacci heap：root list 是 9、20、40（虛線）。9 底下是 26、19、25；26 底下是 28 和 48，28 底下是 37；19 底下是 32。20 底下是 23 和 41，23 底下是 54。40 底下是 43。">
+    <line class="ln" x1="28" y1="150" x2="28" y2="170"/>
+    <line class="ln" x1="42.6" y1="100.9" x2="33.4" y2="123.1"/>
+    <line class="ln" x1="53.4" y1="100.9" x2="62.6" y2="123.1"/>
+    <line class="ln" x1="87.9" y1="49.7" x2="58.1" y2="78.3"/>
+    <line class="ln" x1="108" y1="102" x2="108" y2="122"/>
+    <line class="ln" x1="100.9" y1="53.7" x2="105.1" y2="74.3"/>
+    <line class="ln" x1="108.1" y1="49.7" x2="137.9" y2="78.3"/>
+    <line class="ln" x1="194" y1="102" x2="194" y2="122"/>
+    <line class="ln" x1="208.6" y1="52.9" x2="199.4" y2="75.1"/>
+    <line class="ln" x1="219.4" y1="52.9" x2="228.6" y2="75.1"/>
+    <line class="ln" x1="280" y1="54" x2="280" y2="74"/>
+    <circle class="box" cx="28" cy="184" r="14"/>
+    <text x="28" y="184" text-anchor="middle" dominant-baseline="central" class="k">37</text>
+    <circle class="box" cx="28" cy="136" r="14"/>
+    <text x="28" y="136" text-anchor="middle" dominant-baseline="central" class="k">28</text>
+    <circle class="box" cx="68" cy="136" r="14"/>
+    <text x="68" y="136" text-anchor="middle" dominant-baseline="central" class="k">48</text>
+    <circle class="box" cx="48" cy="88" r="14"/>
+    <text x="48" y="88" text-anchor="middle" dominant-baseline="central" class="k">26</text>
+    <circle class="box" cx="108" cy="136" r="14"/>
+    <text x="108" y="136" text-anchor="middle" dominant-baseline="central" class="k">32</text>
+    <circle class="box" cx="108" cy="88" r="14"/>
+    <text x="108" y="88" text-anchor="middle" dominant-baseline="central" class="k">19</text>
+    <circle class="box" cx="148" cy="88" r="14"/>
+    <text x="148" y="88" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+    <circle class="box" cx="98" cy="40" r="14"/>
+    <text x="98" y="40" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+    <circle class="box" cx="194" cy="136" r="14"/>
+    <text x="194" y="136" text-anchor="middle" dominant-baseline="central" class="k">54</text>
+    <circle class="box" cx="194" cy="88" r="14"/>
+    <text x="194" y="88" text-anchor="middle" dominant-baseline="central" class="k">23</text>
+    <circle class="box" cx="234" cy="88" r="14"/>
+    <text x="234" y="88" text-anchor="middle" dominant-baseline="central" class="k">41</text>
+    <circle class="box" cx="214" cy="40" r="14"/>
+    <text x="214" y="40" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+    <circle class="box" cx="280" cy="88" r="14"/>
+    <text x="280" y="88" text-anchor="middle" dominant-baseline="central" class="k">43</text>
+    <circle class="box" cx="280" cy="40" r="14"/>
+    <text x="280" y="40" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+    <line class="dash" x1="112" y1="40" x2="200" y2="40"/>
+    <line class="dash" x1="228" y1="40" x2="266" y2="40"/>
+    </svg>
+    </figure>
+
+    The number in each node indicates its key value. Suppose that we decrease key 48 to 17 and then decrease key 37 to 7. Please show the final result of the revised heap. (5%)
+
+    <div class="dim" markdown="1">
+
+    (3) Why does a B-tree can help reduce the cost of disk access? (5%)
+
+    </div>
+
+    </div>
+
+    **這題在問什麼**　104 Q4 這裡是 (2)：圖上是一個 Fibonacci heap，節點裡的數字是 key。先把 48 減成（decrease key）17，再把 37 減成 7，畫出最後的 heap。root list 是 9、20、40（虛線串起來），min 指向 9；圖上沒有被 mark 的節點。(1) 在 [7.3](#ex-104-q4-1)，(3) 在 [7.2](#ex-104-q4-3)。
+
+    **怎麼解**　上面的 decrease-key：改完如果比父親小，就把它剪到 root list（cut）；再看原本的父親：是根就停，沒被 mark 就 mark 它，已經被 mark 就連它也剪掉、繼續往上（cascading cut）。最後更新 min。
+
+    **詳解**
+
+    **48 → 17**：17 比父親 26 小，違反 heap 順序 → 把 17 剪到 root list。26 不是根、還沒被 mark → **mark 26**。
+
+    **37 → 7**：7 比父親 28 小 → 把 7 剪到 root list。28 不是根、還沒被 mark → **mark 28**。7 比原本的 min 9 小，min 改成 **7**。
+
+    **結果**（root list：9、20、40、17、7，min 指向 7）：
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 214" role="img" aria-label="結果：root list 是 9、20、40、17、7，min 指向 7。9 底下是 26、19、25，26 底下只剩 28；26 和 28 被 mark。20、40 底下不變。">
+    <line class="ln" x1="28" y1="116" x2="28" y2="136"/>
+    <line class="ln" x1="59" y1="64.8" x2="37" y2="91.2"/>
+    <line class="ln" x1="68" y1="116" x2="68" y2="136"/>
+    <line class="ln" x1="68" y1="68" x2="68" y2="88"/>
+    <line class="ln" x1="77" y1="64.8" x2="99" y2="91.2"/>
+    <line class="ln" x1="154" y1="116" x2="154" y2="136"/>
+    <line class="ln" x1="168.6" y1="66.9" x2="159.4" y2="89.1"/>
+    <line class="ln" x1="179.4" y1="66.9" x2="188.6" y2="89.1"/>
+    <line class="ln" x1="240" y1="68" x2="240" y2="88"/>
+    <circle class="fk" cx="28" cy="150" r="14"/>
+    <text x="28" y="150" text-anchor="middle" dominant-baseline="central" class="k">28</text>
+    <circle class="fk" cx="28" cy="102" r="14"/>
+    <text x="28" y="102" text-anchor="middle" dominant-baseline="central" class="k">26</text>
+    <circle class="box" cx="68" cy="150" r="14"/>
+    <text x="68" y="150" text-anchor="middle" dominant-baseline="central" class="k">32</text>
+    <circle class="box" cx="68" cy="102" r="14"/>
+    <text x="68" y="102" text-anchor="middle" dominant-baseline="central" class="k">19</text>
+    <circle class="box" cx="108" cy="102" r="14"/>
+    <text x="108" y="102" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+    <circle class="box" cx="68" cy="54" r="14"/>
+    <text x="68" y="54" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+    <circle class="box" cx="154" cy="150" r="14"/>
+    <text x="154" y="150" text-anchor="middle" dominant-baseline="central" class="k">54</text>
+    <circle class="box" cx="154" cy="102" r="14"/>
+    <text x="154" y="102" text-anchor="middle" dominant-baseline="central" class="k">23</text>
+    <circle class="box" cx="194" cy="102" r="14"/>
+    <text x="194" y="102" text-anchor="middle" dominant-baseline="central" class="k">41</text>
+    <circle class="box" cx="174" cy="54" r="14"/>
+    <text x="174" y="54" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+    <circle class="box" cx="240" cy="102" r="14"/>
+    <text x="240" y="102" text-anchor="middle" dominant-baseline="central" class="k">43</text>
+    <circle class="box" cx="240" cy="54" r="14"/>
+    <text x="240" y="54" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+    <circle class="fa" cx="286" cy="54" r="14"/>
+    <text x="286" y="54" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+    <circle class="fa" cx="332" cy="54" r="14"/>
+    <text x="332" y="54" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+    <line class="dash" x1="82" y1="54" x2="160" y2="54"/>
+    <line class="dash" x1="188" y1="54" x2="226" y2="54"/>
+    <line class="dash" x1="254" y1="54" x2="272" y2="54"/>
+    <line class="dash" x1="300" y1="54" x2="318" y2="54"/>
+    <text x="332" y="12" text-anchor="middle" dominant-baseline="central" class="sm">min</text>
+    <line class="arw-a" x1="332" y1="20" x2="332" y2="32"/>
+    <polygon class="ah-a" points="332,39 328.1,32 335.9,32"/>
+    </svg>
+    <figcaption>紅色是剪到 root list 的 17、7；青綠色是被 mark 的 26、28；min 指向 7</figcaption>
+    </figure>
+
+    如果題目的 26 原本就被 mark 了，第一步還會再把 26 也剪到 root list（cascading cut）。
 
 ### 7.5 treap：BST 加上 heap {#u7-treap}
 
@@ -7786,65 +9448,138 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
 
 要刪的節點有兩個孩子時，跟 **priority 比較小的那個孩子**旋轉（讓那個孩子上來當父親，heap 規則才會對），一直轉到它只剩一個孩子或沒有孩子，再直接拿掉。
 
-!!! example "103 Q8（10%）：(1) 在下面的 treap 插入 (D:9) (2) 接著插入 (F:2)"
-    **題目的 treap**（L、R 表示左、右孩子）：
+<div id="ex-103-q8"></div>
 
-    ```text
-    G:4
-    +-- L B:7
-    |   +-- L A:10
-    |   `-- R E:23
-    |       `-- L C:25
-    `-- R H:5
-        `-- R K:65
-            `-- L I:73
-    ```
+!!! example "103 Q8（10%）"
+    <div class="en-q" markdown="1">
+
+    8\. **Treap (10%):**
+
+    (1) (5%) Given the following treap, please show the final result after inserting a node (D:9).
+
+    (2) (5%) Following (1), please show the final result after inserting a node (F:2).
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 182" role="img" aria-label="103 Q8 的 treap：根 G:4；G 的左孩子 B:7、右孩子 H:5；B 的左孩子 A:10、右孩子 E:23；E 的左孩子 C:25；H 的右孩子 K:65；K 的左孩子 I:73。">
+    <line class="ln" x1="180" y1="33" x2="104" y2="53"/>
+    <line class="ln" x1="180" y1="33" x2="256" y2="53"/>
+    <line class="ln" x1="104" y1="79" x2="52" y2="99"/>
+    <line class="ln" x1="104" y1="79" x2="156" y2="99"/>
+    <line class="ln" x1="156" y1="125" x2="124" y2="145"/>
+    <line class="ln" x1="256" y1="79" x2="308" y2="99"/>
+    <line class="ln" x1="308" y1="125" x2="276" y2="145"/>
+    <ellipse class="box" cx="180" cy="20" rx="25" ry="13"/>
+    <text x="180" y="20" text-anchor="middle" dominant-baseline="central" class="k">G:4</text>
+    <ellipse class="box" cx="104" cy="66" rx="25" ry="13"/>
+    <text x="104" y="66" text-anchor="middle" dominant-baseline="central" class="k">B:7</text>
+    <ellipse class="box" cx="256" cy="66" rx="25" ry="13"/>
+    <text x="256" y="66" text-anchor="middle" dominant-baseline="central" class="k">H:5</text>
+    <ellipse class="box" cx="52" cy="112" rx="25" ry="13"/>
+    <text x="52" y="112" text-anchor="middle" dominant-baseline="central" class="k">A:10</text>
+    <ellipse class="box" cx="156" cy="112" rx="25" ry="13"/>
+    <text x="156" y="112" text-anchor="middle" dominant-baseline="central" class="k">E:23</text>
+    <ellipse class="box" cx="308" cy="112" rx="25" ry="13"/>
+    <text x="308" y="112" text-anchor="middle" dominant-baseline="central" class="k">K:65</text>
+    <ellipse class="box" cx="124" cy="158" rx="25" ry="13"/>
+    <text x="124" y="158" text-anchor="middle" dominant-baseline="central" class="k">C:25</text>
+    <ellipse class="box" cx="276" cy="158" rx="25" ry="13"/>
+    <text x="276" y="158" text-anchor="middle" dominant-baseline="central" class="k">I:73</text>
+    </svg>
+    </figure>
+
+    </div>
+
+    **這題在問什麼**　treap 的每個節點寫成 key:priority，例如 G:4 的 key 是 G、priority 是 4。圖上的 treap 看 key 是 BST（字母順序），看 priority 是 min-heap（數字小的在上面）。(1) 插入 (D:9)，畫出最後的結果。(2) 接著在 (1) 的結果上插入 (F:2)。
+
+    **怎麼解**　上面的插入法：先照 key 走 BST，放在葉子的位置；priority 比父親小就旋轉上去（它是左孩子就在父親右旋、右孩子就左旋），直到父親的 priority 比它小，或它變成根。
+
+    **詳解**
 
     **(1) 插入 D:9**
 
     - **BST 的位置**：D < G 往左 → D > B 往右 → D < E 往左 → D > C 往右，放在 **C 的右孩子**。
     - **第 1 次旋轉**：9 < 25（父親 C），D 是右孩子 → 在 C **左旋**，D 上來，C 變成 D 的左孩子。
     - **第 2 次旋轉**：9 < 23（父親 E），D 是左孩子 → 在 E **右旋**，D 上來，E 變成 D 的右孩子。
-    - **停**：9 > 7（父親 B），heap 規則滿足了。
+    - **停**：9 > 7（父親 B），heap 的規則滿足了。
 
-    ```text
-    G:4
-    +-- L B:7
-    |   +-- L A:10
-    |   `-- R D:9
-    |       +-- L C:25
-    |       `-- R E:23
-    `-- R H:5
-        `-- R K:65
-            `-- L I:73
-    ```
+    <figure class="fig">
+    <svg viewBox="0 0 360 182" role="img" aria-label="插入 D:9 之後：B:7 的右孩子變成 D:9，D 的左孩子 C:25、右孩子 E:23；其他不變。">
+    <line class="ln" x1="180" y1="33" x2="100" y2="53"/>
+    <line class="ln" x1="180" y1="33" x2="256" y2="53"/>
+    <line class="ln" x1="100" y1="79" x2="44" y2="99"/>
+    <line class="ln" x1="100" y1="79" x2="156" y2="99"/>
+    <line class="ln" x1="156" y1="125" x2="124" y2="145"/>
+    <line class="ln" x1="156" y1="125" x2="188" y2="145"/>
+    <line class="ln" x1="256" y1="79" x2="308" y2="99"/>
+    <line class="ln" x1="308" y1="125" x2="276" y2="145"/>
+    <ellipse class="box" cx="180" cy="20" rx="25" ry="13"/>
+    <text x="180" y="20" text-anchor="middle" dominant-baseline="central" class="k">G:4</text>
+    <ellipse class="box" cx="100" cy="66" rx="25" ry="13"/>
+    <text x="100" y="66" text-anchor="middle" dominant-baseline="central" class="k">B:7</text>
+    <ellipse class="box" cx="256" cy="66" rx="25" ry="13"/>
+    <text x="256" y="66" text-anchor="middle" dominant-baseline="central" class="k">H:5</text>
+    <ellipse class="box" cx="44" cy="112" rx="25" ry="13"/>
+    <text x="44" y="112" text-anchor="middle" dominant-baseline="central" class="k">A:10</text>
+    <ellipse class="fa" cx="156" cy="112" rx="25" ry="13"/>
+    <text x="156" y="112" text-anchor="middle" dominant-baseline="central" class="k">D:9</text>
+    <ellipse class="box" cx="308" cy="112" rx="25" ry="13"/>
+    <text x="308" y="112" text-anchor="middle" dominant-baseline="central" class="k">K:65</text>
+    <ellipse class="box" cx="124" cy="158" rx="25" ry="13"/>
+    <text x="124" y="158" text-anchor="middle" dominant-baseline="central" class="k">C:25</text>
+    <ellipse class="box" cx="188" cy="158" rx="25" ry="13"/>
+    <text x="188" y="158" text-anchor="middle" dominant-baseline="central" class="k">E:23</text>
+    <ellipse class="box" cx="276" cy="158" rx="25" ry="13"/>
+    <text x="276" y="158" text-anchor="middle" dominant-baseline="central" class="k">I:73</text>
+    </svg>
+    <figcaption>(1) 插入 D:9 之後</figcaption>
+    </figure>
 
     **(2) 插入 F:2**
 
     - **BST 的位置**：F < G 往左 → F > B 往右 → F > D 往右 → F > E 往右，放在 **E 的右孩子**。
-    - **一路轉上去**（2 比每個祖先都小）：
+    - **一路轉上去**（2 比每個祖先的 priority 都小）：
 
-    | 次 | F 的父親 | F 是哪邊的孩子 | 旋轉 | 說明 |
-    |---|---|---|---|---|
-    | 1 | E:23 | 右 | 在 E 左旋 | E 變成 F 的左孩子 |
-    | 2 | D:9 | 右 | 在 D 左旋 | D 變成 F 的左孩子，F 原本的左子樹（E）改掛到 D 的右邊 |
-    | 3 | B:7 | 右 | 在 B 左旋 | B 變成 F 的左孩子，D 改掛到 B 的右邊 |
-    | 4 | G:4 | 左 | 在 G 右旋 | F 變成根，G 變成 F 的右孩子 |
+    1. 父親 E:23，F 是右孩子 → 在 E 左旋，E 變成 F 的左孩子。
+    2. 父親 D:9，F 是右孩子 → 在 D 左旋，D 變成 F 的左孩子，F 原本的左子樹（E）改掛到 D 的右邊。
+    3. 父親 B:7，F 是右孩子 → 在 B 左旋，B 變成 F 的左孩子，D 改掛到 B 的右邊。
+    4. 父親 G:4，F 是左孩子 → 在 G 右旋，F 變成根，G 變成 F 的右孩子。
 
-    ```text
-    F:2
-    +-- L B:7
-    |   +-- L A:10
-    |   `-- R D:9
-    |       +-- L C:25
-    |       `-- R E:23
-    `-- R G:4
-        `-- R H:5
-            `-- R K:65
-                `-- L I:73
-    ```
+    <figure class="fig">
+    <svg viewBox="0 0 360 228" role="img" aria-label="插入 F:2 之後：F:2 是根；左孩子 B:7（A:10、D:9，D 底下 C:25、E:23）；右孩子 G:4，G 的右孩子 H:5，H 的右孩子 K:65，K 的左孩子 I:73。">
+    <line class="ln" x1="160" y1="33" x2="88" y2="53"/>
+    <line class="ln" x1="160" y1="33" x2="236" y2="53"/>
+    <line class="ln" x1="88" y1="79" x2="36" y2="99"/>
+    <line class="ln" x1="88" y1="79" x2="140" y2="99"/>
+    <line class="ln" x1="140" y1="125" x2="108" y2="145"/>
+    <line class="ln" x1="140" y1="125" x2="172" y2="145"/>
+    <line class="ln" x1="236" y1="79" x2="282" y2="99"/>
+    <line class="ln" x1="282" y1="125" x2="318" y2="145"/>
+    <line class="ln" x1="318" y1="171" x2="286" y2="191"/>
+    <ellipse class="fa" cx="160" cy="20" rx="25" ry="13"/>
+    <text x="160" y="20" text-anchor="middle" dominant-baseline="central" class="k">F:2</text>
+    <ellipse class="box" cx="88" cy="66" rx="25" ry="13"/>
+    <text x="88" y="66" text-anchor="middle" dominant-baseline="central" class="k">B:7</text>
+    <ellipse class="box" cx="236" cy="66" rx="25" ry="13"/>
+    <text x="236" y="66" text-anchor="middle" dominant-baseline="central" class="k">G:4</text>
+    <ellipse class="box" cx="36" cy="112" rx="25" ry="13"/>
+    <text x="36" y="112" text-anchor="middle" dominant-baseline="central" class="k">A:10</text>
+    <ellipse class="box" cx="140" cy="112" rx="25" ry="13"/>
+    <text x="140" y="112" text-anchor="middle" dominant-baseline="central" class="k">D:9</text>
+    <ellipse class="box" cx="282" cy="112" rx="25" ry="13"/>
+    <text x="282" y="112" text-anchor="middle" dominant-baseline="central" class="k">H:5</text>
+    <ellipse class="box" cx="108" cy="158" rx="25" ry="13"/>
+    <text x="108" y="158" text-anchor="middle" dominant-baseline="central" class="k">C:25</text>
+    <ellipse class="box" cx="172" cy="158" rx="25" ry="13"/>
+    <text x="172" y="158" text-anchor="middle" dominant-baseline="central" class="k">E:23</text>
+    <ellipse class="box" cx="318" cy="158" rx="25" ry="13"/>
+    <text x="318" y="158" text-anchor="middle" dominant-baseline="central" class="k">K:65</text>
+    <ellipse class="box" cx="286" cy="204" rx="25" ry="13"/>
+    <text x="286" y="204" text-anchor="middle" dominant-baseline="central" class="k">I:73</text>
+    </svg>
+    <figcaption>(2) 插入 F:2 之後：F 一路轉成根</figcaption>
+    </figure>
 
-    **檢查**：中序走訪 A、B、C、D、E、F、G、H、I、K 是照字母順序（BST）；每個節點的 priority 都比孩子小（heap）。我用程式照同樣的步驟插入，也用很多種不同的插入順序建同一組節點，得到的都是這棵樹（形狀唯一）。
+    最後的樹，中序走訪是 A、B、C、D、E、F、G、H、I、K，照字母排好（BST 的規則還在）；每個節點的 priority 都比孩子小（heap 的規則也在）。
 
 #### 觀念小考
 
@@ -8660,9 +10395,9 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
 
 ### 7.8 考古題變化題 {#u7-exam}
 
-把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題：建議先回去看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
+把考過的題目**換數字、改條件，或反過來問**。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。
 
-**考古變化 1.**（改自 105 Q7(2)、103 Q6・反過來問）一棵紅黑樹的 black-height（從根往下到葉子 NIL、不算根自己的黑色節點數）是 3。它最少、最多有幾個內部節點？
+**考古變化 1.**（改自 [105 Q7(2)](#ex-105-q7-2)、[103 Q6](#ex-103-q6)・反過來問）一棵紅黑樹的 black-height（從根往下到葉子 NIL、不算根自己的黑色節點數）是 3。它最少、最多有幾個內部節點？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題用節點數推高度的上界；這題反過來，固定 black-height，問節點數的範圍。
@@ -8673,7 +10408,7 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
     我用程式建出這兩棵樹，檢查過紅黑樹的性質和 black-height。
 
 
-**考古變化 2.**（改自 107 Q6(1)・代數字）用原題的結論 $h\le\log_t\frac{n+1}{2}$：minimum degree $t=100$ 的 B-tree 放 $n=2{,}000{,}000$ 個 key，高度最多多少？找一個 key 最多要讀幾個節點？
+**考古變化 2.**（改自 [107 Q6(1)](#ex-107-q6-1)・代數字）用原題的結論 $h\le\log_t\frac{n+1}{2}$：minimum degree $t=100$ 的 B-tree 放 $n=2{,}000{,}000$ 個 key，高度最多多少？找一個 key 最多要讀幾個節點？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題要證明上界；這題代數字，感受 B-tree 有多矮。
@@ -8684,7 +10419,7 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
     我用程式重算過每一步，答案一樣。
 
 
-**考古變化 3.**（改自 104 Q4(3)・量化）磁碟一頁 4096 bytes，B-tree 的一個節點剛好放一頁。每個 key 8 bytes、每個孩子指標 8 bytes（其他欄位忽略）。(a) minimum degree $t$ 最大可以設多少？(b) 放 $10^9$ 個 key 時，高度最多多少？
+**考古變化 3.**（改自 [104 Q4(3)](#ex-104-q4-3)・量化）磁碟一頁 4096 bytes，B-tree 的一個節點剛好放一頁。每個 key 8 bytes、每個孩子指標 8 bytes（其他欄位忽略）。(a) minimum degree $t$ 最大可以設多少？(b) 放 $10^9$ 個 key 時，高度最多多少？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題只要說明 B-tree 為什麼省磁碟；這題把「一個節點 ＝ 一頁」算出來。
@@ -8694,7 +10429,7 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
     我用程式重算過每一步，答案一樣。
 
 
-**考古變化 4.**（改自 104 Q4(1)、107 Q6(3)・代數字）binomial tree $B_5$：(a) 有幾個節點？高度多少？(b) 每一層各有幾個節點？(c) 根的度數是多少？根的孩子分別是哪幾種 binomial tree？
+**考古變化 4.**（改自 [104 Q4(1)](#ex-104-q4-1)、[107 Q6(3)](#ex-107-q6-3)・代數字）binomial tree $B_5$：(a) 有幾個節點？高度多少？(b) 每一層各有幾個節點？(c) 根的度數是多少？根的孩子分別是哪幾種 binomial tree？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題列性質、證明深度 $i$ 有 $\binom ki$ 個；這題代 $k=5$ 實際算。
@@ -8705,7 +10440,7 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
     我用程式照「兩棵 $B_{k-1}$ 接起來」的定義建出 $B_5$，每一層的節點數都一樣。
 
 
-**考古變化 5.**（改自 103 Q10、105 Q5(2)・代數字）一個 binomial heap 有 13 個節點，另一個有 11 個節點。(a) 兩個 heap 各由哪幾棵 binomial tree 組成？(b) 合併後由哪幾棵組成？合併時一共做了幾次「把兩棵一樣大的樹接成一棵」？
+**考古變化 5.**（改自 [103 Q10](#ex-103-q10)、[105 Q5(2)](#ex-105-q5-2)・代數字）一個 binomial heap 有 13 個節點，另一個有 11 個節點。(a) 兩個 heap 各由哪幾棵 binomial tree 組成？(b) 合併後由哪幾棵組成？合併時一共做了幾次「把兩棵一樣大的樹接成一棵」？
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：原題問合併要多久；這題實際做一次，看出合併就是**二進位加法**。
@@ -8723,7 +10458,7 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
     我用程式模擬過這個進位的過程，結果一樣。
 
 
-**考古變化 6.**（改自 103 Q8・換操作）用原題的 treap（G:4 為根；左子 B:7，B 的左子 A:10、右子 E:23，E 的左子 C:25；右子 H:5，H 的右子 K:65，K 的左子 I:73；數字小的 priority 高）。(1) 插入 (J:6) (2) 接著刪除 B
+**考古變化 6.**（改自 [103 Q8](#ex-103-q8)・換操作）用原題的 treap（G:4 為根；左子 B:7，B 的左子 A:10、右子 E:23，E 的左子 C:25；右子 H:5，H 的右子 K:65，K 的左子 I:73；數字小的 priority 高）。(1) 插入 (J:6) (2) 接著刪除 B
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：插入的位置在右半邊；還多了**刪除**：要把 B 一路往下轉到葉子再拿掉。
@@ -8752,7 +10487,7 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
     我用程式照同樣的旋轉規則插入、刪除，結果一樣。
 
 
-**考古變化 7.**（改自 101 Q9・換數字）minimum degree $t=2$（2-3-4 tree）的 B-tree，一開始是空的，用 CLRS 的插入法（往下走的時候遇到滿的節點就先分裂）依序插入 10、20、5、6、12、30、7、17。寫出最後的樹。
+**考古變化 7.**（改自 [101 Q9](#ex-101-q9)・換數字）minimum degree $t=2$（2-3-4 tree）的 B-tree，一開始是空的，用 CLRS 的插入法（往下走的時候遇到滿的節點就先分裂）依序插入 10、20、5、6、12、30、7、17。寫出最後的樹。
 
 ??? quiz "看完整解答"
     - **跟原題差在哪**：$t$ 換成 2（每個節點最多 3 個 key），從空樹開始，會遇到根分裂和「往下走時先分裂」兩種情況。

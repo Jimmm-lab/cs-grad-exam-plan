@@ -9,6 +9,7 @@ build_notes.py 建完會跑一次；有問題只列出來（不擋建置），�
 - $ 公式開頭後面或結尾前面有空白（例如 $\\lt $）：不會被當成公式，畫面上直接看到 $
 - 提示框標題裡寫 \\"：反斜線不會被拿掉，畫面上看得到
 - **粗體** 裡有單獨一個 *（例如 **B*-tree**）：粗體會配錯，畫面上露出星號
+- $ 公式裡 < 後面直接接字母（例如 $0<A<1$）：會被當成 HTML 標籤，後面的圖、段落整個排錯
 """
 import pathlib
 import re
@@ -144,6 +145,8 @@ def check_file(path):
             body = m.group(1)
             if (body[:1].isspace() or body[-1:].isspace()) and re.search(r'\\[a-zA-Z]|[\^_{}=]', body):
                 out.append((no, "$ 公式的開頭或結尾有空白，不會被當成公式", m.group(0)))
+            if re.search(r'<[A-Za-z/!?]', body):
+                out.append((no, "公式裡 < 後面直接接字母，會被當成 HTML 標籤（改寫成 \\lt）", m.group(0)))
     if block:
         check_block(block, out)
     # 表格的一列比表頭多出來的格子：Markdown 會直接丟掉

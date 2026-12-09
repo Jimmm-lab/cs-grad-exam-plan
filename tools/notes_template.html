@@ -152,11 +152,16 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 .fig .lc { fill: none; stroke: var(--ok); stroke-width: 2.2; }
 .fig .dot { fill: var(--ink); }
 .fig .grid { fill: none; stroke: var(--ex); stroke-width: 1.1; stroke-opacity: .6; }
+.fig .k { font: 600 13px var(--font-mono); }
+/* 邊上的權重：白邊蓋住線，數字才看得清楚；.on 是被選到的邊 */
+.fig .wt { font: 700 13px var(--font-mono); fill: var(--muted); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.fig .wt.on { fill: var(--accent); }
 /* 考古題英文原題：<div class="en-q" markdown="1">；別處才解的小題包在 <div class="dim" markdown="1"> */
 .en-q { margin: 10px 0 12px; padding: 10px 14px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-family: "Times New Roman", Times, "Noto Serif", serif; line-height: 1.65; }
 .en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
 .en-q p { margin: 4px 0; }
 .en-q .dim { opacity: .5; }
+.en-q .fig { margin: 8px 0; padding: 2px 0; border: 0; background: none; }
 /* 選擇題的選項框（<div class="opts"><span>A. ...</span>...）：照原題由左到右排，寬的螢幕 3 欄、手機 2 欄 */
 .en-q .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px 14px; margin: 6px 0 10px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; }
 .en-q .opts span { padding-left: 1.5em; text-indent: -1.5em; }

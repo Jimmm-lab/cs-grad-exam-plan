@@ -314,7 +314,7 @@ $$\text{所有的解}=\text{一個特解}+\text{齊次方程組的所有解}$$
 |---|---|---|
 | 有一列是 ${[0\ \cdots\ 0\mid c]}$，${c\ne0}$ | **無解** | ${\operatorname{rank}A<\operatorname{rank}[A\mid b]}$ |
 | 沒有上面那種列，每個變數都有 pivot | **唯一解** | ${\operatorname{rank}A=\operatorname{rank}[A\mid b]=n}$（變數個數） |
-| 沒有上面那種列，有自由變數 | **無限多解**，自由變數有 ${n-\operatorname{rank}A}$ 個 | ${\operatorname{rank}A=\operatorname{rank}[A\mid b]<n}$ |
+| 沒有上面那種列，有自由變數 | **無限多解**，自由變數有 ${n-\operatorname{rank}A}$ 個 | ${\operatorname{rank}A=\operatorname{rank}[A\mid b]\lt n}$ |
 
 **從 RREF 寫通解的四個動作**（Interactive Linear Algebra 的寫法）：
 
