@@ -156,6 +156,16 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 /* 邊上的權重：白邊蓋住線，數字才看得清楚；.on 是被選到的邊 */
 .fig .wt { font: 700 13px var(--font-mono); fill: var(--muted); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
 .fig .wt.on { fill: var(--accent); }
+/* 圖論的圖：面、區塊的淡色底（沒有框線）、更多顏色的粗線和虛線 */
+.fig .ra { fill: var(--accent); fill-opacity: .10; stroke: none; }
+.fig .rb { fill: var(--ex); fill-opacity: .10; stroke: none; }
+.fig .rc { fill: var(--ok); fill-opacity: .11; stroke: none; }
+.fig .rk { fill: var(--key); fill-opacity: .12; stroke: none; }
+.fig .rt { fill: var(--trap); fill-opacity: .14; stroke: none; }
+.fig .lk { fill: none; stroke: var(--key); stroke-width: 2.2; }
+.fig .lt { fill: none; stroke: var(--trap); stroke-width: 2.2; }
+.fig .da { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; }
+.fig .db { fill: none; stroke: var(--ex); stroke-width: 2; stroke-dasharray: 5 4; }
 /* 考古題英文原題：<div class="en-q" markdown="1">；別處才解的小題包在 <div class="dim" markdown="1"> */
 .en-q { margin: 10px 0 12px; padding: 10px 14px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-family: "Times New Roman", Times, "Noto Serif", serif; line-height: 1.65; }
 .en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
@@ -8112,7 +8122,7 @@ for i = 1 to 12
 <p>(c) [4%] Left coset</p>
 </div>
 </div>
-<p><strong>這題在問什麼</strong>　解釋名詞（terminologies）。(a) 問 partial ordering relation（偏序關係）是什麼。淡色的 (b) 平面圖在 <a href="#u10-3">10.3</a>，(c) 左陪集在 <a href="#ex-104-q1c">11.1</a>。</p>
+<p><strong>這題在問什麼</strong>　解釋名詞（terminologies）。(a) 問 partial ordering relation（偏序關係）是什麼。淡色的 (b) 平面圖在 <a href="#ex-104-q1b">10.3</a>，(c) 左陪集在 <a href="#ex-104-q1c">11.1</a>。</p>
 <p>解釋名詞要寫三樣：<strong>定義</strong>（精確的條件）、<strong>例子</strong>，最好再加<strong>一個容易搞混的地方</strong>。</p>
 <p><strong>怎麼解</strong></p>
 <ol>
@@ -10479,58 +10489,525 @@ for i = 1 to 12
 <h2 id="u10">單元 10：圖論基礎</h2>
 <div class="admonition key">
 <p class="admonition-title">一句話重點</p>
-<p>111–115 年幾乎沒考圖論，但 100、101、104、105、106 年都有（106 年一題 30%），而且<strong>幾乎都是證明題</strong>。先背熟名詞、握手定理、Euler 公式，再學三種證明套路：看最長的路徑、數度數、反證法。</p>
+<p>100、101、104、105、106 年都考過圖論（106 年一題就 30%），107、110–115 年只考過 115 年的 Ramsey（在 <a href="#u6-3">6.3</a>）。題目<strong>幾乎都是證明題</strong>，常用的套路只有三種：看最長的路徑、數度數、反證法。先把名詞看懂（每個名詞都配了圖），再記三個公式：握手定理、樹有 <span class="arithmatex">\(n-1\)</span> 條邊、Euler 公式 <span class="arithmatex">\(v-e+f=2\)</span>。</p>
 </div>
 <h3 id="u10-0">10.0 觀念課：點和線</h3>
-<h4 id="_85">基本名詞</h4>
-<table>
-<thead>
-<tr>
-<th>名詞</th>
-<th>意思</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>圖 <span class="arithmatex">\(G=(V,E)\)</span></td>
-<td>V 是點（vertex）的集合，E 是邊（edge）的集合</td>
-</tr>
-<tr>
-<td>簡單圖（simple graph）</td>
-<td>沒有自己連自己的邊（loop），兩點之間最多一條邊。題目沒說通常就是簡單圖</td>
-</tr>
-<tr>
-<td>度數（degree）<span class="arithmatex">\(\deg(v)\)</span></td>
-<td>連到 v 的邊有幾條</td>
-</tr>
-<tr>
-<td>路徑（path）</td>
-<td>一串相鄰的點，<strong>點不重複</strong>；長度 ＝ 邊數</td>
-</tr>
-<tr>
-<td>環（cycle）</td>
-<td>頭尾是同一點的路徑，長度至少 3</td>
-</tr>
-<tr>
-<td>連通（connected）</td>
-<td>任兩點之間都有路徑</td>
-</tr>
-<tr>
-<td>樹（tree）</td>
-<td>連通、而且沒有環</td>
-</tr>
-<tr>
-<td>葉子（leaf）</td>
-<td>度數是 1 的點</td>
-</tr>
-</tbody>
-</table>
-<p>幾種常考的圖：</p>
+<p>圖論的「圖」不是函數圖形，而是<strong>一些點，加上把某些點兩兩連起來的線</strong>。它只記錄「誰跟誰有關係」：人和朋友、城市和道路、網頁和超連結，都能畫成這種圖。這一節把考題會用到的名詞一個一個配圖講清楚，後面的證明都在用這些名詞。</p>
+<h4 id="_85">點、邊、相鄰</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="一個有 5 個點、6 條邊的圖：1 連到 2、3；2 連到 3、4；3 連到 4；4 連到 5。">
+<line class="ln" x1="83.7" y1="59" x2="156.3" y2="43"/>
+<line class="ln" x1="77.4" y1="73.9" x2="112.6" y2="130.1"/>
+<line class="ln" x1="163.8" y1="52.6" x2="126.2" y2="129.4"/>
+<line class="ln" x1="179.8" y1="50" x2="230.2" y2="102"/>
+<line class="ln" x1="133.6" y1="138.6" x2="226.4" y2="115.4"/>
+<line class="ln" x1="252.1" y1="119.1" x2="309.9" y2="152.9"/>
+<circle class="box" cx="70" cy="62" r="14"/>
+<text x="70" y="62" text-anchor="middle" dominant-baseline="central">1</text>
+<circle class="box" cx="170" cy="40" r="14"/>
+<text x="170" y="40" text-anchor="middle" dominant-baseline="central">2</text>
+<circle class="box" cx="120" cy="142" r="14"/>
+<text x="120" y="142" text-anchor="middle" dominant-baseline="central">3</text>
+<circle class="box" cx="240" cy="112" r="14"/>
+<text x="240" y="112" text-anchor="middle" dominant-baseline="central">4</text>
+<circle class="box" cx="322" cy="160" r="14"/>
+<text x="322" y="160" text-anchor="middle" dominant-baseline="central">5</text>
+<text x="300" y="40" text-anchor="middle" dominant-baseline="central" class="sm ta">點（vertex）</text>
+<line class="arw-a" x1="296" y1="52" x2="258.4" y2="93.1"/>
+<polygon class="ah-a" points="253,99 255.2,90.1 261.6,96.1"/>
+<text x="22" y="182" text-anchor="start" dominant-baseline="central" class="sm tb">邊（edge）</text>
+<line class="arw-b" x1="58" y1="170" x2="88.1" y2="117"/>
+<polygon class="ah-b" points="92,110 91.9,119.1 84.2,114.8"/>
+</svg>
+<figcaption>5 個點、6 條邊：V＝{1, 2, 3, 4, 5}，E＝{12, 13, 23, 24, 34, 45}</figcaption>
+</figure>
+
+<ul>
+<li><strong>圖（graph）</strong> 寫成 <span class="arithmatex">\(G=(V,E)\)</span>：<span class="arithmatex">\(V\)</span> 是點（vertex，也叫頂點、節點）的集合，<span class="arithmatex">\(E\)</span> 是邊（edge）的集合。</li>
+<li>每條邊連接兩個點，用兩個端點的名字來叫它：上圖的邊 24 連接點 2 和點 4。</li>
+<li>兩點之間有邊，就說它們<strong>相鄰（adjacent）</strong>，互為<strong>鄰居（neighbor）</strong>。上圖 4 的鄰居是 2、3、5；1 和 4 不相鄰。</li>
+<li>一條邊和它的兩個端點<strong>相接（incident）</strong>。「edges incident to v」就是一端在 v 的邊（<a href="#ex-101-q4">101 Q4</a> 的題目用這個字）。</li>
+<li>點數常寫成 <span class="arithmatex">\(n\)</span> 或 <span class="arithmatex">\(|V|\)</span>，邊數常寫成 <span class="arithmatex">\(m\)</span>、<span class="arithmatex">\(e\)</span> 或 <span class="arithmatex">\(|E|\)</span>。</li>
+</ul>
+<p><strong>圖只記錄誰跟誰相連</strong>。點擺在哪裡、邊畫直的還是彎的、畫得長還是短、有沒有交叉，都不重要：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 190" role="img" aria-label="同一個圖的兩種畫法：左邊照上一張的位置，右邊把 5 個點排成五邊形，誰跟誰相連完全一樣。">
+<line class="ln" x1="42.5" y1="46.5" x2="89.5" y2="33.5"/>
+<line class="ln" x1="35.3" y1="61.9" x2="56.7" y2="110.1"/>
+<line class="ln" x1="96.8" y1="41.9" x2="67.2" y2="110.1"/>
+<line class="ln" x1="106.7" y1="42.1" x2="125.3" y2="89.9"/>
+<line class="ln" x1="74.5" y1="118.3" x2="117.5" y2="105.7"/>
+<line class="ln" x1="136.1" y1="113.5" x2="155.9" y2="150.5"/>
+<circle class="box" cx="30" cy="50" r="13"/>
+<text x="30" y="50" text-anchor="middle" dominant-baseline="central">1</text>
+<circle class="box" cx="102" cy="30" r="13"/>
+<text x="102" y="30" text-anchor="middle" dominant-baseline="central">2</text>
+<circle class="box" cx="62" cy="122" r="13"/>
+<text x="62" y="122" text-anchor="middle" dominant-baseline="central">3</text>
+<circle class="box" cx="130" cy="102" r="13"/>
+<text x="130" y="102" text-anchor="middle" dominant-baseline="central">4</text>
+<circle class="box" cx="162" cy="162" r="13"/>
+<text x="162" y="162" text-anchor="middle" dominant-baseline="central">5</text>
+<line class="ln" x1="292.5" y1="41.6" x2="334.3" y2="72"/>
+<line class="ln" x1="286" y1="46.4" x2="316.8" y2="141"/>
+<line class="ln" x1="340.8" y1="92" x2="324.8" y2="141"/>
+<line class="ln" x1="334.3" y1="87.2" x2="253.7" y2="145.8"/>
+<line class="ln" x1="307.8" y1="153.4" x2="256.2" y2="153.4"/>
+<line class="ln" x1="239.2" y1="141" x2="223.2" y2="92"/>
+<circle class="box" cx="282" cy="34" r="13"/>
+<text x="282" y="34" text-anchor="middle" dominant-baseline="central">1</text>
+<circle class="box" cx="344.8" cy="79.6" r="13"/>
+<text x="344.8" y="79.6" text-anchor="middle" dominant-baseline="central">2</text>
+<circle class="box" cx="320.8" cy="153.4" r="13"/>
+<text x="320.8" y="153.4" text-anchor="middle" dominant-baseline="central">3</text>
+<circle class="box" cx="243.2" cy="153.4" r="13"/>
+<text x="243.2" y="153.4" text-anchor="middle" dominant-baseline="central">4</text>
+<circle class="box" cx="219.2" cy="79.6" r="13"/>
+<text x="219.2" y="79.6" text-anchor="middle" dominant-baseline="central">5</text>
+<text x="196" y="104" text-anchor="middle" dominant-baseline="central" class="ta">＝</text>
+</svg>
+<figcaption>左右是同一個圖：只看「誰跟誰相連」，點擺在哪裡、邊畫多長、有沒有交叉都沒關係</figcaption>
+</figure>
+
+<p>所以判斷兩張圖是不是同一個，要比的是「每個點的鄰居是誰」，不是看長相。</p>
+<h4 id="loop">loop、重邊、簡單圖</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 186" role="img" aria-label="左邊的圖在 A 有一條自己連到自己的 loop，B、C 之間有兩條邊，不是簡單圖；右邊的三角形是簡單圖。">
+<path class="la" d="M79,100 C36,62 30,150 79,113"/>
+<path class="la" d="M165.2,70.3 Q146,105 165.2,139.7"/>
+<path class="la" d="M178.8,70.3 Q198,105 178.8,139.7"/>
+<line class="ln" x1="104" y1="98.8" x2="160" y2="65.2"/>
+<line class="ln" x1="104.1" y1="113" x2="159.9" y2="145"/>
+<circle class="box" cx="92" cy="106" r="14"/>
+<text x="92" y="106" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="172" cy="58" r="14"/>
+<text x="172" y="58" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="172" cy="152" r="14"/>
+<text x="172" y="152" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="42" y="66" text-anchor="middle" dominant-baseline="central" class="sm ta">loop</text>
+<text x="196" y="106" text-anchor="start" dominant-baseline="central" class="sm ta">重邊</text>
+<text x="110" y="14" text-anchor="middle" dominant-baseline="central" class="sm">不是簡單圖</text>
+<line class="ln" x1="293.8" y1="64.6" x2="260.2" y2="133.4"/>
+<line class="ln" x1="306.2" y1="64.6" x2="339.8" y2="133.4"/>
+<line class="ln" x1="268" y1="146" x2="332" y2="146"/>
+<circle class="box" cx="300" cy="52" r="14"/>
+<text x="300" y="52" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="box" cx="254" cy="146" r="14"/>
+<text x="254" y="146" text-anchor="middle" dominant-baseline="central">E</text>
+<circle class="box" cx="346" cy="146" r="14"/>
+<text x="346" y="146" text-anchor="middle" dominant-baseline="central">F</text>
+<text x="300" y="14" text-anchor="middle" dominant-baseline="central" class="sm tc">簡單圖</text>
+</svg>
+<figcaption>左：A 有 loop（自己連自己）、B 和 C 之間有兩條邊（重邊），不是簡單圖。右：沒有 loop、兩點之間最多一條邊，是簡單圖</figcaption>
+</figure>
+
+<ul>
+<li><strong>loop</strong>：兩端是同一個點的邊（自己連自己）。</li>
+<li><strong>重邊（multiple edges）</strong>：同樣兩個點之間有兩條以上的邊。</li>
+<li><strong>簡單圖（simple graph）</strong>：沒有 loop、也沒有重邊。題目沒特別說，通常就是簡單圖。注意 loop-free 只保證沒有 loop，沒說沒有重邊（<a href="#ex-104-q6">104 Q6</a> 會碰到）。</li>
+</ul>
+<p><strong>簡單圖的兩個上限</strong>（證明題常用）：</p>
+<ul>
+<li>每個點最多連到<strong>其他</strong> <span class="arithmatex">\(n-1\)</span> 個點，所以度數（下一段）最多是 <span class="arithmatex">\(n-1\)</span>。</li>
+<li>每兩個點最多一條邊，所以整個圖最多 <span class="arithmatex">\(\binom n2\)</span> 條邊。</li>
+</ul>
+<h4 id="_86">度數</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 214" role="img" aria-label="圖 1 到 5 加上沒有邊的點 6。度數：1 是 2，2 是 3，3 是 3，4 是 3，5 是 1，6 是 0。">
+<line class="ln" x1="83.7" y1="59" x2="156.3" y2="43"/>
+<line class="ln" x1="77.4" y1="73.9" x2="112.6" y2="130.1"/>
+<line class="ln" x1="163.8" y1="52.6" x2="126.2" y2="129.4"/>
+<line class="ln" x1="179.8" y1="50" x2="230.2" y2="102"/>
+<line class="ln" x1="133.6" y1="138.6" x2="226.4" y2="115.4"/>
+<line class="ln" x1="252.1" y1="119.1" x2="309.9" y2="152.9"/>
+<circle class="box" cx="70" cy="62" r="14"/>
+<text x="70" y="62" text-anchor="middle" dominant-baseline="central">1</text>
+<circle class="box" cx="170" cy="40" r="14"/>
+<text x="170" y="40" text-anchor="middle" dominant-baseline="central">2</text>
+<circle class="box" cx="120" cy="142" r="14"/>
+<text x="120" y="142" text-anchor="middle" dominant-baseline="central">3</text>
+<circle class="box" cx="240" cy="112" r="14"/>
+<text x="240" y="112" text-anchor="middle" dominant-baseline="central">4</text>
+<circle class="box" cx="322" cy="160" r="14"/>
+<text x="322" y="160" text-anchor="middle" dominant-baseline="central">5</text>
+<circle class="box" cx="318" cy="54" r="14"/>
+<text x="318" y="54" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="44" y="50" text-anchor="middle" dominant-baseline="central" class="tb">2</text>
+<text x="194" y="24" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="94" y="154" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="242" y="84" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="346" y="174" text-anchor="middle" dominant-baseline="central" class="ta">1</text>
+<text x="318" y="82" text-anchor="middle" dominant-baseline="central" class="tb">0</text>
+<text x="180" y="200" text-anchor="middle" dominant-baseline="central" class="sm">2＋3＋3＋3＋1＋0 ＝ 12 ＝ 2 × 6 條邊</text>
+</svg>
+<figcaption>點旁邊的數字是度數（紅色是奇數、藍色是偶數）。6 沒有邊，度數 0，叫孤立點；5 只有一條邊，度數 1</figcaption>
+</figure>
+
+<p><strong>度數（degree）</strong> <span class="arithmatex">\(\deg(v)\)</span>：一端在 v 的邊有幾條（loop 的兩端都在 v，算 2）。看點旁邊伸出幾條線就好。</p>
+<ul>
+<li>度數 0 的點叫<strong>孤立點（isolated vertex）</strong>，上圖的 6。</li>
+<li>度數 1 的點叫<strong>葉子（leaf）</strong>，上圖的 5。樹的題目一直在用這個名詞。</li>
+<li>最小度數寫成 <span class="arithmatex">\(\delta(G)\)</span>，最大度數寫成 <span class="arithmatex">\(\Delta(G)\)</span>。上圖 <span class="arithmatex">\(\delta=0\)</span>、<span class="arithmatex">\(\Delta=3\)</span>。「minimum degree ≥ k」（<a href="#ex-101-q4">101 Q4</a>）就是每個點都至少連出 k 條邊。</li>
+</ul>
+<h4 id="_87">握手定理：度數加起來是邊數的兩倍</h4>
+<div class="arithmatex">\[\sum_{v\in V}\deg(v)=2|E|\]</div>
+<figure class="fig">
+<svg viewBox="0 0 360 206" role="img" aria-label="同一個圖，每條邊靠近兩個端點的地方各畫一個紅點，一共 12 個紅點。">
+<line class="ln" x1="83.7" y1="59" x2="156.3" y2="43"/>
+<line class="ln" x1="77.4" y1="73.9" x2="112.6" y2="130.1"/>
+<line class="ln" x1="163.8" y1="52.6" x2="126.2" y2="129.4"/>
+<line class="ln" x1="179.8" y1="50" x2="230.2" y2="102"/>
+<line class="ln" x1="133.6" y1="138.6" x2="226.4" y2="115.4"/>
+<line class="ln" x1="252.1" y1="119.1" x2="309.9" y2="152.9"/>
+<circle class="box" cx="70" cy="62" r="14"/>
+<text x="70" y="62" text-anchor="middle" dominant-baseline="central">1</text>
+<circle class="box" cx="170" cy="40" r="14"/>
+<text x="170" y="40" text-anchor="middle" dominant-baseline="central">2</text>
+<circle class="box" cx="120" cy="142" r="14"/>
+<text x="120" y="142" text-anchor="middle" dominant-baseline="central">3</text>
+<circle class="box" cx="240" cy="112" r="14"/>
+<text x="240" y="112" text-anchor="middle" dominant-baseline="central">4</text>
+<circle class="box" cx="322" cy="160" r="14"/>
+<text x="322" y="160" text-anchor="middle" dominant-baseline="central">5</text>
+<circle class="ah-a" cx="91.5" cy="57.3" r="4"/>
+<circle class="ah-a" cx="148.5" cy="44.7" r="4"/>
+<circle class="ah-a" cx="81.7" cy="80.7" r="4"/>
+<circle class="ah-a" cx="108.3" cy="123.3" r="4"/>
+<circle class="ah-a" cx="160.3" cy="59.8" r="4"/>
+<circle class="ah-a" cx="129.7" cy="122.2" r="4"/>
+<circle class="ah-a" cx="185.3" cy="55.8" r="4"/>
+<circle class="ah-a" cx="224.7" cy="96.2" r="4"/>
+<circle class="ah-a" cx="141.3" cy="136.7" r="4"/>
+<circle class="ah-a" cx="218.7" cy="117.3" r="4"/>
+<circle class="ah-a" cx="259" cy="123.1" r="4"/>
+<circle class="ah-a" cx="303" cy="148.9" r="4"/>
+<text x="180" y="194" text-anchor="middle" dominant-baseline="central" class="sm">紅點一共 12 個 ＝ 6 條邊 × 每條 2 個</text>
+</svg>
+<figcaption>每條邊在兩端各點一個紅點：一個點旁邊有幾個紅點，度數就是多少。所以度數全部加起來，就是紅點的總數 2 × 邊數</figcaption>
+</figure>
+
+<p><strong>為什麼</strong>：在每條邊的兩端各畫一個紅點。一個點的度數，就是它旁邊有幾個紅點，所以全部的度數加起來 ＝ 紅點總數。另一方面，每條邊剛好 2 個紅點，紅點總數 ＝ <span class="arithmatex">\(2|E|\)</span>。同一堆紅點用兩種方法數，結果一定一樣。</p>
+<p>名字的由來：一群人互相握手，每握一次手，兩個人各算一次，所以「每個人握手次數的總和」是握手次數的兩倍。</p>
+<p><strong>推論：度數是奇數的點一定有偶數個。</strong> 度數總和是偶數。度數是偶數的那些點加起來是偶數，所以度數是奇數的那些點加起來也是偶數；一堆奇數加起來要是偶數，個數一定是偶數。上圖奇數度的點是 2、3、4、5，四個。</p>
+<p><strong>常見用法</strong>：</p>
+<ul>
+<li>知道度數求邊數：邊數 ＝ 度數總和 ÷ 2。</li>
+<li>判斷一組度數畫不畫得出來：總和是奇數就一定畫不出來。</li>
+<li>算特殊圖的邊數（下面的 <span class="arithmatex">\(K_n\)</span>、<span class="arithmatex">\(Q_k\)</span>）。</li>
+</ul>
+<p><strong>T-1.</strong> 一個圖有 5 個點，度數分別是 3、3、2、2、1，畫得出來嗎？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>畫不出來</strong>。度數加起來 <span class="arithmatex">\(3+3+2+2+1=11\)</span> 是奇數，但握手定理說總和一定是 <span class="arithmatex">\(2|E|\)</span>（偶數）。換個說法：度數是奇數的點有 3、3、1 三個，奇數個，不可能。</p>
+</details>
+<h4 id="_88">走法、路徑、環</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="三個同樣的梯子形圖。左邊標出路徑 A B C D E；中間標出環 B C D E B；右邊標出走法 A B E D C B，B 走了兩次。">
+<line class="la" x1="31" y1="42" x2="49" y2="42"/>
+<line class="la" x1="71" y1="42" x2="89" y2="42"/>
+<line class="la" x1="100" y1="53" x2="100" y2="83"/>
+<line class="la" x1="89" y1="94" x2="71" y2="94"/>
+<line class="ln" x1="49" y1="94" x2="31" y2="94"/>
+<line class="ln" x1="20" y1="83" x2="20" y2="53"/>
+<line class="ln" x1="60" y1="53" x2="60" y2="83"/>
+<circle class="box" cx="20" cy="42" r="11"/>
+<text x="20" y="42" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+<circle class="box" cx="60" cy="42" r="11"/>
+<text x="60" y="42" text-anchor="middle" dominant-baseline="central" class="k">B</text>
+<circle class="box" cx="100" cy="42" r="11"/>
+<text x="100" y="42" text-anchor="middle" dominant-baseline="central" class="k">C</text>
+<circle class="box" cx="20" cy="94" r="11"/>
+<text x="20" y="94" text-anchor="middle" dominant-baseline="central" class="k">F</text>
+<circle class="box" cx="60" cy="94" r="11"/>
+<text x="60" y="94" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+<circle class="box" cx="100" cy="94" r="11"/>
+<text x="100" y="94" text-anchor="middle" dominant-baseline="central" class="k">D</text>
+<text x="60" y="12" text-anchor="middle" dominant-baseline="central" class="sm">路徑（path）</text>
+<text x="60" y="126" text-anchor="middle" dominant-baseline="central" class="sm mono">A→B→C→D→E</text>
+<text x="60" y="143" text-anchor="middle" dominant-baseline="central" class="sm">長度 4</text>
+<line class="ln" x1="151" y1="42" x2="169" y2="42"/>
+<line class="lb" x1="191" y1="42" x2="209" y2="42"/>
+<line class="lb" x1="220" y1="53" x2="220" y2="83"/>
+<line class="lb" x1="209" y1="94" x2="191" y2="94"/>
+<line class="ln" x1="169" y1="94" x2="151" y2="94"/>
+<line class="ln" x1="140" y1="83" x2="140" y2="53"/>
+<line class="lb" x1="180" y1="53" x2="180" y2="83"/>
+<circle class="box" cx="140" cy="42" r="11"/>
+<text x="140" y="42" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+<circle class="box" cx="180" cy="42" r="11"/>
+<text x="180" y="42" text-anchor="middle" dominant-baseline="central" class="k">B</text>
+<circle class="box" cx="220" cy="42" r="11"/>
+<text x="220" y="42" text-anchor="middle" dominant-baseline="central" class="k">C</text>
+<circle class="box" cx="140" cy="94" r="11"/>
+<text x="140" y="94" text-anchor="middle" dominant-baseline="central" class="k">F</text>
+<circle class="box" cx="180" cy="94" r="11"/>
+<text x="180" y="94" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+<circle class="box" cx="220" cy="94" r="11"/>
+<text x="220" y="94" text-anchor="middle" dominant-baseline="central" class="k">D</text>
+<text x="180" y="12" text-anchor="middle" dominant-baseline="central" class="sm">環（cycle）</text>
+<text x="180" y="126" text-anchor="middle" dominant-baseline="central" class="sm mono">B→C→D→E→B</text>
+<text x="180" y="143" text-anchor="middle" dominant-baseline="central" class="sm">長度 4</text>
+<line class="lt" x1="271" y1="42" x2="289" y2="42"/>
+<line class="lt" x1="311" y1="42" x2="329" y2="42"/>
+<line class="lt" x1="340" y1="53" x2="340" y2="83"/>
+<line class="lt" x1="329" y1="94" x2="311" y2="94"/>
+<line class="ln" x1="289" y1="94" x2="271" y2="94"/>
+<line class="ln" x1="260" y1="83" x2="260" y2="53"/>
+<line class="lt" x1="300" y1="53" x2="300" y2="83"/>
+<text x="280" y="42" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+<text x="320" y="42" text-anchor="middle" dominant-baseline="central" class="wt on">5</text>
+<text x="340" y="68" text-anchor="middle" dominant-baseline="central" class="wt on">4</text>
+<text x="320" y="94" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+<text x="300" y="68" text-anchor="middle" dominant-baseline="central" class="wt on">2</text>
+<circle class="box" cx="260" cy="42" r="11"/>
+<text x="260" y="42" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+<circle class="ft" cx="300" cy="42" r="11"/>
+<text x="300" y="42" text-anchor="middle" dominant-baseline="central" class="k">B</text>
+<circle class="box" cx="340" cy="42" r="11"/>
+<text x="340" y="42" text-anchor="middle" dominant-baseline="central" class="k">C</text>
+<circle class="box" cx="260" cy="94" r="11"/>
+<text x="260" y="94" text-anchor="middle" dominant-baseline="central" class="k">F</text>
+<circle class="box" cx="300" cy="94" r="11"/>
+<text x="300" y="94" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+<circle class="box" cx="340" cy="94" r="11"/>
+<text x="340" y="94" text-anchor="middle" dominant-baseline="central" class="k">D</text>
+<text x="300" y="12" text-anchor="middle" dominant-baseline="central" class="sm">走法（walk）</text>
+<text x="300" y="126" text-anchor="middle" dominant-baseline="central" class="sm mono">A→B→E→D→C→B</text>
+<text x="300" y="143" text-anchor="middle" dominant-baseline="central" class="sm tt">B 經過兩次</text>
+</svg>
+<figcaption>左：路徑，點都不重複；中：環，繞一圈回到起點；右：走法可以重複（B 經過兩次，邊上的數字是順序），所以不是路徑。長度都是數邊數</figcaption>
+</figure>
+
+<p>沿著邊從一個點走到另一個點，依照「能不能重複」分成三種。上圖三張是同一個圖（6 個點、7 條邊，長得像梯子），各標一種：</p>
+<ul>
+<li><strong>走法（walk）</strong>：沿著邊一步一步走，點和邊都可以重複。右圖 A→B→E→D→C→B，B 經過兩次。</li>
+<li><strong>路徑（path）</strong>：<strong>點都不重複</strong>的走法。左圖 A→B→C→D→E。</li>
+<li><strong>環（cycle）</strong>：走一圈回到起點，除了起點＝終點，其他點都不重複。中圖 B→C→D→E→B。簡單圖的環至少 3 個點（兩個點之間只有一條邊，繞不回來）。</li>
+</ul>
+<p><strong>長度（length）</strong> 是走過幾條<strong>邊</strong>，不是幾個點：路徑 <span class="arithmatex">\(v_0,v_1,\dots,v_k\)</span> 有 <span class="arithmatex">\(k+1\)</span> 個點，長度是 <span class="arithmatex">\(k\)</span>。上圖的路徑和環長度都是 4，走法是 5。</p>
+<p>頭尾是同一點的走法叫<strong>封閉走法（closed walk）</strong>；環就是「中間沒有重複的點」的封閉走法（<a href="#ex-106-q4">106 Q4</a> 會用到）。</p>
+<h4 id="_89">連通、連通分量</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 192" role="img" aria-label="一個不連通的圖：A、B、C 連成三角形；D、E 一條邊；F 單獨一個點。">
+<ellipse class="rb" cx="86" cy="86" rx="74" ry="64"/>
+<ellipse class="rc" cx="224" cy="92" rx="52" ry="62"/>
+<circle class="rk" cx="322" cy="92" r="30"/>
+<line class="ln" x1="57.6" y1="66.9" x2="108.4" y2="55.1"/>
+<line class="ln" x1="117.2" y1="65.1" x2="98.8" y2="114.9"/>
+<line class="ln" x1="84.9" y1="117.4" x2="53.1" y2="80.6"/>
+<line class="ln" x1="208.4" y1="71.2" x2="239.6" y2="112.8"/>
+<circle class="box" cx="44" cy="70" r="14"/>
+<text x="44" y="70" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="122" cy="52" r="14"/>
+<text x="122" y="52" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="94" cy="128" r="14"/>
+<text x="94" y="128" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="200" cy="60" r="14"/>
+<text x="200" y="60" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="box" cx="248" cy="124" r="14"/>
+<text x="248" y="124" text-anchor="middle" dominant-baseline="central">E</text>
+<circle class="box" cx="322" cy="92" r="14"/>
+<text x="322" y="92" text-anchor="middle" dominant-baseline="central">F</text>
+<text x="86" y="172" text-anchor="middle" dominant-baseline="central" class="sm tb">{A, B, C}</text>
+<text x="224" y="172" text-anchor="middle" dominant-baseline="central" class="sm tc">{D, E}</text>
+<text x="322" y="172" text-anchor="middle" dominant-baseline="central" class="sm tk">{F}</text>
+</svg>
+<figcaption>這個圖不連通，分成 3 個連通分量：{A, B, C}、{D, E}、{F}。同一塊裡互相走得到，不同塊之間沒有任何邊</figcaption>
+</figure>
+
+<ul>
+<li><strong>連通（connected）</strong>：任兩點之間都有路徑（走得到）。</li>
+<li>不連通的圖會分成好幾塊，每一塊叫一個<strong>連通分量（connected component）</strong>：同一塊裡的點互相走得到，不同塊之間<strong>沒有任何邊</strong>。上圖有 3 個連通分量；單獨一個點（F）也算一塊。</li>
+</ul>
+<p>證明題常這樣用：「假設 G 不連通」→ 取兩個在不同分量的點 x、y → x 的鄰居只能在 x 自己那一塊（<a href="#ex-104-q6">104 Q6</a>）。</p>
+<h4 id="_90">常見的圖</h4>
+<p><strong>完全圖 <span class="arithmatex">\(K_n\)</span></strong>：n 個點，每兩點之間都有一條邊。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="完全圖 K1 到 K5：K1 一個點；K2 兩點一條邊；K3 三角形；K4 正方形加兩條對角線；K5 五邊形加五角星。">
+<circle class="dot" cx="24" cy="64" r="5"/>
+<text x="24" y="118" text-anchor="middle" dominant-baseline="central">K₁</text>
+<text x="24" y="140" text-anchor="middle" dominant-baseline="central" class="sm">0 條</text>
+<line class="ln" x1="67" y1="64" x2="93" y2="64"/>
+<circle class="dot" cx="62" cy="64" r="5"/>
+<circle class="dot" cx="98" cy="64" r="5"/>
+<text x="80" y="118" text-anchor="middle" dominant-baseline="central">K₂</text>
+<text x="80" y="140" text-anchor="middle" dominant-baseline="central" class="sm">1 條</text>
+<line class="ln" x1="154.5" y1="44.3" x2="173.7" y2="77.7"/>
+<line class="ln" x1="149.5" y1="44.3" x2="130.3" y2="77.7"/>
+<line class="ln" x1="171.2" y1="82" x2="132.8" y2="82"/>
+<circle class="dot" cx="152" cy="40" r="5"/>
+<circle class="dot" cx="176.2" cy="82" r="5"/>
+<circle class="dot" cx="127.8" cy="82" r="5"/>
+<text x="152" y="118" text-anchor="middle" dominant-baseline="central">K₃</text>
+<text x="152" y="140" text-anchor="middle" dominant-baseline="central" class="sm">3 條</text>
+<line class="ln" x1="216.4" y1="41.4" x2="251.6" y2="41.4"/>
+<line class="ln" x1="214.9" y1="44.9" x2="253.1" y2="83.1"/>
+<line class="ln" x1="211.4" y1="46.4" x2="211.4" y2="81.6"/>
+<line class="ln" x1="256.6" y1="46.4" x2="256.6" y2="81.6"/>
+<line class="ln" x1="253.1" y1="44.9" x2="214.9" y2="83.1"/>
+<line class="ln" x1="251.6" y1="86.6" x2="216.4" y2="86.6"/>
+<circle class="dot" cx="211.4" cy="41.4" r="5"/>
+<circle class="dot" cx="256.6" cy="41.4" r="5"/>
+<circle class="dot" cx="256.6" cy="86.6" r="5"/>
+<circle class="dot" cx="211.4" cy="86.6" r="5"/>
+<text x="234" y="118" text-anchor="middle" dominant-baseline="central">K₄</text>
+<text x="234" y="140" text-anchor="middle" dominant-baseline="central" class="sm">6 條</text>
+<line class="ln" x1="322" y1="34.9" x2="346.3" y2="52.6"/>
+<line class="ln" x1="319.5" y1="36.8" x2="336.4" y2="88.8"/>
+<line class="ln" x1="316.5" y1="36.8" x2="299.6" y2="88.8"/>
+<line class="ln" x1="314" y1="34.9" x2="289.7" y2="52.6"/>
+<line class="ln" x1="348.8" y1="60.2" x2="339.5" y2="88.8"/>
+<line class="ln" x1="346.3" y1="58.4" x2="302.1" y2="90.6"/>
+<line class="ln" x1="345.3" y1="55.5" x2="290.7" y2="55.5"/>
+<line class="ln" x1="333" y1="93.5" x2="303" y2="93.5"/>
+<line class="ln" x1="333.9" y1="90.6" x2="289.7" y2="58.4"/>
+<line class="ln" x1="296.5" y1="88.8" x2="287.2" y2="60.2"/>
+<circle class="dot" cx="318" cy="32" r="5"/>
+<circle class="dot" cx="350.3" cy="55.5" r="5"/>
+<circle class="dot" cx="338" cy="93.5" r="5"/>
+<circle class="dot" cx="298" cy="93.5" r="5"/>
+<circle class="dot" cx="285.7" cy="55.5" r="5"/>
+<text x="318" y="118" text-anchor="middle" dominant-baseline="central">K₅</text>
+<text x="318" y="140" text-anchor="middle" dominant-baseline="central" class="sm">10 條</text>
+</svg>
+<figcaption>完全圖 Kₙ：每兩點都連一條邊。n 個點挑 2 個，共 C(n,2)＝n(n−1)/2 條邊</figcaption>
+</figure>
+
+<p><strong>完全二分圖 <span class="arithmatex">\(K_{m,n}\)</span></strong>：點分成兩群，一群 m 個、一群 n 個；<strong>不同群</strong>的每兩點都有邊，<strong>同一群</strong>裡完全沒有邊。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 172" role="img" aria-label="完全二分圖 K2,3 和 K3,3：上排的點連到下排的每一個點，同一排的點不相連。">
+<line class="ln" x1="53.7" y1="52.3" x2="32.3" y2="113.7"/>
+<line class="ln" x1="62.3" y1="52.3" x2="83.7" y2="113.7"/>
+<line class="ln" x1="67.4" y1="49" x2="138.6" y2="117"/>
+<line class="ln" x1="108.6" y1="49" x2="37.4" y2="117"/>
+<line class="ln" x1="113.7" y1="52.3" x2="92.3" y2="113.7"/>
+<line class="ln" x1="122.3" y1="52.3" x2="143.7" y2="113.7"/>
+<circle class="fb" cx="58" cy="40" r="13"/>
+<text x="58" y="40" text-anchor="middle" dominant-baseline="central" class="k">a1</text>
+<circle class="fb" cx="118" cy="40" r="13"/>
+<text x="118" y="40" text-anchor="middle" dominant-baseline="central" class="k">a2</text>
+<circle class="fc" cx="28" cy="126" r="13"/>
+<text x="28" y="126" text-anchor="middle" dominant-baseline="central" class="k">b1</text>
+<circle class="fc" cx="88" cy="126" r="13"/>
+<text x="88" y="126" text-anchor="middle" dominant-baseline="central" class="k">b2</text>
+<circle class="fc" cx="148" cy="126" r="13"/>
+<text x="148" y="126" text-anchor="middle" dominant-baseline="central" class="k">b3</text>
+<line class="ln" x1="216" y1="53" x2="216" y2="113"/>
+<line class="ln" x1="223.4" y1="50.7" x2="268.6" y2="115.3"/>
+<line class="ln" x1="226.6" y1="47.6" x2="325.4" y2="118.4"/>
+<line class="ln" x1="268.6" y1="50.7" x2="223.4" y2="115.3"/>
+<line class="ln" x1="276" y1="53" x2="276" y2="113"/>
+<line class="ln" x1="283.4" y1="50.7" x2="328.6" y2="115.3"/>
+<line class="ln" x1="325.4" y1="47.6" x2="226.6" y2="118.4"/>
+<line class="ln" x1="328.6" y1="50.7" x2="283.4" y2="115.3"/>
+<line class="ln" x1="336" y1="53" x2="336" y2="113"/>
+<circle class="fb" cx="216" cy="40" r="13"/>
+<text x="216" y="40" text-anchor="middle" dominant-baseline="central" class="k">a1</text>
+<circle class="fb" cx="276" cy="40" r="13"/>
+<text x="276" y="40" text-anchor="middle" dominant-baseline="central" class="k">a2</text>
+<circle class="fb" cx="336" cy="40" r="13"/>
+<text x="336" y="40" text-anchor="middle" dominant-baseline="central" class="k">a3</text>
+<circle class="fc" cx="216" cy="126" r="13"/>
+<text x="216" y="126" text-anchor="middle" dominant-baseline="central" class="k">b1</text>
+<circle class="fc" cx="276" cy="126" r="13"/>
+<text x="276" y="126" text-anchor="middle" dominant-baseline="central" class="k">b2</text>
+<circle class="fc" cx="336" cy="126" r="13"/>
+<text x="336" y="126" text-anchor="middle" dominant-baseline="central" class="k">b3</text>
+<text x="88" y="160" text-anchor="middle" dominant-baseline="central" class="sm">K₂,₃：2 × 3 ＝ 6 條</text>
+<text x="276" y="160" text-anchor="middle" dominant-baseline="central" class="sm">K₃,₃：3 × 3 ＝ 9 條</text>
+</svg>
+<figcaption>完全二分圖 Kₘ,ₙ：點分成兩群（藍 m 個、綠 n 個），不同群的每兩點都相連，同一群完全不連</figcaption>
+</figure>
+
+<p><strong>路徑 <span class="arithmatex">\(P_n\)</span>、環 <span class="arithmatex">\(C_n\)</span></strong>：n 個點排成一直線，或圍成一圈。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 172" role="img" aria-label="左邊是路徑圖 P5：5 個點排成一條線。右邊是環圖 C6：6 個點圍成一圈。">
+<line class="ln" x1="33" y1="78" x2="45" y2="78"/>
+<line class="ln" x1="67" y1="78" x2="79" y2="78"/>
+<line class="ln" x1="101" y1="78" x2="113" y2="78"/>
+<line class="ln" x1="135" y1="78" x2="147" y2="78"/>
+<circle class="box" cx="22" cy="78" r="11"/>
+<circle class="box" cx="56" cy="78" r="11"/>
+<circle class="box" cx="90" cy="78" r="11"/>
+<circle class="box" cx="124" cy="78" r="11"/>
+<circle class="box" cx="158" cy="78" r="11"/>
+<line class="ln" x1="285.5" y1="29.5" x2="313.2" y2="45.5"/>
+<line class="ln" x1="322.8" y1="62" x2="322.8" y2="94"/>
+<line class="ln" x1="313.2" y1="110.5" x2="285.5" y2="126.5"/>
+<line class="ln" x1="266.5" y1="126.5" x2="238.8" y2="110.5"/>
+<line class="ln" x1="229.2" y1="94" x2="229.2" y2="62"/>
+<line class="ln" x1="238.8" y1="45.5" x2="266.5" y2="29.5"/>
+<circle class="box" cx="276" cy="24" r="11"/>
+<circle class="box" cx="322.8" cy="51" r="11"/>
+<circle class="box" cx="322.8" cy="105" r="11"/>
+<circle class="box" cx="276" cy="132" r="11"/>
+<circle class="box" cx="229.2" cy="105" r="11"/>
+<circle class="box" cx="229.2" cy="51" r="11"/>
+<text x="90" y="156" text-anchor="middle" dominant-baseline="central" class="sm">P₅：5 個點、4 條邊</text>
+<text x="276" y="156" text-anchor="middle" dominant-baseline="central" class="sm">C₆：6 個點、6 條邊</text>
+</svg>
+<figcaption>路徑圖 Pₙ：n 個點排成一條線，n−1 條邊。環圖 Cₙ：n 個點圍成一圈，n 條邊</figcaption>
+</figure>
+
+<p><strong>k-cube <span class="arithmatex">\(Q_k\)</span></strong>（超立方體）：點是長度 k 的 0/1 字串，兩個字串<strong>剛好差一個位元</strong>就相連。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="Q1 是兩個點 0、1 一條邊；Q2 是 00、10、11、01 圍成的正方形；Q3 是 8 個 3 位元字串組成的立方體。">
+<line class="ln" x1="26" y1="65" x2="26" y2="121"/>
+<circle class="box" cx="26" cy="52" r="13"/>
+<text x="26" y="52" text-anchor="middle" dominant-baseline="central" class="k">0</text>
+<circle class="box" cx="26" cy="134" r="13"/>
+<text x="26" y="134" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<line class="ln" x1="92" y1="52" x2="136" y2="52"/>
+<line class="ln" x1="78" y1="66" x2="78" y2="120"/>
+<line class="ln" x1="150" y1="66" x2="150" y2="120"/>
+<line class="ln" x1="92" y1="134" x2="136" y2="134"/>
+<circle class="box" cx="78" cy="52" r="14"/>
+<text x="78" y="52" text-anchor="middle" dominant-baseline="central" class="k">00</text>
+<circle class="box" cx="150" cy="52" r="14"/>
+<text x="150" y="52" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<circle class="box" cx="78" cy="134" r="14"/>
+<text x="78" y="134" text-anchor="middle" dominant-baseline="central" class="k">01</text>
+<circle class="box" cx="150" cy="134" r="14"/>
+<text x="150" y="134" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<line class="ln" x1="211" y1="160" x2="269" y2="160"/>
+<line class="ln" x1="196" y1="145" x2="196" y2="87"/>
+<line class="ln" x1="208.7" y1="152.1" x2="241.3" y2="131.9"/>
+<line class="ln" x1="284" y1="145" x2="284" y2="87"/>
+<line class="ln" x1="296.7" y1="152.1" x2="329.3" y2="131.9"/>
+<line class="ln" x1="211" y1="72" x2="269" y2="72"/>
+<line class="ln" x1="208.7" y1="64.1" x2="241.3" y2="43.9"/>
+<line class="ln" x1="269" y1="124" x2="327" y2="124"/>
+<line class="ln" x1="254" y1="109" x2="254" y2="51"/>
+<line class="ln" x1="296.7" y1="64.1" x2="329.3" y2="43.9"/>
+<line class="ln" x1="342" y1="109" x2="342" y2="51"/>
+<line class="ln" x1="269" y1="36" x2="327" y2="36"/>
+<circle class="box" cx="196" cy="160" r="15"/>
+<text x="196" y="160" text-anchor="middle" dominant-baseline="central" class="k">000</text>
+<circle class="box" cx="284" cy="160" r="15"/>
+<text x="284" y="160" text-anchor="middle" dominant-baseline="central" class="k">100</text>
+<circle class="box" cx="196" cy="72" r="15"/>
+<text x="196" y="72" text-anchor="middle" dominant-baseline="central" class="k">010</text>
+<circle class="box" cx="284" cy="72" r="15"/>
+<text x="284" y="72" text-anchor="middle" dominant-baseline="central" class="k">110</text>
+<circle class="box" cx="254" cy="124" r="15"/>
+<text x="254" y="124" text-anchor="middle" dominant-baseline="central" class="k">001</text>
+<circle class="box" cx="342" cy="124" r="15"/>
+<text x="342" y="124" text-anchor="middle" dominant-baseline="central" class="k">101</text>
+<circle class="box" cx="254" cy="36" r="15"/>
+<text x="254" y="36" text-anchor="middle" dominant-baseline="central" class="k">011</text>
+<circle class="box" cx="342" cy="36" r="15"/>
+<text x="342" y="36" text-anchor="middle" dominant-baseline="central" class="k">111</text>
+<text x="26" y="180" text-anchor="middle" dominant-baseline="central" class="sm">Q₁</text>
+<text x="114" y="180" text-anchor="middle" dominant-baseline="central" class="sm">Q₂</text>
+<text x="270" y="186" text-anchor="middle" dominant-baseline="central" class="sm">Q₃</text>
+</svg>
+<figcaption>Qₖ 的點是長度 k 的 0/1 字串，剛好差一個位元就相連。Q₃ 有 2³＝8 個點、12 條邊，畫出來就是一個立方體</figcaption>
+</figure>
+
 <table>
 <thead>
 <tr>
 <th>圖</th>
-<th>長什麼樣子</th>
 <th>點數</th>
 <th>邊數</th>
 </tr>
@@ -10538,55 +11015,141 @@ for i = 1 to 12
 <tbody>
 <tr>
 <td>完全圖 <span class="arithmatex">\(K_n\)</span></td>
-<td>每兩點都有一條邊</td>
 <td><span class="arithmatex">\(n\)</span></td>
 <td><span class="arithmatex">\(\binom n2=\frac{n(n-1)}2\)</span></td>
 </tr>
 <tr>
 <td>完全二分圖 <span class="arithmatex">\(K_{m,n}\)</span></td>
-<td>點分成 m 個和 n 個兩群，<strong>不同群的每兩點都有邊，同群沒有</strong></td>
 <td><span class="arithmatex">\(m+n\)</span></td>
 <td><span class="arithmatex">\(mn\)</span></td>
 </tr>
 <tr>
-<td><span class="arithmatex">\(k\)</span>-cube <span class="arithmatex">\(Q_k\)</span></td>
-<td>點是長度 k 的二進位字串，剛好差一個位元就相鄰</td>
-<td><span class="arithmatex">\(2^k\)</span></td>
-<td><span class="arithmatex">\(k\cdot2^{k-1}\)</span></td>
-</tr>
-<tr>
 <td>路徑 <span class="arithmatex">\(P_n\)</span></td>
-<td>n 個點排成一直線</td>
 <td><span class="arithmatex">\(n\)</span></td>
 <td><span class="arithmatex">\(n-1\)</span></td>
 </tr>
 <tr>
-<td>環 <span class="arithmatex">\(C_n\)</span></td>
-<td>n 個點圍成一圈</td>
+<td>環 <span class="arithmatex">\(C_n\)</span>（<span class="arithmatex">\(n\ge3\)</span>）</td>
 <td><span class="arithmatex">\(n\)</span></td>
 <td><span class="arithmatex">\(n\)</span></td>
 </tr>
+<tr>
+<td>k-cube <span class="arithmatex">\(Q_k\)</span></td>
+<td><span class="arithmatex">\(2^k\)</span></td>
+<td><span class="arithmatex">\(k\cdot2^{k-1}\)</span></td>
+</tr>
 </tbody>
 </table>
-<p><strong>補圖（complement）<span class="arithmatex">\(\bar G\)</span></strong>：同樣的點，原本沒有邊的地方畫上邊、原本有邊的拿掉。所以 <span class="arithmatex">\(|E(G)|+|E(\bar G)|=\binom n2\)</span>。</p>
-<h4 id="_86">握手定理：度數加起來是邊數的兩倍</h4>
-<div class="arithmatex">\[\sum_{v\in V}\deg(v)=2|E|\]</div>
-<p><strong>為什麼</strong>：一群人握手，每握一次手，兩個人各算一次。每條邊有兩個端點，算度數時被兩端各算一次。</p>
-<p><strong>推論：度數是奇數的點一定有偶數個</strong>。度數總和是偶數，奇數要成對出現加起來才會是偶數。</p>
-<p><strong>小例子</strong>：<span class="arithmatex">\(K_n\)</span> 每個點連到其他 <span class="arithmatex">\(n-1\)</span> 個點，度數總和 <span class="arithmatex">\(n(n-1)=2|E|\)</span>，所以 <span class="arithmatex">\(|E|=\frac{n(n-1)}2\)</span>。<span class="arithmatex">\(Q_k\)</span> 每個點度數 k（改 k 個位元中的一個），<span class="arithmatex">\(k\cdot2^k=2|E|\)</span>，所以 <span class="arithmatex">\(|E|=k\cdot2^{k-1}\)</span>。</p>
-<h4 id="n-n1">樹：n 個點剛好 n−1 條邊</h4>
+<p><strong>邊數怎麼來的</strong>：</p>
 <ul>
-<li><strong>連通、沒有環、n−1 條邊</strong>：三個條件任兩個成立，第三個就成立。</li>
-<li>任兩點之間<strong>剛好一條</strong>路徑；拿掉任何一條邊就不連通；加上任何一條邊就有環。</li>
+<li><strong><span class="arithmatex">\(K_n\)</span></strong>：每兩點一條邊，等於從 n 個點挑 2 個：<span class="arithmatex">\(\binom n2\)</span>。用握手定理也行：每個點連到其他 <span class="arithmatex">\(n-1\)</span> 個點，度數總和 <span class="arithmatex">\(n(n-1)=2|E|\)</span>。</li>
+<li><strong><span class="arithmatex">\(K_{m,n}\)</span></strong>：每條邊是「第一群挑一個、第二群挑一個」，共 <span class="arithmatex">\(m\times n\)</span> 種挑法。</li>
+<li><strong><span class="arithmatex">\(Q_k\)</span></strong>：一個字串有 k 個位元，改掉其中任何一個就得到一個鄰居，所以每個點度數 k。度數總和 <span class="arithmatex">\(k\cdot2^k=2|E|\)</span>，所以 <span class="arithmatex">\(|E|=k\cdot2^{k-1}\)</span>。例：<span class="arithmatex">\(Q_3\)</span> 有 8 個點、12 條邊，剛好是立方體的 8 個角、12 條稜。</li>
 </ul>
-<p><strong>為什麼是 n−1 條邊</strong>：樹（至少 2 個點）一定有葉子（<a href="#u10-1">10.1</a> 證明至少有 2 片）。拿掉一片葉子和連著它的那條邊，剩下的還是連通、沒有環，還是一棵樹，點和邊各少 1。一直拿到剩 1 個點、0 條邊，所以邊數一直都是點數 − 1。</p>
-<p><strong>為什麼剛好一條路徑</strong>：連通，所以至少有一條。如果 x 到 y 有兩條不同的路徑，它們會在某個點分開、之後又在某個點會合，中間這兩段接起來就是一個環，跟「沒有環」矛盾。</p>
-<h4 id="_87">證明的三種套路</h4>
+<p>（有些書的 <span class="arithmatex">\(P_n\)</span> 下標是邊數，看題目怎麼定義。）</p>
+<p><strong>T-2.</strong> <span class="arithmatex">\(K_{m,12}\)</span> 有 72 條邊，m 是多少？<span class="arithmatex">\(K_{3,4}\)</span> 有幾個點、幾條邊？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p><span class="arithmatex">\(K_{m,n}\)</span> 有 <span class="arithmatex">\(mn\)</span> 條邊：<span class="arithmatex">\(12m=72\)</span>，<strong>m ＝ 6</strong>。<span class="arithmatex">\(K_{3,4}\)</span> 有 <span class="arithmatex">\(3+4=\)</span> <strong>7 個點</strong>、<span class="arithmatex">\(3\times4=\)</span> <strong>12 條邊</strong>。</p>
+</details>
+<h4 id="_91">補圖</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 192" role="img" aria-label="左邊是 5 個點的環（五邊形），右邊是它的補圖（五角星），也是 5 個點的環。">
+<line class="ln" x1="94.5" y1="39.6" x2="132.4" y2="67.2"/>
+<line class="ln" x1="138.9" y1="87.2" x2="124.5" y2="131.8"/>
+<line class="ln" x1="107.4" y1="144.2" x2="60.6" y2="144.2"/>
+<line class="ln" x1="43.5" y1="131.8" x2="29.1" y2="87.2"/>
+<line class="ln" x1="35.6" y1="67.2" x2="73.5" y2="39.6"/>
+<circle class="box" cx="84" cy="32" r="13"/>
+<text x="84" y="32" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="143" cy="74.8" r="13"/>
+<text x="143" y="74.8" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="120.4" cy="144.2" r="13"/>
+<text x="120.4" y="144.2" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="47.6" cy="144.2" r="13"/>
+<text x="47.6" y="144.2" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="box" cx="25" cy="74.8" r="13"/>
+<text x="25" y="74.8" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<line class="la" x1="280" y1="44.4" x2="308.4" y2="131.8"/>
+<line class="la" x1="324.4" y1="82.5" x2="250.1" y2="136.5"/>
+<line class="la" x1="301.9" y1="136.5" x2="227.6" y2="82.5"/>
+<line class="la" x1="243.6" y1="131.8" x2="272" y2="44.4"/>
+<line class="la" x1="230" y1="74.8" x2="322" y2="74.8"/>
+<circle class="box" cx="276" cy="32" r="13"/>
+<text x="276" y="32" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="335" cy="74.8" r="13"/>
+<text x="335" y="74.8" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="312.4" cy="144.2" r="13"/>
+<text x="312.4" y="144.2" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="239.6" cy="144.2" r="13"/>
+<text x="239.6" y="144.2" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="box" cx="217" cy="74.8" r="13"/>
+<text x="217" y="74.8" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<line class="arw" x1="160" y1="94" x2="188" y2="94"/>
+<polygon class="ah" points="196,94 188,98.4 188,89.6"/>
+<text x="178" y="78" text-anchor="middle" dominant-baseline="central" class="sm">補圖</text>
+<text x="84" y="180" text-anchor="middle" dominant-baseline="central" class="sm">C₅：5 條邊</text>
+<text x="276" y="180" text-anchor="middle" dominant-baseline="central" class="sm ta">補圖：另外 5 條</text>
+</svg>
+<figcaption>C₅ 的補圖：原本的 5 條邊拿掉，原本沒連的 5 對補上，剛好是五角星（也是一個 5 點的環）。兩張的邊合起來就是 K₅ 的 10 條</figcaption>
+</figure>
+
+<p><strong>補圖（complement）</strong> <span class="arithmatex">\(\bar G\)</span>（也寫成 <span class="arithmatex">\(G^c\)</span>）：點跟 G 一樣；G 裡沒有邊的兩點，<span class="arithmatex">\(\bar G\)</span> 就連起來；G 裡有邊的，<span class="arithmatex">\(\bar G\)</span> 就不連。所以 G 和 <span class="arithmatex">\(\bar G\)</span> 的邊合起來，剛好是 <span class="arithmatex">\(K_n\)</span> 的全部邊，一條不多、一條不少：</p>
+<div class="arithmatex">\[|E(G)|+|E(\bar G)|=\binom n2\]</div>
+<p>上圖 <span class="arithmatex">\(C_5\)</span> 有 5 條邊，補圖也是 5 條，<span class="arithmatex">\(5+5=10=\binom52\)</span>。<a href="#ex-100-q4">100 Q4</a> 的 (b) 就是靠這個等式。</p>
+<h4 id="_92">樹</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="三個圖：左邊是樹；中間多一條邊出現環，不是樹；右邊分成兩塊，不連通，也不是樹。">
+<line class="ln" x1="54.6" y1="29.2" x2="35.4" y2="54.8"/>
+<line class="ln" x1="65.4" y1="29.2" x2="84.6" y2="54.8"/>
+<line class="ln" x1="26.7" y1="70.4" x2="17.3" y2="93.6"/>
+<line class="ln" x1="33.3" y1="70.4" x2="42.7" y2="93.6"/>
+<line class="ln" x1="92.2" y1="70.7" x2="97.8" y2="93.3"/>
+<circle class="box" cx="60" cy="22" r="9"/>
+<circle class="box" cx="30" cy="62" r="9"/>
+<circle class="box" cx="90" cy="62" r="9"/>
+<circle class="box" cx="14" cy="102" r="9"/>
+<circle class="box" cx="46" cy="102" r="9"/>
+<circle class="box" cx="100" cy="102" r="9"/>
+<line class="ln" x1="174.6" y1="29.2" x2="155.4" y2="54.8"/>
+<line class="ln" x1="185.4" y1="29.2" x2="204.6" y2="54.8"/>
+<line class="la" x1="146.7" y1="70.4" x2="137.3" y2="93.6"/>
+<line class="la" x1="153.3" y1="70.4" x2="162.7" y2="93.6"/>
+<line class="ln" x1="212.2" y1="70.7" x2="217.8" y2="93.3"/>
+<line class="la" x1="143" y1="102" x2="157" y2="102"/>
+<circle class="box" cx="180" cy="22" r="9"/>
+<circle class="box" cx="150" cy="62" r="9"/>
+<circle class="box" cx="210" cy="62" r="9"/>
+<circle class="box" cx="134" cy="102" r="9"/>
+<circle class="box" cx="166" cy="102" r="9"/>
+<circle class="box" cx="220" cy="102" r="9"/>
+<line class="ln" x1="263.1" y1="33.4" x2="278.9" y2="56.6"/>
+<line class="ln" x1="278.9" y1="71.4" x2="263.1" y2="94.6"/>
+<line class="ln" x1="323.1" y1="33.4" x2="338.9" y2="56.6"/>
+<line class="ln" x1="338.9" y1="71.4" x2="323.1" y2="94.6"/>
+<circle class="box" cx="258" cy="26" r="9"/>
+<circle class="box" cx="284" cy="64" r="9"/>
+<circle class="box" cx="258" cy="102" r="9"/>
+<circle class="box" cx="318" cy="26" r="9"/>
+<circle class="box" cx="344" cy="64" r="9"/>
+<circle class="box" cx="318" cy="102" r="9"/>
+<text x="60" y="136" text-anchor="middle" dominant-baseline="central" class="sm tc">是樹</text>
+<text x="180" y="136" text-anchor="middle" dominant-baseline="central" class="sm ta">有環：不是樹</text>
+<text x="300" y="136" text-anchor="middle" dominant-baseline="central" class="sm ta">不連通：不是樹</text>
+</svg>
+<figcaption>樹＝連通、而且沒有環。中間多一條邊就繞出一個環（紅）；右邊分成兩塊，不連通（好幾棵樹放在一起叫森林 forest）</figcaption>
+</figure>
+
+<p><strong>樹（tree）</strong>：連通、而且沒有環。中間的圖多一條邊就繞出環，右邊的圖斷成兩塊，都不是樹。沒有環、但不一定連通的圖叫<strong>森林（forest）</strong>，也就是好幾棵樹放在一起。</p>
+<p>樹的性質在 <a href="#u10-1">10.1</a> 一條一條配圖講，先記住最常用的一條：<strong>n 個點的樹剛好有 n−1 條邊</strong>。</p>
+<h4 id="_93">證明的三種套路</h4>
+<p>考古題的證明幾乎都是下面三種之一。先有個印象，做 <a href="#u10-1">10.1</a> 的考古題時再回來看：</p>
 <ol>
 <li><strong>看最長的路徑</strong>：最長路徑的端點，鄰居一定都在這條路徑上，不然路徑還可以再延長。（<a href="#ex-100-q6">100 Q6</a>、<a href="#ex-101-q4">101 Q4</a>）</li>
 <li><strong>數度數</strong>：握手定理加上不等式。（<a href="#ex-100-q6">100 Q6</a> 的第二種證法）</li>
 <li><strong>反證法</strong>：假設不連通（或兩個都是平面圖），算出矛盾。（<a href="#ex-104-q6">104 Q6</a>、<a href="#ex-100-q4">100 Q4</a>）</li>
 </ol>
+<p>套路 1 的關鍵是「最長」：端點 <span class="arithmatex">\(v_0\)</span> 如果有路徑以外的鄰居 w，把 w 接在前面就更長，跟「最長」矛盾。在樹裡，鄰居如果在路徑上又會繞成環。兩種都不行，所以樹的最長路徑，兩端一定是葉子：</p>
 <figure class="fig">
 <svg viewBox="0 0 360 214" role="img" aria-label="最長路徑 v0、v1、…、v4。情況一：v0 的另一個鄰居 w 在路徑上，例如 v3，就會繞成一個環。情況二：w 不在路徑上，w 接在 v0 前面得到更長的路徑。兩種都不行，所以在樹裡 v0 的度數是 1。">
 <text x="8" y="24" text-anchor="start" dominant-baseline="central" class="sm">鄰居 w 在路徑上：繞成環</text>
@@ -10669,18 +11232,296 @@ for i = 1 to 12
 </table>
 <p>名詞對照：degree（度數）、handshaking lemma（握手定理）、bipartite（二分）、planar（平面）、Euler circuit（Euler 迴路）、Hamiltonian cycle（Hamilton 環）。</p>
 </div>
-<h4 id="_88">換你試試</h4>
-<p><strong>T-1.</strong> 一個圖有 5 個點，度數分別是 3、3、2、2、1，畫得出來嗎？</p>
+<h4 id="_94">換你試試</h4>
+<p><strong>T-3.</strong> 用上面「走法、路徑、環」那個梯子形的圖（邊是 AB、BC、CD、DE、EF、FA、BE）。下面各是走法、路徑、環，還是都不是？長度多少？</p>
+<ul>
+<li>(a) A→B→C→D→E→F</li>
+<li>(b) A→B→E→F→A</li>
+<li>(c) F→E→B→C→D→E</li>
+<li>(d) A→B→D</li>
+</ul>
 <details class="quiz">
 <summary>看答案</summary>
-<p><strong>畫不出來</strong>。度數加起來 <span class="arithmatex">\(3+3+2+2+1=11\)</span> 是奇數，但握手定理說總和一定是 <span class="arithmatex">\(2|E|\)</span>（偶數）。換個說法：度數是奇數的點有 3、3、1 三個，奇數個，不可能。</p>
+<ul>
+<li><strong>(a) 路徑，長度 5</strong>：每一步都有邊（AB、BC、CD、DE、EF），6 個點都不重複。</li>
+<li><strong>(b) 環，長度 4</strong>：AB、BE、EF、FA 都是邊，最後回到起點 A，中間的 B、E、F 不重複。</li>
+<li><strong>(c) 走法，長度 5</strong>：每一步都有邊，但 E 經過兩次，所以不是路徑。</li>
+<li><strong>(d) 都不是</strong>：B 和 D 之間沒有邊，連走法都不算。</li>
+</ul>
 </details>
-<p><strong>T-2.</strong> <span class="arithmatex">\(K_{m,12}\)</span> 有 72 條邊，m 是多少？<span class="arithmatex">\(K_{3,4}\)</span> 有幾個點、幾條邊？</p>
+<p><strong>T-4.</strong> 一個圖有 3 個連通分量。最少要加幾條邊，整個圖才會連通？</p>
 <details class="quiz">
 <summary>看答案</summary>
-<p><span class="arithmatex">\(K_{m,n}\)</span> 有 <span class="arithmatex">\(mn\)</span> 條邊：<span class="arithmatex">\(12m=72\)</span>，<strong>m ＝ 6</strong>。<span class="arithmatex">\(K_{3,4}\)</span> 有 <span class="arithmatex">\(3+4=\)</span> <strong>7 個點</strong>、<span class="arithmatex">\(3\times4=\)</span> <strong>12 條邊</strong>。</p>
+<p><strong>2 條</strong>。加一條邊最多把兩塊接成一塊，分量數最多少 1，從 3 塊變成 1 塊至少要 2 條；在第一、二塊之間和第二、三塊之間各加一條就夠了。一般來說，k 塊最少要加 <span class="arithmatex">\(k-1\)</span> 條。</p>
+</details>
+<p><strong>T-5.</strong> 簡單圖 G 有 6 個點、8 條邊，補圖 <span class="arithmatex">\(\bar G\)</span> 有幾條邊？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p><span class="arithmatex">\(\binom62=15\)</span>，<span class="arithmatex">\(15-8=\)</span> <strong>7 條</strong>。G 和 <span class="arithmatex">\(\bar G\)</span> 的邊合起來剛好是 <span class="arithmatex">\(K_6\)</span> 的 15 條。</p>
+</details>
+<p><strong>T-6.</strong> <span class="arithmatex">\(Q_3\)</span> 有幾個點、幾條邊？點 000 的鄰居是哪幾個？<span class="arithmatex">\(Q_4\)</span> 有幾條邊？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p><span class="arithmatex">\(Q_3\)</span> 有 <span class="arithmatex">\(2^3=\)</span> <strong>8 個點</strong>、<span class="arithmatex">\(3\times2^2=\)</span> <strong>12 條邊</strong>。000 改一個位元得到 <strong>001、010、100</strong>，三個鄰居（度數 3）。<span class="arithmatex">\(Q_4\)</span> 有 <span class="arithmatex">\(4\times2^3=\)</span> <strong>32 條邊</strong>。</p>
 </details>
 <h3 id="u10-1">10.1 樹與連通</h3>
+<p>這一節先把樹的性質一條一條配圖講清楚，再做考古題。考古題的證明都在用這些性質。</p>
+<h4 id="_95">樹長什麼樣子</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 246" role="img" aria-label="四棵樹，葉子塗成綠色：路徑 2 片、星形 5 片、三隻腳的樹 3 片、二元樹 4 片。">
+<line class="ln" x1="36" y1="48" x2="48" y2="48"/>
+<line class="ln" x1="68" y1="48" x2="80" y2="48"/>
+<line class="ln" x1="100" y1="48" x2="112" y2="48"/>
+<line class="ln" x1="132" y1="48" x2="144" y2="48"/>
+<circle class="fc" cx="26" cy="48" r="10"/>
+<circle class="box" cx="58" cy="48" r="10"/>
+<circle class="box" cx="90" cy="48" r="10"/>
+<circle class="box" cx="122" cy="48" r="10"/>
+<circle class="fc" cx="154" cy="48" r="10"/>
+<line class="ln" x1="272" y1="42" x2="272" y2="24"/>
+<line class="ln" x1="281.5" y1="48.9" x2="298.6" y2="43.3"/>
+<line class="ln" x1="277.9" y1="60.1" x2="288.5" y2="74.7"/>
+<line class="ln" x1="266.1" y1="60.1" x2="255.5" y2="74.7"/>
+<line class="ln" x1="262.5" y1="48.9" x2="245.4" y2="43.3"/>
+<circle class="fc" cx="272" cy="14" r="10"/>
+<circle class="fc" cx="308.1" cy="40.3" r="10"/>
+<circle class="fc" cx="294.3" cy="82.7" r="10"/>
+<circle class="fc" cx="249.7" cy="82.7" r="10"/>
+<circle class="fc" cx="235.9" cy="40.3" r="10"/>
+<circle class="box" cx="272" cy="52" r="10"/>
+<line class="ln" x1="82.1" y1="161.9" x2="63.9" y2="148.1"/>
+<line class="ln" x1="46.8" y1="138.2" x2="31.2" y2="131.8"/>
+<line class="ln" x1="97.9" y1="161.9" x2="116.1" y2="148.1"/>
+<line class="ln" x1="133.2" y1="138.2" x2="148.8" y2="131.8"/>
+<line class="ln" x1="90" y1="178" x2="90" y2="196"/>
+<circle class="box" cx="90" cy="168" r="10"/>
+<circle class="box" cx="56" cy="142" r="10"/>
+<circle class="fc" cx="22" cy="128" r="10"/>
+<circle class="box" cx="124" cy="142" r="10"/>
+<circle class="fc" cx="158" cy="128" r="10"/>
+<circle class="fc" cx="90" cy="206" r="10"/>
+<line class="ln" x1="262.4" y1="138.4" x2="239.6" y2="157.6"/>
+<line class="ln" x1="277.6" y1="138.4" x2="300.4" y2="157.6"/>
+<line class="ln" x1="227.3" y1="172.8" x2="216.7" y2="193.2"/>
+<line class="ln" x1="236.7" y1="172.8" x2="247.3" y2="193.2"/>
+<line class="ln" x1="303.3" y1="172.8" x2="292.7" y2="193.2"/>
+<line class="ln" x1="312.7" y1="172.8" x2="323.3" y2="193.2"/>
+<circle class="box" cx="270" cy="132" r="10"/>
+<circle class="box" cx="232" cy="164" r="10"/>
+<circle class="box" cx="308" cy="164" r="10"/>
+<circle class="fc" cx="212" cy="202" r="10"/>
+<circle class="fc" cx="252" cy="202" r="10"/>
+<circle class="fc" cx="288" cy="202" r="10"/>
+<circle class="fc" cx="328" cy="202" r="10"/>
+<text x="90" y="100" text-anchor="middle" dominant-baseline="central" class="sm tc">2 片葉子</text>
+<text x="272" y="108" text-anchor="middle" dominant-baseline="central" class="sm tc">5 片葉子</text>
+<text x="90" y="234" text-anchor="middle" dominant-baseline="central" class="sm tc">3 片葉子</text>
+<text x="270" y="234" text-anchor="middle" dominant-baseline="central" class="sm tc">4 片葉子</text>
+</svg>
+<figcaption>四棵樹，綠色是葉子（度數 1 的點）。形狀差很多，但只要至少 2 個點，葉子就至少 2 片</figcaption>
+</figure>
+
+<p>樹的形狀可以差很多：一直線、星形、一層一層往下分岔。但只要至少 2 個點，<strong>葉子（度數 1 的點）至少 2 片</strong>；一直線的樹只有兩端是葉子，就是最少的情形。<a href="#ex-100-q6">100 Q6</a> 要證明的就是這件事。</p>
+<h4 id="_96">任兩點之間剛好一條路徑</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 192" role="img" aria-label="x 到 y 有兩條不同的路徑：上面一條經過 a、b，下面一條經過 c，兩條在 p 分開、在 q 會合，中間圍成一個環。">
+<polygon class="ra" points="86,96 142,40 220,40 276,96 180,152"/>
+<line class="ln" x1="38" y1="96" x2="72" y2="96"/>
+<line class="la" x1="95.9" y1="86.1" x2="132.1" y2="49.9"/>
+<line class="la" x1="156" y1="40" x2="206" y2="40"/>
+<line class="la" x1="229.9" y1="49.9" x2="266.1" y2="86.1"/>
+<line class="ln" x1="290" y1="96" x2="322" y2="96"/>
+<line class="lb" x1="98" y1="103.2" x2="168" y2="144.8"/>
+<line class="lb" x1="192.1" y1="144.9" x2="263.9" y2="103.1"/>
+<circle class="box" cx="24" cy="96" r="14"/>
+<text x="24" y="96" text-anchor="middle" dominant-baseline="central">x</text>
+<circle class="box" cx="86" cy="96" r="14"/>
+<text x="86" y="96" text-anchor="middle" dominant-baseline="central">p</text>
+<circle class="box" cx="142" cy="40" r="14"/>
+<text x="142" y="40" text-anchor="middle" dominant-baseline="central">a</text>
+<circle class="box" cx="220" cy="40" r="14"/>
+<text x="220" y="40" text-anchor="middle" dominant-baseline="central">b</text>
+<circle class="box" cx="276" cy="96" r="14"/>
+<text x="276" y="96" text-anchor="middle" dominant-baseline="central">q</text>
+<circle class="box" cx="180" cy="152" r="14"/>
+<text x="180" y="152" text-anchor="middle" dominant-baseline="central">c</text>
+<circle class="box" cx="336" cy="96" r="14"/>
+<text x="336" y="96" text-anchor="middle" dominant-baseline="central">y</text>
+<text x="180" y="16" text-anchor="middle" dominant-baseline="central" class="sm ta">第一條</text>
+<text x="180" y="182" text-anchor="middle" dominant-baseline="central" class="sm tb">第二條</text>
+<text x="72" y="128" text-anchor="middle" dominant-baseline="central" class="sm">分開</text>
+<text x="292" y="128" text-anchor="middle" dominant-baseline="central" class="sm">會合</text>
+</svg>
+<figcaption>如果 x 到 y 有兩條不同的路徑，它們會在某個點 p 分開、在 q 會合，中間兩段接起來就是一個環（淡紅色）。樹沒有環，所以任兩點之間只有一條路徑</figcaption>
+</figure>
+
+<ul>
+<li><strong>至少一條</strong>：樹連通，任兩點都走得到。</li>
+<li><strong>最多一條</strong>：如果 x 到 y 有兩條不同的路徑，它們一開始走一樣的路，在某個點 p 分開；之後第二條路徑第一次碰回第一條路徑的地方叫 q（最晚在 y 一定會碰到）。p 到 q 的這兩段中間沒有共同的點，接起來就是一個環（上圖淡紅色），跟「樹沒有環」矛盾。</li>
+</ul>
+<p>反過來也對：任兩點之間都剛好一條路徑的圖，一定是樹。</p>
+<h4 id="_97">邊一條不能少、一條不能多</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 166" role="img" aria-label="左：一棵樹拿掉 r 到 b 的邊，斷成兩塊。右：同一棵樹加上 d 到 e 的邊，出現環 d a r b e。">
+<ellipse class="rb" cx="54" cy="78" rx="58" ry="56"/>
+<ellipse class="rc" cx="127" cy="96" rx="40" ry="38"/>
+<line class="ln" x1="77.4" y1="36" x2="52.6" y2="62"/>
+<line class="da" x1="92.6" y1="36" x2="117.4" y2="62"/>
+<line class="ln" x1="39.4" y1="79.5" x2="25.6" y2="102.5"/>
+<line class="ln" x1="49.9" y1="79.8" x2="61.1" y2="102.2"/>
+<line class="ln" x1="120.1" y1="79.8" x2="108.9" y2="102.2"/>
+<line class="ln" x1="130.6" y1="79.5" x2="144.4" y2="102.5"/>
+<circle class="box" cx="85" cy="28" r="11"/>
+<text x="85" y="28" text-anchor="middle" dominant-baseline="central" class="k">r</text>
+<circle class="box" cx="45" cy="70" r="11"/>
+<text x="45" y="70" text-anchor="middle" dominant-baseline="central" class="k">a</text>
+<circle class="box" cx="125" cy="70" r="11"/>
+<text x="125" y="70" text-anchor="middle" dominant-baseline="central" class="k">b</text>
+<circle class="box" cx="20" cy="112" r="11"/>
+<text x="20" y="112" text-anchor="middle" dominant-baseline="central" class="k">c</text>
+<circle class="box" cx="66" cy="112" r="11"/>
+<text x="66" y="112" text-anchor="middle" dominant-baseline="central" class="k">d</text>
+<circle class="box" cx="104" cy="112" r="11"/>
+<text x="104" y="112" text-anchor="middle" dominant-baseline="central" class="k">e</text>
+<circle class="box" cx="150" cy="112" r="11"/>
+<text x="150" y="112" text-anchor="middle" dominant-baseline="central" class="k">f</text>
+<line class="la" x1="111" y1="35" x2="121" y2="45"/>
+<line class="la" x1="111" y1="45" x2="121" y2="35"/>
+<polygon class="ra" points="256,112 235,70 275,28 315,70 294,112"/>
+<line class="la" x1="267.4" y1="36" x2="242.6" y2="62"/>
+<line class="la" x1="282.6" y1="36" x2="307.4" y2="62"/>
+<line class="ln" x1="229.4" y1="79.5" x2="215.6" y2="102.5"/>
+<line class="la" x1="239.9" y1="79.8" x2="251.1" y2="102.2"/>
+<line class="la" x1="310.1" y1="79.8" x2="298.9" y2="102.2"/>
+<line class="ln" x1="320.6" y1="79.5" x2="334.4" y2="102.5"/>
+<line class="db" x1="267" y1="112" x2="283" y2="112"/>
+<circle class="box" cx="275" cy="28" r="11"/>
+<text x="275" y="28" text-anchor="middle" dominant-baseline="central" class="k">r</text>
+<circle class="box" cx="235" cy="70" r="11"/>
+<text x="235" y="70" text-anchor="middle" dominant-baseline="central" class="k">a</text>
+<circle class="box" cx="315" cy="70" r="11"/>
+<text x="315" y="70" text-anchor="middle" dominant-baseline="central" class="k">b</text>
+<circle class="box" cx="210" cy="112" r="11"/>
+<text x="210" y="112" text-anchor="middle" dominant-baseline="central" class="k">c</text>
+<circle class="box" cx="256" cy="112" r="11"/>
+<text x="256" y="112" text-anchor="middle" dominant-baseline="central" class="k">d</text>
+<circle class="box" cx="294" cy="112" r="11"/>
+<text x="294" y="112" text-anchor="middle" dominant-baseline="central" class="k">e</text>
+<circle class="box" cx="340" cy="112" r="11"/>
+<text x="340" y="112" text-anchor="middle" dominant-baseline="central" class="k">f</text>
+<text x="85" y="152" text-anchor="middle" dominant-baseline="central" class="sm">拿掉一條邊：斷成兩塊</text>
+<text x="275" y="152" text-anchor="middle" dominant-baseline="central" class="sm">加一條邊：出現環</text>
+</svg>
+<figcaption>樹的邊一條都不能少：拿掉任何一條就斷成兩塊。也一條都不能多：加上任何一條（藍虛線）就會繞出一個環（紅）</figcaption>
+</figure>
+
+<ul>
+<li><strong>拿掉任何一條邊就不連通</strong>：邊 uv 拿掉之後，u 到 v 唯一的路徑就是這條邊本身，已經沒了，所以 u、v 走不到。</li>
+<li><strong>加上任何一條邊就有環</strong>：新加的邊 uv，加上原本 u 到 v 的那條路徑，就是一個環。</li>
+</ul>
+<p>所以樹是「剛好連通」的圖：少一條就斷，多一條就有環。</p>
+<h4 id="n-n1">n 個點剛好 n−1 條邊</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 142" role="img" aria-label="一棵 5 個點的樹，每次拿掉一片葉子和它的邊，從 5 點 4 邊一路變成 1 點 0 邊。">
+<line class="ln" x1="31.6" y1="30.7" x2="20.4" y2="47.3"/>
+<line class="ln" x1="40.4" y1="30.7" x2="51.6" y2="47.3"/>
+<line class="ln" x1="16" y1="62" x2="16" y2="78"/>
+<line class="da" x1="56" y1="62" x2="56" y2="78"/>
+<circle class="box" cx="36" cy="24" r="8"/>
+<circle class="box" cx="16" cy="54" r="8"/>
+<circle class="box" cx="56" cy="54" r="8"/>
+<circle class="box" cx="16" cy="86" r="8"/>
+<circle class="fa" cx="56" cy="86" r="8"/>
+<text x="36" y="112" text-anchor="middle" dominant-baseline="central" class="sm">5 點</text>
+<text x="36" y="130" text-anchor="middle" dominant-baseline="central" class="sm">4 邊</text>
+<line class="ln" x1="103.6" y1="30.7" x2="92.4" y2="47.3"/>
+<line class="ln" x1="112.4" y1="30.7" x2="123.6" y2="47.3"/>
+<line class="da" x1="88" y1="62" x2="88" y2="78"/>
+<circle class="box" cx="108" cy="24" r="8"/>
+<circle class="box" cx="88" cy="54" r="8"/>
+<circle class="box" cx="128" cy="54" r="8"/>
+<circle class="fa" cx="88" cy="86" r="8"/>
+<text x="108" y="112" text-anchor="middle" dominant-baseline="central" class="sm">4 點</text>
+<text x="108" y="130" text-anchor="middle" dominant-baseline="central" class="sm">3 邊</text>
+<text x="72" y="56" text-anchor="middle" dominant-baseline="central" class="sm">→</text>
+<line class="ln" x1="175.6" y1="30.7" x2="164.4" y2="47.3"/>
+<line class="da" x1="184.4" y1="30.7" x2="195.6" y2="47.3"/>
+<circle class="box" cx="180" cy="24" r="8"/>
+<circle class="box" cx="160" cy="54" r="8"/>
+<circle class="fa" cx="200" cy="54" r="8"/>
+<text x="180" y="112" text-anchor="middle" dominant-baseline="central" class="sm">3 點</text>
+<text x="180" y="130" text-anchor="middle" dominant-baseline="central" class="sm">2 邊</text>
+<text x="144" y="56" text-anchor="middle" dominant-baseline="central" class="sm">→</text>
+<line class="da" x1="247.6" y1="30.7" x2="236.4" y2="47.3"/>
+<circle class="box" cx="252" cy="24" r="8"/>
+<circle class="fa" cx="232" cy="54" r="8"/>
+<text x="252" y="112" text-anchor="middle" dominant-baseline="central" class="sm">2 點</text>
+<text x="252" y="130" text-anchor="middle" dominant-baseline="central" class="sm">1 邊</text>
+<text x="216" y="56" text-anchor="middle" dominant-baseline="central" class="sm">→</text>
+<circle class="box" cx="324" cy="24" r="8"/>
+<text x="324" y="112" text-anchor="middle" dominant-baseline="central" class="sm">1 點</text>
+<text x="324" y="130" text-anchor="middle" dominant-baseline="central" class="sm">0 邊</text>
+<text x="288" y="56" text-anchor="middle" dominant-baseline="central" class="sm">→</text>
+</svg>
+<figcaption>每次拿掉一片葉子（紅）和連著它的邊：點、邊各少 1，剩下的還是一棵樹。一路拿到剩 1 個點、0 條邊，所以邊數永遠比點數少 1</figcaption>
+</figure>
+
+<p><strong>為什麼</strong>：至少 2 個點的樹一定有葉子。拿掉一片葉子和連著它的那條邊：</p>
+<ul>
+<li>剩下的還是連通：葉子只連一條邊，其他兩點之間的路徑不會經過它（路徑經過一個點，要進來一條、出去一條，至少用到兩條邊）。</li>
+<li>剩下的還是沒有環：拿掉東西不會變出環。</li>
+</ul>
+<p>所以剩下的還是一棵樹，點和邊各少 1，「邊數 ＝ 點數 − 1」這件事不會變。一路拿到剩 1 個點、0 條邊，<span class="arithmatex">\(0=1-1\)</span> 成立，所以一開始也成立。</p>
+<p><strong>三個條件任兩個推第三個</strong>：n 個點的圖，「連通」「沒有環」「剛好 <span class="arithmatex">\(n-1\)</span> 條邊」只要任兩個成立，第三個就成立（三個都成立就是樹）。</p>
+<ul>
+<li><strong>連通、<span class="arithmatex">\(n-1\)</span> 條邊 ⇒ 沒有環</strong>：如果有環，拿掉環上一條邊還是連通（環上的兩點可以繞另一邊走）；一直拿到沒有環，得到一棵樹。樹要有 <span class="arithmatex">\(n-1\)</span> 條邊，但已經拿掉至少一條，邊不夠，矛盾。</li>
+<li><strong>沒有環、<span class="arithmatex">\(n-1\)</span> 條邊 ⇒ 連通</strong>：沒有環的圖是森林。森林有 k 棵樹時，每棵樹的邊數 ＝ 點數 − 1，加起來邊數是 <span class="arithmatex">\(n-k\)</span>。<span class="arithmatex">\(n-k=n-1\)</span>，所以 <span class="arithmatex">\(k=1\)</span>，只有一棵，連通。</li>
+</ul>
+<h4 id="_98">生成樹</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 180" role="img" aria-label="6 個點、9 條邊的連通圖，其中 5 條紅色的邊組成一棵生成樹，其他邊畫成虛線。">
+<line class="la" x1="54" y1="40" x2="166" y2="40"/>
+<line class="la" x1="194" y1="40" x2="306" y2="40"/>
+<line class="la" x1="54" y1="140" x2="166" y2="140"/>
+<line class="dash" x1="194" y1="140" x2="306" y2="140"/>
+<line class="dash" x1="40" y1="54" x2="40" y2="126"/>
+<line class="la" x1="180" y1="54" x2="180" y2="126"/>
+<line class="la" x1="320" y1="54" x2="320" y2="126"/>
+<line class="dash" x1="51.4" y1="48.1" x2="168.6" y2="131.9"/>
+<line class="dash" x1="191.4" y1="48.1" x2="308.6" y2="131.9"/>
+<circle class="box" cx="40" cy="40" r="14"/>
+<text x="40" y="40" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="180" cy="40" r="14"/>
+<text x="180" y="40" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="320" cy="40" r="14"/>
+<text x="320" y="40" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="40" cy="140" r="14"/>
+<text x="40" y="140" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="box" cx="180" cy="140" r="14"/>
+<text x="180" y="140" text-anchor="middle" dominant-baseline="central">E</text>
+<circle class="box" cx="320" cy="140" r="14"/>
+<text x="320" y="140" text-anchor="middle" dominant-baseline="central">F</text>
+</svg>
+<figcaption>紅色 5 條邊是一棵生成樹（spanning tree）：6 個點全部連在一起、沒有環；虛線是沒選的邊。連通圖一定有生成樹：有環就拿掉環上一條邊，拿到沒有環為止</figcaption>
+</figure>
+
+<p><strong>生成樹（spanning tree）</strong>：從連通圖 G 挑出一些邊，讓<strong>所有的點</strong>都連在一起、又沒有環，就是 G 的一棵生成樹。它包含 G 的全部 n 個點，所以剛好 <span class="arithmatex">\(n-1\)</span> 條邊。</p>
+<p><strong>每個連通圖都有生成樹</strong>：G 有環，就拿掉環上任何一條邊，圖還是連通；一直拿到沒有環為止，剩下的就是生成樹。<a href="#u10-3">10.3</a> 證明 Euler 公式會用到它；資料結構的 Prim、Kruskal（<a href="ds.html#u5-1">DS 5.1</a>）是在找邊的權重總和最小的生成樹。</p>
+<h4 id="_99">換你試試</h4>
+<p><strong>T-7.</strong> 一個森林有 20 個點、3 棵樹，有幾條邊？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p>每棵樹的邊數 ＝ 點數 − 1，三棵加起來：<span class="arithmatex">\(20-3=\)</span> <strong>17 條</strong>。</p>
+</details>
+<p><strong>T-8.</strong> (a) 連通圖有 n 個點、<span class="arithmatex">\(n-1\)</span> 條邊，一定是樹嗎？(b) 有 n 個點、<span class="arithmatex">\(n-1\)</span> 條邊，卻不連通，可能嗎？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<ul>
+<li><strong>(a) 一定是</strong>：連通加上 <span class="arithmatex">\(n-1\)</span> 條邊，就推得出沒有環。</li>
+<li><strong>(b) 可能</strong>：三角形加一個孤立點，4 個點、3 條邊，有環、不連通。不連通又有 <span class="arithmatex">\(n-1\)</span> 條邊時一定有環：沒有環的話它是 k 棵樹的森林（<span class="arithmatex">\(k\ge2\)</span>），邊數只有 <span class="arithmatex">\(n-k\lt n-1\)</span>。</li>
+</ul>
+</details>
+<h4 id="_100">考古題</h4>
 <div id="ex-100-q6"></div>
 
 <div class="admonition example">
@@ -10708,8 +11549,71 @@ for i = 1 to 12
 <li>w 不在路徑上：<span class="arithmatex">\(w,v_0,\dots,v_k\)</span> 是更長的路徑，跟「最長」矛盾。</li>
 </ul>
 <p>所以 <span class="arithmatex">\(\deg(v_0)=1\)</span>；同理 <span class="arithmatex">\(\deg(v_k)=1\)</span>。<span class="arithmatex">\(v_0\ne v_k\)</span>，所以至少 2 個。∎</p>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="一棵樹，紅色是最長的路徑 v0 到 v5，兩端 v0、v5 都是葉子；另外還有三個分支的葉子。">
+<line class="la" x1="40" y1="112" x2="72" y2="112"/>
+<line class="la" x1="100" y1="112" x2="132" y2="112"/>
+<line class="la" x1="160" y1="112" x2="192" y2="112"/>
+<line class="la" x1="220" y1="112" x2="252" y2="112"/>
+<line class="la" x1="280" y1="112" x2="312" y2="112"/>
+<line class="ln" x1="146" y1="98" x2="146" y2="64"/>
+<line class="ln" x1="266" y1="98" x2="266" y2="64"/>
+<line class="ln" x1="206" y1="126" x2="206" y2="156"/>
+<circle class="fc" cx="26" cy="112" r="14"/>
+<text x="26" y="112" text-anchor="middle" dominant-baseline="central" class="k">v0</text>
+<circle class="box" cx="86" cy="112" r="14"/>
+<text x="86" y="112" text-anchor="middle" dominant-baseline="central" class="k">v1</text>
+<circle class="box" cx="146" cy="112" r="14"/>
+<text x="146" y="112" text-anchor="middle" dominant-baseline="central" class="k">v2</text>
+<circle class="box" cx="206" cy="112" r="14"/>
+<text x="206" y="112" text-anchor="middle" dominant-baseline="central" class="k">v3</text>
+<circle class="box" cx="266" cy="112" r="14"/>
+<text x="266" y="112" text-anchor="middle" dominant-baseline="central" class="k">v4</text>
+<circle class="fc" cx="326" cy="112" r="14"/>
+<text x="326" y="112" text-anchor="middle" dominant-baseline="central" class="k">v5</text>
+<circle class="fc" cx="146" cy="50" r="14"/>
+<text x="146" y="50" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<circle class="fc" cx="266" cy="50" r="14"/>
+<text x="266" y="50" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<circle class="fc" cx="206" cy="170" r="14"/>
+<text x="206" y="170" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<text x="26" y="144" text-anchor="middle" dominant-baseline="central" class="sm tc">端點</text>
+<text x="326" y="144" text-anchor="middle" dominant-baseline="central" class="sm tc">端點</text>
+</svg>
+<figcaption>紅色是這棵樹最長的路徑 v0…v5。兩端 v0、v5 一定是葉子（綠色）：v0 如果還有別的鄰居，不是繞成環，就是路徑還能更長</figcaption>
+</figure>
 <p><strong>(a) 證法二：數度數</strong>。n 個點的樹有 <span class="arithmatex">\(n-1\)</span> 條邊，度數總和 <span class="arithmatex">\(2n-2\)</span>。樹連通、<span class="arithmatex">\(n\ge2\)</span>，每個點度數至少 1。如果度數 1 的點最多只有 1 個，其他 <span class="arithmatex">\(n-1\)</span> 個點度數都至少 2，總和至少 <span class="arithmatex">\({1+2{(n-1)}}={2n-1}\gt {2n-2}\)</span>，矛盾。∎</p>
 <p><strong>(b) 不能</strong>。路徑 <span class="arithmatex">\(P_n\)</span>（n 個點排成一直線）是一棵樹，不管 n 多大都<strong>只有 2 個</strong>度數 1 的點（兩端）。所以不論 α 多大，「至少 β＞2 個」都有反例。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 108" role="img" aria-label="一條很長的路徑 v1 到 vn，圓圈裡寫度數：頭尾是 1，中間都是 2。">
+<line class="ln" x1="38" y1="44" x2="62" y2="44"/>
+<line class="ln" x1="90" y1="44" x2="114" y2="44"/>
+<line class="ln" x1="246" y1="44" x2="270" y2="44"/>
+<line class="ln" x1="298" y1="44" x2="322" y2="44"/>
+<line class="dash" x1="142" y1="44" x2="164" y2="44"/>
+<line class="dash" x1="196" y1="44" x2="218" y2="44"/>
+<text x="180" y="44" text-anchor="middle" dominant-baseline="central">⋯</text>
+<circle class="fc" cx="24" cy="44" r="14"/>
+<text x="24" y="44" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<text x="24" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono">v1</text>
+<circle class="box" cx="76" cy="44" r="14"/>
+<text x="76" y="44" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<text x="76" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono">v2</text>
+<circle class="box" cx="128" cy="44" r="14"/>
+<text x="128" y="44" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<text x="128" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono">v3</text>
+<circle class="box" cx="232" cy="44" r="14"/>
+<text x="232" y="44" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<text x="232" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono">vn−2</text>
+<circle class="box" cx="284" cy="44" r="14"/>
+<text x="284" y="44" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<text x="284" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono">vn−1</text>
+<circle class="fc" cx="336" cy="44" r="14"/>
+<text x="336" y="44" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<text x="336" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono">vn</text>
+</svg>
+<figcaption>路徑 Pₙ（圓圈裡是度數）：不管 n 多大，度數 1 的點只有頭尾 2 個，中間全部是 2</figcaption>
+</figure>
 </div>
 <div id="ex-101-q4"></div>
 
@@ -10732,6 +11636,34 @@ for i = 1 to 12
 <li><span class="arithmatex">\(v_0\)</span> 至少有 <span class="arithmatex">\(k\)</span> 個鄰居，都在 <span class="arithmatex">\(v_1,\dots,v_\ell\)</span> 裡面，所以 <span class="arithmatex">\(\ell\ge k\)</span>。</li>
 </ol>
 <p><strong>詳解</strong>　取一條最長的路徑 <span class="arithmatex">\(v_0,v_1,\dots,v_\ell\)</span>。<span class="arithmatex">\(v_0\)</span> 的鄰居都在這條路徑上，不然可以接在前面變得更長。<span class="arithmatex">\(v_0\)</span> 至少有 k 個鄰居，簡單圖沒有 loop，鄰居不會是 <span class="arithmatex">\(v_0\)</span> 自己，所以這 k 個鄰居都在 <span class="arithmatex">\(\{v_1,\dots,v_\ell\}\)</span> 裡，因此 <span class="arithmatex">\(\ell\ge k\)</span>。∎</p>
+<figure class="fig">
+<svg viewBox="0 0 360 172" role="img" aria-label="路徑 v0 到 v6 排成一列，v0 的鄰居是 v1、v3、v5，用紅色的邊連起來；最遠的鄰居是 v5。">
+<path class="la" d="M33.8,110 Q102,40 170.2,110"/>
+<path class="la" d="M33.4,109.6 Q154,-24 274.6,109.6"/>
+<line class="la" x1="38" y1="120" x2="62" y2="120"/>
+<line class="ln" x1="90" y1="120" x2="114" y2="120"/>
+<line class="ln" x1="142" y1="120" x2="166" y2="120"/>
+<line class="ln" x1="194" y1="120" x2="218" y2="120"/>
+<line class="ln" x1="246" y1="120" x2="270" y2="120"/>
+<line class="ln" x1="298" y1="120" x2="322" y2="120"/>
+<circle class="fa" cx="24" cy="120" r="14"/>
+<text x="24" y="120" text-anchor="middle" dominant-baseline="central" class="k">v0</text>
+<circle class="box" cx="76" cy="120" r="14"/>
+<text x="76" y="120" text-anchor="middle" dominant-baseline="central" class="k">v1</text>
+<circle class="box" cx="128" cy="120" r="14"/>
+<text x="128" y="120" text-anchor="middle" dominant-baseline="central" class="k">v2</text>
+<circle class="box" cx="180" cy="120" r="14"/>
+<text x="180" y="120" text-anchor="middle" dominant-baseline="central" class="k">v3</text>
+<circle class="box" cx="232" cy="120" r="14"/>
+<text x="232" y="120" text-anchor="middle" dominant-baseline="central" class="k">v4</text>
+<circle class="fk" cx="284" cy="120" r="14"/>
+<text x="284" y="120" text-anchor="middle" dominant-baseline="central" class="k">v5</text>
+<circle class="box" cx="336" cy="120" r="14"/>
+<text x="336" y="120" text-anchor="middle" dominant-baseline="central" class="k">v6</text>
+<text x="232" y="160" text-anchor="start" dominant-baseline="central" class="sm tk">最遠的鄰居 vj</text>
+</svg>
+<figcaption>最長路徑 v0…vℓ：v0 的鄰居（紅線）全部在路徑上。v0 至少有 k 個鄰居，最遠的那個 vj 至少排在第 k 個，所以長度 ℓ ≥ j ≥ k</figcaption>
+</figure>
 </div>
 <div id="ex-104-q6"></div>
 
@@ -10749,6 +11681,39 @@ for i = 1 to 12
 </ol>
 <p><strong>詳解</strong>　<strong>假設</strong>：題目只說沒有 loop，答案要補上「兩點之間最多一條邊」。不然一對點之間畫很多條邊，度數可以很大，圖卻不連通。</p>
 <p><strong>反證</strong>：假設 G 不連通，取 x、y 在不同的連通分量（connected component），兩個分量的點數是 a、b，<span class="arithmatex">\({a+b}\le n\)</span>。x 的鄰居只能在自己的分量裡，最多 <span class="arithmatex">\(a-1\)</span> 個；y 最多 <span class="arithmatex">\(b-1\)</span> 個。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 176" role="img" aria-label="兩個分開的連通分量：左邊 a 個點，含 x；右邊 b 個點，含 y；兩塊之間沒有邊。">
+<ellipse class="rb" cx="92" cy="84" rx="80" ry="64"/>
+<ellipse class="rc" cx="272" cy="84" rx="74" ry="60"/>
+<line class="ln" x1="71.5" y1="58.7" x2="110.5" y2="47.3"/>
+<line class="ln" x1="70.7" y1="67.5" x2="131.3" y2="98.5"/>
+<line class="ln" x1="63.1" y1="73.6" x2="72.9" y2="110.4"/>
+<line class="ln" x1="125.8" y1="55.4" x2="138.2" y2="92.6"/>
+<circle class="box" cx="60" cy="62" r="12"/>
+<text x="60" y="62" text-anchor="middle" dominant-baseline="central">x</text>
+<circle class="box" cx="122" cy="44" r="12"/>
+<text x="122" y="44" text-anchor="middle" dominant-baseline="central"></text>
+<circle class="box" cx="142" cy="104" r="12"/>
+<text x="142" y="104" text-anchor="middle" dominant-baseline="central"></text>
+<circle class="box" cx="76" cy="122" r="12"/>
+<text x="76" y="122" text-anchor="middle" dominant-baseline="central"></text>
+<line class="ln" x1="261.4" y1="66.3" x2="294.6" y2="55.7"/>
+<line class="ln" x1="259" y1="78" x2="293" y2="108"/>
+<line class="ln" x1="305.3" y1="64" x2="302.7" y2="104"/>
+<circle class="box" cx="250" cy="70" r="12"/>
+<text x="250" y="70" text-anchor="middle" dominant-baseline="central">y</text>
+<circle class="box" cx="306" cy="52" r="12"/>
+<text x="306" y="52" text-anchor="middle" dominant-baseline="central"></text>
+<circle class="box" cx="302" cy="116" r="12"/>
+<text x="302" y="116" text-anchor="middle" dominant-baseline="central"></text>
+<line class="da" x1="176" y1="84" x2="196" y2="84"/>
+<line class="la" x1="181" y1="61" x2="191" y2="71"/>
+<line class="la" x1="181" y1="71" x2="191" y2="61"/>
+<text x="92" y="162" text-anchor="middle" dominant-baseline="central" class="sm tb">a 個點</text>
+<text x="272" y="162" text-anchor="middle" dominant-baseline="central" class="sm tc">b 個點</text>
+</svg>
+<figcaption>假設不連通：x、y 在不同的連通分量，兩塊之間沒有邊。x 的鄰居只能在自己這塊，最多 a−1 個；y 的鄰居最多 b−1 個</figcaption>
+</figure>
 <div class="arithmatex">\[\begin{aligned}&amp;\deg(x)+\deg(y)\\&amp;\le(a-1)+(b-1)\\&amp;\le n-2\lt n-1\end{aligned}\]</div>
 <p>跟題目矛盾，所以 G 連通。∎</p>
 </div>
@@ -10768,13 +11733,236 @@ for i = 1 to 12
 </ol>
 <p><strong>詳解</strong>　人當點、朋友當邊，要證明：<strong>簡單圖至少 2 個點時，一定有兩個點度數相同</strong>。</p>
 <p>n 個點，每個點的度數可能是 <span class="arithmatex">\(0,1,\dots,n-1\)</span>，共 n 種。但 0 和 <span class="arithmatex">\(n-1\)</span> <strong>不會同時出現</strong>：度數 <span class="arithmatex">\(n-1\)</span> 的人跟每個人都是朋友，就不會有人朋友數是 0。所以實際上最多 <span class="arithmatex">\(n-1\)</span> 種值。n 個人放進 <span class="arithmatex">\(n-1\)</span> 種度數，由鴿籠，一定有兩人一樣。∎</p>
+<figure class="fig">
+<svg viewBox="0 0 360 168" role="img" aria-label="左邊是 5 個人的朋友關係圖，度數 A 4、B 3、C 2、D 2、E 1。右邊是度數 0 到 4 的五個格子，C、D 在同一格，0 號格沒人。">
+<line class="ln" x1="52.6" y1="48.8" x2="99.4" y2="37.2"/>
+<line class="ln" x1="52.1" y1="56.8" x2="139.9" y2="91.2"/>
+<line class="ln" x1="47.2" y1="62.9" x2="90.8" y2="129.1"/>
+<line class="ln" x1="38" y1="64.8" x2="30" y2="115.2"/>
+<line class="ln" x1="119" y1="44.9" x2="145" y2="85.1"/>
+<line class="ln" x1="110.3" y1="46.9" x2="99.7" y2="127.1"/>
+<circle class="box" cx="40" cy="52" r="13"/>
+<text x="40" y="52" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="112" cy="34" r="13"/>
+<text x="112" y="34" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="fk" cx="152" cy="96" r="13"/>
+<text x="152" y="96" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="fk" cx="98" cy="140" r="13"/>
+<text x="98" y="140" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="box" cx="28" cy="128" r="13"/>
+<text x="28" y="128" text-anchor="middle" dominant-baseline="central">E</text>
+<text x="40" y="22" text-anchor="middle" dominant-baseline="central" class="sm">4</text>
+<text x="138" y="22" text-anchor="middle" dominant-baseline="central" class="sm">3</text>
+<text x="176" y="108" text-anchor="middle" dominant-baseline="central" class="sm tk">2</text>
+<text x="124" y="152" text-anchor="middle" dominant-baseline="central" class="sm tk">2</text>
+<text x="28" y="158" text-anchor="middle" dominant-baseline="central" class="sm">1</text>
+<rect class="box" x="200" y="58" width="31" height="36"/>
+<text x="215.5" y="76" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<text x="215.5" y="108" text-anchor="middle" dominant-baseline="central" class="sm mono">0</text>
+<rect class="box" x="231" y="58" width="31" height="36"/>
+<text x="246.5" y="76" text-anchor="middle" dominant-baseline="central" class="k">E</text>
+<text x="246.5" y="108" text-anchor="middle" dominant-baseline="central" class="sm mono">1</text>
+<rect class="fk" x="262" y="58" width="31" height="36"/>
+<text x="277.5" y="76" text-anchor="middle" dominant-baseline="central" class="k">C D</text>
+<text x="277.5" y="108" text-anchor="middle" dominant-baseline="central" class="sm mono">2</text>
+<rect class="box" x="293" y="58" width="31" height="36"/>
+<text x="308.5" y="76" text-anchor="middle" dominant-baseline="central" class="k">B</text>
+<text x="308.5" y="108" text-anchor="middle" dominant-baseline="central" class="sm mono">3</text>
+<rect class="box" x="324" y="58" width="31" height="36"/>
+<text x="339.5" y="76" text-anchor="middle" dominant-baseline="central" class="k">A</text>
+<text x="339.5" y="108" text-anchor="middle" dominant-baseline="central" class="sm mono">4</text>
+<text x="277" y="40" text-anchor="middle" dominant-baseline="central" class="sm">度數</text>
+<line class="dash" x1="205" y1="96" x2="205" y2="126"/>
+<text x="205" y="140" text-anchor="start" dominant-baseline="central" class="sm ta">有人是 4 就沒人是 0</text>
+</svg>
+<figcaption>5 個人（左）的度數只可能是 0～4。但 A 跟每個人都是朋友（度數 4），就不會有人是 0，實際只剩 4 格：5 個人放進 4 格，一定有兩個人同一格（C、D 都是 2）</figcaption>
+</figure>
 </div>
 <h3 id="u10-2">10.2 二分圖</h3>
-<p><strong>二分圖（bipartite graph）</strong>：點可以分成兩群 X、Y，<strong>每條邊都一端在 X、一端在 Y</strong>，同一群裡沒有邊。換個說法：點能塗兩種顏色，相鄰的點顏色不同。</p>
+<p><strong>二分圖（bipartite graph）</strong>：點可以分成兩群 X、Y，<strong>每條邊都是一端在 X、一端在 Y</strong>，同一群裡的點之間沒有邊。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 188" role="img" aria-label="同一個 6 點的環的兩種畫法。左邊 x1、x2、x3 在左排，y1、y2、y3 在右排，邊都橫跨兩排；右邊排成六邊形，藍綠相間。">
+<line class="ln" x1="53" y1="44" x2="127" y2="44"/>
+<line class="ln" x1="51.3" y1="50.4" x2="128.7" y2="93.6"/>
+<line class="ln" x1="53" y1="100" x2="127" y2="100"/>
+<line class="ln" x1="51.3" y1="106.4" x2="128.7" y2="149.6"/>
+<line class="ln" x1="48.7" y1="146.3" x2="131.3" y2="53.7"/>
+<line class="ln" x1="53" y1="156" x2="127" y2="156"/>
+<circle class="fb" cx="40" cy="44" r="13"/>
+<text x="40" y="44" text-anchor="middle" dominant-baseline="central" class="k">x1</text>
+<circle class="fb" cx="40" cy="100" r="13"/>
+<text x="40" y="100" text-anchor="middle" dominant-baseline="central" class="k">x2</text>
+<circle class="fb" cx="40" cy="156" r="13"/>
+<text x="40" y="156" text-anchor="middle" dominant-baseline="central" class="k">x3</text>
+<circle class="fc" cx="140" cy="44" r="13"/>
+<text x="140" y="44" text-anchor="middle" dominant-baseline="central" class="k">y1</text>
+<circle class="fc" cx="140" cy="100" r="13"/>
+<text x="140" y="100" text-anchor="middle" dominant-baseline="central" class="k">y2</text>
+<circle class="fc" cx="140" cy="156" r="13"/>
+<text x="140" y="156" text-anchor="middle" dominant-baseline="central" class="k">y3</text>
+<text x="40" y="14" text-anchor="middle" dominant-baseline="central" class="tb">X</text>
+<text x="140" y="14" text-anchor="middle" dominant-baseline="central" class="tc">Y</text>
+<line class="ln" x1="289.3" y1="40.5" x2="322.2" y2="59.5"/>
+<line class="ln" x1="266.7" y1="40.5" x2="233.8" y2="59.5"/>
+<line class="ln" x1="222.6" y1="117" x2="222.6" y2="79"/>
+<line class="ln" x1="233.8" y1="136.5" x2="266.7" y2="155.5"/>
+<line class="ln" x1="333.4" y1="117" x2="333.4" y2="79"/>
+<line class="ln" x1="322.2" y1="136.5" x2="289.3" y2="155.5"/>
+<circle class="fb" cx="278" cy="34" r="13"/>
+<text x="278" y="34" text-anchor="middle" dominant-baseline="central" class="k">x1</text>
+<circle class="fc" cx="333.4" cy="66" r="13"/>
+<text x="333.4" y="66" text-anchor="middle" dominant-baseline="central" class="k">y1</text>
+<circle class="fb" cx="333.4" cy="130" r="13"/>
+<text x="333.4" y="130" text-anchor="middle" dominant-baseline="central" class="k">x3</text>
+<circle class="fc" cx="278" cy="162" r="13"/>
+<text x="278" y="162" text-anchor="middle" dominant-baseline="central" class="k">y3</text>
+<circle class="fb" cx="222.6" cy="130" r="13"/>
+<text x="222.6" y="130" text-anchor="middle" dominant-baseline="central" class="k">x2</text>
+<circle class="fc" cx="222.6" cy="66" r="13"/>
+<text x="222.6" y="66" text-anchor="middle" dominant-baseline="central" class="k">y2</text>
+<text x="196" y="102" text-anchor="middle" dominant-baseline="central" class="ta">＝</text>
+</svg>
+<figcaption>同一個圖（6 個點的環）的兩種看法。左：點分成 X、Y 兩排，每條邊都一端在 X、一端在 Y；右：塗兩種顏色，相鄰的點顏色都不同</figcaption>
+</figure>
+
+<p>左右兩張是同一個圖（6 個點的環 <span class="arithmatex">\(C_6\)</span>）：左邊照 X、Y 排成兩排，邊全部在兩排之間；右邊照原來的樣子畫成一圈，把 X 塗藍、Y 塗綠，相鄰的點都不同色。所以<strong>二分圖 ＝ 點能塗兩種顏色，每條邊的兩端顏色都不同</strong>。</p>
+<p><a href="#u10-0">10.0</a> 的完全二分圖 <span class="arithmatex">\(K_{m,n}\)</span> 當然是二分圖；一般的二分圖，就是 <span class="arithmatex">\(K_{m,n}\)</span> 拿掉一些邊。</p>
+<h4 id="_101">塗兩種顏色：偶數環可以，奇數環不行</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 186" role="img" aria-label="左邊 6 個點的環藍綠相間塗完；右邊 5 個點的環照樣塗，最後一條邊 5 到 1 兩端都是藍色。">
+<line class="ln" x1="99.3" y1="36.5" x2="127" y2="52.5"/>
+<line class="ln" x1="138.2" y1="72" x2="138.2" y2="104"/>
+<line class="ln" x1="127" y1="123.5" x2="99.3" y2="139.5"/>
+<line class="ln" x1="76.7" y1="139.5" x2="49" y2="123.5"/>
+<line class="ln" x1="37.8" y1="104" x2="37.8" y2="72"/>
+<line class="ln" x1="49" y1="52.5" x2="76.7" y2="36.5"/>
+<circle class="fb" cx="88" cy="30" r="13"/>
+<text x="88" y="30" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="fc" cx="138.2" cy="59" r="13"/>
+<text x="138.2" y="59" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="fb" cx="138.2" cy="117" r="13"/>
+<text x="138.2" y="117" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="fc" cx="88" cy="146" r="13"/>
+<text x="88" y="146" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="fb" cx="37.8" cy="117" r="13"/>
+<text x="37.8" y="117" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="fc" cx="37.8" cy="59" r="13"/>
+<text x="37.8" y="59" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<line class="ln" x1="288.5" y1="39.6" x2="322.6" y2="64.4"/>
+<line class="ln" x1="329.1" y1="84.4" x2="316.1" y2="124.6"/>
+<line class="ln" x1="299.1" y1="136.9" x2="256.9" y2="136.9"/>
+<line class="ln" x1="239.9" y1="124.6" x2="226.9" y2="84.4"/>
+<line class="la" x1="233.4" y1="64.4" x2="267.5" y2="39.6"/>
+<circle class="fb" cx="278" cy="32" r="13"/>
+<text x="278" y="32" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="fc" cx="333.2" cy="72.1" r="13"/>
+<text x="333.2" y="72.1" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="fb" cx="312.1" cy="136.9" r="13"/>
+<text x="312.1" y="136.9" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="fc" cx="243.9" cy="136.9" r="13"/>
+<text x="243.9" y="136.9" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="fb" cx="222.8" cy="72.1" r="13"/>
+<text x="222.8" y="72.1" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<text x="244" y="30" text-anchor="end" dominant-baseline="central" class="sm ta">兩端同色</text>
+<text x="88" y="174" text-anchor="middle" dominant-baseline="central" class="sm tc">C₆：塗得完</text>
+<text x="278" y="174" text-anchor="middle" dominant-baseline="central" class="sm ta">C₅：最後一條邊兩端同色</text>
+</svg>
+<figcaption>沿著環輪流塗藍、綠：6 個點的環剛好塗完；5 個點的環繞一圈回來，最後一條邊 5–1 兩端都是藍色，怎麼塗都不行</figcaption>
+</figure>
+
+<p>沿著環輪流塗藍、綠。6 個點的環剛好塗完；5 個點的環塗到最後，最後一個點和第一個點相鄰，卻是同一個顏色，怎麼換都不行。原因是環上的顏色一定藍綠交替，繞一圈回到起點的顏色，要走偶數步；奇數長度的環繞不回來。</p>
 <p><strong>定理：G 是二分圖 ⇔ G 沒有奇數長度的環。</strong></p>
-<p><strong>怎麼檢查</strong>：從一點開始塗 X，它的鄰居塗 Y，鄰居的鄰居塗 X……（就是 BFS 一層一層往外，偶數層 X、奇數層 Y）。只要有一條邊兩端同色，就找得到奇數環，不是二分圖。</p>
+<ul>
+<li>⇒：二分圖裡的環一定是偶數長度（<a href="#ex-106-q4">106 Q4</a> 的 (b)）。</li>
+<li>⇐：沒有奇數環，就一定塗得出來（<a href="#ex-106-q4">106 Q4</a> 的 (c)，用下面的 BFS 分層）。</li>
+</ul>
+<p>所以要證明「是二分圖」，就<strong>寫出 X、Y 怎麼分</strong>；要證明「不是」，就<strong>找出一個奇數環</strong>。</p>
+<h4 id="bfs">怎麼檢查：BFS 一層一層塗</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 198" role="img" aria-label="左右兩個圖都從 r 開始一層一層往外排，偶數層藍、奇數層綠。左邊的邊都在相鄰兩層之間；右邊多了一條 c 到 d 的邊在同一層。">
+<line class="ln" x1="74.7" y1="37.6" x2="51.3" y2="68.4"/>
+<line class="ln" x1="89.3" y1="37.6" x2="112.7" y2="68.4"/>
+<line class="ln" x1="39.2" y1="89" x2="26.8" y2="117"/>
+<line class="ln" x1="51.3" y1="87.6" x2="74.7" y2="118.4"/>
+<line class="ln" x1="112.7" y1="87.6" x2="89.3" y2="118.4"/>
+<line class="ln" x1="124.8" y1="89" x2="137.2" y2="117"/>
+<line class="ln" x1="82" y1="140" x2="82" y2="166"/>
+<line class="ln" x1="132.8" y1="135.7" x2="91.2" y2="170.3"/>
+<circle class="fb" cx="82" cy="28" r="12"/>
+<text x="82" y="28" text-anchor="middle" dominant-baseline="central" class="k">r</text>
+<circle class="fc" cx="44" cy="78" r="12"/>
+<text x="44" y="78" text-anchor="middle" dominant-baseline="central" class="k">a</text>
+<circle class="fc" cx="120" cy="78" r="12"/>
+<text x="120" y="78" text-anchor="middle" dominant-baseline="central" class="k">b</text>
+<circle class="fb" cx="22" cy="128" r="12"/>
+<text x="22" y="128" text-anchor="middle" dominant-baseline="central" class="k">c</text>
+<circle class="fb" cx="82" cy="128" r="12"/>
+<text x="82" y="128" text-anchor="middle" dominant-baseline="central" class="k">d</text>
+<circle class="fb" cx="142" cy="128" r="12"/>
+<text x="142" y="128" text-anchor="middle" dominant-baseline="central" class="k">e</text>
+<circle class="fc" cx="82" cy="178" r="12"/>
+<text x="82" y="178" text-anchor="middle" dominant-baseline="central" class="k">f</text>
+<line class="la" x1="270.7" y1="37.6" x2="247.3" y2="68.4"/>
+<line class="la" x1="285.3" y1="37.6" x2="308.7" y2="68.4"/>
+<line class="la" x1="235.2" y1="89" x2="222.8" y2="117"/>
+<line class="ln" x1="247.3" y1="87.6" x2="270.7" y2="118.4"/>
+<line class="la" x1="308.7" y1="87.6" x2="285.3" y2="118.4"/>
+<line class="ln" x1="320.8" y1="89" x2="333.2" y2="117"/>
+<line class="ln" x1="278" y1="140" x2="278" y2="166"/>
+<line class="ln" x1="328.8" y1="135.7" x2="287.2" y2="170.3"/>
+<line class="la" x1="230" y1="128" x2="266" y2="128"/>
+<circle class="fb" cx="278" cy="28" r="12"/>
+<text x="278" y="28" text-anchor="middle" dominant-baseline="central" class="k">r</text>
+<circle class="fc" cx="240" cy="78" r="12"/>
+<text x="240" y="78" text-anchor="middle" dominant-baseline="central" class="k">a</text>
+<circle class="fc" cx="316" cy="78" r="12"/>
+<text x="316" y="78" text-anchor="middle" dominant-baseline="central" class="k">b</text>
+<circle class="fb" cx="218" cy="128" r="12"/>
+<text x="218" y="128" text-anchor="middle" dominant-baseline="central" class="k">c</text>
+<circle class="fb" cx="278" cy="128" r="12"/>
+<text x="278" y="128" text-anchor="middle" dominant-baseline="central" class="k">d</text>
+<circle class="fb" cx="338" cy="128" r="12"/>
+<text x="338" y="128" text-anchor="middle" dominant-baseline="central" class="k">e</text>
+<circle class="fc" cx="278" cy="178" r="12"/>
+<text x="278" y="178" text-anchor="middle" dominant-baseline="central" class="k">f</text>
+<text x="180" y="28" text-anchor="middle" dominant-baseline="central" class="sm mono">0</text>
+<text x="180" y="78" text-anchor="middle" dominant-baseline="central" class="sm mono">1</text>
+<text x="180" y="128" text-anchor="middle" dominant-baseline="central" class="sm mono">2</text>
+<text x="180" y="178" text-anchor="middle" dominant-baseline="central" class="sm mono">3</text>
+</svg>
+<figcaption>從 r 開始一層一層往外（BFS），中間的數字是層數：偶數層塗藍、奇數層塗綠。左：每條邊都連在相鄰兩層，塗得完。右：c–d 在同一層，湊出奇數環 r→a→c→d→b→r（長度 5），不是二分圖</figcaption>
+</figure>
+
+<ol>
+<li>挑一個點 r 當第 0 層。</li>
+<li>r 的鄰居是第 1 層；第 1 層的點還沒分到層的鄰居是第 2 層；以此類推。這就是資料結構的 BFS（<a href="ds.html#u5-bfs">DS 5.2</a>），第 k 層的點到 r 的最短距離剛好是 k。</li>
+<li>偶數層塗藍、奇數層塗綠。</li>
+</ol>
+<p>每條邊的兩端，層數最多差 1（差 2 以上的話，比較遠的那一端應該早一點被分到層）。所以邊只有兩種：</p>
+<ul>
+<li><strong>連在相鄰兩層</strong>：一藍一綠，沒問題。左圖的邊全部是這種，所以是二分圖。</li>
+<li><strong>連在同一層</strong>（右圖的 c–d）：兩端同色。r 走到 c、走 c–d、再從 d 走回 r，長度 <span class="arithmatex">\(2+1+2=5\)</span>，湊出奇數環 r→a→c→d→b→r，所以不是二分圖。</li>
+</ul>
+<p>下面的工具會一步一步做 BFS 塗色，<span class="arithmatex">\(Q_3\)</span> 塗得完；把邊改成 5 個點的環試試看：</p>
 <div class="viz" data-viz="graph" data-edges="000-001, 000-010, 000-100, 001-011, 001-101, 010-011, 010-110, 100-101, 100-110, 011-111, 101-111, 110-111" data-algo="bip" data-start="000" data-pos="010:0,0 110:2.2,0 000:0,2.2 100:2.2,2.2 011:0.7,0.7 111:1.5,0.7 001:0.7,1.5 101:1.5,1.5" data-title="Q₃ 是二分圖（把邊改成 A-B, B-C, C-D, D-E, E-A 看看 5 個點的環）"></div>
 
+<h4 id="_102">換你試試</h4>
+<p><strong>T-9.</strong> 下面哪些是二分圖？(a) <span class="arithmatex">\(K_3\)</span> (b) <span class="arithmatex">\(C_8\)</span> (c) <span class="arithmatex">\(K_{1,5}\)</span> (d) 任何一棵樹</p>
+<details class="quiz">
+<summary>看答案</summary>
+<ul>
+<li><strong>(a) 不是</strong>：本身就是長度 3 的環。</li>
+<li><strong>(b) 是</strong>：偶數長度的環，輪流塗兩色。</li>
+<li><strong>(c) 是</strong>：本來就分成 1 個點和 5 個點兩群（星形）。</li>
+<li><strong>(d) 是</strong>：樹沒有環，當然沒有奇數環；也可以直接 BFS 分層，偶數層一群、奇數層一群。</li>
+</ul>
+</details>
+<p><strong>T-10.</strong> 二分圖的兩群分別有 3 個和 4 個點，最多有幾條邊？最多的時候是什麼圖？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p>每條邊一端在 3 個點那群、一端在 4 個點那群，最多 <span class="arithmatex">\(3\times4=\)</span> <strong>12 條</strong>，就是 <span class="arithmatex">\(K_{3,4}\)</span>。</p>
+</details>
+<h4 id="_103">考古題</h4>
 <div id="ex-106-q4"></div>
 
 <div class="admonition example">
@@ -10799,39 +11987,483 @@ for i = 1 to 12
 <li>(c) 從一點 r 出發，依「到 r 的最短距離」是奇數還是偶數分群。如果有一條邊兩端奇偶相同，就湊得出奇數長度的環，矛盾。</li>
 </ol>
 <p><strong>詳解</strong>　<strong>(a)</strong> 令 X ＝「1 的個數是偶數」的字串，Y ＝「1 的個數是奇數」的字串。相鄰的兩個字串剛好差一個位元，1 的個數差 1，奇偶性一定不同，所以每條邊都是一端在 X、一端在 Y。∎</p>
+<figure class="fig">
+<svg viewBox="0 0 360 220" role="img" aria-label="Q3 的立方體，1 的個數是偶數的 000、011、101、110 塗藍，奇數的 001、010、100、111 塗綠，每條邊都一藍一綠。">
+<line class="ln" x1="113" y1="176" x2="189" y2="176"/>
+<line class="ln" x1="96" y1="159" x2="96" y2="83"/>
+<line class="ln" x1="110.5" y1="167.1" x2="153.5" y2="140.9"/>
+<line class="ln" x1="206" y1="159" x2="206" y2="83"/>
+<line class="ln" x1="220.5" y1="167.1" x2="263.5" y2="140.9"/>
+<line class="ln" x1="113" y1="66" x2="189" y2="66"/>
+<line class="ln" x1="110.5" y1="57.1" x2="153.5" y2="30.9"/>
+<line class="ln" x1="185" y1="132" x2="261" y2="132"/>
+<line class="ln" x1="168" y1="115" x2="168" y2="39"/>
+<line class="ln" x1="220.5" y1="57.1" x2="263.5" y2="30.9"/>
+<line class="ln" x1="278" y1="115" x2="278" y2="39"/>
+<line class="ln" x1="185" y1="22" x2="261" y2="22"/>
+<circle class="fb" cx="96" cy="176" r="17"/>
+<text x="96" y="176" text-anchor="middle" dominant-baseline="central" class="k">000</text>
+<circle class="fc" cx="206" cy="176" r="17"/>
+<text x="206" y="176" text-anchor="middle" dominant-baseline="central" class="k">100</text>
+<circle class="fc" cx="96" cy="66" r="17"/>
+<text x="96" y="66" text-anchor="middle" dominant-baseline="central" class="k">010</text>
+<circle class="fb" cx="206" cy="66" r="17"/>
+<text x="206" y="66" text-anchor="middle" dominant-baseline="central" class="k">110</text>
+<circle class="fc" cx="168" cy="132" r="17"/>
+<text x="168" y="132" text-anchor="middle" dominant-baseline="central" class="k">001</text>
+<circle class="fb" cx="278" cy="132" r="17"/>
+<text x="278" y="132" text-anchor="middle" dominant-baseline="central" class="k">101</text>
+<circle class="fb" cx="168" cy="22" r="17"/>
+<text x="168" y="22" text-anchor="middle" dominant-baseline="central" class="k">011</text>
+<circle class="fc" cx="278" cy="22" r="17"/>
+<text x="278" y="22" text-anchor="middle" dominant-baseline="central" class="k">111</text>
+<text x="180" y="208" text-anchor="middle" dominant-baseline="central" class="sm">藍：偶數個 1　綠：奇數個 1</text>
+</svg>
+<figcaption>Q₃ 照「1 的個數」分兩群：偶數個（藍：000、011、101、110）、奇數個（綠：001、010、100、111）。每條邊只改一個位元，1 的個數差 1，兩端一定一藍一綠</figcaption>
+</figure>
 <p><strong>(b)</strong> 設環是 <span class="arithmatex">\(v_0,v_1,\dots,v_\ell=v_0\)</span>。沿著環每走一條邊就換一群（X → Y → X → …），走了 ℓ 步回到起點那一群，所以 ℓ 一定是偶數。∎</p>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="一個 6 點的環，沿著箭頭走，點依序是 X、Y、X、Y、X、Y，走 6 步回到起點。">
+<line class="arw" x1="193" y1="41.5" x2="214.6" y2="54"/>
+<polygon class="ah" points="221.6,58 212.4,57.8 216.8,50.2"/>
+<line class="arw" x1="235.4" y1="81" x2="235.4" y2="106"/>
+<polygon class="ah" points="235.4,114 231,106 239.8,106"/>
+<line class="arw" x1="222.4" y1="137.5" x2="200.8" y2="150"/>
+<polygon class="ah" points="193.9,154 198.6,146.2 203,153.8"/>
+<line class="arw" x1="167" y1="154.5" x2="145.4" y2="142"/>
+<polygon class="ah" points="138.4,138 147.6,138.2 143.2,145.8"/>
+<line class="arw" x1="124.6" y1="115" x2="124.6" y2="90"/>
+<polygon class="ah" points="124.6,82 129,90 120.2,90"/>
+<line class="arw" x1="137.6" y1="58.5" x2="159.2" y2="46"/>
+<polygon class="ah" points="166.1,42 161.4,49.8 157,42.2"/>
+<circle class="fb" cx="180" cy="34" r="14"/>
+<text x="180" y="34" text-anchor="middle" dominant-baseline="central" class="k">v0</text>
+<text x="180" y="4" text-anchor="middle" dominant-baseline="central" class="tb">X</text>
+<circle class="fc" cx="235.4" cy="66" r="14"/>
+<text x="235.4" y="66" text-anchor="middle" dominant-baseline="central" class="k">v1</text>
+<text x="261.4" y="51" text-anchor="middle" dominant-baseline="central" class="tc">Y</text>
+<circle class="fb" cx="235.4" cy="130" r="14"/>
+<text x="235.4" y="130" text-anchor="middle" dominant-baseline="central" class="k">v2</text>
+<text x="261.4" y="145" text-anchor="middle" dominant-baseline="central" class="tb">X</text>
+<circle class="fc" cx="180" cy="162" r="14"/>
+<text x="180" y="162" text-anchor="middle" dominant-baseline="central" class="k">v3</text>
+<text x="180" y="192" text-anchor="middle" dominant-baseline="central" class="tc">Y</text>
+<circle class="fb" cx="124.6" cy="130" r="14"/>
+<text x="124.6" y="130" text-anchor="middle" dominant-baseline="central" class="k">v4</text>
+<text x="98.6" y="145" text-anchor="middle" dominant-baseline="central" class="tb">X</text>
+<circle class="fc" cx="124.6" cy="66" r="14"/>
+<text x="124.6" y="66" text-anchor="middle" dominant-baseline="central" class="k">v5</text>
+<text x="98.6" y="51" text-anchor="middle" dominant-baseline="central" class="tc">Y</text>
+</svg>
+<figcaption>沿著環走一圈：每走一條邊就換一群（X→Y→X→…）。要回到起點那一群，走的步數一定是偶數，所以二分圖裡的環長度都是偶數</figcaption>
+</figure>
 <p><strong>(c)</strong> 不同的連通分量之間沒有邊，可以各自分好再合起來，所以假設 G 連通。選一點 r，令 <span class="arithmatex">\(d(v)\)</span> ＝ r 到 v 的最短距離（邊數）；X ＝ d 是偶數的點、Y ＝ d 是奇數的點。</p>
 <p>要證每條邊 uw 的兩端奇偶不同。假設 <span class="arithmatex">\(d(u)\)</span>、<span class="arithmatex">\(d(w)\)</span> 奇偶相同：r 到 u 的最短路徑、邊 uw、w 回到 r 的最短路徑，接起來是一條長度 <span class="arithmatex">\(d(u)+1+d(w)\)</span> 的<strong>封閉路線（closed walk）</strong>，長度是奇數。</p>
 <p><strong>奇數長度的封閉路線一定包含奇數環</strong>：如果路線上沒有重複的點，它本身就是奇數環；如果有重複的點，就在那裡切成兩條比較短的封閉路線，兩段長度加起來是奇數，其中一段一定是奇數，對它繼續切，直到沒有重複的點。這跟「沒有奇數環」矛盾，所以 X、Y 是一個二分的分法。∎</p>
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="左：r 到 u、r 到 w 的最短路徑長度都是 2，再加上邊 uw，繞一圈長度 5。右：在重複的點 p 把封閉走法切成長度 3 和 4 的兩圈。">
+<line class="lb" x1="91.8" y1="36.1" x2="64.2" y2="69.9"/>
+<line class="lb" x1="56" y1="93" x2="56" y2="123"/>
+<line class="lc" x1="108.2" y1="36.1" x2="135.8" y2="69.9"/>
+<line class="lc" x1="144" y1="93" x2="144" y2="123"/>
+<line class="la" x1="69" y1="136" x2="131" y2="136"/>
+<circle class="box" cx="100" cy="26" r="13"/>
+<text x="100" y="26" text-anchor="middle" dominant-baseline="central" class="k">r</text>
+<circle class="box" cx="56" cy="80" r="13"/>
+<text x="56" y="80" text-anchor="middle" dominant-baseline="central" class="k">a</text>
+<circle class="box" cx="144" cy="80" r="13"/>
+<text x="144" y="80" text-anchor="middle" dominant-baseline="central" class="k">b</text>
+<circle class="box" cx="56" cy="136" r="13"/>
+<text x="56" y="136" text-anchor="middle" dominant-baseline="central" class="k">u</text>
+<circle class="box" cx="144" cy="136" r="13"/>
+<text x="144" y="136" text-anchor="middle" dominant-baseline="central" class="k">w</text>
+<text x="56" y="166" text-anchor="middle" dominant-baseline="central" class="sm tb">d(u)＝2</text>
+<text x="144" y="166" text-anchor="middle" dominant-baseline="central" class="sm tc">d(w)＝2</text>
+<text x="100" y="188" text-anchor="middle" dominant-baseline="central" class="sm ta">2 ＋ 1 ＋ 2 ＝ 5</text>
+<line class="la" x1="271.8" y1="86.2" x2="240.2" y2="63.8"/>
+<line class="la" x1="232" y1="68" x2="232" y2="116"/>
+<line class="la" x1="240.2" y1="120.2" x2="271.8" y2="97.8"/>
+<line class="lb" x1="286.9" y1="84.7" x2="305.1" y2="65.3"/>
+<line class="lb" x1="319.1" y1="65.1" x2="338.9" y2="84.9"/>
+<line class="lb" x1="338.9" y1="99.1" x2="319.1" y2="118.9"/>
+<line class="lb" x1="305.1" y1="118.7" x2="286.9" y2="99.3"/>
+<circle class="box" cx="280" cy="92" r="10"/>
+<text x="280" y="92" text-anchor="middle" dominant-baseline="central" class="k">p</text>
+<circle class="box" cx="232" cy="58" r="10"/>
+<text x="232" y="58" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<circle class="box" cx="232" cy="126" r="10"/>
+<text x="232" y="126" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<circle class="box" cx="312" cy="58" r="10"/>
+<text x="312" y="58" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<circle class="box" cx="346" cy="92" r="10"/>
+<text x="346" y="92" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<circle class="box" cx="312" cy="126" r="10"/>
+<text x="312" y="126" text-anchor="middle" dominant-baseline="central" class="k"></text>
+<text x="285" y="166" text-anchor="middle" dominant-baseline="central" class="sm">3 ＋ 4 ＝ 7</text>
+<text x="285" y="188" text-anchor="middle" dominant-baseline="central" class="sm ta">切開：3 那圈是奇數環</text>
+</svg>
+<figcaption>左：d(u)、d(w) 奇偶相同時，r→u（藍）、邊 uw（紅）、w→r（綠）接起來是長度 d(u)+1+d(w) 的封閉走法，是奇數。右：封閉走法經過同一點 p 兩次，就在 p 切成兩圈，長度加起來是奇數，其中一圈一定是奇數</figcaption>
+</figure>
 </div>
 <h3 id="u10-3">10.3 平面圖</h3>
-<p><strong>平面圖（planar graph）</strong>：<strong>能夠</strong>畫在平面上而且邊不交叉（只要找得到一種畫法就算）。<span class="arithmatex">\(K_4\)</span> 平常畫成正方形加兩條對角線會交叉，但把一個點畫到三角形中間就不交叉，所以 <span class="arithmatex">\(K_4\)</span> 是平面圖：</p>
-<div class="viz" data-viz="graph" data-edges="A-B, A-C, B-C, A-D, B-D, C-D" data-algo="show" data-static data-pos="A:1,0 B:0,1.7 C:2,1.7 D:1,1.1" data-title="K₄ 的平面畫法：4 個面（3 個三角形，加上外面）"></div>
+<p><strong>平面圖（planar graph）</strong>：<strong>能夠</strong>畫在平面上，而且邊只在端點相碰、不在中間交叉。重點是「能夠」：只要找得到<strong>一種</strong>不交叉的畫法就算，平常的畫法有交叉沒關係。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="同一個 K4 的兩種畫法：左邊正方形加兩條交叉的對角線；右邊把 D 畫在三角形 ABC 裡面，沒有交叉。">
+<line class="ln" x1="44" y1="34" x2="136" y2="34"/>
+<line class="ln" x1="39.9" y1="43.9" x2="140.1" y2="144.1"/>
+<line class="ln" x1="30" y1="48" x2="30" y2="140"/>
+<line class="ln" x1="150" y1="48" x2="150" y2="140"/>
+<line class="ln" x1="140.1" y1="43.9" x2="39.9" y2="144.1"/>
+<line class="ln" x1="136" y1="154" x2="44" y2="154"/>
+<circle class="box" cx="30" cy="34" r="14"/>
+<text x="30" y="34" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="150" cy="34" r="14"/>
+<text x="150" y="34" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="150" cy="154" r="14"/>
+<text x="150" y="154" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="30" cy="154" r="14"/>
+<text x="30" y="154" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="fa" cx="90" cy="94" r="7"/>
+<line class="ln" x1="265.8" y1="36.6" x2="212.2" y2="145.4"/>
+<line class="ln" x1="278.2" y1="36.6" x2="331.8" y2="145.4"/>
+<line class="ln" x1="272" y1="38" x2="272" y2="98"/>
+<line class="ln" x1="220" y1="158" x2="324" y2="158"/>
+<line class="ln" x1="217.5" y1="150" x2="260.5" y2="120"/>
+<line class="ln" x1="326.5" y1="150" x2="283.5" y2="120"/>
+<circle class="box" cx="272" cy="24" r="14"/>
+<text x="272" y="24" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="206" cy="158" r="14"/>
+<text x="206" y="158" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="338" cy="158" r="14"/>
+<text x="338" y="158" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="272" cy="112" r="14"/>
+<text x="272" y="112" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="90" y="184" text-anchor="middle" dominant-baseline="central" class="sm ta">有交叉</text>
+<text x="272" y="184" text-anchor="middle" dominant-baseline="central" class="sm tc">沒有交叉</text>
+</svg>
+<figcaption>同一個 K₄：左邊的畫法對角線交叉；右邊把 D 移到三角形裡面就沒有交叉。只要找得到一種不交叉的畫法，就是平面圖</figcaption>
+</figure>
 
-<p><strong>面（face）</strong>：平面圖把平面切成幾塊，<strong>外面那一大塊也算一個面</strong>。能畫在平面上不交叉的圖，也能畫在球面上不交叉，反過來也對（<a href="#ex-101-q8">101 Q8</a>）；畫在球面上時，外面那一塊跟其他的面看起來沒有兩樣。</p>
+<p><span class="arithmatex">\(K_4\)</span> 平常畫成正方形加兩條對角線，對角線會交叉；但把 D 移到三角形 ABC 裡面，就一個交叉都沒有，所以 <span class="arithmatex">\(K_4\)</span> 是平面圖。這種不交叉的畫法叫<strong>平面嵌入（plane embedding）</strong>，題目寫 embedded in a plane（<a href="#ex-101-q8">101 Q8</a>）就是這個意思。</p>
+<h4 id="_104">面</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 212" role="img" aria-label="K4 的平面畫法，三個三角形面分別塗淡紅、淡藍、淡綠，標 f1、f2、f3；外面的區域標 f4。">
+<polygon class="ra" points="180,24 58,190 180,134"/>
+<polygon class="rb" points="180,24 180,134 302,190"/>
+<polygon class="rc" points="58,190 180,134 302,190"/>
+<line class="ln" x1="171.7" y1="35.3" x2="66.3" y2="178.7"/>
+<line class="ln" x1="188.3" y1="35.3" x2="293.7" y2="178.7"/>
+<line class="ln" x1="180" y1="38" x2="180" y2="120"/>
+<line class="ln" x1="72" y1="190" x2="288" y2="190"/>
+<line class="ln" x1="70.7" y1="184.2" x2="167.3" y2="139.8"/>
+<line class="ln" x1="289.3" y1="184.2" x2="192.7" y2="139.8"/>
+<circle class="box" cx="180" cy="24" r="14"/>
+<text x="180" y="24" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="58" cy="190" r="14"/>
+<text x="58" y="190" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="302" cy="190" r="14"/>
+<text x="302" y="190" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="180" cy="134" r="14"/>
+<text x="180" y="134" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="142" y="118" text-anchor="middle" dominant-baseline="central" class="ta">f1</text>
+<text x="218" y="118" text-anchor="middle" dominant-baseline="central" class="tb">f2</text>
+<text x="180" y="170" text-anchor="middle" dominant-baseline="central" class="tc">f3</text>
+<text x="300" y="62" text-anchor="middle" dominant-baseline="central" class="tk">f4（外面）</text>
+</svg>
+<figcaption>K₄ 的平面畫法把平面切成 4 個面：三個三角形 f1、f2、f3，加上外面那一大塊 f4。外面也算一個面</figcaption>
+</figure>
+
+<p><strong>面（face）</strong>：平面圖畫成不交叉的樣子之後，邊把平面切成好幾塊，每一塊叫一個面。<strong>外面那一大塊也算一個面</strong>。上圖 <span class="arithmatex">\(K_4\)</span> 有 4 個面：三個三角形 f1、f2、f3，加上外面的 f4。</p>
+<p>面的個數記作 f。能畫在平面上不交叉的圖，也能畫在球面上不交叉，反過來也對（<a href="#ex-101-q8">101 Q8</a>）；畫在球面上時，外面那一塊跟其他的面看起來沒有兩樣。</p>
 <h4 id="euler">Euler 公式</h4>
-<p>連通的平面圖：</p>
+<p>連通的平面圖，畫成不交叉的樣子，點數 v、邊數 e、面數 f 一定滿足</p>
 <div class="arithmatex">\[v-e+f=2\]</div>
-<p><strong>驗算</strong>：三角形 <span class="arithmatex">\(v=3\)</span>、<span class="arithmatex">\(e=3\)</span>、<span class="arithmatex">\(f=2\)</span>（裡面、外面）；樹沒有環，只有外面一個面，<span class="arithmatex">\(v-(v-1)+1=2\)</span>；上面的 <span class="arithmatex">\(K_4\)</span>：<span class="arithmatex">\(4-6+4=2\)</span>。</p>
-<p><strong>為什麼一定是 2</strong>：先在圖裡挑一棵包含所有點的樹（生成樹，spanning tree），它符合公式（就是上面的「樹」）。再把其他的邊一條一條加回來：每加一條邊，它的兩端原本就連通，所以這條邊會把它所在的那個面切成兩個，<span class="arithmatex">\(e\)</span> 加 1、<span class="arithmatex">\(f\)</span> 也加 1，<span class="arithmatex">\(v-e+f\)</span> 不變。加完就是原本的圖，所以還是 2。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 132" role="img" aria-label="四個連通的平面圖：三角形、5 個點的樹、K4、立方體，下面寫 v 減 e 加 f，都等於 2。">
+<polygon class="rb" points="45,20 16,72 74,72"/>
+<line class="ln" x1="42.8" y1="23.9" x2="18.2" y2="68.1"/>
+<line class="ln" x1="20.5" y1="72" x2="69.5" y2="72"/>
+<line class="ln" x1="71.8" y1="68.1" x2="47.2" y2="23.9"/>
+<circle class="dot" cx="45" cy="20" r="4.5"/>
+<circle class="dot" cx="16" cy="72" r="4.5"/>
+<circle class="dot" cx="74" cy="72" r="4.5"/>
+<line class="ln" x1="132.1" y1="21.5" x2="114.9" y2="42.5"/>
+<line class="ln" x1="137.9" y1="21.5" x2="155.1" y2="42.5"/>
+<line class="ln" x1="110.6" y1="50.3" x2="103.4" y2="71.7"/>
+<line class="ln" x1="113.7" y1="50.2" x2="122.3" y2="71.8"/>
+<circle class="dot" cx="135" cy="18" r="4.5"/>
+<circle class="dot" cx="112" cy="46" r="4.5"/>
+<circle class="dot" cx="158" cy="46" r="4.5"/>
+<circle class="dot" cx="102" cy="76" r="4.5"/>
+<circle class="dot" cx="124" cy="76" r="4.5"/>
+<polygon class="rb" points="225,14 194,78 225,56"/>
+<polygon class="rc" points="225,14 225,56 256,78"/>
+<polygon class="rk" points="194,78 225,56 256,78"/>
+<line class="ln" x1="223" y1="18" x2="196" y2="74"/>
+<line class="ln" x1="227" y1="18" x2="254" y2="74"/>
+<line class="ln" x1="225" y1="18.5" x2="225" y2="51.5"/>
+<line class="ln" x1="198.5" y1="78" x2="251.5" y2="78"/>
+<line class="ln" x1="197.7" y1="75.4" x2="221.3" y2="58.6"/>
+<line class="ln" x1="252.3" y1="75.4" x2="228.7" y2="58.6"/>
+<circle class="dot" cx="225" cy="14" r="4.5"/>
+<circle class="dot" cx="194" cy="78" r="4.5"/>
+<circle class="dot" cx="256" cy="78" r="4.5"/>
+<circle class="dot" cx="225" cy="56" r="4.5"/>
+<polygon class="rb" points="302,32 328,32 328,58 302,58"/>
+<line class="ln" x1="286.5" y1="12" x2="343.5" y2="12"/>
+<line class="ln" x1="348" y1="16.5" x2="348" y2="73.5"/>
+<line class="ln" x1="343.5" y1="78" x2="286.5" y2="78"/>
+<line class="ln" x1="282" y1="73.5" x2="282" y2="16.5"/>
+<line class="ln" x1="306.5" y1="32" x2="323.5" y2="32"/>
+<line class="ln" x1="328" y1="36.5" x2="328" y2="53.5"/>
+<line class="ln" x1="323.5" y1="58" x2="306.5" y2="58"/>
+<line class="ln" x1="302" y1="53.5" x2="302" y2="36.5"/>
+<line class="ln" x1="285.2" y1="15.2" x2="298.8" y2="28.8"/>
+<line class="ln" x1="344.8" y1="15.2" x2="331.2" y2="28.8"/>
+<line class="ln" x1="344.8" y1="74.8" x2="331.2" y2="61.2"/>
+<line class="ln" x1="285.2" y1="74.8" x2="298.8" y2="61.2"/>
+<circle class="dot" cx="282" cy="12" r="4.5"/>
+<circle class="dot" cx="348" cy="12" r="4.5"/>
+<circle class="dot" cx="348" cy="78" r="4.5"/>
+<circle class="dot" cx="282" cy="78" r="4.5"/>
+<circle class="dot" cx="302" cy="32" r="4.5"/>
+<circle class="dot" cx="328" cy="32" r="4.5"/>
+<circle class="dot" cx="328" cy="58" r="4.5"/>
+<circle class="dot" cx="302" cy="58" r="4.5"/>
+<text x="45" y="100" text-anchor="middle" dominant-baseline="central" class="sm mono">3 − 3 + 2</text>
+<text x="45" y="120" text-anchor="middle" dominant-baseline="central" class="sm tc">＝ 2</text>
+<text x="135" y="100" text-anchor="middle" dominant-baseline="central" class="sm mono">5 − 4 + 1</text>
+<text x="135" y="120" text-anchor="middle" dominant-baseline="central" class="sm tc">＝ 2</text>
+<text x="225" y="100" text-anchor="middle" dominant-baseline="central" class="sm mono">4 − 6 + 4</text>
+<text x="225" y="120" text-anchor="middle" dominant-baseline="central" class="sm tc">＝ 2</text>
+<text x="315" y="100" text-anchor="middle" dominant-baseline="central" class="sm mono">8 − 12 + 6</text>
+<text x="315" y="120" text-anchor="middle" dominant-baseline="central" class="sm tc">＝ 2</text>
+</svg>
+<figcaption>四個連通的平面圖，下面是 v − e + f：三角形、樹（只有外面一個面）、K₄、立方體，算出來都是 2</figcaption>
+</figure>
+
+<p><strong>例子</strong>：三角形 <span class="arithmatex">\(3-3+2=2\)</span>（裡面、外面兩個面）；樹沒有環，只有外面一個面，<span class="arithmatex">\(v-(v-1)+1=2\)</span>；<span class="arithmatex">\(K_4\)</span>：<span class="arithmatex">\(4-6+4=2\)</span>；立方體 <span class="arithmatex">\(Q_3\)</span>：<span class="arithmatex">\(8-12+6=2\)</span>。</p>
+<p><strong>為什麼一定是 2</strong>：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="同樣 5 個點：左邊是一棵樹；中間加一條藍邊，圍出一個新的面；右邊再加一條綠邊，把那個面切成兩個。">
+<line class="ln" x1="26.6" y1="27.7" x2="53.4" y2="18.3"/>
+<line class="ln" x1="66.3" y1="19.1" x2="93.7" y2="32.9"/>
+<line class="ln" x1="20.9" y1="36.9" x2="27.1" y2="83.1"/>
+<line class="ln" x1="35" y1="90.5" x2="81" y2="93.5"/>
+<circle class="box" cx="20" cy="30" r="7"/>
+<circle class="box" cx="60" cy="16" r="7"/>
+<circle class="box" cx="100" cy="36" r="7"/>
+<circle class="box" cx="28" cy="90" r="7"/>
+<circle class="box" cx="88" cy="94" r="7"/>
+<polygon class="rb" points="140,30 180,16 220,36 208,94 148,90"/>
+<line class="ln" x1="146.6" y1="27.7" x2="173.4" y2="18.3"/>
+<line class="ln" x1="186.3" y1="19.1" x2="213.7" y2="32.9"/>
+<line class="ln" x1="140.9" y1="36.9" x2="147.1" y2="83.1"/>
+<line class="ln" x1="155" y1="90.5" x2="201" y2="93.5"/>
+<line class="lb" x1="218.6" y1="42.9" x2="209.4" y2="87.1"/>
+<circle class="box" cx="140" cy="30" r="7"/>
+<circle class="box" cx="180" cy="16" r="7"/>
+<circle class="box" cx="220" cy="36" r="7"/>
+<circle class="box" cx="148" cy="90" r="7"/>
+<circle class="box" cx="208" cy="94" r="7"/>
+<polygon class="rb" points="260,30 300,16 328,94 268,90"/>
+<polygon class="rc" points="300,16 340,36 328,94"/>
+<line class="ln" x1="266.6" y1="27.7" x2="293.4" y2="18.3"/>
+<line class="ln" x1="306.3" y1="19.1" x2="333.7" y2="32.9"/>
+<line class="ln" x1="260.9" y1="36.9" x2="267.1" y2="83.1"/>
+<line class="ln" x1="275" y1="90.5" x2="321" y2="93.5"/>
+<line class="lb" x1="338.6" y1="42.9" x2="329.4" y2="87.1"/>
+<line class="lc" x1="302.4" y1="22.6" x2="325.6" y2="87.4"/>
+<circle class="box" cx="260" cy="30" r="7"/>
+<circle class="box" cx="300" cy="16" r="7"/>
+<circle class="box" cx="340" cy="36" r="7"/>
+<circle class="box" cx="268" cy="90" r="7"/>
+<circle class="box" cx="328" cy="94" r="7"/>
+<text x="60" y="120" text-anchor="middle" dominant-baseline="central" class="sm mono">5 − 4 + 1</text>
+<text x="60" y="140" text-anchor="middle" dominant-baseline="central" class="sm">生成樹</text>
+<text x="180" y="120" text-anchor="middle" dominant-baseline="central" class="sm mono">5 − 5 + 2</text>
+<text x="180" y="140" text-anchor="middle" dominant-baseline="central" class="sm">邊 +1、面 +1</text>
+<text x="300" y="120" text-anchor="middle" dominant-baseline="central" class="sm mono">5 − 6 + 3</text>
+<text x="300" y="140" text-anchor="middle" dominant-baseline="central" class="sm">邊 +1、面 +1</text>
+</svg>
+<figcaption>先看一棵生成樹：只有外面一個面，5−4+1＝2。每加回一條邊（藍、綠），它的兩端本來就連通，會把一個面切成兩個：e 多 1、f 也多 1，v−e+f 一直是 2</figcaption>
+</figure>
+
+<ol>
+<li>先從圖裡挑一棵生成樹（<a href="#u10-1">10.1</a>）。樹圍不出任何區域，只有外面一個面：<span class="arithmatex">\(v-(v-1)+1=2\)</span>，成立。</li>
+<li>把其他的邊一條一條加回來。每加一條邊，它的兩端本來就在樹上連通，新邊和樹上的路徑圍成一圈，把原本的一個面切成兩個：e 多 1、f 也多 1，<span class="arithmatex">\(v-e+f\)</span> 不變。</li>
+<li>全部加完就是原本的圖，所以還是 2。</li>
+</ol>
+<p><strong>不連通時</strong>：有 k 個連通分量的平面圖，<span class="arithmatex">\(v-e+f=1+k\)</span>（外面那一塊大家共用，只算一次）。</p>
 <h4 id="ele3v-6">邊數上限：<span class="arithmatex">\(e\le3v-6\)</span></h4>
-<p><strong>為什麼</strong>（簡單圖、<span class="arithmatex">\(v\ge3\)</span>）：每個面至少被 3 條邊圍住（簡單圖沒有兩條邊圍成的面），每條邊最多碰到 2 個面，所以 <span class="arithmatex">\(3f\le2e\)</span>。（把「每個面的邊數」全部加起來：每個面至少 3，總和 <span class="arithmatex">\(\ge3f\)</span>；每條邊最多被它兩側的面各算一次，總和 <span class="arithmatex">\(\le2e\)</span>。）代進 Euler 公式：</p>
-<div class="arithmatex">\[\begin{aligned}2=v-e+f&amp;\le v-e+\frac{2e}3\\\Rightarrow\ e&amp;\le3v-6\end{aligned}\]</div>
-<p>（中間那步：<span class="arithmatex">\(2\le v-\frac e3\)</span>，移項 <span class="arithmatex">\(\frac e3\le v-2\)</span>，乘 3 得 <span class="arithmatex">\(e\le3v-6\)</span>。）</p>
+<p>簡單平面圖、<span class="arithmatex">\(v\ge3\)</span> 時</p>
+<div class="arithmatex">\[e\le3v-6\]</div>
+<figure class="fig">
+<svg viewBox="0 0 360 208" role="img" aria-label="正方形 ABCD 加一條對角線 AC：兩個三角形面各 3 條邊，外面的面 4 條邊，加起來 10，等於 2 乘 5 條邊。">
+<polygon class="rb" points="40,36 200,36 200,166"/>
+<polygon class="rc" points="40,36 200,166 40,166"/>
+<line class="ln" x1="54" y1="36" x2="186" y2="36"/>
+<line class="ln" x1="200" y1="50" x2="200" y2="152"/>
+<line class="ln" x1="186" y1="166" x2="54" y2="166"/>
+<line class="ln" x1="40" y1="152" x2="40" y2="50"/>
+<line class="la" x1="50.9" y1="44.8" x2="189.1" y2="157.2"/>
+<circle class="box" cx="40" cy="36" r="14"/>
+<text x="40" y="36" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="200" cy="36" r="14"/>
+<text x="200" y="36" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="200" cy="166" r="14"/>
+<text x="200" y="166" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="40" cy="166" r="14"/>
+<text x="40" y="166" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="148" y="78" text-anchor="middle" dominant-baseline="central" class="tb">3</text>
+<text x="92" y="126" text-anchor="middle" dominant-baseline="central" class="tc">3</text>
+<text x="120" y="194" text-anchor="middle" dominant-baseline="central" class="sm tk">外面的面：4 條</text>
+<text x="232" y="62" text-anchor="start" dominant-baseline="central" class="sm">3 ＋ 3 ＋ 4</text>
+<text x="232" y="86" text-anchor="start" dominant-baseline="central" class="sm">＝ 10</text>
+<text x="232" y="110" text-anchor="start" dominant-baseline="central" class="sm">＝ 2 × 5 條邊</text>
+<text x="232" y="146" text-anchor="start" dominant-baseline="central" class="sm ta">紅邊被兩邊</text>
+<text x="232" y="166" text-anchor="start" dominant-baseline="central" class="sm ta">各算一次</text>
+</svg>
+<figcaption>把每個面的邊數加起來：兩個三角形各 3，外面 4，共 10＝2×5。每條邊兩側各被算一次，所以總和永遠是 2e；每個面至少 3 條，總和又至少 3f，所以 3f ≤ 2e</figcaption>
+</figure>
+
+<p><strong>為什麼</strong>：把「每個面被幾條邊圍住」全部加起來（上圖 <span class="arithmatex">\(3+3+4=10\)</span>）：</p>
 <ul>
-<li><strong>沒有三角形</strong>（例如二分圖，最短的環至少 4）：每個面至少 4 條邊，<span class="arithmatex">\(4f\le2e\)</span>，得到 <span class="arithmatex">\(e\le2v-4\)</span>。</li>
-<li><strong>一般化</strong>：最短的環長度叫 <strong>girth</strong>，記作 g。每個面至少 g 條邊，<span class="arithmatex">\(gf\le2e\)</span>，<span class="arithmatex">\(f\le\frac{2e}g\)</span>；代進 Euler 公式 <span class="arithmatex">\(2\le v-e+\frac{2e}g\)</span>，整理成 <span class="arithmatex">\(e\left(1-\frac2g\right)\le v-2\)</span>，也就是 <span class="arithmatex">\(e\le\frac{g}{g-2}(v-2)\)</span>（<a href="#ex-105-q6">105 Q6</a> 直接給這個公式）。<span class="arithmatex">\(g=3\)</span> 就是 <span class="arithmatex">\(3v-6\)</span>，<span class="arithmatex">\(g=4\)</span> 就是 <span class="arithmatex">\(2v-4\)</span>。</li>
+<li><strong>每條邊被算兩次</strong>：一條邊兩側各有一個面，各算一次，所以總和 ＝ <span class="arithmatex">\(2e\)</span>。（像樹枝那樣兩側是同一個面的邊，就被這個面算兩次，總和還是 <span class="arithmatex">\(2e\)</span>。）</li>
+<li><strong>每個面至少 3 條</strong>：簡單圖沒有 loop、沒有重邊，圍不出只有 1 條或 2 條邊的面，所以總和 <span class="arithmatex">\(\ge3f\)</span>。</li>
 </ul>
+<p>所以 <span class="arithmatex">\(3f\le2e\)</span>，也就是 <span class="arithmatex">\(f\le\frac{2e}3\)</span>。代進 Euler 公式：</p>
+<div class="arithmatex">\[\begin{aligned}2=v-e+f&amp;\le v-e+\frac{2e}3\\&amp;=v-\frac e3\end{aligned}\]</div>
+<p>移項 <span class="arithmatex">\(\frac e3\le v-2\)</span>，乘 3 得 <span class="arithmatex">\(e\le3v-6\)</span>。這是連通的情況；不連通時，在分量之間加邊連起來，還是簡單平面圖，邊只變多，原本的邊數也符合。</p>
+<p><strong>沒有三角形時更緊：<span class="arithmatex">\(e\le2v-4\)</span></strong>。例如二分圖，最短的環至少 4，每個面至少被 4 條邊圍住：<span class="arithmatex">\(4f\le2e\)</span>，<span class="arithmatex">\(f\le\frac e2\)</span>，代進 Euler 公式得 <span class="arithmatex">\(e\le2v-4\)</span>。</p>
+<p><strong>一般化：girth</strong>。圖裡最短的環的長度叫 <strong>girth</strong>，記作 g。每個面至少 g 條邊，<span class="arithmatex">\(gf\le2e\)</span>，<span class="arithmatex">\(f\le\frac{2e}g\)</span>。代進 Euler 公式：</p>
+<div class="arithmatex">\[\begin{aligned}2&amp;\le v-e+\frac{2e}g\\e\left(1-\frac2g\right)&amp;\le v-2\\e&amp;\le\frac{g}{g-2}(v-2)\end{aligned}\]</div>
+<p><span class="arithmatex">\(g=3\)</span> 就是 <span class="arithmatex">\(3v-6\)</span>，<span class="arithmatex">\(g=4\)</span> 就是 <span class="arithmatex">\(2v-4\)</span>。<a href="#ex-105-q6">105 Q6</a> 直接給這個公式。</p>
 <h4 id="k_5-k_33"><span class="arithmatex">\(K_5\)</span> 和 <span class="arithmatex">\(K_{3,3}\)</span> 不是平面圖</h4>
-<div class="viz" data-viz="graph" data-edges="A-B, A-C, A-D, A-E, B-C, B-D, B-E, C-D, C-E, D-E" data-algo="show" data-static data-title="K₅：5 個點、10 條邊"></div>
-
-<div class="viz" data-viz="graph" data-edges="a1-b1, a1-b2, a1-b3, a2-b1, a2-b2, a2-b3, a3-b1, a3-b2, a3-b3" data-algo="show" data-static data-pos="a1:0,0 a2:1.3,0 a3:2.6,0 b1:0,1.5 b2:1.3,1.5 b3:2.6,1.5" data-title="K₃,₃：6 個點、9 條邊（三間房子接三種管線）"></div>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="左邊是 K5：5 個點兩兩相連，10 條邊。右邊是 K3,3：上排 3 點、下排 3 點，上下兩兩相連，9 條邊。">
+<line class="ln" x1="100.5" y1="33.6" x2="146.1" y2="66.7"/>
+<line class="ln" x1="94" y1="38.4" x2="127.1" y2="140.3"/>
+<line class="ln" x1="86" y1="38.4" x2="52.9" y2="140.3"/>
+<line class="ln" x1="79.5" y1="33.6" x2="33.9" y2="66.7"/>
+<line class="ln" x1="152.6" y1="86.7" x2="135.2" y2="140.3"/>
+<line class="ln" x1="146.1" y1="82" x2="59.4" y2="145"/>
+<line class="ln" x1="143.6" y1="74.4" x2="36.4" y2="74.4"/>
+<line class="ln" x1="118.1" y1="152.6" x2="61.9" y2="152.6"/>
+<line class="ln" x1="120.6" y1="145" x2="33.9" y2="82"/>
+<line class="ln" x1="44.8" y1="140.3" x2="27.4" y2="86.7"/>
+<circle class="box" cx="90" cy="26" r="13"/>
+<text x="90" y="26" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="156.6" cy="74.4" r="13"/>
+<text x="156.6" y="74.4" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="131.1" cy="152.6" r="13"/>
+<text x="131.1" y="152.6" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="48.9" cy="152.6" r="13"/>
+<text x="48.9" y="152.6" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="box" cx="23.4" cy="74.4" r="13"/>
+<text x="23.4" y="74.4" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<line class="ln" x1="216" y1="53" x2="216" y2="137"/>
+<line class="ln" x1="222.2" y1="51.4" x2="269.8" y2="138.6"/>
+<line class="ln" x1="225.6" y1="48.8" x2="326.4" y2="141.2"/>
+<line class="ln" x1="269.8" y1="51.4" x2="222.2" y2="138.6"/>
+<line class="ln" x1="276" y1="53" x2="276" y2="137"/>
+<line class="ln" x1="282.2" y1="51.4" x2="329.8" y2="138.6"/>
+<line class="ln" x1="326.4" y1="48.8" x2="225.6" y2="141.2"/>
+<line class="ln" x1="329.8" y1="51.4" x2="282.2" y2="138.6"/>
+<line class="ln" x1="336" y1="53" x2="336" y2="137"/>
+<circle class="fb" cx="216" cy="40" r="13"/>
+<text x="216" y="40" text-anchor="middle" dominant-baseline="central" class="k">a1</text>
+<circle class="fb" cx="276" cy="40" r="13"/>
+<text x="276" y="40" text-anchor="middle" dominant-baseline="central" class="k">a2</text>
+<circle class="fb" cx="336" cy="40" r="13"/>
+<text x="336" y="40" text-anchor="middle" dominant-baseline="central" class="k">a3</text>
+<circle class="fc" cx="216" cy="150" r="13"/>
+<text x="216" y="150" text-anchor="middle" dominant-baseline="central" class="k">b1</text>
+<circle class="fc" cx="276" cy="150" r="13"/>
+<text x="276" y="150" text-anchor="middle" dominant-baseline="central" class="k">b2</text>
+<circle class="fc" cx="336" cy="150" r="13"/>
+<text x="336" y="150" text-anchor="middle" dominant-baseline="central" class="k">b3</text>
+<text x="90" y="186" text-anchor="middle" dominant-baseline="central" class="sm">K₅：5 點、10 邊</text>
+<text x="276" y="186" text-anchor="middle" dominant-baseline="central" class="sm">K₃,₃：6 點、9 邊</text>
+</svg>
+<figcaption>K₅ 和 K₃,₃：怎麼畫都一定有邊交叉，是最常拿來當例子的兩個「不是平面圖」的圖</figcaption>
+</figure>
 
 <ul>
-<li><span class="arithmatex">\(K_5\)</span>：<span class="arithmatex">\(v=5\)</span>、<span class="arithmatex">\(e=10\)</span>，但 <span class="arithmatex">\(3v-6=9\lt 10\)</span>，不是平面圖。</li>
-<li><span class="arithmatex">\(K_{3,3}\)</span>：<span class="arithmatex">\(v=6\)</span>、<span class="arithmatex">\(e=9\)</span>。<span class="arithmatex">\(3v-6=12\)</span> 判斷不出來；它是二分圖、沒有三角形，用 <span class="arithmatex">\(2v-4=8\lt 9\)</span>，不是平面圖。</li>
+<li><strong><span class="arithmatex">\(K_5\)</span></strong>：<span class="arithmatex">\(v=5\)</span>、<span class="arithmatex">\(e=10\)</span>。平面圖最多 <span class="arithmatex">\(3v-6=9\)</span> 條，<span class="arithmatex">\(10\gt9\)</span>，不是平面圖。</li>
+<li><strong><span class="arithmatex">\(K_{3,3}\)</span></strong>：<span class="arithmatex">\(v=6\)</span>、<span class="arithmatex">\(e=9\)</span>。<span class="arithmatex">\(3v-6=12\)</span>，9 沒有超過，<strong>這個不等式判斷不出來</strong>。但 <span class="arithmatex">\(K_{3,3}\)</span> 是二分圖、沒有三角形，可以用比較嚴的 <span class="arithmatex">\(2v-4=8\)</span>：<span class="arithmatex">\(9\gt8\)</span>，不是平面圖。</li>
 </ul>
-<p><strong><span class="arithmatex">\(e\le3v-6\)</span> 只是必要條件</strong>：邊數超過一定不是平面圖；沒超過<strong>不代表</strong>是，<span class="arithmatex">\(K_{3,3}\)</span> 就是例子。（Kuratowski 定理：一個圖是平面圖，若且唯若它不含 <span class="arithmatex">\(K_5\)</span> 或 <span class="arithmatex">\(K_{3,3}\)</span> 的細分，知道名字就好。）</p>
+<p><strong>直接畫畫看，為什麼 <span class="arithmatex">\(K_{3,3}\)</span> 一定會交叉</strong>：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 244" role="img" aria-label="想把 K3,3 畫平：先畫成六邊形 a1 b1 a2 b2 a3 b3，對角線 a1 b2 畫在裡面，a2 b3 繞到外面，第 9 條 a3 b1 不管怎麼畫都會交叉。">
+<path class="lc" d="M259.0,161.9 C300,160 330,100 300,60 C270,20 200,15 150,30 C120,40 105,60 110.2,74.4"/>
+<line class="ln" x1="192.1" y1="57" x2="232.8" y2="80.5"/>
+<line class="ln" x1="245" y1="101.5" x2="245" y2="148.5"/>
+<line class="ln" x1="232.8" y1="169.5" x2="192.1" y2="193"/>
+<line class="ln" x1="167.9" y1="193" x2="127.2" y2="169.5"/>
+<line class="ln" x1="115" y1="148.5" x2="115" y2="101.5"/>
+<line class="ln" x1="127.2" y1="80.5" x2="167.9" y2="57"/>
+<line class="lb" x1="180" y1="64" x2="180" y2="186"/>
+<line class="da" x1="127.2" y1="155.5" x2="232.8" y2="94.5"/>
+<circle class="fb" cx="180" cy="50" r="14"/>
+<text x="180" y="50" text-anchor="middle" dominant-baseline="central" class="k">a1</text>
+<circle class="fc" cx="245" cy="87.5" r="14"/>
+<text x="245" y="87.5" text-anchor="middle" dominant-baseline="central" class="k">b1</text>
+<circle class="fb" cx="245" cy="162.5" r="14"/>
+<text x="245" y="162.5" text-anchor="middle" dominant-baseline="central" class="k">a2</text>
+<circle class="fc" cx="180" cy="200" r="14"/>
+<text x="180" y="200" text-anchor="middle" dominant-baseline="central" class="k">b2</text>
+<circle class="fb" cx="115" cy="162.5" r="14"/>
+<text x="115" y="162.5" text-anchor="middle" dominant-baseline="central" class="k">a3</text>
+<circle class="fc" cx="115" cy="87.5" r="14"/>
+<text x="115" y="87.5" text-anchor="middle" dominant-baseline="central" class="k">b3</text>
+<circle class="fa" cx="180" cy="125" r="7"/>
+<text x="180" y="230" text-anchor="middle" dominant-baseline="central" class="sm ta">第 9 條（紅虛線）一定會交叉</text>
+</svg>
+<figcaption>想把 K₃,₃ 畫平：先畫成六邊形 a1→b1→a2→b2→a3→b3（6 條邊），對角線 a1–b2 畫在裡面（藍）、a2–b3 繞到外面（綠）。第 9 條 a3–b1 走裡面會撞到藍線，走外面會撞到綠線</figcaption>
+</figure>
+
+<p><span class="arithmatex">\(K_{3,3}\)</span> 裡有一個 6 個點的環 a1→b1→a2→b2→a3→b3→a1，先把它畫成六邊形。剩下 3 條邊 a1–b2、a2–b3、a3–b1，每一條都連接六邊形上正對面的兩個點，只能畫在六邊形裡面或外面。三條分到兩邊，一定有兩條在同一邊，而同一邊的兩條正對面連線一定交叉。這就是有名的謎題「三間房子各接水、電、瓦斯三種管線，管線不能交叉」做不到的原因。</p>
+<p><strong><span class="arithmatex">\(e\le3v-6\)</span> 只是必要條件</strong>：邊數超過，一定不是平面圖；沒超過，<strong>不代表</strong>是平面圖，<span class="arithmatex">\(K_{3,3}\)</span> 就是例子。</p>
+<p><strong>Kuratowski 定理</strong>（知道名字就好）：一個圖是平面圖，若且唯若它裡面找不到 <span class="arithmatex">\(K_5\)</span> 或 <span class="arithmatex">\(K_{3,3}\)</span> 的細分（在邊上多插幾個點的版本）。也就是說，不是平面圖的圖，裡面都藏著 <span class="arithmatex">\(K_5\)</span> 或 <span class="arithmatex">\(K_{3,3}\)</span>。</p>
+<h4 id="_105">換你試試</h4>
+<p><strong>T-11.</strong> 一個連通的平面圖有 8 個點、12 條邊，畫成不交叉的樣子有幾個面？舉一個這樣的圖。</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p><span class="arithmatex">\(8-12+f=2\)</span>，<span class="arithmatex">\(f=\)</span> <strong>6</strong>。例：立方體 <span class="arithmatex">\(Q_3\)</span>，6 個面就是立方體的 6 面（上面 Euler 公式例子的第四張圖：裡面 5 塊、外面 1 塊）。</p>
+</details>
+<p><strong>T-12.</strong> 10 個點的簡單平面圖最多幾條邊？如果沒有三角形呢？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p><span class="arithmatex">\(3\times10-6=\)</span> <strong>24 條</strong>；沒有三角形時 <span class="arithmatex">\(2\times10-4=\)</span> <strong>16 條</strong>。兩個上限都達得到，例如 <span class="arithmatex">\(K_{2,8}\)</span> 是平面圖、沒有三角形，剛好 16 條邊。</p>
+</details>
+<h4 id="_106">考古題</h4>
+<div id="ex-104-q1b"></div>
+
+<div class="admonition example">
+<p class="admonition-title">104 Q1(b)（3%）</p>
+<div class="en-q" markdown="1">
+<p>1. Explain the following terminologies.</p>
+<div class="dim" markdown="1">
+<p>(a) [3%] Partial ordering relation</p>
+</div>
+<p>(b) [3%] Planar graph</p>
+<div class="dim" markdown="1">
+<p>(c) [4%] Left coset</p>
+</div>
+</div>
+<p><strong>這題在問什麼</strong>　解釋名詞（terminologies）。(b) 問 planar graph（平面圖）是什麼。淡色的 (a) 偏序在 <a href="#ex-104-q1a">7.4</a>，(c) 左陪集在 <a href="#ex-104-q1c">11.1</a>。</p>
+<p>解釋名詞要寫三樣：<strong>定義</strong>、<strong>例子</strong>，最好再加一個<strong>容易搞混的地方</strong>。</p>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>寫出定義：能畫在平面上、邊不交叉的圖。重點是「<strong>能</strong>」：找得到一種不交叉的畫法就算。</li>
+<li>舉例：<span class="arithmatex">\(K_4\)</span> 換個畫法就不交叉，是平面圖；<span class="arithmatex">\(K_5\)</span>、<span class="arithmatex">\(K_{3,3}\)</span> 怎麼畫都會交叉，不是。</li>
+<li>補一個性質：連通平面圖 <span class="arithmatex">\(v-e+f=2\)</span>；簡單平面圖 <span class="arithmatex">\(e\le3v-6\)</span>，可以用來證明某個圖不是平面圖。</li>
+</ol>
+<p><strong>詳解</strong>　如果圖 G <strong>能</strong>畫在平面上，而且任兩條邊只在共同的端點相碰、不在其他地方交叉，G 就叫<strong>平面圖（planar graph）</strong>，這樣的畫法叫平面嵌入（plane embedding）。</p>
+<p><strong>容易搞混的地方</strong>：看的是「能不能」，不是「現在這張圖有沒有交叉」。例：<span class="arithmatex">\(K_4\)</span> 畫成正方形加兩條對角線會交叉，但把一個點移到三角形裡面就不交叉（<a href="#u10-3">10.3</a> 的第一張圖），所以 <span class="arithmatex">\(K_4\)</span> 是平面圖；<span class="arithmatex">\(K_5\)</span>、<span class="arithmatex">\(K_{3,3}\)</span> 不管怎麼畫都會交叉，不是平面圖。</p>
+<p><strong>性質</strong>：連通的平面圖滿足 Euler 公式 <span class="arithmatex">\(v-e+f=2\)</span>（f 是面數，外面那一塊也算）；簡單平面圖在 <span class="arithmatex">\(v\ge3\)</span> 時 <span class="arithmatex">\(e\le3v-6\)</span>。</p>
+</div>
 <div id="ex-100-q4"></div>
 
 <div class="admonition example">
@@ -10846,6 +12478,38 @@ for i = 1 to 12
 <li>(a) 證明：<span class="arithmatex">\(G\)</span> 是平面圖、<span class="arithmatex">\(n\gt2\)</span> 時，<span class="arithmatex">\(m\le{3n-6}\)</span>。</li>
 <li>(b) 補圖（complement）<span class="arithmatex">\(G^c\)</span>：點跟 <span class="arithmatex">\(G\)</span> 一樣；<span class="arithmatex">\(G\)</span> 裡沒有的邊，<span class="arithmatex">\(G^c\)</span> 都有，<span class="arithmatex">\(G\)</span> 裡有的邊，<span class="arithmatex">\(G^c\)</span> 都沒有（下面寫成 <span class="arithmatex">\(\bar G\)</span>）。例：<span class="arithmatex">\(G\)</span> 是 4 個點圍成的正方形，<span class="arithmatex">\(\bar G\)</span> 就是兩條對角線。要證明：<span class="arithmatex">\(n\gt10\)</span> 時，<span class="arithmatex">\(G\)</span> 是平面圖的話，<span class="arithmatex">\(\bar G\)</span> 一定不是平面圖。</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 360 190" role="img" aria-label="左邊 G 是正方形 1 2 3 4；右邊是它的補圖，只有兩條對角線 1 3 和 2 4。">
+<line class="ln" x1="44" y1="40" x2="116" y2="40"/>
+<line class="ln" x1="130" y1="54" x2="130" y2="126"/>
+<line class="ln" x1="116" y1="140" x2="44" y2="140"/>
+<line class="ln" x1="30" y1="126" x2="30" y2="54"/>
+<circle class="box" cx="30" cy="40" r="14"/>
+<text x="30" y="40" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="130" cy="40" r="14"/>
+<text x="130" y="40" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="130" cy="140" r="14"/>
+<text x="130" y="140" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="30" cy="140" r="14"/>
+<text x="30" y="140" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<line class="arw" x1="160" y1="90" x2="188" y2="90"/>
+<polygon class="ah" points="196,90 188,94.4 188,85.6"/>
+<text x="178" y="74" text-anchor="middle" dominant-baseline="central" class="sm">補圖</text>
+<line class="la" x1="239.9" y1="49.9" x2="320.1" y2="130.1"/>
+<line class="la" x1="320.1" y1="49.9" x2="239.9" y2="130.1"/>
+<circle class="box" cx="230" cy="40" r="14"/>
+<text x="230" y="40" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="330" cy="40" r="14"/>
+<text x="330" y="40" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="330" cy="140" r="14"/>
+<text x="330" y="140" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="230" cy="140" r="14"/>
+<text x="230" y="140" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<text x="80" y="176" text-anchor="middle" dominant-baseline="central" class="sm">G：4 條邊</text>
+<text x="280" y="176" text-anchor="middle" dominant-baseline="central" class="sm ta">補圖：2 條邊</text>
+</svg>
+<figcaption>G 是正方形（4 條邊），補圖只剩兩條對角線（2 條）。4＋2＝6＝C(4,2)：G 和補圖的邊合起來剛好是 K₄</figcaption>
+</figure>
 <p><strong>怎麼解</strong></p>
 <ol>
 <li>(a) 用 Euler 公式 <span class="arithmatex">\({n-m+f}=2\)</span>，再用「每個面至少被 3 條邊圍住、每條邊最多碰到 2 個面」得到 <span class="arithmatex">\(3f\le2m\)</span>；不連通的情況另外處理。</li>
@@ -10858,7 +12522,7 @@ for i = 1 to 12
 <div class="arithmatex">\[\begin{aligned}&amp;\frac{n(n-1)}2=m+\bar m\le2(3n-6)\\&amp;\Rightarrow\ n^2-13n+24\le0\end{aligned}\]</div>
 <p>（兩邊乘 2：<span class="arithmatex">\({n^2-n}\le{12n-24}\)</span>，移項得 <span class="arithmatex">\({n^2-13n+24}\le0\)</span>。）</p>
 <p><span class="arithmatex">\(n=11\)</span> 時 <span class="arithmatex">\({121-143+24}=2\gt 0\)</span>；這個二次式的對稱軸在 <span class="arithmatex">\(n=6.5\)</span>，<span class="arithmatex">\(n\ge11\)</span> 之後只會越來越大，一直大於 0。所以 <span class="arithmatex">\(n\ge11\)</span> 時不可能兩個都是平面圖，<span class="arithmatex">\(\bar G\)</span> 不是平面圖。∎</p>
-<p><strong>另一種寫法</strong>：<span class="arithmatex">\({n^2-13n+24}={ {(n-11)}{(n-2)}+2}\)</span>，<span class="arithmatex">\(n\ge11\)</span> 時 <span class="arithmatex">\({(n-11)}{(n-2)}\ge0\)</span>，整個式子至少是 2，一定大於 0。</p>
+<p><strong>另一種寫法</strong>：把式子拆成 <span class="arithmatex">\((n-11)(n-2)+2\)</span>。<span class="arithmatex">\(n\ge11\)</span> 時 <span class="arithmatex">\({(n-11)}{(n-2)}\ge0\)</span>，整個式子至少是 2，一定大於 0。</p>
 </div>
 <div id="ex-105-q6"></div>
 
@@ -10874,12 +12538,60 @@ for i = 1 to 12
 <li>代進不等式，算出平面圖最多能有幾條邊。</li>
 <li>實際的邊數比上限多，所以不是平面圖（反證）。</li>
 </ol>
-<p><strong>詳解</strong>　用題目給的不等式反證：</p>
+<p><strong>詳解</strong>　先照題目要求畫出兩個圖：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="左邊是 K5：5 個點兩兩相連，10 條邊。右邊是 K3,3：上排 3 點、下排 3 點，上下兩兩相連，9 條邊。">
+<line class="ln" x1="100.5" y1="33.6" x2="146.1" y2="66.7"/>
+<line class="ln" x1="94" y1="38.4" x2="127.1" y2="140.3"/>
+<line class="ln" x1="86" y1="38.4" x2="52.9" y2="140.3"/>
+<line class="ln" x1="79.5" y1="33.6" x2="33.9" y2="66.7"/>
+<line class="ln" x1="152.6" y1="86.7" x2="135.2" y2="140.3"/>
+<line class="ln" x1="146.1" y1="82" x2="59.4" y2="145"/>
+<line class="ln" x1="143.6" y1="74.4" x2="36.4" y2="74.4"/>
+<line class="ln" x1="118.1" y1="152.6" x2="61.9" y2="152.6"/>
+<line class="ln" x1="120.6" y1="145" x2="33.9" y2="82"/>
+<line class="ln" x1="44.8" y1="140.3" x2="27.4" y2="86.7"/>
+<circle class="box" cx="90" cy="26" r="13"/>
+<text x="90" y="26" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="156.6" cy="74.4" r="13"/>
+<text x="156.6" y="74.4" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="131.1" cy="152.6" r="13"/>
+<text x="131.1" y="152.6" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="48.9" cy="152.6" r="13"/>
+<text x="48.9" y="152.6" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="box" cx="23.4" cy="74.4" r="13"/>
+<text x="23.4" y="74.4" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<line class="ln" x1="216" y1="53" x2="216" y2="137"/>
+<line class="ln" x1="222.2" y1="51.4" x2="269.8" y2="138.6"/>
+<line class="ln" x1="225.6" y1="48.8" x2="326.4" y2="141.2"/>
+<line class="ln" x1="269.8" y1="51.4" x2="222.2" y2="138.6"/>
+<line class="ln" x1="276" y1="53" x2="276" y2="137"/>
+<line class="ln" x1="282.2" y1="51.4" x2="329.8" y2="138.6"/>
+<line class="ln" x1="326.4" y1="48.8" x2="225.6" y2="141.2"/>
+<line class="ln" x1="329.8" y1="51.4" x2="282.2" y2="138.6"/>
+<line class="ln" x1="336" y1="53" x2="336" y2="137"/>
+<circle class="fb" cx="216" cy="40" r="13"/>
+<text x="216" y="40" text-anchor="middle" dominant-baseline="central" class="k">a1</text>
+<circle class="fb" cx="276" cy="40" r="13"/>
+<text x="276" y="40" text-anchor="middle" dominant-baseline="central" class="k">a2</text>
+<circle class="fb" cx="336" cy="40" r="13"/>
+<text x="336" y="40" text-anchor="middle" dominant-baseline="central" class="k">a3</text>
+<circle class="fc" cx="216" cy="150" r="13"/>
+<text x="216" y="150" text-anchor="middle" dominant-baseline="central" class="k">b1</text>
+<circle class="fc" cx="276" cy="150" r="13"/>
+<text x="276" y="150" text-anchor="middle" dominant-baseline="central" class="k">b2</text>
+<circle class="fc" cx="336" cy="150" r="13"/>
+<text x="336" y="150" text-anchor="middle" dominant-baseline="central" class="k">b3</text>
+<text x="90" y="186" text-anchor="middle" dominant-baseline="central" class="sm">K₅：5 點、10 邊</text>
+<text x="276" y="186" text-anchor="middle" dominant-baseline="central" class="sm">K₃,₃：6 點、9 邊</text>
+</svg>
+<figcaption>K₅ 和 K₃,₃：怎麼畫都一定有邊交叉，是最常拿來當例子的兩個「不是平面圖」的圖</figcaption>
+</figure>
+<p>再用題目給的不等式反證：</p>
 <ul>
 <li><strong><span class="arithmatex">\(K_5\)</span></strong>：最短的環是三角形，<span class="arithmatex">\(g=3\)</span>。如果是平面圖，<span class="arithmatex">\(\epsilon\le\frac31{(5-2)}=9\)</span>，但 <span class="arithmatex">\(K_5\)</span> 有 10 條邊，矛盾。</li>
 <li><strong><span class="arithmatex">\(K_{3,3}\)</span></strong>：二分圖沒有奇數環，最短的環是 4，<span class="arithmatex">\(g=4\)</span>。如果是平面圖，<span class="arithmatex">\(\epsilon\le\frac42{(6-2)}=8\)</span>，但 <span class="arithmatex">\(K_{3,3}\)</span> 有 9 條邊，矛盾。∎</li>
 </ul>
-<p>圖就畫上面兩張。</p>
 </div>
 <div id="ex-101-q8"></div>
 
@@ -10896,18 +12608,90 @@ for i = 1 to 12
 <li>球面 → 平面：先在球面上找一個圖沒經過的點，讓它當投影的頂點 N，再投影到平面上。</li>
 </ol>
 <p><strong>詳解</strong>　用<strong>球極投影（stereographic projection）</strong>：把球放在平面上，從球的最高點 N 往外照，球面上 N 以外的每一點，都對到平面上剛好一點；反過來也是。這個對應是一對一而且連續的，交不交叉不會改變。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="球放在平面上，從最高點 N 拉直線：穿過球面上的 P 打到平面上的 P′；穿過靠近 N 的 Q 打到很遠的 Q′。">
+<line class="ax" x1="8" y1="170" x2="352" y2="170"/>
+<circle class="box" cx="130" cy="110" r="60"/>
+<line class="da" x1="130" y1="50" x2="214.1" y2="170"/>
+<line class="db" x1="130" y1="50" x2="338" y2="170"/>
+<circle class="dot" cx="130" cy="50" r="4.5"/>
+<circle class="ah-a" cx="186.4" cy="130.5" r="4.5"/>
+<circle class="ah-a" cx="214.1" cy="170" r="4.5"/>
+<circle class="ah-b" cx="182" cy="80" r="4.5"/>
+<circle class="ah-b" cx="338" cy="170" r="4.5"/>
+<text x="130" y="34" text-anchor="middle" dominant-baseline="central" class="sm">N</text>
+<text x="172" y="138" text-anchor="middle" dominant-baseline="central" class="ta">P</text>
+<text x="214" y="188" text-anchor="middle" dominant-baseline="central" class="ta">P′</text>
+<text x="186" y="64" text-anchor="middle" dominant-baseline="central" class="tb">Q</text>
+<text x="338" y="188" text-anchor="middle" dominant-baseline="central" class="tb">Q′</text>
+<text x="52" y="66" text-anchor="middle" dominant-baseline="central" class="sm">球面</text>
+<text x="40" y="186" text-anchor="middle" dominant-baseline="central" class="sm">平面</text>
+</svg>
+<figcaption>球極投影：球放在平面上，從最高點 N 拉直線穿過球面上的 P，打到平面上的 P′。球面上 N 以外的點和平面上的點一對一對應，越靠近 N 的點（Q）打得越遠</figcaption>
+</figure>
 <ul>
 <li><strong>平面 → 球面</strong>：把平面上的畫法投影到球面上，邊還是不交叉。</li>
 <li><strong>球面 → 平面</strong>：圖在球面上只佔有限的線條，一定找得到一點不在任何點或邊上。把球轉一下，讓這一點當 N，再投影到平面上。∎</li>
 </ul>
 </div>
 <h3 id="u10-euler">10.4 一筆畫：Euler 路徑與 Hamilton 環</h3>
-<p><strong>Euler 迴路（Euler circuit）</strong>：從一點出發，<strong>每條邊剛好走一次</strong>，最後回到起點。<strong>Euler 路徑</strong>：每條邊剛好走一次，但不用回到起點。</p>
-<p><strong>判斷方法</strong>（圖要連通）：</p>
+<p><strong>一筆畫</strong>：筆不離開紙，把圖上每一條邊剛好畫一次。圖論就是從這個問題開始的。</p>
+<h4 id="konigsberg">Königsberg 七橋</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="左邊是 Königsberg 的示意地圖：河把陸地分成北岸 C、南岸 B、島 A、東邊 D，共 7 座橋。右邊把陸地畫成點、橋畫成邊，A 的度數 5，B、C、D 都是 3。">
+<rect class="rb" x="0" y="52" width="170" height="90"/>
+<rect class="box" x="0" y="12" width="170" height="40"/>
+<rect class="box" x="0" y="142" width="170" height="40"/>
+<ellipse class="box" cx="62" cy="97" rx="36" ry="22"/>
+<rect class="box" x="122" y="74" width="48" height="46"/>
+<rect class="ft" x="41" y="52" width="8" height="24"/>
+<rect class="ft" x="76" y="52" width="8" height="24"/>
+<rect class="ft" x="41" y="118" width="8" height="24"/>
+<rect class="ft" x="76" y="118" width="8" height="24"/>
+<rect class="ft" x="142" y="52" width="8" height="22"/>
+<rect class="ft" x="142" y="120" width="8" height="22"/>
+<rect class="ft" x="98" y="93" width="24" height="8"/>
+<text x="85" y="32" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="85" y="162" text-anchor="middle" dominant-baseline="central">B</text>
+<text x="62" y="97" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="146" y="97" text-anchor="middle" dominant-baseline="central">D</text>
+<line class="arw" x1="176" y1="97" x2="194" y2="97"/>
+<polygon class="ah" points="202,97 194,101.4 194,92.6"/>
+<path class="ln" d="M248.3,93.3 Q278.7,76.6 276.8,42"/>
+<path class="ln" d="M235.2,86 Q233.3,51.4 263.7,34.7"/>
+<path class="ln" d="M235.2,114 Q233.3,148.6 263.7,165.3"/>
+<path class="ln" d="M248.3,106.7 Q278.7,123.4 276.8,158"/>
+<line class="ln" x1="250" y1="100" x2="320" y2="100"/>
+<line class="ln" x1="284.8" y1="38.9" x2="325.2" y2="89.1"/>
+<line class="ln" x1="284.8" y1="161.1" x2="325.2" y2="110.9"/>
+<circle class="fa" cx="276" cy="28" r="14"/>
+<text x="276" y="28" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="fa" cx="236" cy="100" r="14"/>
+<text x="236" y="100" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="fa" cx="334" cy="100" r="14"/>
+<text x="334" y="100" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="fa" cx="276" cy="172" r="14"/>
+<text x="276" y="172" text-anchor="middle" dominant-baseline="central">B</text>
+<text x="212" y="100" text-anchor="middle" dominant-baseline="central" class="ta">5</text>
+<text x="302" y="22" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="302" y="178" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="348" y="72" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+</svg>
+<figcaption>Königsberg 七橋：每塊陸地當成一個點、每座橋當成一條邊（右）。度數是 5、3、3、3，四個都是奇數，所以不可能每座橋剛好走一次</figcaption>
+</figure>
+
+<p>18 世紀的 Königsberg（現在是俄羅斯的加里寧格勒）有一條河穿過城市，河中有兩個島，島和兩岸之間一共有 7 座橋。居民想知道：能不能出門散步，<strong>每座橋剛好走一次</strong>？</p>
+<p>Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當一條邊（右圖）。每座橋剛好走一次，就是在這個圖上一筆畫完。他證明這做不到，而且理由只看度數：四個點的度數是 5、3、3、3，全部是奇數。下面說明為什麼。</p>
+<h4 id="euler-euler">Euler 路徑、Euler 迴路</h4>
+<ul>
+<li><strong>Euler 路徑（Euler path）</strong>：每條<strong>邊</strong>剛好走一次（點可以重複經過）。</li>
+<li><strong>Euler 迴路（Euler circuit）</strong>：每條邊剛好走一次，而且最後回到起點。</li>
+</ul>
+<p><strong>判斷方法</strong>（圖要連通，孤立點不算）：</p>
 <table>
 <thead>
 <tr>
-<th>奇數度的點有幾個</th>
+<th>奇數度的點</th>
 <th>結果</th>
 </tr>
 </thead>
@@ -10918,7 +12702,7 @@ for i = 1 to 12
 </tr>
 <tr>
 <td>2 個</td>
-<td>沒有迴路，但有 Euler 路徑：從一個奇數度的點出發，到另一個結束</td>
+<td>沒有迴路，但有 Euler 路徑：從一個奇數度的點出發，停在另一個</td>
 </tr>
 <tr>
 <td>4 個以上</td>
@@ -10926,45 +12710,219 @@ for i = 1 to 12
 </tr>
 </tbody>
 </table>
-<p><strong>為什麼</strong>：路上每經過一個點（不是起點、終點），都是「進來一條、出去一條」，一次用掉 2 條邊，所以中間的點度數一定是偶數。只有起點和終點可以是奇數。</p>
-<p>反過來「連通、奇數度的點 0 個或 2 個，就一定畫得完」也成立（證明比較長：先走出一圈，沒走到的邊再從圈上的點繞出小圈接進去），考試直接引用就可以。</p>
+<p>奇數度的點一定是偶數個（握手定理），所以不會有 1 個、3 個的情形。</p>
+<h4 id="_107">為什麼：中途的點進一次、出一次</h4>
 <figure class="fig">
-<svg viewBox="0 0 360 214" role="img" aria-label="「房子」圖：A 左下、B 右下、C 右上、D 左上、E 是屋頂。邊有 AB、BC、CD、DA、AC、BD、DE、CE。度數 A 3、B 3、C 4、D 4、E 2，只有 A、B 是奇數，所以可以從 A 一筆畫到 B，例如 A B C A D C E D B。">
-<line class="ln" x1="122" y1="180" x2="218" y2="180"/>
-<line class="ln" x1="230" y1="168" x2="230" y2="92"/>
-<line class="ln" x1="218" y1="80" x2="122" y2="80"/>
-<line class="ln" x1="110" y1="92" x2="110" y2="168"/>
-<line class="ln" x1="119.219" y1="172.318" x2="220.781" y2="87.6822"/>
-<line class="ln" x1="220.781" y1="172.318" x2="119.219" y2="87.6822"/>
-<line class="ln" x1="118.773" y1="71.8122" x2="161.227" y2="32.1878"/>
-<line class="ln" x1="221.227" y1="71.8122" x2="178.773" y2="32.1878"/>
-<circle class="fa" cx="110" cy="180" r="12"/>
-<text x="110" y="180" text-anchor="middle" dominant-baseline="central" class="sm mono">A</text>
-<text x="86" y="180" text-anchor="middle" dominant-baseline="central" class="sm mono ta">3</text>
-<circle class="fa" cx="230" cy="180" r="12"/>
-<text x="230" y="180" text-anchor="middle" dominant-baseline="central" class="sm mono">B</text>
-<text x="254" y="180" text-anchor="middle" dominant-baseline="central" class="sm mono ta">3</text>
-<circle class="box" cx="230" cy="80" r="12"/>
-<text x="230" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono">C</text>
-<text x="254" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono tb">4</text>
-<circle class="box" cx="110" cy="80" r="12"/>
-<text x="110" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono">D</text>
-<text x="86" y="80" text-anchor="middle" dominant-baseline="central" class="sm mono tb">4</text>
-<circle class="box" cx="170" cy="24" r="12"/>
-<text x="170" y="24" text-anchor="middle" dominant-baseline="central" class="sm mono">E</text>
-<text x="200" y="24" text-anchor="middle" dominant-baseline="central" class="sm mono tb">2</text>
-<text x="300" y="120" text-anchor="middle" dominant-baseline="central" class="sm ta">奇數度：A、B</text>
-<text x="300" y="140" text-anchor="middle" dominant-baseline="central" class="sm">→ 從 A 畫到 B</text>
+<svg viewBox="0 0 360 186" role="img" aria-label="中途的點 v 有 4 條邊：第一次經過從左上進、右上出；第二次經過從左下進、右下出。">
+<circle class="box" cx="66" cy="36" r="12"/>
+<circle class="box" cx="294" cy="36" r="12"/>
+<circle class="box" cx="66" cy="150" r="12"/>
+<circle class="box" cx="294" cy="150" r="12"/>
+<line class="arw-a" x1="77.7" y1="41.7" x2="155.8" y2="80.1"/>
+<polygon class="ah-a" points="163.8,84.1 153.6,84.5 157.9,75.7"/>
+<line class="arw-a" x1="195.3" y1="84.5" x2="273.4" y2="46.1"/>
+<polygon class="ah-a" points="281.4,42.2 275.5,50.6 271.2,41.7"/>
+<line class="arw-b" x1="77.6" y1="144.1" x2="155.9" y2="104.2"/>
+<polygon class="ah-b" points="164,100.2 158.2,108.7 153.7,99.8"/>
+<line class="arw-b" x1="195.2" y1="99.7" x2="273.5" y2="139.6"/>
+<polygon class="ah-b" points="281.5,143.7 271.3,144 275.7,135.2"/>
+<circle class="fk" cx="180" cy="92" r="16"/>
+<text x="180" y="92" text-anchor="middle" dominant-baseline="central">v</text>
+<text x="120" y="52" text-anchor="middle" dominant-baseline="central" class="sm ta">進</text>
+<text x="240" y="52" text-anchor="middle" dominant-baseline="central" class="sm ta">出</text>
+<text x="120" y="134" text-anchor="middle" dominant-baseline="central" class="sm tb">進</text>
+<text x="240" y="134" text-anchor="middle" dominant-baseline="central" class="sm tb">出</text>
+<text x="180" y="18" text-anchor="middle" dominant-baseline="central" class="sm ta">第 1 次經過</text>
+<text x="180" y="176" text-anchor="middle" dominant-baseline="central" class="sm tb">第 2 次經過</text>
 </svg>
-<figcaption>點旁邊的數字是度數：只有 A、B 是奇數，從 A 出發就能一筆畫到 B</figcaption>
+<figcaption>走到中途的點 v：每經過一次，用掉一條進來的邊、一條出去的邊（同色的一對）。所以中途的點度數一定是偶數，只有起點、終點可以是奇數</figcaption>
 </figure>
 
-<p><strong>Königsberg 七橋</strong>：四塊陸地、七座橋，度數是 5、3、3、3，四個都是奇數，所以不可能每座橋剛好走一次。Euler 在 1736 年證明了這件事，這是圖論的開始。</p>
-<p><strong>Hamilton 環（Hamiltonian cycle）</strong>：<strong>每個點剛好經過一次</strong>再回到起點。看起來跟 Euler 很像，但沒有簡單的判斷方法（判斷有沒有是 NP-complete 問題）。常用的充分條件：</p>
+<p>一筆畫的路線經過一個<strong>中途的點</strong>（不是起點也不是終點）時，一定是走一條邊進來、再走另一條邊出去，每經過一次用掉這個點的 2 條邊。每條邊都要剛好用一次，所以這個點的度數 ＝ 2 × 經過的次數，是<strong>偶數</strong>。</p>
+<p>只有起點和終點例外：起點一開始只出去一條，終點最後只進來一條，所以它們可以是奇數。如果起點和終點是同一點（迴路），一開始出去的那條和最後進來的那條湊成一對，也是偶數。</p>
+<p>所以奇數度的點只可能是起點和終點：Euler 路徑最多 2 個，Euler 迴路一個都不能有。Königsberg 有 4 個，畫不完。</p>
+<h4 id="_108">例子：房子圖</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 214" role="img" aria-label="房子形狀的圖：A 左下、B 右下、C 右上、D 左上、E 是屋頂。邊上的數字是一筆畫的順序 A B C A D C E D B；點旁邊的數字是度數，A、B 是 3，C、D 是 4，E 是 2。">
+<line class="la" x1="124" y1="190" x2="216" y2="190"/>
+<line class="la" x1="230" y1="176" x2="230" y2="104"/>
+<line class="la" x1="219.2" y1="99" x2="120.8" y2="181"/>
+<line class="la" x1="110" y1="176" x2="110" y2="104"/>
+<line class="la" x1="124" y1="90" x2="216" y2="90"/>
+<line class="la" x1="220.1" y1="80.1" x2="179.9" y2="39.9"/>
+<line class="la" x1="160.1" y1="39.9" x2="119.9" y2="80.1"/>
+<line class="la" x1="120.8" y1="99" x2="219.2" y2="181"/>
+<text x="170" y="190" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+<text x="230" y="140" text-anchor="middle" dominant-baseline="central" class="wt on">2</text>
+<text x="196.4" y="118" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+<text x="110" y="140" text-anchor="middle" dominant-baseline="central" class="wt on">4</text>
+<text x="170" y="90" text-anchor="middle" dominant-baseline="central" class="wt on">5</text>
+<text x="200" y="60" text-anchor="middle" dominant-baseline="central" class="wt on">6</text>
+<text x="140" y="60" text-anchor="middle" dominant-baseline="central" class="wt on">7</text>
+<text x="143.6" y="118" text-anchor="middle" dominant-baseline="central" class="wt on">8</text>
+<circle class="fa" cx="110" cy="190" r="14"/>
+<text x="110" y="190" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="fa" cx="230" cy="190" r="14"/>
+<text x="230" y="190" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="230" cy="90" r="14"/>
+<text x="230" y="90" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="110" cy="90" r="14"/>
+<text x="110" y="90" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="box" cx="170" cy="30" r="14"/>
+<text x="170" y="30" text-anchor="middle" dominant-baseline="central">E</text>
+<text x="86" y="190" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="254" y="190" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="254" y="90" text-anchor="middle" dominant-baseline="central" class="tb">4</text>
+<text x="86" y="90" text-anchor="middle" dominant-baseline="central" class="tb">4</text>
+<text x="196" y="22" text-anchor="middle" dominant-baseline="central" class="tb">2</text>
+<text x="306" y="124" text-anchor="middle" dominant-baseline="central" class="sm ta">奇數度：A、B</text>
+<text x="306" y="146" text-anchor="middle" dominant-baseline="central" class="sm">從 A 畫到 B</text>
+</svg>
+<figcaption>點旁邊的數字是度數，邊上的數字是畫的順序：只有 A、B 是奇數度，從 A 出發 A→B→C→A→D→C→E→D→B，8 條邊各走一次，停在 B</figcaption>
+</figure>
+
+<p>度數是 A 3、B 3、C 4、D 4、E 2，奇數度的只有 A、B 兩個，所以有 Euler 路徑，要從 A 出發、停在 B（或反過來）。照邊上的數字走一次就是一種畫法。從 C 出發試試看：最後一定會卡住，還剩邊沒畫到。</p>
+<h4 id="_109">反過來：度數都對，就一定畫得完</h4>
+<p>反過來也成立：<strong>連通、奇數度的點 0 個，就有 Euler 迴路；剛好 2 個，就有 Euler 路徑</strong>。考試直接引用就可以，想法是這樣：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 192" role="img" aria-label="兩個三角形在 C 接在一起：紅圈 A B C，藍圈 C D E。邊上的數字是接好之後的順序 A B C D E C A。">
+<line class="la" x1="40" y1="58" x2="40" y2="130"/>
+<line class="la" x1="52.9" y1="138.6" x2="147.1" y2="99.4"/>
+<line class="lb" x1="172.9" y1="88.6" x2="267.1" y2="49.4"/>
+<line class="lb" x1="280" y1="58" x2="280" y2="130"/>
+<line class="lb" x1="267.1" y1="138.6" x2="172.9" y2="99.4"/>
+<line class="la" x1="147.1" y1="88.6" x2="52.9" y2="49.4"/>
+<text x="40" y="94" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+<text x="100" y="119" text-anchor="middle" dominant-baseline="central" class="wt on">2</text>
+<text x="220" y="69" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+<text x="280" y="94" text-anchor="middle" dominant-baseline="central" class="wt on">4</text>
+<text x="220" y="119" text-anchor="middle" dominant-baseline="central" class="wt on">5</text>
+<text x="100" y="69" text-anchor="middle" dominant-baseline="central" class="wt on">6</text>
+<circle class="box" cx="40" cy="44" r="14"/>
+<text x="40" y="44" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="box" cx="40" cy="144" r="14"/>
+<text x="40" y="144" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="fk" cx="160" cy="94" r="14"/>
+<text x="160" y="94" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="280" cy="44" r="14"/>
+<text x="280" y="44" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="box" cx="280" cy="144" r="14"/>
+<text x="280" y="144" text-anchor="middle" dominant-baseline="central">E</text>
+<text x="82" y="98" text-anchor="middle" dominant-baseline="central" class="sm ta">紅圈</text>
+<text x="238" y="98" text-anchor="middle" dominant-baseline="central" class="sm tb">藍圈</text>
+<text x="180" y="180" text-anchor="middle" dominant-baseline="central" class="sm">接起來：A→B→C→D→E→C→A</text>
+</svg>
+<figcaption>全部偶數度時怎麼一筆畫完：先走出一圈（紅 A→B→C→A），C 還有沒走的邊，就從 C 再繞一圈（藍 C→D→E→C），把藍圈插進紅圈經過 C 的地方</figcaption>
+</figure>
+
+<ol>
+<li>從任一點出發隨便走，走過的邊不再走。每個點度數都是偶數，走進一個不是起點的點時，用掉的邊數是奇數，一定還剩一條可以出去，所以只會在起點停下來：走出一個圈（上圖紅圈 A→B→C→A）。</li>
+<li>如果還有邊沒走到，因為圖連通，圈上一定有某個點（上圖的 C）還有沒走過的邊。從那個點再走出一個圈（藍圈 C→D→E→C）。</li>
+<li>把新的圈插進舊的圈經過那個點的地方：A→B→<strong>C→D→E→C</strong>→A。重複到所有的邊都走過。</li>
+</ol>
+<p>剛好 2 個奇數度的點時，先在這兩點之間加一條邊，全部變成偶數；找出迴路之後再把那條邊拿掉，就是從一個奇數度的點走到另一個的 Euler 路徑。</p>
+<h4 id="hamilton">Hamilton 環</h4>
+<p><strong>Hamilton 環（Hamiltonian cycle）</strong>：經過每個<strong>點</strong>剛好一次，再回到起點的環。不用回到起點的叫 Hamilton 路徑。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="左邊是 Q3，紅色的 8 條邊是一個 Hamilton 環；右邊是 K2,3，沒有 Hamilton 環。">
+<line class="la" x1="55" y1="156" x2="117" y2="156"/>
+<line class="dash" x1="40" y1="141" x2="40" y2="79"/>
+<line class="la" x1="52.3" y1="147.5" x2="79.7" y2="128.5"/>
+<line class="dash" x1="132" y1="141" x2="132" y2="79"/>
+<line class="la" x1="144.3" y1="147.5" x2="171.7" y2="128.5"/>
+<line class="la" x1="55" y1="64" x2="117" y2="64"/>
+<line class="la" x1="52.3" y1="55.5" x2="79.7" y2="36.5"/>
+<line class="dash" x1="107" y1="120" x2="169" y2="120"/>
+<line class="la" x1="92" y1="105" x2="92" y2="43"/>
+<line class="la" x1="144.3" y1="55.5" x2="171.7" y2="36.5"/>
+<line class="la" x1="184" y1="105" x2="184" y2="43"/>
+<line class="dash" x1="107" y1="28" x2="169" y2="28"/>
+<circle class="box" cx="40" cy="156" r="15"/>
+<text x="40" y="156" text-anchor="middle" dominant-baseline="central" class="k">000</text>
+<circle class="box" cx="132" cy="156" r="15"/>
+<text x="132" y="156" text-anchor="middle" dominant-baseline="central" class="k">100</text>
+<circle class="box" cx="40" cy="64" r="15"/>
+<text x="40" y="64" text-anchor="middle" dominant-baseline="central" class="k">010</text>
+<circle class="box" cx="132" cy="64" r="15"/>
+<text x="132" y="64" text-anchor="middle" dominant-baseline="central" class="k">110</text>
+<circle class="box" cx="92" cy="120" r="15"/>
+<text x="92" y="120" text-anchor="middle" dominant-baseline="central" class="k">001</text>
+<circle class="box" cx="184" cy="120" r="15"/>
+<text x="184" y="120" text-anchor="middle" dominant-baseline="central" class="k">101</text>
+<circle class="box" cx="92" cy="28" r="15"/>
+<text x="92" y="28" text-anchor="middle" dominant-baseline="central" class="k">011</text>
+<circle class="box" cx="184" cy="28" r="15"/>
+<text x="184" y="28" text-anchor="middle" dominant-baseline="central" class="k">111</text>
+<line class="ln" x1="258.4" y1="61.5" x2="237.6" y2="128.5"/>
+<line class="ln" x1="265.6" y1="61.5" x2="286.4" y2="128.5"/>
+<line class="ln" x1="270.1" y1="58.9" x2="335.9" y2="131.1"/>
+<line class="ln" x1="309.8" y1="58.8" x2="242.2" y2="131.2"/>
+<line class="ln" x1="314.4" y1="61.5" x2="293.6" y2="128.5"/>
+<line class="ln" x1="321.3" y1="61.5" x2="340.7" y2="128.5"/>
+<circle class="fb" cx="262" cy="50" r="12"/>
+<text x="262" y="50" text-anchor="middle" dominant-baseline="central" class="k">a1</text>
+<circle class="fb" cx="318" cy="50" r="12"/>
+<text x="318" y="50" text-anchor="middle" dominant-baseline="central" class="k">a2</text>
+<circle class="fc" cx="234" cy="140" r="12"/>
+<text x="234" y="140" text-anchor="middle" dominant-baseline="central" class="k">b1</text>
+<circle class="fc" cx="290" cy="140" r="12"/>
+<text x="290" y="140" text-anchor="middle" dominant-baseline="central" class="k">b2</text>
+<circle class="fc" cx="344" cy="140" r="12"/>
+<text x="344" y="140" text-anchor="middle" dominant-baseline="central" class="k">b3</text>
+<text x="110" y="190" text-anchor="middle" dominant-baseline="central" class="sm tc">Q₃：有 Hamilton 環</text>
+<text x="290" y="190" text-anchor="middle" dominant-baseline="central" class="sm ta">K₂,₃：沒有</text>
+</svg>
+<figcaption>左：Q₃ 的一個 Hamilton 環 000→001→011→010→110→111→101→100→000（紅），每個點剛好一次。右：K₂,₃ 是二分圖，環要藍綠輪流走，兩群點數得一樣多，2≠3，所以沒有</figcaption>
+</figure>
+
+<p>跟 Euler 只差一個字（點、邊），難度卻差很多：Euler 看度數就能判斷，Hamilton 環<strong>沒有簡單的判斷方法</strong>（判斷有沒有是 NP-complete 問題）。題目通常這樣做：</p>
 <ul>
-<li><strong>Dirac 定理</strong>：<span class="arithmatex">\(n\ge3\)</span> 個點的簡單圖，每個點的度數都 <span class="arithmatex">\(\ge\frac n2\)</span>，就有 Hamilton 環。</li>
-<li>這只是充分條件：環 <span class="arithmatex">\(C_n\)</span> 每個點度數只有 2，也有 Hamilton 環。</li>
+<li><strong>證明有</strong>：直接找出一個（左圖 <span class="arithmatex">\(Q_3\)</span> 照紅線走），或用下面的 Dirac 定理。</li>
+<li><strong>證明沒有</strong>：找一個理由。例如二分圖的環一定藍綠交替，環上藍綠一樣多；<span class="arithmatex">\(K_{2,3}\)</span> 藍 2 個、綠 3 個，不可能每個點都經過（右圖）。</li>
 </ul>
+<p><strong>Dirac 定理</strong>：<span class="arithmatex">\(n\ge3\)</span> 個點的簡單圖，每個點的度數都 <span class="arithmatex">\(\ge\frac n2\)</span>，就有 Hamilton 環。這只是充分條件：環 <span class="arithmatex">\(C_n\)</span> 每個點度數只有 2，也有 Hamilton 環（它自己就是）。</p>
+<table>
+<thead>
+<tr>
+<th>比較</th>
+<th>Euler 迴路</th>
+<th>Hamilton 環</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>剛好一次的是</td>
+<td>每條邊</td>
+<td>每個點</td>
+</tr>
+<tr>
+<td>怎麼判斷</td>
+<td>連通、度數全是偶數</td>
+<td>沒有簡單的條件</td>
+</tr>
+<tr>
+<td>常用定理</td>
+<td>看度數（充要條件）</td>
+<td>Dirac（只是充分條件）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_110">換你試試</h4>
+<p><strong>T-13.</strong> 下面各有 Euler 迴路、只有 Euler 路徑，還是都沒有？(a) <span class="arithmatex">\(C_5\)</span> (b) <span class="arithmatex">\(K_4\)</span> (c) <span class="arithmatex">\(K_{2,4}\)</span> (d) <span class="arithmatex">\(P_4\)</span></p>
+<details class="quiz">
+<summary>看答案</summary>
+<ul>
+<li><strong>(a) 有迴路</strong>：每個點度數 2。</li>
+<li><strong>(b) 都沒有</strong>：4 個點的度數都是 3，奇數度的點有 4 個。</li>
+<li><strong>(c) 有迴路</strong>：2 個點那群度數 4，4 個點那群度數 2，全部是偶數，而且連通。</li>
+<li><strong>(d) 只有路徑</strong>：兩端度數 1，奇數度的點剛好 2 個，從一端畫到另一端。</li>
+</ul>
+</details>
+<p><strong>T-14.</strong> <span class="arithmatex">\(Q_3\)</span> 有 Euler 迴路嗎？有 Hamilton 環嗎？</p>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>沒有 Euler 迴路</strong>，連 Euler 路徑都沒有：8 個點度數都是 3，奇數度的點有 8 個。<strong>有 Hamilton 環</strong>：上面的圖 000→001→011→010→110→111→101→100→000。一個圖有沒有 Euler 迴路、有沒有 Hamilton 環，兩件事沒有關係。</p>
+</details>
 <h3 id="u10-concept">10.5 觀念小考</h3>
 <p>選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。</p>
 <div class="mcq" data-ans="2">
@@ -11040,13 +12998,88 @@ for i = 1 to 12
 <li><strong>奇數度的點（B、E）</strong>：剛好 2 個，圖又連通，所以有 Euler 路徑，沒有 Euler 迴路。</li>
 <li><strong>畫法</strong>：從 B 出發、到 E 結束，例如 B → A → C → B → D → C → E → D → F → E，9 條邊各一次。</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="W-1 的圖：邊 AB、AC、BC、BD、CD、CE、DE、DF、EF。度數 A 2、B 3、C 4、D 4、E 3、F 2；邊上的數字是一筆畫的順序 B A C B D C E D F E。">
+<line class="la" x1="104.4" y1="49.8" x2="47.6" y2="88.2"/>
+<line class="la" x1="47.6" y1="103.8" x2="104.4" y2="142.2"/>
+<line class="la" x1="116" y1="136" x2="116" y2="56"/>
+<line class="la" x1="130" y1="42" x2="212" y2="42"/>
+<line class="la" x1="216" y1="51.8" x2="126" y2="140.2"/>
+<line class="la" x1="130" y1="150" x2="212" y2="150"/>
+<line class="la" x1="226" y1="136" x2="226" y2="56"/>
+<line class="la" x1="238" y1="49.2" x2="304" y2="88.8"/>
+<line class="la" x1="304" y1="103.2" x2="238" y2="142.8"/>
+<text x="76" y="69" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+<text x="76" y="123" text-anchor="middle" dominant-baseline="central" class="wt on">2</text>
+<text x="116" y="96" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+<text x="171" y="42" text-anchor="middle" dominant-baseline="central" class="wt on">4</text>
+<text x="171" y="96" text-anchor="middle" dominant-baseline="central" class="wt on">5</text>
+<text x="171" y="150" text-anchor="middle" dominant-baseline="central" class="wt on">6</text>
+<text x="226" y="96" text-anchor="middle" dominant-baseline="central" class="wt on">7</text>
+<text x="271" y="69" text-anchor="middle" dominant-baseline="central" class="wt on">8</text>
+<text x="271" y="123" text-anchor="middle" dominant-baseline="central" class="wt on">9</text>
+<circle class="box" cx="36" cy="96" r="14"/>
+<text x="36" y="96" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="fa" cx="116" cy="42" r="14"/>
+<text x="116" y="42" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="box" cx="116" cy="150" r="14"/>
+<text x="116" y="150" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="box" cx="226" cy="42" r="14"/>
+<text x="226" y="42" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="fa" cx="226" cy="150" r="14"/>
+<text x="226" y="150" text-anchor="middle" dominant-baseline="central">E</text>
+<circle class="box" cx="316" cy="96" r="14"/>
+<text x="316" y="96" text-anchor="middle" dominant-baseline="central">F</text>
+<text x="12" y="96" text-anchor="middle" dominant-baseline="central" class="tb">2</text>
+<text x="116" y="14" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="116" y="182" text-anchor="middle" dominant-baseline="central" class="tb">4</text>
+<text x="226" y="14" text-anchor="middle" dominant-baseline="central" class="tb">4</text>
+<text x="226" y="182" text-anchor="middle" dominant-baseline="central" class="ta">3</text>
+<text x="342" y="96" text-anchor="middle" dominant-baseline="central" class="tb">2</text>
+</svg>
+<figcaption>點旁邊是度數：只有 B、E 是奇數。邊上的數字是一種畫法的順序 B→A→C→B→D→C→E→D→F→E</figcaption>
+</figure>
 <p>我用程式檢查過這條路線，9 條邊剛好都用到一次。</p>
 </details>
 <p><strong>W-2.</strong> 6 個點、每個點度數至少 3 的簡單圖，一定有 Hamilton 環嗎？用 <span class="arithmatex">\(K_{3,3}\)</span> 驗證，並找出一個 Hamilton 環。</p>
 <details class="quiz">
 <summary>看參考答案</summary>
 <p><strong>一定有</strong>：<span class="arithmatex">\(n=6\)</span>，每個點度數 <span class="arithmatex">\(\ge3=\frac n2\)</span>，符合 Dirac 定理。</p>
-<p><span class="arithmatex">\(K_{3,3}\)</span> 的兩群是 <span class="arithmatex">\(\{a_1,a_2,a_3\}\)</span>、<span class="arithmatex">\(\{b_1,b_2,b_3\}\)</span>，每個點度數 3。Hamilton 環：<span class="arithmatex">\(a_1\to b_1\to a_2\to b_2\to a_3\to b_3\to a_1\)</span>，6 個點各一次、相鄰的都在不同群（都有邊）。注意 <span class="arithmatex">\(K_{3,3}\)</span> 每個點度數 3 是奇數，<strong>沒有</strong> Euler 迴路，兩件事沒有關係。</p>
+<p><span class="arithmatex">\(K_{3,3}\)</span> 的兩群是 <span class="arithmatex">\(\{a_1,a_2,a_3\}\)</span>、<span class="arithmatex">\(\{b_1,b_2,b_3\}\)</span>，每個點度數 3。一個 Hamilton 環：</p>
+<div class="arithmatex">\[a_1\to b_1\to a_2\to b_2\to a_3\to b_3\to a_1\]</div>
+<p>6 個點各一次、相鄰的都在不同群（都有邊）。注意 <span class="arithmatex">\(K_{3,3}\)</span> 每個點度數 3 是奇數，<strong>沒有</strong> Euler 迴路，兩件事沒有關係。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 184" role="img" aria-label="K3,3：上排 a1、a2、a3，下排 b1、b2、b3。紅色的 6 條邊是 Hamilton 環 a1 b1 a2 b2 a3 b3 a1，其他 3 條是虛線。">
+<line class="la" x1="60" y1="50" x2="60" y2="136"/>
+<line class="dash" x1="70.1" y1="45.6" x2="169.9" y2="140.4"/>
+<line class="la" x1="72.6" y1="42" x2="287.4" y2="144"/>
+<line class="la" x1="169.9" y1="45.6" x2="70.1" y2="140.4"/>
+<line class="la" x1="180" y1="50" x2="180" y2="136"/>
+<line class="dash" x1="190.1" y1="45.6" x2="289.9" y2="140.4"/>
+<line class="dash" x1="287.4" y1="42" x2="72.6" y2="144"/>
+<line class="la" x1="289.9" y1="45.6" x2="190.1" y2="140.4"/>
+<line class="la" x1="300" y1="50" x2="300" y2="136"/>
+<text x="60" y="70.2" text-anchor="middle" dominant-baseline="central" class="wt on">1</text>
+<text x="252" y="127.2" text-anchor="middle" dominant-baseline="central" class="wt on">6</text>
+<text x="96" y="115.8" text-anchor="middle" dominant-baseline="central" class="wt on">2</text>
+<text x="180" y="70.2" text-anchor="middle" dominant-baseline="central" class="wt on">3</text>
+<text x="216" y="115.8" text-anchor="middle" dominant-baseline="central" class="wt on">4</text>
+<text x="300" y="70.2" text-anchor="middle" dominant-baseline="central" class="wt on">5</text>
+<circle class="fb" cx="60" cy="36" r="14"/>
+<text x="60" y="36" text-anchor="middle" dominant-baseline="central" class="k">a1</text>
+<circle class="fb" cx="180" cy="36" r="14"/>
+<text x="180" y="36" text-anchor="middle" dominant-baseline="central" class="k">a2</text>
+<circle class="fb" cx="300" cy="36" r="14"/>
+<text x="300" y="36" text-anchor="middle" dominant-baseline="central" class="k">a3</text>
+<circle class="fc" cx="60" cy="150" r="14"/>
+<text x="60" y="150" text-anchor="middle" dominant-baseline="central" class="k">b1</text>
+<circle class="fc" cx="180" cy="150" r="14"/>
+<text x="180" y="150" text-anchor="middle" dominant-baseline="central" class="k">b2</text>
+<circle class="fc" cx="300" cy="150" r="14"/>
+<text x="300" y="150" text-anchor="middle" dominant-baseline="central" class="k">b3</text>
+</svg>
+<figcaption>K₃,₃ 的一個 Hamilton 環（紅）：a1→b1→a2→b2→a3→b3→a1，邊上的數字是順序；虛線是沒用到的 3 條邊</figcaption>
+</figure>
 </details>
 <h3 id="u10-exam">10.6 考古題變化題</h3>
 <p>把考過的題目<strong>換數字、改條件，或反過來問</strong>。每題都標出改自哪一題，點題號可以跳回英文原題和解法：建議先看原題怎麼解，再做這一題，想想「條件變了，做法哪裡要跟著變」。每題都附完整解答，答案都用程式驗算過。</p>
@@ -11058,8 +13091,46 @@ for i = 1 to 12
 <li><strong>設葉子有 <span class="arithmatex">\(L\)</span> 個</strong>：點數 <span class="arithmatex">\(n=3+2+L=5+L\)</span>，邊數 <span class="arithmatex">\(n-1=4+L\)</span>。</li>
 <li><strong>握手定理</strong>：度數和 ＝ 2 × 邊數：<span class="arithmatex">\(3\times3+2\times2+L=2(4+L)\)</span>，即 <span class="arithmatex">\(13+L=8+2L\)</span>，<span class="arithmatex">\(L=5\)</span>。</li>
 <li><strong>答案</strong>：<span class="arithmatex">\(n=5+5=\)</span> <strong>10</strong> 個點。</li>
-<li><strong>一般公式</strong>：葉子數 <span class="arithmatex">\(=2+\sum_{k\ge3}(k-2)\,n_k\)</span>（<span class="arithmatex">\(n_k\)</span> 是度數 <span class="arithmatex">\(k\)</span> 的點數）。這題 <span class="arithmatex">\(2+1\times3=5\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。度數 2 的點不影響葉子數。推法跟上面一樣：點數 <span class="arithmatex">\(n=L+n_2+\sum_{k\ge3}n_k\)</span>，握手定理 <span class="arithmatex">\(L+2n_2+\sum_{k\ge3}k\,n_k=2(n-1)\)</span>，把 <span class="arithmatex">\(n\)</span> 代進去，<span class="arithmatex">\(n_2\)</span> 兩邊消掉，整理就得到這個式子。</li>
+<li>
+<p><strong>一般公式</strong>：葉子數 <span class="arithmatex">\(=2+\sum_{k\ge3}(k-2)\,n_k\)</span>（<span class="arithmatex">\(n_k\)</span> 是度數 <span class="arithmatex">\(k\)</span> 的點數）。這題 <span class="arithmatex">\(2+1\times3=5\)</span>，對得上。度數 2 的點不影響葉子數。推法跟上面一樣：點數 <span class="arithmatex">\(n=L+n_2+\sum_{k\ge3}n_k\)</span>，握手定理寫成</p>
+<div class="arithmatex">\[L+2n_2+\sum_{k\ge3}k\,n_k=2(n-1)\]</div>
+<p>把 <span class="arithmatex">\(n\)</span> 代進去，<span class="arithmatex">\(n_2\)</span> 兩邊消掉，整理就得到這個式子。</p>
+</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 360 160" role="img" aria-label="一棵 10 個點的樹：中間一排 5 個點度數依序 3、2、3、2、3，另外 5 片葉子。">
+<line class="ln" x1="50.6" y1="69.6" x2="31.4" y2="48.4"/>
+<line class="ln" x1="50.6" y1="90.4" x2="31.4" y2="111.6"/>
+<line class="ln" x1="74" y1="80" x2="106" y2="80"/>
+<line class="ln" x1="134" y1="80" x2="166" y2="80"/>
+<line class="ln" x1="180" y1="94" x2="180" y2="122"/>
+<line class="ln" x1="194" y1="80" x2="226" y2="80"/>
+<line class="ln" x1="254" y1="80" x2="286" y2="80"/>
+<line class="ln" x1="309.4" y1="69.6" x2="328.6" y2="48.4"/>
+<line class="ln" x1="309.4" y1="90.4" x2="328.6" y2="111.6"/>
+<circle class="fb" cx="60" cy="80" r="14"/>
+<text x="60" y="80" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="120" cy="80" r="14"/>
+<text x="120" y="80" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="fb" cx="180" cy="80" r="14"/>
+<text x="180" y="80" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="240" cy="80" r="14"/>
+<text x="240" y="80" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="fb" cx="300" cy="80" r="14"/>
+<text x="300" y="80" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="fc" cx="22" cy="38" r="14"/>
+<text x="22" y="38" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="fc" cx="22" cy="122" r="14"/>
+<text x="22" y="122" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="fc" cx="180" cy="136" r="14"/>
+<text x="180" y="136" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="fc" cx="338" cy="38" r="14"/>
+<text x="338" y="38" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="fc" cx="338" cy="122" r="14"/>
+<text x="338" y="122" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+</svg>
+<figcaption>照題目的度數畫得出來（圓圈裡是度數）：度數 3 的點 3 個（藍）、度數 2 的點 2 個，葉子（綠）剛好 5 片，共 10 個點、9 條邊</figcaption>
+</figure>
 <p>我用程式依這組度數真的建出一棵樹（10 個點、9 條邊），度數跟題目一樣。</p>
 </details>
 <p><strong>考古變化 2.</strong>（改自 <a href="#ex-101-q4">101 Q4</a>・延伸）簡單圖 <span class="arithmatex">\(G\)</span> 的最小度數 <span class="arithmatex">\(\delta\ge k\ge2\)</span>。證明 <span class="arithmatex">\(G\)</span> 有一個長度至少 <span class="arithmatex">\(k+1\)</span> 的環。</p>
@@ -11110,6 +13181,98 @@ for i = 1 to 12
 <li><strong>(e) 不是</strong>：外圈就是一個長度 5 的環。</li>
 <li><strong>答案</strong>：(a)、(c)、(d) 是二分圖。</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 360 300" role="img" aria-label="五個小圖：(a) 6 點的環塗藍綠相間；(b) 7 點的環，最後一條邊兩端同色；(c) K2,3；(d) Q3 拿掉 000；(e) Petersen 圖，外圈 5 點的環標紅。">
+<line class="ln" x1="66.9" y1="20" x2="87.7" y2="32"/>
+<line class="ln" x1="94.6" y1="44" x2="94.6" y2="68"/>
+<line class="ln" x1="87.7" y1="80" x2="66.9" y2="92"/>
+<line class="ln" x1="53.1" y1="92" x2="32.3" y2="80"/>
+<line class="ln" x1="25.4" y1="68" x2="25.4" y2="44"/>
+<line class="ln" x1="32.3" y1="32" x2="53.1" y2="20"/>
+<circle class="fb" cx="60" cy="16" r="8"/>
+<circle class="fc" cx="94.6" cy="36" r="8"/>
+<circle class="fb" cx="94.6" cy="76" r="8"/>
+<circle class="fc" cx="60" cy="96" r="8"/>
+<circle class="fb" cx="25.4" cy="76" r="8"/>
+<circle class="fc" cx="25.4" cy="36" r="8"/>
+<line class="ln" x1="187.2" y1="19.5" x2="204.1" y2="27.6"/>
+<line class="ln" x1="213.1" y1="38.9" x2="217.2" y2="57.1"/>
+<line class="ln" x1="214" y1="71.2" x2="202.3" y2="85.8"/>
+<line class="ln" x1="189.4" y1="92" x2="170.6" y2="92"/>
+<line class="ln" x1="157.7" y1="85.8" x2="146" y2="71.2"/>
+<line class="ln" x1="142.8" y1="57.1" x2="146.9" y2="38.9"/>
+<line class="la" x1="155.9" y1="27.6" x2="172.8" y2="19.5"/>
+<circle class="fb" cx="180" cy="16" r="8"/>
+<circle class="fc" cx="211.3" cy="31.1" r="8"/>
+<circle class="fb" cx="219" cy="64.9" r="8"/>
+<circle class="fc" cx="197.4" cy="92" r="8"/>
+<circle class="fb" cx="162.6" cy="92" r="8"/>
+<circle class="fc" cx="141" cy="64.9" r="8"/>
+<circle class="fb" cx="148.7" cy="31.1" r="8"/>
+<line class="ln" x1="275.8" y1="29.7" x2="260.2" y2="84.3"/>
+<line class="ln" x1="280.4" y1="29.6" x2="297.6" y2="84.4"/>
+<line class="ln" x1="283.4" y1="27.9" x2="336.6" y2="86.1"/>
+<line class="ln" x1="316.6" y1="27.9" x2="263.4" y2="86.1"/>
+<line class="ln" x1="319.6" y1="29.6" x2="302.4" y2="84.4"/>
+<line class="ln" x1="324.2" y1="29.7" x2="339.8" y2="84.3"/>
+<circle class="fb" cx="278" cy="22" r="8"/>
+<circle class="fb" cx="322" cy="22" r="8"/>
+<circle class="fc" cx="258" cy="92" r="8"/>
+<circle class="fc" cx="300" cy="92" r="8"/>
+<circle class="fc" cx="342" cy="92" r="8"/>
+<line class="dash" x1="36" y1="248" x2="100" y2="248"/>
+<line class="dash" x1="28" y1="240" x2="28" y2="176"/>
+<line class="dash" x1="34.4" y1="243.2" x2="61.6" y2="222.8"/>
+<line class="ln" x1="108" y1="240" x2="108" y2="176"/>
+<line class="ln" x1="114.4" y1="243.2" x2="141.6" y2="222.8"/>
+<line class="ln" x1="36" y1="168" x2="100" y2="168"/>
+<line class="ln" x1="34.4" y1="163.2" x2="61.6" y2="142.8"/>
+<line class="ln" x1="76" y1="218" x2="140" y2="218"/>
+<line class="ln" x1="68" y1="210" x2="68" y2="146"/>
+<line class="ln" x1="114.4" y1="163.2" x2="141.6" y2="142.8"/>
+<line class="ln" x1="148" y1="210" x2="148" y2="146"/>
+<line class="ln" x1="76" y1="138" x2="140" y2="138"/>
+<circle class="dash" cx="28" cy="248" r="8"/>
+<circle class="fc" cx="108" cy="248" r="8"/>
+<circle class="fc" cx="28" cy="168" r="8"/>
+<circle class="fb" cx="108" cy="168" r="8"/>
+<circle class="fc" cx="68" cy="218" r="8"/>
+<circle class="fb" cx="148" cy="218" r="8"/>
+<circle class="fb" cx="68" cy="138" r="8"/>
+<circle class="fc" cx="148" cy="138" r="8"/>
+<line class="la" x1="275.3" y1="149.8" x2="318" y2="180.9"/>
+<line class="la" x1="321.3" y1="190.9" x2="304.9" y2="241.1"/>
+<line class="la" x1="296.4" y1="247.3" x2="243.6" y2="247.3"/>
+<line class="la" x1="235.1" y1="241.1" x2="218.7" y2="190.9"/>
+<line class="la" x1="222" y1="180.9" x2="264.7" y2="149.8"/>
+<line class="ln" x1="270" y1="152.5" x2="270" y2="169.5"/>
+<line class="ln" x1="317.1" y1="186.7" x2="300.9" y2="192"/>
+<line class="ln" x1="299.1" y1="242" x2="289.1" y2="228.3"/>
+<line class="ln" x1="240.9" y1="242" x2="250.9" y2="228.3"/>
+<line class="ln" x1="222.9" y1="186.7" x2="239.1" y2="192"/>
+<line class="ln" x1="272" y1="182.2" x2="283.3" y2="216.9"/>
+<line class="ln" x1="289.5" y1="197.8" x2="260" y2="219.2"/>
+<line class="ln" x1="280" y1="219.2" x2="250.5" y2="197.8"/>
+<line class="ln" x1="256.7" y1="216.9" x2="268" y2="182.2"/>
+<line class="ln" x1="251.8" y1="194" x2="288.2" y2="194"/>
+<circle class="box" cx="270" cy="146" r="6.5"/>
+<circle class="box" cx="323.3" cy="184.7" r="6.5"/>
+<circle class="box" cx="302.9" cy="247.3" r="6.5"/>
+<circle class="box" cx="237.1" cy="247.3" r="6.5"/>
+<circle class="box" cx="216.7" cy="184.7" r="6.5"/>
+<circle class="box" cx="270" cy="176" r="6.5"/>
+<circle class="box" cx="294.7" cy="194" r="6.5"/>
+<circle class="box" cx="285.3" cy="223" r="6.5"/>
+<circle class="box" cx="254.7" cy="223" r="6.5"/>
+<circle class="box" cx="245.3" cy="194" r="6.5"/>
+<text x="60" y="120" text-anchor="middle" dominant-baseline="central" class="sm tc">(a) 是</text>
+<text x="180" y="120" text-anchor="middle" dominant-baseline="central" class="sm ta">(b) 不是</text>
+<text x="300" y="120" text-anchor="middle" dominant-baseline="central" class="sm tc">(c) 是</text>
+<text x="90" y="284" text-anchor="middle" dominant-baseline="central" class="sm tc">(d) 是</text>
+<text x="270" y="284" text-anchor="middle" dominant-baseline="central" class="sm ta">(e) 不是</text>
+</svg>
+<figcaption>(a) C₆、(c) K₂,₃、(d) Q₃ 拿掉 000（虛線）都能塗成藍綠相間；(b) C₇ 本身是奇數環，(e) Petersen 圖的外圈是長度 5 的環（紅），都不是二分圖</figcaption>
+</figure>
 <p>我用程式對每個圖做兩色塗色（BFS），結果一樣。</p>
 </details>
 <p><strong>考古變化 6.</strong>（改自 <a href="#ex-100-q4">100 Q4</a>・改條件）(a) 證明：簡單平面圖如果<strong>沒有三角形</strong>、點數 <span class="arithmatex">\(n\ge3\)</span>，則邊數 <span class="arithmatex">\(m\le2n-4\)</span>。(b) 用 (a) 證明 <span class="arithmatex">\(K_{3,3}\)</span> 不是平面圖。</p>
@@ -11130,6 +13293,36 @@ for i = 1 to 12
 <li><strong>girth 是 5</strong>：外圈本身就是長度 5 的環。沒有更短的：內外圈各自沒有長度 3、4 的環；要用到內外連線的環，至少要走兩條連線，再加上內圈、外圈各至少一段，算下來長度至少 5。</li>
 <li><strong>代進不等式</strong>：如果是平面圖，<span class="arithmatex">\(\epsilon\le\frac{5}{3}(10-2)=\frac{40}{3}\approx13.3\)</span>，但 <span class="arithmatex">\(\epsilon=15\)</span>，矛盾。∎</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 360 210" role="img" aria-label="Petersen 圖：外圈 5 個點連成五邊形（紅），內圈 5 個點連成五角星，內外對應的點相連。">
+<line class="la" x1="188.1" y1="25.9" x2="255.6" y2="74.9"/>
+<line class="la" x1="260.6" y1="90.3" x2="234.8" y2="169.7"/>
+<line class="la" x1="221.7" y1="179.2" x2="138.3" y2="179.2"/>
+<line class="la" x1="125.2" y1="169.7" x2="99.4" y2="90.3"/>
+<line class="la" x1="104.4" y1="74.9" x2="171.9" y2="25.9"/>
+<line class="ln" x1="180" y1="30" x2="180" y2="56"/>
+<line class="ln" x1="254.2" y1="83.9" x2="229.5" y2="91.9"/>
+<line class="ln" x1="225.8" y1="171.1" x2="210.6" y2="150.1"/>
+<line class="ln" x1="134.2" y1="171.1" x2="149.4" y2="150.1"/>
+<line class="ln" x1="105.8" y1="83.9" x2="130.5" y2="91.9"/>
+<line class="ln" x1="183.1" y1="75.5" x2="201.6" y2="132.5"/>
+<line class="ln" x1="211.9" y1="100.9" x2="163.4" y2="136.1"/>
+<line class="ln" x1="196.6" y1="136.1" x2="148.1" y2="100.9"/>
+<line class="ln" x1="158.4" y1="132.5" x2="176.9" y2="75.5"/>
+<line class="ln" x1="150.1" y1="95" x2="209.9" y2="95"/>
+<circle class="box" cx="180" cy="20" r="10"/>
+<circle class="box" cx="263.7" cy="80.8" r="10"/>
+<circle class="box" cx="231.7" cy="179.2" r="10"/>
+<circle class="box" cx="128.3" cy="179.2" r="10"/>
+<circle class="box" cx="96.3" cy="80.8" r="10"/>
+<circle class="box" cx="180" cy="66" r="10"/>
+<circle class="box" cx="219.9" cy="95" r="10"/>
+<circle class="box" cx="204.7" cy="142" r="10"/>
+<circle class="box" cx="155.3" cy="142" r="10"/>
+<circle class="box" cx="140.1" cy="95" r="10"/>
+</svg>
+<figcaption>Petersen 圖：外圈五邊形（紅）、內圈五角星，內外對應的點相連，10 個點、15 條邊。最短的環長度是 5，例如外圈</figcaption>
+</figure>
 <p>我用程式算過 Petersen 圖的 girth 是 5、邊數 15。</p>
 </details>
 <h3 id="u10-quiz">單元 10 小考</h3>
@@ -11206,7 +13399,7 @@ for i = 1 to 12
 <p><strong>10-7.</strong> 簡單圖有 n 個點，每個點的度數都至少 <span class="arithmatex">\(\frac n2\)</span>。證明 G 連通。</p>
 <details class="quiz">
 <summary>看參考答案</summary>
-<p>任兩點 x、y：<span class="arithmatex">\(\deg(x)+\deg(y)\ge\frac n2+\frac n2=n\gt n-1\)</span>，套 <a href="#ex-104-q6">104 Q6</a> 的結論就連通。</p>
+<p>任兩點 x、y 的度數和至少 <span class="arithmatex">\(\frac n2+\frac n2=n\)</span>，比 <span class="arithmatex">\(n-1\)</span> 大，套 <a href="#ex-104-q6">104 Q6</a> 的結論就連通。</p>
 <p>也可以直接證：如果 x、y 不相鄰，它們各自至少有 <span class="arithmatex">\(\frac n2\)</span> 個鄰居，都在其他 <span class="arithmatex">\(n-2\)</span> 個點裡。<span class="arithmatex">\(\frac n2+\frac n2=n\gt n-2\)</span>，由鴿籠一定有共同的鄰居，x、y 之間有長度 2 的路徑。∎</p>
 </details>
 <p><strong>10-8.</strong> 說明 <span class="arithmatex">\(K_{3,3}\)</span> 為什麼要用 <span class="arithmatex">\(e\le2v-4\)</span>，而不能用 <span class="arithmatex">\(e\le3v-6\)</span> 判斷它不是平面圖。</p>
@@ -11258,7 +13451,7 @@ for i = 1 to 12
 </tbody>
 </table>
 <p>再加上<strong>交換律</strong>（<span class="arithmatex">\(a*b=b*a\)</span>），叫<strong>交換群</strong>（commutative group，又叫 abelian group）。</p>
-<h4 id="_89">兩個最常考的群</h4>
+<h4 id="_111">兩個最常考的群</h4>
 <table>
 <thead>
 <tr>
@@ -11447,12 +13640,12 @@ for i = 1 to 12
 <li>如果 <span class="arithmatex">\(\gcd(a,n)=1\)</span>，把 e 換成 <span class="arithmatex">\(e\bmod\varphi(n)\)</span>：寫成 <span class="arithmatex">\(e=q\varphi(n)+r\)</span>，<span class="arithmatex">\(a^e=(a^{\varphi(n)})^q\cdot a^r\equiv1^q\cdot a^r=a^r\)</span>。</li>
 <li>剩下的用<strong>重複平方</strong>：算 <span class="arithmatex">\(a^2, a^4, a^8,\dots\)</span>，再把 e 拆成 2 的次方相加。</li>
 </ol>
-<h4 id="_90">同態與同構</h4>
+<h4 id="_112">同態與同構</h4>
 <ul>
 <li><strong>同態</strong>（homomorphism）<span class="arithmatex">\(f:G\to H\)</span>：<span class="arithmatex">\(f(a*b)=f(a)\circ f(b)\)</span>，運算的結果先算再對應、先對應再算都一樣。所以 <span class="arithmatex">\(f(e_G)=e_H\)</span>（<span class="arithmatex">\(f(e_G)=f(e_G*e_G)=f(e_G)\circ f(e_G)\)</span>，兩邊消掉一個 <span class="arithmatex">\(f(e_G)\)</span>）、<span class="arithmatex">\(f(a^k)=f(a)^k\)</span>（<span class="arithmatex">\(a^k\)</span> 是 k 個 a 運算，f 一個一個對過去）。</li>
 <li><strong>同構</strong>（isomorphism）：一對一而且映成的同態。兩個群同構，就是「同一個群換了名字」。</li>
 </ul>
-<h4 id="_91">環與體</h4>
+<h4 id="_113">環與體</h4>
 <ul>
 <li><strong>環</strong>（ring）<span class="arithmatex">\((R,+,\cdot)\)</span>：<span class="arithmatex">\((R,+)\)</span> 是交換群，乘法有結合律，而且有分配律。例：整數 <span class="arithmatex">\(\mathbb Z\)</span>、<span class="arithmatex">\(\mathbb Z_n\)</span>。</li>
 <li><strong>整環</strong>（integral domain）：有乘法單位 1 的交換環，而且<strong>沒有零因子</strong>（<span class="arithmatex">\(ab=0\)</span> 就一定 <span class="arithmatex">\(a=0\)</span> 或 <span class="arithmatex">\(b=0\)</span>）。<span class="arithmatex">\(\mathbb Z_6\)</span> 不是：<span class="arithmatex">\(2\cdot3=0\)</span>。</li>
@@ -11501,7 +13694,7 @@ for i = 1 to 12
 </table>
 <p>名詞對照：group（群）、abelian（交換）、order（階）、generator（生成元）、cyclic group（循環群）、coset（陪集）、homomorphism／isomorphism（同態／同構）、ring（環）、field（體）。</p>
 </div>
-<h4 id="_92">換你試試</h4>
+<h4 id="_114">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\((\mathbb Z_{12},+)\)</span> 的生成元有哪些？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -11769,7 +13962,7 @@ for i = 1 to 12
 </div>
 <p>(c) [4%] Left coset</p>
 </div>
-<p><strong>這題在問什麼</strong>　解釋名詞（terminologies）。(c) 問 left coset（左陪集）是什麼。淡色的 (a) 偏序在 <a href="#ex-104-q1a">7.4</a>，(b) 平面圖在 <a href="#u10-3">10.3</a>。</p>
+<p><strong>這題在問什麼</strong>　解釋名詞（terminologies）。(c) 問 left coset（左陪集）是什麼。淡色的 (a) 偏序在 <a href="#ex-104-q1a">7.4</a>，(b) 平面圖在 <a href="#ex-104-q1b">10.3</a>。</p>
 <p>解釋名詞要寫三樣：<strong>定義</strong>、<strong>例子</strong>，最好再加一個<strong>重要的性質</strong>。</p>
 <p><strong>怎麼解</strong></p>
 <ol>

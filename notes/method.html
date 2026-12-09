@@ -156,6 +156,16 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 /* 邊上的權重：白邊蓋住線，數字才看得清楚；.on 是被選到的邊 */
 .fig .wt { font: 700 13px var(--font-mono); fill: var(--muted); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
 .fig .wt.on { fill: var(--accent); }
+/* 圖論的圖：面、區塊的淡色底（沒有框線）、更多顏色的粗線和虛線 */
+.fig .ra { fill: var(--accent); fill-opacity: .10; stroke: none; }
+.fig .rb { fill: var(--ex); fill-opacity: .10; stroke: none; }
+.fig .rc { fill: var(--ok); fill-opacity: .11; stroke: none; }
+.fig .rk { fill: var(--key); fill-opacity: .12; stroke: none; }
+.fig .rt { fill: var(--trap); fill-opacity: .14; stroke: none; }
+.fig .lk { fill: none; stroke: var(--key); stroke-width: 2.2; }
+.fig .lt { fill: none; stroke: var(--trap); stroke-width: 2.2; }
+.fig .da { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; }
+.fig .db { fill: none; stroke: var(--ex); stroke-width: 2; stroke-dasharray: 5 4; }
 /* 考古題英文原題：<div class="en-q" markdown="1">；別處才解的小題包在 <div class="dim" markdown="1"> */
 .en-q { margin: 10px 0 12px; padding: 10px 14px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-family: "Times New Roman", Times, "Noto Serif", serif; line-height: 1.65; }
 .en-q::before { content: "原題"; display: block; margin-bottom: 4px; font: 700 12px/1.4 var(--font-body); letter-spacing: .1em; color: var(--muted); }
