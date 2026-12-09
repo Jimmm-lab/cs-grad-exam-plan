@@ -231,7 +231,7 @@ f(2): 回來，印 2
 
 ### 1.1 運算子優先順序 {#u1-1}
 
-中山連續考了 112、113、115 三年的位元運算題，優先順序一定要背：
+中山 110、112、113、115 年都考了位元運算題（102 年也考過位移），優先順序一定要背：
 
 | 優先順序（高 → 低） | 運算子 |
 |---|---|
@@ -340,6 +340,50 @@ f(2): 回來，印 2
 
     `d & -d` 是「取出最低位的 1」的常用技巧（48 的最低位的 1 是 16）。這題多加了 1：`-48` 的最低位是 0，加 1 只把它變成 1、不會進位；48 的最低位也是 0，所以 AND 的結果還是 16。看到 `+1` 不要急著套公式，自己寫出位元算一次。
 
+<div id="ex-110-q6"></div>
+
+!!! example "110 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. (10%) What are printed by each of the following program segments?
+
+    (a) (5%)
+
+    ```c
+    int a=48;
+    printf("%d \n", (a&(-a)) >>2);
+    ```
+
+    (b) (5%)
+
+    ```c
+    int a=68, b=34, c=25;
+    printf("%d %d \n",a^a^a^b^a, (a^b^c^b^a^c^a)+17 ); //^:XOR
+    ```
+
+    </div>
+
+    **這題在問什麼**　兩段程式各印出什麼。(a) 先算 `a & (-a)`，再右移 2 位。(b) 程式最後的註解說 `^` 是 XOR（互斥或：兩個位元不同得 1、相同得 0），要算兩串 XOR。
+
+    **怎麼解**　(a) `a & -a` 會取出 a 最低位的那個 1（[113 Q1a](#ex-113-q1a) 用過同一招）；右移 2 位等於除以 4 取整數。(b) 不用把 68、34、25 化成二進位，用 XOR 的三個性質：`x ^ x` ＝ 0、`x ^ 0` ＝ x，而且順序可以任意交換。所以同一個數出現偶數次會全部消掉，出現奇數次會剩下一個。
+
+    **詳解**
+
+    (a)
+
+    - 48 ＝ `00110000`，`-48` ＝ `~48 + 1` ＝ `11001111 + 1` ＝ `11010000`
+    - `00110000 & 11010000` ＝ `00010000` ＝ 16
+    - `16 >> 2` ＝ 4
+
+    印出 **4**（後面是一個空格再換行）。
+
+    (b)
+
+    - `a^a^a^b^a`：a 出現 4 次，兩兩消掉，剩下 b ＝ **34**。
+    - `a^b^c^b^a^c^a`：a 出現 3 次，消掉兩個還剩一個 a；b、c 各 2 次，全部消掉。結果是 a ＝ 68，再加 17 ＝ **85**。
+
+    印出 **34 85**。注意括號：`+` 的優先順序比 `^` 高，沒有括號的話 `c^a+17` 會先算 `a+17`。這題有括號，所以是 XOR 全部算完才加 17。
+
 ### 1.2 指標與陣列 {#u1-2}
 
 `p[i]` 等於 `*(p+i)`。把每個指標換成「它指向原陣列的第幾格」，就不會亂。
@@ -391,6 +435,86 @@ f(2): 回來，印 2
     - `z[2]` ＝ e[4] ＝ 14
 
     印出 **16 22 15 17 14**。數字之間的空白照格式字串，前四個數後面各有兩個空格。
+
+<div id="ex-102-q2"></div>
+
+!!! example "102 Q2（10%）"
+    <div class="en-q" markdown="1">
+
+    2\. **Printed results in C codes (total 10%; each subquestion deserves 5%):**
+
+    What are printed in each of the following program segments?
+
+    (1)
+
+    ```c
+    int a[]={5,7,9,11,13};
+    int *p;
+    int i=2;
+    p=a;
+    *(p++) = ++i;
+    printf("%d %d %d %d %d",a[0],a[1],a[i++],*p,*(p+1));
+    ```
+
+    (2)
+
+    ```c
+    int b=26;
+    printf("%d", ((b >> 3) << 2) & ((b <<2) >> 3));
+    ```
+
+    </div>
+
+    **這題在問什麼**　兩段程式各印出什麼。(1) 指標 p 一開始指向陣列 a 的開頭，`*(p++) = ++i;` 這一行同時改了 p、i 和陣列，要算出 printf 的五個值。(2) 對 26 做左移、右移，再做 AND。
+
+    **怎麼解**　(1) 把 `*(p++) = ++i;` 拆開看：`++i` 是**前置**，先把 i 加 1 再拿來用；`p++` 是**後置**，先用「舊的 p」，用完 p 才往後移一格。所以這行是「把 3 寫進 p 原本指的 a[0]，然後 p 改指 a[1]」。之後用 [1.2](#u1-2) 的方法，把每個指標換成它指向第幾格。(2) 右移 k 位是砍掉最右邊 k 個位元（等於除以 $2^k$ 取整數），左移 k 位是右邊補 k 個 0（等於乘 $2^k$）。
+
+    **詳解**
+
+    (1)
+
+    - `++i`：i 變成 3。
+    - `*(p++) = 3`：寫進 a[0]，之後 p 指向 a[1]。陣列變成 {3, 7, 9, 11, 13}。
+    - `a[0]` ＝ 3，`a[1]` ＝ 7。
+    - `a[i++]`：用現在的 i ＝ 3，是 a[3] ＝ 11（用完 i 才變 4）。
+    - `*p` ＝ a[1] ＝ 7，`*(p+1)` ＝ a[2] ＝ 9。
+
+    印出 **3 7 11 7 9**。
+
+    (2)
+
+    - 26 ＝ `11010`
+    - `b >> 3` ＝ `11` ＝ 3，再 `<< 2` ＝ `1100` ＝ 12
+    - `b << 2` ＝ `1101000` ＝ 104，再 `>> 3` ＝ `1101` ＝ 13
+    - `12 & 13` ＝ `1100 & 1101` ＝ `1100` ＝ 12
+
+    印出 **12**。
+
+<div id="ex-106-q6"></div>
+
+!!! example "106 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. (10%) *Declare* in a single statement in C a pointer “p” to the array “`int a[256];`” so that `p[1]` is an alias of `a[0]`, `p[2]` is an alias of `a[1]`, and so on, all the way up so that `p[256]` is an alias of `a[255]`.
+
+    </div>
+
+    **這題在問什麼**　用**一行** C 宣告一個指標 p，讓 p 從 1 開始編號：`p[1]` 就是 `a[0]`、`p[2]` 就是 `a[1]`……`p[256]` 就是 `a[255]`。alias 是「同一個記憶體位置的另一個名字」，改 `p[1]` 就等於改 `a[0]`。
+
+    **怎麼解**　`p[k]` 就是 `*(p+k)`。要讓 `p+k` 和 `a+(k-1)` 是同一個位置，也就是 `p+k` ＝ `a+k-1`，所以 `p` ＝ `a-1`：讓 p 指在 a 的前一格。
+
+    **詳解**
+
+    ```c
+    int *p = a - 1;
+    ```
+
+    代進去看：`p[1]` ＝ `*(a-1+1)` ＝ `a[0]`；`p[256]` ＝ `*(a-1+256)` ＝ `a[255]`。
+
+    補充兩件事：
+
+    - C 標準只保證指標可以指在陣列裡，或最後一格的下一格。`a - 1` 指到陣列前面，照標準是未定義行為（undefined behavior），不過一般編譯器都照預期運作，這也是這題要的答案（有些數值計算的書就用這招讓陣列從 1 開始編號）。
+    - 不要寫成 `int (*p)[256] = &a;`。這是「指向整個陣列」的指標，`p[1]` 會跳過一整個 256 格的陣列，不是 `a[0]`。
 
 ### 1.3 遞迴 {#u1-3}
 
@@ -596,6 +720,49 @@ f(2): 回來，印 2
     | mystery(arr+3, 0) | 4 | 不看 | n ≤ 0，回傳 count ＝ 4 |
 
     往回加：$15+20+4=39$，印出 **39**。後面的 8、30 都沒有看到，因為 n 只有 3。
+
+<div id="ex-106-q7"></div>
+
+!!! example "106 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. (10%) The Ackermann function $A(m,n)$ is defined recursively for non-negative integers $m$ and $n$ as follows:
+
+    $$A(m,n)=\begin{cases}n+1\\ \quad\text{if } m=0,\\ A(m-1,1)\\ \quad\text{if } m>0 \text{ and } n=0,\\ A(m-1,A(m,n-1))\\ \quad\text{if } m>0 \text{ and } n>0.\end{cases}$$
+
+    Its value grows very quickly, even for small values of $m$ and $n$. For instance, $A(4,1)=65533$. What would be the value of $A(2,3)$?
+
+    </div>
+
+    **這題在問什麼**　Ackermann 函數用三條規則遞迴定義（原題每條規則的條件寫在同一行右邊，這裡放到下一行），問 $A(2,3)$ 是多少。題目說它長得非常快，例如 $A(4,1)$ 就已經是 65533。（掃描檔上 $A(4,1)$ 的 4 很模糊，看起來像 1；照定義 $A(1,1)=3$，65533 是 $A(4,1)$。）
+
+    **怎麼解**　硬展開要遞迴呼叫好幾十次，很容易算錯。比較快的方法是先找出 $m=1$、$m=2$ 的公式。$m=0$ 時直接是 $A(0,n)=n+1$。
+
+    $m=1$：$A(1,0)=A(0,1)=2$；$n>0$ 時
+
+    $$\begin{aligned}A(1,n)&=A\big(0,\,A(1,n-1)\big)\\&=A(1,n-1)+1\end{aligned}$$
+
+    從 2 開始每次加 1，所以 $A(1,n)=n+2$。
+
+    $m=2$：$A(2,0)=A(1,1)=3$；$n>0$ 時
+
+    $$\begin{aligned}A(2,n)&=A\big(1,\,A(2,n-1)\big)\\&=A(2,n-1)+2\end{aligned}$$
+
+    從 3 開始每次加 2，所以 $A(2,n)=2n+3$。
+
+    **詳解**
+
+    $A(2,3)=2\times3+3=$ **9**。
+
+    一層一層代也一樣：
+
+    $$\begin{aligned}A(2,0)&=A(1,1)=3\\A(2,1)&=A(1,3)=5\\A(2,2)&=A(1,5)=7\\A(2,3)&=A(1,7)=9\end{aligned}$$
+
+    同樣的方法再往上一層：$A(3,0)=A(2,1)=5$，$n>0$ 時每次乘 2 加 3，得到 $A(3,n)=2^{n+3}-3$。所以
+
+    $$\begin{aligned}A(4,1)&=A\big(3,\,A(4,0)\big)\\&=A\big(3,\,A(3,1)\big)\\&=A(3,13)\\&=2^{16}-3=65533\end{aligned}$$
+
+    就是題目給的數字。
 
 ### 1.4 迴圈 {#u1-4}
 
@@ -1858,6 +2025,56 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
 
 <div class="viz" data-viz="insertion" data-nums="3,9,6,5,8,2" data-title="112 Q2 的數列：swap 次數 ＝ 逆序對數"></div>
 
+#### two-way insertion sort：往兩邊挪（102 Q3）
+
+普通 insertion sort 插入新的數時，只能把比它大的數一個一個往右挪。two-way insertion sort 把輸出陣列想成**頭尾相接的一圈**，已經排好的數在圈上連成一段；新的數進來時，可以把**比它小的全部往左挪一格**，也可以把**比它大的全部往右挪一格**，挑要挪比較少的那一邊。兩邊都能挪，平均的移動次數大約少一半，但比較次數一樣，所以時間複雜度還是 $O(n^2)$。
+
+<div id="ex-102-q3"></div>
+
+!!! example "102 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. **Two-way insertion sort (total 10%):**
+
+    Suppose the output sorted sequence is increasing. The two-way insertion sort is a modification of the simple insertion sort (straightforward insertion sort), described as follows. After read the input elements, a separate output array `a[0]`, `a[1]`, `a[2]`, … `a[n-1]` is used to store the sorted sequence. This output array acts as a circular structure, that is, the right position of `a[i]` is `a[i+1]` if 0 ≤ i ≤ n-2, and the right position of `a[n-1]` is `a[0]`. The first input element is put into `a[0]` initially. Once a contiguous group of elements are in the array, room for a new input element is made by shifting all smaller elements one step to the left or all larger element one step to the right. The choice of left-shift or right-shift to perform depends on which would cause the smallest amount of shifts. Use the following 6 input elements to illustrate how this algorithm works. You have to show the content of the output array after each input element is inserted into the array.
+
+    27, 35, 43, 31, 29, 33.
+
+    </div>
+
+    **這題在問什麼**　題目先介紹 two-way insertion sort，再要你用 27, 35, 43, 31, 29, 33 示範，寫出**每放進一個數之後**輸出陣列的內容。規則整理成四條：
+
+    1. 輸出陣列 a[0]～a[5] 頭尾相接：a[5] 的右邊是 a[0]，a[0] 的左邊是 a[5]。
+    2. 第一個數放在 a[0]。
+    3. 已經放好的數在圈上連成一段，由小到大。新的數進來時，把比它小的全部往左挪一格，或把比它大的全部往右挪一格，空出位置給它。
+    4. 挑要挪比較少的那一邊。
+
+    **怎麼解**　每一步先數「比新的數小的有幾個」和「比它大的有幾個」，往少的那一邊挪。往左挪時，最左邊的數會繞到 a[5]、a[4]……這些格子。題目沒有規定兩邊一樣多時怎麼辦，這組數字剛好沒有平手；遇到平手時，寫清楚自己選哪一邊即可。
+
+    **詳解**
+
+    - 27：放在 a[0]。
+    - 35：比它小的 1 個、比它大的 0 個。往右挪 0 個最少，等於直接放在 27 右邊的 a[1]。
+    - 43：小 2 個、大 0 個，直接放在 a[2]。
+    - 31：小 1 個（27）、大 2 個（35、43），往左挪比較少：27 從 a[0] 挪到 a[5]，31 放進 a[0]。
+    - 29：小 1 個（27）、大 3 個，27 從 a[5] 挪到 a[4]，29 放進 a[5]。
+    - 33：小 3 個（27、29、31）、大 2 個（35、43），往右挪比較少：43 挪到 a[3]、35 挪到 a[2]，33 放進 a[1]。
+
+    每放進一個數之後的陣列（空白表示那一格還沒放數）：
+
+    | 放入 | a[0] | a[1] | a[2] | a[3] | a[4] | a[5] |
+    |---|---|---|---|---|---|---|
+    | 27 | 27 | | | | | |
+    | 35 | 27 | 35 | | | | |
+    | 43 | 27 | 35 | 43 | | | |
+    | 31 | 31 | 35 | 43 | | | 27 |
+    | 29 | 31 | 35 | 43 | | 27 | 29 |
+    | 33 | 31 | 33 | 35 | 43 | 27 | 29 |
+
+    最後從 a[4] 開始繞一圈讀：27, 29, 31, 33, 35, 43，排好了。
+
+    一共只挪了 $0+0+0+1+1+2=4$ 次；普通 insertion sort 要挪 $0+0+0+2+3+2=7$ 次（31 要讓 35、43 往右，29 要讓 31、35、43 往右，33 要讓 35、43 往右）。
+
 ### 2.3 heap sort {#u2-3}
 
 **建 heap**：從最後一個非葉節點往前，每個做 sift-down。最後一個非葉節點在 0-based 是 index $\lfloor n/2\rfloor-1$（1-based 是 $\lfloor n/2\rfloor$），因為它後面的節點 $2i+1\ge n$，都沒有子節點。
@@ -1924,6 +2141,71 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
     建 heap 要用 **bottom-up**（從 index 4 往前 sift-down），不是一個一個插入。兩種方法的結果可能不同；題目說的是 heap sort 的第一階段，就用 bottom-up。
 
 <div class="viz" data-viz="heap" data-nums="14,4,19,2,18,7,17,9,16,13" data-sort="sort" data-title="111 Q4：建 heap 再做 heap sort"></div>
+
+<div id="ex-100-q5"></div>
+
+!!! example "100 Q5（20%）"
+    <div class="en-q" markdown="1">
+
+    [Search & Sort 20%]
+
+    5\. (a). Is this tree a Max Heap? Explain why. (10%)
+
+    (b). Assume the tree is Max Heap, Draw the Max Heap after deleting Max element twice. (10%)
+
+    ```text
+          ___33___
+         /        \
+        20        _14
+       /  \      /   \
+      8    4    10    11
+     /
+    7
+    ```
+
+    </div>
+
+    **這題在問什麼**　(a) 判斷圖上這棵樹是不是 max heap，並說明理由。(b) 假設它是 max heap，連續刪除最大值兩次，畫出最後的 heap。
+
+    **怎麼解**　max heap 要同時滿足兩個條件：
+
+    1. **形狀**：是 complete binary tree，除了最後一層，每一層都是滿的，最後一層的節點從左邊開始排。
+    2. **大小**：每個節點都大於或等於它的孩子，所以根最大。
+
+    刪除最大值：拿走根，把**最後一個節點**（最下層最右邊）搬到根，再往下 sift-down：跟比較大的那個孩子交換，直到它比兩個孩子都大，或已經沒有孩子。這跟 heap sort 每一輪做的事一樣。
+
+    **詳解**
+
+    (a) **是 max heap**。
+
+    - 形狀：前三層 33；20、14；8、4、10、11 都是滿的，第四層只有 7，在最左邊，所以是 complete binary tree。
+    - 大小：33 ≥ 20、14；20 ≥ 8、4；14 ≥ 10、11；8 ≥ 7，每個節點都不小於它的孩子。
+
+    用陣列存就是 `[33, 20, 14, 8, 4, 10, 11, 7]`。
+
+    (b) 第一次刪除：拿走 33，最後一個 7 搬到根。7 的孩子 20、14，跟較大的 20 換；再跟較大的孩子 8 換，下面沒有孩子了，停。
+
+    ```text
+        __20___
+       /       \
+      8        _14
+     / \      /   \
+    7   4    10    11
+    ```
+
+    第二次刪除：拿走 20，最後一個 11 搬到根。11 的孩子 8、14，跟較大的 14 換；11 比它的孩子 10 大，停。
+
+    ```text
+        __14___
+       /       \
+      8        _11
+     / \      /
+    7   4    10
+    ```
+
+    最後的陣列是 `[14, 8, 11, 7, 4, 10]`。
+
+<div class="viz" data-viz="heap" data-nums="33,20,14,8,4,10,11,7" data-sort="sort" data-title="100 Q5：heap sort 的前兩輪就是刪兩次最大值"></div>
 
 ### 2.4 radix sort {#u2-4}
 
@@ -2141,6 +2423,37 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
     跟最好情況的 $T(n)=2T(n/2)+\Theta(n)$ 幾乎一樣，所以結果還是 **$\Theta(n\lg n)$**。
 
     **直覺**：切得差的那一層只多花 $\Theta(n)$，下一層切得好時就把它吸收掉了。層數大約多一倍、常數變大，但不會變成 $n^2$。
+
+#### 解遞迴式：一層一層展開（106 Q8）
+
+分治法的時間常寫成「$T(n)$ ＝ 幾個 $T(n/2)$ ＋ 每層多做的事」。最直接的解法是**展開**：把 $T(n/2)$ 用同一條式子代進去，再代 $T(n/4)$……一直代到題目給的最小情況，最後把每一層多做的事加起來。例如 $T(n)=2T(n/2)+n$ 每一層都多做 $n$，總共 $\lg n$ 層，得到 $T(n)=\Theta(n\log n)$，就是 merge sort 和平均情況 quicksort 的時間。更多解法（例如主定理）在離散數學的 [4.4](discrete.html#u4-dc)。
+
+<div id="ex-106-q8"></div>
+
+!!! example "106 Q8（10%）"
+    <div class="en-q" markdown="1">
+
+    8\. (10%) Assuming $n=2^m$, write out the closed form solution for the recurrence relation
+
+    $$T(n)=\begin{cases}1 & \text{for } n=2,\\ 2T(n/2)+2 & \text{for } n>2.\end{cases}$$
+
+    </div>
+
+    **這題在問什麼**　遞迴式 $T(n)$：$n=2$ 時是 1，$n>2$ 時是 $2T(n/2)+2$。假設 $n$ 是 2 的次方（$n=2^m$），寫出 $T(n)$ 的 closed form，也就是不含 $T$ 的公式。
+
+    **怎麼解**　用上面的展開法，一直代到 $T(2)$。最後剩下一個等比級數 $2+4+8+\cdots$，用 $2+4+\cdots+2^k=2^{k+1}-2$ 加起來。
+
+    **詳解**
+
+    $$\begin{aligned}T(n)&=2T(n/2)+2\\&=4T(n/4)+4+2\\&=8T(n/8)+8+4+2\\&\;\;\vdots\\&=2^kT(n/2^k)+(2^k+\cdots+4+2)\end{aligned}$$
+
+    代到 $n/2^k=2$ 為止，這時 $2^k=n/2$。前面一項是 $\frac n2\cdot T(2)=\frac n2$；後面的等比級數 $2+4+\cdots+\frac n2=n-2$。所以
+
+    $$T(n)=\frac n2+(n-2)=\frac{3n}{2}-2$$
+
+    答案 $T(n)=\frac{3n}{2}-2$，用 $m$ 寫是 $3\cdot2^{m-1}-2$。$n=2,4,8,16$ 時分別是 1、4、10、22。
+
+    這條遞迴式是「**同時找最大值和最小值**」要比較幾次：把資料切兩半，各自找出最大、最小，再比 2 次合併（兩個最大比一次、兩個最小比一次）；只剩 2 個數時比 1 次就知道誰大誰小。總共 $\frac{3n}2-2$ 次，比分開找最大、最小的 $2n-2$ 次少。
 
 #### 觀念小考
 
@@ -2941,6 +3254,45 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
 
 動畫裡青綠色是左子樹、橘色是右子樹（下面的圖例也有標）。節點畫在它的 inorder 字母正下方，所以樹的左右位置一定跟 inorder 一致。
 
+<div id="ex-110-q7"></div>
+
+!!! example "110 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. (10%) Suppose that the preorder sequence of a binary tree is ABCDEFGH, and the inorder sequence is ABDAFGHE. What is the postorder sequence of the binary tree ?
+
+    </div>
+
+    **這題在問什麼**　給一棵二元樹的 preorder（前序：根、左、右）和 inorder（中序：左、根、右），求 postorder（後序：左、右、根）。**原題的 inorder 印錯了**：ABDAFGHE 裡 A 出現兩次、沒有 C，不可能是 8 個不同節點的走訪。110 年的考卷開頭寫著「題目不清楚或需要假設時，在答案開頭寫清楚你的假設」，所以作答時先指出筆誤、寫出假設再解。
+
+    **怎麼解**　只改一個字母，又要跟 preorder 對得上，只有兩種改法：第一個 A 改成 C（CBDAFGHE），或第二個 A 改成 C（ABDCFGHE）。兩種都說得通，下面用 CBDAFGHE（根 A 在中間、左右都有子樹），另一種的答案附在最後。重建的方法跟 [115 Q6](#ex-115-q6) 一樣：preorder 的第一個是根，在 inorder 找到根，左邊是左子樹、右邊是右子樹，兩邊各自用同樣的方法遞迴。
+
+    **詳解**　假設 inorder 是 CBDAFGHE。
+
+    1. preorder 第一個是 **A** → 根。inorder 切成左 CBD、右 FGHE。
+    2. 左子樹有 3 個點，preorder 接下來 3 個是 BCD，根 **B**；inorder CBD → B 的左邊 C、右邊 D。
+    3. 右子樹的 preorder 是 EFGH，根 **E**；inorder FGHE 裡 E 在最後 → FGH 全在 E 的左邊，右邊空的。
+        - FGH 的根是 **F**；inorder FGH 裡 F 在最前面 → 左邊空的，右邊是 GH。
+        - GH 的根是 **G**，H 在 G 的右邊。
+
+    ```text
+        __A______
+       /         \
+      B       ____E
+     / \     /
+    C   D   F
+             \
+              G
+               \
+                H
+    ```
+
+    postorder（左、右、根）是 **C D B H G F E A**。
+
+    如果假設 inorder 是 ABDCFGHE：A 沒有左子樹，A 的右邊是 B，B 的右邊是 C，C 的左邊是 D、右邊是 E，E 下面跟上圖一樣是 F → G → H。postorder 是 **D H G F E C B A**。
+
+<div class="viz" data-viz="rebuild" data-inorder="CBDAFGHE" data-other="ABCDEFGH" data-kind="pre" data-title="110 Q7（假設 inorder 是 CBDAFGHE）：一步一步重建"></div>
+
 ### 3.2 BST {#u3-2}
 
 刪除節點的三種情況：葉節點直接刪；只有一個子節點就讓子節點接上；有兩個子節點就用 **inorder successor**（右子樹最小）或 predecessor 取代。
@@ -2985,6 +3337,95 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
 <div class="viz" data-viz="bst" data-keys="3,6,4,5,2,7,1" data-del="3" data-title="111 Q3：插入後刪除 3"></div>
 
 把「有兩個子節點時用」改成 predecessor，會變成用左子樹最大的 2 取代 3。
+
+<div id="ex-102-q1-1"></div>
+
+!!! example "102 Q1(1)（4%）"
+    <div class="en-q" markdown="1">
+
+    1\. **Multiple-choice questions (total 20%; each subquestion deserves 4%):**
+
+    There may be **ZERO or MORE correct answers** in each subquestion. If there is no correct answer, please give the answer “None”.
+
+    (1) Build a binary search tree for the input sequence 12, 5, 7, 18, 19, 15, 14, 6, 13. It is assumed that the tree root is on level 1. (A) There are five levels in the tree. (B) 14 is on level 3. (C) If we want to search 16, the number of required node comparisons is 3. (D) The subtree rooted at 15 has 3 nodes (including 15).
+
+    </div>
+
+    **這題在問什麼**　102 Q1 是 5 小題複選題，每小題 4%，正確答案**可能沒有、也可能好幾個**，都不對要寫 None。五小題各自獨立：(1) BST（這一題）、(2) AVL tree 在 [3.3](#ex-102-q1-2)、(3) stack 在 [6.1](#ex-102-q1-3)、(4) binary search 在[下面](#ex-102-q1-4)、(5) 運算式在 [3.5](#ex-102-q1-5)。(1) 把 12, 5, 7, 18, 19, 15, 14, 6, 13 依序插入一棵空的二元搜尋樹（BST），根算第 1 層，判斷四個敘述：(A) 樹有 5 層；(B) 14 在第 3 層；(C) 搜尋 16 要跟 3 個節點比較；(D) 以 15 為根的子樹有 3 個節點（含 15）。
+
+    **怎麼解**　照順序插入：每個數從根開始比，比較小往左、比較大往右，走到空的位置就放下。畫出樹，再一個一個檢查敘述。16 不在樹上，搜尋會一路比到空的位置才知道找不到，比過幾個節點就算幾次。
+
+    **詳解**
+
+    ```text
+      ____12_________
+     /               \
+    5__              _18
+       \            /   \
+        7         _15    19
+       /         /
+      6        _14
+              /
+             13
+    ```
+
+    第 1 層 12；第 2 層 5、18；第 3 層 7、15、19；第 4 層 6、14；第 5 層 13。
+
+    - **(A) 對**：一共 5 層。
+    - **(B) 錯**：14 在第 4 層（12 → 18 → 15 → 14）。
+    - **(C) 對**：16 比 12 大往右 → 比 18 小往左 → 比 15 大往右，15 的右邊是空的，找不到。比較了 12、18、15 三個節點。
+    - **(D) 對**：15 的子樹是 15、14、13，共 3 個。
+
+    答案 **A、C、D**。
+
+<div class="viz" data-viz="bst" data-keys="12,5,7,18,19,15,14,6,13" data-del="" data-title="102 Q1(1)：依序插入建 BST"></div>
+
+#### 二元搜尋（binary search）
+
+在**排好序**的陣列裡找一個值：每次看中間那一格，要找的值比較小就只留左半、比較大就只留右半。一次砍掉一半，所以最多看 $\lfloor\lg n\rfloor+1$ 格，時間 $O(\log n)$。
+
+```c
+int binsearch(int a[], int n, int x) {  /* a[0..n-1] 由小到大 */
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (a[mid] == x) return mid;
+        if (x < a[mid]) hi = mid - 1;    /* 只留左半 */
+        else lo = mid + 1;               /* 只留右半 */
+    }
+    return -1;                           /* 找不到 */
+}
+```
+
+例如在 2, 5, 8, 12, 16, 23, 38, 56 裡找 23：先看 index 3 的 12，23 比較大，留 index 4～7；再看 index 5 的 23，找到了，只看了 2 格。
+
+二元搜尋需要兩個條件：**資料排好序**，而且**能直接跳到中間那一格**（陣列的 `a[mid]` 是 $O(1)$）。BST 就是把「每次跟中間比」做成一棵樹：根就是中間值，往左往右就是丟掉一半。
+
+<div id="ex-102-q1-4"></div>
+
+!!! example "102 Q1(4)（4%）"
+    <div class="en-q" markdown="1">
+
+    1\. **Multiple-choice questions (total 20%; each subquestion deserves 4%):**
+
+    There may be **ZERO or MORE correct answers** in each subquestion. If there is no correct answer, please give the answer “None”.
+
+    (4) Which statement(s) is correct for binary search on a sequence? (A) The sequence must be sorted. (B) Binary search can be implemented by an array. (C) Binary search can be implemented by a linked list. (D) The hashing technique is an implementation of binary search.
+
+    </div>
+
+    **這題在問什麼**　(4) 關於在一個序列上做二元搜尋的四個敘述，哪些對：(A) 序列一定要排好序；(B) 可以用陣列實作；(C) 可以用鏈結串列（linked list）實作；(D) 雜湊（hashing）是二元搜尋的一種實作。(1) 在上面，其他小題的位置見 [102 Q1(1)](#ex-102-q1-1)。
+
+    **怎麼解**　回到二元搜尋的兩個條件：排好序、能直接拿到中間那一格。
+
+    **詳解**
+
+    - **(A) 對**：沒有排序，就不能用「比中間大或小」決定丟掉哪一半。
+    - **(B) 對**：陣列用 index 直接拿到 `a[mid]`，每一步 $O(1)$，總共 $O(\log n)$。
+    - **(C) 錯**：linked list 不能直接跳到中間，要從頭一個一個走過去。硬寫的話，每次找中點都要走過一半的長度，加起來 $\frac n2+\frac n4+\cdots\approx n$ 步，跟從頭找一遍一樣慢，失去二元搜尋的意義，所以一般認定不能用 linked list 實作。
+    - **(D) 錯**：hashing 是用雜湊函數直接算出位置（平均 $O(1)$），不是每次砍一半，跟二元搜尋是不同的方法（[單元 4](#u4)）。
+
+    答案 **A、B**。
 
 ### 3.3 AVL tree {#u3-3}
 
@@ -3046,6 +3487,49 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
 
 <div class="viz" data-viz="avl" data-base="8,3,9,2,6" data-keys="4" data-title="114 Q3(b)：插入 4（LR）"></div>
 
+<div id="ex-110-q9"></div>
+
+!!! example "110 Q9（15%）"
+    <div class="en-q" markdown="1">
+
+    9\. (a) (5%) Please give the definition of an AVL binary search tree.
+
+    (b) (5%) Assume that the initial AVL tree is empty. Please draw the AVL tree after the numbers 8, 9, 6, 3 and 2 are inserted into the tree sequentially.
+
+    (c) (5%) Please draw the AVL tree after the number 5 is inserted into the above AVL obtained in (b).
+
+    </div>
+
+    **這題在問什麼**　(a) 寫出 AVL tree 的定義。(b) 從空樹開始依序插入 8, 9, 6, 3, 2，畫出結果。(c) 在 (b) 的樹再插入 5，畫出結果。過程中只要不平衡就要旋轉。
+
+    **怎麼解**　每插入一個數，先照 BST 的規則放好，再從新節點往上找**第一個**左右高度差大於 1 的節點，看新節點在它的哪一邊，用上面的表決定 LL、RR、LR、RL 怎麼轉。
+
+    **詳解**
+
+    (a) AVL tree 是一棵二元搜尋樹，而且**每一個節點**的左子樹和右子樹高度差不超過 1，也就是 $|h_L-h_R|\le1$（空樹的高度算 0）。
+
+    (b) 插入 8、9、6 後是 8（左 6、右 9），平衡。插入 3：放在 6 的左邊，還是平衡。插入 2：放在 3 的左邊，往上看，3 的左右高度是 1、0，6 的左右高度是 2、0，**6 不平衡**。2 在 6 的左子樹的左邊，是 **LL**，對 6 右旋，3 上來：
+
+    ```text
+        __8
+       /   \
+      3     9
+     / \
+    2   6
+    ```
+
+    (c) 插入 5：比 8 小往左到 3，比 3 大往右到 6，比 6 小，放在 6 的左邊。往上看：6 的左右高度 1、0，平衡；3 的左右高度 1、2，差 1，平衡；8 的左右高度 3、1，**8 不平衡**。5 在 8 的左子樹（3）的右邊，是 **LR**：先對 3 左旋，再對 8 右旋，6 變成根，5 接到 3 的右邊：
+
+    ```text
+        __6
+       /   \
+      3     8
+     / \     \
+    2   5     9
+    ```
+
+<div class="viz" data-viz="avl" data-base="" data-keys="8,9,6,3,2,5" data-title="110 Q9：依序插入 8, 9, 6, 3, 2，再插入 5"></div>
+
 #### AVL 的高度為什麼是 $O(\log n)$？
 
 問反過來：高度 $h$ 的 AVL tree **最少**有幾個節點？設為 $N(h)$（只有根時高度 1）。要讓節點最少，根的兩棵子樹高度要差 1：一棵高 $h-1$、一棵高 $h-2$，各自也用最少的節點：
@@ -3057,6 +3541,71 @@ $$\begin{aligned}N(h)&=N(h-1)+N(h-2)+1\\N(1)&=1,\quad N(2)=2\end{aligned}$$
 | $N(h)$ | 1 | 2 | 4 | 7 | 12 | 20 | 33 |
 
 這跟費氏數列一樣是指數成長（$N(h)=F_{h+2}-1$），所以 $n$ 個節點的 AVL tree 高度是 $O(\log n)$，大約不超過 $1.44\lg n$。搜尋、插入、刪除都是 $O(\log n)$。
+
+#### AVL 只管「同一個節點的兩棵子樹」（102 Q1(2)）
+
+<div id="ex-102-q1-2"></div>
+
+!!! example "102 Q1(2)（4%）"
+    <div class="en-q" markdown="1">
+
+    1\. **Multiple-choice questions (total 20%; each subquestion deserves 4%):**
+
+    There may be **ZERO or MORE correct answers** in each subquestion. If there is no correct answer, please give the answer “None”.
+
+    (2) Which statement(s) is correct for an AVL tree? (A) The absolute value of the level difference of any two leaves is at most one. (B) The absolute value of the height difference of any two subtrees on the same level is at most one. (C) A deletion needs at most two rotation operations to preserve an AVL tree to be a height-balanced tree. (D) After a new node is inserted, the tree height will not increase if rotation operations are performed.
+
+    </div>
+
+    **這題在問什麼**　(2) 關於 AVL tree 的四個敘述，哪些對：(A) 任兩個葉子的層數差最多 1；(B) 同一層的任兩棵子樹，高度差最多 1；(C) 刪除一個節點後，最多做兩次旋轉就能恢復平衡；(D) 插入新節點後如果有做旋轉，整棵樹的高度不會增加。其他小題的位置見 [102 Q1(1)](#ex-102-q1-1)。
+
+    **怎麼解**　AVL 的定義只管「**同一個節點**的左、右子樹高度差 ≤ 1」，不管葉子在第幾層，也不管不同父節點底下的子樹。(A)(B) 用上面 $N(5)=12$ 那棵最瘦的 AVL tree 當反例；(C)(D) 看旋轉之後，那棵子樹的高度會不會變。
+
+    **詳解**　下面是高度 5、節點最少（12 個）的 AVL tree，每個節點左右高度差都 ≤ 1：
+
+    ```text
+              ____8_____
+             /          \
+          __5__         _11
+         /     \       /   \
+        3       7     10    12
+       / \     /     /
+      2   4   6     9
+     /
+    1
+    ```
+
+    - **(A) 錯**：葉子 12 在第 3 層，葉子 1 在第 5 層，差 2。
+    - **(B) 錯**：第 3 層以 3 為根的子樹高度 3，以 12 為根的子樹高度 1，差 2。它們不是同一個節點的左右子樹，AVL 不管。
+    - **(C) 錯**：刪除後子樹可能變矮，變矮的影響會往上傳，祖先也可能跟著不平衡，最壞每一層都要轉，共 $O(\log n)$ 次。例如下面這棵刪掉 8（用 inorder successor 9 取代）：9 的左邊高 2、右邊 0，先做一次 LR 雙旋轉（2 次旋轉）；轉完這棵子樹變矮，根 14 又不平衡（左高 2、右高 4），再左旋一次，一共 3 次旋轉。
+
+    ```text
+          __14______
+         /          \
+      __8           _25___
+     /   \         /      \
+    4     9      _23      _28
+     \          /        /   \
+      7        17       27    34
+                                \
+                                 38
+    ```
+
+    刪掉 8 之後：
+
+    ```text
+            _______25___
+           /            \
+        __14___         _28
+       /       \       /   \
+      7        _23    27    34
+     / \      /               \
+    4   9    17                38
+    ```
+
+    - **(D) 對**：插入後如果不平衡，旋轉完那棵子樹的高度剛好回到插入前，上面祖先的高度都不變，整棵樹的高度也不會增加。只有不需要旋轉時，高度才可能加 1。這也是為什麼插入最多只要一次單旋轉或一次雙旋轉，刪除卻可能要轉很多次。
+
+    答案 **D**。
 
 ### 3.4 Optimal BST（動態規劃） {#u3-4}
 
@@ -3364,7 +3913,7 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
 
     </div>
 
-    **這題在問什麼**　102 Q1 是 5 小題選擇題，每小題 4%，正確答案**可能沒有、也可能好幾個**，都不對要寫 None。(1)～(4) 問 BST、AVL tree、stack、binary search，各自獨立。(5) 問關於運算式（arithmetic expressions）的四個敘述哪些對：(A) 後序式（postfix）沒有括號；(B) 前序式（prefix）的第一個符號一定是運算子（operator）；(C) 後序式的第一個符號一定是運算子；(D) 前序式裡運算元（operand）的個數比運算子多。
+    **這題在問什麼**　102 Q1 是 5 小題選擇題，每小題 4%，正確答案**可能沒有、也可能好幾個**，都不對要寫 None。(1)～(4) 問 BST（[3.2](#ex-102-q1-1)）、AVL tree（[3.3](#ex-102-q1-2)）、stack（[6.1](#ex-102-q1-3)）、binary search（[3.2](#ex-102-q1-4)），各自獨立。(5) 問關於運算式（arithmetic expressions）的四個敘述哪些對：(A) 後序式（postfix）沒有括號；(B) 前序式（prefix）的第一個符號一定是運算子（operator）；(C) 後序式的第一個符號一定是運算子；(D) 前序式裡運算元（operand）的個數比運算子多。
 
     **怎麼解**　每個敘述都想成「運算式樹的走訪」：前序式的第一個是根、後序式的最後一個是根；根是最後算的運算子，葉子是運算元。
 
@@ -6126,6 +6675,34 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
     **判斷技巧**：輸出某個字母 $X$ 時，比 $X$ 早 push 但還沒輸出的字母，之後必須**倒序**輸出。例如 C 開頭時 A、B 還在 stack 裡，B 一定要在 A 前面，所以 CA… 都不可能。
 
 <div class="viz" data-viz="stack" data-input="ABCD" data-output="CABD" data-title="111 Q2：CABD 為什麼不可能（改成 CBDA 看看做得到的）"></div>
+
+<div id="ex-102-q1-3"></div>
+
+!!! example "102 Q1(3)（4%）"
+    <div class="en-q" markdown="1">
+
+    1\. **Multiple-choice questions (total 20%; each subquestion deserves 4%):**
+
+    There may be **ZERO or MORE correct answers** in each subquestion. If there is no correct answer, please give the answer “None”.
+
+    (3) In a stack structure, let u denote a push operation and o denote a pop operation. After a sequence of stack operations, consisting of 3 pushes and 3 pops, an input sequence 123 may change its order. For example, after uouuoo is performed, 123 will become 132. Which sequence(s) cannot be obtained from input 123 by stack operations? (A) 213 (B) 231 (C) 312 (D) 321.
+
+    </div>
+
+    **這題在問什麼**　102 Q1 是 5 小題複選題（其他小題在 [3.2](#ex-102-q1-1)、[3.3](#ex-102-q1-2)、[3.5](#ex-102-q1-5)）。(3) 1、2、3 依序進 stack，u 表示 push、o 表示 pop，一共 3 次 push、3 次 pop，pop 出來的順序就是輸出。例如 uouuoo：push 1、pop 1、push 2、push 3、pop 3、pop 2，輸出 132。問 213、231、312、321 哪些**做不到**。
+
+    **怎麼解**　用上面 111 Q2 的判斷技巧：輸出某個數 X 的時候，比 X 早 push、但還沒輸出的數都還壓在 stack 裡，之後一定要**倒過來**輸出。做得到的，直接寫出 u、o 的順序；做不到的，指出哪裡卡住。
+
+    **詳解**
+
+    - (A) 213：uuooou（push 1、push 2、pop 2、pop 1、push 3、pop 3），做得到。
+    - (B) 231：uuouoo（push 1、push 2、pop 2、push 3、pop 3、pop 1），做得到。
+    - (C) 312：要先輸出 3，1 和 2 一定已經 push 進去，而且 2 壓在 1 上面，下一個 pop 出來的只能是 2，不可能是 1。**做不到**。
+    - (D) 321：uuuooo（三個都 push 再 pop 三次），做得到。
+
+    答案 **C**。3 個數一共 $3!=6$ 種排列，做得到的是 $C_3=5$ 種，只有 312 做不到。
+
+<div class="viz" data-viz="stack" data-input="123" data-output="312" data-title="102 Q1(3)：312 為什麼做不到（改成 231 看看做得到的）"></div>
 
 ### 6.2 寫遞迴式 {#u6-2}
 
