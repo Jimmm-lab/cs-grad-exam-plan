@@ -1,6 +1,6 @@
 # 離散數學：從中山考古題學
 
-這份教材從中山資工碩甲組 111–115 年的離散數學考古題整理而來，**涵蓋這五年全部 48 題**。每個單元的結構都一樣：
+這份教材從中山資工碩甲組的離散數學考古題整理而來，**涵蓋 100–107 年和 110–115 年的每一題**（108、109 留作模考）。每一題都放在教它的那一節，也可以從第 0 節最後的[年份索引](#u0-years)照年份找。每個單元的結構都一樣：
 
 1. **一句話重點**：先抓住這個單元在幹嘛。
 2. **工具箱**：要背的公式和判斷流程。
@@ -50,6 +50,32 @@
 | 格子路徑與反射原理 | 101 | [1.7](#u1-path) |
 | 整數分割的生成函數 | 103 | [3.4](#u3-part) |
 | 分治遞迴（n 每次減半） | 101 | [4.4](#u4-dc) |
+| 數長方形、要相鄰的排列 | 100、102、105 | [1.1](#u1-1)、[1.3](#u1-3) |
+| 遞迴右邊撞到特徵根 | 100、103、110 | [4.3](#u4-3) |
+| 因數個數 | 102 | [5.3](#u5-3) |
+| 恆真式 | 101 | [7.3](#u7-3) |
+| 有限狀態機化成最少狀態、有限自動機 | 103、104、105 | [8.1](#u8-1) |
+
+<div id="u0-years"></div>
+
+**每一年的題目在哪裡**：點題號直接跳到那一題。兩年考同一題的，連到同一個地方。
+
+| 年 | 題號 |
+|---|---|
+| 100 | [Q1](#ex-100-q1)、[Q2](#ex-100-q2)、[Q3](#ex-100-q3)、[Q4](#ex-100-q4)、[Q5](#ex-100-q5)、[Q6](#ex-100-q6)、[Q7(a)(b)](#ex-100-q7)、[Q7(c)](#ex-100-q7c)、[Q8](#ex-100-q8) |
+| 101 | [Q1](#ex-101-q1)、[Q2](#ex-101-q2)、[Q3](#ex-101-q3)、[Q4](#ex-101-q4)、[Q5](#ex-101-q5)、[Q6](#ex-101-q6)、[Q7](#ex-101-q7)、[Q8](#ex-101-q8)、[Q9](#ex-101-q9) |
+| 102 | [Q1](#ex-102-q1)、[Q2](#ex-102-q2)、[Q3](#ex-102-q3)、[Q4](#ex-102-q4)、[Q5](#ex-102-q5)、[Q6](#ex-102-q6)、[Q7](#ex-102-q7)、[Q8](#ex-102-q8)、[Q9](#ex-102-q9) |
+| 103 | [Q1](#ex-103-q1)、[Q2](#ex-103-q2)、[Q3](#ex-103-q3)、[Q4](#ex-103-q4)、[Q5](#ex-103-q5)、[Q6](#ex-103-q6)、[Q7](#ex-103-q7)、[Q8](#ex-103-q8) |
+| 104 | [Q1(a)](#ex-104-q1a)、[Q1(b)](#ex-104-q1b)、[Q1(c)](#ex-104-q1c)、[Q2](#ex-104-q2)、[Q3](#ex-104-q3)、[Q4](#ex-104-q4)、[Q5](#ex-104-q5)、[Q6](#ex-104-q6)、[Q7](#ex-104-q7) |
+| 105 | [Q1](#ex-105-q1)、[Q2](#ex-105-q2)、[Q3](#ex-100-q1)、[Q4](#ex-105-q4)、[Q5](#ex-105-q5)、[Q6](#ex-105-q6)、[Q7](#ex-105-q7) |
+| 106 | [Q1](#ex-100-q2)、[Q2](#ex-101-q1)、[Q3](#ex-106-q3)、[Q4](#ex-106-q4)、[Q5](#ex-106-q5)、[Q6](#ex-101-q6)、[Q7](#ex-100-q8) |
+| 107 | [Q1](#ex-107-q1)、[Q2](#ex-107-q2)、[Q3](#ex-107-q3)、[Q4](#ex-107-q4)、[Q5](#ex-107-q4)、[Q6](#ex-107-q6) |
+| 110 | [Q1](#ex-110-q1)、[Q2](#ex-110-q2)、[Q3](#ex-100-q7c)、[Q4](#ex-110-q4)、[Q5](#ex-110-q5)、[Q6](#ex-110-q6)、[Q7](#ex-110-q7)、[Q8](#ex-110-q8) |
+| 111 | [Q1](#ex-111-q1)、[Q2](#ex-111-q2)、[Q3](#ex-111-q3)、[Q4](#ex-111-q4)、[Q5](#ex-111-q5)、[Q6](#ex-111-q6)、[Q7](#ex-111-q7)、[Q8](#ex-111-q8) |
+| 112 | [Q1](#ex-112-q1)、[Q2](#ex-112-q2)、[Q3](#ex-112-q3)、[Q4](#ex-112-q4)、[Q5](#ex-112-q5)、[Q6(a)](#ex-112-q6a)、[Q6(b)](#ex-112-q6b)、[Q7](#ex-112-q7)、[Q8](#ex-112-q8) |
+| 113 | [Q1](#ex-113-q1)、[Q2](#ex-113-q2)、[Q3](#ex-113-q3)、[Q4](#ex-113-q4)、[Q5](#ex-113-q5)、[Q6](#ex-113-q6)、[Q7](#ex-113-q7)、[Q8](#ex-113-q8)、[Q9](#ex-113-q9)、[Q10](#ex-113-q10) |
+| 114 | [Q1](#ex-114-q1)、[Q2](#ex-114-q2)、[Q3](#ex-114-q3)、[Q4](#ex-114-q4)、[Q5](#ex-114-q5)、[Q6](#ex-114-q6)、[Q7](#ex-114-q7)、[Q8](#ex-114-q8)、[Q9](#ex-114-q9) |
+| 115 | [A1](#ex-115-a1)、[A2](#ex-115-a2)、[A3](#ex-115-a3)、[A4](#ex-115-a4)、[A5](#ex-115-a5)、[A6](#ex-115-a6)、[A7](#ex-115-a7)、[A8](#ex-115-a8)、[A9](#ex-115-a9)、[A10](#ex-115-a10)、[B1](#ex-115-b1)、[B2](#ex-115-b2)、[B3](#ex-115-b3) |
 
 **建議讀的順序**：單元 1 計數 → 2 排容 → 3 生成函數 → 4 遞迴 → 5 數論 → 6 鴿籠 → 7 關係與邏輯 → 8 有限狀態機 → 9 機率 → 10 圖論 → 11 群、環、體。前四個單元環環相扣，一定要照順序。
 
@@ -243,6 +269,80 @@ $$k^n-\binom k1(k-1)^n+\binom k2(k-2)^n-\cdots$$
 
 **為什麼要除**：先假裝相同的字母不一樣（貼上編號 $A_1,A_2$），排法有 $n!$ 種。但 $A_1A_2$ 互換以後看起來一樣，每種排法被重複數了 $n_1!$ 次（$n_1$ 個相同字母互相交換的方法數），其他字母也一樣，所以要除掉。例：AAB 有 $\frac{3!}{2!\,1!}=3$ 種：AAB、ABA、BAA。
 
+#### 數長方形：挑邊，不要挑格子
+
+100、105 年都考過：$m$ 條橫線和 $n$ 條直線最多能圍出幾個長方形（長方形可以重疊）。
+
+**直接數格子很容易漏**：長方形有大有小，一格的、兩格並排的、整片的……一種一種數，很難確定有沒有漏掉或重複。
+
+**換個角度：長方形由四條邊決定**。長方形的上邊、下邊各在一條橫線上，左邊、右邊各在一條直線上。所以：
+
+- 每個長方形對應一組「2 條橫線＋2 條直線」（它的四條邊所在的線）。
+- 反過來，任挑 2 條橫線、2 條直線，它們剛好圍出一個長方形：上下邊是那 2 條橫線，左右邊是那 2 條直線。
+
+兩邊一一對應，所以「數長方形」可以換成「數挑線的方法」：挑橫線 $\binom m2$ 種、挑直線 $\binom n2$ 種，乘法原理相乘。
+
+$$r(m,n)=\binom m2\binom n2$$
+
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="3 條橫線和 4 條直線交成格子。選上面和最下面兩條橫線當長方形的上下邊，選第 2、第 4 條直線當左右邊，中間塗色的就是它們圍出來的長方形。每一種「2 條橫線加 2 條直線」的選法剛好圍出一個長方形，所以一共 C(3,2)×C(4,2)=3×6=18 個。">
+<rect class="ra" x="165" y="56" width="130" height="104"/>
+<line class="la" x1="70" y1="56" x2="325" y2="56"/>
+<text x="40" y="56" text-anchor="middle" dominant-baseline="central" class="ta">橫 1</text>
+<line class="ln" x1="70" y1="108" x2="325" y2="108"/>
+<text x="40" y="108" text-anchor="middle" dominant-baseline="central" class="sm">橫 2</text>
+<line class="la" x1="70" y1="160" x2="325" y2="160"/>
+<text x="40" y="160" text-anchor="middle" dominant-baseline="central" class="ta">橫 3</text>
+<line class="ln" x1="100" y1="30" x2="100" y2="186"/>
+<text x="100" y="15" text-anchor="middle" dominant-baseline="central" class="sm">直 1</text>
+<line class="lb" x1="165" y1="30" x2="165" y2="186"/>
+<text x="165" y="15" text-anchor="middle" dominant-baseline="central" class="tb">直 2</text>
+<line class="ln" x1="230" y1="30" x2="230" y2="186"/>
+<text x="230" y="15" text-anchor="middle" dominant-baseline="central" class="sm">直 3</text>
+<line class="lb" x1="295" y1="30" x2="295" y2="186"/>
+<text x="295" y="15" text-anchor="middle" dominant-baseline="central" class="tb">直 4</text>
+</svg>
+<figcaption>挑 2 條橫線當上下邊、2 條直線當左右邊，就決定一個長方形：這張圖有 3 條橫線、4 條直線，共 C(3,2)×C(4,2)=18 個</figcaption>
+</figure>
+
+**例子**：2 條橫線、3 條直線（兩個並排的正方形）。橫線只能挑那 2 條（$\binom22=1$ 種），直線挑 2 條有 $\binom32=3$ 種：左格、右格、兩格合起來的大長方形，一共 3 個。
+
+**為什麼題目說「最多」**：線要畫成棋盤格，每條橫線都和每條直線相交，挑出來的四條線才一定圍得成長方形。如果有一條直線畫得太短，碰不到某條橫線，有些組合就圍不起來，個數會變少。
+
+<div id="ex-100-q1"></div>
+
+!!! example "100 Q1（10%）、105 Q3（15）"
+    兩年考的是同一題。下面是 100 Q1 的原文；105 Q3 把 maximum 寫成斜體 *maximum*，在 Derive a formula for $r(m,n)$ 後面多了 and justify your answer（要說明理由），配分寫成 (15)。
+
+    <div class="en-q" markdown="1">
+
+    1\. (10%) Let $m\gt1$ and $n\gt1$ be two positive integers. Let $r(m,n)$ denotes the maximum number of rectangles defined by $m$ horizontal lines and $n$ vertical lines in a plane. Derive a formula for $r(m,n)$. Note that rectangles may overlap. For example, let $m=2$ and $n=3$ (<svg viewBox="0 0 46 24" width="46" height="24" style="vertical-align:middle" role="img" aria-label="兩個並排的正方形：2 條橫線、3 條直線"><path d="M2 2H44V22H2ZM23 2V22" style="fill:none;stroke:currentColor;stroke-width:1.5"/></svg>), $r(2,3)=3$, not 2.
+
+    </div>
+
+    **這題在問什麼**　平面上畫 $m$ 條橫線（horizontal lines）、$n$ 條直線（vertical lines），$m,n\ge2$。問這些線**最多**（maximum）能圍出幾個長方形（rectangles），長方形可以互相重疊（may overlap）。題目的例子：2 條橫線、3 條直線畫成兩個並排的正方形，長方形有 3 個（左格、右格、兩格合起來），不是 2 個。要推出 $r(m,n)$ 的公式（derive a formula）。
+
+    **怎麼解**
+
+    1. 不要數格子，改數「長方形的四條邊落在哪幾條線上」（上面的方法）。
+    2. 說明「挑 2 條橫線＋2 條直線」和「長方形」一一對應。
+    3. 乘法原理：挑橫線 $\binom m2$ 種、挑直線 $\binom n2$ 種。
+
+    **詳解**　線畫成棋盤格（每條橫線都和每條直線相交）時，長方形最多。
+
+    - **長方形 → 線**：每個長方形的上、下邊各落在一條橫線上，左、右邊各落在一條直線上，所以每個長方形決定一組「2 條橫線、2 條直線」；不同的長方形，四條邊所在的線不會完全一樣。
+    - **線 → 長方形**：任挑 2 條橫線、2 條直線，它們剛好圍出一個長方形。
+
+    兩邊一一對應：
+
+    $$\begin{aligned}r(m,n)&=\binom m2\binom n2\\&=\frac{m(m-1)\,n(n-1)}{4}\end{aligned}$$
+
+    $m=2$、$n=3$ 時是 $1\times3=3$，跟題目的例子一樣。
+
+    **105 年要 justify**：上面兩個方向的對應就是理由，再加一句「線若沒有全部互相相交，有些組合圍不起來，個數只會更少，所以棋盤格是最多的情況」。
+
+    **答案**：$r(m,n)=\dbinom m2\dbinom n2$，也就是 $\dfrac{m{(m-1)}n{(n-1)}}4$。
+
 ### 1.2 球放進箱子：四種情況 {#u1-2}
 
 這是中山最愛考的模型。$n$ 個球放進 $k$ 個箱子：
@@ -250,7 +350,7 @@ $$k^n-\binom k1(k-1)^n+\binom k2(k-2)^n-\cdots$$
 | 球 | 箱子 | 允許空箱 | 每箱至少一個 | 考古題 |
 |---|---|---|---|---|
 | 不同 | 不同 | $k^n$ | $k!\,S(n,k)$（＝ onto 函數數） | [111 Q8](#ex-111-q8)、[114 Q3](#ex-114-q3) |
-| 相同 | 不同 | $\binom{n+k-1}{k-1}$ | $\binom{n-1}{k-1}$ | [113 Q1](#ex-113-q1)、[115 A2](#ex-115-a2) |
+| 相同 | 不同 | $\binom{n+k-1}{k-1}$ | $\binom{n-1}{k-1}$ | [110 Q8](#ex-110-q8)、[113 Q1](#ex-113-q1)、[115 A2](#ex-115-a2) |
 | 不同 | 相同 | $\sum_{i=1}^{k} S(n,i)$ | $S(n,k)$ | [113 Q5](#ex-113-q5) |
 | 相同 | 相同 | $p(n,1)+\cdots+p(n,k)$（整數分割） | $p(n,k)$ | — |
 
@@ -318,6 +418,28 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
     $$10+8+6+4+2=30$$
 
     **答案**：30。
+
+<div id="ex-110-q8"></div>
+
+!!! example "110 Q8（10%）"
+    <div class="en-q" markdown="1">
+
+    8\. [10%] How many integer solutions are there of the equation ${c_1+c_2+c_3+c_4+c_5}=37$ if $0\le c_i$ for all $1\le c_i\le5$?
+
+    </div>
+
+    **這題在問什麼**　$c_1+c_2+c_3+c_4+c_5=37$ 有幾組整數解，條件是每個 $c_i\ge0$。題目最後的 for all $1\le c_i\le5$ 是筆誤，應該是 for all $1\le i\le5$（$i=1$ 到 5 每一個都要 $c_i\ge0$）：如果真的要 $1\le c_i\le5$，5 個數加起來最多 25，不可能等於 37。
+
+    **怎麼解**
+
+    1. 非負整數解 ＝ 相同的球放進不同的箱子、可以空（上面表格第二列）。
+    2. 37 顆星、4 根隔板，用星星與隔板。
+
+    **詳解**　37 個相同的 1 分給 5 個變數，每個變數可以是 0：37 顆星和 4 根隔板排成一列，共 41 個位置，選 4 個放隔板：
+
+    $$\begin{aligned}\binom{37+5-1}{5-1}&=\binom{41}{4}\\&=\frac{41\times40\times39\times38}{4\times3\times2\times1}\\&=101270\end{aligned}$$
+
+    **答案**：$\binom{41}4=101270$。
 
 <div id="ex-113-q5"></div>
 
@@ -553,6 +675,124 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
 
     **答案**：$\binom{9-3+1}{3}=\binom{7}{3}=35$。
 
+#### 要相鄰：先綁成一包
+
+上面的插空法處理「不相鄰」；反過來，題目要某些東西**全部排在一起**（must be next to each other），就先把它們**綁成一包**：
+
+1. **包外**：一包當成一個單位，和其他東西一起排。
+2. **包內**：包裡的東西自己再排。
+3. 兩步相乘（乘法原理）。
+
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="6 本 C++ 書和一包 Java 書排成一列：7 本 Java 綁成一包，當成一個單位，和 6 本 C++ 一共 7 個單位排列，有 7! 種；包裡面的 7 本 Java 自己再排，也有 7! 種。">
+<rect class="fb" x="8" y="56" width="30" height="40" rx="4"/>
+<text x="23" y="76" text-anchor="middle" dominant-baseline="central" class="tb">C</text>
+<rect class="fb" x="42" y="56" width="30" height="40" rx="4"/>
+<text x="57" y="76" text-anchor="middle" dominant-baseline="central" class="tb">C</text>
+<rect class="dash" x="75" y="50" width="146" height="52" rx="6"/>
+<rect class="fa" x="78" y="56" width="18" height="40" rx="3"/>
+<text x="87" y="76" text-anchor="middle" dominant-baseline="central" class="ta">J</text>
+<rect class="fa" x="98" y="56" width="18" height="40" rx="3"/>
+<text x="107" y="76" text-anchor="middle" dominant-baseline="central" class="ta">J</text>
+<rect class="fa" x="118" y="56" width="18" height="40" rx="3"/>
+<text x="127" y="76" text-anchor="middle" dominant-baseline="central" class="ta">J</text>
+<rect class="fa" x="138" y="56" width="18" height="40" rx="3"/>
+<text x="147" y="76" text-anchor="middle" dominant-baseline="central" class="ta">J</text>
+<rect class="fa" x="158" y="56" width="18" height="40" rx="3"/>
+<text x="167" y="76" text-anchor="middle" dominant-baseline="central" class="ta">J</text>
+<rect class="fa" x="178" y="56" width="18" height="40" rx="3"/>
+<text x="187" y="76" text-anchor="middle" dominant-baseline="central" class="ta">J</text>
+<rect class="fa" x="198" y="56" width="18" height="40" rx="3"/>
+<text x="207" y="76" text-anchor="middle" dominant-baseline="central" class="ta">J</text>
+<rect class="fb" x="226" y="56" width="30" height="40" rx="4"/>
+<text x="241" y="76" text-anchor="middle" dominant-baseline="central" class="tb">C</text>
+<rect class="fb" x="260" y="56" width="30" height="40" rx="4"/>
+<text x="275" y="76" text-anchor="middle" dominant-baseline="central" class="tb">C</text>
+<rect class="fb" x="294" y="56" width="30" height="40" rx="4"/>
+<text x="309" y="76" text-anchor="middle" dominant-baseline="central" class="tb">C</text>
+<rect class="fb" x="328" y="56" width="30" height="40" rx="4"/>
+<text x="343" y="76" text-anchor="middle" dominant-baseline="central" class="tb">C</text>
+<text x="180" y="22" text-anchor="middle" dominant-baseline="central" class="sm">7 個單位（6 本 C++＋1 包 Java）排一列：7!</text>
+<text x="140" y="124" text-anchor="middle" dominant-baseline="central" class="ta">包裡 7 本 Java 自己排：7!</text>
+</svg>
+<figcaption>Java 要全部相鄰：先綁成一包，再算「包外怎麼排」和「包內怎麼排」，相乘得 7!×7!</figcaption>
+</figure>
+
+**例子**：A、B、C、D 四個人排成一列，A、B 要相鄰。把 AB 綁成一包，和 C、D 共 3 個單位排列，有 $3!=6$ 種；包內 AB 或 BA 有 $2!=2$ 種，一共 $6\times2=12$ 種。
+
+**有好幾包時**：每一包各自綁好，包外把「包」和剩下的單個東西一起排，再乘上每一包內部的排法。例如 C++ 一包、Java 一包：包外 $2!$ 種，再乘兩包各自的內部排法。
+
+**分段排（一組做完才換下一組）**：規定「這 5 個一定排在最前面」，等於把隊伍切成兩段：前 5 個位置只放那 5 個，後面的位置放其他的。兩段各自排再相乘。跟綁成一包的差別是：包的位置已經固定（在最前面），不用再乘「包外怎麼排」。
+
+**交錯排（alternate）**：兩種東西一個隔一個。先看個數：
+
+- 個數相差 1：多的那種一定站頭尾，模式只有「多少多……少多」一種。
+- 個數一樣：「甲乙甲乙……」或「乙甲乙甲……」，模式有 2 種。
+- 相差 2 以上：不可能交錯。
+
+模式定好以後，同一種東西在自己的位置上排列，相乘。
+
+<div id="ex-102-q1"></div>
+
+!!! example "102 Q1（9%）"
+    <div class="en-q" markdown="1">
+
+    1\. [9%] Ben works as a computer operator at National Sun Yat-sen University. One evening he finds that fifteen computer programs have been submitted earlier that day for batch processing. In how many ways can Ben order the processing of these programs if (a) [3%] there are no restrictions? (b) [3%] he considers five of the programs higher in priority than the others and wants to process those five first? (c) [3%] he first separates the programs into four of top priority, eight of lesser priority, and three of least priority, and he wishes to process the fifteen programs in such a way that the top-priority programs are processed first and the three programs of least priority are processed last?
+
+    </div>
+
+    **這題在問什麼**　Ben 要排 15 個程式（fifteen computer programs）的執行順序，15 個程式都不一樣，問有幾種排法：
+
+    - (a) 沒有限制（no restrictions）。
+    - (b) 其中 5 個比較優先（higher in priority），要先執行完這 5 個，再執行其他 10 個。
+    - (c) 分成三級：4 個最優先（top priority）、8 個次之（lesser priority）、3 個最不優先（least priority）。最優先的 4 個最先做，最不優先的 3 個放最後，中間是那 8 個。
+
+    **怎麼解**
+
+    1. (a) 15 個不同的東西排一列：$15!$。
+    2. (b)(c) 是上面的分段排：每一段放哪些程式已經固定，只有段內的順序可以變，每段各自排再相乘。
+
+    **詳解**
+
+    - **(a)** $15!=1307674368000$。
+    - **(b)** 前 5 個位置排那 5 個優先的，$5!$ 種；後 10 個位置排其他的，$10!$ 種。共 $5!\times10!=435456000$。
+    - **(c)** 三段各自排：$4!\times8!\times3!=5806080$。
+
+    **答案**：(a) $15!$；(b) $5!\,10!$；(c) $4!\,8!\,3!$。
+
+<div id="ex-102-q2"></div>
+
+!!! example "102 Q2（12%）"
+    <div class="en-q" markdown="1">
+
+    2\. [12%] A computer science professor has thirteen different programming books on a bookshelf. Six of the books deal with C++, the others with Java. In how many ways can the professor arrange these books on the shelf (a) [3%] if there are no restrictions? (b) [3%] if the languages should alternate? (c) [3%] if all the Java books must be next to each other? (d) [3%] if all the C++ books must be next to each other and all the Java books must be next to each other?
+
+    </div>
+
+    **這題在問什麼**　書架上有 13 本**不同的**程式書（thirteen different books）：6 本 C++，其他 7 本是 Java。問排成一列有幾種排法：
+
+    - (a) 沒有限制。
+    - (b) 兩種語言要交錯（alternate）：C++ 和 Java 一本隔一本。
+    - (c) 7 本 Java 全部相鄰（next to each other）。
+    - (d) 6 本 C++ 全部相鄰，而且 7 本 Java 也全部相鄰。
+
+    **怎麼解**
+
+    1. (a) 13 本不同的書排一列。
+    2. (b) 先定「哪些位置放 Java」的模式，再排每種語言自己的書（上面的交錯排）。
+    3. (c)(d) 用上面的綁成一包：包外排列 × 包內排列。
+
+    **詳解**
+
+    - **(a)** $13!=6227020800$。
+    - **(b)** Java 7 本、C++ 6 本，相差 1 本，只能是 J C J C … J：Java 站頭尾和中間共 7 個位置，C++ 在 6 個空隙。模式只有 1 種；7 本 Java 在自己的位置排 $7!$ 種、6 本 C++ 排 $6!$ 種：$7!\times6!=3628800$。
+    - **(c)** 7 本 Java 綁成一包，和 6 本 C++ 共 7 個單位：$7!$；包內 7 本 Java：$7!$。共 $7!\times7!=25401600$。
+    - **(d)** C++ 一包、Java 一包。包外只有「C++ 包在左」或「Java 包在左」：$2!$；包內各自 $6!$、$7!$。共 $2\times6!\times7!=7257600$。
+
+    **常見的錯**：(b) 多乘 2。兩種書數量一樣時才有「C++ 開頭」和「Java 開頭」兩種模式；這題 Java 多一本，C++ 不能站在頭尾。
+
+    **答案**：(a) $13!$；(b) $7!\,6!$；(c) $7!\,7!$；(d) $2\cdot6!\,7!$。
+
 ### 1.4 多項式係數 {#u1-4}
 
 ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{k_1!\cdots k_m!}$。**有係數的項要把係數的次方一起乘進去**。
@@ -614,6 +854,30 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     $$\begin{aligned}\sum_{n=4}^{11}6^{n-3}&=6+6^2+\cdots+6^8\\&=\frac{6^9-6}{5}=2015538\end{aligned}$$
 
     **等比級數怎麼加**：令 $S=6+6^2+\cdots+6^8$，則 $6S=6^2+\cdots+6^8+6^9$。兩式相減，中間全部消掉：$5S=6^9-6$，所以 $S=\frac{6^9-6}{5}=\frac{10077696-6}{5}=2015538$。
+
+<div id="ex-110-q4"></div>
+
+!!! example "110 Q4（10%）"
+    <div class="en-q" markdown="1">
+
+    4\. [10%] Let $\Sigma=\{v,w,x,y,z\}$ and $A=\bigcup_{n=1}^{8}\Sigma^n$. How many strings in $A$ have $xy$ as a proper prefix?
+
+    </div>
+
+    **這題在問什麼**　跟上面的 [112 Q4](#ex-112-q4) 同一種題目，只換了數字：字母表 $\Sigma$ 有 5 個字母，$A$ 是長度 1 到 8 的所有字串。問 $A$ 裡有幾個字串以 $xy$ 開頭，而且比 $xy$ 長（proper prefix：$xy$ 本身不算）。
+
+    **怎麼解**
+
+    1. 長度 $n=3,\dots,8$：前兩位固定是 $xy$，後面 $n-2$ 位每位 5 種。
+    2. 各長度相加，是等比級數。
+
+    **詳解**　長度 $n$ 的字串裡，以 $xy$ 開頭的有 $5^{n-2}$ 個。$n=3$ 到 8 相加：
+
+    $$\begin{aligned}\sum_{n=3}^{8}5^{n-2}&=5+5^2+\cdots+5^6\\&=\frac{5^7-5}{4}=19530\end{aligned}$$
+
+    $5^7=78125$，${(78125-5)}\div4=19530$。等比級數怎麼加，見 112 Q4 的說明。
+
+    **答案**：19530。
 
 <div id="ex-113-q2"></div>
 
@@ -702,6 +966,49 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     $\binom{14}{3}=\frac{14\times13\times12}{3\times2\times1}=364$。
 
     increment 依序是 $1,2,\dots,364$，所以 $\text{sum}=1+2+\cdots+364=\dfrac{364\times365}{2}=66430$（$1+\cdots+m=\frac{m{(m+1)}}{2}$：頭尾配對，每對和是 $m+1$，共 $\frac m2$ 對）。
+
+<div id="ex-110-q1"></div>
+
+!!! example "110 Q1（20%）"
+    <div class="en-q" markdown="1">
+
+    1\. Consider the following program segment (written in pseudocode):
+
+    ```
+    for i := 1 to 567 do
+      for j := 1 to i do
+        print i*j
+    ```
+
+    (a) [10%] How many times is the print statement of the third line executed?
+
+    (b) [10%] Replace $i$ in the second line by $i^2$ and answer the question in part (a).
+
+    </div>
+
+    **這題在問什麼**　兩層迴圈：外層 $i$ 從 1 到 567，內層 $j$ 從 1 到 $i$，內層每跑一次就印一次 $i\cdot j$。
+
+    - (a) 第三行的 print 一共執行幾次？
+    - (b) 把第二行的 $i$ 換成 $i^2$（內層變成 for $j$ := 1 to $i^2$），再回答一次。
+
+    **怎麼解**
+
+    1. 固定外層的 $i$，內層跑幾次就印幾次：(a) 是 $i$ 次，(b) 是 $i^2$ 次。
+    2. 對 $i=1$ 到 567 加總，用 $\sum i$ 和 $\sum i^2$ 的公式。
+
+    **詳解**　**(a)** 外層第 $i$ 圈，內層印 $i$ 次：
+
+    $$\sum_{i=1}^{567}i=\frac{567\times568}{2}=161028$$
+
+    **(b)** 外層第 $i$ 圈，內層印 $i^2$ 次：
+
+    $$\begin{aligned}\sum_{i=1}^{567}i^2&=\frac{567\times568\times1135}{6}\\&=60922260\end{aligned}$$
+
+    這裡用了平方和公式 $\sum_{i=1}^{n}i^2=\frac{n{(n+1)}{(2n+1)}}{6}$（$n=567$ 時 ${2n+1}=1135$），要背。
+
+    **公式怎麼來**：${(k+1)^3-k^3}={3k^2+3k+1}$。$k=1$ 到 $n$ 全部加起來，左邊前後相消，只剩 ${(n+1)^3-1}$；右邊是 $3\sum k^2+3\sum k+n$。把 $\sum k=\frac{n{(n+1)}}2$ 代進去，移項整理就得到平方和公式。
+
+    **答案**：(a) 161028；(b) 60922260。
 
 <div id="ex-115-a5"></div>
 
@@ -2550,6 +2857,53 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
     兩種情況可以合寫成 $d_n={(-1)^n}\left(\left\lfloor\frac n2\right\rfloor+1\right)$，前幾項是 $1,-1,2,-2,3,-3,\dots$。
 
+#### 下限是負數：先平移
+
+變數有下限 $c\ge a$ 時，它的因子是 $x^a+x^{a+1}+\cdots$。$a$ 是負數時照寫也可以（會出現 $x^{-3}$ 這種負次方），但取係數比較容易出錯。通常先**平移**：令 $y={c-a}$，$y$ 就從 0 開始；方程式右邊跟著加減，再寫 $1+x+x^2+\cdots$。
+
+**例子**：$c_1+c_2=5$，$c_1\ge-1$、$c_2\ge1$。令 $y_1={c_1+1}$、$y_2={c_2-1}$，兩個都 $\ge0$，方程式變成 ${y_1+y_2}=5$（右邊 ${5+1-1}$）。生成函數 $\frac1{(1-x)^2}$，$x^5$ 的係數是 6：$y_1=0,\dots,5$，也就是 $c_1=-1,\dots,4$。
+
+**有上限**的變數，因子只寫到上限為止，例如 $0\le y\le2$ 寫 $1+x+x^2$。
+
+<div id="ex-102-q5"></div>
+
+!!! example "102 Q5（12%）"
+    <div class="en-q" markdown="1">
+
+    5\. [12%] Consider the equation ${c_1+c_2+c_3+c_4}=23$ where $-3\le c_1$, $-2\le c_2$, $-2\le c_3\le0$, and $2\le c_4$. (a) [4%] Find the generating function for the number of integer solutions to the equation. (b) [3%] The number of integer solutions to the above equation equals to the coefficient of $x^n$ of the above generating function. What is $n$? (c) [5%] Please find the coefficient of $x^{100}$ in the above generating function.
+
+    </div>
+
+    **這題在問什麼**　$c_1+c_2+c_3+c_4=23$ 的整數解，每個變數有下限：$c_1\ge-3$、$c_2\ge-2$、$c_4\ge2$；$c_3$ 夾在 $-2$ 和 0 之間（只能是 $-2,-1,0$）。
+
+    - (a) 寫出「整數解個數」的生成函數。
+    - (b) 解的個數是這個生成函數 $x^n$ 的係數，$n$ 是多少？
+    - (c) 求同一個生成函數 $x^{100}$ 的係數。
+
+    (b)(c) 的答案取決於 (a) 怎麼寫：平移以後寫，$n$ 是平移後的總和；不平移、直接寫負次方，$n$ 就是 23。兩種都可以，但前後要一致。
+
+    **怎麼解**
+
+    1. 平移，讓每個變數從 0 開始：$y_1={c_1+3}$、$y_2={c_2+2}$、$y_3={c_3+2}$、$y_4={c_4-2}$。
+    2. 新方程式的右邊：${23+3+2+2-2}=28$；$y_3$ 只能是 0、1、2。
+    3. 每個變數一個因子，相乘；$x^{100}$ 的係數用 $\frac1{(1-x)^3}$ 的展開。
+
+    **詳解**　**(a)** 平移後 ${y_1+y_2+y_3+y_4}=28$，$y_1,y_2,y_4\ge0$、$0\le y_3\le2$。$y_1,y_2,y_4$ 各貢獻 $\frac1{1-x}$，$y_3$ 貢獻 $1+x+x^2$：
+
+    $$f(x)=\frac{1+x+x^2}{(1-x)^3}$$
+
+    **(b)** $n=28$：解的個數是 $f(x)$ 的 $x^{28}$ 係數。
+
+    **(c)** $\frac1{(1-x)^3}$ 的 $x^k$ 係數是 $\binom{k+2}{2}$（[3.1](#u3-1) 必背表）。分子 $1+x+x^2$ 的三項，把 $\frac1{(1-x)^3}$ 分別往後移 0、1、2 格：
+
+    $$\begin{aligned}[x^{100}]f&=\binom{102}{2}+\binom{101}{2}+\binom{100}{2}\\&=5151+5050+4950\\&=15151\end{aligned}$$
+
+    用同樣的方法，(b) 的解數是 ${\binom{30}2+\binom{29}2+\binom{28}2}=1219$（${435+406+378}$）。
+
+    **不平移的寫法**：$c_1$ 的因子是 $x^{-3}+x^{-2}+\cdots=\frac{x^{-3}}{1-x}$，四個因子相乘得 $\frac{x^{-5}{(1+x+x^2)}}{(1-x)^3}$，次方往前移了 ${3+2+2-2}=5$ 格。這時 (b) 的答案是 $n=23$；(c) 要的 $x^{100}$ 係數，等於 $f(x)$ 的 $x^{105}$ 係數：$\binom{107}2+\binom{106}2+\binom{105}2=16696$。
+
+    **答案**（平移的寫法）：(a) $\dfrac{1+x+x^2}{(1-x)^3}$；(b) $n=28$；(c) 15151。
+
 ### 3.2 指數生成函數 EGF：處理「有順序」和奇偶限制 {#u3-2}
 
 字串、排列這類**有順序**的問題，要用 EGF：$\sum a_n\frac{x^n}{n!}$。
@@ -2658,6 +3012,135 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
     $\sinh x\cosh x=\frac{ {(e^x-e^{-x})}{(e^x+e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}$，再乘 $e^{2x}$：$\frac{e^{4x}-1}{4}$
 
     $e^{4x}$ 貢獻 $\frac{4^n}{4}$；常數 $-\frac14$ 只影響 $n=0$。$n=15$：$\frac{4^{15}}{4}=$ **$4^{14}$**。
+
+#### 從 EGF 讀出數列
+
+EGF $f(x)=\sum a_n\frac{x^n}{n!}$ 是把數列的第 $n$ 項**先除以 $n!$**，再放到 $x^n$ 前面。所以反過來讀數列時：
+
+1. 先把 $f(x)$ 展開成普通的冪級數 $\sum c_nx^n$。
+2. 每一項的係數乘回 $n!$：$a_n={n!\,c_n}$。
+
+$e^{ax}=\sum a^n\frac{x^n}{n!}$ 本來就是 EGF 的樣子，對應的數列直接是 $a^n$。但 $\frac1{1-x}=\sum x^n$ 是普通的冪級數（每項係數 1），當成 EGF 時數列是 $a_n={n!\cdot1}=n!$。
+
+**例子**：$f(x)=x^2$ 當 EGF：只有 $x^2$ 的係數是 1，$a_2={2!\times1}=2$，其他項都是 0。同一個 $x^2$ 當 OGF，數列是 $a_2=1$、其他是 0。
+
+<div id="ex-102-q6"></div>
+
+!!! example "102 Q6（9%）"
+    <div class="en-q" markdown="1">
+
+    6\. [9%] Determine the sequence generated by each of the following exponential generating functions. (a) [3%] $f(x)=2e^{2x}$ (b) [3%] $f(x)=5e^{3x}-3e^{2x}$ (c) [3%] $f(x)=1/(1-x)-x^2$.
+
+    </div>
+
+    **這題在問什麼**　給三個指數生成函數（exponential generating functions），問它們各自代表哪個數列 $a_0,a_1,a_2,\dots$。
+
+    **怎麼解**
+
+    1. (a)(b) 用 $e^{ax}=\sum a^n\frac{x^n}{n!}$，直接讀出 $a_n$。
+    2. (c) 先展開成普通的冪級數，再把每一項乘回 $n!$（上面的方法）。
+
+    **詳解**
+
+    - **(a)** $2e^{2x}=\sum2\cdot2^n\frac{x^n}{n!}$，$a_n=2^{n+1}$：$2,4,8,16,\dots$。
+    - **(b)** $a_n={5\cdot3^n-3\cdot2^n}$：$2,9,33,111,\dots$。
+    - **(c)** ${\frac1{1-x}-x^2}$ 展開是 ${1+x+0\cdot x^2+x^3+\cdots}$：$x^2$ 的係數是 ${1-1}=0$，其他都是 1。乘回 $n!$：$a_n=n!$，只有 $a_2=0$。數列是 $1,1,0,6,24,120,\dots$。
+
+    **常見的錯**：(c) 忘了乘回 $n!$，寫成 $1,1,0,1,1,\dots$。
+
+    **答案**：(a) $a_n=2^{n+1}$；(b) $a_n={5\cdot3^n-3\cdot2^n}$；(c) $a_2=0$，其他 $a_n=n!$。
+
+<div id="ex-104-q4"></div>
+
+!!! example "104 Q4（15%）"
+    <div class="en-q" markdown="1">
+
+    4\. Let $f(x)=x/(1-x)$ and $g(x)=1/(1-x^2)$.
+
+    (a) [5%] If $f(x)$ is the generating function of a sequence, what is the sequence?
+
+    (b) [5%] If $g(x)$ is the exponential generating function of a sequence, what is the sequence?
+
+    (c) [5%] Use $f(x)$ and $g(x)$ to express the generating function for the number of integer solutions for the equation, ${c_1+2c_2}=100$ with $c_1\ge0$ and $c_2\ge1$, such that the answer is the coefficient of $x^{100}$.
+
+    </div>
+
+    **這題在問什麼**　$f(x)=\frac x{1-x}$、$g(x)=\frac1{1-x^2}$。
+
+    - (a) 把 $f(x)$ 當一般生成函數（OGF），它是哪個數列？
+    - (b) 把 $g(x)$ 當指數生成函數（EGF），它是哪個數列？
+    - (c) ${c_1+2c_2}=100$（$c_1\ge0$、$c_2\ge1$）的整數解個數：寫一個生成函數，讓答案是 $x^{100}$ 的係數，而且要用 $f$ 和 $g$ 表示。
+
+    **怎麼解**
+
+    1. (a) $f(x)=x+x^2+x^3+\cdots$，係數直接讀。
+    2. (b) $g(x)=1+x^2+x^4+\cdots$，當 EGF 要乘回 $n!$（上面的方法）。
+    3. (c) 每個變數一個因子：$c_1$ 每多 1 貢獻 $x^1$；$c_2$ 每多 1，總和多 2，貢獻 $x^2$。再把兩個因子改寫成 $f$、$g$。
+
+    **詳解**
+
+    - **(a)** $f(x)=x+x^2+x^3+\cdots$，數列是 $0,1,1,1,\dots$（$a_0=0$，$n\ge1$ 時 $a_n=1$）。
+    - **(b)** $g(x)=1+x^2+x^4+\cdots$：偶數次方的係數是 1、奇數次方是 0。乘回 $n!$：$n$ 偶數時 $a_n=n!$，奇數時 $a_n=0$。數列是 $1,0,2,0,24,0,720,\dots$。
+    - **(c)** $c_1\ge0$：$1+x+x^2+\cdots={1+f(x)}$。$c_2\ge1$，每個 $c_2$ 佔 $x^2$：$x^2+x^4+\cdots={g(x)-1}$。生成函數是 ${(1+f(x))}{(g(x)-1)}$。
+
+    答案的數字：$c_2$ 可以是 1 到 50，每個 $c_2$ 決定唯一的 $c_1={100-2c_2}$（一定 $\ge0$），共 50 組。
+
+    **答案**：(a) $0,1,1,1,\dots$；(b) $n$ 偶數 $a_n=n!$、奇數 $a_n=0$；(c) ${(1+f(x))}{(g(x)-1)}$。
+
+#### onto 函數的 EGF
+
+[1.2](#u1-2) 用排容算 onto 函數。換成 EGF 的看法：$A$ 有 $n$ 個不同的元素，要分給 $B$ 的 $k$ 個元素（$B$ 的每個元素是一個有名字的箱子），每個箱子**至少收一個**。
+
+- 一個箱子收 $j$ 個元素：用上面表格「至少一次」那一列，因子是 $e^x-1=x+\frac{x^2}{2!}+\cdots$。
+- $k$ 個箱子相乘：${(e^x-1)^k}$。onto 函數的個數 ＝ $\frac{x^n}{n!}$ 的係數。
+
+**為什麼可以用 EGF**：把 $A$ 的元素排好順序，「第 $i$ 個元素送到哪裡」就是字串的第 $i$ 位寫哪個字母。所以函數 $A\to B$ 就是長度 $n$、用 $k$ 個字母的字串；onto 就是每個字母至少出現一次。字串是有順序的計數，用 EGF。
+
+**取係數**：二項式定理展開
+
+$$(e^x-1)^k=\sum_{i=0}^{k}\binom ki(-1)^i e^{(k-i)x}$$
+
+$e^{(k-i)x}$ 的 $\frac{x^n}{n!}$ 係數是 ${(k-i)^n}$，所以 onto 函數數是 $\sum_{i}{(-1)^i}\binom ki{(k-i)^n}$，跟排容的公式一樣。
+
+**例子**：$n=3$、$k=2$。${(e^x-1)^2}={e^{2x}-2e^x+1}$，$\frac{x^3}{3!}$ 的係數是 ${2^3-2}=6$。直接數：3 個元素送到 $\{a,b\}$ 共 8 個函數，扣掉全送 $a$、全送 $b$ 的 2 個，剩 6 個。
+
+<div id="ex-107-q2"></div>
+
+!!! example "107 Q2（20%）"
+    <div class="en-q" markdown="1">
+
+    2\. Consider the counting of the number of onto functions $H:A\to B$ where $|A|\ge|B|$.
+
+    (a) [10%] Find the exponential generating function for the above counting such that the coefficient of $\dfrac{x^{|A|+2}}{|A|!}$ is the answer of the above counting.
+
+    (b) [10%] Apply the above exponential generating function to find the answer of the above counting where $|A|=10$ and $|B|=3$.
+
+    </div>
+
+    **這題在問什麼**　數 onto 函數 $H:A\to B$（$B$ 的每個元素都被打到）的個數，$|A|\ge|B|$。
+
+    - (a) 找一個指數生成函數，讓 onto 函數的個數剛好是 $\frac{x^{|A|+2}}{|A|!}$ 的係數。注意分子是 $x^{|A|+2}$，分母卻是 $|A|!$：次方比階乘多 2，這是題目故意的變化。
+    - (b) 用 (a) 的生成函數算 $|A|=10$、$|B|=3$ 的答案。
+
+    **怎麼解**
+
+    1. 一般的 onto EGF 是 ${(e^x-1)^{|B|}}$，答案在 $\frac{x^{|A|}}{|A|!}$ 的係數（上面的方法）。
+    2. 題目要答案搬到 $x^{|A|+2}$ 前面、分母不變：整個乘上 $x^2$，每一項的次方加 2。
+    3. (b) 展開 ${(e^x-1)^3}$ 取係數。
+
+    **詳解**　**(a)** 令 $k=|B|$，$T_n$ 是 $|A|=n$ 時 onto 函數的個數。${(e^x-1)^k}=\sum_n T_n\frac{x^n}{n!}$，兩邊乘上 $x^2$：
+
+    $$x^2(e^x-1)^k=\sum_n T_n\frac{x^{n+2}}{n!}$$
+
+    $\frac{x^{n+2}}{n!}$ 的係數正好是 $T_n$，所以答案是 ${x^2(e^x-1)^{|B|}}$。
+
+    只寫 ${(e^x-1)^{|B|}}$ 雖然也是 onto 的 EGF，但答案在 $\frac{x^{|A|}}{|A|!}$ 的係數，不符合題目指定的位置。
+
+    **(b)** ${(e^x-1)^3}={e^{3x}-3e^{2x}+3e^x-1}$，取 $\frac{x^{10}}{10!}$ 的係數：
+
+    $$\begin{aligned}&3^{10}-3\cdot2^{10}+3\\&=59049-3072+3=55980\end{aligned}$$
+
+    **答案**：(a) ${x^2(e^x-1)^{|B|}}$；(b) 55980。
 
 !!! trap "陷阱：OGF 還是 EGF？"
     問自己：「兩個答案只差在順序，算不算不同？」算不同就用 EGF（字串、信號、排列），不算就用 OGF（買東西、分配相同的球、整數解）。113 Q1（相同的球）用 OGF，114 Q8（字串）用 EGF。
@@ -2804,6 +3287,80 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     部分分式的係數：令 $1-2x=\alpha{(1-5x)}+\beta{(1-3x)}$，$x=\frac13$ 得 $\alpha=-\frac12$，$x=\frac15$ 得 $\beta=\frac32$。
 
     **答案**：$a_n=\frac{3\cdot5^n-3^n}{2}$。
+
+<div id="ex-101-q1"></div>
+
+!!! example "101 Q1（10%）、106 Q2（10）"
+    兩年考的是同一題。下面是 101 Q1 的原文；106 Q2 把 Find the generating function 寫成 Find generating function（少了 the），配分寫成 (10)。
+
+    <div class="en-q" markdown="1">
+
+    1\. (10%) Assume that a sequence of numbers is defined by $x_0=0$, $x_1=1$, and $x_n+2x_{n-1}=15x_{n-2}$ for $n\gt1$. Find the generating function for the sequence, and then find an explicit expression for $x_n$.
+
+    </div>
+
+    **這題在問什麼**　數列 $x_0=0$、$x_1=1$，之後每一項滿足 $x_n+2x_{n-1}=15x_{n-2}$（移項就是 $x_n={-2x_{n-1}+15x_{n-2}}$）。要做兩件事：先求這個數列的生成函數，再求 $x_n$ 的公式（explicit expression）。
+
+    數列叫 $x_n$，生成函數的變數習慣也叫 $x$，寫在一起容易看錯，下面把生成函數的變數改叫 $t$：$X(t)=\sum x_nt^n$。
+
+    **怎麼解**
+
+    1. 照 [113 Q10](#ex-113-q10) 的步驟：遞迴的每一條式子乘 $t^n$，對 $n\ge2$ 加總，換成 $X(t)$。
+    2. 解出 $X(t)$，分母分解，部分分式。
+    3. 讀出 $x_n$。
+
+    **詳解**　設 $X(t)=\sum_{n\ge0}x_nt^n$。遞迴 ${x_n+2x_{n-1}-15x_{n-2}}=0$ 乘 $t^n$，對 $n\ge2$ 加總，三個和分別是：
+
+    - $\sum_{n\ge2}x_nt^n={X-x_0-x_1t}={X-t}$
+    - $\sum_{n\ge2}x_{n-1}t^n={t\,(X-x_0)}=tX$
+    - $\sum_{n\ge2}x_{n-2}t^n=t^2X$
+
+    所以 ${(X-t)}+2tX-15t^2X=0$：
+
+    $$X(t)=\frac{t}{1+2t-15t^2}=\frac{t}{(1-3t)(1+5t)}$$
+
+    **部分分式**：$\frac{t}{(1-3t)(1+5t)}=\frac{A}{1-3t}+\frac{B}{1+5t}$，也就是 $t={A(1+5t)+B(1-3t)}$。代 $t=\frac13$：$\frac13=\frac83A$，$A=\frac18$；代 $t=-\frac15$：$-\frac15=\frac85B$，$B=-\frac18$。
+
+    $\frac1{1-3t}$ 的 $t^n$ 係數是 $3^n$，$\frac1{1+5t}$ 的是 ${(-5)^n}$：
+
+    $$x_n=\frac18\cdot3^n-\frac18\cdot(-5)^n=\frac{3^n-(-5)^n}{8}$$
+
+    **答案**：生成函數 $\dfrac{t}{1+2t-15t^2}$（變數寫成 $x$ 也可以）；$x_n=\dfrac{3^n-(-5)^n}{8}$。
+
+<div id="ex-105-q5"></div>
+
+!!! example "105 Q5（10）"
+    <div class="en-q" markdown="1">
+
+    5\. (10) Let the sequence of numbers $g_0,g_1,\dots,g_n,\dots$ be defined by $g_0=0$, $g_1=1$, and, for every $n\gt1$, $g_n=g_{n-1}+g_{n-2}$. Solve $g_n$, in terms of $n$, by the method of generating functions.
+
+    </div>
+
+    **這題在問什麼**　$g_n$ 就是 Fibonacci 數列 0, 1, 1, 2, 3, 5, …。要用生成函數的方法（by the method of generating functions）求出 $g_n$ 的公式；只用特徵方程的解法不符合題目要求。
+
+    **怎麼解**
+
+    1. 設 $G(x)=\sum g_nx^n$，遞迴乘 $x^n$、對 $n\ge2$ 加總，解出 $G(x)$。
+    2. 分母 $1-x-x^2$ 分解成 ${(1-\alpha x)}{(1-\beta x)}$，$\alpha,\beta$ 是 $r^2=r+1$ 的兩根。
+    3. 部分分式，讀出 $g_n$。
+
+    **詳解**　遞迴乘 $x^n$、對 $n\ge2$ 加總：左邊 ${G-g_0-g_1x}={G-x}$；右邊 $\sum g_{n-1}x^n={x\,(G-g_0)}=xG$、$\sum g_{n-2}x^n=x^2G$。所以
+
+    $$G-x=xG+x^2G$$
+
+    移項整理：
+
+    $$G(x)=\frac{x}{1-x-x^2}$$
+
+    **分解分母**：令 $\alpha=\frac{1+\sqrt5}2$、$\beta=\frac{1-\sqrt5}2$，它們滿足 ${\alpha+\beta}=1$、$\alpha\beta=-1$，所以
+
+    $$\begin{aligned}&(1-\alpha x)(1-\beta x)\\&=1-(\alpha+\beta)x+\alpha\beta x^2\\&=1-x-x^2\end{aligned}$$
+
+    **部分分式**：$\frac{x}{(1-\alpha x)(1-\beta x)}=\frac{A}{1-\alpha x}+\frac{B}{1-\beta x}$，也就是 $x={A(1-\beta x)+B(1-\alpha x)}$。代 $x=\frac1\alpha$：$\frac1\alpha=A\cdot\frac{\alpha-\beta}{\alpha}$，$A=\frac1{\alpha-\beta}=\frac1{\sqrt5}$；代 $x=\frac1\beta$，同理 $B=\frac1{\beta-\alpha}=-\frac1{\sqrt5}$。
+
+    $$g_n=\frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^n-\left(\frac{1-\sqrt5}{2}\right)^n\right]$$
+
+    **答案**：$G(x)=\dfrac{x}{1-x-x^2}$；$g_n=\dfrac1{\sqrt5}{\left(\alpha^n-\beta^n\right)}$，$\alpha,\beta=\dfrac{1\pm\sqrt5}2$。
 
 ### 3.4 整數分割的生成函數 {#u3-part}
 
@@ -3390,6 +3947,54 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     **另一種寫法（直接數，不用解特徵方程）**：如果停了 $k$ 台汽車，就有 $n-3k$ 台機車，一共 $n-2k$ 台車；從這 $n-2k$ 個位置挑 $k$ 個停汽車，有 $\binom{n-2k}{k}$ 種。所以 $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$，(b) 每台汽車再乘 4 種顏色，$b_n=\sum_{k=0}^{\lfloor n/3\rfloor}4^k\binom{n-2k}{k}$。特徵根不好算時，這也是一個完整的答案。
 
+<div id="ex-102-q4"></div>
+
+!!! example "102 Q4（15%）"
+    <div class="en-q" markdown="1">
+
+    4\. [15%] Consider parking motorcycles and compact cars in a row of spaces where each cycle requires one space and each compact needs two. Find and solve a recurrence relation for the number of ways to park motorcycles and compact cars in a row of $n$ spaces (a) [5%] if all cycles are identical in appearance, as are the cars, and we want to use up all the $n$ spaces. (b) [5%] if the motorcycles come in two distinct models and the compact cars come in three different colors, and we want to use up all the $n$ spaces. (c) [5%] if all cycles are identical in appearance and the compact cars come in three different colors, and empty spaces are allowed.
+
+    </div>
+
+    **這題在問什麼**　跟 [112 Q7](#ex-112-q7) 同一個模型，只是汽車換成小型車（compact car），佔 **2 格**；機車（cycle）佔 1 格。每小題都要寫出遞迴式並解出來（find and solve）：
+
+    - (a) 機車都一樣、汽車都一樣（identical in appearance），$n$ 格要停滿（use up all the $n$ spaces）。
+    - (b) 機車有 2 種型號（two distinct models）、汽車有 3 種顏色，要停滿。
+    - (c) 機車都一樣、汽車有 3 種顏色，**可以留空位**（empty spaces are allowed）。
+
+    **怎麼解**
+
+    1. 看最後一格是什麼（[4.1](#u4-1) 的最後一步分類法）：機車 → 前面 $n-1$ 格；汽車 → 前面 $n-2$ 格。型號、顏色有幾種，就乘幾倍。
+    2. (c) 空位也佔 1 格：把「空一格」當成另一種 1 格的東西。
+    3. 特徵方程求解，代初始值。
+
+    **詳解**　**(a)** 最後是機車：前面有 $a_{n-1}$ 種停法；最後是汽車：前面有 $a_{n-2}$ 種。
+
+    $a_n={a_{n-1}+a_{n-2}}$，$a_1=1$（只能停一台機車）、$a_2=2$（兩台機車，或一台汽車）。這是 Fibonacci 數往後移一格，$a_n=F_{n+1}$（$F_1=F_2=1$）：
+
+    $$a_n=\frac{\alpha^{n+1}-\beta^{n+1}}{\sqrt5}$$
+
+    其中 $\alpha=\frac{1+\sqrt5}2$、$\beta=\frac{1-\sqrt5}2$（[105 Q5](#ex-105-q5) 用生成函數推過這個公式）。
+
+    **(b)** 最後是機車（2 種型號）：$2a_{n-1}$；最後是汽車（3 種顏色）：$3a_{n-2}$。
+
+    $a_n={2a_{n-1}+3a_{n-2}}$，$a_1=2$、$a_2={2\cdot2+3}=7$（兩台機車有 $2\times2$ 種，或一台汽車有 3 種）。
+
+    特徵方程 ${r^2-2r-3}={(r-3)(r+1)}=0$，$a_n={A\cdot3^n+B(-1)^n}$。為了好算，用 $a_0=1$（0 格只有「什麼都不停」1 種，而且 ${2a_1+3a_0}=7=a_2$，跟遞迴對得上）：
+
+    - $n=0$：${A+B}=1$
+    - $n=1$：${3A-B}=2$
+
+    兩式相加 $4A=3$，$A=\frac34$、$B=\frac14$：
+
+    $$a_n=\frac{3^{n+1}+(-1)^n}{4}$$
+
+    **(c)** 最後一格可以是機車（1 種）或空位（1 種），都佔 1 格，合起來 2 種；也可以是汽車（3 種顏色），佔 2 格：
+
+    $a_n={2a_{n-1}+3a_{n-2}}$，$a_1=2$（機車或空）、$a_2=7$（兩格各是機車或空有 4 種，或一台汽車 3 種）。遞迴和初始值都跟 (b) 一樣，所以答案也一樣。
+
+    **答案**：(a) $a_n={a_{n-1}+a_{n-2}}$，$a_1=1$、$a_2=2$，$a_n=F_{n+1}$（上面的公式）；(b)(c) $a_n={2a_{n-1}+3a_{n-2}}$，$a_1=2$、$a_2=7$，$a_n=\dfrac{3^{n+1}+(-1)^n}{4}$。
+
 <div id="ex-114-q6"></div>
 
 !!! example "114 Q6（20%）"
@@ -3460,6 +4065,93 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
     **(b) 的遞迴直接從結尾看**：最後一位是 0。倒數第二位是 0 → 前 $n-1$ 位本身就是「沒有連續 1、結尾是 0」的字串，有 $b_{n-1}$ 個；倒數第二位是 1 → 倒數第三位一定是 0，前 $n-2$ 位是「沒有連續 1、結尾是 0」的字串，有 $b_{n-2}$ 個。
 
     **(b) 的公式**：$b_n=F_{n+1}$，所以 $b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]$。
+
+#### 用「字」拼成的字串：看最後一個字
+
+$\Sigma=\{0,1\}$ 是字母表，$\Sigma^*$ 是所有 0/1 字串（包含空字串）。給一個字串的集合 $A$（裡面的字串叫「字」），$A^*$ 是**把 $A$ 的字任意接起來**得到的所有字串，接 0 個字就是空字串。
+
+**例子**：$A=\{1,00,10\}$。$1$、$00$、$10$ 接起來是 $10010\in A^*$；單獨一個 $0$ 不在 $A^*$ 裡，因為沒有任何字能拼出它。
+
+**數長度 $n$ 的字串**：用最後一步分類法，看**最後一個字**。
+
+- 最後一個字長度 1（這裡只有「1」）：前面是長度 $n-1$ 的 $A^*$ 字串。
+- 最後一個字長度 2（「00」或「10」，2 個）：前面是長度 $n-2$ 的 $A^*$ 字串。
+
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="長度 n 的 A* 字串，照最後一個字分兩類。最後一個字是 1：佔最後 1 格，前面 n−1 格是任意 A* 字串，有 a(n−1) 種。最後一個字是 00 或 10：佔最後 2 格，有 2 種，前面 n−2 格任意，有 2a(n−2) 種。所以 a(n)=a(n−1)+2a(n−2)。">
+<line class="arw" x1="8" y1="16" x2="270" y2="16"/>
+<line class="arw" x1="8" y1="10" x2="8" y2="22"/>
+<line class="arw" x1="270" y1="10" x2="270" y2="22"/>
+<rect x="117" y="7" width="44" height="18" style="fill:var(--card)"/>
+<text x="139" y="16" text-anchor="middle" dominant-baseline="central" class="sm">n 格</text>
+<text x="8" y="44" text-anchor="start" dominant-baseline="central" class="sm">最後一個字是 1</text>
+<rect class="dash" x="8" y="58" width="226" height="40" rx="6"/>
+<text x="121" y="78" text-anchor="middle" dominant-baseline="central">前面 n−1 格：A* 的字串</text>
+<rect class="fb" x="238" y="58" width="32" height="40" rx="4"/>
+<text x="254" y="78" text-anchor="middle" dominant-baseline="central" class="tb mono">1</text>
+<text x="316" y="78" text-anchor="middle" dominant-baseline="central" class="tb">a<tspan font-size="11" dy="4">n−1</tspan></text>
+<text x="8" y="122" text-anchor="start" dominant-baseline="central" class="sm">最後一個字是 00 或 10（2 種）</text>
+<rect class="dash" x="8" y="136" width="194" height="40" rx="6"/>
+<text x="105" y="156" text-anchor="middle" dominant-baseline="central">前面 n−2 格</text>
+<rect class="fa" x="206" y="136" width="64" height="40" rx="4"/>
+<line class="arw-a" x1="238" y1="137" x2="238" y2="145"/>
+<line class="arw-a" x1="238" y1="167" x2="238" y2="175"/>
+<text x="238" y="156" text-anchor="middle" dominant-baseline="central" class="ta mono">00／10</text>
+<text x="316" y="156" text-anchor="middle" dominant-baseline="central" class="ta">2a<tspan font-size="11" dy="4">n−2</tspan></text>
+</svg>
+<figcaption>107 Q3：A 裡有 1 個長度 1 的字、2 個長度 2 的字，所以 a<sub>n</sub>＝a<sub>n−1</sub>＋2a<sub>n−2</sub></figcaption>
+</figure>
+
+**要先確認：每個字串只有一種切法**。如果同一個字串能用兩種方法切成字，照「最後一個字」分類就會把它數兩次。$A=\{1,00,10\}$ 從右邊切，每一步都沒得選：
+
+- 最後一個字母是 1：最後一個字一定是「1」（00、10 都以 0 結尾）。
+- 最後一個字母是 0：最後一個字一定是倒數兩個字母，倒數第二個是 0 就是「00」、是 1 就是「10」。
+
+所以每個字串最多只有一種切法，分類不會重複。
+
+**反例**：$A=\{0,1,01\}$ 就不行：$01$ 可以切成「0、1」，也可以整個是「01」，照最後一個字分類會數兩次。
+
+<div id="ex-107-q3"></div>
+
+!!! example "107 Q3（20%）"
+    <div class="en-q" markdown="1">
+
+    3\. Let $\Sigma=\{0,1\}$ be an alphabet and $A=\{1,00,10\}$ be a subset of $\Sigma^*$.
+
+    (a) [10%] For each integer $n\ge1$, let $a_n$ be the number of strings in $A^*$ of length $n$. Find and solve a recurrence relation for $a_n$.
+
+    (b) [10%] For each integer $n\ge1$, let $b_n$ be the number of strings in $A^*$ which are of length $n$ and exactly divided by 2 when we regard each of the strings as a binary number. Find $b_n$.
+
+    </div>
+
+    **這題在問什麼**　$A$ 有三個字：1、00、10。$A^*$ 是把這些字任意接起來的字串（上面的說明）。
+
+    - (a) $a_n$ ＝ $A^*$ 裡長度 $n$ 的字串個數。求遞迴式並解出來（find and solve）。
+    - (b) 把字串當成二進位數，$b_n$ ＝ 長度 $n$、而且能被 2 整除（exactly divided by 2，也就是偶數）的 $A^*$ 字串個數。
+
+    **怎麼解**
+
+    1. 先說明每個字串只有一種切法（從右邊切，每一步都沒得選）。
+    2. 看最後一個字：1 → $a_{n-1}$；00 或 10 → $2a_{n-2}$。
+    3. (b) 偶數 ＝ 最後一位是 0 ＝ 最後一個字是 00 或 10。
+
+    **詳解**　**(a)** 切法唯一（上面的說明），照最後一個字分類不會重複：
+
+    $a_n={a_{n-1}+2a_{n-2}}$（$n\ge3$），$a_1=1$（1）、$a_2=3$（11、00、10）。
+
+    特徵方程 ${r^2-r-2}={(r-2)(r+1)}=0$，$a_n={A\cdot2^n+B(-1)^n}$。令 $a_0=1$（空字串，而且 ${a_1+2a_0}=3=a_2$ 對得上）：${A+B}=1$、${2A-B}=1$，得 $A=\frac23$、$B=\frac13$：
+
+    $$a_n=\frac{2^{n+1}+(-1)^n}{3}$$
+
+    **(b)** 二進位數是偶數 ⇔ 最後一位是 0 ⇔ 最後一個字是 00 或 10（從右邊切的規則）。前面 $n-2$ 位是任意的 $A^*$ 字串：
+
+    $$b_n=2a_{n-2}=\frac{2^n+2(-1)^n}{3}\quad(n\ge2)$$
+
+    $n=1$ 時只有字串「1」，是奇數，$b_1=0$；公式給 ${(2-2)}/3=0$，也對，所以公式對 $n\ge1$ 都成立。
+
+    如果把 exactly divided by 2 讀成「被 2 整除、但不被 4 整除」，就是二進位結尾 10，只剩最後一個字是「10」的情況：$a_{n-2}=\frac{2^{n-1}+(-1)^n}{3}$（$n\ge2$）。考試時寫清楚你採用的讀法。
+
+    **答案**：(a) $a_n={a_{n-1}+2a_{n-2}}$，$a_n=\dfrac{2^{n+1}+(-1)^n}3$；(b) $b_n=\dfrac{2^n+2(-1)^n}3$。
 
 #### 常見模型：看到題目先對照
 
@@ -3621,6 +4313,216 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}+f(n)$ → 通解 ＝ 齊次解 ＋ 一個特解。
     $$b_n=\frac{3^{n+1}-4^{n+1}+6n+5}{4}$$
 
     **注意**：$b_2=\frac{27-64+12+5}{4}=-5\lt0$，$a_2^2$ 不可能是負數，所以這題在實數範圍其實無解。考試時寫出 $b_n$ 的公式，並註明 $a_n=\pm\sqrt{b_n}$ 只在 $b_n\ge0$ 時有意義，就能拿到換元與求解的分數。
+
+#### 右邊撞到特徵根：完整的例子
+
+上面的表說「若 $k$ 是特徵根，改猜 $Ank^n$」。這裡用一個例子把整個過程做一次，看清楚為什麼要乘 $n$。
+
+**例子**：$a_n={3a_{n-1}+3^n}$，$a_0=1$。
+
+**第 1 步，齊次解**：特徵根 $r=3$，齊次解是 $A\cdot3^n$。
+
+**第 2 步，照表猜會失敗**：右邊是 $3^n$，如果猜 $C\cdot3^n$，代進去得 ${C\cdot3^n}={3C\cdot3^{n-1}+3^n}={C\cdot3^n+3^n}$，消掉以後變成 $0=3^n$，不可能。原因是 $C\cdot3^n$ 本身就是齊次解，代進「這一項 − 3 倍前一項」一定得 0，配不出右邊的 $3^n$。
+
+**第 3 步，乘 $n$**：改猜 $Cn\cdot3^n$，代進去：
+
+$$\begin{aligned}Cn\cdot3^n&=3C(n-1)3^{n-1}+3^n\\&=Cn\cdot3^n-C\cdot3^n+3^n\end{aligned}$$
+
+兩邊的 $Cn\cdot3^n$ 消掉，剩 $0={-C\cdot3^n+3^n}$，$C=1$。特解是 $n\cdot3^n$。
+
+**第 4 步，最後才代初始值**：$a_n={A\cdot3^n+n\cdot3^n}$，$a_0=A=1$，所以 $a_n={(n+1)3^n}$。
+
+**代幾項看看**：遞迴給 $a_1={3\cdot1+3}=6$、$a_2={18+9}=27$；公式給 ${2\cdot3}=6$、${3\cdot9}=27$，一樣。
+
+**為什麼乘 $n$ 一定配得出來**：把 $Cnk^n$ 代進去，含 $n$ 的部分會因為 $k$ 是特徵根而整個消掉（上面第 3 步的 $Cn\cdot3^n$），剩下「常數 × $k^n$」，正好拿來和右邊比係數。如果 $k$ 是**重根**，乘 $n$ 以後還是會整個消掉，就要乘 $n^2$。
+
+**右邊是常數**：常數就是 $c\cdot1^n$，所以要看 **1 是不是特徵根**；是的話改猜 $Cn$（[110 Q6](#ex-110-q6)）。
+
+**右邊是 $n$ 的多項式**：猜同次數的多項式；1 是特徵根時整個再乘 $n$。[103 Q3](#ex-103-q3)(c) 右邊是 ${10n+11}$，1 不是特徵根，照常猜 ${Cn+D}$。
+
+<div id="ex-110-q6"></div>
+
+!!! example "110 Q6（10%）"
+    <div class="en-q" markdown="1">
+
+    6\. [10%] Solve the recurrence relation
+
+    $$\begin{aligned}&a_{n+2}-4a_{n+1}+3a_n=-360,\\&n\ge0,\ a_0=3000,\ a_0=3300.\end{aligned}$$
+
+    </div>
+
+    **這題在問什麼**　解非齊次遞迴，右邊是常數 $-360$。初始值寫了兩次 $a_0$：第二個 $a_0=3300$ 是筆誤，應該是 $a_1=3300$（二階遞迴要 $a_0$、$a_1$ 兩個初始值）。
+
+    **怎麼解**
+
+    1. 齊次：${r^2-4r+3}=0$，$r=1,3$。
+    2. 右邊是常數，本來猜 $C$；但 1 是特徵根（撞根），改猜 $Cn$。
+    3. 通解 ＝ 齊次解 ＋ 特解，最後代 $a_0$、$a_1$。
+
+    **詳解**　齊次解 ${A+B\cdot3^n}$。
+
+    特解猜 $Cn$，代進左邊：
+
+    $$\begin{aligned}&C(n+2)-4C(n+1)+3Cn\\&=(C-4C+3C)n+(2C-4C)\\&=-2C\end{aligned}$$
+
+    要等於 $-360$：$C=180$。含 $n$ 的項 ${(C-4C+3C)}n$ 剛好是 0，這就是撞根的效果。
+
+    通解 $a_n={A+B\cdot3^n+180n}$：
+
+    - $n=0$：${A+B}=3000$
+    - $n=1$：${A+3B+180}=3300$，${A+3B}=3120$
+
+    兩式相減 $2B=120$，$B=60$、$A=2940$。
+
+    **答案**：$a_n={2940+60\cdot3^n+180n}$。
+
+<div id="ex-100-q3"></div>
+
+!!! example "100 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. (10%) Let the sequence of numbers $g_0,g_1,\dots,g_n,\dots$ be defined by $g_0=1$, $g_1=1$ and, for every $n\gt1$, $g_n=g_{n-1}+2g_{n-2}+(-1)^n$. Express $g_n$ in terms of $n$.
+
+    </div>
+
+    **這題在問什麼**　數列從 $g_0=g_1=1$ 開始，之後每一項 ＝ 前一項 ＋ 2 倍的前前項 ＋ ${(-1)^n}$（$n$ 偶數加 1、奇數減 1）。要把 $g_n$ 寫成 $n$ 的公式（express in terms of $n$）。
+
+    **怎麼解**
+
+    1. 齊次：${r^2-r-2}=0$，$r=2,-1$。
+    2. 右邊 ${(-1)^n}$，而 $-1$ 是特徵根：撞根，特解猜 $Cn(-1)^n$。
+    3. 通解代 $g_0$、$g_1$。
+
+    **詳解**　齊次解 ${A\cdot2^n+B(-1)^n}$。
+
+    特解 $Cn(-1)^n$ 代進 ${g_n-g_{n-1}-2g_{n-2}}={(-1)^n}$。每一項都寫成 ${(-1)^n}$ 的倍數（${(-1)^{n-1}}=-{(-1)^n}$、${(-1)^{n-2}}={(-1)^n}$）：
+
+    $$\begin{aligned}&Cn(-1)^n+C(n-1)(-1)^n\\&\quad-2C(n-2)(-1)^n\\&=C\,[\,n+(n-1)-2(n-2)\,](-1)^n\\&=3C(-1)^n\end{aligned}$$
+
+    要等於 ${(-1)^n}$：$C=\frac13$。含 $n$ 的項 ${n+n-2n}=0$ 消掉了，跟上面的例子一樣。
+
+    通解 $g_n={A\cdot2^n+B(-1)^n+\frac13n(-1)^n}$：
+
+    - $n=0$：${A+B}=1$
+    - $n=1$：${2A-B-\frac13}=1$，${2A-B}=\frac43$
+
+    兩式相加 $3A=\frac73$，$A=\frac79$、$B=\frac29$：
+
+    $$\begin{aligned}g_n&=\frac79\cdot2^n+\frac29(-1)^n+\frac n3(-1)^n\\&=\frac{7\cdot2^n+(3n+2)(-1)^n}{9}\end{aligned}$$
+
+    **答案**：$g_n=\dfrac{7\cdot2^n+(3n+2)(-1)^n}{9}$。
+
+<div id="ex-103-q3"></div>
+
+!!! example "103 Q3（15%）"
+    <div class="en-q" markdown="1">
+
+    3\. [15%] Solve the following recurrence relations:
+
+    (a) [5%] ${a_n+3a_{n-1}+2a_{n-2}}=0$, $n\ge2$, $a_0=1$, $a_1=4$
+
+    (b) [5%] ${a_n-10a_{n-1}+25a_{n-2}}=0$, $n\ge2$, $a_0=1$, $a_1=0$
+
+    (c) [5%] ${3a_n+5a_{n-1}+2a_{n-2}}={10n+11}$, $n\ge2$, $a_0=10$, $a_1=-10/3$
+
+    </div>
+
+    **這題在問什麼**　三個常係數線性遞迴，各求出 $a_n$ 的公式：(a) 相異根；(b) 重根；(c) 右邊是 $n$ 的一次式（非齊次），而且 $a_n$ 前面的係數是 3，不是 1。
+
+    **怎麼解**
+
+    1. 寫特徵方程，看根的種類寫齊次解（[4.2](#u4-2)）。係數照抄就好，(c) 的 3 不用先除掉。
+    2. (c) 右邊 ${10n+11}$ 猜 ${Cn+D}$（1 不是特徵根，不用乘 $n$）。
+    3. 齊次解加特解以後，才代初始值解係數。
+
+    **詳解**　**(a)** ${r^2+3r+2}={(r+1)(r+2)}=0$，$a_n={A(-1)^n+B(-2)^n}$。
+
+    - $n=0$：${A+B}=1$
+    - $n=1$：${-A-2B}=4$
+
+    兩式相加 $-B=5$，$B=-5$、$A=6$：$a_n={6(-1)^n-5(-2)^n}$。
+
+    **(b)** ${r^2-10r+25}={(r-5)^2}=0$，重根 5，$a_n={(A+Bn)5^n}$。
+
+    - $n=0$：$A=1$
+    - $n=1$：${5(A+B)}=0$，$B=-1$
+
+    $a_n={(1-n)5^n}$。
+
+    **(c)** 特徵方程 ${3r^2+5r+2}={(3r+2)(r+1)}=0$，$r=-\frac23$、$-1$。齊次解 ${A(-1)^n+B{\left(-\frac23\right)}^n}$。
+
+    特解猜 ${Cn+D}$，代進左邊：
+
+    $$\begin{aligned}&3(Cn+D)+5\bigl(C(n-1)+D\bigr)\\&\quad+2\bigl(C(n-2)+D\bigr)\\&=10Cn+(10D-9C)\end{aligned}$$
+
+    比係數：$10C=10$、${10D-9C}=11$，得 $C=1$、$D=2$。
+
+    通解 $a_n={A(-1)^n+B{\left(-\frac23\right)}^n+n+2}$：
+
+    - $n=0$：${A+B+2}=10$，${A+B}=8$
+    - $n=1$：${-A-\frac23B+3}=-\frac{10}3$，${A+\frac23B}=\frac{19}3$
+
+    兩式相減 $\frac13B=\frac53$，$B=5$、$A=3$。
+
+    **答案**：(a) $a_n={6(-1)^n-5(-2)^n}$；(b) $a_n={(1-n)5^n}$；(c) $a_n={3(-1)^n+5{\left(-\frac23\right)}^n+n+2}$。
+
+<div id="ex-104-q5"></div>
+
+!!! example "104 Q5（25%）"
+    <div class="en-q" markdown="1">
+
+    5\. Solve the following recurrence relations:
+
+    (a) [5%] $a_n={a_{n-1}+2a_{n-2}}$, $n\ge2$, $a_0=-3$, $a_1=0$
+
+    (b) [6%] ${a_n+2a_{n-1}-4a_{n-2}-8a_{n-3}}=0$, $n\ge3$, $a_0=0$, $a_1=-6$, $a_2=8$
+
+    (c) [6%] ${a_n-5a_{n-1}}=2(7^n)$, $n\ge1$, $a_0=10$
+
+    (d) [8%] ${a_n+2a_{n-1}+2a_{n-2}}=0$, $n\ge2$, $a_0=1$, $a_1=1$. Note that the solutions should contain real numbers only or get no credits.
+
+    </div>
+
+    **這題在問什麼**　四個遞迴，各求 $a_n$ 的公式：(a) 相異根；(b) **三階**（用到 $a_{n-3}$，給三個初始值）；(c) 一階非齊次，右邊是 $2\cdot7^n$；(d) 特徵根是複數，題目要求答案**只能出現實數**（should contain real numbers only），寫成含 $i$ 的形式不給分。
+
+    **怎麼解**
+
+    1. (a)(b)(d) 寫特徵方程。(b) 是三次方程，先試 $\pm1$、$\pm2$ 找根，再因式分解。
+    2. (c) 齊次根是 5，右邊 $7^n$ 的 7 不是特徵根，特解猜 $C\cdot7^n$。
+    3. (d) 複數根寫成極式 $\rho(\cos\theta\pm i\sin\theta)$，齊次解用 $\rho^n{(A\cos n\theta+B\sin n\theta)}$（[4.2](#u4-2)），裡面只有實數。
+
+    **詳解**　**(a)** ${r^2-r-2}={(r-2)(r+1)}=0$，$a_n={A\cdot2^n+B(-1)^n}$。${A+B}=-3$、${2A-B}=0$，相加 $3A=-3$：$A=-1$、$B=-2$。
+
+    $a_n={-2^n-2(-1)^n}$。
+
+    **(b)** 特徵方程分組因式分解：
+
+    $$\begin{aligned}&r^3+2r^2-4r-8\\&=r^2(r+2)-4(r+2)\\&=(r+2)(r^2-4)\\&=(r-2)(r+2)^2\end{aligned}$$
+
+    根是 2 和重根 $-2$：$a_n={A\cdot2^n+(B+Cn)(-2)^n}$。
+
+    - $n=0$：${A+B}=0$
+    - $n=1$：${2A-2B-2C}=-6$
+    - $n=2$：${4A+4B+8C}=8$
+
+    第三式用 ${A+B}=0$ 得 $8C=8$，$C=1$；第二式變成 ${2A-2B}=-4$，也就是 ${A-B}=-2$，配上 ${A+B}=0$：$A=-1$、$B=1$。
+
+    $a_n={-2^n+(1+n)(-2)^n}$。
+
+    **(c)** 齊次解 $A\cdot5^n$。特解猜 $C\cdot7^n$，代入 ${C\cdot7^n-5C\cdot7^{n-1}}=2\cdot7^n$，兩邊除以 $7^{n-1}$：${7C-5C}=14$，$C=7$，特解是 $7\cdot7^n=7^{n+1}$。
+
+    $a_n={A\cdot5^n+7^{n+1}}$，$a_0={A+7}=10$，$A=3$：$a_n={3\cdot5^n+7^{n+1}}$。
+
+    **(d)** ${r^2+2r+2}=0$，$r={-1\pm i}$。極式：點 ${(-1,1)}$ 的長度 $\rho=\sqrt2$，在第二象限，角度 $\theta=\frac{3\pi}4$。齊次解寫成實數：
+
+    $$a_n=(\sqrt2)^n\left(A\cos\tfrac{3n\pi}4+B\sin\tfrac{3n\pi}4\right)$$
+
+    - $n=0$：$A=1$
+    - $n=1$：$\sqrt2{\left(-\frac{\sqrt2}2A+\frac{\sqrt2}2B\right)}={-A+B}=1$，$B=2$
+
+    $a_n={(\sqrt2)^n\left(\cos\frac{3n\pi}4+2\sin\frac{3n\pi}4\right)}$。
+
+    **答案**：(a) $a_n={-2^n-2(-1)^n}$；(b) $a_n={-2^n+(n+1)(-2)^n}$；(c) $a_n={3\cdot5^n+7^{n+1}}$；(d) $a_n={(\sqrt2)^n\left(\cos\frac{3n\pi}4+2\sin\frac{3n\pi}4\right)}$。
 
 !!! key "解常係數線性遞迴的流程"
     1. **特徵方程**：$a_n=c_1a_{n-1}+c_2a_{n-2}$ → $r^2-c_1r-c_2=0$。
@@ -4455,6 +5357,48 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
 
 **為什麼可以這樣算**：上上列和上一列都滿足 $r=43x+17y$，三個欄位一起做「上上列 − 商 × 上一列」，等式還是成立（兩個等式相減、乘倍數，等號不變）。而 $r$ 那一欄做的，正好就是歐幾里得演算法的「被除數 − 商 × 除數 ＝ 餘數」，所以 $r$ 會一路變小，停在 gcd。
 
+<div id="ex-110-q7"></div>
+
+!!! example "110 Q7（10%）"
+    <div class="en-q" markdown="1">
+
+    7\. [10%] Find $[23]^{-1}$ in $Z_{82}$ by Euclidean algorithm.
+
+    </div>
+
+    **這題在問什麼**　$Z_{82}$ 是 mod 82 的世界，$[23]$ 是 23 所在的同餘類。$[23]^{-1}$ 是 23 的乘法反元素：找 $x$ 讓 ${23x}\equiv1\pmod{82}$。題目指定用歐幾里得演算法（by Euclidean algorithm），要寫出輾轉相除和往回代的過程。
+
+    **怎麼解**
+
+    1. 輾轉相除算 $\gcd{(82,23)}$，確定是 1（是 1 反元素才存在）。
+    2. 往回代（或用上面的往下填表），把 1 寫成「82 的倍數 ＋ 23 的倍數」。
+    3. 23 的係數就是反元素，化成 0 到 81 之間的數。
+
+    **詳解**　輾轉相除：
+
+    $$\begin{aligned}82&=3\cdot23+13\\23&=1\cdot13+10\\13&=1\cdot10+3\\10&=3\cdot3+1\end{aligned}$$
+
+    gcd 是 1。往回代，每一步只換掉一個餘數：
+
+    $$\begin{aligned}1&=10-3\cdot3\\&=10-3(13-10)\\&=4\cdot10-3\cdot13\\&=4(23-13)-3\cdot13\\&=4\cdot23-7\cdot13\\&=4\cdot23-7(82-3\cdot23)\\&=25\cdot23-7\cdot82\end{aligned}$$
+
+    所以 ${25\cdot23}\equiv1\pmod{82}$。
+
+    **用往下填表**（每一列都寫成 $r={82x+23y}$，做法見上面）：
+
+    | $r$ | 商 $q$ | $x$ | $y$ |
+    |---|---|---|---|
+    | 82 | | 1 | 0 |
+    | 23 | | 0 | 1 |
+    | 13 | 3 | 1 | −3 |
+    | 10 | 1 | −1 | 4 |
+    | 3 | 1 | 2 | −7 |
+    | 1 | 3 | −7 | 25 |
+
+    最後一列：$1={82\times(-7)+23\times25}$，一樣得到 25。
+
+    **答案**：$[23]^{-1}=[25]$。
+
 ### 5.3 質數與同餘 {#u5-3}
 
 <div id="ex-113-q3"></div>
@@ -4482,6 +5426,92 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
 
     - **為什麼 $N$ 一定有質因數**：$N$ 大於 1 的因數裡，最小的那個一定是質數（它如果能再拆，就有更小的因數）。
     - **常見的錯**：說「$N$ 是質數」。$N$ 不一定是質數，例如 ${2\cdot3\cdot5\cdot7\cdot11\cdot13+1}=30031={59\times509}$。證明只需要「$N$ 的質因數不在清單上」。
+
+<div id="ex-110-q2"></div>
+
+!!! example "110 Q2（10%）"
+    <div class="en-q" markdown="1">
+
+    2\. [10%] If $n\in\mathbf Z^+$ and $n$ is composite, then there is a prime $p$ such that $p\mid n$.
+
+    </div>
+
+    **這題在問什麼**　證明：正整數 $n$ 如果是合數（composite：大於 1、不是質數，可以拆成兩個比它小的正整數相乘），就一定有某個質數 $p$ 整除 $n$（$p\mid n$）。題目只寫了敘述，要你證明它。
+
+    **怎麼解**
+
+    1. 看 $n$ 所有大於 1 的正因數，這個集合不是空的（至少有 $n$ 自己）。
+    2. 用良序原理取最小的那個，叫 $p$。
+    3. 證明 $p$ 是質數：如果 $p$ 不是質數，它就有更小的因數，那個數也是 $n$ 的因數，跟「$p$ 最小」矛盾。
+
+    **詳解**　令 $S=\{d\in\mathbf Z^+ : d\gt1,\ d\mid n\}$。$n\in S$，所以 $S\ne\emptyset$，由良序原理（[7.0](#u7-0)）$S$ 有最小元素 $p$。
+
+    **$p$ 是質數**：假設不是，$p$ 可以寫成 $p=ab$，$1\lt a\lt p$。$a\mid p$、$p\mid n$，所以 $a\mid n$，$a\in S$；但 $a\lt p$，跟 $p$ 是 $S$ 的最小元素矛盾。所以 $p$ 是質數，而且 $p\mid n$。∎
+
+    上面 [113 Q3](#ex-113-q3) 用到的「$N$ 一定有質因數」，就是這個結論。證明裡其實沒用到「合數」，任何大於 1 的正整數都有質因數。
+
+#### 因數個數：質因數分解後，每個次方各選一個
+
+$n={p_1^{e_1}p_2^{e_2}\cdots p_k^{e_k}}$（質因數分解）。$n$ 的每個正因數都長成 ${p_1^{f_1}\cdots p_k^{f_k}}$，每個 $f_i$ 可以是 $0,1,\dots,e_i$，有 ${e_i+1}$ 種選法；不同的選法給不同的因數（質因數分解唯一）。乘法原理：
+
+$$d(n)=(e_1+1)(e_2+1)\cdots(e_k+1)$$
+
+**例子**：$400={2^4\cdot5^2}$，$d(400)={(4+1)(2+1)}=15$。把 15 個因數排成表，列是 2 的次方、行是 5 的次方：
+
+| | $5^0$ | $5^1$ | $5^2$ |
+|---|---|---|---|
+| $2^0$ | 1 | 5 | 25 |
+| $2^1$ | 2 | 10 | 50 |
+| $2^2$ | 4 | 20 | 100 |
+| $2^3$ | 8 | 40 | 200 |
+| $2^4$ | 16 | 80 | 400 |
+
+5 列 × 3 行 ＝ 15 格，每一格是一個因數，不重複也不遺漏。
+
+**因數個數是奇數 ⇔ $n$ 是完全平方數**：因數兩兩配對 $d\leftrightarrow\frac nd$（例：400 的 2 配 200、16 配 25）。只有 $d=\frac nd$，也就是 $d=\sqrt n$ 時配不成對。所以平方數的因數個數是奇數，其他數是偶數。用公式看也一樣：$d(n)$ 是奇數 ⇔ 每個 ${e_i+1}$ 都是奇數 ⇔ 每個 $e_i$ 都是偶數 ⇔ $n$ 是平方數。
+
+**要讓因數很多**：用小的質數，次方分配得平均。例如 $360={2^3\cdot3^2\cdot5}$ 有 ${4\cdot3\cdot2}=24$ 個因數，比它大的 $400$ 只有 15 個。
+
+<div id="ex-102-q3"></div>
+
+!!! example "102 Q3（12%）"
+    <div class="en-q" markdown="1">
+
+    3\. [12%] Four hundred coins numbered 1 to 400 are put in a row across the top of a cafeteria table. Four hundred students are assigned numbers (from 1 to 400) and are asked to turn over certain coins. The student assigned number 1 is supposed to turn over all the coins. The student assigned number 2 is supposed to turn over every other coin, starting with the second coin. In general, the student assigned the number $n$, for each $1\le n\le400$, is supposed to turn over every $n$th coin, starting with the $n$th coin. (a) [4%] How many times will the 400th coin be turned over? (b) [4%] Which coin(s) will be turned over as many times as the 400th coin? (c) [4%] Please show two coins that will be turned over more than 18 times?
+
+    </div>
+
+    **這題在問什麼**　400 枚硬幣編號 1 到 400，400 個學生也編號 1 到 400。第 $n$ 號學生從第 $n$ 枚開始，每隔 $n$ 枚翻一次，也就是翻第 $n,2n,3n,\dots$ 枚。所以第 $c$ 枚硬幣被第 $n$ 號學生翻 ⇔ $n$ 整除 $c$。
+
+    - (a) 第 400 枚被翻幾次？
+    - (b) 還有哪些硬幣被翻的次數跟第 400 枚一樣？
+    - (c) 舉出兩枚被翻**超過 18 次**的硬幣。
+
+    **怎麼解**
+
+    1. 第 $c$ 枚被翻的次數 ＝ $c$ 的正因數個數 $d(c)$：每個因數對應一個會翻它的學生；$c$ 的因數都不超過 400，學生一個都不缺。
+    2. (a) 用上面的公式算 $d(400)$。
+    3. (b) 找 1 到 400 裡 $d(c)=15$ 的數：15 拆成「指數加 1」的乘積只有 15 和 ${3\times5}$ 兩種，回推質因數分解的樣子。
+    4. (c) 要 $d(c)\ge19$：用小質數、次方分配得平均。
+
+    **詳解**　**(a)** $400={2^4\cdot5^2}$，$d(400)={5\times3}=15$ 次。
+
+    **(b)** $d(c)=15$：
+
+    - $15$ 一個因子：$c=p^{14}$，最小的 $2^{14}=16384$ 已經超過 400，不行。
+    - ${3\times5}$：$c={p^2q^4}$（$p\ne q$ 都是質數）。$q=2$：${16p^2}\le400$，$p^2\le25$，$p=3$ 或 5，得 $c=144$ 或 400；$q=3$：${81p^2}\le400$，只有 $p=2$，得 $c=324$；$q\ge5$ 時 $q^4\ge625$，太大。
+
+    $d(c)=15$ 的有 144、324、400。
+
+    **(c)** 要 $d(c)\gt18$：
+
+    - $240={2^4\cdot3\cdot5}$：$d={5\cdot2\cdot2}=20$
+    - $336={2^4\cdot3\cdot7}$：$d={5\cdot2\cdot2}=20$
+    - $360={2^3\cdot3^2\cdot5}$：$d={4\cdot3\cdot2}=24$
+
+    1 到 400 裡超過 18 次的只有這三枚，任舉兩枚即可。
+
+    **答案**：(a) 15 次；(b) 第 144 枚和第 324 枚（還有第 400 枚自己）；(c) 例如第 240 枚（20 次）和第 360 枚（24 次）。
 
 <div id="ex-115-a7"></div>
 
@@ -5221,6 +6251,51 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 所以 6 是**最少**的人數，記作 $R(3,3)=6$。6 個人兩兩之間有 $\binom62=15$ 對，每一對是認識或不認識，一共 $2^{15}$ 種情況；我用程式全部檢查過，每一種都有同一種的三角形。
 
 **一般的 Ramsey 數** $R(m,n)$：保證「有 $m$ 人互相認識，或有 $n$ 人互不認識」的最少人數。已知 $R(3,4)=9$、$R(4,4)=18$，再大一點的，大多連確切的值都還不知道。
+
+<div id="ex-105-q4"></div>
+
+!!! example "105 Q4（15）"
+    <div class="en-q" markdown="1">
+
+    4\. (15) A *line segment* in $\mathbf R^2$ is a line joining 2 different points in $\mathbf R^2$. Two lines intersect if they share a common point. Show that in any 6 line segments in $\mathbf R^2$, *either* there are 3 line segments in which any pair of them intersect *or* there are 3 line segments in which no pair of them intersect.
+
+    </div>
+
+    **這題在問什麼**　平面上的線段（line segment）是連接兩個不同點的直線段；兩條線段有共同點就叫相交（intersect）。要證明：任意 6 條線段裡，**一定**找得到下面兩種之一：
+
+    - 3 條線段**兩兩相交**（任兩條都有共同點）；
+    - 3 條線段**兩兩不相交**（任兩條都沒有共同點）。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 170" role="img" aria-label="左邊三條線段兩兩相交（每兩條都有共同點）；右邊三條線段互相平行，兩兩都不相交。">
+    <line class="la" x1="30" y1="130" x2="150" y2="130"/>
+    <line class="la" x1="40" y1="140" x2="100" y2="30"/>
+    <line class="la" x1="140" y1="140" x2="80" y2="30"/>
+    <text x="90" y="158" text-anchor="middle" dominant-baseline="central" class="ta">兩兩相交</text>
+    <line class="lb" x1="220" y1="50" x2="330" y2="30"/>
+    <line class="lb" x1="220" y1="85" x2="330" y2="65"/>
+    <line class="lb" x1="220" y1="120" x2="330" y2="100"/>
+    <text x="275" y="158" text-anchor="middle" dominant-baseline="central" class="tb">兩兩不相交</text>
+    </svg>
+    <figcaption>6 條線段裡，一定找得到左邊這種三條，或右邊這種三條</figcaption>
+    </figure>
+
+    **怎麼解**
+
+    1. 換成上面 R(3,3)=6 的模型（[115 B3](#ex-115-b3)）：線段當成人，「相交」當成「認識」，「不相交」當成「不認識」。
+    2. 任兩條線段不是相交就是不相交，就像任兩個人不是認識就是不認識。
+    3. 照 R(3,3)=6 的證明寫一次（鴿籠原理）。
+
+    **詳解**　把 6 條線段當成 6 個點，兩條線段相交就在對應的兩點之間連實線，不相交就連虛線。任兩點之間剛好連一種線。
+
+    任取一條線段 $s$，它和其他 5 條線段各連了一條線，不是實線就是虛線。5 條線分成兩種，由鴿籠原理，至少有 3 條是同一種。
+
+    - **至少 3 條實線**：$s$ 和 $a,b,c$ 都相交。如果 $a,b,c$ 裡有某兩條相交，例如 $a,b$，那 $s,a,b$ 三條兩兩相交；如果沒有，$a,b,c$ 就兩兩不相交。
+    - **至少 3 條虛線**：$s$ 和 $a,b,c$ 都不相交。如果 $a,b,c$ 裡有某兩條不相交，例如 $a,b$，那 $s,a,b$ 三條兩兩不相交；如果沒有，$a,b,c$ 就兩兩相交。
+
+    每一種情況都找得到題目要的 3 條線段。∎
+
+    **重點**：證明只用到「任兩條線段不是相交就是不相交」，跟線段的位置、長短都無關，所以這題就是 R(3,3)=6 換了一個說法。
 
 ### 6.4 鴿籠的經典構造 {#u6-4}
 
@@ -6042,6 +7117,49 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **答案**：${8\times4\times81}=2592$。
 
+<div id="ex-103-q2"></div>
+
+!!! example "103 Q2（15%）"
+    <div class="en-q" markdown="1">
+
+    2\. [15%] Let $X=\{x_1,x_2,\dots,x_m\}$ and $Y=\{y_1,y_2,\dots,y_n\}$ with $|X|=m$ and $|Y|=n$.
+
+    (a) [3%] How many functions $f:X\to Y$ satisfy $f(x_1)=f(x_m)=y_n$?
+
+    (b) [3%] Let $m\le n$. How many functions $f:X\to Y$ are one-to-one?
+
+    (c) [3%] Let $m=n$. How many bijective functions $f:X\to Y$ satisfy $f(x_1)\ne y_1$?
+
+    (d) [3%] How many relations are there from $X$ to $Y$?
+
+    (e) [3%] How many relations $R$ from $X$ to $Y$ satisfy $x_1\,R\,y_1$ and $x_2\,R\,y_2$?
+
+    </div>
+
+    **這題在問什麼**　$X$ 有 $m$ 個元素、$Y$ 有 $n$ 個元素，五小題都是數個數：
+
+    - (a) 函數 $f:X\to Y$，而且 $x_1$ 和 $x_m$ 都送到 $y_n$。
+    - (b) $m\le n$ 時，一對一（one-to-one）的函數。
+    - (c) $m=n$ 時，一一對應（bijective）、而且 $x_1$ 不送到 $y_1$ 的函數。
+    - (d) 從 $X$ 到 $Y$ 的關係（relation），也就是 $X\times Y$ 的子集合。
+    - (e) 關係 $R$ 裡一定要有 ${(x_1,y_1)}$ 和 ${(x_2,y_2)}$ 這兩對（$x_1\,R\,y_1$ 的意思就是 ${(x_1,y_1)}\in R$）。
+
+    **怎麼解**
+
+    1. 函數：$X$ 的每個元素各選一個 $Y$ 的元素，乘法原理（[7.0](#u7-0) 的表）。
+    2. 關係：$X\times Y$ 有 $mn$ 對，每一對「放」或「不放」兩種選擇。
+    3. 有條件的，先把固定的部分拿掉，剩下的照算。
+
+    **詳解**
+
+    - **(a)** $x_1$、$x_m$ 已經固定送到 $y_n$，其他 $m-2$ 個元素各有 $n$ 種：$n^{m-2}$（這裡 $m\ge2$；$m=1$ 時 $x_1$ 和 $x_m$ 是同一個元素，答案是 1）。
+    - **(b)** $x_1$ 有 $n$ 種，$x_2$ 剩 $n-1$ 種……$x_m$ 剩 ${n-m+1}$ 種：$\frac{n!}{(n-m)!}$。
+    - **(c)** 一一對應共 $n!$ 個，其中 $f(x_1)=y_1$ 的有 ${(n-1)}!$ 個（剩下 $n-1$ 個元素互相一一對應）。相減得 ${n!-(n-1)!}$。也可以直接數：$x_1$ 不能選 $y_1$，有 $n-1$ 種；其他 $n-1$ 個元素排剩下的 $n-1$ 個位置，${(n-1)}!$ 種，共 ${(n-1)\cdot(n-1)!}$，跟上面一樣。
+    - **(d)** $X\times Y$ 有 $mn$ 對，每對可放可不放：$2^{mn}$。
+    - **(e)** ${(x_1,y_1)}$、${(x_2,y_2)}$ 一定要放，剩下 $mn-2$ 對自由：$2^{mn-2}$。
+
+    **答案**：(a) $n^{m-2}$；(b) $\dfrac{n!}{(n-m)!}$；(c) ${n!-(n-1)!}$；(d) $2^{mn}$；(e) $2^{mn-2}$。
+
 <div id="ex-113-q6"></div>
 
 !!! example "113 Q6（10%）"
@@ -6114,16 +7232,85 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **看結果欄**：$p$ 是 T 的 4 列，結果跟中括號一樣；$p$ 是 F 的 4 列，結果跟中括號相反（$\leftrightarrow$ 是「兩邊一樣才真」）。
 
+#### 恆真式：每一列都是 T
+
+一個命題公式如果**不管變數取什麼真假值，結果都是 T**，就叫恆真式（tautology）。考題有時叫它 theorem（定理），意思一樣：永遠成立的命題。每一列都是 F 的叫矛盾式（contradiction）。
+
+**判斷的兩種方法**
+
+1. **真值表**：有 $k$ 個變數就列 $2^k$ 列，看結果欄是不是全部 T。
+2. **找反例或反證**：要說明**不是**恆真式，只要找一組真假值讓結果是 F。要說明**是**恆真式，可以先假設結果是 F，推出矛盾。$p\to q$ 是 F 只有一種情況（$p$ 真、$q$ 假），從這裡往下推很快。
+
+**例子**：$p\vee\neg p$ 是恆真式：$p$ 是 T 時左邊是 T，$p$ 是 F 時右邊是 T。$p\wedge\neg p$ 是矛盾式。$p\to q$ 兩者都不是，有 T 也有 F。
+
+**例子（用反證）**：證明 ${[(p\to q)\wedge p]}\to q$ 是恆真式。假設它是 F，則 $\to$ 的前面是 T、後面的 $q$ 是 F。前面是 T，表示 $p$ 是 T、$p\to q$ 也是 T；但 $p$ 真、$q$ 假時 $p\to q$ 是 F，矛盾。所以它永遠是 T。這條規則叫 modus ponens：知道「$p$ 則 $q$」和「$p$」，就能推出 $q$。
+
+<div id="ex-101-q9"></div>
+
+!!! example "101 Q9（15%）"
+    <div class="en-q" markdown="1">
+
+    9\. (15%) A *theorem* of a propositional calculus is a proposition that is always true. Determine which of the followings are theorems. Justify your answers.
+
+    (a) $(x\Rightarrow x)$
+
+    (b) $\neg(x\Leftrightarrow x)$
+
+    (c) $(((x\Rightarrow y)\wedge(\neg(x)\Rightarrow y))\Rightarrow y)$
+
+    Note that the symbol $\Rightarrow$ denotes imply, $\Leftrightarrow$ denotes if and only if, $\wedge$ denotes and, $\vee$ denotes or, and $\neg$ denotes not.
+
+    </div>
+
+    **這題在問什麼**　題目先定義：命題演算（propositional calculus）的 theorem 是**永遠為真**的命題，也就是上面說的恆真式。要判斷 (a)(b)(c) 哪些是 theorem，而且要說明理由（justify）。符號：$\Rightarrow$ 是「若……則」、$\Leftrightarrow$ 是「若且唯若」、$\wedge$ 是且、$\vee$ 是或、$\neg$ 是非。
+
+    **怎麼解**
+
+    1. (a)(b) 只有一個變數 $x$，把 $x$ 是 T、F 兩種情況都算出來。
+    2. (c) 有兩個變數，列 4 列的真值表。
+    3. 不是 theorem 的，指出讓它變成 F 的那一列。
+
+    **詳解**　**(a) 是 theorem**：$x\Rightarrow x$ 只有在「前真後假」時是 F，但前後是同一個 $x$，不可能一真一假，所以永遠是 T。
+
+    **(b) 不是 theorem**：$x\Leftrightarrow x$ 兩邊一定相同，永遠是 T；加上 $\neg$ 就永遠是 F（矛盾式）。例如 $x$ 是 T 時，結果是 F。
+
+    **(c) 是 theorem**：真值表如下，四列都是 T。
+
+    | $x$ | $y$ | $x\Rightarrow y$ | $\neg x\Rightarrow y$ | 兩者且 | 整個式子 |
+    |---|---|---|---|---|---|
+    | T | T | T | T | T | T |
+    | T | F | F | T | F | T |
+    | F | T | T | T | T | T |
+    | F | F | T | F | F | T |
+
+    **白話**：「如果 $x$ 則 $y$」而且「如果不是 $x$ 也 $y$」，那不管 $x$ 是真是假，$y$ 都成立。這就是分情況證明（proof by cases）背後的邏輯。
+
+    **答案**：(a)、(c) 是 theorem；(b) 不是（它永遠是 F）。
+
+<div id="ex-103-q1"></div>
+
 <div id="ex-114-q2"></div>
 
-!!! example "114 Q2（10%）"
+!!! example "103 Q1（10%）、114 Q2（10%）"
+    103 Q1(c) 和 114 Q2 問的是同一件事：用良序原理證明數學歸納法。103 年另外要先寫出兩個原理的內容 (a)(b)。下面依序是兩題的原文。
+
+    **103 Q1**
+
+    <div class="en-q" markdown="1">
+
+    1\. [10%] (a) [2%] What is the Well-Ordering Principle? (b) [2%] What is the Principle of Mathematical Induction? (c) [6%] Please use the Well-Ordering Principle to prove that the Principle of Mathematical Induction is true?
+
+    </div>
+
+    **114 Q2**
+
     <div class="en-q" markdown="1">
 
     2\. [10%] Please prove the principle of mathematical induction by the well-ordering principle.
 
     </div>
 
-    **這題在問什麼**　用良序原理（well-ordering principle）證明數學歸納法（principle of mathematical induction）是對的。
+    **這題在問什麼**　用良序原理（well-ordering principle）證明數學歸納法（principle of mathematical induction）是對的。103 Q1 的 (a)(b) 要先寫出這兩個原理，就是下面這兩條：
 
     - **良序原理**：正整數的任何非空子集合，一定有最小的元素。
     - **數學歸納法**：如果 $P(1)$ 成立，而且對每個 $k\ge1$，$P(k)$ 成立就推得到 $P{(k+1)}$ 成立，那所有正整數 $n$ 都有 $P(n)$ 成立。
@@ -6143,6 +7330,58 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     $P(1)$ 成立，所以 $m\ne1$，${m-1}\ge1$。$m$ 是最小的反例，所以 $P{(m-1)}$ 成立，再由歸納步驟 $P(m)$ 成立，矛盾。∎
 
     **為什麼要先說 $m\ne1$**：這樣 $m-1$ 才是正整數，才能說「$m-1$ 比 $m$ 小，不在 $S$ 裡，所以 $P{(m-1)}$ 成立」。
+
+    **103 Q1 的答案**：(a) 良序原理：正整數的任何非空子集合都有最小元素。(b) 數學歸納法：若 $P(1)$ 成立，而且對每個 $k\ge1$，由 $P(k)$ 成立可以推出 $P{(k+1)}$ 成立，則所有正整數 $n$ 都滿足 $P(n)$。(c) 就是上面的證明。
+
+#### 歸納法證明怎麼寫
+
+歸納法證明要寫出四個部分，少一個都可能被扣分：
+
+1. **要證的命題** $P(n)$：寫清楚對哪些 $n$ 成立。
+2. **基底（basis step）**：說明最小的 $n$ 成立。
+3. **歸納假設（inductive hypothesis）**：假設 $P(k)$ 成立。強歸納則假設 $P(1),\dots,P(k)$ 都成立。
+4. **歸納步驟（inductive step）**：用假設推出 $P{(k+1)}$，最後寫「由數學歸納法，所有 $n$ 都成立」。
+
+**例子**：證明 $1+2+\cdots+n=\frac{n(n+1)}2$。
+
+- **基底**：$n=1$，左邊是 1，右邊是 $\frac{1\cdot2}2=1$。
+- **假設**：$1+\cdots+k=\frac{k(k+1)}2$。
+- **步驟**：左邊多加 ${k+1}$：$\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$，正好是 $P{(k+1)}$。
+
+**數列的性質**：像「$f_{3k}$ 是偶數」這種跟遞迴有關的題目，關鍵是把 $f_{3(k+1)}$ 用遞迴往回展開，一直展到出現 $f_{3k}$ 為止，再套用假設。
+
+<div id="ex-101-q6"></div>
+
+!!! example "101 Q6（10%）、106 Q6（10）"
+    兩年考的是同一題。下面是 101 Q6 的原文；106 Q6 的字完全一樣，只是配分寫成 (10)。
+
+    <div class="en-q" markdown="1">
+
+    6\. (10%) Fibonacci numbers are defined as $f_0=0$, $f_1=1$ and $f_n=f_{n-1}+f_{n-2}$ for $n\gt1$. Show that $f_{3k}$ is even, for every positive integer $k$.
+
+    </div>
+
+    **這題在問什麼**　Fibonacci 數 $f_0=0$、$f_1=1$，之後每項是前兩項的和：0, 1, 1, 2, 3, 5, 8, 13, 21, 34, …。要證明每隔三項的 $f_3=2$、$f_6=8$、$f_9=34$……都是偶數，也就是對每個正整數 $k$，$f_{3k}$ 都是偶數。
+
+    **怎麼解**
+
+    1. 先觀察奇偶：偶、奇、奇、偶、奇、奇……每三個一循環。
+    2. 用歸納法：把 $f_{3k+3}$ 用遞迴展開兩次，寫成「$f_{3k}$ 加上 2 的倍數」。
+    3. 歸納假設 $f_{3k}$ 是偶數，所以 $f_{3k+3}$ 也是偶數。
+
+    **詳解**　對 $k$ 做歸納。
+
+    **基底**：$k=1$，$f_3=2$，是偶數。
+
+    **歸納假設**：$f_{3k}$ 是偶數。
+
+    **歸納步驟**：用遞迴展開兩次：
+
+    $$\begin{aligned}f_{3k+3}&=f_{3k+2}+f_{3k+1}\\&=(f_{3k+1}+f_{3k})+f_{3k+1}\\&=2f_{3k+1}+f_{3k}\end{aligned}$$
+
+    $2f_{3k+1}$ 是偶數，$f_{3k}$ 由假設是偶數，偶數加偶數還是偶數，所以 $f_{3(k+1)}$ 是偶數。由數學歸納法，所有正整數 $k$ 都成立。∎
+
+    **另一種寫法**：只看奇偶，每一項的奇偶由前兩項決定。前三項是「偶、奇、奇」，接著 奇＋奇＝偶、奇＋偶＝奇、偶＋奇＝奇，又回到「偶、奇、奇」，所以奇偶每 3 項重複一次，$f_{3k}$ 跟 $f_0$ 一樣是偶數。這個寫法也要用歸納說清楚「每 3 項重複」。
 
 ### 7.4 等價關係與分割 {#u7-4}
 
@@ -7465,6 +8704,240 @@ Grimaldi 的 FSM 是 Mealy 型：每條邊標「輸入／輸出」，輸出 1 �
 
     題目沒有要求最少狀態，寫 7 個的版本也對；但狀態越少，畫圖越不容易出錯。
 
+#### 化成最少狀態：一次一次分組
+
+[114 Q5](#ex-114-q5) 用「以後的反應完全一樣就合併」化簡。這裡把它整理成一個固定的步驟，照做一定會停，而且停下來就是最少的狀態數（課本的 $P_1,P_2,\dots$ 分組法）。
+
+兩個狀態**等價**：從它們出發，讀**任何**輸入字串，輸出的字串都一樣。等價的狀態可以合併成一個。
+
+1. **$P_1$**：照「讀每個字元時的輸出」分組。Mealy 機器就看狀態表的輸出：讀 0 的輸出、讀 1 的輸出都一樣的，放同一組。
+2. **$P_{k+1}$**：在 $P_k$ 的每一組裡，再看「讀每個字元，下一個狀態落在 $P_k$ 的哪一組」。落點完全一樣的才留在同一組，不一樣的拆開。
+3. 某一次分組跟上一次一樣（沒有任何一組被拆開），就停。最後每一組合併成一個狀態。
+
+**為什麼這樣對**：$P_k$ 的同一組，代表「讀任何長度不超過 $k$ 的字串，輸出都一樣」。分組不再變，表示再長的字串也分不出它們，它們就等價。狀態只有有限個，每一輪至少拆開一組，不然就停了，所以一定會停。
+
+**例子**：下面這台 Mealy 機器（輸入 0、1），格子裡寫「下一個狀態／輸出」：
+
+| 狀態 | 讀 0 | 讀 1 |
+|---|---|---|
+| $A$（起始） | $B$/0 | $A$/0 |
+| $B$ | $B$/0 | $C$/1 |
+| $C$ | $D$/0 | $A$/0 |
+| $D$ | $D$/0 | $C$/1 |
+
+- **$P_1$**：輸出是（0, 0）的有 $A,C$；（0, 1）的有 $B,D$。所以 $P_1$ 分成 $\{A,C\}$、$\{B,D\}$ 兩組。
+- **$P_2$**：$A$ 讀 0 到 $B$（第二組）、讀 1 到 $A$（第一組）；$C$ 讀 0 到 $D$（第二組）、讀 1 到 $A$（第一組），落點一樣，不拆。$B$ 讀 0 到 $B$、讀 1 到 $C$；$D$ 讀 0 到 $D$、讀 1 到 $C$，落點都是（第二組、第一組），也不拆。
+- $P_2$ 跟 $P_1$ 一樣，停。$A,C$ 合併、$B,D$ 合併，只剩 2 個狀態。
+
+這台機器辨識的是「以 01 結尾」，合併以後就是 [8.0](#u8-0) 那台 2 個狀態的機器。
+
+<div id="ex-103-q4"></div>
+
+!!! example "103 Q4（10%）"
+    <div class="en-q" markdown="1">
+
+    4\. [10%] Let $I=\{0,1\}$ be the input alphabet and $O=\{0,1\}$ be the output aplphabet of a finite state machine that recognizes all strings in the language $\{0,1\}^*\{01\}\{0,1\}^+$. Please draw a state diagram for the finite state machine after minimization.
+
+    </div>
+
+    **這題在問什麼**　輸入、輸出都是 $\{0,1\}$ 的有限狀態機（aplphabet 是 alphabet 的筆誤），辨識語言 $\{0,1\}^*\{01\}\{0,1\}^+$。要畫出**化成最少狀態以後**（after minimization）的狀態圖。
+
+    讀語言：先是 $\{0,1\}^*$（任意字串，可以是空的），接著 01，最後接 $\{0,1\}^+$（**至少一個**字元；$^+$ 和 $^*$ 的差別就是不能空）。所以語言是「出現過 01，而且那個 01 後面至少還有一個字元」。例：010、0111、1011 在語言裡；01、001 不在（01 後面沒有字元）；1110 也不在（沒有 01）。
+
+    **怎麼解**
+
+    1. 想清楚每讀一個字元要記住什麼：還沒讀到 0／讀過 0 但還沒有 01／已經出現 01。
+    2. 寫轉移表：只有「已經出現 01」之後再讀到字元，才輸出 1。
+    3. 用上面的分組法確認不能再少。
+
+    **詳解**　狀態設計：
+
+    | 狀態 | 意義 | 讀 0 | 讀 1 |
+    |---|---|---|---|
+    | $s_0$（起始） | 還沒讀到 0 | $s_1$/0 | $s_0$/0 |
+    | $s_1$ | 讀過 0，還沒出現 01 | $s_1$/0 | $s_2$/0 |
+    | $s_2$ | 01 已經出現過 | $s_2$/1 | $s_2$/1 |
+
+    - $s_1$ 讀 1：剛剛湊出 01，但 01 後面還沒有字元，字串還不在語言裡，所以輸出 **0**，再到 $s_2$。
+    - $s_2$：之後不管讀什麼，01 後面都有字元了，輸出 1。
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 176" role="img" aria-label="辨識 {0,1}*{01}{0,1}+ 的最少狀態 Mealy 機器。s0 是起始狀態，讀 1 留在 s0、輸出 0，讀 0 到 s1、輸出 0；s1 讀 0 留在 s1、輸出 0，讀 1 到 s2、輸出 0；s2 讀 0 或 1 都留在 s2、輸出 1。">
+    <polygon class="ah" points="50,104 41,109 41,99"/>
+    <line class="arw" x1="22" y1="104" x2="41" y2="104"/>
+    <polygon class="ah" points="79.4,86.3 73,78.3 82.7,76.6"/>
+    <path class="arw" d="M60.6,86.3 Q70,32 77.9,77.5"/>
+    <rect x="53.7" y="36.2" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="70" y="44.7" text-anchor="middle" dominant-baseline="central" class="sm mono">1/0</text>
+    <polygon class="ah" points="160,104 151,109 151,99"/>
+    <path class="arw" d="M90,104 Q125,104 151,104"/>
+    <rect x="108.7" y="83.5" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="125" y="92" text-anchor="middle" dominant-baseline="central" class="sm mono">0/0</text>
+    <polygon class="ah" points="189.4,86.3 183,78.3 192.7,76.6"/>
+    <path class="arw" d="M170.6,86.3 Q180,32 187.9,77.5"/>
+    <rect x="163.7" y="36.2" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="180" y="44.7" text-anchor="middle" dominant-baseline="central" class="sm mono">0/0</text>
+    <polygon class="ah" points="270,104 261,109 261,99"/>
+    <path class="arw" d="M200,104 Q235,104 261,104"/>
+    <rect x="218.7" y="83.5" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="235" y="92" text-anchor="middle" dominant-baseline="central" class="sm mono">1/0</text>
+    <polygon class="ah-a" points="299.4,86.3 293,78.3 302.7,76.6"/>
+    <path class="arw-a" d="M280.6,86.3 Q290,32 297.9,77.5"/>
+    <rect x="265.5" y="36.2" width="49" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="290" y="44.7" text-anchor="middle" dominant-baseline="central" class="sm mono ta">0,1/1</text>
+    <text x="70" y="146" text-anchor="middle" dominant-baseline="central" class="sm">還沒讀到 0</text>
+    <text x="180" y="146" text-anchor="middle" dominant-baseline="central" class="sm">有 0，還沒 01</text>
+    <text x="290" y="146" text-anchor="middle" dominant-baseline="central" class="sm">出現過 01</text>
+    <circle class="box" cx="70" cy="104" r="20"/>
+    <text x="70" y="104" text-anchor="middle" dominant-baseline="central" class="mono">s0</text>
+    <circle class="box" cx="180" cy="104" r="20"/>
+    <text x="180" y="104" text-anchor="middle" dominant-baseline="central" class="mono">s1</text>
+    <circle class="box" cx="290" cy="104" r="20"/>
+    <text x="290" y="104" text-anchor="middle" dominant-baseline="central" class="mono">s2</text>
+    </svg>
+    <figcaption>s2 的意思是「01 已經出現過」：之後只要再讀到任何一個字，字串就在語言裡，所以 s2 的兩條邊都輸出 1</figcaption>
+    </figure>
+
+    **確認是最少狀態**：$P_1$ 看輸出，$s_0,s_1$ 都是（0, 0），$s_2$ 是（1, 1），分成 $\{s_0,s_1\}$、$\{s_2\}$。$P_2$：$s_0$ 讀 1 留在 $s_0$（第一組），$s_1$ 讀 1 到 $s_2$（第二組），落點不同，拆開。三個狀態各自一組，所以 3 個就是最少。
+
+    **如果先畫了 4 個狀態**：常見的畫法是把「剛讀完 01」和「01 之後又讀了字元」分成兩個狀態。它們讀 0、讀 1 都輸出 1、都到「01 之後又讀了字元」那個狀態，分組法分不開，要合併成一個，這就是題目要的 minimization。
+
+    **答案**：3 個狀態：$s_0$ 讀 1 留在 $s_0$、讀 0 到 $s_1$；$s_1$ 讀 0 留在 $s_1$、讀 1 到 $s_2$，這四條邊都輸出 0；$s_2$ 讀 0、1 都留在 $s_2$，輸出 1。
+
+<div id="ex-104-q3"></div>
+
+!!! example "104 Q3（10%）"
+    <div class="en-q" markdown="1">
+
+    3\. [10%] Construct a state diagram for a finite state machine with the input alphabet $I=\{a,b\}$ and the output alphabet $O=\{0,1\}$ that recognizes all strings in $\{b,a\}^*\{bb\}\cup\{a,b\}^*\{aa\}$. Note that the state diagram should contain 3 states only or get no credits.
+
+    </div>
+
+    **這題在問什麼**　輸入字母是 $a,b$，輸出是 0、1。語言 $\{b,a\}^*\{bb\}\cup\{a,b\}^*\{aa\}$：$\{b,a\}$ 和 $\{a,b\}$ 是同一個集合（集合不管順序），所以是「以 bb 結尾，或以 aa 結尾」的字串，也就是**最後兩個字一樣**。題目規定狀態圖**只能有 3 個狀態**，否則不給分（get no credits）。
+
+    **怎麼解**
+
+    1. 要判斷「最後兩個字一樣」，只要記住**上一個字**是 $a$ 還是 $b$。
+    2. 再加上「還沒讀任何字」的起始狀態，剛好 3 個。
+    3. 讀到的字跟上一個字一樣就輸出 1。
+
+    **詳解**　只要三個狀態：
+
+    | 狀態 | 意義 | 讀 $a$ | 讀 $b$ |
+    |---|---|---|---|
+    | $s_0$（起始） | 還沒讀任何字 | $s_a$/0 | $s_b$/0 |
+    | $s_a$ | 上一個字是 $a$ | $s_a$/**1** | $s_b$/0 |
+    | $s_b$ | 上一個字是 $b$ | $s_a$/0 | $s_b$/**1** |
+
+    <figure class="fig">
+    <svg viewBox="0 0 360 224" role="img" aria-label="辨識以 aa 或 bb 結尾的字串，只用 3 個狀態。s0 是起始狀態，讀 a 到 sa、讀 b 到 sb，都輸出 0。sa 表示上一個字是 a：再讀 a 留在 sa、輸出 1；讀 b 到 sb、輸出 0。sb 表示上一個字是 b：再讀 b 留在 sb、輸出 1；讀 a 到 sa、輸出 0。">
+    <polygon class="ah" points="50,112 41,117 41,107"/>
+    <line class="arw" x1="24" y1="112" x2="41" y2="112"/>
+    <polygon class="ah" points="200.6,54.9 193.1,61.8 190.7,52.2"/>
+    <path class="arw" d="M87.2,101.7 Q140.4,69.9 191.9,57"/>
+    <rect x="122.6" y="57.7" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="138.9" y="66.2" text-anchor="middle" dominant-baseline="central" class="sm mono">a/0</text>
+    <polygon class="ah" points="200.6,169.1 190.7,171.8 193.1,162.2"/>
+    <path class="arw" d="M87.2,122.3 Q140.4,154.1 191.9,167"/>
+    <rect x="122.6" y="149.3" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="138.9" y="157.8" text-anchor="middle" dominant-baseline="central" class="sm mono">b/0</text>
+    <polygon class="ah" points="233.9,159.6 236.6,149.7 243.7,156.6"/>
+    <path class="arw" d="M233.9,64.4 Q280,112 240.2,153.2"/>
+    <rect x="225.7" y="103.5" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="242" y="112" text-anchor="middle" dominant-baseline="central" class="sm mono">b/0</text>
+    <polygon class="ah" points="206.1,64.4 203.4,74.3 196.3,67.4"/>
+    <path class="arw" d="M206.1,159.6 Q160,112 199.8,70.8"/>
+    <rect x="181.7" y="103.5" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="198" y="112" text-anchor="middle" dominant-baseline="central" class="sm mono">a/0</text>
+    <polygon class="ah-a" points="237.7,59.4 245.7,53 247.4,62.7"/>
+    <path class="arw-a" d="M237.7,40.6 Q292,50 246.5,57.9"/>
+    <rect x="270.8" y="41.5" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="287.1" y="50" text-anchor="middle" dominant-baseline="central" class="sm mono ta">a/1</text>
+    <polygon class="ah-a" points="237.7,183.4 245.7,177 247.4,186.7"/>
+    <path class="arw-a" d="M237.7,164.6 Q292,174 246.5,181.9"/>
+    <rect x="270.8" y="165.5" width="32.6" height="17" rx="3" style="fill:var(--card)"/>
+    <text x="287.1" y="174" text-anchor="middle" dominant-baseline="central" class="sm mono ta">b/1</text>
+    <text x="220" y="14" text-anchor="middle" dominant-baseline="central" class="sm">上一個字是 a</text>
+    <text x="220" y="212" text-anchor="middle" dominant-baseline="central" class="sm">上一個字是 b</text>
+    <circle class="box" cx="70" cy="112" r="20"/>
+    <text x="70" y="112" text-anchor="middle" dominant-baseline="central" class="mono">s0</text>
+    <circle class="box" cx="220" cy="50" r="20"/>
+    <text x="220" y="50" text-anchor="middle" dominant-baseline="central" class="mono">sa</text>
+    <circle class="box" cx="220" cy="174" r="20"/>
+    <text x="220" y="174" text-anchor="middle" dominant-baseline="central" class="mono">sb</text>
+    </svg>
+    <figcaption>只要記住「上一個字」：跟上一個字一樣就輸出 1（剛好讀到 aa 或 bb）</figcaption>
+    </figure>
+
+    **為什麼不能更少**：$s_0$ 和 $s_a$ 讀 $a$ 的輸出不同（0 和 1）；$s_0$ 和 $s_b$ 讀 $b$ 的輸出不同；$s_a$ 和 $s_b$ 讀 $a$ 的輸出也不同。三個狀態兩兩分得開，不能合併，所以剛好 3 個。
+
+    **答案**：上面這張 3 個狀態的圖。
+
+#### 用接受狀態辨識：有限自動機的五元組
+
+Grimaldi 的 Mealy 機器用輸出 1 表示「目前的字串在語言裡」。另一種常見的寫法（自動機課本、105 年考題）是**有限自動機**（finite automaton），寫成五元組 $M={(Q,\Sigma,\delta,q_0,F)}$：
+
+| 符號 | 意思 |
+|---|---|
+| $Q$ | 狀態的集合（有限個） |
+| $\Sigma$ | 輸入的字母（這裡是 $\{0,1\}$） |
+| $\delta$ | 轉移函數：$\delta(q,a)$ 是在狀態 $q$ 讀到 $a$ 以後去的狀態 |
+| $q_0$ | 起始狀態 |
+| $F$ | 接受狀態（final states）的集合，圖上畫雙圈 |
+
+讀完整個字串後停在 $F$ 裡的狀態，就**接受**這個字串；停在其他狀態就拒絕。沒有輸出，只看最後停在哪裡。
+
+**記住餘數的機器**：要辨識「二進位值是 7 的倍數」，不能記住整個數（數字可以無限大，狀態卻只有有限個），只要記**目前讀到的值除以 7 的餘數**就夠了。
+
+二進位從左邊讀：目前的值是 $v$，再讀一個位元 $b$，新的值是 ${2v+b}$（全部往左移一位，再加上 $b$）。例：讀 1、1、0，值依序是 1、${2\cdot1+1}=3$、${2\cdot3+0}=6$，也就是 $110_2=6$。
+
+餘數也照這樣算：如果 $v\equiv r\pmod7$，則 ${2v+b}\equiv{2r+b}\pmod7$。所以新的餘數只要用舊的餘數算：$\delta(r,b)={(2r+b)\bmod7}$。
+
+<div id="ex-105-q7"></div>
+
+!!! example "105 Q7（15）"
+    <div class="en-q" markdown="1">
+
+    7\. (15) Let $L$ be the set of binary strings whose values are multiple of 7, (namely, $L=\{0,111,1110,10101,\dots\}$). Design a finite state machine $M=(Q,\Sigma,\delta,q_0,F)$ to recognize the language $L$. Although no formal proof is required, you should explain why your machine $M$ accepts only strings in $L$, and every binary string in $L$ is accepted by $M$.
+
+    </div>
+
+    **這題在問什麼**　$L$ 是「二進位值是 7 的倍數」的 0/1 字串：0（值 0）、111（7）、1110（14）、10101（21）……要設計一台有限自動機 $M={(Q,\Sigma,\delta,q_0,F)}$（上面的五元組）辨識 $L$，並說明兩件事：$M$ 接受的字串都在 $L$ 裡（accepts only strings in $L$），而且 $L$ 的每個字串都會被 $M$ 接受。不用正式證明，但要解釋清楚。
+
+    **怎麼解**
+
+    1. 狀態記「目前的值 mod 7」：$Q=\{q_0,\dots,q_6\}$，$q_r$ 表示餘數是 $r$。
+    2. 讀一個位元 $b$：值變成 ${2v+b}$，餘數變成 ${(2r+b)\bmod7}$。
+    3. 還沒讀的時候值當成 0，起始狀態 $q_0$；接受狀態是餘數 0。
+    4. 解釋：讀完以後所在的狀態，剛好是整個字串的值 mod 7。
+
+    **詳解**　$Q=\{q_0,q_1,\dots,q_6\}$，$\Sigma=\{0,1\}$，起始狀態 $q_0$，$F=\{q_0\}$，$\delta{(q_r,b)}=q_{(2r+b)\bmod7}$：
+
+    | 狀態 | 讀 0 | 讀 1 |
+    |---|---|---|
+    | $q_0$（起始、接受） | $q_0$ | $q_1$ |
+    | $q_1$ | $q_2$ | $q_3$ |
+    | $q_2$ | $q_4$ | $q_5$ |
+    | $q_3$ | $q_6$ | $q_0$ |
+    | $q_4$ | $q_1$ | $q_2$ |
+    | $q_5$ | $q_3$ | $q_4$ |
+    | $q_6$ | $q_5$ | $q_6$ |
+
+    **走一次題目的例子** 10101（值 21）：
+
+    $$q_0\xrightarrow{1}q_1\xrightarrow{0}q_2\xrightarrow{1}q_5\xrightarrow{0}q_3\xrightarrow{1}q_0$$
+
+    停在 $q_0$，接受。
+
+    **為什麼正確**：每讀一個位元，狀態的下標都等於「到目前為止讀到的值 mod 7」。一開始還沒讀，值當成 0，機器在 $q_0$；如果讀到值 $v$ 時在 $q_r$（$r=v\bmod7$），再讀 $b$，值變成 ${2v+b}$，機器到 $q_{(2r+b)\bmod7}$，下標正好是 ${(2v+b)\bmod7}$。所以讀完整個字串時，停在 $q_0$ ⇔ 值是 7 的倍數：
+
+    - **接受的都在 $L$ 裡**：停在 $q_0$，表示值 mod 7 是 0，是 7 的倍數。
+    - **$L$ 的都會被接受**：值是 7 的倍數，mod 7 是 0，一定停在 $q_0$。
+
+    **空字串**：這台機器什麼都沒讀時就在 $q_0$，會接受空字串。空字串不算二進位數；如果要排除它，另外加一個起始狀態 $s$（不是接受狀態），$\delta(s,0)=q_0$、$\delta(s,1)=q_1$。
+
+    **答案**：上面 7 個狀態的機器，$q_0$ 是起始狀態，也是唯一的接受狀態。
+
 ### 8.2 觀念小考 {#u8-concept}
 
 選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。
@@ -7887,6 +9360,39 @@ $$\begin{aligned}&E_k=1+\frac12E_{k-1}+\frac12E_{k+1}\\&E_0=E_N=0\end{aligned}$$
     ${1001-350+0}=651$。分母是 5 次擲骰的全部結果 $6^5=7776$（每次 6 種、有順序）。
 
     **答案**：$\dfrac{651}{6^5}=\dfrac{651}{7776}$，約分是 $\dfrac{217}{2592}\approx0.0837$。
+
+<div id="ex-110-q5"></div>
+
+!!! example "110 Q5（10%）"
+    <div class="en-q" markdown="1">
+
+    5\. [10%] If a fair die is rolled 11 times, what is the probability that the sum of the rolls is 35?
+
+    </div>
+
+    **這題在問什麼**　公平的骰子擲 11 次，點數總和剛好是 35 的機率。跟上面的 [115 B1](#ex-115-b1) 同一種題目，只是次數和總和變大，排容要做更多項。
+
+    **怎麼解**
+
+    1. 分母：11 次擲骰的全部結果，$6^{11}$ 種。
+    2. 分子：${x_1+\cdots+x_{11}}=35$、$1\le x_i\le6$ 的解數。令 $y_i={x_i-1}$：${y_1+\cdots+y_{11}}=24$、$0\le y_i\le5$。
+    3. 排容：指定 $k$ 個 $y_i\ge6$，先各塞 6，剩下 ${24-6k}$ 分給 11 個變數；$6\times4=24$，所以 $k$ 最多到 4。
+
+    **詳解**　指定 $k$ 個變數超過上限，剩下 ${24-6k}$ 顆星、10 根隔板，有 $\binom{34-6k}{10}$ 種；挑哪 $k$ 個有 $\binom{11}{k}$ 種：
+
+    | $k$ | $\binom{11}{k}$ | $\binom{34-6k}{10}$ | 乘積 |
+    |---|---|---|---|
+    | 0 | 1 | 131128140 | 131128140 |
+    | 1 | 11 | 13123110 | 144354210 |
+    | 2 | 55 | 646646 | 35565530 |
+    | 3 | 165 | 8008 | 1321320 |
+    | 4 | 330 | 1 | 330 |
+
+    正負交替相加：
+
+    $$\begin{aligned}&131128140-144354210\\&\quad+35565530-1321320+330\\&=21018470\end{aligned}$$
+
+    **答案**：$\dfrac{21018470}{6^{11}}=\dfrac{10509235}{181398528}\approx0.0579$。
 
 <div id="ex-115-a10"></div>
 
