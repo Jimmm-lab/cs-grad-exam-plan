@@ -775,6 +775,72 @@ CPU 從行程 P0 換到 P1 的過程：
 
 #### warm cache 和 processor affinity（115 Q2b）
 
+**cache 是什麼**：CPU 算得非常快，主記憶體相對慢很多，如果每次都到記憶體拿資料，CPU 大部分時間都在等。所以 CPU 旁邊有一塊又小又快的記憶體，叫 **cache**，放「最近用過的資料」的副本。要用的資料剛好在 cache 裡叫 **cache hit**，很快；不在裡面叫 **cache miss**，要回主記憶體拿，慢很多，拿回來會順便放進 cache，下次再用就快了。
+
+**多核心時，每個 core 有自己的 cache**：現在的 CPU 有好幾個 core，每個 core 通常有自己私有的 cache（L1、L2），大家共用同一個主記憶體。
+
+<figure class="fig">
+<svg viewBox="0 0 360 252" role="img" aria-label="processor affinity：P 原本在 core 0 跑，core 0 的 cache 裡都是 P 的資料，是 warm cache；P 被搬到 core 1，core 1 的 cache 裡只有別人的資料，是 cold cache，一開始一直 miss，要回主記憶體拿。">
+<text x="95" y="13" text-anchor="middle" dominant-baseline="central" class="sm">P 原本在 core 0 跑</text>
+<text x="265" y="13" text-anchor="middle" dominant-baseline="central" class="sm">P 被搬到 core 1</text>
+<rect class="box" x="30" y="28" width="130" height="38" rx="8"/>
+<text x="70" y="47" text-anchor="middle" dominant-baseline="central">core 0</text>
+<rect class="box" x="200" y="28" width="130" height="38" rx="8"/>
+<text x="240" y="47" text-anchor="middle" dominant-baseline="central">core 1</text>
+<circle class="da" cx="130" cy="47" r="12"/>
+<text x="130" y="47" text-anchor="middle" dominant-baseline="central" class="sm">P</text>
+<circle class="fa" cx="300" cy="47" r="12"/>
+<text x="300" y="47" text-anchor="middle" dominant-baseline="central">P</text>
+<line class="arw-a" x1="163" y1="47" x2="188" y2="47"/>
+<polygon class="ah-a" points="197,47 188,52 188,42"/>
+<line class="ax" x1="95" y1="66" x2="95" y2="80"/>
+<line class="ax" x1="265" y1="66" x2="265" y2="80"/>
+<rect class="box" x="30" y="80" width="130" height="84" rx="8"/>
+<text x="95" y="95" text-anchor="middle" dominant-baseline="central" class="sm">core 0 的 cache</text>
+<rect class="box" x="200" y="80" width="130" height="84" rx="8"/>
+<text x="265" y="95" text-anchor="middle" dominant-baseline="central" class="sm">core 1 的 cache</text>
+<rect class="fc" x="41" y="108" width="24" height="22" rx="3"/>
+<text x="53" y="119" text-anchor="middle" dominant-baseline="central" class="sm tc">P</text>
+<rect class="box" x="211" y="108" width="24" height="22" rx="3"/>
+<text x="223" y="119" text-anchor="middle" dominant-baseline="central" class="sm">Q</text>
+<rect class="fc" x="69" y="108" width="24" height="22" rx="3"/>
+<text x="81" y="119" text-anchor="middle" dominant-baseline="central" class="sm tc">P</text>
+<rect class="box" x="239" y="108" width="24" height="22" rx="3"/>
+<text x="251" y="119" text-anchor="middle" dominant-baseline="central" class="sm">R</text>
+<rect class="fc" x="97" y="108" width="24" height="22" rx="3"/>
+<text x="109" y="119" text-anchor="middle" dominant-baseline="central" class="sm tc">P</text>
+<rect class="box" x="267" y="108" width="24" height="22" rx="3"/>
+<text x="279" y="119" text-anchor="middle" dominant-baseline="central" class="sm">Q</text>
+<rect class="fc" x="125" y="108" width="24" height="22" rx="3"/>
+<text x="137" y="119" text-anchor="middle" dominant-baseline="central" class="sm tc">P</text>
+<rect class="box" x="295" y="108" width="24" height="22" rx="3"/>
+<text x="307" y="119" text-anchor="middle" dominant-baseline="central" class="sm">R</text>
+<text x="95" y="147" text-anchor="middle" dominant-baseline="central" class="sm tc">warm：都是 P 的資料</text>
+<text x="265" y="147" text-anchor="middle" dominant-baseline="central" class="sm tt">cold：沒有 P 的資料</text>
+<line class="ax" x1="50" y1="164" x2="50" y2="208"/>
+<line class="arw-b" x1="312" y1="208" x2="312" y2="175"/>
+<polygon class="ah-b" points="312,166 316.9,175 307.1,175"/>
+<text x="304" y="188" text-anchor="end" dominant-baseline="central" class="sm">miss，回記憶體拿</text>
+<rect class="box" x="30" y="208" width="300" height="34" rx="8"/>
+<text x="180" y="225" text-anchor="middle" dominant-baseline="central">主記憶體（大、慢）</text>
+</svg>
+<figcaption>P 在 core 0 跑了一陣子，core 0 的 cache 裝的都是 P 的資料（warm）。搬到 core 1 之後，core 1 的 cache 只有別人（Q、R）的資料（cold），P 一開始幾乎每次都 miss，要回主記憶體拿。</figcaption>
+</figure>
+
+- **warm cache（熱的 cache）**：process P 在 core 0 上跑了一陣子，它常用的資料都已經在 core 0 的 cache 裡，之後的存取大多 hit，跑得很快。
+- **換 core 的代價**：P 被排程器搬到 core 1。core 1 的 cache 裡沒有 P 的資料（cold），剛開始幾乎每次都 miss，要一筆一筆從主記憶體重新載入（repopulate）；core 0 的 cache 裡那些 P 的資料也用不到了，要作廢（invalidate）。之前累積的「熱度」全部白費。
+
+**processor affinity（處理器親和性）**：既然搬家很貴，排程器就盡量讓 process 留在它跑過的那顆 core 上，好像 process 對那顆 core 有「親和性」。
+
+| | 意思 |
+|---|---|
+| **soft affinity** | 作業系統盡量不搬，但不保證，負載太不平均時還是可能搬 |
+| **hard affinity** | process 自己指定只能在哪幾顆 core 上跑，作業系統一定照做 |
+
+Linux 兩種都有：排程器預設是 soft affinity；程式可以呼叫 `sched_setaffinity()` 指定 hard affinity。
+
+affinity 和**負載平衡**（load balancing）會互相拉扯：為了平衡，把 process 搬到比較閒的 core，就要付出 cache 變冷的代價。
+
 <div id="ex-115-q2b"></div>
 
 !!! example "115 Q2b（4%）"
@@ -820,6 +886,69 @@ CPU 從行程 P0 換到 P1 的過程：
 </div>
 
 #### 兩種 IPC 模型（114 Q6b、107 Q1(1)）
+
+不同的 process 各有自己的位址空間（[1.0 的表](#u1-0)：程式碼、全域變數、heap 各自一份），A 寫進自己變數的值，B 看不到。process 之間要交換資料，就要作業系統幫忙，這叫 **IPC**（inter-process communication，行程間通訊）。基本的做法有兩種：
+
+<figure class="fig">
+<svg viewBox="0 0 360 232" role="img" aria-label="兩種 IPC 模型。左邊 shared memory：A、B 共用一塊共享區，A 寫、B 讀，只有建立共享區時找 kernel。右邊 message passing：A 呼叫 send 把訊息交給 kernel，B 呼叫 receive 從 kernel 拿，每次傳都要 system call。">
+<text x="92" y="12" text-anchor="middle" dominant-baseline="central">shared memory</text>
+<rect class="fb" x="20" y="30" width="64" height="30" rx="6"/>
+<text x="52" y="45" text-anchor="middle" dominant-baseline="central">A</text>
+<rect class="fb" x="100" y="30" width="64" height="30" rx="6"/>
+<text x="132" y="45" text-anchor="middle" dominant-baseline="central">B</text>
+<rect class="fc" x="30" y="98" width="124" height="34" rx="6"/>
+<text x="92" y="115" text-anchor="middle" dominant-baseline="central">共享區</text>
+<line class="arw-c" x1="52" y1="60" x2="52" y2="88"/>
+<polygon class="ah-c" points="52,97 47,88 57,88"/>
+<text x="45" y="79" text-anchor="end" dominant-baseline="central" class="sm">寫</text>
+<line class="arw-c" x1="132" y1="98" x2="132" y2="70"/>
+<polygon class="ah-c" points="132,61 136.9,70 127,70"/>
+<text x="139" y="79" text-anchor="start" dominant-baseline="central" class="sm">讀</text>
+<line class="dash" x1="92" y1="132" x2="92" y2="164"/>
+<text x="98" y="148" text-anchor="start" dominant-baseline="central" class="sm">只在建立時</text>
+<rect class="box" x="20" y="164" width="144" height="32" rx="6"/>
+<text x="92" y="180" text-anchor="middle" dominant-baseline="central" class="sm">kernel</text>
+<text x="92" y="216" text-anchor="middle" dominant-baseline="central" class="sm">建好後直接讀寫</text>
+<text x="268" y="12" text-anchor="middle" dominant-baseline="central">message passing</text>
+<rect class="fb" x="196" y="30" width="64" height="30" rx="6"/>
+<text x="228" y="45" text-anchor="middle" dominant-baseline="central">A</text>
+<rect class="fb" x="276" y="30" width="64" height="30" rx="6"/>
+<text x="308" y="45" text-anchor="middle" dominant-baseline="central">B</text>
+<rect class="box" x="196" y="140" width="144" height="56" rx="6"/>
+<text x="268" y="155" text-anchor="middle" dominant-baseline="central" class="sm">kernel</text>
+<rect class="fk" x="241" y="168" width="16" height="14" rx="2"/>
+<rect class="fk" x="260" y="168" width="16" height="14" rx="2"/>
+<rect class="fk" x="279" y="168" width="16" height="14" rx="2"/>
+<line class="arw-b" x1="228" y1="60" x2="228" y2="130"/>
+<polygon class="ah-b" points="228,139 223.1,130 232.9,130"/>
+<text x="234" y="88" text-anchor="start" dominant-baseline="central" class="sm mono">send</text>
+<line class="arw-b" x1="308" y1="140" x2="308" y2="70"/>
+<polygon class="ah-b" points="308,61 312.9,70 303.1,70"/>
+<text x="302" y="114" text-anchor="end" dominant-baseline="central" class="sm mono">receive</text>
+<text x="268" y="216" text-anchor="middle" dominant-baseline="central" class="sm">每次傳都要 system call</text>
+</svg>
+<figcaption>左：A、B 共用一塊記憶體，建好之後直接讀寫，不用經過 kernel。右：每傳一次訊息都要呼叫 send、receive，由 kernel 把訊息複製過去。</figcaption>
+</figure>
+
+**shared memory（共享記憶體）**
+
+1. A 呼叫 system call，請 kernel 建立一塊共享區；B 也呼叫 system call，把同一塊接到自己的位址空間。
+2. 之後 A 直接把資料寫進這一塊，B 直接讀，就像讀寫自己的變數，**不用再經過 kernel**。
+3. 麻煩在同步：兩個 process 同時寫同一個位置會亂掉（race condition），要自己用 semaphore、mutex 這類工具協調（[單元 2](#u2)）。
+
+**message passing（訊息傳遞）**
+
+1. A 呼叫 `send(B, 訊息)`，kernel 把訊息複製一份，放進要給 B 的佇列。
+2. B 呼叫 `receive(A, 訊息)`，kernel 把訊息複製給 B。
+3. 每傳一次都要 system call、都要複製，比較慢；但資料一份一份交給 kernel 轉送，不會兩邊同時改同一塊記憶體，不用處理衝突。兩台電腦之間沒有共用的記憶體，只能傳訊息，所以分散式系統用的是這一種。
+
+| | shared memory | message passing |
+|---|---|---|
+| 怎麼傳 | 直接讀寫同一塊記憶體 | 透過 kernel 的 send、receive |
+| 什麼時候要 system call | 只有建立共享區時 | 每次傳都要 |
+| 速度 | 快，適合大量資料 | 慢，適合少量資料 |
+| 衝突、同步 | 要自己處理 | 不用處理衝突 |
+| 不同電腦之間 | 不行 | 可以 |
 
 <div id="ex-114-q6b"></div>
 
@@ -4761,6 +4890,70 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 
 #### n 個 process 搶 m 份資源
 
+這類題目問的是：**不管大家用什麼順序申請**，系統都不會死結。所以要想**最壞的順序**，看最壞的時候會不會卡住。
+
+先假設：每個 process 最多要 $k$ 份資源、一次申請一份，拿滿 $k$ 份就能做完，做完把手上的全部還回來。
+
+**死結時是什麼樣子**：每個 process 都卡住，表示每個人都還沒拿滿（手上最多 $k-1$ 份），而且池子裡一份都不剩（有剩的話，就能給某個人）。所以死結時，大家手上加起來就是全部的 $m$ 份資源，而且最多只有 ${n(k-1)}$ 份。
+
+反過來說，只要資源總數 $m$ 比 ${n(k-1)}$ 多，大家都只差一份的時候，池子裡還剩至少一份；給某個人，他湊滿 $k$ 份做完、還回來，其他人就能一個接一個做完：
+
+$${n(k-1)+1\le m}\quad\Rightarrow\quad\text{一定不會死結}$$
+
+**小例子**：4 份資源，每個 process 最多要 2 份，也就是 $k=2$。
+
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="資源池：上面 3 個 process、4 份資源，每人各拿 1 份還剩 1 份，給 P3 湊滿 2 份，不會死結；下面 4 個 process、4 份資源，每人各拿 1 份，池子空了，大家都在等第 2 份，死結。">
+<text x="12" y="10" text-anchor="start" dominant-baseline="central" class="sm">3 個 process，4 份資源（每人最多要 2 份）</text>
+<text x="23" y="40" text-anchor="middle" dominant-baseline="central" class="sm">P1</text>
+<rect class="fb" x="36" y="31" width="16" height="18" rx="3"/>
+<rect class="dash" x="54" y="31" width="16" height="18" rx="3"/>
+<text x="85" y="40" text-anchor="middle" dominant-baseline="central" class="sm">P2</text>
+<rect class="fb" x="98" y="31" width="16" height="18" rx="3"/>
+<rect class="dash" x="116" y="31" width="16" height="18" rx="3"/>
+<text x="147" y="40" text-anchor="middle" dominant-baseline="central" class="sm">P3</text>
+<rect class="fb" x="160" y="31" width="16" height="18" rx="3"/>
+<rect class="dash" x="178" y="31" width="16" height="18" rx="3"/>
+<text x="308" y="13" text-anchor="middle" dominant-baseline="central" class="sm">池子</text>
+<rect class="box" x="270" y="22" width="76" height="36" rx="8"/>
+<rect class="fc" x="300" y="31" width="16" height="18" rx="3"/>
+<text x="308" y="70" text-anchor="middle" dominant-baseline="central" class="sm tc">剩 1 份</text>
+<line class="arw-c" x1="269" y1="40" x2="208" y2="40"/>
+<polygon class="ah-c" points="199,40 208,35 208,45"/>
+<text x="234" y="28" text-anchor="middle" dominant-baseline="central" class="sm tc">給 P3</text>
+<text x="150" y="76" text-anchor="middle" dominant-baseline="central" class="sm tc">P3 湊滿 2 份，做完還回 2 份</text>
+<line class="ax" x1="12" y1="100" x2="348" y2="100"/>
+<text x="12" y="118" text-anchor="start" dominant-baseline="central" class="sm">4 個 process，4 份資源</text>
+<text x="23" y="148" text-anchor="middle" dominant-baseline="central" class="sm">P1</text>
+<rect class="fb" x="36" y="139" width="16" height="18" rx="3"/>
+<rect class="dash" x="54" y="139" width="16" height="18" rx="3"/>
+<text x="62" y="166" text-anchor="middle" dominant-baseline="central" class="sm tt">等</text>
+<text x="85" y="148" text-anchor="middle" dominant-baseline="central" class="sm">P2</text>
+<rect class="fb" x="98" y="139" width="16" height="18" rx="3"/>
+<rect class="dash" x="116" y="139" width="16" height="18" rx="3"/>
+<text x="124" y="166" text-anchor="middle" dominant-baseline="central" class="sm tt">等</text>
+<text x="147" y="148" text-anchor="middle" dominant-baseline="central" class="sm">P3</text>
+<rect class="fb" x="160" y="139" width="16" height="18" rx="3"/>
+<rect class="dash" x="178" y="139" width="16" height="18" rx="3"/>
+<text x="186" y="166" text-anchor="middle" dominant-baseline="central" class="sm tt">等</text>
+<text x="209" y="148" text-anchor="middle" dominant-baseline="central" class="sm">P4</text>
+<rect class="fb" x="222" y="139" width="16" height="18" rx="3"/>
+<rect class="dash" x="240" y="139" width="16" height="18" rx="3"/>
+<text x="248" y="166" text-anchor="middle" dominant-baseline="central" class="sm tt">等</text>
+<text x="308" y="121" text-anchor="middle" dominant-baseline="central" class="sm">池子</text>
+<rect class="box" x="270" y="130" width="76" height="36" rx="8"/>
+<text x="308" y="148" text-anchor="middle" dominant-baseline="central" class="tt">空</text>
+<text x="308" y="178" text-anchor="middle" dominant-baseline="central" class="sm tt">剩 0 份</text>
+<text x="130" y="186" text-anchor="middle" dominant-baseline="central" class="sm tt">誰都湊不到第 2 份：死結</text>
+</svg>
+<figcaption>藍色是已經拿到的那 1 份，虛線格是還在等的第 2 份。上：最壞也還剩 1 份，給誰都能讓他做完、還回 2 份。下：池子空了，每個人都在等。</figcaption>
+</figure>
+
+- **3 個 process**：最壞是 3 人各拿 1 份，用掉 3 份，池子還剩 1 份。給 P3，P3 湊滿 2 份做完、還回 2 份，P1、P2 接著做完。${3\times1+1=4\le4}$，不會死結。
+- **4 個 process**：4 人各拿 1 份，4 份全部用完，每個人都在等第 2 份，死結。${4\times1+1=5>4}$。
+
+所以 4 份資源、每人最多 2 份時，最多 3 個 process 能保證不死結。
+
 <div id="ex-103-q1"></div>
 
 !!! example "103 Q1（10%）"
@@ -4805,6 +4998,73 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
 </div>
 
 #### 哲學家：筷子放在中間
+
+**原本的哲學家問題**：5 位哲學家圍著圓桌，每兩人中間放一支筷子，共 5 支。哲學家想吃飯時，要拿起**左右兩邊**的筷子（一次拿一支），吃完再放回去。
+
+如果 5 個人同時肚子餓、同時先拿起左手邊那支，每個人手上都有一支、都在等另一支，可是那一支在隔壁的人手上，誰也不會放手，就死結了：[3.0](#u3-0) 的四個條件全部成立，等待繞成一圈。
+
+<figure class="fig">
+<svg viewBox="0 0 360 246" role="img" aria-label="哲學家用餐。左：5 人圍桌，每兩人中間一支筷子，每個人都拿起一支、等隔壁手上那支，等待繞成一圈，死結。右：筷子全部放在中間，5 人各拿 1 支、中間 0 支，誰都湊不到兩支，死結。">
+<circle class="box" cx="90" cy="118" r="30"/>
+<line class="la" x1="104.6" y1="85.1" x2="109.9" y2="73.2" style="stroke-width:4.5;stroke-linecap:round"/>
+<line class="la" x1="125.8" y1="121.8" x2="138.7" y2="123.1" style="stroke-width:4.5;stroke-linecap:round"/>
+<line class="la" x1="97.5" y1="153.2" x2="100.2" y2="165.9" style="stroke-width:4.5;stroke-linecap:round"/>
+<line class="la" x1="58.8" y1="136" x2="47.6" y2="142.5" style="stroke-width:4.5;stroke-linecap:round"/>
+<line class="la" x1="63.2" y1="93.9" x2="53.6" y2="85.2" style="stroke-width:4.5;stroke-linecap:round"/>
+<polygon class="ah" style="fill:var(--trap)" points="36.1,85.2 40,76.9 45.1,84"/>
+<path class="ln" style="stroke:var(--trap);stroke-width:2;fill:none;stroke-dasharray:5 4" d="M76.2,56 L42.6,80.5"/>
+<polygon class="ah" style="fill:var(--trap)" points="104.6,56.6 113.6,57.7 108.4,64.8"/>
+<path class="ln" style="stroke:var(--trap);stroke-width:2;fill:none;stroke-dasharray:5 4" d="M144.7,85.8 L111,61.3"/>
+<polygon class="ah" style="fill:var(--trap)" points="152.9,112.9 154.6,121.8 146.3,119.1"/>
+<path class="ln" style="stroke:var(--trap);stroke-width:2;fill:none;stroke-dasharray:5 4" d="M137.6,160.1 L150.4,120.5"/>
+<polygon class="ah" style="fill:var(--trap)" points="114.3,176.2 106.3,180.6 106.3,171.8"/>
+<path class="ln" style="stroke:var(--trap);stroke-width:2;fill:none;stroke-dasharray:5 4" d="M64.7,176.2 L106.3,176.2"/>
+<polygon class="ah" style="fill:var(--trap)" points="42.1,159.1 35.5,152.9 43.8,150.2"/>
+<path class="ln" style="stroke:var(--trap);stroke-width:2;fill:none;stroke-dasharray:5 4" d="M26.8,111.9 L39.6,151.5"/>
+<circle class="fb" cx="90" cy="46" r="14"/>
+<text x="90" y="46" text-anchor="middle" dominant-baseline="central" class="sm mono">1</text>
+<circle class="fb" cx="158.5" cy="95.8" r="14"/>
+<text x="158.5" y="95.8" text-anchor="middle" dominant-baseline="central" class="sm mono">2</text>
+<circle class="fb" cx="132.3" cy="176.2" r="14"/>
+<text x="132.3" y="176.2" text-anchor="middle" dominant-baseline="central" class="sm mono">3</text>
+<circle class="fb" cx="47.7" cy="176.2" r="14"/>
+<text x="47.7" y="176.2" text-anchor="middle" dominant-baseline="central" class="sm mono">4</text>
+<circle class="fb" cx="21.5" cy="95.8" r="14"/>
+<text x="21.5" y="95.8" text-anchor="middle" dominant-baseline="central" class="sm mono">5</text>
+<circle class="box" cx="270" cy="118" r="30"/>
+<line class="la" x1="284.6" y1="85.1" x2="289.9" y2="73.2" style="stroke-width:4.5;stroke-linecap:round"/>
+<line class="la" x1="305.8" y1="121.8" x2="318.7" y2="123.1" style="stroke-width:4.5;stroke-linecap:round"/>
+<line class="la" x1="277.5" y1="153.2" x2="280.2" y2="165.9" style="stroke-width:4.5;stroke-linecap:round"/>
+<line class="la" x1="238.8" y1="136" x2="227.6" y2="142.5" style="stroke-width:4.5;stroke-linecap:round"/>
+<line class="la" x1="243.2" y1="93.9" x2="233.6" y2="85.2" style="stroke-width:4.5;stroke-linecap:round"/>
+<text x="270" y="118" text-anchor="middle" dominant-baseline="central" class="sm tt">0 支</text>
+<circle class="fb" cx="270" cy="46" r="14"/>
+<text x="270" y="46" text-anchor="middle" dominant-baseline="central" class="sm mono">1</text>
+<circle class="fb" cx="338.5" cy="95.8" r="14"/>
+<text x="338.5" y="95.8" text-anchor="middle" dominant-baseline="central" class="sm mono">2</text>
+<circle class="fb" cx="312.3" cy="176.2" r="14"/>
+<text x="312.3" y="176.2" text-anchor="middle" dominant-baseline="central" class="sm mono">3</text>
+<circle class="fb" cx="227.7" cy="176.2" r="14"/>
+<text x="227.7" y="176.2" text-anchor="middle" dominant-baseline="central" class="sm mono">4</text>
+<circle class="fb" cx="201.5" cy="95.8" r="14"/>
+<text x="201.5" y="95.8" text-anchor="middle" dominant-baseline="central" class="sm mono">5</text>
+<text x="90" y="14" text-anchor="middle" dominant-baseline="central">每兩人中間一支</text>
+<text x="270" y="14" text-anchor="middle" dominant-baseline="central">全部放在中間</text>
+<text x="90" y="214" text-anchor="middle" dominant-baseline="central" class="sm">每人拿一支，等隔壁那支</text>
+<text x="90" y="233" text-anchor="middle" dominant-baseline="central" class="sm tt">等待繞成一圈：死結</text>
+<text x="270" y="214" text-anchor="middle" dominant-baseline="central" class="sm">每人一支，中間 0 支</text>
+<text x="270" y="233" text-anchor="middle" dominant-baseline="central" class="sm tt">誰都湊不到兩支：死結</text>
+</svg>
+<figcaption>紅色短線是每個人手上的那一支筷子。左：虛線箭頭是「在等誰手上的筷子」，繞成一圈就是死結。右：筷子放在中間時，危險的狀態是每人都拿著一支、中間一支都不剩。</figcaption>
+</figure>
+
+**筷子放在中間的版本**：筷子不再固定在兩人之間，全部放在桌子中央，任何兩支都能用。這就變成上面「n 個 process 搶 m 份資源」的情況：5 支筷子是一個資源池，5 位哲學家每人最多要 2 支。
+
+- 用上面的條件：${5\times(2-1)+1=6>5}$，不保證不死結。最壞的順序就是右邊那張圖：5 人各拿 1 支，中間一支都不剩。
+- 所以不能讓大家隨便拿，要在**每一次申請時檢查**，像 Banker's algorithm（[3.0](#u3-0)）一樣：先假裝給出去，看看給了之後，是不是**還有人能湊滿兩支、吃完放回來**；有才給，沒有就讓他先等。
+- 判斷只需要看目前的狀態：每個人手上有幾支、桌上還剩幾支。
+
+下面這題要你把這個檢查寫成一條簡單的規則：什麼情況下給出去，會走到「每人一支、桌上沒有」的狀態。
 
 <div id="ex-100-q3"></div>
 
@@ -5963,7 +6223,60 @@ $$0.999\times100+0.001\times10^7\approx10100\text{ ns}$$
 
 #### 位址繫結：什麼時候決定放在哪裡（112 Q6a）
 
-程式裡的變數、函式一開始只是名字（例如 `count`），要變成真正的記憶體位址，這個「決定位址」的動作叫 **binding**。差別在什麼時候做：
+程式裡的變數、函式一開始只是名字（例如 `count`），要變成真正的記憶體位址，這個「決定位址」的動作叫 **binding**（繫結）。
+
+一支程式從寫好到真正執行，要經過好幾關：
+
+<figure class="fig">
+<svg viewBox="0 0 360 350" role="img" aria-label="一支程式從原始碼到執行：compiler 產生目的檔，linker 接成執行檔，loader 載入記憶體，CPU 執行時存取 count。位址可以在 compile time、load time、execution time 三個地方決定。">
+<rect class="box" x="12" y="8" width="144" height="28" rx="6"/>
+<text x="84" y="22" text-anchor="middle" dominant-baseline="central" class="sm">原始碼</text>
+<rect class="box" x="12" y="84" width="144" height="28" rx="6"/>
+<text x="84" y="98" text-anchor="middle" dominant-baseline="central" class="sm">目的檔（.o）</text>
+<rect class="box" x="12" y="160" width="144" height="28" rx="6"/>
+<text x="84" y="174" text-anchor="middle" dominant-baseline="central" class="sm">執行檔（在磁碟上）</text>
+<rect class="box" x="12" y="236" width="144" height="28" rx="6"/>
+<text x="84" y="250" text-anchor="middle" dominant-baseline="central" class="sm">記憶體裡的 process</text>
+<rect class="fb" x="12" y="312" width="144" height="28" rx="6"/>
+<text x="84" y="326" text-anchor="middle" dominant-baseline="central" class="sm">CPU 存取 count</text>
+<line class="arw" x1="84" y1="36" x2="84" y2="74"/>
+<polygon class="ah" points="84,83 79,74 89,74"/>
+<text x="92" y="60" text-anchor="start" dominant-baseline="central" class="sm">compiler</text>
+<line class="arw" x1="84" y1="112" x2="84" y2="150"/>
+<polygon class="ah" points="84,159 79,150 89,150"/>
+<text x="92" y="136" text-anchor="start" dominant-baseline="central" class="sm">linker</text>
+<line class="arw" x1="84" y1="188" x2="84" y2="226"/>
+<polygon class="ah" points="84,235 79,226 89,226"/>
+<text x="92" y="212" text-anchor="start" dominant-baseline="central" class="sm">loader</text>
+<line class="arw" x1="84" y1="264" x2="84" y2="302"/>
+<polygon class="ah" points="84,311 79,302 89,302"/>
+<text x="92" y="288" text-anchor="start" dominant-baseline="central" class="sm">執行</text>
+<text x="196" y="22" text-anchor="start" dominant-baseline="central" class="sm">count 只是一個名字</text>
+<rect class="fk" x="196" y="48" width="120" height="24" rx="6"/>
+<text x="256" y="60" text-anchor="middle" dominant-baseline="central" class="sm">compile time</text>
+<text x="196" y="85" text-anchor="start" dominant-baseline="central" class="sm tk">編譯時就寫死位址</text>
+<rect class="fk" x="196" y="200" width="120" height="24" rx="6"/>
+<text x="256" y="212" text-anchor="middle" dominant-baseline="central" class="sm">load time</text>
+<text x="196" y="237" text-anchor="start" dominant-baseline="central" class="sm tk">載入時才算出位址</text>
+<rect class="fk" x="196" y="276" width="120" height="24" rx="6"/>
+<text x="256" y="288" text-anchor="middle" dominant-baseline="central" class="sm">execution time</text>
+<text x="196" y="313" text-anchor="start" dominant-baseline="central" class="sm tk">每次存取才轉換</text>
+</svg>
+<figcaption>右邊三個標籤是可以決定 count 位址的時間點：越下面越晚決定，程式也越能搬家。</figcaption>
+</figure>
+
+1. **compiler（編譯器）**：把原始碼翻成機器碼，產生目的檔（object file）。
+2. **linker（連結器）**：把好幾個目的檔和函式庫接在一起，產生執行檔，放在磁碟上。
+3. **loader（載入器）**：要執行時，把執行檔從磁碟搬進記憶體，變成一個 process。
+4. **CPU 執行**：每一次讀寫 `count`，都要送出一個位址。
+
+假設 `count` 在程式裡的第 14 個 byte。`count` 的實際位址可以在三個時間點決定：
+
+| 什麼時候決定 | 程式裡的 `count` 長什麼樣子 | 程式能不能搬家 |
+|---|---|---|
+| compile time | 編譯器已經知道程式會從 1000 開始放，直接寫死 1014 | 不能，起點一改就要重新編譯 |
+| load time | 只寫「從程式開頭算第 14 個 byte」；loader 把程式放在 5000，才改成 5014 | 載入後不能，要搬就要重新載入 |
+| execution time | 一直保持「第 14 個 byte」；每次存取時，硬體才加上程式現在的起點 | 可以，執行到一半搬走也沒關係 |
 
 <div id="ex-112-q6a"></div>
 
@@ -6219,6 +6532,71 @@ inverted page table 反過來：**整個系統只有一張**，**每個實體 fr
 
 real-time system 最在意的是**時間可以預測**：一定要在期限內做完。
 
+一般的電腦在意**平均**快不快；即時系統（例如煞車、心律調節器）在意的是**最慢的那一次**會不會超過期限。所以位址轉換除了要快，每次花的時間還要**固定、可以事先算出來**。
+
+把邏輯位址轉成實體位址，可以做得很少，也可以做得很多：
+
+<figure class="fig">
+<svg viewBox="0 0 360 234" role="img" aria-label="即時系統的三種位址轉換。1 不轉換：CPU 送出 2000 直接到記憶體。2 relocation register：CPU 送出 123，加上 1877 變成 2000。3 完整的 paging：TLB hit 直接到記憶體；miss 要查 page table，page fault 還要讀磁碟。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">1 不轉換：時間固定，最快</text>
+<rect class="box" x="8" y="26" width="48" height="28" rx="6"/>
+<text x="32" y="40" text-anchor="middle" dominant-baseline="central">CPU</text>
+<line class="arw-c" x1="56" y1="40" x2="286" y2="40"/>
+<polygon class="ah-c" points="295,40 286,45 286,35"/>
+<text x="176" y="30" text-anchor="middle" dominant-baseline="central" class="k">2000</text>
+<rect class="box" x="296" y="26" width="56" height="28" rx="6"/>
+<text x="324" y="40" text-anchor="middle" dominant-baseline="central">記憶體</text>
+<text x="8" y="74" text-anchor="start" dominant-baseline="central" class="sm">2 relocation register：多一次加法，時間固定</text>
+<rect class="box" x="8" y="88" width="48" height="28" rx="6"/>
+<text x="32" y="102" text-anchor="middle" dominant-baseline="central">CPU</text>
+<line class="arw-c" x1="56" y1="102" x2="108" y2="102"/>
+<polygon class="ah-c" points="117,102 108,107 108,97"/>
+<text x="87" y="92" text-anchor="middle" dominant-baseline="central" class="k">123</text>
+<rect class="fk" x="118" y="88" width="80" height="28" rx="6"/>
+<text x="158" y="102" text-anchor="middle" dominant-baseline="central" class="k">＋ 1877</text>
+<line class="arw-c" x1="198" y1="102" x2="286" y2="102"/>
+<polygon class="ah-c" points="295,102 286,107 286,97"/>
+<text x="247" y="92" text-anchor="middle" dominant-baseline="central" class="k">2000</text>
+<rect class="box" x="296" y="88" width="56" height="28" rx="6"/>
+<text x="324" y="102" text-anchor="middle" dominant-baseline="central">記憶體</text>
+<text x="8" y="132" text-anchor="start" dominant-baseline="central" class="sm">3 完整的 paging：快慢差很多</text>
+<rect class="box" x="8" y="158" width="42" height="28" rx="6"/>
+<text x="29" y="172" text-anchor="middle" dominant-baseline="central">CPU</text>
+<line class="arw" x1="50" y1="172" x2="56" y2="172"/>
+<polygon class="ah" points="63,172 56,175.8 56,168.2"/>
+<rect class="box" x="64" y="158" width="42" height="28" rx="6"/>
+<text x="85" y="172" text-anchor="middle" dominant-baseline="central">TLB</text>
+<line class="arw-a" x1="106" y1="172" x2="121" y2="172"/>
+<polygon class="ah-a" points="129,172 121,176.4 121,167.6"/>
+<text x="118" y="150" text-anchor="middle" dominant-baseline="central" class="sm tt">miss</text>
+<rect class="box" x="130" y="158" width="82" height="28" rx="6"/>
+<text x="171" y="172" text-anchor="middle" dominant-baseline="central" class="sm">page table</text>
+<line class="arw-a" x1="212" y1="172" x2="225" y2="172"/>
+<polygon class="ah-a" points="233,172 225,176.4 225,167.6"/>
+<text x="222" y="150" text-anchor="middle" dominant-baseline="central" class="sm tt">fault</text>
+<rect class="ft" x="234" y="158" width="38" height="28" rx="6"/>
+<text x="253" y="172" text-anchor="middle" dominant-baseline="central">磁碟</text>
+<line class="arw-a" x1="272" y1="172" x2="287" y2="172"/>
+<polygon class="ah-a" points="295,172 287,176.4 287,167.6"/>
+<rect class="box" x="296" y="158" width="56" height="28" rx="6"/>
+<text x="324" y="172" text-anchor="middle" dominant-baseline="central">記憶體</text>
+<line class="lc" x1="85" y1="186" x2="85" y2="204"/>
+<line class="lc" x1="85" y1="204" x2="324" y2="204"/>
+<line class="arw-c" x1="324" y1="204" x2="324" y2="196"/>
+<polygon class="ah-c" points="324,187 328.9,196 319.1,196"/>
+<text x="205" y="220" text-anchor="middle" dominant-baseline="central" class="sm tc">TLB hit：直接到記憶體，很快</text>
+</svg>
+<figcaption>1、2 每次轉換花的時間都一樣。3 平均很快（大多 TLB hit），但遇到 page fault 要讀磁碟，最慢的那一次慢非常多，即時系統怕的就是這一次。</figcaption>
+</figure>
+
+| 轉換方式 | 每次存取多做什麼 | 時間固定嗎 | 保護、彈性 |
+|---|---|---|---|
+| 不轉換 | 什麼都不做，程式用的就是實體位址 | 固定，最快 | 沒有保護，程式要放在固定的位置 |
+| 一個 relocation register | 多一次加法（像 [102 Q5(3)](#ex-102-q5-3) 的 ${123+1877=2000}$） | 固定 | 程式可以放在記憶體的任何地方 |
+| 完整的 paging | 查 TLB；miss 就查 page table；page 不在記憶體就 page fault、讀磁碟 | 不固定 | 最有彈性，也有保護 |
+
+paging 的平均時間其實很短，因為大多是 TLB hit；但偶爾一次 page fault 要讀磁碟，花的時間是一般存取的好幾萬倍，即時系統怕的就是這一次。
+
 <div id="ex-113-q5a"></div>
 
 !!! example "113 Q5a（6%）"
@@ -6283,7 +6661,7 @@ page 大小是 2 的次方時，除法就是切位元：1 KB ＝ $2^{10}$，邏�
 4. page 3、offset 0x7F
 
 ??? quiz "看解析"
-    **A**。4 KB ＝ $2^{12}$，offset 是低 12 位元，也就是 16 進位的最後 **3 位數** A7F；剩下的 3 是 page 號碼。驗算：$\text{0x3A7F}=14975=3\times4096+2687$，2687 就是 0xA7F。B 是用 8 位元（256 bytes 的 page）去切的。
+    **A**。4 KB ＝ $2^{12}$，offset 是低 12 位元，也就是 16 進位的最後 **3 位數** A7F；剩下的 3 是 page 號碼。驗算：${\text{0x3A7F}=14975=3\times4096+2687}$，2687 就是 0xA7F。B 是用 8 位元（256 bytes 的 page）去切的。
 
 </div>
 
@@ -7142,6 +7520,90 @@ $n\times n$ 的陣列裡，A[i][j] 是第幾個元素（從 0 數）：row-major
 </div>
 
 #### page fault 次數的上下界
+
+先把題目的符號弄清楚：
+
+- **reference string**：process 依序存取的 page 號碼，例如 1, 2, 3, 1, 2, 3。
+- $n$：字串的長度，也就是總共存取幾次。這個例子 $n=6$。
+- $p$：字串裡有幾個**不同的** page。這個例子只有 1、2、3，$p=3$。
+- $m$：這個 process 分到幾個 frame。
+
+**上界、下界**：題目說「不管用哪一種置換演算法」，page fault 次數一定落在某個範圍裡。**下界**是最少也躲不掉的次數，**上界**是最多也不會超過的次數。
+
+- **為什麼有躲不掉的 fault**：frame 一開始是空的，每個 page **第一次**被存取時一定不在記憶體裡，演算法再聰明也會 fault。之後再用到同一個 page，要看它中間有沒有被踢出去：frame 夠多就不會被踢；frame 不夠時，被踢掉又要用，就會再 fault 一次。
+- **為什麼有上限**：每一次存取最多 fault 一次，不可能一次存取 fault 兩次。
+
+用 1, 2, 3, 1, 2, 3 試三種情況：
+
+<figure class="fig">
+<svg viewBox="0 0 360 214" role="img" aria-label="reference string 1 2 3 1 2 3：3 個 frame 時只有第一次出現 fault，共 3 次；2 個 frame 用 LRU 時 6 次都 fault；2 個 frame 用 OPT 時 4 次。">
+<text x="8" y="20" text-anchor="start" dominant-baseline="central" class="sm">存取</text>
+<text x="131" y="20" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<text x="163" y="20" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<text x="195" y="20" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<text x="227" y="20" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<text x="259" y="20" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<text x="291" y="20" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<text x="330" y="20" text-anchor="middle" dominant-baseline="central" class="sm">fault</text>
+<text x="8" y="49" text-anchor="start" dominant-baseline="central" class="sm">3 個 frame</text>
+<rect class="fk" x="116" y="36" width="28" height="26" rx="3"/>
+<text x="130" y="49" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fk" x="148" y="36" width="28" height="26" rx="3"/>
+<text x="162" y="49" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fk" x="180" y="36" width="28" height="26" rx="3"/>
+<text x="194" y="49" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fc" x="212" y="36" width="28" height="26" rx="3"/>
+<text x="226" y="49" text-anchor="middle" dominant-baseline="central" class="sm tc">hit</text>
+<rect class="fc" x="244" y="36" width="28" height="26" rx="3"/>
+<text x="258" y="49" text-anchor="middle" dominant-baseline="central" class="sm tc">hit</text>
+<rect class="fc" x="276" y="36" width="28" height="26" rx="3"/>
+<text x="290" y="49" text-anchor="middle" dominant-baseline="central" class="sm tc">hit</text>
+<text x="330" y="49" text-anchor="middle" dominant-baseline="central" class="sm">3 次</text>
+<text x="8" y="83" text-anchor="start" dominant-baseline="central" class="sm">2 個 frame、LRU</text>
+<rect class="fk" x="116" y="70" width="28" height="26" rx="3"/>
+<text x="130" y="83" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fk" x="148" y="70" width="28" height="26" rx="3"/>
+<text x="162" y="83" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fk" x="180" y="70" width="28" height="26" rx="3"/>
+<text x="194" y="83" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="ft" x="212" y="70" width="28" height="26" rx="3"/>
+<text x="226" y="83" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="ft" x="244" y="70" width="28" height="26" rx="3"/>
+<text x="258" y="83" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="ft" x="276" y="70" width="28" height="26" rx="3"/>
+<text x="290" y="83" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<text x="330" y="83" text-anchor="middle" dominant-baseline="central" class="sm">6 次</text>
+<text x="8" y="117" text-anchor="start" dominant-baseline="central" class="sm">2 個 frame、OPT</text>
+<rect class="fk" x="116" y="104" width="28" height="26" rx="3"/>
+<text x="130" y="117" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fk" x="148" y="104" width="28" height="26" rx="3"/>
+<text x="162" y="117" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fk" x="180" y="104" width="28" height="26" rx="3"/>
+<text x="194" y="117" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fc" x="212" y="104" width="28" height="26" rx="3"/>
+<text x="226" y="117" text-anchor="middle" dominant-baseline="central" class="sm tc">hit</text>
+<rect class="ft" x="244" y="104" width="28" height="26" rx="3"/>
+<text x="258" y="117" text-anchor="middle" dominant-baseline="central" class="sm">F</text>
+<rect class="fc" x="276" y="104" width="28" height="26" rx="3"/>
+<text x="290" y="117" text-anchor="middle" dominant-baseline="central" class="sm tc">hit</text>
+<text x="330" y="117" text-anchor="middle" dominant-baseline="central" class="sm">4 次</text>
+<rect class="fk" x="8" y="143" width="14" height="14" rx="2"/>
+<text x="28" y="150" text-anchor="start" dominant-baseline="central" class="sm">第一次出現，躲不掉</text>
+<rect class="ft" x="161" y="143" width="14" height="14" rx="2"/>
+<text x="181" y="150" text-anchor="start" dominant-baseline="central" class="sm">被踢掉又要用</text>
+<rect class="fc" x="275" y="143" width="14" height="14" rx="2"/>
+<text x="295" y="150" text-anchor="start" dominant-baseline="central" class="sm">hit</text>
+<text x="180" y="182" text-anchor="middle" dominant-baseline="central" class="sm">3 個不同的 page、總共存取 6 次：</text>
+<text x="180" y="201" text-anchor="middle" dominant-baseline="central" class="sm tk">不管哪一種演算法，fault 都在 3 到 6 次之間</text>
+</svg>
+<figcaption>同一個字串、不同的 frame 數和演算法，fault 次數不一樣；但第一次出現的 3 次一定躲不掉，而 6 次存取最多也只能 fault 6 次。</figcaption>
+</figure>
+
+- **3 個 frame**：三個 page 都放得下，只有第一次出現時 fault，共 3 次。
+- **2 個 frame、LRU**：每次要用的，剛好都是最久沒用、剛被踢掉的那一個，6 次全部 fault。
+- **2 個 frame、OPT**：理論上最好的演算法也要 4 次。
+
+frame 數和演算法不同，次數就不同，但永遠不會少於「第一次出現」的次數，也不會多於總存取次數。
 
 <div id="ex-103-q3"></div>
 
@@ -8806,6 +9268,124 @@ i-node 像一本書的**目錄頁**：前面幾格直接寫「第 1 章在第幾
 
 #### 存取方式和 consistency semantics（112 Q7）
 
+**三種存取方式：怎麼找到要讀的那一筆**
+
+一個檔案可以看成一筆一筆（或一塊一塊）排好的資料。作業系統替每個開著的檔案記一個 **file pointer**（檔案指標），指著下一次要讀寫的位置。三種存取方式的差別，在**怎麼找到要的那一筆**：
+
+<figure class="fig">
+<svg viewBox="0 0 360 228" role="img" aria-label="三種存取方式都要讀第 5 塊。sequential 從第 0 塊一塊一塊往後讀；direct 直接跳到第 5 塊；indexed 先在索引表查到 B12 在第 5 塊，再跳過去。">
+<text x="8" y="24" text-anchor="start" dominant-baseline="central" class="sm mono">sequential</text>
+<text x="8" y="42" text-anchor="start" dominant-baseline="central" class="sm">一塊一塊往後</text>
+<rect class="box" x="116" y="14" width="26" height="24" rx="3"/>
+<text x="129" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">0</text>
+<rect class="box" x="145" y="14" width="26" height="24" rx="3"/>
+<text x="158" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">1</text>
+<rect class="box" x="174" y="14" width="26" height="24" rx="3"/>
+<text x="187" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">2</text>
+<rect class="box" x="203" y="14" width="26" height="24" rx="3"/>
+<text x="216" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">3</text>
+<rect class="box" x="232" y="14" width="26" height="24" rx="3"/>
+<text x="245" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">4</text>
+<rect class="fb" x="261" y="14" width="26" height="24" rx="3"/>
+<text x="274" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">5</text>
+<rect class="box" x="290" y="14" width="26" height="24" rx="3"/>
+<text x="303" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">6</text>
+<rect class="box" x="319" y="14" width="26" height="24" rx="3"/>
+<text x="332" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">7</text>
+<line class="arw-b" x1="133" y1="48" x2="148" y2="48"/>
+<polygon class="ah-b" points="154,48 148,51.3 148,44.7"/>
+<line class="arw-b" x1="162" y1="48" x2="177" y2="48"/>
+<polygon class="ah-b" points="183,48 177,51.3 177,44.7"/>
+<line class="arw-b" x1="191" y1="48" x2="206" y2="48"/>
+<polygon class="ah-b" points="212,48 206,51.3 206,44.7"/>
+<line class="arw-b" x1="220" y1="48" x2="235" y2="48"/>
+<polygon class="ah-b" points="241,48 235,51.3 235,44.7"/>
+<line class="arw-b" x1="249" y1="48" x2="264" y2="48"/>
+<polygon class="ah-b" points="270,48 264,51.3 264,44.7"/>
+<text x="8" y="96" text-anchor="start" dominant-baseline="central" class="sm mono">direct</text>
+<text x="8" y="114" text-anchor="start" dominant-baseline="central" class="sm">算出位置直接跳</text>
+<rect class="box" x="116" y="98" width="26" height="24" rx="3"/>
+<text x="129" y="110" text-anchor="middle" dominant-baseline="central" class="sm mono">0</text>
+<rect class="box" x="145" y="98" width="26" height="24" rx="3"/>
+<text x="158" y="110" text-anchor="middle" dominant-baseline="central" class="sm mono">1</text>
+<rect class="box" x="174" y="98" width="26" height="24" rx="3"/>
+<text x="187" y="110" text-anchor="middle" dominant-baseline="central" class="sm mono">2</text>
+<rect class="box" x="203" y="98" width="26" height="24" rx="3"/>
+<text x="216" y="110" text-anchor="middle" dominant-baseline="central" class="sm mono">3</text>
+<rect class="box" x="232" y="98" width="26" height="24" rx="3"/>
+<text x="245" y="110" text-anchor="middle" dominant-baseline="central" class="sm mono">4</text>
+<rect class="fb" x="261" y="98" width="26" height="24" rx="3"/>
+<text x="274" y="110" text-anchor="middle" dominant-baseline="central" class="sm mono">5</text>
+<rect class="box" x="290" y="98" width="26" height="24" rx="3"/>
+<text x="303" y="110" text-anchor="middle" dominant-baseline="central" class="sm mono">6</text>
+<rect class="box" x="319" y="98" width="26" height="24" rx="3"/>
+<text x="332" y="110" text-anchor="middle" dominant-baseline="central" class="sm mono">7</text>
+<polygon class="ah-b" points="274,97 269.1,88 278.9,88"/>
+<path class="lb" d="M129,97 L129,80 L274,80 L274,88"/>
+<text x="201.5" y="70" text-anchor="middle" dominant-baseline="central" class="sm mono">read 5</text>
+<text x="8" y="142" text-anchor="start" dominant-baseline="central" class="sm">indexed：先查索引表</text>
+<rect class="box" x="8" y="154" width="84" height="66" rx="6"/>
+<text x="50" y="166" text-anchor="middle" dominant-baseline="central" class="sm">索引表</text>
+<text x="50" y="184" text-anchor="middle" dominant-baseline="central" class="sm mono">A07 → 2</text>
+<rect class="fk" x="12" y="193" width="76" height="18" rx="3"/>
+<text x="50" y="202" text-anchor="middle" dominant-baseline="central" class="sm mono">B12 → 5</text>
+<rect class="box" x="116" y="160" width="26" height="24" rx="3"/>
+<text x="129" y="172" text-anchor="middle" dominant-baseline="central" class="sm mono">0</text>
+<rect class="box" x="145" y="160" width="26" height="24" rx="3"/>
+<text x="158" y="172" text-anchor="middle" dominant-baseline="central" class="sm mono">1</text>
+<rect class="box" x="174" y="160" width="26" height="24" rx="3"/>
+<text x="187" y="172" text-anchor="middle" dominant-baseline="central" class="sm mono">2</text>
+<rect class="box" x="203" y="160" width="26" height="24" rx="3"/>
+<text x="216" y="172" text-anchor="middle" dominant-baseline="central" class="sm mono">3</text>
+<rect class="box" x="232" y="160" width="26" height="24" rx="3"/>
+<text x="245" y="172" text-anchor="middle" dominant-baseline="central" class="sm mono">4</text>
+<rect class="fb" x="261" y="160" width="26" height="24" rx="3"/>
+<text x="274" y="172" text-anchor="middle" dominant-baseline="central" class="sm mono">5</text>
+<rect class="box" x="290" y="160" width="26" height="24" rx="3"/>
+<text x="303" y="172" text-anchor="middle" dominant-baseline="central" class="sm mono">6</text>
+<rect class="box" x="319" y="160" width="26" height="24" rx="3"/>
+<text x="332" y="172" text-anchor="middle" dominant-baseline="central" class="sm mono">7</text>
+<polygon class="ah-b" points="274,185 278.9,194 269.1,194"/>
+<path class="lb" d="M88,202 L274,202 L274,194"/>
+</svg>
+<figcaption>要讀第 5 塊：sequential 要先經過 0～4；direct 直接算出第 5 塊在哪；indexed 用關鍵字（學號 B12）在索引表查到第 5 塊，再跳過去。</figcaption>
+</figure>
+
+- **sequential（循序存取）**：只能從目前的位置往後，一筆接一筆讀，讀完 file pointer 自動往後移。要讀第 5 塊，得先經過第 0～4 塊，像錄音帶。
+- **direct（直接存取）**：每一塊的長度固定，第 $n$ 塊在哪裡可以直接算出來（從第 ${n\times\text{每塊大小}}$ 個 byte 開始），想讀哪一塊就直接跳過去，像選 CD 的第幾首歌。
+- **indexed（索引存取）**：另外建一張**索引表**，記「關鍵字在第幾塊」。只知道學號、不知道它在第幾塊時，先查索引表找到位置，再直接跳過去，像查書後面的索引。
+
+**consistency semantics：很多人同時開同一個檔案**
+
+A 正在改一個檔案，B 也開著同一個檔案。A 寫進去的東西，B **什麼時候**看得到？規定這件事的規則叫 **consistency semantics**（一致性語意）。
+
+<figure class="fig">
+<svg viewBox="0 0 360 206" role="img" aria-label="一致性語意的時間線：A 開檔、寫入新內容、關檔；B 在 A 關檔前就開著，UNIX semantics 下讀到新的，session semantics 下讀到舊的；C 在 A 關檔後才開，兩種都讀到新的。">
+<text x="14" y="34" text-anchor="start" dominant-baseline="central">A</text>
+<rect class="fb" x="50" y="27" width="230" height="14" rx="4"/>
+<rect class="fk" x="104" y="22" width="12" height="24" rx="2"/>
+<text x="110" y="12" text-anchor="middle" dominant-baseline="central" class="sm">寫入新內容</text>
+<text x="50" y="56" text-anchor="middle" dominant-baseline="central" class="sm">開檔</text>
+<text x="280" y="56" text-anchor="middle" dominant-baseline="central" class="sm">關檔</text>
+<line class="dash" x1="280" y1="66" x2="280" y2="146"/>
+<text x="14" y="96" text-anchor="start" dominant-baseline="central">B</text>
+<rect class="fb" x="80" y="89" width="270" height="14" rx="4"/>
+<circle class="fk" cx="150" cy="96" r="6"/>
+<text x="158" y="76" text-anchor="start" dominant-baseline="central" class="sm tc">UNIX：讀到新的</text>
+<text x="158" y="117" text-anchor="start" dominant-baseline="central" class="sm tt">session：讀到舊的</text>
+<text x="14" y="160" text-anchor="start" dominant-baseline="central">C</text>
+<rect class="fb" x="300" y="153" width="50" height="14" rx="4"/>
+<circle class="fk" cx="325" cy="160" r="6"/>
+<text x="350" y="182" text-anchor="end" dominant-baseline="central" class="sm tc">兩種都讀到新的</text>
+<text x="10" y="194" text-anchor="start" dominant-baseline="central" class="sm">時間 →</text>
+</svg>
+<figcaption>藍條是每個人從開檔到關檔的這段時間（一個 session），圓點是讀取。A 關檔之前，B 讀到什麼要看用哪一種 semantics；A 關檔之後才開檔的 C，兩種都讀到新的。</figcaption>
+</figure>
+
+- **UNIX semantics**：A 一寫進去，其他開著這個檔案的人下一次讀就看到新的內容。
+- **session semantics**：從開檔到關檔叫一個 **session**。A 的修改要等 A **關檔**才生效，而且只有**之後才開檔**的人（圖裡的 C）看得到；A 關檔前就開著的 B，看到的還是舊的。分散式檔案系統 AFS 用這一種，因為每台電腦各有一份副本，不可能每寫一個字就通知所有人。
+- **immutable-shared-files semantics**：檔案一旦宣告成共享，就不能再改，自然沒有「誰什麼時候看到」的問題。
+
 <div id="ex-112-q7"></div>
 
 !!! example "112 Q7（10%）"
@@ -8929,7 +9509,7 @@ i-node 像一本書的**目錄頁**：前面幾格直接寫「第 1 章在第幾
 
     **怎麼解**
 
-    1. 一個區塊放得下幾個指標：$k=\dfrac{8\text{ KB}}{8\text{ B}}=\dfrac{2^{13}}{2^{3}}=2^{10}=1024$。
+    1. 一個區塊放得下幾個指標：${k=\dfrac{8\text{ KB}}{8\text{ B}}=\dfrac{2^{13}}{2^{3}}=2^{10}=1024}$。
     2. 每種指標管幾個資料區塊：一個 direct 管 1 塊；single indirect 指到一個裝滿指標的區塊，管 $k$ 塊；double 多一層，管 $k^2$ 塊；triple 管 $k^3$ 塊；quadruple 管 $k^4$ 塊。
     3. 最大的檔案：全部加起來是資料區塊數，乘上區塊大小就是 bytes。
     4. 再看指標寫不寫得下這麼多區塊編號：8 bytes 的指標可以寫出 $2^{64}$ 種編號，遠大於上面算出的區塊數，這一條不會卡住（[5.0](#u5-0)）。
@@ -9083,6 +9663,93 @@ swap space 是 virtual memory 把 page 換出去時放的地方，有兩種放�
 
 #### RAID 0+1：分散再加鏡像（102 Q5(6)）
 
+先複習 [5.0](#u5-0) 的兩種基本做法：**RAID 0**（striping）把資料分散在幾顆硬碟上，幾顆一起讀寫，快，但壞一顆就全毀；**RAID 1**（mirroring）把資料存兩份，壞一顆還有另一份，但要兩倍的硬碟。兩個合起來就能又快又可靠，合的順序有兩種：
+
+<figure class="fig">
+<svg viewBox="0 0 360 262" role="img" aria-label="四顆硬碟存兩份資料。RAID 0+1：硬碟 1、2 是一組分散存放，硬碟 3、4 是它的鏡像；硬碟 1 壞了，整組 1、2 都不能用。RAID 1+0：硬碟 1、2 互為鏡像，3、4 互為鏡像，資料分散在兩對上；硬碟 1 壞了，硬碟 2 照常服務。">
+<text x="8" y="10" text-anchor="start" dominant-baseline="central" class="sm">RAID 0+1：先分散，再整組鏡像</text>
+<rect class="rt" x="16" y="22" width="148" height="100" rx="8"/>
+<text x="90" y="33" text-anchor="middle" dominant-baseline="central" class="sm tt">整組停用</text>
+<rect class="rc" x="196" y="22" width="148" height="100" rx="8"/>
+<text x="270" y="33" text-anchor="middle" dominant-baseline="central" class="sm tc">這組還在</text>
+<rect class="box" x="24" y="44" width="60" height="58" rx="8"/>
+<rect class="fb" x="36" y="52" width="36" height="18" rx="3"/>
+<text x="54" y="61" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A1</text>
+<rect class="fb" x="36" y="74" width="36" height="18" rx="3"/>
+<text x="54" y="83" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A3</text>
+<line class="lt" x1="28" y1="48" x2="80" y2="98"/>
+<line class="lt" x1="80" y1="48" x2="28" y2="98"/>
+<text x="54" y="112" text-anchor="middle" dominant-baseline="central" class="sm tt">硬碟 1</text>
+<rect class="box" x="96" y="44" width="60" height="58" rx="8"/>
+<rect class="fb" x="108" y="52" width="36" height="18" rx="3"/>
+<text x="126" y="61" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A2</text>
+<rect class="fb" x="108" y="74" width="36" height="18" rx="3"/>
+<text x="126" y="83" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A4</text>
+<text x="126" y="112" text-anchor="middle" dominant-baseline="central" class="sm">硬碟 2</text>
+<rect class="box" x="204" y="44" width="60" height="58" rx="8"/>
+<rect class="fb" x="216" y="52" width="36" height="18" rx="3"/>
+<text x="234" y="61" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A1</text>
+<rect class="fb" x="216" y="74" width="36" height="18" rx="3"/>
+<text x="234" y="83" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A3</text>
+<text x="234" y="112" text-anchor="middle" dominant-baseline="central" class="sm">硬碟 3</text>
+<rect class="box" x="276" y="44" width="60" height="58" rx="8"/>
+<rect class="fb" x="288" y="52" width="36" height="18" rx="3"/>
+<text x="306" y="61" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A2</text>
+<rect class="fb" x="288" y="74" width="36" height="18" rx="3"/>
+<text x="306" y="83" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A4</text>
+<text x="306" y="112" text-anchor="middle" dominant-baseline="central" class="sm">硬碟 4</text>
+<text x="180" y="62" text-anchor="middle" dominant-baseline="central" class="sm">鏡像</text>
+<line class="ln" x1="166" y1="76" x2="194" y2="76"/>
+<polygon class="ah" points="166,76 172,72.7 172,79.3"/>
+<polygon class="ah" points="194,76 188,79.3 188,72.7"/>
+<text x="8" y="146" text-anchor="start" dominant-baseline="central" class="sm">RAID 1+0：先兩兩鏡像，再分散到兩對</text>
+<rect class="rt" x="16" y="158" width="148" height="100" rx="8"/>
+<text x="90" y="169" text-anchor="middle" dominant-baseline="central" class="sm tt">鏡像對 1</text>
+<rect class="rc" x="196" y="158" width="148" height="100" rx="8"/>
+<text x="270" y="169" text-anchor="middle" dominant-baseline="central" class="sm tc">鏡像對 2</text>
+<rect class="box" x="24" y="180" width="60" height="58" rx="8"/>
+<rect class="fb" x="36" y="188" width="36" height="18" rx="3"/>
+<text x="54" y="197" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A1</text>
+<rect class="fb" x="36" y="210" width="36" height="18" rx="3"/>
+<text x="54" y="219" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A3</text>
+<line class="lt" x1="28" y1="184" x2="80" y2="234"/>
+<line class="lt" x1="80" y1="184" x2="28" y2="234"/>
+<text x="54" y="248" text-anchor="middle" dominant-baseline="central" class="sm tt">硬碟 1</text>
+<rect class="fc" x="96" y="180" width="60" height="58" rx="8"/>
+<rect class="fb" x="108" y="188" width="36" height="18" rx="3"/>
+<text x="126" y="197" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A1</text>
+<rect class="fb" x="108" y="210" width="36" height="18" rx="3"/>
+<text x="126" y="219" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A3</text>
+<text x="126" y="248" text-anchor="middle" dominant-baseline="central" class="sm tc">2 頂上</text>
+<rect class="box" x="204" y="180" width="60" height="58" rx="8"/>
+<rect class="fb" x="216" y="188" width="36" height="18" rx="3"/>
+<text x="234" y="197" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A2</text>
+<rect class="fb" x="216" y="210" width="36" height="18" rx="3"/>
+<text x="234" y="219" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A4</text>
+<text x="234" y="248" text-anchor="middle" dominant-baseline="central" class="sm">硬碟 3</text>
+<rect class="box" x="276" y="180" width="60" height="58" rx="8"/>
+<rect class="fb" x="288" y="188" width="36" height="18" rx="3"/>
+<text x="306" y="197" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A2</text>
+<rect class="fb" x="288" y="210" width="36" height="18" rx="3"/>
+<text x="306" y="219" text-anchor="middle" dominant-baseline="central" class="sm mono tb">A4</text>
+<text x="306" y="248" text-anchor="middle" dominant-baseline="central" class="sm">硬碟 4</text>
+</svg>
+<figcaption>兩種都用 4 顆硬碟、每份資料存兩份。硬碟 1 壞掉時：RAID 0+1 那一整組 RAID 0 都停用，只剩另一組；RAID 1+0 只少了硬碟 1，它的鏡像硬碟 2 照常服務。</figcaption>
+</figure>
+
+- **RAID 0+1**：先分散、再鏡像。硬碟 1、2 組成一組 RAID 0，硬碟 3、4 是一模一樣的另一組，兩組互為鏡像。
+- **RAID 1+0**：先鏡像、再分散。硬碟 1、2 互為鏡像，硬碟 3、4 互為鏡像，資料再分散存到這兩對上。
+
+兩種都要兩倍的硬碟，正常的時候速度差不多；差別在壞掉一顆的時候（圖裡打叉的硬碟 1）：RAID 0+1 那一整組 RAID 0 都不能用了，只剩另一組在撐；RAID 1+0 只少了硬碟 1，它的鏡像硬碟 2 照樣能用。
+
+**為什麼 RAID 5 寫小資料比較慢**：RAID 5 每一列有一塊 parity，是同一列資料的 XOR。只改其中一塊資料 D 時，parity 也要跟著改：
+
+1. 讀舊的 D、讀舊的 parity（2 次讀）。
+2. 算新的 parity：新 parity ＝ 舊 parity XOR 舊 D XOR 新 D。
+3. 寫新的 D、寫新的 parity（2 次寫）。
+
+一共 4 次 I/O。RAID 0+1、1+0 改一塊資料，只要把新資料寫到兩份鏡像上，2 次寫就好，也不用算 parity。
+
 <div id="ex-102-q5-6"></div>
 
 !!! example "102 Q5(6)（2%）"
@@ -9140,6 +9807,74 @@ RAID 5 只有一份 parity，壞一顆還救得回來；但現在的硬碟很大
 </div>
 
 #### 區塊聚集（111 Q7、103 Q5、106 Q5）
+
+[5.0](#u5-0) 講過，讀一個區塊要三段時間：seek（手臂移到那個磁柱）、rotational latency（等那一段轉到讀寫頭下面）、transfer（真正讀）。讀一個有很多區塊的檔案時，區塊如果不是連在一起放，**每讀一塊都要重新付這三段**：
+
+**讀完整個檔案 ＝ 區塊數 ×（seek ＋ rotational latency ＋ transfer）**
+
+seek 的長短看相鄰的兩塊**相隔多遠**。檔案的區塊如果隨便放，下一塊可能在磁碟的另一頭，每次都是一次很長的 seek。作業系統如果刻意把同一個檔案的區塊放在**相鄰的磁柱**（clustering，聚集），手臂幾乎不用動，seek 就短很多。
+
+<figure class="fig">
+<svg viewBox="0 0 360 262" role="img" aria-label="上：檔案的 4 個區塊隨便放，讀寫頭在很遠的磁柱之間來回。中：聚集在相鄰的磁柱，幾乎不用移動。下：每讀一塊的時間，隨便放是 seek 8、旋轉 4、傳輸 0.1，共 12.1 ms；聚集是 1、4、0.1，共 5.1 ms。">
+<text x="8" y="8" text-anchor="start" dominant-baseline="central" class="sm">隨便放：下一塊可能在磁碟的另一頭</text>
+<line class="ax" x1="20" y1="22" x2="340" y2="22"/>
+<text x="20" y="32" text-anchor="middle" dominant-baseline="central" class="sm mono">0</text>
+<text x="340" y="32" text-anchor="end" dominant-baseline="central" class="sm">磁柱編號 →</text>
+<line class="arw-a" x1="68" y1="44" x2="294.6" y2="59.5"/>
+<polygon class="ah-a" points="301.6,60 294.4,63.4 294.9,55.7"/>
+<line class="arw-a" x1="301.6" y1="60" x2="135.8" y2="75.4"/>
+<polygon class="ah-a" points="128.8,76 135.4,71.5 136.1,79.2"/>
+<line class="arw-a" x1="128.8" y1="76" x2="237.1" y2="91"/>
+<polygon class="ah-a" points="244,92 236.5,94.9 237.6,87.2"/>
+<circle class="dot" cx="68" cy="44" r="4"/>
+<circle class="dot" cx="301.6" cy="60" r="4"/>
+<circle class="dot" cx="128.8" cy="76" r="4"/>
+<circle class="dot" cx="244" cy="92" r="4"/>
+<text x="58" y="44" text-anchor="end" dominant-baseline="central" class="sm mono">1</text>
+<text x="311.6" y="60" text-anchor="start" dominant-baseline="central" class="sm mono">2</text>
+<text x="118.8" y="76" text-anchor="end" dominant-baseline="central" class="sm mono">3</text>
+<text x="254" y="92" text-anchor="start" dominant-baseline="central" class="sm mono">4</text>
+<text x="8" y="108" text-anchor="start" dominant-baseline="central" class="sm">聚集：放在相鄰的磁柱</text>
+<line class="ax" x1="20" y1="122" x2="340" y2="122"/>
+<text x="20" y="132" text-anchor="middle" dominant-baseline="central" class="sm mono">0</text>
+<text x="340" y="132" text-anchor="end" dominant-baseline="central" class="sm">磁柱編號 →</text>
+<line class="arw-c" x1="186.4" y1="144" x2="192.4" y2="154"/>
+<polygon class="ah-c" points="196,160 189.1,156 195.7,152"/>
+<line class="arw-c" x1="196" y1="160" x2="202" y2="170"/>
+<polygon class="ah-c" points="205.6,176 198.7,172 205.3,168"/>
+<line class="arw-c" x1="205.6" y1="176" x2="211.6" y2="186"/>
+<polygon class="ah-c" points="215.2,192 208.3,188 214.9,184"/>
+<circle class="dot" cx="186.4" cy="144" r="4"/>
+<circle class="dot" cx="196" cy="160" r="4"/>
+<circle class="dot" cx="205.6" cy="176" r="4"/>
+<circle class="dot" cx="215.2" cy="192" r="4"/>
+<text x="196.4" y="144" text-anchor="start" dominant-baseline="central" class="sm mono">1</text>
+<text x="206" y="160" text-anchor="start" dominant-baseline="central" class="sm mono">2</text>
+<text x="215.6" y="176" text-anchor="start" dominant-baseline="central" class="sm mono">3</text>
+<text x="225.2" y="192" text-anchor="start" dominant-baseline="central" class="sm mono">4</text>
+<text x="84" y="217" text-anchor="end" dominant-baseline="central" class="sm">隨便放</text>
+<rect class="ft" x="90" y="208" width="128" height="18" rx="2"/>
+<text x="154" y="217" text-anchor="middle" dominant-baseline="central" class="sm">seek 8</text>
+<rect class="fk" x="218" y="208" width="64" height="18" rx="2"/>
+<text x="250" y="217" text-anchor="middle" dominant-baseline="central" class="sm">旋轉 4</text>
+<rect class="fc" x="282" y="208" width="2" height="18" rx="2"/>
+<text x="290" y="217" text-anchor="start" dominant-baseline="central" class="sm">12.1 ms</text>
+<text x="84" y="247" text-anchor="end" dominant-baseline="central" class="sm">聚集</text>
+<rect class="ft" x="90" y="238" width="16" height="18" rx="2"/>
+<rect class="fk" x="106" y="238" width="64" height="18" rx="2"/>
+<text x="138" y="247" text-anchor="middle" dominant-baseline="central" class="sm">旋轉 4</text>
+<rect class="fc" x="170" y="238" width="2" height="18" rx="2"/>
+<text x="178" y="247" text-anchor="start" dominant-baseline="central" class="sm">5.1 ms</text>
+</svg>
+<figcaption>上兩張：橫軸是磁柱，箭頭是讀寫頭讀完一塊、移到下一塊的路線。下：讀一塊的三段時間（ms），聚集只縮短 seek（黃色），旋轉的 4 ms 沒有變；傳輸只有 0.1 ms，幾乎看不到。</figcaption>
+</figure>
+
+用一組數字感受一下：沒聚集時平均 seek 8 ms，聚集後 1 ms；rotational latency 4 ms；每塊 transfer 0.1 ms；檔案有 50 塊。
+
+- 隨便放：每塊 ${8+4+0.1=12.1}$ ms，50 塊是 ${12.1\times50=605}$ ms。
+- 聚集：每塊 ${1+4+0.1=5.1}$ ms，50 塊是 ${5.1\times50=255}$ ms。
+
+注意單位：題目常常混用 ms 和 μs，1 ms ＝ 1000 μs，先統一再算。
 
 <div id="ex-111-q7"></div>
 
@@ -9221,6 +9956,52 @@ RAID 5 只有一份 parity，壞一顆還救得回來；但現在的硬碟很大
 </div>
 
 #### sector sparing（115 Q4）
+
+硬碟用久了，某些 **sector**（磁軌上最小的讀寫單位）的表面會壞掉，寫進去的資料讀不回來。硬碟怎麼發現、又怎麼處理？
+
+**怎麼發現壞了：ECC**　每個 sector 除了資料，還多存一小段 **ECC**（error-correcting code，錯誤更正碼），是由這個 sector 的資料算出來的。讀取時，磁碟的 **controller**（控制器）用讀到的資料再算一次，和存著的 ECC 比對：
+
+- 一樣：資料沒問題。
+- 只錯幾個位元：ECC 能算出錯在哪裡，直接修好（叫 soft error）。
+- 錯太多、修不好：這個 sector 壞了。
+
+**怎麼處理：備用 sector**　硬碟出廠時，在每個磁柱都**多留幾個 sector 不用**，當備品（spare sector）。有 sector 壞了，controller 就拿一個備用的頂替，以後要讀寫那個 block，都改去讀寫備用的那一格。這叫 **sector sparing**（也叫 forwarding）。
+
+<figure class="fig">
+<svg viewBox="0 0 360 214" role="img" aria-label="sector sparing：作業系統要讀 block 87，87 所在的 sector 壞了；controller 把 87 改到同一個磁柱上的備用 sector，之後每次讀寫 block 87 都轉到備用 1。">
+<rect class="fb" x="8" y="10" width="140" height="30" rx="6"/>
+<text x="78" y="25" text-anchor="middle" dominant-baseline="central" class="sm">OS：讀 block 87</text>
+<line class="arw" x1="148" y1="25" x2="176" y2="25"/>
+<polygon class="ah" points="185,25 176,29.9 176,20.1"/>
+<rect class="fk" x="186" y="10" width="166" height="30" rx="6"/>
+<text x="269" y="25" text-anchor="middle" dominant-baseline="central" class="sm">controller：查對照表</text>
+<rect class="box" x="14" y="122" width="38" height="30" rx="3"/>
+<text x="33" y="137" text-anchor="middle" dominant-baseline="central" class="sm mono">85</text>
+<rect class="box" x="54" y="122" width="38" height="30" rx="3"/>
+<text x="73" y="137" text-anchor="middle" dominant-baseline="central" class="sm mono">86</text>
+<rect class="ft" x="94" y="122" width="38" height="30" rx="3"/>
+<text x="113" y="137" text-anchor="middle" dominant-baseline="central" class="sm tt">壞</text>
+<rect class="box" x="134" y="122" width="38" height="30" rx="3"/>
+<text x="153" y="137" text-anchor="middle" dominant-baseline="central" class="sm mono">88</text>
+<rect class="box" x="174" y="122" width="38" height="30" rx="3"/>
+<text x="193" y="137" text-anchor="middle" dominant-baseline="central" class="sm mono">89</text>
+<text x="232" y="137" text-anchor="middle" dominant-baseline="central" class="sm">…</text>
+<rect class="fc" x="254" y="122" width="46" height="30" rx="3"/>
+<text x="277" y="137" text-anchor="middle" dominant-baseline="central" class="sm mono tc">87</text>
+<rect class="dash" x="304" y="122" width="46" height="30" rx="3"/>
+<text x="277" y="168" text-anchor="middle" dominant-baseline="central" class="sm tc">備用 1</text>
+<text x="327" y="168" text-anchor="middle" dominant-baseline="central" class="sm">備用 2</text>
+<text x="113" y="168" text-anchor="middle" dominant-baseline="central" class="sm tt">原本放 87</text>
+<polygon class="ah-c" points="277,121 272.1,112 281.9,112"/>
+<path class="lc" d="M113,121 L113,100 L277,100 L277,112"/>
+<text x="195" y="86" text-anchor="middle" dominant-baseline="central" class="sm tc">87 改放到備用 1</text>
+<text x="180" y="66" text-anchor="middle" dominant-baseline="central" class="sm">同一個磁柱上的一排 sector：</text>
+<text x="180" y="200" text-anchor="middle" dominant-baseline="central" class="sm">block 編號不變，只有 controller 知道它搬了</text>
+</svg>
+<figcaption>block 87 原本所在的 sector 壞了，controller 改用同一個磁柱上的備用 sector；之後每次讀寫 block 87，controller 都自動轉到備用 1，作業系統完全不用改。</figcaption>
+</figure>
+
+作業系統只認得 logical block 的編號（例如 block 87），不知道它實際在哪個 sector；換到備用的 sector 之後，block 87 的編號不變，只有 controller 心裡的對照表改了。
 
 <div id="ex-115-q4"></div>
 
@@ -9559,7 +10340,7 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 4. 90
 
 ??? quiz "看解析"
-    **A. 120**。LOOK 先往上服務 60、90，90 是這個方向最遠的要求，就回頭到 10。距離 $(90-50)+(90-10)=40+80=120$。如果是 SCAN 而且盡頭是 99，就要多走到 99 再回頭：$(99-50)+(99-10)=138$。
+    **A. 120**。LOOK 先往上服務 60、90，90 是這個方向最遠的要求，就回頭到 10。距離 ${(90-50)+(90-10)=40+80=120}$。如果是 SCAN 而且盡頭是 99，就要多走到 99 再回頭：$(99-50)+(99-10)=138$。
 
 </div>
 
@@ -9762,6 +10543,105 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 </div>
 
 #### SCAN-EDF：有截止時間的要求（101 Q4）
+
+**EDF（earliest deadline first）**：每個要求都有一個**截止時間**（deadline），過了就沒用，例如影片的下一格畫面晚到，就只能跳過。EDF 永遠先服務截止時間最早的要求。急的保證先做，但它完全不管讀寫頭在哪裡，可能在磁碟上來回亂跑。
+
+**SCAN-EDF**：基本上照 EDF 的順序；但**截止時間一樣**（或很接近）的要求，誰先誰後都一樣趕得上，就照 SCAN 的方式順路服務，省下移動距離。
+
+**例子**：讀寫頭在磁柱 50，正往編號大的方向走。五個要求：
+
+| 要求 | 截止時間 | 磁柱 |
+|---|---|---|
+| P | 100 | 70 |
+| Q | 100 | 20 |
+| R | 200 | 90 |
+| S | 200 | 30 |
+| T | 200 | 60 |
+
+<figure class="fig">
+<svg viewBox="0 0 360 316" role="img" aria-label="讀寫頭在 50，往大的方向。單純 EDF：50、70、20、90、30、60，共 230 個磁柱。SCAN-EDF：50、70、20、30、60、90，共 140 個磁柱。">
+<text x="8" y="8" text-anchor="start" dominant-baseline="central" class="sm">單純 EDF：共 230 個磁柱</text>
+<text x="90" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">20</text>
+<line class="ax" x1="90" y1="34" x2="90" y2="38"/>
+<text x="120" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">30</text>
+<line class="ax" x1="120" y1="34" x2="120" y2="38"/>
+<text x="180" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">50</text>
+<line class="ax" x1="180" y1="34" x2="180" y2="38"/>
+<text x="210" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">60</text>
+<line class="ax" x1="210" y1="34" x2="210" y2="38"/>
+<text x="240" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">70</text>
+<line class="ax" x1="240" y1="34" x2="240" y2="38"/>
+<text x="300" y="26" text-anchor="middle" dominant-baseline="central" class="sm mono">90</text>
+<line class="ax" x1="300" y1="34" x2="300" y2="38"/>
+<line class="ax" x1="30" y1="36" x2="330" y2="36"/>
+<line class="arw-a" x1="180" y1="50" x2="233.3" y2="65.1"/>
+<polygon class="ah-a" points="240,67 232.2,68.8 234.3,61.4"/>
+<line class="arw-a" x1="240" y1="67" x2="97" y2="83.2"/>
+<polygon class="ah-a" points="90,84 96.5,79.4 97.4,87"/>
+<line class="arw-b" x1="90" y1="84" x2="293" y2="100.4"/>
+<polygon class="ah-b" points="300,101 292.7,104.3 293.3,96.6"/>
+<line class="arw-b" x1="300" y1="101" x2="127" y2="117.3"/>
+<polygon class="ah-b" points="120,118 126.6,113.5 127.3,121.2"/>
+<line class="arw-b" x1="120" y1="118" x2="203.1" y2="133.7"/>
+<polygon class="ah-b" points="210,135 202.4,137.5 203.8,129.9"/>
+<circle class="dot" cx="180" cy="50" r="4"/>
+<circle class="dot" cx="240" cy="67" r="4"/>
+<circle class="dot" cx="90" cy="84" r="4"/>
+<circle class="dot" cx="300" cy="101" r="4"/>
+<circle class="dot" cx="120" cy="118" r="4"/>
+<circle class="dot" cx="210" cy="135" r="4"/>
+<text x="250" y="67" text-anchor="start" dominant-baseline="central" class="ta">P</text>
+<text x="80" y="84" text-anchor="end" dominant-baseline="central" class="ta">Q</text>
+<text x="310" y="101" text-anchor="start" dominant-baseline="central" class="tb">R</text>
+<text x="110" y="118" text-anchor="end" dominant-baseline="central" class="tb">S</text>
+<text x="220" y="135" text-anchor="start" dominant-baseline="central" class="tb">T</text>
+<text x="8" y="156" text-anchor="start" dominant-baseline="central" class="sm">SCAN-EDF：共 140 個磁柱</text>
+<text x="90" y="174" text-anchor="middle" dominant-baseline="central" class="sm mono">20</text>
+<line class="ax" x1="90" y1="182" x2="90" y2="186"/>
+<text x="120" y="174" text-anchor="middle" dominant-baseline="central" class="sm mono">30</text>
+<line class="ax" x1="120" y1="182" x2="120" y2="186"/>
+<text x="180" y="174" text-anchor="middle" dominant-baseline="central" class="sm mono">50</text>
+<line class="ax" x1="180" y1="182" x2="180" y2="186"/>
+<text x="210" y="174" text-anchor="middle" dominant-baseline="central" class="sm mono">60</text>
+<line class="ax" x1="210" y1="182" x2="210" y2="186"/>
+<text x="240" y="174" text-anchor="middle" dominant-baseline="central" class="sm mono">70</text>
+<line class="ax" x1="240" y1="182" x2="240" y2="186"/>
+<text x="300" y="174" text-anchor="middle" dominant-baseline="central" class="sm mono">90</text>
+<line class="ax" x1="300" y1="182" x2="300" y2="186"/>
+<line class="ax" x1="30" y1="184" x2="330" y2="184"/>
+<line class="arw-a" x1="180" y1="198" x2="233.3" y2="213.1"/>
+<polygon class="ah-a" points="240,215 232.2,216.8 234.3,209.4"/>
+<line class="arw-a" x1="240" y1="215" x2="97" y2="231.2"/>
+<polygon class="ah-a" points="90,232 96.5,227.4 97.4,235"/>
+<line class="arw-b" x1="90" y1="232" x2="113.9" y2="245.5"/>
+<polygon class="ah-b" points="120,249 112,248.9 115.8,242.2"/>
+<line class="arw-b" x1="120" y1="249" x2="203.1" y2="264.7"/>
+<polygon class="ah-b" points="210,266 202.4,268.5 203.8,260.9"/>
+<line class="arw-b" x1="210" y1="266" x2="293.1" y2="281.7"/>
+<polygon class="ah-b" points="300,283 292.4,285.5 293.8,277.9"/>
+<circle class="dot" cx="180" cy="198" r="4"/>
+<circle class="dot" cx="240" cy="215" r="4"/>
+<circle class="dot" cx="90" cy="232" r="4"/>
+<circle class="dot" cx="120" cy="249" r="4"/>
+<circle class="dot" cx="210" cy="266" r="4"/>
+<circle class="dot" cx="300" cy="283" r="4"/>
+<text x="250" y="215" text-anchor="start" dominant-baseline="central" class="ta">P</text>
+<text x="80" y="232" text-anchor="end" dominant-baseline="central" class="ta">Q</text>
+<text x="128" y="238" text-anchor="start" dominant-baseline="central" class="tb">S</text>
+<text x="218" y="255" text-anchor="start" dominant-baseline="central" class="tb">T</text>
+<text x="310" y="283" text-anchor="start" dominant-baseline="central" class="tb">R</text>
+<rect class="fa" x="40" y="298" width="14" height="4"/>
+<text x="60" y="300" text-anchor="start" dominant-baseline="central" class="sm ta">截止 100：P、Q</text>
+<rect class="fb" x="196" y="298" width="14" height="4"/>
+<text x="216" y="300" text-anchor="start" dominant-baseline="central" class="sm tb">截止 200：R、S、T</text>
+</svg>
+<figcaption>橫軸是磁柱，往下是服務的先後。紅色箭頭是截止時間 100 的第一批（P、Q），藍色是截止時間 200 的第二批（R、S、T）。兩種都先做完第一批；SCAN-EDF 只是把第二批換成順路的順序。</figcaption>
+</figure>
+
+- **單純 EDF**（截止時間一樣就照名稱順序）：P、Q、R、S、T，路徑 50 → 70 → 20 → 90 → 30 → 60，共移動 ${20+50+70+60+30=230}$ 個磁柱。
+- **SCAN-EDF**：截止時間 100 的 P、Q 是第一批。讀寫頭往上，先到 70（P），再回頭到 20（Q）。截止時間 200 的 R、S、T 是第二批：讀寫頭在 20、正往下走，下面已經沒有這一批的要求，就回頭往上，依序到 30（S）、60（T）、90（R）。路徑 50 → 70 → 20 → 30 → 60 → 90，共移動 ${20+50+10+30+30=140}$ 個磁柱。
+
+兩種都先做完第一批，截止時間的先後沒有變，SCAN-EDF 只是在同一批裡改成順路的順序。截止時間都不一樣時要怎麼分批，下面的考古題會講。
 
 <div id="ex-101-q4"></div>
 
@@ -10117,6 +10997,50 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     - **DMA**（direct memory access）：資料量大時，CPU 只告訴 DMA controller 要從哪裡搬到哪裡、搬多少，DMA controller 自己在裝置和記憶體之間搬，整塊搬完才發一次中斷通知 CPU。
 
 #### cache 的寫入策略（107 Q7(10)）
+
+**cache 是什麼**：在慢的儲存（主記憶體、磁碟、遠端的伺服器）前面，放一塊小而快的空間，存最近用過的資料的**副本**。讀的時候很單純：cache 裡有就直接拿。麻煩的是**寫**：資料改了以後，cache 裡的副本和下一層的原本就不一樣了，什麼時候把下一層也改掉？
+
+<figure class="fig">
+<svg viewBox="0 0 360 244" role="img" aria-label="write-through：CPU 寫 x=5，cache 和記憶體同時寫，記憶體也是 5，斷電不會丟。write-back：只寫 cache 並標成 dirty，記憶體還是舊的 3，要換出 cache 時才寫回；斷電時 5 就不見了。">
+<text x="92" y="12" text-anchor="middle" dominant-baseline="central" class="sm mono">write-through</text>
+<rect class="box" x="42" y="26" width="100" height="28" rx="6"/>
+<text x="92" y="40" text-anchor="middle" dominant-baseline="central">CPU</text>
+<line class="arw-b" x1="92" y1="54" x2="92" y2="78"/>
+<polygon class="ah-b" points="92,87 87,78 97,78"/>
+<text x="98" y="71" text-anchor="start" dominant-baseline="central" class="sm">寫 x = 5</text>
+<rect class="fb" x="32" y="88" width="120" height="44" rx="6"/>
+<text x="92" y="101" text-anchor="middle" dominant-baseline="central" class="sm">cache：x = 5</text>
+<text x="268" y="12" text-anchor="middle" dominant-baseline="central" class="sm mono">write-back</text>
+<rect class="box" x="218" y="26" width="100" height="28" rx="6"/>
+<text x="268" y="40" text-anchor="middle" dominant-baseline="central">CPU</text>
+<line class="arw-b" x1="268" y1="54" x2="268" y2="78"/>
+<polygon class="ah-b" points="268,87 263.1,78 272.9,78"/>
+<text x="274" y="71" text-anchor="start" dominant-baseline="central" class="sm">寫 x = 5</text>
+<rect class="fb" x="208" y="88" width="120" height="44" rx="6"/>
+<text x="268" y="101" text-anchor="middle" dominant-baseline="central" class="sm">cache：x = 5</text>
+<rect class="fk" x="244" y="112" width="48" height="16" rx="6"/>
+<text x="268" y="120" text-anchor="middle" dominant-baseline="central" class="sm">dirty</text>
+<line class="arw-c" x1="92" y1="132" x2="92" y2="158"/>
+<polygon class="ah-c" points="92,167 87,158 97,158"/>
+<text x="98" y="150" text-anchor="start" dominant-baseline="central" class="sm tc">每次都寫</text>
+<rect class="fc" x="32" y="168" width="120" height="32" rx="6"/>
+<text x="92" y="184" text-anchor="middle" dominant-baseline="central" class="sm">記憶體：x = 5</text>
+<text x="92" y="224" text-anchor="middle" dominant-baseline="central" class="sm tc">斷電：記憶體已經是 5</text>
+<line class="db" x1="268" y1="133" x2="268" y2="158"/>
+<polygon class="ah-b" points="268,167 263.1,158 272.9,158"/>
+<text x="274" y="142" text-anchor="start" dominant-baseline="central" class="sm">換出時</text>
+<text x="274" y="158" text-anchor="start" dominant-baseline="central" class="sm">才寫回</text>
+<rect class="ft" x="208" y="168" width="120" height="32" rx="6"/>
+<text x="268" y="184" text-anchor="middle" dominant-baseline="central" class="sm">記憶體：x = 3</text>
+<text x="268" y="224" text-anchor="middle" dominant-baseline="central" class="sm tt">斷電：5 不見了</text>
+</svg>
+<figcaption>write-through 每次寫都同時寫到下一層，斷電也不會丟；write-back 只改 cache 並標成 dirty，等這一塊被換出 cache 才寫回，還沒寫回之前斷電，新的 5 就不見了。</figcaption>
+</figure>
+
+- **write-through**：每次寫，cache 和下一層**同時寫**。下一層永遠是最新的；代價是每次寫都要等慢的那一層。
+- **write-back**：只寫 cache，並在這一塊做個記號 **dirty**（被改過），等這一塊**要被換出 cache** 時才寫回下一層，跟 [4.3 的 dirty bit](#u4-3) 是同一個想法。同一塊被改很多次，最後只要寫回一次，快很多。
+
+**哪一種比較可靠**：如果 cache 的內容突然不見（斷電、當機），write-through 的下一層已經有最新的資料，不會遺失；write-back 還沒寫回的 dirty 資料就不見了。write-through 可靠但慢，write-back 快但可能遺失，這是一組取捨。
 
 <div id="ex-107-q7-10"></div>
 
@@ -11302,6 +12226,46 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
     **詳解**　**safety-critical system** 是一種即時系統：運作出錯（通常是因為錯過期限）就會造成災難，例如有人受傷或死亡。恐龍書的例子有武器系統、汽車的防鎖死煞車（antilock brake system）、飛航管理系統，以及心律調節器（pacemaker）這類醫療用的嵌入式系統。它們必須在規定的期限內回應事件，所以通常是 **hard real-time**：晚了就算失敗。OS 要保證最差情況下的反應時間，例如用可搶先（preemptive）、依優先權的排程，把延遲壓到最小（下面 [112 Q8b](#ex-112-q8b) 的三種延遲）。不是所有嵌入式系統都算：微波爐、手錶、路由器出錯不會造成災難。
 
+#### 三種延遲：事件發生到開始處理要多久（112 Q8b）
+
+即時系統要在期限內回應事件，所以要知道：事件發生之後，要等多久才開始處理？這段等待叫 **latency**（延遲）。把它拆開看：
+
+<figure class="fig">
+<svg viewBox="0 0 360 156" role="img" aria-label="時間線：事件發生後，先經過 interrupt latency 才開始執行 ISR；ISR 之後是 dispatch latency，分成衝突和分派兩段；然後即時 process 開始回應。從事件發生到開始回應是 event latency。">
+<text x="70" y="12" text-anchor="middle" dominant-baseline="central" class="sm mono ta">interrupt latency</text>
+<line class="la" x1="20" y1="26" x2="120" y2="26"/>
+<text x="233" y="12" text-anchor="middle" dominant-baseline="central" class="sm mono tb">dispatch latency</text>
+<line class="lb" x1="166" y1="26" x2="300" y2="26"/>
+<rect class="fa" x="20" y="38" width="100" height="26" rx="3"/>
+<text x="70" y="51" text-anchor="middle" dominant-baseline="central" class="sm">中斷延遲</text>
+<rect class="box" x="120" y="38" width="46" height="26" rx="3"/>
+<text x="143" y="51" text-anchor="middle" dominant-baseline="central" class="sm">ISR</text>
+<rect class="fb" x="166" y="38" width="70" height="26" rx="3"/>
+<text x="201" y="51" text-anchor="middle" dominant-baseline="central" class="sm">衝突</text>
+<rect class="fb" x="236" y="38" width="64" height="26" rx="3"/>
+<text x="268" y="51" text-anchor="middle" dominant-baseline="central" class="sm">分派</text>
+<rect class="fc" x="300" y="38" width="48" height="26" rx="3"/>
+<text x="324" y="51" text-anchor="middle" dominant-baseline="central" class="sm">回應</text>
+<line class="ax" x1="20" y1="64" x2="20" y2="72"/>
+<line class="ax" x1="300" y1="64" x2="300" y2="72"/>
+<text x="14" y="82" text-anchor="start" dominant-baseline="central" class="sm">事件發生</text>
+<text x="300" y="82" text-anchor="middle" dominant-baseline="central" class="sm">開始回應</text>
+<line class="lk" x1="20" y1="104" x2="300" y2="104"/>
+<line class="lk" x1="20" y1="98" x2="20" y2="110"/>
+<line class="lk" x1="300" y1="98" x2="300" y2="110"/>
+<text x="160" y="122" text-anchor="middle" dominant-baseline="central" class="sm tk">event latency：事件發生到開始回應</text>
+<text x="160" y="142" text-anchor="middle" dominant-baseline="central" class="sm">即時系統要保證這一整段的最壞情況</text>
+</svg>
+<figcaption>event latency 是全部；其中 interrupt latency 是中斷到達到 ISR 開始，dispatch latency 是把正在跑的 process 換成即時 process（先處理衝突，再真正分派）。</figcaption>
+</figure>
+
+1. **事件發生**：例如感測器發現前方有障礙物，送出一個中斷。
+2. **interrupt latency**（中斷延遲）：中斷送到 CPU 之後，CPU 要先做完正在執行的指令、判斷是哪一種中斷、把目前 process 的狀態存起來，才開始執行對應的中斷服務程式（ISR）。kernel 如果把中斷關掉太久，這一段就會很長。
+3. **dispatch latency**（分派延遲）：ISR 發現要讓負責處理這件事的即時 process 來做，排程器要把正在跑的 process 停下來、換它上去。這一段又分兩部分：**衝突**（conflict），先搶下正在 kernel 裡執行的低優先權 process，低優先權的 process 如果拿著即時 process 要用的資源，還要等它放出來；**分派**（dispatch），真正把即時 process 換上 CPU。
+4. **即時 process 開始回應**。
+
+從第 1 步到第 4 步的總時間就是 **event latency**（事件延遲）。即時系統要把每一段的**最壞情況**都壓低，才能保證趕上期限。
+
 <div id="ex-112-q8b"></div>
 
 !!! example "112 Q8b（3%）"
@@ -11662,6 +12626,61 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
 
 </div>
 
+#### language-based protection：把保護寫進程式語言（105 Q4(2)、107 Q4(2)）
+
+前面講的保護（[6.0 的存取矩陣](#u6-0)、[6.2 開頭的 protection domain](#u6-more)）都由 **kernel** 檢查：process 要開檔、要存取某個物件，kernel 查它有沒有權限，再靠硬體（kernel mode、記憶體保護）擋下越界的存取。這種檢查的單位比較粗，以檔案、記憶體區段為單位；每次檢查都要進 kernel，也不能做得太頻繁。
+
+**language-based protection** 換一個地方檢查：把「誰可以用什麼」直接寫在程式語言裡，由**編譯器**和語言的**執行環境**（例如 Java 的 JVM）負責擋。
+
+<figure class="fig">
+<svg viewBox="0 0 360 282" role="img" aria-label="兩種保護的檢查地點。左：程式透過 system call 進 kernel，kernel 查權限，硬體擋越界的存取，以檔案、記憶體區段為單位。右：在原始碼宣告 private 和型別，編譯器檢查，JVM 載入時驗證、執行時檢查，可以管到一個欄位，但要靠編譯器和 JVM 沒有漏洞。">
+<text x="90" y="12" text-anchor="middle" dominant-baseline="central" class="sm">kernel 檢查</text>
+<rect class="box" x="14" y="28" width="152" height="30" rx="6"/>
+<text x="90" y="43" text-anchor="middle" dominant-baseline="central" class="sm">程式</text>
+<rect class="box" x="14" y="78" width="152" height="30" rx="6"/>
+<text x="90" y="93" text-anchor="middle" dominant-baseline="central" class="sm">kernel：查存取權限</text>
+<rect class="box" x="14" y="128" width="152" height="30" rx="6"/>
+<text x="90" y="143" text-anchor="middle" dominant-baseline="central" class="sm">硬體擋越界存取</text>
+<line class="arw" x1="90" y1="58" x2="90" y2="70"/>
+<polygon class="ah" points="90,77 86.2,70 93.8,70"/>
+<text x="96" y="68" text-anchor="start" dominant-baseline="central" class="sm mono">system call</text>
+<line class="arw" x1="90" y1="108" x2="90" y2="120"/>
+<polygon class="ah" points="90,127 86.2,120 93.8,120"/>
+<text x="270" y="12" text-anchor="middle" dominant-baseline="central" class="sm">語言檢查（例如 Java）</text>
+<rect class="fb" x="194" y="28" width="152" height="30" rx="6"/>
+<text x="270" y="43" text-anchor="middle" dominant-baseline="central" class="sm">原始碼：private、型別</text>
+<rect class="fb" x="194" y="78" width="152" height="30" rx="6"/>
+<text x="270" y="93" text-anchor="middle" dominant-baseline="central" class="sm">編譯器檢查</text>
+<rect class="fb" x="194" y="128" width="152" height="30" rx="6"/>
+<text x="270" y="143" text-anchor="middle" dominant-baseline="central" class="sm">JVM：載入時驗證</text>
+<rect class="fb" x="194" y="178" width="152" height="30" rx="6"/>
+<text x="270" y="193" text-anchor="middle" dominant-baseline="central" class="sm">執行時檢查陣列越界</text>
+<line class="arw" x1="270" y1="58" x2="270" y2="70"/>
+<polygon class="ah" points="270,77 266.1,70 273.9,70"/>
+<line class="arw" x1="270" y1="108" x2="270" y2="120"/>
+<polygon class="ah" points="270,127 266.1,120 273.9,120"/>
+<line class="arw" x1="270" y1="158" x2="270" y2="170"/>
+<polygon class="ah" points="270,177 266.1,170 273.9,170"/>
+<text x="90" y="180" text-anchor="middle" dominant-baseline="central" class="sm">單位：檔案、記憶體區段</text>
+<text x="90" y="200" text-anchor="middle" dominant-baseline="central" class="sm">每次檢查都要進 kernel</text>
+<text x="90" y="220" text-anchor="middle" dominant-baseline="central" class="sm tc">有硬體把關，難繞過</text>
+<text x="270" y="230" text-anchor="middle" dominant-baseline="central" class="sm">單位：一個欄位、一個方法</text>
+<text x="270" y="250" text-anchor="middle" dominant-baseline="central" class="sm tt">靠軟體：被改過的程式碼</text>
+<text x="270" y="268" text-anchor="middle" dominant-baseline="central" class="sm tt">可能繞過檢查</text>
+</svg>
+<figcaption>左：傳統的保護由 kernel 檢查、硬體把關。右：language-based protection 把權限寫在程式語言裡，由編譯器和執行環境（JVM）檢查，比較細、比較有彈性，但安全要靠這些軟體本身沒有漏洞。</figcaption>
+</figure>
+
+Java 的例子：
+
+- 類別裡的欄位宣告成 `private`，別的類別寫 `acct.balance = 0;`，**編譯器**直接報錯，程式根本編不出來。
+- Java 不能做指標運算，不能拿一個整數當位址去讀記憶體；陣列每次存取都會檢查索引有沒有超出範圍。
+- JVM 載入 class 檔時會先**驗證**（bytecode verifier），不合規則的程式碼不給執行。
+
+**好處**：檢查可以很**細**（管到一個欄位、一個方法）；寫法也很自然，在宣告資料型別的地方順便宣告權限就好，不用寫一連串呼叫 OS 的程式；也不綁定某一個 OS 的保護機制。
+
+**弱點**：它**靠軟體**。保護成不成立，要看編譯器有沒有寫對、執行環境有沒有漏洞、載入的程式檔有沒有被改過。有人跳過編譯器，直接改 bytecode 或機器碼，編譯器的檢查就等於沒做；kernel 加上硬體的保護，每一次存取都由硬體擋，比較難繞過。
+
 #### 綜合考古題（105 Q4、107 Q4、102 Q5）
 
 <div id="ex-105-q4"></div>
@@ -11812,7 +12831,7 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
 
     </div>
 
-    (7) Location independence and location transparency are two related notions regarding name mappings in a distributed file system. A location-transparency naming scheme is a dynamic mapping, since it can map the same file name to different locations at two different times.
+    (7) Location independence and location transparency are two related notions regarding name mappings in a distributed file system. A location-transparency naming scheme is a dynamic mapping, since it can map the same file name to different locations at two different times. Therefore, location transparency is a stronger property than location independence.
 
     </div>
 
@@ -11821,21 +12840,21 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
     - (1) 說：need-to-know 原則規定程式、使用者、甚至系統，只給剛好夠完成工作的權限（just sufficient privileges）；這個原則對系統保護很重要，可以防止使用者惡意、故意違反存取限制。
     - (4) 說：編譯器裡可以藏 trap door（後門），編譯器除了產生正常的目的碼（object code），也產生後門；不過仔細搜尋**被編譯的程式的原始碼**，還是找得到它。
     - (5) 說：通訊的一方假裝成別人（pretends to be someone else），這種攻擊叫 man-in-the-middle attack；它破壞身分識別的正確性，攻擊者可以藉此取得原本不允許的存取，或提升自己的權限。
-    - (7) 說：location independence 和 location transparency 是分散式檔案系統裡，兩個跟「名稱怎麼對應到位置」有關的觀念；location transparency 的命名是動態對應（dynamic mapping），同一個檔名在兩個不同的時間，可以對應到不同的位置。
+    - (7) 說：location independence 和 location transparency 是分散式檔案系統裡，兩個跟「名稱怎麼對應到位置」有關的觀念；location transparency 的命名是動態對應（dynamic mapping），同一個檔名在兩個不同的時間，可以對應到不同的位置；所以 location transparency 是比 location independence 更強的性質（stronger property）。
 
     **怎麼解**　答錯倒扣，沒把握的寧可不答。這四小題的陷阱都是**名詞和定義被掉包**：每一小題先找出名詞和它後面的描述，再對照課本的定義。
 
     1. (1) 「只給剛好夠的 privilege」是哪個原則的定義？（[6.2](#u6-more) 開頭的表）
     2. (4) 後門藏在編譯器裡，被編譯的程式的原始碼裡會不會有它？
     3. (5) 「假裝成別人」叫什麼？man-in-the-middle 長什麼樣子？（上面攻擊手法的表）
-    4. (7) 「檔案換了位置，名字不用改」是 independence 還是 transparency？（[6.3](#u6-dist) 分散式檔案系統的命名）
+    4. (7) 「檔案換了位置，名字不用改」是 independence 還是 transparency？兩個裡面哪一個比較強？（[6.3](#u6-dist) 分散式檔案系統的命名）
 
     **詳解**　四小題都是 **X**。
 
     - **(1) X**：名詞被掉包了。「程式、使用者、甚至系統只給剛好夠的權限」是 **principle of least privilege** 的定義。need-to-know 說的是 process 在任何時候，只能存取**目前**完成工作需要的**資源**（[115 Q1i](#ex-115-q1i)）。
     - **(4) X**：後門在**編譯器**裡，不在被編譯的程式裡。被編譯的程式的原始碼完全正常，後門是編譯器在產生目的碼時偷偷加進去的，所以搜尋程式的原始碼找不到；恐龍書說，只有**編譯器的原始碼**裡才看得到它，這種後門特別難發現。Ken Thompson 的〈Reflections on Trusting Trust〉就是這個例子。
     - **(5) X**：一方假裝成別人叫 **masquerading**（偽裝）。後半句「破壞身分識別的正確性、取得原本不允許的存取或提升權限」，也是恐龍書對 masquerading 的描述。man-in-the-middle 是攻擊者**夾在通訊的兩方中間**，對兩邊各假裝成另一方，可以讀取、修改雙方傳的資料。
-    - **(7) X**：說反了。**location independence** 才是動態對應：檔案搬到別的位置，名字不用改，所以同一個名字在不同時間可以對應到不同位置。**location transparency** 只保證檔名看不出檔案存在哪裡，名字和位置的對應是固定的。independence 比 transparency 強：有 independence 一定有 transparency，反過來不一定。
+    - **(7) X**：兩句都說反了。前一句：**location independence** 才是動態對應：檔案搬到別的位置，名字不用改，所以同一個名字在不同時間可以對應到不同位置；**location transparency** 只保證檔名看不出檔案存在哪裡，名字和位置的對應是固定的。後一句：比較強的是 **independence**，有 independence 一定有 transparency，反過來不一定。
 
 ### 6.3 分散式系統與網路：CSMA/CD、token passing、事件的先後 {#u6-dist}
 
@@ -12073,6 +13092,54 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 
 #### 分散式檔案系統的名詞（104 Q6(3)、102 Q5(7)）
 
+**分散式檔案系統**（distributed file system，DFS）：檔案實際上放在網路上好幾台伺服器裡，使用者卻像在用自己電腦上的檔案一樣，給一個檔名就能打開。所以系統要維護一張「**名稱 → 位置**」的對照表（name mapping）：使用者給檔名，系統查出它在哪一台機器、哪個位置。
+
+**component unit**：如果每個檔案都在對照表裡記一筆，表會非常大。所以把一群**一定放在同一台機器上**的檔案綁成一個單位，對照表只要記「這個單位在哪台機器」。可以這樣整組記錄、整組搬動的**最小的一組檔案**，就叫 component unit。例如 AFS 的 component unit 是 volume，通常是一個使用者的所有檔案。
+
+<figure class="fig">
+<svg viewBox="0 0 360 246" role="img" aria-label="分散式檔案系統的命名。不透明：名字 A:/proj/a.txt 寫出機器 A。location transparency：名字 /proj/a.txt 看不出位置，對到 A 是固定的。location independence：檔案從 A 搬到 B，同一個名字 /proj/a.txt 改對到 B。">
+<text x="8" y="10" text-anchor="start" dominant-baseline="central" class="sm tt">不透明：名字寫出機器</text>
+<rect class="box" x="8" y="22" width="128" height="26" rx="6"/>
+<text x="72" y="35" text-anchor="middle" dominant-baseline="central" class="sm mono">A:/proj/a.txt</text>
+<line class="arw" x1="136" y1="35" x2="210" y2="35"/>
+<polygon class="ah" points="219,35 210,40 210,30.1"/>
+<rect class="box" x="220" y="22" width="76" height="26" rx="6"/>
+<text x="258" y="35" text-anchor="middle" dominant-baseline="central" class="sm">伺服器 A</text>
+<text x="8" y="72" text-anchor="start" dominant-baseline="central" class="sm">location transparency：看不出在哪</text>
+<rect class="fb" x="8" y="84" width="128" height="26" rx="6"/>
+<text x="72" y="97" text-anchor="middle" dominant-baseline="central" class="sm mono">/proj/a.txt</text>
+<line class="arw-b" x1="136" y1="97" x2="210" y2="97"/>
+<polygon class="ah-b" points="219,97 210,102 210,92"/>
+<rect class="box" x="220" y="84" width="76" height="26" rx="6"/>
+<text x="258" y="97" text-anchor="middle" dominant-baseline="central" class="sm">伺服器 A</text>
+<text x="178" y="124" text-anchor="middle" dominant-baseline="central" class="sm">對應寫死，檔案搬走就對不到</text>
+<text x="8" y="152" text-anchor="start" dominant-baseline="central" class="sm">location independence：搬了名字照用</text>
+<rect class="fb" x="8" y="180" width="128" height="26" rx="6"/>
+<text x="72" y="193" text-anchor="middle" dominant-baseline="central" class="sm mono">/proj/a.txt</text>
+<rect class="dash" x="220" y="164" width="76" height="26" rx="6"/>
+<text x="258" y="177" text-anchor="middle" dominant-baseline="central" class="sm">伺服器 A</text>
+<rect class="fc" x="220" y="210" width="76" height="26" rx="6"/>
+<text x="258" y="223" text-anchor="middle" dominant-baseline="central" class="sm">伺服器 B</text>
+<polygon class="ah-b" points="219,177 210.7,183.1 209.4,173.3"/>
+<path class="db" d="M136,188 L210.1,178.2"/>
+<polygon class="ah-b" points="219,223 209,225.1 211.8,215.7"/>
+<path class="lb" d="M136,198 L210.4,220.4"/>
+<text x="166" y="172" text-anchor="middle" dominant-baseline="central" class="sm">以前</text>
+<text x="166" y="226" text-anchor="middle" dominant-baseline="central" class="sm tb">現在</text>
+<line class="arw-c" x1="320" y1="190" x2="320" y2="202"/>
+<polygon class="ah-c" points="320,209 316.1,202 323.9,202"/>
+<text x="326" y="199" text-anchor="start" dominant-baseline="central" class="sm tc">搬家</text>
+</svg>
+<figcaption>不透明的名字直接寫出機器；location transparency 的名字看不出位置，但對應是固定的；location independence 的對應可以改，檔案搬到 B 之後，同一個名字自動對到 B。</figcaption>
+</figure>
+
+對照表怎麼設計，有兩個常被拿來比較的性質：
+
+- **location transparency**（位置透明）：檔名裡**看不出**檔案放在哪一台機器。`/proj/a.txt` 是透明的；`A:/proj/a.txt` 把機器名稱寫在檔名裡，就不透明。
+- **location independence**（位置獨立）：檔案**搬到別台機器**，檔名**不用改**。這要求對照表能隨時改：同一個名字，以前對到 A，搬家之後改對到 B（動態對應，dynamic mapping）。
+
+有 independence 一定有 transparency：名字和位置無關，當然也看不出位置。反過來不一定：名字看不出位置，但對照表可能是寫死的，檔案一搬就對不到了。所以 independence 是比較強的性質。
+
 <div id="ex-104-q6-3"></div>
 
 !!! example "104 Q6(3)（1%）"
@@ -12098,10 +13165,7 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 
     **詳解**　**component unit** 是可以存放在**單一台機器**上、跟其他 unit 互相獨立的**最小的一組檔案**。同一個 component unit 裡的檔案一定放在同一個地方，所以系統記錄「名稱對應到哪台機器」時，可以一個 unit 記一筆，不用一個檔案記一筆。例如 AFS 的 component unit 是 volume，通常是一個使用者的檔案。
 
-分散式檔案系統的命名還有兩個常考的名詞（[102 Q5(7)](#ex-102-q5) 的是非題）：
-
-- **location transparency**：檔名不透露檔案放在哪一台機器。
-- **location independence**：檔案搬到另一台機器，**名字也不用改**。這比較強：有 independence 一定有 transparency，反過來不一定。
+這兩個名詞在 [102 Q5(7)](#ex-102-q5) 的是非題考過。
 
 <div class="mcq" data-ans="2" data-qid="u6-dist-loc" markdown="1">
 
