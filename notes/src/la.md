@@ -1397,11 +1397,139 @@ Interactive Linear Algebra 把它整理成〈The Invertible Matrix Theorem〉一
 
 ### 3.0 觀念課：span、獨立、基底、維度 {#u3-0}
 
+#### 先複習：向量是一串數字，也是一支箭頭
+
+$\mathbb R^2$ 裡的向量是兩個數 $(x,y)$，畫成從原點指到點 $(x,y)$ 的箭頭；$\mathbb R^3$ 的向量是三個數，$\mathbb R^n$ 的向量是 $n$ 個數。同一個向量有兩種看法：
+
+- **一串數字**：$\mathbf u=(1,2)$，計算的時候用這個。
+- **一支箭頭**：往右 1、往上 2，想像的時候用這個。
+
+這個單元的所有觀念，只用到向量的兩種運算：
+
+1. **相加**：對應的位置相加，${(1,2)+(3,1)=(4,3)}$。畫成箭頭就是**頭接尾**：先走 $\mathbf u$，再從它的終點接著走 $\mathbf v$。
+2. **乘倍數**（純量乘法）：每個位置都乘同一個數，${2(2,1)=(4,2)}$。方向不變、長度變 2 倍；乘負數就反向。「純量」（scalar）就是一個普通的數，用來和向量區分。
+
+<figure class="fig">
+<svg viewBox="0 0 360 196" style="max-width:440px" role="img" aria-label="左：u=(1,2) 加 v=(3,1)。先走 u 再從 u 的終點走 v，到達 (4,3)；先走 v 再走 u 也到同一點，所以 u+v=(4,3)。右：v=(2,1)、2v=(4,2)、−v=(−2,−1) 都在通過原點的同一條直線上。">
+<path class="ax" style="stroke-opacity:.38" d="M26,165 L26,36 M56,165 L56,36 M86,165 L86,36 M116,165 L116,36 M146,165 L146,36 M11,150 L173,150 M11,120 L173,120 M11,90 L173,90 M11,60 L173,60"/>
+<path class="ax" d="M11,150 L173,150 M26,165 L26,36"/>
+<path class="db" d="M56,90 L146,60"/>
+<path class="da" d="M116,120 L146,60"/>
+<path class="arw-a" d="M26,150 L52,98"/>
+<polygon class="ah-a" points="56,90 56.4,100.3 47.5,95.8"/>
+<path class="arw-b" d="M26,150 L107.5,122.8"/>
+<polygon class="ah-b" points="116,120 109,127.5 105.9,118.2"/>
+<path class="arw-c" d="M26,150 L138.8,65.4"/>
+<polygon class="ah-c" points="146,60 141.8,69.4 135.8,61.4"/>
+<text x="47" y="86" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="124" y="126" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="146" y="46" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u + v</text>
+<text x="101" y="64" text-anchor="middle" dominant-baseline="central" class="tb sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="142" y="90" text-anchor="start" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="90" y="176" text-anchor="middle" dominant-baseline="central">相加：頭接尾</text>
+<path class="ax" d="M190,98 L358,98 M272,154 L272,40"/>
+<path class="dash" d="M190,139 L358,55"/>
+<path class="arw-c" d="M268.9,91.7 L340.9,55.7"/>
+<polygon class="ah-c" points="348.9,51.7 343.1,60.2 338.6,51.3"/>
+<path class="arw-b" d="M272,98 L304,82"/>
+<polygon class="ah-b" points="312,78 306.2,86.5 301.7,77.6"/>
+<path class="arw-a" d="M272,98 L240,114"/>
+<polygon class="ah-a" points="232,118 237.8,109.5 242.3,118.4"/>
+<text x="338" y="42" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">2v</text>
+<text x="316" y="91" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="234" y="132" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−v</text>
+<text x="272" y="176" text-anchor="middle" dominant-baseline="central">乘倍數：同一條線上伸縮</text>
+</svg>
+<figcaption>左：u + v 就是「先走 u，再接著走 v」（虛線是另一種順序，終點一樣）。右：乘 2 變兩倍長、乘 −1 反向，乘倍數永遠留在 v 所在的那條直線上。</figcaption>
+</figure>
+
 #### 線性組合與 span
 
 向量 $\mathbf v_1,\dots,\mathbf v_k$ 的**線性組合**是 $c_1\mathbf v_1+\cdots+c_k\mathbf v_k$（$c_i$ 是任意實數）。所有線性組合放在一起，叫做它們的 **span**：「用這些向量組得出來的所有向量」。
 
-3Blue1Brown 第 2 集的想法：每個 $c_i$ 是一個旋鈕，轉動所有旋鈕，箭頭的尖端能走到的所有地方，就是 span。在 $\mathbb R^3$ 裡想像：
+白話：線性組合就是「每個向量各拿幾份，加起來」。$c_i$ 叫做**係數**，可以是負數（反方向走）、0（不用它）或小數。
+
+**例**：$\mathbf u=(1,2)$、$\mathbf v=(3,1)$。拿 2 份 $\mathbf u$、1 份 $\mathbf v$：
+
+$$2\mathbf u+\mathbf v=(2,4)+(3,1)=(5,5)$$
+
+所以 $(5,5)$ 是 $\mathbf u$、$\mathbf v$ 的一個線性組合。畫成箭頭：沿著 $\mathbf u$ 走兩步，再接著走一步 $\mathbf v$。
+
+<figure class="fig">
+<svg viewBox="0 0 360 222" style="max-width:440px" role="img" aria-label="u=(1,2)、v=(3,1)。沿 u 走兩次到 (2,4)，再走一次 v 到 (5,5)，所以 (5,5)=2u+v。虛線是先走 v 再走兩次 u，終點一樣。">
+<path class="ax" style="stroke-opacity:.38" d="M30,209.5 L30,42.1 M57,209.5 L57,42.1 M84,209.5 L84,42.1 M111,209.5 L111,42.1 M138,209.5 L138,42.1 M165,209.5 L165,42.1 M192,209.5 L192,42.1 M16.5,196 L200.1,196 M16.5,169 L200.1,169 M16.5,142 L200.1,142 M16.5,115 L200.1,115 M16.5,88 L200.1,88 M16.5,61 L200.1,61"/>
+<path class="ax" d="M16.5,196 L200.1,196 M30,209.5 L30,42.1"/>
+<path class="db" d="M30,196 L111,169"/>
+<path class="da" d="M111,169 L165,61"/>
+<path class="arw-a" d="M30,196 L53,150"/>
+<polygon class="ah-a" points="57,142 57.4,152.3 48.5,147.8"/>
+<path class="arw-a" d="M57,142 L80,96"/>
+<polygon class="ah-a" points="84,88 84.4,98.3 75.5,93.8"/>
+<path class="arw-b" d="M84,88 L156.5,63.8"/>
+<polygon class="ah-b" points="165,61 158,68.5 154.9,59.2"/>
+<path class="arw-c" d="M30,196 L158.6,67.4"/>
+<polygon class="ah-c" points="165,61 162.1,70.9 155.1,63.9"/>
+<text x="34.5" y="169" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="61.5" y="115" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="122.5" y="61.5" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="175" y="55" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">w</text>
+<text x="226" y="62" text-anchor="start" dominant-baseline="central" class="ta">u = (1, 2)</text>
+<text x="226" y="88" text-anchor="start" dominant-baseline="central" class="tb">v = (3, 1)</text>
+<text x="226" y="114" text-anchor="start" dominant-baseline="central" class="tc">w = (5, 5)</text>
+<text x="226" y="150" text-anchor="start" dominant-baseline="central" class="tc">w = 2u + v</text>
+<text x="226" y="172" text-anchor="start" dominant-baseline="central" class="sm">先走 2 個 u，</text>
+<text x="226" y="191" text-anchor="start" dominant-baseline="central" class="sm">再走 1 個 v</text>
+</svg>
+<figcaption>(5, 5) = 2u + v：沿著 u 走兩步，再接一步 v。虛線是先走 v、再走兩步 u，終點一樣。</figcaption>
+</figure>
+
+**反過來問**：$(5,5)$ 要用幾份 $\mathbf u$、幾份 $\mathbf v$？令份數是 $c_1$、$c_2$：
+
+$$c_1\begin{bmatrix}1\\2\end{bmatrix}+c_2\begin{bmatrix}3\\1\end{bmatrix}=\begin{bmatrix}5\\5\end{bmatrix}$$
+
+每個位置分開寫，就是單元 1 的方程組：
+
+$$\begin{cases}c_1+3c_2=5\\2c_1+c_2=5\end{cases}$$
+
+第一式乘 2 減第二式：$5c_2=5$，$c_2=1$，再代回去 $c_1=2$。**「組不組得出來」永遠是解方程組**：有解就組得出來，無解就組不出來。
+
+3Blue1Brown 第 2 集的想法：每個 $c_i$ 是一個旋鈕，轉動所有旋鈕，箭頭的尖端能走到的所有地方，就是 span。先看平面 $\mathbb R^2$，只有這幾種情況：
+
+<figure class="fig">
+<svg viewBox="0 0 360 178" role="img" aria-label="三個小圖。左：只有一個向量 v，span 是通過原點的一條直線。中：w 和 v 平行，span 還是那條直線。右：u 和 v 不平行，各走整數步的格子已經鋪滿，span 是整個平面。">
+<path class="ax" d="M6,72 L114,72 M60,129 L60,15"/>
+<path class="lc" style="stroke-width:3;stroke-opacity:.55" d="M6,99 L114,45"/>
+<path class="arw-b" d="M60,72 L82,61"/>
+<polygon class="ah-b" points="90,57 84.2,65.5 79.7,56.6"/>
+<text x="92" y="45" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="60" y="145" text-anchor="middle" dominant-baseline="central">直線</text>
+<text x="60" y="164" text-anchor="middle" dominant-baseline="central" class="sm">span{v}</text>
+<path class="ax" d="M126,72 L234,72 M180,129 L180,15"/>
+<path class="lc" style="stroke-width:3;stroke-opacity:.55" d="M126,99 L234,45"/>
+<path class="arw-b" d="M180,72 L202,61"/>
+<polygon class="ah-b" points="210,57 204.2,65.5 199.7,56.6"/>
+<text x="212" y="45" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<path class="arw-a" d="M180,72 L165.5,79.2"/>
+<polygon class="ah-a" points="157.5,83.2 163.3,74.8 167.8,83.7"/>
+<text x="153.5" y="95.2" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">w</text>
+<text x="180" y="145" text-anchor="middle" dominant-baseline="central">還是直線</text>
+<text x="180" y="164" text-anchor="middle" dominant-baseline="central" class="sm">w 和 v 平行</text>
+<polygon class="rc" points="246,129 354,129 354,15 246,15"/>
+<path class="ax" style="stroke-opacity:.45" d="M279,129 L354,104 M246,115 L354,79 M246,90 L354,54 M246,65 L354,29 M246,40 L321,15 M246,30 L253.5,15 M246,105 L291,15 M271.5,129 L328.5,15 M309,129 L354,39 M346.5,129 L354,114"/>
+<path class="ax" d="M246,72 L354,72 M300,129 L300,15"/>
+<path class="arw-a" d="M300,72 L311,50"/>
+<polygon class="ah-a" points="315,42 315.4,52.3 306.5,47.8"/>
+<path class="arw-b" d="M300,72 L336.5,59.8"/>
+<polygon class="ah-b" points="345,57 338,64.5 334.9,55.2"/>
+<text x="307" y="38" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="335" y="69" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="300" y="145" text-anchor="middle" dominant-baseline="central">整個平面</text>
+<text x="300" y="164" text-anchor="middle" dominant-baseline="central" class="sm">u、v 不平行</text>
+</svg>
+<figcaption>綠色是 span。左：一個向量只能走自己的倍數，是一條直線。中：w 和 v 平行，沒有帶來新方向，還是同一條直線。右：u、v 不平行，各走整數步就鋪出斜格子，配上小數倍，整個平面都走得到。</figcaption>
+</figure>
+
+（只有零向量的話，span 就只有原點 $\{\mathbf 0\}$ 一個點。）再到 $\mathbb R^3$ 裡想像：
 
 | 向量 | span 長什麼樣子 |
 |---|---|
@@ -1409,6 +1537,33 @@ Interactive Linear Algebra 把它整理成〈The Invertible Matrix Theorem〉一
 | 兩個不平行的向量 | 通過原點的**平面** |
 | 兩個平行的向量，例如 $(1,2,0)$、$(2,4,0)$ | 還是一條直線：第二個是多餘的 |
 | 三個「不在同一平面」的向量 | 整個 $\mathbb R^3$ |
+
+<figure class="fig">
+<svg viewBox="0 0 360 250" style="max-width:420px" role="img" aria-label="立體圖：藍色的 a、b 不平行，張出一個通過原點的平面（綠色）。橘色的 c 不在這個平面上。a、b、c 三個的 span 是整個 R³。">
+<polygon class="fc" style="fill-opacity:.12;stroke-width:1.2" points="243.9,70.2 312.1,185.8 92.1,185.8 23.9,70.2"/>
+<path class="ax" d="M203.5,102.3 L108,171.6"/>
+<path class="ax" d="M40.4,128 L326.4,128"/>
+<path class="ax" d="M168,211.6 L168,26.8"/>
+<text x="102.5" y="175.5" text-anchor="middle" dominant-baseline="central" class="sm">x</text>
+<text x="337.4" y="128" text-anchor="middle" dominant-baseline="central" class="sm">y</text>
+<text x="168" y="15.8" text-anchor="middle" dominant-baseline="central" class="sm">z</text>
+<path class="arw-b" d="M168,128 L207.9,108.8"/>
+<polygon class="ah-b" points="216,104.9 210,113.3 205.7,104.3"/>
+<path class="arw-b" d="M168,128 L121.1,87.7"/>
+<polygon class="ah-b" points="114.3,81.8 124.4,83.9 117.9,91.5"/>
+<path class="dash" style="stroke-width:1.2" d="M168,128 L252,151.1"/>
+<path class="dash" style="stroke-width:1.2" d="M252,151.1 L252,34.5"/>
+<path class="lt" d="M168,128 L246,41.2"/>
+<polygon class="tt" points="252,34.5 249.7,44.5 242.3,37.9"/>
+<text x="226" y="102.9" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">a</text>
+<text x="104.3" y="77.8" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b</text>
+<text x="262" y="34.5" text-anchor="start" dominant-baseline="central" class="tt" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">c</text>
+<text x="282.1" y="171.8" text-anchor="end" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">a、b 的 span</text>
+</svg>
+<figcaption>a、b（藍）不平行，張出通過原點的平面（綠）。c（橘）不在這個平面上，帶來第三個方向，所以 a、b、c 的 span 是整個 R³。如果 c 也躺在綠色平面上，span 就還是那個平面。</figcaption>
+</figure>
+
+規律：**每多一個「帶來新方向」的向量，span 就多一個維度**（點 → 線 → 面 → 整個空間）。新向量如果只是舊方向的組合，span 不會變大。
 
 **跟單元 1 的關係**：把向量排成矩陣 $A$ 的欄，$A\mathbf x$ 就是各欄的線性組合（[2.0](#u2-0)）。所以
 
@@ -1420,19 +1575,135 @@ $$A\mathbf x=\mathbf b\ \text{有解}\iff\mathbf b\ \text{在}\ A\ \text{各欄�
 
 把向量一個一個加進來：如果每個新向量都帶來**新的方向**（不在前面那些向量的 span 裡），span 就一直變大，這組向量**線性獨立**。如果某個向量已經能用其他向量組出來，它就是多餘的，這組向量**線性相依**。
 
+<figure class="fig">
+<svg viewBox="0 0 360 180" role="img" aria-label="三個小圖。左：u、v 不平行，線性獨立。中：w=2u 和 u 平行，相依。右：w=(5,5)=2u+v，可以用 u、v 組出來，相依。">
+<path class="ax" d="M9.4,124 L122.5,124 M18,132.6 L18,21.4"/>
+<path class="arw-a" d="M18,124 L33,94"/>
+<polygon class="ah-a" points="37,86 37.4,96.3 28.5,91.8"/>
+<path class="arw-b" d="M18,124 L66.5,107.8"/>
+<polygon class="ah-b" points="75,105 68,112.5 64.9,103.2"/>
+<text x="77" y="117" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="29" y="83" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="60" y="150" text-anchor="middle" dominant-baseline="central" class="tc">獨立</text>
+<text x="60" y="168" text-anchor="middle" dominant-baseline="central" class="sm">u、v 不平行</text>
+<path class="ax" d="M129.4,124 L242.5,124 M138,132.6 L138,21.4"/>
+<path class="arw-a" d="M138,124 L153,94"/>
+<polygon class="ah-a" points="157,86 157.4,96.3 148.5,91.8"/>
+<path class="arw-c" d="M145,120.5 L179,52.5"/>
+<polygon class="ah-c" points="183,44.5 183.4,54.8 174.5,50.3"/>
+<text x="192" y="48" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">w</text>
+<text x="149" y="83" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="180" y="150" text-anchor="middle" dominant-baseline="central" class="ta">相依</text>
+<text x="180" y="168" text-anchor="middle" dominant-baseline="central" class="sm">w = 2u</text>
+<path class="ax" d="M249.4,124 L362.5,124 M258,132.6 L258,21.4"/>
+<path class="arw-a" d="M258,124 L273,94"/>
+<polygon class="ah-a" points="277,86 277.4,96.3 268.5,91.8"/>
+<path class="da" d="M277,86 L296,48"/>
+<path class="db" d="M296,48 L353,29"/>
+<path class="arw-b" d="M258,124 L306.5,107.8"/>
+<polygon class="ah-b" points="315,105 308,112.5 304.9,103.2"/>
+<path class="arw-c" d="M258,124 L346.6,35.4"/>
+<polygon class="ah-c" points="353,29 350.1,38.9 343.1,31.9"/>
+<text x="317" y="117" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="351" y="17" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">w</text>
+<text x="269" y="83" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="300" y="150" text-anchor="middle" dominant-baseline="central" class="ta">相依</text>
+<text x="300" y="168" text-anchor="middle" dominant-baseline="central" class="sm">w = 2u + v</text>
+</svg>
+<figcaption>左：兩個不平行的向量，誰都不是誰的倍數，獨立。中：w 只是 u 的 2 倍，多餘。右：w 可以用 2 個 u 加 1 個 v 組出來（虛線），也是多餘的。R² 裡放 3 個向量一定會有多餘的。</figcaption>
+</figure>
+
 考試證明用的定義：
 
 $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=0\ \text{這組解}$$
 
 如果有不全為 0 的 $c$ 讓它等於 $\mathbf 0$，就是相依：例如 $2(1,2,0)-(2,4,0)=\mathbf 0$，所以 $(2,4,0)=2(1,2,0)$ 是多餘的。
 
+**為什麼「有多餘的」和「有不全為 0 的解」是同一件事**：用上圖右邊的例子，$\mathbf w=(5,5)=2\mathbf u+\mathbf v$。
+
+- **有多餘的 ⟹ 有不全為 0 的解**：把 $\mathbf w$ 移到同一邊，${2\mathbf u+\mathbf v-\mathbf w=\mathbf 0}$，係數 $(2,1,-1)$ 不全為 0。
+- **有不全為 0 的解 ⟹ 有多餘的**：反過來，從 ${2\mathbf u+\mathbf v-\mathbf w=\mathbf 0}$ 可以解出 ${\mathbf w=2\mathbf u+\mathbf v}$。只要某個係數不是 0，那個向量就能移項、除掉係數，寫成其他向量的組合。
+
+所以定義說「只有全部係數都是 0，才湊得出 $\mathbf 0$」，意思就是「沒有任何一個向量能用其他的組出來」。
+
 用單元 1 的話說：向量排成 $A$ 的欄，**$A\mathbf x=\mathbf 0$ 只有零解（沒有自由變數）⟺ 獨立**。
 
-#### 子空間、基底、維度
+**例**：$\mathbf u=(1,2)$、$\mathbf v=(3,1)$ 獨立嗎？解 ${c_1\mathbf u+c_2\mathbf v=\mathbf 0}$：
 
-- **子空間**：一個集合，裡面的向量怎麼相加、怎麼乘倍數都不會跑出去。在 $\mathbb R^3$ 裡就是：$\{\mathbf 0\}$、通過原點的直線、通過原點的平面、整個 $\mathbb R^3$。**沒通過原點的直線或平面不是子空間**（[3.1](#u3-1) 有圖）。任何一組向量的 span 都是子空間。
-- **基底**：一組**線性獨立**而且 **span 整個空間**的向量，「剛好夠用、沒有多餘」。
-- **維度**：基底裡有幾個向量，也就是「描述這個空間需要幾個參數」。平面是 2 維、直線是 1 維。同一個空間可以有很多組基底，但向量個數都一樣。
+$$\begin{cases}c_1+3c_2=0\\2c_1+c_2=0\end{cases}$$
+
+第一式乘 2 減第二式：$5c_2=0$，所以 $c_2=0$，代回去 $c_1=0$。只有零解，**獨立**，和上圖左邊一致：兩支箭頭不平行，誰都不是誰的倍數。
+
+#### 子空間：加來加去、乘來乘去都跑不出去
+
+$\mathbb R^n$ 裡的一個集合 $W$，如果同時滿足
+
+- $W$ 裡任兩個向量相加，結果還在 $W$ 裡；
+- $W$ 裡任何一個向量乘任何倍數，結果還在 $W$ 裡；
+
+$W$ 就叫做**子空間**（subspace）。乘 0 倍會得到 $\mathbf 0$，所以子空間一定包含原點。
+
+$\mathbb R^2$ 的子空間只有三種：$\{\mathbf 0\}$、通過原點的直線、整個 $\mathbb R^2$。$\mathbb R^3$ 的有四種：$\{\mathbf 0\}$、通過原點的直線、通過原點的平面、整個 $\mathbb R^3$。**沒通過原點的直線或平面不是子空間**，第一象限、兩條座標軸合起來也不是（[3.1](#u3-1) 有圖）。
+
+**任何一組向量的 span 都是子空間**：兩個線性組合相加，還是線性組合；線性組合乘倍數，也還是線性組合。反過來，每個子空間也都是某幾個向量的 span（例如通過原點的平面，就是平面上兩個不平行向量的 span）。所以可以把子空間想成：**通過原點、平平直直的線、面或整個空間**。
+
+#### 基底：剛好夠用，沒有多餘
+
+子空間 $V$ 的**基底**（basis）是一組向量，同時滿足：
+
+1. **span 是整個 $V$**：$V$ 裡每個向量都組得出來，夠用；
+2. **線性獨立**：沒有多餘的向量。
+
+基底就像一套座標格子。下圖的兩組都是 $\mathbb R^2$ 的基底：
+
+<figure class="fig">
+<svg viewBox="0 0 360 190" style="max-width:440px" role="img" aria-label="左：標準基底 e1=(1,0)、e2=(0,1) 的方格。右：基底 b1=(2,1)、b2=(−1,1) 的斜格子。兩種格子都鋪滿整個平面。">
+<path class="ax" style="stroke-opacity:.5" d="M15,151.5 L15,16.5 M40,151.5 L40,16.5 M65,151.5 L65,16.5 M90,151.5 L90,16.5 M115,151.5 L115,16.5 M140,151.5 L140,16.5 M165,151.5 L165,16.5 M10,134 L170,134 M10,109 L170,109 M10,84 L170,84 M10,59 L170,59 M10,34 L170,34"/>
+<path class="ax" d="M10,84 L170,84 M90,151.5 L90,16.5"/>
+<path class="arw-a" d="M90,84 L106,84"/>
+<polygon class="ah-a" points="115,84 106,89 106,79"/>
+<path class="arw-b" d="M90,84 L90,68"/>
+<polygon class="ah-b" points="90,59 95,68 85,68"/>
+<text x="121" y="96" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁</text>
+<text x="84" y="49" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₂</text>
+<text x="90" y="172" text-anchor="middle" dominant-baseline="central">標準基底 e₁、e₂</text>
+<path class="ax" style="stroke-opacity:.5" d="M262.5,151.5 L190,79 M337.5,151.5 L202.5,16.5 M350,89 L277.5,16.5 M285,151.5 L350,119 M210,151.5 L350,81.5 M190,124 L350,44 M190,86.5 L330,16.5 M190,49 L255,16.5"/>
+<path class="ax" d="M190,84 L350,84 M270,151.5 L270,16.5"/>
+<path class="arw-a" d="M270,84 L312,63"/>
+<polygon class="ah-a" points="320,59 314.2,67.5 309.7,58.6"/>
+<path class="arw-b" d="M270,84 L251.4,65.4"/>
+<polygon class="ah-b" points="245,59 254.9,61.9 247.9,68.9"/>
+<text x="326" y="71" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₁</text>
+<text x="239" y="49" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₂</text>
+<text x="270" y="172" text-anchor="middle" dominant-baseline="central">另一組基底 b₁、b₂</text>
+</svg>
+<figcaption>兩組都是 R² 的基底。左邊是平常的方格；右邊是 b₁、b₂ 拉出來的斜格子。兩種格子都鋪滿整個平面，而且每個點都只落在一個「格子座標」上。</figcaption>
+</figure>
+
+基底最重要的性質：**$V$ 裡每個向量的組法只有一種**。假設 $\mathbf x$ 有兩種組法：
+
+$$\mathbf x=a_1\mathbf b_1+a_2\mathbf b_2=c_1\mathbf b_1+c_2\mathbf b_2$$
+
+兩式相減得到 ${(a_1-c_1)\mathbf b_1+(a_2-c_2)\mathbf b_2=\mathbf 0}$。$\mathbf b_1$、$\mathbf b_2$ 獨立，係數只能都是 0，所以 $a_1=c_1$、$a_2=c_2$，兩種組法其實是同一種。這組唯一的「份數」，就是 $\mathbf x$ 的**座標**（[3.5](#u3-5)）。
+
+#### 維度：需要幾個旋鈕
+
+同一個空間可以有很多組基底（上圖就是兩組），但**每一組的向量個數都一樣**。這個個數叫做**維度**（dimension），記作 $\dim V$：
+
+| 子空間 | 一組基底 | 維度 |
+|---|---|---|
+| $\{\mathbf 0\}$ | 沒有向量（空集合） | 0 |
+| 通過原點的直線 | 直線上一個非零向量 | 1 |
+| 通過原點的平面 | 平面上兩個不平行的向量 | 2 |
+| $\mathbb R^n$ | $\mathbf e_1,\dots,\mathbf e_n$（標準基底） | $n$ |
+
+白話：維度就是「描述這個空間裡的一個點，需要幾個數」，也就是需要幾個旋鈕。標準基底 $\mathbf e_i$ 是第 $i$ 個位置是 1、其他是 0 的向量，例如 $\mathbb R^3$ 的 ${\mathbf e_2=(0,1,0)}$。
+
+在 $n$ 維的空間裡，有三個常用的結論（選擇題、是非題很常考）：
+
+- **超過 $n$ 個向量，一定相依**：例如 $\mathbb R^2$ 裡放 3 個向量，一定有一個是多餘的（上面獨立的圖，右邊那組）。
+- **少於 $n$ 個向量，一定 span 不了整個空間**：$\mathbb R^3$ 裡 2 個向量最多張出一個平面。
+- **剛好 $n$ 個向量：獨立 ⟺ span 整個空間**。兩個條件只要檢查一個，另一個自動成立。所以要判斷「$n$ 個向量是不是 $\mathbb R^n$ 的基底」，排成方陣算行列式（[2.3](#u2-3)）就好：$\det\ne0$ 就是基底。
 
 #### 不只是箭頭：多項式、矩陣也是向量
 
@@ -1496,6 +1767,70 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 
 - 條件是「**齊次線性方程式**」（等號右邊是 0，沒有平方、絕對值、變數相乘、常數項）的，一定是子空間。可以寫成「參數 × 固定向量」相加，也就是某些向量的 span。
 - 有常數、平方、「可逆」「不可逆」這類條件的，通常不是，**舉一個反例**就好。
+
+#### 兩種常見的「不是」
+
+含 $\mathbf 0$ 只是第一關，加法、乘倍數兩條都要檢查。下面兩個集合都含原點，卻都不是子空間：
+
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="左：第一象限含原點、加法封閉，但 u=(2,1) 乘 −1 變成 (−2,−1)，跑出第一象限。右：x 軸和 y 軸的聯集含原點、乘倍數封閉，但 u=(2,0) 加 v=(0,1.5) 得 (2,1.5)，不在任何一條軸上。">
+<polygon class="rb" points="92,92 173.2,92 173.2,22 92,22"/>
+<path class="ax" d="M10.8,92 L173.2,92 M92,150.8 L92,22"/>
+<path class="arw-b" d="M92,92 L140,68"/>
+<polygon class="ah-b" points="148,64 142.2,72.5 137.7,63.6"/>
+<path class="arw-a" d="M92,92 L44,116"/>
+<polygon class="ah-a" points="36,120 41.8,111.5 46.3,120.4"/>
+<text x="150" y="52" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="40" y="134" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−u</text>
+<text x="92" y="170" text-anchor="middle" dominant-baseline="central">第一象限</text>
+<text x="92" y="188" text-anchor="middle" dominant-baseline="central" class="sm">乘 −1 跑出去</text>
+<path class="ax" d="M188.8,92 L351.2,92 M270,150.8 L270,22"/>
+<path class="lb" style="stroke-width:7;stroke-opacity:.28" d="M188.8,92 L351.2,92 M270,150.8 L270,22"/>
+<path class="db" d="M326,92 L326,50"/>
+<path class="db" d="M270,50 L326,50"/>
+<path class="arw-b" d="M270,92 L317,92"/>
+<polygon class="ah-b" points="326,92 317,97 317,87"/>
+<path class="arw-b" d="M270,92 L270,59"/>
+<polygon class="ah-b" points="270,50 274.9,59 265.1,59"/>
+<path class="arw-a" d="M270,92 L318.8,55.4"/>
+<polygon class="ah-a" points="326,50 321.8,59.4 315.8,51.4"/>
+<text x="326" y="105" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="261" y="50" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="328" y="37" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u + v</text>
+<text x="270" y="170" text-anchor="middle" dominant-baseline="central">x 軸 ∪ y 軸</text>
+<text x="270" y="188" text-anchor="middle" dominant-baseline="central" class="sm">相加跑出去</text>
+</svg>
+<figcaption>兩個都含原點，但都不是子空間。左：第一象限（藍色）裡的 u 乘 −1，跑到第三象限。右：只有兩條座標軸（藍色粗線），u 在 x 軸、v 在 y 軸，u + v 卻兩條軸都不在。</figcaption>
+</figure>
+
+#### 證明「是子空間」的完整寫法
+
+**例**：證明 $W=\{(x,y,z):x-2y+z=0\}$ 是 $\mathbb R^3$ 的子空間。
+
+1. **含 $\mathbf 0$**：${0-2\cdot0+0=0}$，所以 $(0,0,0)\in W$。
+2. **加法封閉**：設 ${\mathbf u=(u_1,u_2,u_3)}$、${\mathbf v=(v_1,v_2,v_3)}$ 都在 $W$ 裡，也就是 ${u_1-2u_2+u_3=0}$、${v_1-2v_2+v_3=0}$。把 $\mathbf u+\mathbf v$ 代進條件：
+
+    $$(u_1+v_1)-2(u_2+v_2)+(u_3+v_3)$$
+
+    $$=(u_1-2u_2+u_3)+(v_1-2v_2+v_3)$$
+
+    $$=0+0=0$$
+
+    所以 ${\mathbf u+\mathbf v\in W}$。
+
+3. **乘倍數封閉**：${(cu_1)-2(cu_2)+(cu_3)}$ ${=c(u_1-2u_2+u_3)=c\cdot0=0}$，所以 ${c\mathbf u\in W}$。
+
+三條都成立，$W$ 是子空間。
+
+**套路**：條件寫成「某個式子 $=0$」，相加以後式子可以拆回兩個原本的式子，乘倍數以後可以提出 $c$，所以結果還是 0。條件右邊如果是 1，這一步就會變成 ${1+1=2\ne1}$，證不下去，這時就該找反例。
+
+**更快的寫法**：用條件把 $z$ 換掉，$z=-x+2y$，所以
+
+$$(x,y,z)=x(1,0,-1)+y(0,1,2)$$
+
+$W$ 是兩個向量的 span，一定是子空間（[3.0](#u3-0)）。
+
+#### 考古題
 
 !!! example "中正 113 Q2（10 分）"
     <div class="en-q" markdown="1">
@@ -1589,6 +1924,51 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 - **獨立嗎？** 把向量排成矩陣的**欄**，化簡。**每一欄都有 pivot** ⟺ 獨立（沒有自由變數，$A\mathbf x=\mathbf 0$ 只有零解）。方陣的話也可以算行列式：$\det\ne0$ ⟺ 獨立。
 - **$\mathbf p$ 在 span 裡嗎？** 解 $c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf p$，也就是化簡 $[\mathbf v_1\ \cdots\ \mathbf v_k\mid\mathbf p]$。有解 ⟺ 在 span 裡。
 - **快速結論**：$\mathbb R^n$ 裡超過 $n$ 個向量一定相依；含零向量一定相依；兩個向量相依 ⟺ 互為倍數。
+
+#### 為什麼「每一欄都有 pivot」就是獨立
+
+$\mathbf v_1,\dots,\mathbf v_k$ 排成 $A$ 的欄，${c_1\mathbf v_1+\cdots+c_k\mathbf v_k}$ 就是 $A\mathbf c$（[2.0](#u2-0)：矩陣乘向量 ＝ 各欄的線性組合）。所以「只有 $\mathbf c=\mathbf 0$ 才湊得出 $\mathbf 0$」就是「$A\mathbf c=\mathbf 0$ 只有零解」。化簡以後：
+
+- **每一欄都有 pivot**：沒有自由變數，只有零解 → **獨立**。
+- **有一欄沒有 pivot**：那個變數是自由的，令它是 1，就得到不全為 0 的解 → **相依**。解出來的 $\mathbf c$ 還直接告訴你誰是多餘的。
+
+#### 例 1：判斷獨立，並找出多餘的向量
+
+$\mathbf v_1=(1,2,1)$、$\mathbf v_2=(2,1,0)$、$\mathbf v_3=(1,-1,-1)$ 獨立嗎？
+
+排成欄，用第 1 列消掉下面的數：
+
+$$\begin{bmatrix}1&2&1\\2&1&-1\\1&0&-1\end{bmatrix}\xrightarrow[R_3-R_1]{R_2-2R_1}\begin{bmatrix}1&2&1\\0&-3&-3\\0&-2&-2\end{bmatrix}$$
+
+第 2 列除以 $-3$ 得 $(0,1,1)$，再用它消掉第 3 列和第 1 列的 2：
+
+$$\to\begin{bmatrix}1&2&1\\0&1&1\\0&0&0\end{bmatrix}\xrightarrow{R_1-2R_2}\begin{bmatrix}1&0&-1\\0&1&1\\0&0&0\end{bmatrix}$$
+
+第 3 欄沒有 pivot，**相依**。寫回方程式：${c_1-c_3=0}$、${c_2+c_3=0}$。令 $c_3=1$，得 $c_1=1$、$c_2=-1$：
+
+$$\mathbf v_1-\mathbf v_2+\mathbf v_3=\mathbf 0\quad\Longrightarrow\quad\mathbf v_3=\mathbf v_2-\mathbf v_1$$
+
+代數字看：${(2,1,0)-(1,2,1)=(1,-1,-1)}$，正是 $\mathbf v_3$。三個向量其實都在 $\mathbf v_1$、$\mathbf v_2$ 張出的平面上。
+
+#### 例 2：判斷在不在 span 裡
+
+一樣用 $\mathbf v_1=(1,2,1)$、$\mathbf v_2=(2,1,0)$。
+
+**(a)** $\mathbf p=(3,3,1)$ 在 span 裡嗎？化簡增廣矩陣 $[\,\mathbf v_1\ \mathbf v_2\mid\mathbf p\,]$：
+
+$$\left[\begin{array}{cc|c}1&2&3\\2&1&3\\1&0&1\end{array}\right]\xrightarrow[R_3-R_1]{R_2-2R_1}\left[\begin{array}{cc|c}1&2&3\\0&-3&-3\\0&-2&-2\end{array}\right]$$
+
+第 2 列說 $-3c_2=-3$，第 3 列說 $-2c_2=-2$，都是 $c_2=1$，沒有矛盾；再由第 1 列 ${c_1+2=3}$ 得 $c_1=1$。所以 ${\mathbf p=\mathbf v_1+\mathbf v_2}$，**在** span 裡。
+
+**(b)** $\mathbf q=(1,0,0)$ 呢？
+
+$$\left[\begin{array}{cc|c}1&2&1\\2&1&0\\1&0&0\end{array}\right]\xrightarrow[R_3-R_1]{R_2-2R_1}\left[\begin{array}{cc|c}1&2&1\\0&-3&-2\\0&-2&-1\end{array}\right]$$
+
+第 2 列說 $c_2=\frac23$，第 3 列說 $c_2=\frac12$，**矛盾**（繼續化簡會出現 $[\,0\ \ 0\mid\text{非零}\,]$ 這種列），所以 $\mathbf q$ **不在** span 裡。
+
+用 rank 的說法：加上 $\mathbf p$ 這一欄，rank 還是 2 → 在 span 裡；加上 $\mathbf q$，rank 從 2 變成 3 → 不在。
+
+#### 考古題
 
 !!! example "中山乙組 108 Q5（10%）"
     <div class="en-q" markdown="1">
@@ -1715,6 +2095,45 @@ $$c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=
 
 **為什麼挑「原本的」pivot 欄**：列運算不會改變「欄和欄之間的關係」。化簡後如果第 2 欄 ＝ $-$第 1 欄，原本的矩陣也是第 2 欄 ＝ $-$第 1 欄（因為 $A\mathbf x=\mathbf 0$ 和 $R\mathbf x=\mathbf 0$ 的解一樣）。所以 $R$ 告訴你哪幾欄是多餘的，但基底要拿 $A$ 自己的欄。
 
+#### 例 1：用參數算維度
+
+$W=\{(a,b,c):a+b+c=0\}$。條件只有一條，用它把 $c$ 換掉：$c=-a-b$，
+
+$$(a,b,c)=(a,\ b,\ -a-b)$$
+
+$$=a(1,0,-1)+b(0,1,-1)$$
+
+$a$、$b$ 可以隨便選，是兩個旋鈕，所以 $\dim W=2$（$\mathbb R^3$ 裡通過原點的平面），基底是 $\{(1,0,-1),(0,1,-1)\}$。
+
+為什麼這兩個一定獨立：第 1 個位置只有 $(1,0,-1)$ 有東西，第 2 個位置只有 $(0,1,-1)$ 有東西。要湊出 $\mathbf 0$，第 1 個位置逼 $a=0$，第 2 個位置逼 $b=0$。
+
+**算維度的捷徑**：變數個數 $-$ 獨立條件的個數。這裡是 ${3-1=2}$。
+
+#### 例 2：從一堆向量挑出基底
+
+$\mathbf v_1=(1,2,1)$、$\mathbf v_2=(2,4,2)$、$\mathbf v_3=(0,1,0)$、$\mathbf v_4=(1,3,1)$。求 $V=\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3,\mathbf v_4\}$ 的一組基底。
+
+排成欄化簡：
+
+$$\begin{bmatrix}1&2&0&1\\2&4&1&3\\1&2&0&1\end{bmatrix}\xrightarrow[R_3-R_1]{R_2-2R_1}\begin{bmatrix}1&2&0&1\\0&0&1&1\\0&0&0&0\end{bmatrix}=R$$
+
+pivot 在第 1、3 欄，所以**基底是 $\{\mathbf v_1,\mathbf v_3\}$**，$\dim V=2$。$R$ 也告訴你多餘的向量怎麼組：
+
+- $R$ 的第 2 欄 $=2\times$ 第 1 欄，所以 ${\mathbf v_2=2\mathbf v_1}$；
+- $R$ 的第 4 欄 $=$ 第 1 欄 $+$ 第 3 欄，所以 ${\mathbf v_4=\mathbf v_1+\mathbf v_3}$。
+
+**為什麼不能拿 $R$ 的欄**：$V$ 裡的向量都長成 ${a(1,2,1)+b(0,1,0)}$ ${=(a,\ 2a+b,\ a)}$，第 1 和第 3 個位置一定相等。$R$ 的第 1 欄 $(1,0,0)$ 不滿足，根本不在 $V$ 裡，當然不能當 $V$ 的基底。
+
+#### 例 3：補成整個空間的基底
+
+把例 2 的 $\{\mathbf v_1,\mathbf v_3\}$ 補成 $\mathbb R^3$ 的基底。$V$ 是一個平面（第 1、3 個位置相等的向量），找一個不在平面上的向量，例如 $\mathbf e_1=(1,0,0)$。三個排成欄算行列式（沿第 3 列展開）：
+
+$$\det\begin{bmatrix}1&0&1\\2&1&0\\1&0&0\end{bmatrix}=1\cdot\det\begin{bmatrix}0&1\\1&0\end{bmatrix}=-1\ne0$$
+
+獨立，而且剛好 3 個，所以 $\{\mathbf v_1,\mathbf v_3,\mathbf e_1\}$ 是 $\mathbb R^3$ 的基底（[3.0](#u3-0) 的結論：$n$ 維空間裡 $n$ 個獨立的向量就是基底）。幾何上就是 [3.0](#u3-0) 的立體圖：一個平面，加上一支不在平面上的箭頭，就能到達整個空間。
+
+#### 考古題
+
 !!! example "中正 109 Q2（15%）"
     <div class="en-q" markdown="1">
 
@@ -1808,6 +2227,61 @@ $A$ 是 $m\times n$ 矩陣。先用一句話記住每個子空間是什麼（3Bl
 - **column space** $C(A)$：$A$ 的各欄的 span，也就是「$A\mathbf x$ 能到達的所有地方」，也就是讓 $A\mathbf x=\mathbf b$ **有解**的所有 $\mathbf b$。
 - **null space** $N(A)$：被 $A$ 送到 $\mathbf 0$ 的所有向量，也就是 $A\mathbf x=\mathbf 0$ 的所有解。
 - **row space**：$A$ 的各列的 span。
+- **left null space** $N(A^T)$：$A^T\mathbf y=\mathbf 0$ 的所有解。考題比較少直接問，但「四大子空間」指的就是這四個。
+
+#### 先用一個小例子看懂
+
+$A=\begin{bmatrix}1&1\\2&2\end{bmatrix}$。兩欄都是 $(1,2)$，所以
+
+$$A\mathbf x=x_1\begin{bmatrix}1\\2\end{bmatrix}+x_2\begin{bmatrix}1\\2\end{bmatrix}=(x_1+x_2)\begin{bmatrix}1\\2\end{bmatrix}$$
+
+不管輸入什麼 $\mathbf x$，輸出都是 $(1,2)$ 的倍數。一個一個看：
+
+- **column space**：所有輸出，也就是 $(1,2)$ 的倍數，是輸出平面上的一條直線，1 維。所以 ${A\mathbf x=(3,6)}$ 有解（在線上），${A\mathbf x=(1,0)}$ 無解（不在線上）。
+- **null space**：$A\mathbf x=\mathbf 0$ ⟺ ${x_1+x_2=0}$，解是 $t(-1,1)$，輸入平面上的一條直線，1 維。這條線上的點全部被送到原點。
+- **row space**：兩列 $(1,1)$、$(2,2)$ 的 span，是 $(1,1)$ 方向的直線，1 維。
+- **left null space**：$A^T\mathbf y=\mathbf 0$ ⟺ ${y_1+2y_2=0}$，解是 $t(-2,1)$，1 維。
+
+<figure class="fig">
+<svg viewBox="0 0 360 204" role="img" aria-label="A=[[1,1],[2,2]] 的四個子空間。左邊是輸入平面：row space 是 (1,1) 方向的直線，null space 是 (−1,1) 方向的直線，兩條互相垂直。右邊是輸出平面：column space 是 (1,2) 方向的直線，left null space 是 (−2,1) 方向的直線，也互相垂直。">
+<path class="ax" d="M10.8,88 L169.2,88 M90,158.4 L90,17.6"/>
+<path class="lb" d="M19.6,158.4 L160.4,17.6"/>
+<path class="la" d="M160.4,158.4 L19.6,17.6"/>
+<path class="ln" style="stroke-width:1.2" d="M96.4,81.6 L90,75.3 L83.6,81.6"/>
+<text x="62.5" y="141.9" text-anchor="start" dominant-baseline="central" class="tb sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">row space</text>
+<text x="42" y="56" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">N(A)</text>
+<path class="ax" d="M190.8,88 L349.2,88 M270,158.4 L270,17.6"/>
+<path class="lc" d="M234.8,158.4 L305.2,17.6"/>
+<path class="lt" d="M349.2,127.6 L190.8,48.4"/>
+<path class="ln" style="stroke-width:1.2" d="M274,80 L266,75.9 L262,84"/>
+<text x="311" y="24" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">C(A)</text>
+<text x="348.1" y="138.6" text-anchor="end" dominant-baseline="central" class="tt" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">N(Aᵀ)</text>
+<text x="90" y="176" text-anchor="middle" dominant-baseline="central">輸入 R²（x）</text>
+<text x="270" y="176" text-anchor="middle" dominant-baseline="central">輸出 R²（Ax）</text>
+<line class="arw" x1="158" y1="176" x2="193" y2="176"/>
+<polygon class="ah" points="202,176 193,180.9 193,171.1"/>
+<text x="180" y="194" text-anchor="middle" dominant-baseline="central" class="sm">乘 A</text>
+</svg>
+<figcaption>左（輸入）：row space（藍）和 null space（紅）互相垂直；紅線上的點都被送到 0。右（輸出）：所有 Ax 都落在 column space（綠）上；left null space（橘）和它垂直。</figcaption>
+</figure>
+
+圖上看得出兩件事：
+
+1. **row space 和 null space 互相垂直**：${(1,1)\cdot(-1,1)=0}$。這不是巧合：$A\mathbf x=\mathbf 0$ 的意思是「$A$ 的每一列和 $\mathbf x$ 的內積都是 0」，也就是 $\mathbf x$ 和每一列都垂直（內積在 [6.0](#u6-0)）。同理，column space 和 left null space 也互相垂直。
+2. **維度剛好分完**：輸入有 2 個方向，1 個方向（row space）被送出去，變成 column space；另 1 個方向（null space）被壓成 $\mathbf 0$。這就是下面的 rank–nullity：${1+1=2}$。
+
+一般的 $m\times n$ 矩陣，rank 是 $r$ 的話（MIT Strang 教授的「四大子空間」圖）：
+
+| 子空間 | 住在哪裡 | 維度 |
+|---|---|---|
+| row space | $\mathbb R^n$（輸入） | $r$ |
+| null space $N(A)$ | $\mathbb R^n$（輸入） | ${n-r}$ |
+| column space $C(A)$ | $\mathbb R^m$（輸出） | $r$ |
+| left null space $N(A^T)$ | $\mathbb R^m$（輸出） | ${m-r}$ |
+
+**rank 到底是什麼**：pivot 的個數 ＝ 真正有用（獨立）的欄有幾個 ＝ column space 的維度 ＝ row space 的維度。上面的例子兩欄一樣，只有一欄有用，rank 是 1。
+
+#### 一般的矩陣：化簡以後讀答案
 
 化簡成 RREF $R$ 以後，基底這樣讀：
 
@@ -1828,6 +2302,8 @@ $$\operatorname{rank}A+\operatorname{nullity}A=n\quad(\text{欄數，也就是�
     - null space 不變：列運算不會改變 $A\mathbf x=\mathbf 0$ 的解（[1.0](#u1-0)）。
 
     所以 column space 的基底要回去拿 $A$ 的欄，row space 可以直接用 $R$ 的列。中山 109 #11–#15 就是考這件事。
+
+#### 考古題
 
 !!! example "中正 110 Q1（12 分）"
     <div class="en-q" markdown="1">
@@ -1995,16 +2471,93 @@ $$\operatorname{rank}A+\operatorname{nullity}A=n\quad(\text{欄數，也就是�
 
 ### 3.5 座標與換底 {#u3-5}
 
+#### 座標：用基底當格子
+
 $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ 是基底，$\mathbf v=c_1\mathbf b_1+\cdots+c_n\mathbf b_n$，則 $\mathbf v$ 相對於 $B$ 的**座標**是 $[\mathbf v]_B=(c_1,\dots,c_n)$。
 
 **座標就是一份配方**（3Blue1Brown 第 13 集）：$[\mathbf v]_B=(3,-2)$ 的意思是「拿 3 份 $\mathbf b_1$、$-2$ 份 $\mathbf b_2$，加起來就是 $\mathbf v$」。同一個向量，換一組基底，配方就不一樣。
+
+**例**：[3.0](#u3-0) 圖裡的那組基底 $B=\{\mathbf b_1,\mathbf b_2\}$，$\mathbf b_1=(2,1)$、$\mathbf b_2=(-1,1)$。向量 $\mathbf v=(1,5)$ 的 $B$ 座標是多少？
+
+解 ${c_1(2,1)+c_2(-1,1)=(1,5)}$，每個位置分開寫：
+
+$$\begin{cases}2c_1-c_2=1\\c_1+c_2=5\end{cases}$$
+
+兩式相加 $3c_1=6$，$c_1=2$，$c_2=3$。所以 $[\mathbf v]_B=(2,3)$：同一個點，用標準格子是「右 1、上 5」，用 $B$ 的格子是「$\mathbf b_1$ 走 2 步、$\mathbf b_2$ 走 3 步」。
+
+<figure class="fig">
+<svg viewBox="0 0 360 216" style="max-width:440px" role="img" aria-label="同一個點 v=(1,5)。左：標準格子，往右 1 步、往上 5 步。右：b1=(2,1)、b2=(−1,1) 的斜格子，沿 b1 走 2 步到 (4,2)，再沿 b2 走 3 步到 (1,5)，所以 B 座標是 (2,3)。">
+<path class="ax" style="stroke-opacity:.38" d="M22,173.2 L22,25.6 M46,173.2 L46,25.6 M70,173.2 L70,25.6 M94,173.2 L94,25.6 M118,173.2 L118,25.6 M142,173.2 L142,25.6 M7.6,160 L158.8,160 M7.6,136 L158.8,136 M7.6,112 L158.8,112 M7.6,88 L158.8,88 M7.6,64 L158.8,64 M7.6,40 L158.8,40"/>
+<path class="ax" d="M7.6,160 L158.8,160 M46,173.2 L46,25.6"/>
+<path class="da" d="M46,160 L70,160"/>
+<path class="db" d="M70,160 L70,40"/>
+<circle class="dot" cx="70" cy="160" r="2.4"/>
+<circle class="dot" cx="70" cy="136" r="2.4"/>
+<circle class="dot" cx="70" cy="112" r="2.4"/>
+<circle class="dot" cx="70" cy="88" r="2.4"/>
+<circle class="dot" cx="70" cy="64" r="2.4"/>
+<circle class="dot" cx="70" cy="40" r="2.4"/>
+<path class="arw-c" d="M46,160 L68.2,48.8"/>
+<polygon class="ah-c" points="70,40 73.1,49.8 63.4,47.9"/>
+<path class="arw-a" d="M46,160 L61,160"/>
+<polygon class="ah-a" points="70,160 61,164.9 61,155.1"/>
+<path class="arw-b" d="M46,160 L46,145"/>
+<polygon class="ah-b" points="46,136 51,145 41,145"/>
+<text x="74" y="172" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁</text>
+<text x="40" y="128" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₂</text>
+<text x="80" y="42" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<path class="ax" style="stroke-opacity:.5" d="M239.2,173.2 L187.6,121.6 M311.2,173.2 L187.6,49.6 M338.8,128.8 L235.6,25.6 M338.8,56.8 L307.6,25.6 M271.6,173.2 L338.8,139.6 M199.6,173.2 L338.8,103.6 M187.6,143.2 L338.8,67.6 M187.6,107.2 L338.8,31.6 M187.6,71.2 L278.8,25.6 M187.6,35.2 L206.8,25.6"/>
+<path class="ax" d="M187.6,160 L338.8,160 M226,173.2 L226,25.6"/>
+<path class="da" d="M226,160 L322,112"/>
+<path class="db" d="M322,112 L250,40"/>
+<circle class="dot" cx="274" cy="136" r="2.4"/>
+<circle class="dot" cx="322" cy="112" r="2.4"/>
+<circle class="dot" cx="298" cy="88" r="2.4"/>
+<circle class="dot" cx="274" cy="64" r="2.4"/>
+<circle class="dot" cx="250" cy="40" r="2.4"/>
+<path class="arw-c" d="M226,160 L248.2,48.8"/>
+<polygon class="ah-c" points="250,40 253.1,49.8 243.4,47.9"/>
+<path class="arw-a" d="M226,160 L266,140"/>
+<polygon class="ah-a" points="274,136 268.2,144.5 263.7,135.6"/>
+<path class="arw-b" d="M226,160 L208.4,142.4"/>
+<polygon class="ah-b" points="202,136 211.9,138.9 204.9,145.9"/>
+<text x="278" y="148" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₁</text>
+<text x="196" y="128" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₂</text>
+<text x="260" y="42" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="91" y="200" text-anchor="middle" dominant-baseline="central">標準座標 (1, 5)</text>
+<text x="271" y="200" text-anchor="middle" dominant-baseline="central">B 座標 (2, 3)</text>
+</svg>
+<figcaption>同一個點 v。左：標準格子，e₁ 方向 1 步、e₂ 方向 5 步，座標 (1, 5)。右：B 的斜格子，b₁ 方向 2 步（紅虛線）、b₂ 方向 3 步（藍虛線），座標 (2, 3)。</figcaption>
+</figure>
+
+$[\mathbf v]_B$ 習慣寫成直的：$[\mathbf v]_B=\begin{bmatrix}2\\3\end{bmatrix}$。標準基底 $S=\{\mathbf e_1,\dots,\mathbf e_n\}$ 的座標就是向量本身的數字，${[\mathbf v]_S=(1,5)}$。
+
+#### 轉移矩陣：在兩種座標之間翻譯
 
 - **求座標**：解 $c_1\mathbf b_1+\cdots+c_n\mathbf b_n=\mathbf v$，也就是化簡 $[\mathbf b_1\ \cdots\ \mathbf b_n\mid\mathbf v]$。
 - **轉移矩陣**：從 $B$ 到標準基底 $S$ 的轉移矩陣是 $P_{B\to S}=[\mathbf b_1\ \cdots\ \mathbf b_n]$（基底向量直接排成欄），滿足 $[\mathbf v]_S=P_{B\to S}[\mathbf v]_B$。為什麼：$P_{B\to S}[\mathbf v]_B=c_1\mathbf b_1+\cdots+c_n\mathbf b_n$，照著配方加起來，得到的就是 $\mathbf v$ 的標準座標。
 - **反方向**：$P_{S\to B}=P_{B\to S}^{-1}$。
 
+用上面的例子走一遍。基底向量直接排成欄：
+
+$$P_{B\to S}=\big[\,\mathbf b_1\ \ \mathbf b_2\,\big]=\begin{bmatrix}2&-1\\1&1\end{bmatrix}$$
+
+輸入 $B$ 座標 $(2,3)$。矩陣乘向量就是「第 1 欄乘 2、第 2 欄乘 3，加起來」（[2.0](#u2-0)），剛好照著配方組出 $\mathbf v$ 的標準座標：
+
+$$\begin{bmatrix}2&-1\\1&1\end{bmatrix}\begin{bmatrix}2\\3\end{bmatrix}=2\begin{bmatrix}2\\1\end{bmatrix}+3\begin{bmatrix}-1\\1\end{bmatrix}=\begin{bmatrix}1\\5\end{bmatrix}$$
+
+反方向用反矩陣（2×2 的口訣在 [2.0](#u2-0)，行列式是 ${2\cdot1-(-1)\cdot1=3}$）：
+
+$$P_{S\to B}=\begin{bmatrix}2&-1\\1&1\end{bmatrix}^{-1}=\frac13\begin{bmatrix}1&1\\-1&2\end{bmatrix}$$
+
+$$P_{S\to B}\begin{bmatrix}1\\5\end{bmatrix}=\frac13\begin{bmatrix}1+5\\-1+10\end{bmatrix}=\begin{bmatrix}2\\3\end{bmatrix}$$
+
+又翻回 $B$ 座標 $(2,3)$。
+
 !!! trap "方向不要搞反"
     「from $B$ to $S$」是**輸入 $B$ 座標、輸出 $S$ 座標**的矩陣，它的欄是「$B$ 的向量用 $S$ 座標寫」。記法：轉移矩陣乘在**舊**座標上，算出**新**座標。
+
+#### 考古題
 
 !!! example "中正 111 Q3（10%）"
     <div class="en-q" markdown="1">
@@ -2210,6 +2763,54 @@ $T(\mathbf 0)=\mathbf 0$ 只是**必要條件**：$T{(x,y)}={(xy,\ y)}$ 把原�
 
 $$T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,\big]\begin{bmatrix}x_1\\x_2\end{bmatrix}$$
 
+用前面的 ${T(x_1,x_2)=(x_1+x_2,\ 2x_2)}$ 一步一步看。$\mathbf x=(3,2)$ 拆成 ${3\mathbf e_1+2\mathbf e_2}$：
+
+$$T(3\mathbf e_1+2\mathbf e_2)=T(3\mathbf e_1)+T(2\mathbf e_2)$$
+
+$$=3T(\mathbf e_1)+2T(\mathbf e_2)$$
+
+第一個等號用「先加再送 ＝ 先送再加」，第二個等號用「先放大再送 ＝ 先送再放大」。代入 ${T(\mathbf e_1)=(1,0)}$、${T(\mathbf e_2)=(1,2)}$：
+
+$$T(\mathbf x)=3(1,0)+2(1,2)=(5,4)$$
+
+和直接代公式 ${(3+2,\ 2\cdot2)=(5,4)}$ 一樣。圖上看：$\mathbf x$ 在原本的格子是「$\mathbf e_1$ 方向走 3 步、$\mathbf e_2$ 方向走 2 步」；搬家以後，格子變成 $T(\mathbf e_1)$、$T(\mathbf e_2)$ 拉出來的斜格子，$T(\mathbf x)$ 還是「走 3 步、走 2 步」，只是改在新的格子上走。
+
+<figure class="fig">
+<svg viewBox="0 0 360 214" style="max-width:440px" role="img" aria-label="T(x1,x2)=(x1+x2, 2x2)。左：原本的方格，x=(3,2) 是 e1 走 3 步、e2 走 2 步。右：T 把方格搬成斜格子，T(e1)=(1,0)、T(e2)=(1,2)，T(x)=(5,4) 是 T(e1) 走 3 步、T(e2) 走 2 步。">
+<path class="ax" style="stroke-opacity:.38" d="M22,157 L22,27 M47,157 L47,27 M72,157 L72,27 M97,157 L97,27 M122,157 L122,27 M147,157 L147,27 M5.8,142 L165.8,142 M5.8,117 L165.8,117 M5.8,92 L165.8,92 M5.8,67 L165.8,67 M5.8,42 L165.8,42"/>
+<path class="ax" d="M5.8,142 L165.8,142 M22,157 L22,27"/>
+<path class="da" d="M22,142 L97,142"/>
+<path class="db" d="M97,142 L97,92"/>
+<path class="arw-c" d="M22,142 L89.5,97"/>
+<polygon class="ah-c" points="97,92 92.3,101.1 86.8,92.9"/>
+<path class="arw-a" d="M22,142 L38,142"/>
+<polygon class="ah-a" points="47,142 38,146.9 38,137.1"/>
+<path class="arw-b" d="M22,142 L22,126"/>
+<polygon class="ah-b" points="22,117 26.9,126 17.1,126"/>
+<text x="47" y="155" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁</text>
+<text x="16" y="111" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₂</text>
+<text x="97" y="79" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">x</text>
+<path class="ax" style="stroke-opacity:.5" d="M185.8,74.5 L209.5,27 M185.8,124.5 L234.5,27 M194.5,157 L259.5,27 M219.5,157 L284.5,27 M244.5,157 L309.5,27 M269.5,157 L334.5,27 M294.5,157 L345.8,54.5 M319.5,157 L345.8,104.5 M344.5,157 L345.8,154.5 M185.8,142 L345.8,142 M185.8,92 L345.8,92 M185.8,42 L345.8,42"/>
+<path class="ax" d="M185.8,142 L345.8,142 M202,157 L202,27"/>
+<path class="da" d="M202,142 L277,142"/>
+<path class="db" d="M277,142 L327,42"/>
+<path class="arw-c" d="M202,142 L320,47.6"/>
+<polygon class="ah-c" points="327,42 323.1,51.5 316.9,43.8"/>
+<path class="arw-a" d="M202,142 L218,142"/>
+<polygon class="ah-a" points="227,142 218,146.9 218,137.1"/>
+<path class="arw-b" d="M202,142 L223,100"/>
+<polygon class="ah-b" points="227,92 227.4,102.3 218.5,97.8"/>
+<text x="227" y="155" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(e₁)</text>
+<text x="221" y="86" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(e₂)</text>
+<text x="327" y="29" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(x)</text>
+<text x="91" y="182" text-anchor="middle" dominant-baseline="central">原本的格子</text>
+<text x="91" y="200" text-anchor="middle" dominant-baseline="central" class="sm">x = 3e₁ + 2e₂</text>
+<text x="271" y="182" text-anchor="middle" dominant-baseline="central">T 搬完以後</text>
+<text x="271" y="200" text-anchor="middle" dominant-baseline="central" class="sm">T(x) = 3T(e₁) + 2T(e₂)</text>
+</svg>
+<figcaption>T(x₁, x₂) = (x₁ + x₂, 2x₂)。左：x = (3, 2) 是「e₁ 走 3 步、e₂ 走 2 步」。右：格子被搬成 T(e₁)、T(e₂) 的斜格子，T(x) 還是「走 3 步、走 2 步」，只是換成新格子走，到達 (5, 4)。</figcaption>
+</figure>
+
 所以只要知道**基底向量去哪裡**，就知道每個向量去哪裡。$n$ 維也一樣：
 
 $$A=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)\,\big]$$
@@ -2270,6 +2871,49 @@ $$A=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)\,\big]$$
 
 「先做 $S$，再做 $T$」是 ${T(S(\mathbf x))=[T]\,[S]\,\mathbf x}$。**先做的寫在右邊**，跟函數合成 $f(g(x))$ 先算 $g$ 一樣（3Blue1Brown 第 4 集）。順序通常不能換：[2.0](#u2-0) 的兩個推移是一個例子，[4.1](#u4-1) 的 T-2 會看到「先鏡射再轉」和「先轉再鏡射」也不一樣。
 
+**例**：$R$ 是逆時針轉 90°，$M$ 是對 $x$ 軸鏡射（矩陣從上面的表查）：
+
+$$R=\begin{bmatrix}0&-1\\1&0\end{bmatrix},\qquad M=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$$
+
+- **先轉再鏡射**：$MR=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$。點的去向 ${(x,y)\to(-y,x)\to(-y,-x)}$。
+- **先鏡射再轉**：$RM=\begin{bmatrix}0&1\\1&0\end{bmatrix}$。點的去向 ${(x,y)\to(x,-y)\to(y,x)}$。
+
+<figure class="fig">
+<svg viewBox="0 0 360 300" role="img" aria-label="上排：F 先逆時針轉 90 度，再對 x 軸鏡射，結果等於對 y=−x 鏡射。下排：F 先對 x 軸鏡射，再逆時針轉 90 度，結果等於對 y=x 鏡射。兩排的最後結果不一樣。">
+<text x="180" y="12" text-anchor="middle" dominant-baseline="central">先轉 90°，再對 x 軸鏡射</text>
+<path class="ax" d="M6.6,76 L105.4,76 M56,123.5 L56,28.5"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M56,76 L56,38 M56,38 L78.8,38 M56,57 L71.2,57"/>
+<text x="56" y="136" text-anchor="middle" dominant-baseline="central" class="sm">原本</text>
+<path class="ax" d="M130.6,76 L229.4,76 M180,123.5 L180,28.5"/>
+<path class="ln" style="stroke-opacity:.22;stroke-width:3.4;stroke-linecap:round" d="M180,76 L180,38 M180,38 L202.8,38 M180,57 L195.2,57"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M180,76 L142,76 M142,76 L142,53.2 M161,76 L161,60.8"/>
+<text x="180" y="136" text-anchor="middle" dominant-baseline="central" class="sm">① 轉 90° 之後</text>
+<path class="ax" d="M254.6,76 L353.4,76 M304,123.5 L304,28.5"/>
+<path class="ln" style="stroke-opacity:.22;stroke-width:3.4;stroke-linecap:round" d="M304,76 L304,38 M304,38 L326.8,38 M304,57 L319.2,57"/>
+<path class="lc" style="stroke-width:1.3" d="M351.5,123.5 L256.5,28.5"/>
+<text x="273.1" y="44.1" text-anchor="start" dominant-baseline="central" class="tc sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">y = −x</text>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M304,76 L266,76 M266,76 L266,98.8 M285,76 L285,91.2"/>
+<text x="304" y="136" text-anchor="middle" dominant-baseline="central" class="sm">② 再鏡射之後</text>
+<text x="180" y="162" text-anchor="middle" dominant-baseline="central">先對 x 軸鏡射，再轉 90°</text>
+<path class="ax" d="M6.6,226 L105.4,226 M56,273.5 L56,178.5"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M56,226 L56,188 M56,188 L78.8,188 M56,207 L71.2,207"/>
+<text x="56" y="286" text-anchor="middle" dominant-baseline="central" class="sm">原本</text>
+<path class="ax" d="M130.6,226 L229.4,226 M180,273.5 L180,178.5"/>
+<path class="ln" style="stroke-opacity:.22;stroke-width:3.4;stroke-linecap:round" d="M180,226 L180,188 M180,188 L202.8,188 M180,207 L195.2,207"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M180,226 L180,264 M180,264 L202.8,264 M180,245 L195.2,245"/>
+<text x="180" y="286" text-anchor="middle" dominant-baseline="central" class="sm">① 鏡射之後</text>
+<path class="ax" d="M254.6,226 L353.4,226 M304,273.5 L304,178.5"/>
+<path class="ln" style="stroke-opacity:.22;stroke-width:3.4;stroke-linecap:round" d="M304,226 L304,188 M304,188 L326.8,188 M304,207 L319.2,207"/>
+<path class="lc" style="stroke-width:1.3" d="M256.5,273.5 L351.5,178.5"/>
+<text x="334.9" y="194.2" text-anchor="end" dominant-baseline="central" class="tc sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">y = x</text>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M304,226 L342,226 M342,226 L342,203.2 M323,226 L323,210.8"/>
+<text x="304" y="286" text-anchor="middle" dominant-baseline="central" class="sm">② 再轉 90° 之後</text>
+</svg>
+<figcaption>淡灰色是原本的 F，紅色是做完的樣子。上排：先轉再鏡射，最後是對 y = −x 鏡射。下排：先鏡射再轉，最後是對 y = x 鏡射。同樣兩個動作，順序不同，結果就不同。</figcaption>
+</figure>
+
+兩個結果不一樣，$MR\ne RM$：$RM$ 是「對 $y=x$ 鏡射」，$MR$ 是「對 ${y=-x}$ 鏡射」。
+
 #### kernel 和 range
 
 - **kernel**（核，也寫成 $\ker T$ 或 $\operatorname{Null}(T)$）：所有被送到 $\mathbf 0$ 的向量。就是 $A\mathbf x=\mathbf 0$ 的解，也就是 $A$ 的 null space。
@@ -2312,6 +2956,13 @@ $$A=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)\,\big]$$
 
 **題型 1：給公式** $T{(x_1,x_2)}=(\dots)$。把每個輸出分量的係數抄成矩陣的一列；或代 $\mathbf e_1$、$\mathbf e_2$，把結果排成欄。兩種做法答案一樣。
 
+**為什麼兩種做法一樣**：矩陣乘向量有兩種讀法。
+
+- **欄的讀法**：$A\mathbf x$ ＝ 各欄的組合，第 $j$ 欄乘 $x_j$（[2.0](#u2-0)）。代 $\mathbf e_j$ 只留下第 $j$ 欄，所以第 $j$ 欄就是 $T(\mathbf e_j)$。
+- **列的讀法**：$A\mathbf x$ 的第 $i$ 個數 ＝ 第 $i$ 列和 $\mathbf x$ 對應位置相乘再相加。所以第 $i$ 列就是「第 $i$ 個輸出」的係數。
+
+例如 ${T(x_1,x_2)=(x_1-3x_2,\ 4x_1+x_2)}$：第 1 個輸出的係數是 $1,-3$，第 2 個是 $4,1$，抄成列得 $\begin{bmatrix}1&-3\\4&1\end{bmatrix}$；代 ${\mathbf e_1}$ 得 ${(1,4)}$、代 ${\mathbf e_2}$ 得 ${(-3,1)}$，排成欄也是同一個矩陣。
+
 **題型 2：給「別的向量」被送到哪裡**，例如只告訴你 $T(\mathbf v_1)$、$T(\mathbf v_2)$。有兩種做法：
 
 - **做法一：拆向量。** 把要算的向量（例如 $\mathbf e_1$）寫成 $c_1\mathbf v_1+c_2\mathbf v_2$，再用線性：${T(\mathbf e_1)=c_1T(\mathbf v_1)+c_2T(\mathbf v_2)}$。
@@ -2324,6 +2975,65 @@ $$A\big[\,\mathbf v_1\ \ \mathbf v_2\,\big]=\big[\,T(\mathbf v_1)\ \ T(\mathbf v
 $$A=\big[\,T(\mathbf v_1)\ \ T(\mathbf v_2)\,\big]\,\big[\,\mathbf v_1\ \ \mathbf v_2\,\big]^{-1}$$
 
 $\mathbf v_1$、$\mathbf v_2$ 必須線性獨立，反矩陣才存在；不獨立的話，資訊不夠決定 $T$。
+
+#### 為什麼可以「拆向量」：配方會被保留
+
+線性轉換最好用的性質：**$\mathbf x$ 用什麼配方組出來，$T(\mathbf x)$ 就用同一個配方，從 $T(\mathbf v_1)$、$T(\mathbf v_2)$ 組出來**。
+
+$$\mathbf x=c_1\mathbf v_1+c_2\mathbf v_2$$
+
+$$\Longrightarrow\ T(\mathbf x)=c_1T(\mathbf v_1)+c_2T(\mathbf v_2)$$
+
+**例**：已知 ${T(1,2)=(2,1)}$、${T(1,1)=(1,1)}$，求標準矩陣。令 ${\mathbf v_1=(1,2)}$、${\mathbf v_2=(1,1)}$。
+
+1. **拆 $\mathbf e_1$**：解 ${c_1(1,2)+c_2(1,1)=(1,0)}$，也就是 ${c_1+c_2=1}$、${2c_1+c_2=0}$，得 $c_1=-1$、$c_2=2$：${\mathbf e_1=-\mathbf v_1+2\mathbf v_2}$。
+2. **照同一個配方**：${T(\mathbf e_1)=-(2,1)+2(1,1)=(0,1)}$。
+3. **拆 $\mathbf e_2$**：同樣解出 ${\mathbf e_2=\mathbf v_1-\mathbf v_2}$，所以 ${T(\mathbf e_2)=(2,1)-(1,1)=(1,0)}$。
+4. **排成欄**：$A=\begin{bmatrix}0&1\\1&0\end{bmatrix}$。
+
+<figure class="fig">
+<svg viewBox="0 0 360 214" style="max-width:440px" role="img" aria-label="左：v1=(1,2)、v2=(1,1)，e1=(1,0)=−v1+2v2。右：T(v1)=(2,1)、T(v2)=(1,1)，用同一個配方 T(e1)=−T(v1)+2T(v2)=(0,1)。">
+<path class="ax" style="stroke-opacity:.38" d="M30,163.5 L30,13.5 M60,163.5 L60,13.5 M90,163.5 L90,13.5 M120,163.5 L120,13.5 M150,163.5 L150,13.5 M13.5,150 L168,150 M13.5,120 L168,120 M13.5,90 L168,90 M13.5,60 L168,60 M13.5,30 L168,30"/>
+<path class="ax" d="M13.5,90 L168,90 M90,163.5 L90,13.5"/>
+<path class="da" d="M90,90 L60,150"/>
+<path class="db" d="M60,150 L120,90"/>
+<path class="arw-a" d="M90,90 L116,38"/>
+<polygon class="ah-a" points="120,30 120.4,40.3 111.5,35.8"/>
+<path class="arw-b" d="M90,90 L113.6,66.4"/>
+<polygon class="ah-b" points="120,60 117.1,69.9 110.1,62.9"/>
+<path class="arw-c" d="M90,90 L111,90"/>
+<polygon class="ah-c" points="120,90 111,95 111,85"/>
+<circle class="dot" cx="60" cy="150" r="2.4"/>
+<text x="114" y="24" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v₁</text>
+<text x="128" y="58" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v₂</text>
+<text x="126" y="102" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁</text>
+<text x="66" y="160" text-anchor="start" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−v₁</text>
+<path class="ax" style="stroke-opacity:.38" d="M210,163.5 L210,13.5 M240,163.5 L240,13.5 M270,163.5 L270,13.5 M300,163.5 L300,13.5 M330,163.5 L330,13.5 M193.5,150 L348,150 M193.5,120 L348,120 M193.5,90 L348,90 M193.5,60 L348,60 M193.5,30 L348,30"/>
+<path class="ax" d="M193.5,90 L348,90 M270,163.5 L270,13.5"/>
+<path class="da" d="M270,90 L210,120"/>
+<path class="db" d="M210,120 L270,60"/>
+<path class="arw-a" d="M270,90 L322,64"/>
+<polygon class="ah-a" points="330,60 324.2,68.5 319.7,59.6"/>
+<path class="arw-b" d="M270,90 L293.6,66.4"/>
+<polygon class="ah-b" points="300,60 297.1,69.9 290.1,62.9"/>
+<path class="arw-c" d="M270,90 L270,69"/>
+<polygon class="ah-c" points="270,60 274.9,69 265.1,69"/>
+<circle class="dot" cx="210" cy="120" r="2.4"/>
+<text x="332" y="73" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(v₁)</text>
+<text x="306" y="52" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(v₂)</text>
+<text x="264" y="54" text-anchor="end" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(e₁)</text>
+<text x="206" y="132" text-anchor="end" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−T(v₁)</text>
+<text x="90" y="182" text-anchor="middle" dominant-baseline="central">原本</text>
+<text x="90" y="201" text-anchor="middle" dominant-baseline="central" class="sm">e₁ = −v₁ + 2v₂</text>
+<text x="270" y="182" text-anchor="middle" dominant-baseline="central">T 之後</text>
+<text x="270" y="201" text-anchor="middle" dominant-baseline="central" class="sm">T(e₁) = −T(v₁) + 2T(v₂)</text>
+</svg>
+<figcaption>左：e₁ = −v₁ + 2v₂（先反著走一個 v₁，再走兩個 v₂）。右：T 之後照同一份配方走，就得到 T(e₁) = (0, 1)。</figcaption>
+</figure>
+
+這個 $A$ 正是 [4.0](#u4-0) 表裡的「對 $y=x$ 鏡射」：$(1,1)$ 在直線 $y=x$ 上，鏡射後不動；$(1,2)$ 被翻成 $(2,1)$。和題目給的兩個條件對得上。
+
+#### 考古題
 
 !!! example "中山乙組 102 Q3(d)（5%）"
     <div class="en-q" markdown="1">
@@ -2465,6 +3175,55 @@ $\mathbf v_1$、$\mathbf v_2$ 必須線性獨立，反矩陣才存在；不獨�
 
 ### 4.2 旋轉矩陣與它的次方 {#u4-2}
 
+#### 先複習：單位圓上的 cos、sin
+
+從原點出發、長度 1、和 $x$ 軸正向夾角 $\theta$（逆時針量）的箭頭，終點座標就是 ${(\cos\theta,\sin\theta)}$。這其實就是 cos、sin 的定義：**cos 是終點的 $x$ 座標，sin 是 $y$ 座標**。
+
+<figure class="fig">
+<svg viewBox="0 0 340 250" style="max-width:400px" role="img" aria-label="單位圓。e1=(1,0) 逆時針轉 θ 到 (cos θ, sin θ)；e2=(0,1) 轉 θ 到 (−sin θ, cos θ)。">
+<path class="ax" d="M37,138 H305 M165,242 V14"/>
+<circle class="dash" cx="165" cy="138" r="96"/>
+<path class="dash" style="stroke-width:1.2" d="M248.1,90 V138"/>
+<line class="arw" x1="165" y1="138" x2="252" y2="138"/>
+<polygon class="ah" points="261,138 252,142.9 252,133.1"/>
+<line class="arw" x1="165" y1="138" x2="165" y2="51"/>
+<polygon class="ah" points="165,42 169.9,51 160.1,51"/>
+<line class="arw-a" x1="165" y1="138" x2="240.3" y2="94.5"/>
+<polygon class="ah-a" points="248.1,90 242.8,98.8 237.9,90.2"/>
+<line class="arw-b" x1="165" y1="138" x2="121.5" y2="62.7"/>
+<polygon class="ah-b" points="117,54.9 125.8,60.2 117.2,65.1"/>
+<path class="la" d="M199,138 A34,34 0 0 0 194.4,121"/>
+<path class="lb" d="M165,104 A34,34 0 0 0 148,108.6"/>
+<text x="211" y="126" text-anchor="middle" dominant-baseline="central" class="ta">θ</text>
+<text x="151" y="91" text-anchor="middle" dominant-baseline="central" class="tb">θ</text>
+<text x="265" y="151" text-anchor="start" dominant-baseline="central" class="sm">e₁</text>
+<text x="173" y="36" text-anchor="start" dominant-baseline="central" class="sm">e₂</text>
+<text x="230.1" y="74" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">(cos θ, sin θ)</text>
+<text x="111" y="42.9" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">(−sin θ, cos θ)</text>
+<text x="206.6" y="152" text-anchor="middle" dominant-baseline="central" class="sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">cos θ</text>
+<text x="254.1" y="114" text-anchor="start" dominant-baseline="central" class="sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">sin θ</text>
+</svg>
+<figcaption>半徑 1 的圓。紅：e₁ 逆時針轉 θ，終點 (cos θ, sin θ)，橫的長度是 cos θ、直的高度是 sin θ。藍：e₂ 本來在 90°，轉完在 90° + θ，終點 (−sin θ, cos θ)。</figcaption>
+</figure>
+
+所以逆時針轉 $\theta$ 的時候：
+
+- $\mathbf e_1=(1,0)$ 本來在 $0^\circ$，轉完在 $\theta$，到 ${(\cos\theta,\sin\theta)}$；
+- $\mathbf e_2=(0,1)$ 本來在 $90^\circ$，轉完在 ${90^\circ+\theta}$，到 ${(-\sin\theta,\cos\theta)}$。圖上看：藍色箭頭就是紅色箭頭再轉 $90^\circ$，兩個座標交換、前面那個變號。
+
+兩個排成欄，就是旋轉矩陣（[4.0](#u4-0) 的表）。
+
+**常用角度**：只要記 $30^\circ$、$45^\circ$、$60^\circ$，其他角度用象限決定正負號。
+
+| $\theta$ | $30^\circ$ | $45^\circ$ | $60^\circ$ |
+|---|---|---|---|
+| $\cos\theta$ | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ |
+| $\sin\theta$ | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ |
+
+例如 ${150^\circ=180^\circ-30^\circ}$ 在第二象限（$x$ 負、$y$ 正）：${\cos150^\circ=-\frac{\sqrt3}2}$、${\sin150^\circ=\frac12}$。${330^\circ=360^\circ-30^\circ}$ 在第四象限（$x$ 正、$y$ 負）：${\cos330^\circ=\frac{\sqrt3}2}$、${\sin330^\circ=-\frac12}$。
+
+#### 旋轉矩陣的次方
+
 **想法**：轉 $\theta$ 再轉 $\theta$，就是轉 $2\theta$；轉 $n$ 次就是轉 $n\theta$。用 $R(\theta)$ 表示逆時針轉 $\theta$ 的矩陣：
 
 $$R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$$
@@ -2478,7 +3237,43 @@ $$R(\theta)^n=R(n\theta)$$
 3. **找週期**：找最小的 $k$，讓 $k\theta$ 是 $360^\circ$ 的倍數，這時 $A^k=I$（轉一整圈回到原位）。
 4. **次方取餘數**：$n$ 除以 $k$ 的餘數是 $r$，$A^n=A^r$。也可以直接算 $n\theta$，減掉 $360^\circ$ 的倍數。
 
-常用的值：$\cos30^\circ=\frac{\sqrt3}2$、$\sin30^\circ=\frac12$；$\cos60^\circ=\frac12$、$\sin60^\circ=\frac{\sqrt3}2$；$\cos45^\circ=\sin45^\circ=\frac{\sqrt2}2$。
+**為什麼會有週期**：例如 $A$ 是轉 $45^\circ$ 的矩陣，${\cos45^\circ=\sin45^\circ=\frac{\sqrt2}2}$。每乘一次 $A$，箭頭就再逆時針轉 $45^\circ$；乘 8 次轉了 $360^\circ$，回到原位，所以 $A^8=I$。之後就開始重複：${A^9=A}$、${A^{10}=A^2}$……所以 $A^n$ 只要看 $n$ 除以 8 的餘數。
+
+<figure class="fig">
+<svg viewBox="0 0 360 252" style="max-width:420px" role="img" aria-label="轉 45 度的矩陣 A。從 e1 出發，每乘一次 A 就再轉 45 度：Ae1、A²e1……A⁷e1，乘 8 次轉一整圈回到 e1。">
+<circle class="dash" cx="172" cy="126" r="80"/>
+<line class="arw-a" x1="172" y1="126" x2="244" y2="126"/>
+<polygon class="ah-a" points="252,126 244,130.4 244,121.6"/>
+<text x="268" y="126" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁ = A⁸e₁</text>
+<line class="arw" x1="172" y1="126" x2="222.9" y2="75.1"/>
+<polygon class="ah" points="228.6,69.4 226,78.2 219.8,72"/>
+<text x="239.9" y="59.5" text-anchor="start" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">Ae₁</text>
+<line class="arw" x1="172" y1="126" x2="172" y2="54"/>
+<polygon class="ah" points="172,46 176.4,54 167.6,54"/>
+<text x="172" y="32" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A²e₁</text>
+<line class="arw" x1="172" y1="126" x2="121.1" y2="75.1"/>
+<polygon class="ah" points="115.4,69.4 124.2,72 118,78.2"/>
+<text x="104.1" y="59.5" text-anchor="end" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A³e₁</text>
+<line class="arw" x1="172" y1="126" x2="100" y2="126"/>
+<polygon class="ah" points="92,126 100,121.6 100,130.4"/>
+<text x="76" y="126" text-anchor="end" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A⁴e₁</text>
+<line class="arw" x1="172" y1="126" x2="121.1" y2="176.9"/>
+<polygon class="ah" points="115.4,182.6 118,173.8 124.2,180"/>
+<text x="104.1" y="192.5" text-anchor="end" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A⁵e₁</text>
+<line class="arw" x1="172" y1="126" x2="172" y2="198"/>
+<polygon class="ah" points="172,206 167.6,198 176.4,198"/>
+<text x="172" y="220" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A⁶e₁</text>
+<line class="arw" x1="172" y1="126" x2="222.9" y2="176.9"/>
+<polygon class="ah" points="228.6,182.6 219.8,180 226,173.8"/>
+<text x="239.9" y="192.5" text-anchor="start" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A⁷e₁</text>
+<path class="la" d="M213.9,123.1 A42,42 0 0 0 203.7,98.4"/>
+<polygon class="ah-a" points="203.7,98.4 211.2,101.2 205.4,106.3"/>
+<text x="224" y="106" text-anchor="start" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">45°</text>
+</svg>
+<figcaption>A 是逆時針轉 45° 的矩陣。從 e₁ 出發，每乘一次 A 就再轉 45°；乘 8 次剛好轉 360°，回到 e₁，所以 A⁸ = I，之後的次方開始重複。</figcaption>
+</figure>
+
+#### 考古題
 
 !!! example "中山乙組 111 Q2（14%）"
     <div class="en-q" markdown="1">
@@ -2579,6 +3374,87 @@ $$R(\theta)^n=R(n\theta)$$
 
 ### 4.3 kernel、range、一對一 {#u4-3}
 
+#### 先弄懂「一對一」和「映成」
+
+這兩個詞是函數的一般概念，不只用在線性轉換。把 $T$ 想成「每個輸入射出一支箭，射到一個輸出」：
+
+- **一對一**（one-to-one，也叫 injective）：**不會有兩支箭射到同一個輸出**。不同的輸入，一定送到不同的地方。
+- **映成**（onto，也叫 surjective）：**每個輸出都至少被一支箭射到**。輸出空間裡沒有送不到的地方。
+
+<figure class="fig">
+<svg viewBox="0 0 360 266" role="img" aria-label="四個小圖，左邊橢圓是輸入、右邊是輸出，箭頭表示送到哪裡。一對一但不映成：有輸出沒被射到。一對一而且映成：一個配一個。映成但不一對一：兩個輸入射到同一個輸出。都不是：兩個輸入射到同一個輸出，而且有輸出沒被射到。">
+<ellipse class="box" cx="48" cy="68" rx="25" ry="44"/>
+<ellipse class="box" cx="132" cy="68" rx="25" ry="44"/>
+<text x="48" y="9" text-anchor="middle" dominant-baseline="central" class="sm">輸入</text>
+<text x="132" y="9" text-anchor="middle" dominant-baseline="central" class="sm">輸出</text>
+<line class="arw" x1="53.9" y1="51.2" x2="118.1" y2="42"/>
+<polygon class="ah" points="126.1,40.8 118.8,46.3 117.5,37.6"/>
+<line class="arw" x1="53.9" y1="82.9" x2="118.2" y2="70.6"/>
+<polygon class="ah" points="126.1,69.1 119.1,74.9 117.4,66.3"/>
+<circle class="dot" cx="48" cy="52" r="3.6"/>
+<circle class="dot" cx="48" cy="84" r="3.6"/>
+<circle class="dot" cx="132" cy="40" r="3.6"/>
+<circle class="dot" cx="132" cy="68" r="3.6"/>
+<circle class="dot" cx="132" cy="96" r="3.6"/>
+<circle class="la" cx="132" cy="96" r="8"/>
+<text x="90" y="128" text-anchor="middle" dominant-baseline="central">一對一，不是映成</text>
+<ellipse class="box" cx="228" cy="68" rx="25" ry="44"/>
+<ellipse class="box" cx="312" cy="68" rx="25" ry="44"/>
+<text x="228" y="9" text-anchor="middle" dominant-baseline="central" class="sm">輸入</text>
+<text x="312" y="9" text-anchor="middle" dominant-baseline="central" class="sm">輸出</text>
+<line class="arw" x1="234" y1="40" x2="298" y2="40"/>
+<polygon class="ah" points="306,40 298,44.4 298,35.6"/>
+<line class="arw" x1="234" y1="68" x2="298" y2="68"/>
+<polygon class="ah" points="306,68 298,72.4 298,63.6"/>
+<line class="arw" x1="234" y1="96" x2="298" y2="96"/>
+<polygon class="ah" points="306,96 298,100.4 298,91.6"/>
+<circle class="dot" cx="228" cy="40" r="3.6"/>
+<circle class="dot" cx="228" cy="68" r="3.6"/>
+<circle class="dot" cx="228" cy="96" r="3.6"/>
+<circle class="dot" cx="312" cy="40" r="3.6"/>
+<circle class="dot" cx="312" cy="68" r="3.6"/>
+<circle class="dot" cx="312" cy="96" r="3.6"/>
+<text x="270" y="128" text-anchor="middle" dominant-baseline="central" class="tc">一對一，也是映成</text>
+<ellipse class="box" cx="48" cy="190" rx="25" ry="44"/>
+<ellipse class="box" cx="132" cy="190" rx="25" ry="44"/>
+<line class="arw-a" x1="53.9" y1="162.8" x2="118.1" y2="172"/>
+<polygon class="ah-a" points="126.1,173.2 117.5,176.4 118.8,167.7"/>
+<line class="arw-a" x1="53.9" y1="188.9" x2="118.2" y2="176.6"/>
+<polygon class="ah-a" points="126.1,175.1 119.1,180.9 117.4,172.3"/>
+<line class="arw" x1="53.9" y1="217.2" x2="118.1" y2="208"/>
+<polygon class="ah" points="126.1,206.8 118.8,212.3 117.5,203.6"/>
+<circle class="dot" cx="48" cy="162" r="3.6"/>
+<circle class="dot" cx="48" cy="190" r="3.6"/>
+<circle class="dot" cx="48" cy="218" r="3.6"/>
+<circle class="dot" cx="132" cy="174" r="3.6"/>
+<circle class="dot" cx="132" cy="206" r="3.6"/>
+<text x="90" y="250" text-anchor="middle" dominant-baseline="central">映成，不是一對一</text>
+<ellipse class="box" cx="228" cy="190" rx="25" ry="44"/>
+<ellipse class="box" cx="312" cy="190" rx="25" ry="44"/>
+<line class="arw-a" x1="234" y1="162" x2="298" y2="162"/>
+<polygon class="ah-a" points="306,162 298,166.4 298,157.6"/>
+<line class="arw-a" x1="233.7" y1="188.1" x2="298.7" y2="166.4"/>
+<polygon class="ah-a" points="306.3,163.9 300.1,170.6 297.3,162.3"/>
+<line class="arw" x1="233.7" y1="216.1" x2="298.7" y2="194.4"/>
+<polygon class="ah" points="306.3,191.9 300.1,198.6 297.3,190.3"/>
+<circle class="dot" cx="228" cy="162" r="3.6"/>
+<circle class="dot" cx="228" cy="190" r="3.6"/>
+<circle class="dot" cx="228" cy="218" r="3.6"/>
+<circle class="dot" cx="312" cy="162" r="3.6"/>
+<circle class="dot" cx="312" cy="190" r="3.6"/>
+<circle class="dot" cx="312" cy="218" r="3.6"/>
+<circle class="la" cx="312" cy="218" r="8"/>
+<text x="270" y="250" text-anchor="middle" dominant-baseline="central">兩個都不是</text>
+</svg>
+<figcaption>左邊的點是輸入，右邊是輸出。紅圈：沒有被射到的輸出（不映成）。紅箭頭：兩個輸入射到同一個輸出（不一對一）。右上兩個都滿足，一個配一個，可以反過來送回去，就是可逆。</figcaption>
+</figure>
+
+兩個都滿足的時候，輸入和輸出一個配一個，可以反過來送回去，就是**可逆**。
+
+對線性轉換來說，這兩件事都能用前面學的東西判斷：一對一看 kernel（被送到 $\mathbf 0$ 的有哪些），映成看 range（送得到哪些）。
+
+#### 例：投影到 x 軸
+
 先看最簡單的例子 $T{(x,y)}={(x,0)}$：把每個點**垂直壓到 $x$ 軸上**，也就是投影到 $x$ 軸。
 
 <figure class="fig">
@@ -2618,6 +3494,58 @@ $$R(\theta)^n=R(n\theta)$$
 - **不是映成**：${(0,1)}$ 送不到。
 - 檢查 rank–nullity：${\dim\ker+\dim\operatorname{range}=1+1=2}$ ✓。
 
+#### 不是一對一的時候：整條線被壓成一個點
+
+[3.4](#u3-4) 的 $A=\begin{bmatrix}1&1\\2&2\end{bmatrix}$：$T(\mathbf x)=A\mathbf x={(x_1+x_2)(1,2)}$，輸出只看 ${x_1+x_2}$ 這一個數。
+
+- ${x_1+x_2=0}$ 的點（kernel，紅線）全部送到原點；
+- ${x_1+x_2=1}$ 的點（藍線）全部送到 $(1,2)$；
+- 每一條和 kernel 平行的線，都被壓成 range 上的**一個點**。
+
+<figure class="fig">
+<svg viewBox="0 0 360 214" role="img" aria-label="A=[[1,1],[2,2]]，T(x)=(x1+x2)(1,2)。左：輸入平面上 x1+x2 分別等於 −2、−1、0、1、2 的五條平行線，紅色那條 x1+x2=0 是 kernel。右：每條線被送到 range（(1,2) 方向的直線）上的一個點，顏色對應：紅線全部送到原點。">
+<path class="ax" d="M14.3,90 L169.7,90 M92,159.3 L92,20.7"/>
+<path class="lt" d="M119.3,159.3 L14.3,54.3"/>
+<path class="lk" d="M140.3,159.3 L14.3,33.3"/>
+<path class="la" style="stroke-width:2.6" d="M161.3,159.3 L22.7,20.7"/>
+<path class="lb" d="M169.7,146.7 L43.7,20.7"/>
+<path class="lc" d="M169.7,125.7 L64.7,20.7"/>
+<text x="45.1" y="49.1" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">kernel</text>
+<text x="92" y="178" text-anchor="middle" dominant-baseline="central">輸入 R²</text>
+<text x="92" y="198" text-anchor="middle" dominant-baseline="central" class="sm">每條線上 x₁ + x₂ 一樣</text>
+<path class="ax" d="M195.2,90 L348.8,90 M272,167.6 L272,12.4"/>
+<path class="dash" d="M233.2,167.6 L310.8,12.4"/>
+<circle class="tt" cx="240" cy="154" r="5.2"/>
+<circle class="tk" cx="256" cy="122" r="5.2"/>
+<circle class="ta" cx="272" cy="90" r="5.2"/>
+<circle class="tb" cx="288" cy="58" r="5.2"/>
+<circle class="tc" cx="304" cy="26" r="5.2"/>
+<text x="314" y="28" text-anchor="start" dominant-baseline="central" class="tc sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">(2, 4)</text>
+<text x="298" y="60" text-anchor="start" dominant-baseline="central" class="tb sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">(1, 2)</text>
+<text x="282" y="98" text-anchor="start" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">0</text>
+<text x="253.2" y="158.8" text-anchor="start" dominant-baseline="central" class="sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">range</text>
+<text x="272" y="178" text-anchor="middle" dominant-baseline="central">輸出 R²</text>
+<text x="272" y="198" text-anchor="middle" dominant-baseline="central" class="sm">一整條線 → 一個點</text>
+<line class="arw" x1="178" y1="178" x2="213" y2="178"/>
+<polygon class="ah" points="222,178 213,182.9 213,173.1"/>
+</svg>
+<figcaption>T(x) = (x₁ + x₂)(1, 2)，輸出只看 x₁ + x₂。左邊每條平行線上 x₁ + x₂ 都一樣，所以一整條線被壓成右邊的一個點（同顏色）。紅線 x₁ + x₂ = 0 是 kernel，被壓到原點。</figcaption>
+</figure>
+
+所以 kernel 不只是「被送到 $\mathbf 0$ 的點」：它決定了**每個輸出背後疊了多少個輸入**。只要 kernel 裡有非零向量 $\mathbf k$，$\mathbf p$ 和 $\mathbf p+\mathbf k$ 就一定送到同一個地方；kernel 只有 $\mathbf 0$，每個輸出背後只有一個輸入，就是一對一。
+
+**用 rank 判斷**（$A$ 是 $m\times n$，rank 是 $r$）：
+
+| 性質 | 條件 | 白話 |
+|---|---|---|
+| 一對一 | ${r=n}$（每一欄都有 pivot） | 沒有自由變數，kernel 只有 $\mathbf 0$ |
+| 映成 | ${r=m}$（每一列都有 pivot） | 化簡後沒有全 0 列，每個 $\mathbf b$ 都有解 |
+
+rank 不會超過 $m$ 也不會超過 $n$，所以：
+
+- ${n>m}$（例如 $\mathbb R^3\to\mathbb R^2$）：一定**不是一對一**。3 維塞進 2 維，一定有方向被壓扁。
+- ${n\lt m}$（例如 $\mathbb R^2\to\mathbb R^3$）：一定**不是映成**。2 維的輸入最多鋪出一個平面，蓋不滿 $\mathbb R^3$。
+
 **步驟模板**（$T(\mathbf x)=A\mathbf x$，$A$ 是 $m\times n$）
 
 1. 化簡 $A$，化到 RREF 最方便。
@@ -2625,6 +3553,8 @@ $$R(\theta)^n=R(n\theta)$$
 3. **range**：**原本 $A$ 的** pivot 欄就是 column space 的基底（[3.4](#u3-4)）。
 4. **一對一** ⟺ 沒有自由變數 ⟺ rank $=n$（欄數）。**映成** ⟺ 每一列都有 pivot ⟺ rank $=m$（列數）。
 5. **方陣**（${m=n}$）：一對一 ⟺ 映成 ⟺ 可逆 ⟺ ${\det A\ne0}$（[2.4](#u2-4) 的可逆矩陣定理）。
+
+#### 考古題
 
 !!! example "中山乙組 109 #19（2%，是非題）"
     <div class="en-q" markdown="1">
@@ -2723,7 +3653,110 @@ $$P\begin{bmatrix}1&0\\0&0\end{bmatrix}P^{-1}=\begin{bmatrix}1&0\\1&0\end{bmatri
 
 和標準矩陣一樣 ✓。
 
+#### 完整例子：選對基底，矩陣變簡單
+
+$T(\mathbf x)=A\mathbf x$，$A=\begin{bmatrix}1&2\\1&0\end{bmatrix}$。光看 $A$，很難說出 $T$ 在做什麼。改用 [3.5](#u3-5) 的基底 ${\mathbf b_1=(2,1)}$、${\mathbf b_2=(-1,1)}$，照步驟模板：
+
+1. **算像**：${A\mathbf b_1=(1\cdot2+2\cdot1,\ 1\cdot2+0\cdot1)=(4,2)}$，${A\mathbf b_2=(-1+2,\ -1+0)=(1,-1)}$。
+2. **寫成 $B$ 的組合**：${(4,2)=2\mathbf b_1+0\mathbf b_2}$，${(1,-1)=0\mathbf b_1-1\mathbf b_2}$。
+3. **係數排成欄**：
+
+$$[T]_B=\begin{bmatrix}2&0\\0&-1\end{bmatrix}$$
+
+意思一目了然：**沿 $\mathbf b_1$ 的方向拉長 2 倍，沿 $\mathbf b_2$ 的方向翻面**。
+
+<figure class="fig">
+<svg viewBox="0 0 360 196" style="max-width:440px" role="img" aria-label="A=[[1,2],[1,0]]。左：標準格子，單位正方形被送成以 (1,1) 和 (2,0) 為邊的平行四邊形，看不出規律。右：基底 b1=(2,1)、b2=(−1,1) 的格子，b1 被拉長成 2b1，b2 被翻成 −b2。">
+<path class="ax" style="stroke-opacity:.38" d="M34,150.5 L34,23.4 M65,150.5 L65,23.4 M96,150.5 L96,23.4 M127,150.5 L127,23.4 M12.3,135 L145.6,135 M12.3,104 L145.6,104 M12.3,73 L145.6,73 M12.3,42 L145.6,42"/>
+<path class="ax" d="M12.3,104 L145.6,104 M34,150.5 L34,23.4"/>
+<polygon class="fc" style="fill-opacity:.16;stroke-width:1.4" points="34,104 65,73 127,73 96,104"/>
+<polygon class="dash" style="fill:none" points="34,104 65,104 65,73 34,73"/>
+<path class="arw-a" d="M34,104 L58.6,79.4"/>
+<polygon class="ah-a" points="65,73 62.1,82.9 55.1,75.9"/>
+<path class="arw-b" d="M34,104 L87,104"/>
+<polygon class="ah-b" points="96,104 87,109 87,99"/>
+<text x="59" y="65" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">Ae₁</text>
+<text x="100" y="118" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">Ae₂</text>
+<text x="90" y="170" text-anchor="middle" dominant-baseline="central">標準格子：A</text>
+<text x="90" y="188" text-anchor="middle" dominant-baseline="central" class="sm">看不出在做什麼</text>
+<path class="ax" style="stroke-opacity:.5" d="M193.8,148.8 L180.1,135.1 M262.9,148.8 L180.1,66.1 M331.9,148.8 L212.2,29.2 M344.5,92.5 L281.2,29.2 M335.3,148.8 L344.5,144.2 M266.3,148.8 L344.5,109.8 M197.3,148.8 L344.5,75.2 M180.1,123 L344.5,40.8 M180.1,88.5 L298.5,29.2 M180.1,54 L229.5,29.2"/>
+<path class="ax" d="M180.1,104 L344.5,104 M218,148.8 L218,29.2"/>
+<polygon class="fc" style="fill-opacity:.16;stroke-width:1.4" points="218,104 310,58 333,81 241,127"/>
+<polygon class="dash" style="fill:none" points="218,104 264,81 241,58 195,81"/>
+<path class="arw-a" style="stroke-width:3" d="M218,104 L302,62"/>
+<polygon class="ah-a" points="310,58 304.2,66.5 299.7,57.6"/>
+<path class="arw-b" style="stroke-width:3" d="M218,104 L234.6,120.6"/>
+<polygon class="ah-b" points="241,127 231.1,124.1 238.1,117.1"/>
+<path class="arw-b" d="M218,104 L201.4,87.4"/>
+<polygon class="ah-b" points="195,81 204.9,83.9 197.9,90.9"/>
+<text x="306" y="45" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">2b₁</text>
+<text x="262" y="69" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₁</text>
+<text x="189" y="75" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₂</text>
+<text x="247" y="135" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−b₂</text>
+<text x="270" y="170" text-anchor="middle" dominant-baseline="central">B 格子：[T]<tspan dy="4" font-size="11">B</tspan></text>
+<text x="270" y="188" text-anchor="middle" dominant-baseline="central" class="sm">b₁ 拉長 2 倍、b₂ 翻面</text>
+</svg>
+<figcaption>同一個轉換 T。左：用標準格子看，正方形（虛線）被送成綠色的平行四邊形，很難說出規律。右：用 b₁、b₂ 的格子看，格子（虛線）只是沿 b₁ 拉長 2 倍、沿 b₂ 翻面（綠色），所以 [T]<sub>B</sub> 是對角矩陣。</figcaption>
+</figure>
+
+用公式也會得到同一個答案。把 ${A=P[T]_BP^{-1}}$ 兩邊左乘 $P^{-1}$、右乘 $P$，得 ${[T]_B=P^{-1}AP}$，其中 ${P=[\,\mathbf b_1\ \mathbf b_2\,]}$：
+
+$$AP=\begin{bmatrix}1&2\\1&0\end{bmatrix}\begin{bmatrix}2&-1\\1&1\end{bmatrix}=\begin{bmatrix}4&1\\2&-1\end{bmatrix}$$
+
+$$P^{-1}(AP)=\frac13\begin{bmatrix}1&1\\-1&2\end{bmatrix}\begin{bmatrix}4&1\\2&-1\end{bmatrix}$$
+
+$$=\frac13\begin{bmatrix}6&0\\0&-3\end{bmatrix}=\begin{bmatrix}2&0\\0&-1\end{bmatrix}$$
+
+（$P^{-1}$ 在 [3.5](#u3-5) 算過。）
+
+拿一個向量 $\mathbf x=(1,2)$ 實際走一遍「翻譯」的流程：
+
+<figure class="fig">
+<svg viewBox="0 0 360 226" role="img" aria-label="翻譯流程圖。下排是標準座標：x=(1,2) 乘 A 得 T(x)=(5,1)。也可以繞上面走：x 乘 P⁻¹ 得 B 座標 (1,1)，乘 [T]_B 得 (2,−1)，再乘 P 翻回標準座標 (5,1)。兩條路到同一個地方。">
+<rect class="box" x="16" y="21" width="124" height="50" rx="8"/>
+<text x="78" y="38" text-anchor="middle" dominant-baseline="central">[x]<tspan font-size="11" dy="4">B</tspan></text>
+<text x="78" y="58" text-anchor="middle" dominant-baseline="central" class="sm">= (1, 1)</text>
+<rect class="box" x="220" y="21" width="124" height="50" rx="8"/>
+<text x="282" y="38" text-anchor="middle" dominant-baseline="central">[T(x)]<tspan font-size="11" dy="4">B</tspan></text>
+<text x="282" y="58" text-anchor="middle" dominant-baseline="central" class="sm">= (2, −1)</text>
+<rect class="box" x="16" y="143" width="124" height="50" rx="8"/>
+<text x="78" y="160" text-anchor="middle" dominant-baseline="central">x</text>
+<text x="78" y="180" text-anchor="middle" dominant-baseline="central" class="sm">= (1, 2)</text>
+<rect class="box" x="220" y="143" width="124" height="50" rx="8"/>
+<text x="282" y="160" text-anchor="middle" dominant-baseline="central">T(x)</text>
+<text x="282" y="180" text-anchor="middle" dominant-baseline="central" class="sm">= (5, 1)</text>
+<line class="arw-b" x1="142" y1="46" x2="209" y2="46"/>
+<polygon class="ah-b" points="218,46 209,51 209,41"/>
+<text x="180" y="30" text-anchor="middle" dominant-baseline="central" class="tb">[T]<tspan font-size="11" dy="4">B</tspan></text>
+<line class="arw-c" x1="142" y1="168" x2="209" y2="168"/>
+<polygon class="ah-c" points="218,168 209,172.9 209,163.1"/>
+<text x="180" y="154" text-anchor="middle" dominant-baseline="central" class="tc">A</text>
+<line class="arw-a" x1="78" y1="141" x2="78" y2="82"/>
+<polygon class="ah-a" points="78,73 83,82 73,82"/>
+<text x="86" y="104" text-anchor="start" dominant-baseline="central" class="ta">P⁻¹</text>
+<text x="86" y="122" text-anchor="start" dominant-baseline="central" class="sm">翻成 B 座標</text>
+<line class="arw-a" x1="282" y1="73" x2="282" y2="132"/>
+<polygon class="ah-a" points="282,141 277.1,132 286.9,132"/>
+<text x="274" y="98" text-anchor="end" dominant-baseline="central" class="ta">P</text>
+<text x="274" y="116" text-anchor="end" dominant-baseline="central" class="sm">翻回標準</text>
+<text x="180" y="214" text-anchor="middle" dominant-baseline="central" class="sm">A = P[T]<tspan dy="4" font-size="11">B</tspan><tspan dy="-4">P⁻¹：從右往左讀，上去、橫走、下來</tspan></text>
+</svg>
+<figcaption>下面直接走（乘 A）和從上面繞（P⁻¹ → [T]<sub>B</sub> → P）會到同一個地方，這就是 A = P[T]<sub>B</sub>P⁻¹。</figcaption>
+</figure>
+
+1. **翻成 $B$ 座標**：${[\mathbf x]_B=P^{-1}\mathbf x=\frac13(1+2,\ -1+4)=(1,1)}$，也就是 ${\mathbf x=\mathbf b_1+\mathbf b_2}$。
+2. **在 $B$ 座標裡做 $T$**：${[T]_B(1,1)=(2,-1)}$。
+3. **翻回標準座標**：${2\mathbf b_1-\mathbf b_2=(4,2)-(-1,1)=(5,1)}$。
+
+直接算 ${A\mathbf x=(1+4,\ 1+0)=(5,1)}$，兩條路走到同一個地方。
+
+這組讓矩陣變成對角的基底，其實就是 $A$ 的**特徵向量**，對角線上的 2 和 $-1$ 就是**特徵值**：$A\mathbf b_1=2\mathbf b_1$、${A\mathbf b_2=-\mathbf b_2}$，方向不變、只被伸縮。單元 5 會教怎麼把它們找出來。
+
+#### 相似矩陣
+
 **相似矩陣**：$A=PCP^{-1}$（$P$ 可逆）時，說 $A$ 和 $C$ **相似**（similar）。相似矩陣是**同一個轉換用不同基底寫**，所以和座標無關的性質都一樣：**特徵值、行列式、trace、rank**。會變的是特徵向量，因為座標換了。單元 5 的對角化 $A=PDP^{-1}$，就是「找一組基底，讓矩陣變成對角」。
+
+#### 考古題
 
 !!! example "中山乙組 109 #18（2%，是非題）"
     <div class="en-q" markdown="1">

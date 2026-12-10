@@ -12242,6 +12242,71 @@ C   D   F
 <p>103、104、105、107 年每年都有 15–30% 考這幾種 CLRS 課本的結構（111–115 年沒考）。題目多半是<strong>定義、性質、證明</strong>，少數要手畫操作（B-tree 插入、heap 的 extract-min、decrease-key）。先背每種結構「解決什麼問題」和它的性質，證明照課本的套路寫。</p>
 </div>
 <h3 id="u7-0">7.0 觀念課：為什麼需要這些結構</h3>
+<h4 id="bst_1">先看問題：普通的 BST 會長歪</h4>
+<p>二元搜尋樹（BST，<a href="#u3-2">3.2</a>）找一個 key，要從根往下一層一層比，<strong>比較的次數 ＝ 走過的層數</strong>，所以樹越矮越快。</p>
+<p>但 BST 長什麼形狀，完全看插入的順序。資料剛好排好時（例如 1, 2, …, 7），每個新的數都比前面的大，一直接在右邊，樹就退化成一條鏈：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 214" role="img" aria-label="左：依序插入 1 到 7，每個新的數都比前面的大，一直接在右邊，變成一條往右下斜的鏈，高度 6。右：同樣 7 個數排成平衡的 BST，根是 4，第二層 2、6，第三層 1、3、5、7，高度 2。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">依序插入 1, 2, …, 7</text>
+<line class="ln" x1="28.6" y1="41.8" x2="38.8" y2="52.2"/>
+<line class="ln" x1="54.3" y1="67.8" x2="64.6" y2="78.2"/>
+<line class="ln" x1="80" y1="93.8" x2="90.3" y2="104.2"/>
+<line class="ln" x1="105.7" y1="119.8" x2="116" y2="130.2"/>
+<line class="ln" x1="131.4" y1="145.8" x2="141.7" y2="156.2"/>
+<line class="ln" x1="157.2" y1="171.8" x2="167.4" y2="182.2"/>
+<circle class="box" cx="20.9" cy="34" r="11"/>
+<text x="20.9" y="34" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="46.6" cy="60" r="11"/>
+<text x="46.6" y="60" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="72.3" cy="86" r="11"/>
+<text x="72.3" y="86" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="98" cy="112" r="11"/>
+<text x="98" y="112" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="box" cx="123.7" cy="138" r="11"/>
+<text x="123.7" y="138" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="box" cx="149.4" cy="164" r="11"/>
+<text x="149.4" y="164" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="175.1" cy="190" r="11"/>
+<text x="175.1" y="190" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<text x="100" y="204" text-anchor="middle" dominant-baseline="central" class="sm ta">高度 6：找 7 要比 7 次</text>
+<text x="206" y="12" text-anchor="start" dominant-baseline="central" class="sm">同樣 7 個數，平衡</text>
+<line class="ln" x1="225.1" y1="96.1" x2="211.5" y2="127.9"/>
+<line class="ln" x1="266.8" y1="42.4" x2="236.6" y2="77.6"/>
+<line class="ln" x1="233.8" y1="96.1" x2="247.4" y2="127.9"/>
+<line class="ln" x1="314.2" y1="96.1" x2="300.6" y2="127.9"/>
+<line class="ln" x1="281.2" y1="42.4" x2="311.4" y2="77.6"/>
+<line class="ln" x1="322.9" y1="96.1" x2="336.5" y2="127.9"/>
+<circle class="box" cx="207.1" cy="138" r="11"/>
+<text x="207.1" y="138" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="229.4" cy="86" r="11"/>
+<text x="229.4" y="86" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="251.7" cy="138" r="11"/>
+<text x="251.7" y="138" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="274" cy="34" r="11"/>
+<text x="274" y="34" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="box" cx="296.3" cy="138" r="11"/>
+<text x="296.3" y="138" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="box" cx="318.6" cy="86" r="11"/>
+<text x="318.6" y="86" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="340.9" cy="138" r="11"/>
+<text x="340.9" y="138" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<text x="274" y="204" text-anchor="middle" dominant-baseline="central" class="sm tc">高度 2：最多比 3 次</text>
+</svg>
+<figcaption>BST 的形狀由插入順序決定：資料剛好排好時，BST 退化成一條鏈，搜尋變成 O(n)</figcaption>
+</figure>
+
+<p><span class="arithmatex">\(n\)</span> 個點的鏈，高度是 <span class="arithmatex">\({n-1}\)</span>，搜尋、插入、刪除都變成 <span class="arithmatex">\(O(n)\)</span>，跟用串列一樣慢。平衡的 BST 高度只有 <span class="arithmatex">\(\lfloor\lg n\rfloor\)</span>：一百萬個點也只有 20 層左右。</p>
+<p><strong>這個單元的紅黑樹、B-tree、treap 都在解決這件事</strong>：插入、刪除以後用一些規則把樹「扶正」，讓高度一直是 <span class="arithmatex">\(O(\log n)\)</span>。</p>
+<ul>
+<li><strong>紅黑樹</strong>：每個節點塗紅色或黑色，用顏色規則讓最長的路徑不超過最短的兩倍。</li>
+<li><strong>B-tree</strong>：一個節點放很多個 key，而且所有葉子一定在同一層。</li>
+<li><strong>treap</strong>：每個節點另外抽一個隨機的 priority，用 heap 的規則決定上下，平均來說樹會很矮。</li>
+</ul>
+<p><strong>binomial heap、Fibonacci heap 則是 heap 的升級版</strong>。<a href="#u2-3">2.3</a> 的 binary heap 存在陣列裡，插入、拿出最小值都是 <span class="arithmatex">\(O(\log n)\)</span>，但有兩件事做不好：</p>
+<ul>
+<li><strong>合併兩個 heap</strong>（union）：兩個陣列只能接起來重建，要 <span class="arithmatex">\(O(n)\)</span>。binomial heap 把 heap 拆成幾棵大小是 2 的次方的樹，合併只要 <span class="arithmatex">\(O(\log n)\)</span>。</li>
+<li><strong>大量的 decrease-key</strong>（把某個 key 改小）：Dijkstra、Prim 會做很多次（<a href="#u5-0">5.0</a>）。Fibonacci heap 很「懶」，平時不整理，均攤下來 decrease-key 只要 <span class="arithmatex">\(O(1)\)</span>。</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -12278,6 +12343,39 @@ C   D   F
 </tr>
 </tbody>
 </table>
+<h4 id="amortized">「均攤」（amortized）是什麼意思</h4>
+<p>表裡 Fibonacci heap 的時間寫「均攤」：<strong>不是每一次都這麼快，而是一連串操作的總時間平均分給每一次</strong>。偶爾有一次很慢沒關係，只要它的成本被很多次便宜的操作分攤掉。</p>
+<p>最簡單的例子是<strong>二進位計數器加 1</strong>。從 0000 開始一直加 1：0001、0010、0011、0100、…、1000，每次要翻轉的位元數是：</p>
+<table>
+<thead>
+<tr>
+<th>第幾次加 1</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>翻幾個位元</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>最壞的一次（0111 → 1000）要翻 4 個，但 8 次總共只翻了 15 個，<strong>平均每次不到 2 個</strong>。原因是最右邊的位元每次都翻、第二位每 2 次翻一次、第三位每 4 次翻一次……加起來 <span class="arithmatex">\({n+\frac n2+\frac n4+\cdots}\lt 2n\)</span>。所以「加 1」均攤是 <span class="arithmatex">\(O(1)\)</span>，雖然單獨一次最壞要 <span class="arithmatex">\(O(\log n)\)</span>。</p>
+<p>這個計數器在 <a href="#u7-3">7.3</a> 會再出現：binomial heap 的插入就是在做「加 1」。</p>
 <p><strong>B-tree 有多矮</strong>：每個節點放 1000 個 key（1001 個孩子），高度 2 的 B-tree 就能放超過 10 億個 key，找任何一個最多讀 3 次磁碟。</p>
 <p><strong>樹的兩個基本性質</strong>（<a href="#ex-105-q7-2">105 Q7(1)</a>）：(1) 有一個特別的節點叫根；(2) 其他節點分成 <span class="arithmatex">\(n\ge0\)</span> 個互不相交的集合，每一個也是一棵樹（子樹）。用圖論的說法就是<strong>連通、沒有環</strong>（<a href="discrete.html#u10-0">離散 10.0</a>）。</p>
 <div class="admonition key">
@@ -12328,35 +12426,123 @@ C   D   F
 <li>從任何一個節點往下走到每片葉子，經過的<strong>黑色節點數都一樣</strong>（叫這個節點的 black-height，<span class="arithmatex">\(bh(x)\)</span>）。</li>
 </ol>
 <p>題目說「除了每個點是紅或黑之外，還有哪四個性質」（103 Q6(1)、107 Q5(4)），就是 2～5。</p>
-<p><strong>為什麼這樣就平衡</strong>：性質 5 讓每條路徑的黑色一樣多；性質 4 讓紅色最多跟黑色一樣多（紅黑交錯）。所以<strong>最長的路徑最多是最短的兩倍</strong>，樹不會長歪。</p>
+<p><strong>NIL 是什麼</strong>：CLRS 把每個空指標都當成一片「黑色的葉子」，叫 NIL。真正存資料的節點叫<strong>內部節點</strong>（internal node），<span class="arithmatex">\(n\)</span> 個內部節點就有 <span class="arithmatex">\({n+1}\)</span> 個 NIL。平常畫圖會省略 NIL，但數黑色節點的時候要算它。</p>
 <figure class="fig">
-<svg viewBox="0 0 360 226" role="img" aria-label="紅黑樹：根 20 黑色，左孩子 10 黑色（10 的左孩子 5 紅色），右孩子 30 紅色；30 的孩子 25、40 都是黑色，40 的左孩子 35 紅色。從根走到任何一個空指標，都經過 2 個黑色節點（不算空指標）。">
-<line class="ln" x1="166.237" y1="39.9784" x2="113.763" y2="78.0216"/>
-<line class="ln" x1="193.763" y1="39.9784" x2="246.237" y2="78.0216"/>
-<line class="ln" x1="89.7254" y1="101.544" x2="66.2746" y2="132.456"/>
-<line class="ln" x1="250.349" y1="101.995" x2="229.651" y2="132.005"/>
-<line class="ln" x1="269.651" y1="101.995" x2="290.349" y2="132.005"/>
-<line class="ln" x1="291.972" y1="160.985" x2="278.028" y2="187.015"/>
-<circle cx="180" cy="30" r="17" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
-<text x="180" y="30" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="mono">20</text>
-<circle cx="100" cy="88" r="17" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
-<text x="100" y="88" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="mono">10</text>
-<circle cx="260" cy="88" r="17" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
-<text x="260" y="88" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="mono">30</text>
-<circle cx="56" cy="146" r="17" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
-<text x="56" y="146" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="mono">5</text>
-<circle cx="220" cy="146" r="17" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
-<text x="220" y="146" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="mono">25</text>
-<circle cx="300" cy="146" r="17" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
-<text x="300" y="146" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="mono">40</text>
-<circle cx="270" cy="202" r="17" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
-<text x="270" y="202" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="mono">35</text>
-<text x="330" y="40" text-anchor="end" dominant-baseline="central" class="sm">黑色：2 個</text>
-<text x="330" y="58" text-anchor="end" dominant-baseline="central" class="sm">（每條路徑）</text>
+<svg viewBox="0 0 360 232" role="img" aria-label="同一棵紅黑樹，把空指標畫成黑色小方塊 NIL。根 20 黑色；10 黑色，它的左孩子 5 紅色；30 紅色，孩子 25、40 都是黑色；40 的左孩子 35 紅色。每個節點旁邊標了 black-height：20 和 30 是 2，其他都是 1。">
+<line class="ln" x1="78.5" y1="85.7" x2="49.5" y2="118.3"/>
+<line class="ln" x1="124.9" y1="33.7" x2="95.9" y2="66.3"/>
+<line class="ln" x1="217.7" y1="85.7" x2="188.7" y2="118.3"/>
+<line class="ln" x1="144.9" y1="30.4" x2="215.1" y2="69.6"/>
+<line class="ln" x1="310.5" y1="137.7" x2="281.5" y2="170.3"/>
+<line class="ln" x1="237.7" y1="82.4" x2="307.9" y2="121.6"/>
+<line class="ln" x1="33.2" y1="138.6" x2="20.5" y2="156.2"/>
+<rect x="12.6" y="155.2" width="10" height="10" style="fill:#2b2d31;stroke:var(--ink);stroke-width:1.2"/>
+<line class="ln" x1="48.4" y1="138.6" x2="61.1" y2="156.2"/>
+<rect x="59" y="155.2" width="10" height="10" style="fill:#2b2d31;stroke:var(--ink);stroke-width:1.2"/>
+<line class="ln" x1="94.8" y1="86.6" x2="107.5" y2="104.2"/>
+<rect x="105.4" y="103.2" width="10" height="10" style="fill:#2b2d31;stroke:var(--ink);stroke-width:1.2"/>
+<line class="ln" x1="172.4" y1="138.6" x2="159.7" y2="156.2"/>
+<rect x="151.8" y="155.2" width="10" height="10" style="fill:#2b2d31;stroke:var(--ink);stroke-width:1.2"/>
+<line class="ln" x1="187.6" y1="138.6" x2="200.3" y2="156.2"/>
+<rect x="198.2" y="155.2" width="10" height="10" style="fill:#2b2d31;stroke:var(--ink);stroke-width:1.2"/>
+<line class="ln" x1="265.2" y1="190.6" x2="252.5" y2="208.2"/>
+<rect x="244.6" y="207.2" width="10" height="10" style="fill:#2b2d31;stroke:var(--ink);stroke-width:1.2"/>
+<line class="ln" x1="280.4" y1="190.6" x2="293.1" y2="208.2"/>
+<rect x="291" y="207.2" width="10" height="10" style="fill:#2b2d31;stroke:var(--ink);stroke-width:1.2"/>
+<line class="ln" x1="326.8" y1="138.6" x2="339.5" y2="156.2"/>
+<rect x="337.4" y="155.2" width="10" height="10" style="fill:#2b2d31;stroke:var(--ink);stroke-width:1.2"/>
+<circle cx="40.8" cy="128" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="40.8" y="128" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">5</text>
+<text x="55.8" y="116" text-anchor="start" dominant-baseline="central" class="sm">bh=1</text>
+<circle cx="87.2" cy="76" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="87.2" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<text x="102.2" y="64" text-anchor="start" dominant-baseline="central" class="sm">bh=1</text>
+<circle cx="133.6" cy="24" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="133.6" y="24" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<text x="148.6" y="12" text-anchor="start" dominant-baseline="central" class="sm">bh=2</text>
+<circle cx="180" cy="128" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="180" y="128" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">25</text>
+<text x="195" y="116" text-anchor="start" dominant-baseline="central" class="sm">bh=1</text>
+<circle cx="226.4" cy="76" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="226.4" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<text x="241.4" y="64" text-anchor="start" dominant-baseline="central" class="sm">bh=2</text>
+<circle cx="272.8" cy="180" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="272.8" y="180" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">35</text>
+<text x="287.8" y="168" text-anchor="start" dominant-baseline="central" class="sm">bh=1</text>
+<circle cx="319.2" cy="128" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="319.2" y="128" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">40</text>
+<text x="334.2" y="116" text-anchor="start" dominant-baseline="central" class="sm">bh=1</text>
 </svg>
-<figcaption>7 個內部節點的紅黑樹：每條往下的路徑都經過 2 個黑色節點；最長的 20 → 30 → 40 → 35 剛好是最短的 20 → 10 的兩倍</figcaption>
+<figcaption>黑色小方塊是 NIL 葉子（空指標）。bh = 從這個節點往下走到 NIL，經過幾個黑色節點（不算自己，算 NIL）：每條路都一樣多，這就是性質 5</figcaption>
 </figure>
 
+<p><strong>black-height 怎麼數</strong>：從 <span class="arithmatex">\(x\)</span> 往下走到任何一個 NIL，數經過幾個黑色節點，<strong>不算 <span class="arithmatex">\(x\)</span> 自己，算 NIL</strong>。例如 <span class="arithmatex">\(bh(10)\)</span>：10 → NIL 經過 1 個黑色（NIL 本身）；10 → 5 → NIL 也是 1 個（5 是紅色，不算），所以 <span class="arithmatex">\(bh(10)=1\)</span>。性質 5 說的就是「不管走哪一條，數出來都一樣」。</p>
+<h4 id="_40">為什麼這樣就平衡</h4>
+<p>看從根走到 NIL 的任何一條路：</p>
+<ul>
+<li><strong>最短</strong>：路上全是黑色，經過 <span class="arithmatex">\(bh(\text{root})\)</span> 個節點。</li>
+<li><strong>最長</strong>：性質 4 不准紅紅相連，紅色最多只能插在黑色和黑色之間，黑、紅交錯，最多 <span class="arithmatex">\({2\cdot bh(\text{root})}\)</span> 個。</li>
+</ul>
+<p>性質 5 讓每條路的黑色一樣多，所以<strong>最長的路徑最多是最短的兩倍</strong>，樹不會長歪。上圖最長的 20 → 30 → 40 → 35 → NIL 走 4 步，最短的 20 → 10 → NIL 走 2 步。</p>
+<p>這是直覺；嚴格的「高度 <span class="arithmatex">\({\le2\lg(n+1)}\)</span>」證明在下面的 105 Q7(2)。</p>
+<h4 id="2-3-4">另一種看法：紅黑樹就是 2-3-4 樹</h4>
+<p>把每個紅色節點「併進」它的黑色父親，一個黑色節點連同它的紅色孩子就變成一個大節點：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 284" role="img" aria-label="上：紅黑樹，每個紅色節點和它的黑色父親用淡色底圈在一起：20 和 30、10 和 5、40 和 35，25 自己一組。下：把每一組併成一個節點，得到一棵 2-3-4 樹：根是 20 30，三個孩子 5 10、25、35 40，葉子都在同一層。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">紅黑樹：紅色節點併進黑色父親</text>
+<line x1="134.3" y1="40" x2="225.7" y2="84" style="stroke:var(--key);stroke-opacity:.22;stroke-width:34;stroke-linecap:round"/>
+<line x1="88.6" y1="84" x2="42.9" y2="128" style="stroke:var(--key);stroke-opacity:.22;stroke-width:34;stroke-linecap:round"/>
+<line x1="317.1" y1="128" x2="271.4" y2="172" style="stroke:var(--key);stroke-opacity:.22;stroke-width:34;stroke-linecap:round"/>
+<line x1="180" y1="128" x2="180" y2="128" style="stroke:var(--key);stroke-opacity:.22;stroke-width:34;stroke-linecap:round"/>
+<line class="ln" x1="79.2" y1="93" x2="52.2" y2="119"/>
+<line class="ln" x1="124.9" y1="49" x2="97.9" y2="75"/>
+<line class="ln" x1="216.3" y1="93" x2="189.4" y2="119"/>
+<line class="ln" x1="146" y1="45.6" x2="214" y2="78.4"/>
+<line class="ln" x1="307.8" y1="137" x2="280.8" y2="163"/>
+<line class="ln" x1="237.4" y1="89.6" x2="305.4" y2="122.4"/>
+<circle cx="42.9" cy="128" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="42.9" y="128" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">5</text>
+<circle cx="88.6" cy="84" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="88.6" y="84" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="134.3" cy="40" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="134.3" y="40" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="180" cy="128" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="180" y="128" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">25</text>
+<circle cx="225.7" cy="84" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="225.7" y="84" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<circle cx="271.4" cy="172" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="271.4" y="172" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">35</text>
+<circle cx="317.1" cy="128" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="317.1" y="128" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">40</text>
+<line class="arw" x1="180" y1="186" x2="180" y2="197"/>
+<polygon class="ah" points="180,204 176.2,197 183.8,197"/>
+<text x="8" y="196" text-anchor="start" dominant-baseline="central" class="sm">2-3-4 樹（t = 2 的 B-tree）</text>
+<rect class="box" x="156" y="210" width="24" height="22"/>
+<text x="168" y="221" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="box" x="180" y="210" width="24" height="22"/>
+<text x="192" y="221" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="156" y1="232" x2="136" y2="254"/>
+<rect class="box" x="112" y="254" width="24" height="22"/>
+<text x="124" y="265" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<rect class="box" x="136" y="254" width="24" height="22"/>
+<text x="148" y="265" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<line class="ln" x1="180" y1="232" x2="180" y2="254"/>
+<rect class="box" x="168" y="254" width="24" height="22"/>
+<text x="180" y="265" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<line class="ln" x1="204" y1="232" x2="224" y2="254"/>
+<rect class="box" x="200" y="254" width="24" height="22"/>
+<text x="212" y="265" text-anchor="middle" dominant-baseline="central" class="k">35</text>
+<rect class="box" x="224" y="254" width="24" height="22"/>
+<text x="236" y="265" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+</svg>
+<figcaption>一個黑色節點連同它的紅色孩子，就是 2-3-4 樹的一個節點（1～3 個 key）。性質 5 讓每條路徑的黑色一樣多，所以 2-3-4 樹的葉子全在同一層：紅黑樹其實就是用二元樹來存 2-3-4 樹</figcaption>
+</figure>
+
+<ul>
+<li>黑色節點最多有 2 個紅色孩子，所以大節點有 1～3 個 key，正好是 2-3-4 樹（<span class="arithmatex">\({t=2}\)</span> 的 B-tree，<a href="#u7-2">7.2</a>）的節點。</li>
+<li>每條路的黑色一樣多 ⟺ 2-3-4 樹的葉子全在同一層。</li>
+</ul>
+<p>所以紅黑樹的插入，其實是在模仿 B-tree 的「節點滿了就切開」。105 Q7(3) 的 2-3-4 tree 也用得到這個對應。</p>
 <h4 id="2lgn1">高度最多 <span class="arithmatex">\(2\lg(n+1)\)</span></h4>
 <div id="ex-105-q7-2"></div>
 
@@ -12411,7 +12597,353 @@ C   D   F
 <p>這個上界不一定碰得到：例如 <span class="arithmatex">\(n=7\)</span> 時上界是 <span class="arithmatex">\(2\lg8=6\)</span>，但 7 個點的紅黑樹，最長的路徑最多只有 4 個點（高度 3），上圖就是一棵（20 → 30 → 40 → 35）。</p>
 <p><strong>(3) 算平衡</strong>：性質 5 讓每條往下的路徑黑色節點一樣多；性質 4 讓紅色不能連續，紅色最多跟黑色一樣多。所以<strong>最長的路徑不超過最短的兩倍</strong>，高度一直是 <span class="arithmatex">\(O(\lg n)\)</span>。它沒有 AVL 那麼嚴格（AVL 要求左右子樹高度差 ≤ 1），搜尋可能多走幾步，但插入、刪除需要的旋轉比較少（插入最多 2 次、刪除最多 3 次）。</p>
 </div>
-<p><strong>插入的大概</strong>（考題沒考過細節，知道流程就好）：照 BST 插入，新節點塗<strong>紅色</strong>（不改變 black-height）；如果它的父親也是紅色，看叔叔：叔叔紅 → 父親和叔叔改黑、祖父改紅，問題往上推；叔叔黑 → 旋轉一次或兩次再改色。</p>
+<h4 id="u7-rot">旋轉：插入、刪除都靠它</h4>
+<p>紅黑樹（還有 AVL、treap）修正形狀的基本動作是<strong>旋轉</strong>（rotation）：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 186" role="img" aria-label="旋轉。左邊：y 是根，左孩子是 x，x 的兩棵子樹是 α、β，y 的右子樹是 γ。對 y 右旋，變成右邊：x 是根，左子樹 α，右孩子 y，y 的兩棵子樹是 β、γ。對 x 左旋就變回左邊。兩邊的中序都是 α x β y γ。">
+<line class="ln" x1="87.3" y1="44.9" x2="64.7" y2="73.1"/>
+<line class="ln" x1="106" y1="44" x2="124" y2="120"/>
+<line class="ln" x1="47" y1="94" x2="34" y2="130"/>
+<line class="ln" x1="65" y1="94" x2="78" y2="130"/>
+<circle class="box" cx="96" cy="34" r="14"/>
+<text x="96" y="34" text-anchor="middle" dominant-baseline="central" class="k">y</text>
+<circle class="fa" cx="56" cy="84" r="14"/>
+<text x="56" y="84" text-anchor="middle" dominant-baseline="central" class="k">x</text>
+<polygon class="box" points="124,120 109,150 139,150"/>
+<text x="124" y="139.8" text-anchor="middle" dominant-baseline="central" class="sm">γ</text>
+<polygon class="box" points="34,130 19,160 49,160"/>
+<text x="34" y="149.8" text-anchor="middle" dominant-baseline="central" class="sm">α</text>
+<polygon class="box" points="78,130 63,160 93,160"/>
+<text x="78" y="149.8" text-anchor="middle" dominant-baseline="central" class="sm">β</text>
+<line class="ln" x1="270.7" y1="44.9" x2="293.3" y2="73.1"/>
+<line class="ln" x1="252" y1="44" x2="234" y2="120"/>
+<line class="ln" x1="293" y1="94" x2="280" y2="130"/>
+<line class="ln" x1="311" y1="94" x2="324" y2="130"/>
+<circle class="fa" cx="262" cy="34" r="14"/>
+<text x="262" y="34" text-anchor="middle" dominant-baseline="central" class="k">x</text>
+<circle class="box" cx="302" cy="84" r="14"/>
+<text x="302" y="84" text-anchor="middle" dominant-baseline="central" class="k">y</text>
+<polygon class="box" points="234,120 219,150 249,150"/>
+<text x="234" y="139.8" text-anchor="middle" dominant-baseline="central" class="sm">α</text>
+<polygon class="box" points="280,130 265,160 295,160"/>
+<text x="280" y="149.8" text-anchor="middle" dominant-baseline="central" class="sm">β</text>
+<polygon class="box" points="324,130 309,160 339,160"/>
+<text x="324" y="149.8" text-anchor="middle" dominant-baseline="central" class="sm">γ</text>
+<line class="arw-a" x1="150" y1="56" x2="203" y2="56"/>
+<polygon class="ah-a" points="210,56 203,59.9 203,52.1"/>
+<text x="180" y="42" text-anchor="middle" dominant-baseline="central" class="sm ta">對 y 右旋</text>
+<line class="arw-c" x1="210" y1="84" x2="157" y2="84"/>
+<polygon class="ah-c" points="150,84 157,80.2 157,87.8"/>
+<text x="180" y="100" text-anchor="middle" dominant-baseline="central" class="sm tc">對 x 左旋</text>
+<text x="80" y="178" text-anchor="middle" dominant-baseline="central" class="sm">中序：α x β y γ</text>
+<text x="280" y="178" text-anchor="middle" dominant-baseline="central" class="sm">中序：α x β y γ</text>
+</svg>
+<figcaption>旋轉只改 3 個指標（O(1)）：β 從 x 的右邊換到 y 的左邊。中序（由小到大）不變，所以 BST 的順序不會壞</figcaption>
+</figure>
+
+<ul>
+<li><strong>對 <span class="arithmatex">\(y\)</span> 右旋</strong>：<span class="arithmatex">\(y\)</span> 的左孩子 <span class="arithmatex">\(x\)</span> 轉上去當這棵子樹的根，<span class="arithmatex">\(y\)</span> 變成 <span class="arithmatex">\(x\)</span> 的右孩子；<span class="arithmatex">\(x\)</span> 原本的右子樹 <span class="arithmatex">\(\beta\)</span> 改掛到 <span class="arithmatex">\(y\)</span> 的左邊。</li>
+<li><strong>對 <span class="arithmatex">\(x\)</span> 左旋</strong>：反過來。</li>
+<li>只改 3 個指標，<span class="arithmatex">\(O(1)\)</span>。兩邊的中序都是 <span class="arithmatex">\(\alpha\ x\ \beta\ y\ \gamma\)</span>，所以<strong>旋轉完還是 BST</strong>。</li>
+<li>轉上去的那一邊少一層、另一邊多一層：用旋轉就能調整左右的高度。</li>
+</ul>
+<h4 id="_41">插入：先塗紅色，再修「紅紅相連」</h4>
+<p><strong>第 1 步：照 BST 插入，新節點 <span class="arithmatex">\(z\)</span> 塗紅色。</strong> 塗紅色不會改變任何一條路的黑色數，性質 5 不會壞。可能壞掉的只有兩條：</p>
+<ul>
+<li><span class="arithmatex">\(z\)</span> 是根 → 性質 2 壞了，把它塗黑就好。</li>
+<li><span class="arithmatex">\(z\)</span> 的父親 <span class="arithmatex">\(p\)</span> 也是紅色 → 性質 4 壞了（<strong>紅紅相連</strong>），要修。</li>
+</ul>
+<p><strong>第 2 步：看叔叔。</strong> <span class="arithmatex">\(p\)</span> 是紅色，所以 <span class="arithmatex">\(p\)</span> 不是根，祖父 <span class="arithmatex">\(g\)</span> 一定存在，而且是黑色（不然原本就紅紅相連了）。<span class="arithmatex">\(g\)</span> 的另一個孩子叫<strong>叔叔</strong> <span class="arithmatex">\(u\)</span>。分三種情況（下面畫的是 <span class="arithmatex">\(p\)</span> 在 <span class="arithmatex">\(g\)</span> 左邊；<span class="arithmatex">\(p\)</span> 在右邊時左右對調）：</p>
+<p><strong>情況 1：叔叔 <span class="arithmatex">\(u\)</span> 是紅色 → 只改顏色。</strong></p>
+<figure class="fig">
+<svg viewBox="0 0 360 172" role="img" aria-label="情況 1：z 和父親 p 都是紅色，叔叔 u 也是紅色。把 p、u 改成黑色，祖父 g 改成紅色，然後把 g 當成新的 z 繼續往上檢查。">
+<text x="90" y="11" text-anchor="middle" dominant-baseline="central" class="sm">情況 1：叔叔 u 是紅色</text>
+<line class="ln" x1="61.3" y1="93.6" x2="38.7" y2="118.4"/>
+<line class="ln" x1="101.3" y1="49.6" x2="78.7" y2="74.4"/>
+<line class="ln" x1="118.7" y1="49.6" x2="141.3" y2="74.4"/>
+<circle cx="30" cy="128" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="30" y="128" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">z</text>
+<circle cx="70" cy="84" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="70" y="84" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">p</text>
+<circle cx="110" cy="40" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="110" y="40" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">g</text>
+<circle cx="150" cy="84" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="150" y="84" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">u</text>
+<line class="arw-a" x1="170" y1="84" x2="189" y2="84"/>
+<polygon class="ah-a" points="196,84 189,87.8 189,80.2"/>
+<text x="272" y="11" text-anchor="middle" dominant-baseline="central" class="sm">p、u 改黑，g 改紅</text>
+<line class="ln" x1="245.2" y1="93.8" x2="223.8" y2="118.2"/>
+<line class="ln" x1="283.7" y1="49.8" x2="262.3" y2="74.2"/>
+<line class="ln" x1="300.8" y1="49.8" x2="322.2" y2="74.2"/>
+<circle cx="215.2" cy="128" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="215.2" y="128" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">z</text>
+<circle cx="253.8" cy="84" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="253.8" y="84" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">p</text>
+<circle cx="292.2" cy="40" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="292.2" y="40" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">g</text>
+<circle cx="330.8" cy="84" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="330.8" y="84" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">u</text>
+<text x="272" y="162" text-anchor="middle" dominant-baseline="central" class="sm ta">g 變成新的 z，往上再檢查</text>
+</svg>
+<figcaption>情況 1 只改顏色、不旋轉。每條路徑的黑色數不變；但 g 變紅了，它的父親如果也是紅色，問題就往上搬兩層</figcaption>
+</figure>
+
+<p><span class="arithmatex">\(p\)</span>、<span class="arithmatex">\(u\)</span> 改黑，<span class="arithmatex">\(g\)</span> 改紅。對經過這裡的每條路來說，黑色只是從 <span class="arithmatex">\(g\)</span> 搬到下一層，黑色數不變。但 <span class="arithmatex">\(g\)</span> 變紅以後，<span class="arithmatex">\(g\)</span> 的父親也可能是紅色，所以<strong>把 <span class="arithmatex">\(g\)</span> 當成新的 <span class="arithmatex">\(z\)</span>，往上繼續檢查</strong>。</p>
+<p><strong>情況 2、3：叔叔 <span class="arithmatex">\(u\)</span> 是黑色（NIL 也算黑色）→ 旋轉。</strong></p>
+<figure class="fig">
+<svg viewBox="0 0 360 176" role="img" aria-label="情況 2 和 3：叔叔 u 是黑色。左：z 是 p 的右孩子、p 是 g 的左孩子，形成拐彎。中：在 p 左旋，變成一直線，原本的 p 在最下面。右：在 g 右旋，再把新的子樹根改黑、g 改紅，修好了。">
+<text x="60" y="11" text-anchor="middle" dominant-baseline="central" class="sm">情況 2：拐彎</text>
+<line class="ln" x1="64.3" y1="50.1" x2="26.7" y2="79.9"/>
+<line class="ln" x1="23.4" y1="99" x2="38.6" y2="123"/>
+<line class="ln" x1="81.4" y1="53" x2="96.6" y2="77"/>
+<circle cx="16.5" cy="88" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="16.5" y="88" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">p</text>
+<circle cx="45.5" cy="134" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="45.5" y="134" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">z</text>
+<circle cx="74.5" cy="42" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="74.5" y="42" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">g</text>
+<circle cx="103.5" cy="88" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="103.5" y="88" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">u</text>
+<text x="60" y="166" text-anchor="middle" dominant-baseline="central" class="sm ta">在 p 左旋</text>
+<line class="dash" x1="120" y1="24" x2="120" y2="172"/>
+<text x="180" y="11" text-anchor="middle" dominant-baseline="central" class="sm">情況 3：一直線</text>
+<line class="ln" x1="158.6" y1="99" x2="143.4" y2="123"/>
+<line class="ln" x1="187.6" y1="53" x2="172.4" y2="77"/>
+<line class="ln" x1="201.4" y1="53" x2="216.6" y2="77"/>
+<circle cx="136.5" cy="134" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="136.5" y="134" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">p</text>
+<circle cx="165.5" cy="88" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="165.5" y="88" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">z</text>
+<circle cx="194.5" cy="42" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="194.5" y="42" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">g</text>
+<circle cx="223.5" cy="88" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="223.5" y="88" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">u</text>
+<text x="180" y="166" text-anchor="middle" dominant-baseline="central" class="sm ta">在 g 右旋＋換色</text>
+<line class="dash" x1="240" y1="24" x2="240" y2="172"/>
+<text x="300" y="11" text-anchor="middle" dominant-baseline="central" class="sm">修好了</text>
+<line class="ln" x1="278.6" y1="53" x2="263.4" y2="77"/>
+<line class="ln" x1="292.4" y1="53" x2="307.6" y2="77"/>
+<line class="ln" x1="321.4" y1="99" x2="336.6" y2="123"/>
+<circle cx="256.5" cy="88" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="256.5" y="88" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">p</text>
+<circle cx="285.5" cy="42" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="285.5" y="42" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">z</text>
+<circle cx="314.5" cy="88" r="13" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="314.5" y="88" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">g</text>
+<circle cx="343.5" cy="134" r="13" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="343.5" y="134" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">u</text>
+</svg>
+<figcaption>叔叔是黑色時要旋轉。拐彎（情況 2）先轉一次變成一直線（情況 3），再在祖父轉一次、換顏色。旋轉以後子樹的根是黑色，上面不會再有紅紅相連，所以修完就結束</figcaption>
+</figure>
+
+<ul>
+<li><strong>情況 2（拐彎）</strong>：<span class="arithmatex">\(p\)</span> 是左孩子、<span class="arithmatex">\(z\)</span> 卻是右孩子（或反過來）。在 <span class="arithmatex">\(p\)</span> 轉一次，拉成一直線，就變成情況 3。這時原本的 <span class="arithmatex">\(p\)</span> 在最下面，把它當成新的 <span class="arithmatex">\(z\)</span>。</li>
+<li><strong>情況 3（一直線）</strong>：<span class="arithmatex">\(z\)</span>、<span class="arithmatex">\(p\)</span> 在同一邊。在 <span class="arithmatex">\(g\)</span> 轉一次，讓中間那個上來當子樹的根，再把它改黑、<span class="arithmatex">\(g\)</span> 改紅。子樹的根是黑色，上面不可能再紅紅相連，<strong>修完就結束</strong>。</li>
+</ul>
+<p><strong>第 3 步：根塗黑。</strong></p>
+<p><strong>時間</strong>：情況 1 每次往上兩層，最多 <span class="arithmatex">\(O(\lg n)\)</span> 次；旋轉最多 2 次（情況 2、3 各一次）。所以插入是 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
+<h4 id="10203015135">例子：依序插入 10、20、30、15、13、5</h4>
+<p><strong>插入 10</strong>：樹是空的，10 當根，塗黑。<strong>插入 20</strong>：接在 10 的右邊，紅色；父親 10 是黑色，沒事。</p>
+<p><strong>插入 30</strong>：接在 20 的右邊。20、30 都是紅色，叔叔（10 的左邊）是 NIL，黑色。10 → 20 → 30 一直往右，是<strong>情況 3</strong>：在 10 左旋，20 上來改黑，10 改紅。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 136" role="img" aria-label="插入 30：10 黑、20 紅、30 紅排成往右下的一直線，叔叔是 NIL（黑色）。在 10 左旋、換色以後，20 是黑色的根，孩子 10、30 都是紅色。">
+<text x="90" y="11" text-anchor="middle" dominant-baseline="central" class="sm">插入 30：紅紅相連</text>
+<line class="ln" x1="42.5" y1="42.9" x2="80.2" y2="69.1"/>
+<line class="ln" x1="99.8" y1="82.9" x2="137.5" y2="109.1"/>
+<circle cx="32.7" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="32.7" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="90" cy="76" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="90" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="147.3" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="147.3" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<circle class="da" cx="147.3" cy="116" r="16"/>
+<text x="270" y="11" text-anchor="middle" dominant-baseline="central" class="sm">在 10 左旋，20、10 換色</text>
+<line class="ln" x1="260.2" y1="42.9" x2="222.5" y2="69.1"/>
+<line class="ln" x1="279.8" y1="42.9" x2="317.5" y2="69.1"/>
+<circle cx="212.7" cy="76" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="212.7" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="270" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="270" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="327.3" cy="76" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="327.3" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<line class="dash" x1="180" y1="24" x2="180" y2="124"/>
+</svg>
+<figcaption>情況 3（一直線的鏡像：都往右）：叔叔是 NIL，旋轉一次就修好</figcaption>
+</figure>
+
+<p><strong>插入 15</strong>：15 &lt; 20 往左，15 &gt; 10 往右，接在 10 的右邊。父親 10 紅、叔叔 30 也紅，是<strong>情況 1</strong>：10、30 改黑，20 改紅。20 是根，最後塗回黑色。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 136" role="img" aria-label="插入 15：15 接在 10 的右邊，10、15 都是紅色，叔叔 30 也是紅色。10、30 改黑、20 改紅；20 是根，最後塗回黑色。">
+<text x="90" y="11" text-anchor="middle" dominant-baseline="central" class="sm">插入 15：叔叔 30 是紅色</text>
+<line class="ln" x1="100.6" y1="41.1" x2="36.4" y2="70.9"/>
+<line class="ln" x1="34.3" y1="84.2" x2="59.7" y2="107.8"/>
+<line class="ln" x1="120.3" y1="44.2" x2="145.7" y2="67.8"/>
+<circle cx="25.5" cy="76" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="25.5" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="68.5" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="68.5" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">15</text>
+<circle cx="111.5" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="111.5" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="154.5" cy="76" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="154.5" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<circle class="da" cx="68.5" cy="116" r="16"/>
+<text x="270" y="11" text-anchor="middle" dominant-baseline="central" class="sm">10、30 改黑；根塗黑</text>
+<line class="ln" x1="280.6" y1="41.1" x2="216.4" y2="70.9"/>
+<line class="ln" x1="214.3" y1="84.2" x2="239.7" y2="107.8"/>
+<line class="ln" x1="300.3" y1="44.2" x2="325.7" y2="67.8"/>
+<circle cx="205.5" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="205.5" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="248.5" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="248.5" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">15</text>
+<circle cx="291.5" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="291.5" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="334.5" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="334.5" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<line class="dash" x1="180" y1="24" x2="180" y2="124"/>
+</svg>
+<figcaption>情況 1：只改顏色。20 被改紅以後它是根，最後一步把根塗黑，整棵樹的黑高加 1</figcaption>
+</figure>
+
+<p><strong>插入 13</strong>：13 &lt; 20、13 &gt; 10、13 &lt; 15，接在 15 的左邊。父親 15 紅，叔叔（10 的左邊）是 NIL。15 是右孩子、13 是左孩子，拐彎，是<strong>情況 2</strong>：在 15 右旋，變成 10 → 13 → 15 一直往右；接著是<strong>情況 3</strong>：在 10 左旋，13 上來改黑，10 改紅。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 176" role="img" aria-label="插入 13：13 是 15 的左孩子，15 是 10 的右孩子，叔叔是 NIL。先在 15 右旋，變成 10、13、15 往右下一直線；再在 10 左旋、換色，13 黑色，10、15 紅色。">
+<text x="60" y="11" text-anchor="middle" dominant-baseline="central" class="sm">插入 13：拐彎</text>
+<line class="ln" x1="72.1" y1="42.1" x2="25.5" y2="69.9"/>
+<line class="ln" x1="54.1" y1="126.5" x2="43.5" y2="145.5"/>
+<line class="ln" x1="24.2" y1="84" x2="51" y2="108"/>
+<line class="ln" x1="88.3" y1="46.5" x2="98.9" y2="65.5"/>
+<circle cx="15.2" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="15.2" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="37.6" cy="156" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="37.6" y="156" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">13</text>
+<circle cx="60" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="60" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">15</text>
+<circle cx="82.4" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="82.4" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="104.8" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="104.8" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<circle class="da" cx="37.6" cy="156" r="16"/>
+<text x="180" y="11" text-anchor="middle" dominant-baseline="central" class="sm">在 15 右旋</text>
+<line class="ln" x1="192.1" y1="42.1" x2="145.5" y2="69.9"/>
+<line class="ln" x1="141.1" y1="86.5" x2="151.7" y2="105.5"/>
+<line class="ln" x1="163.5" y1="126.5" x2="174.1" y2="145.5"/>
+<line class="ln" x1="208.3" y1="46.5" x2="218.9" y2="65.5"/>
+<circle cx="135.2" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="135.2" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="157.6" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="157.6" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">13</text>
+<circle cx="180" cy="156" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="180" y="156" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">15</text>
+<circle cx="202.4" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="202.4" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="224.8" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="224.8" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<line class="dash" x1="120" y1="24" x2="120" y2="164"/>
+<text x="300" y="11" text-anchor="middle" dominant-baseline="central" class="sm">在 10 左旋＋換色</text>
+<line class="ln" x1="271.7" y1="86.5" x2="261.1" y2="105.5"/>
+<line class="ln" x1="313.4" y1="44" x2="286.6" y2="68"/>
+<line class="ln" x1="283.5" y1="86.5" x2="294.1" y2="105.5"/>
+<line class="ln" x1="328.3" y1="46.5" x2="338.9" y2="65.5"/>
+<circle cx="255.2" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="255.2" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="277.6" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="277.6" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">13</text>
+<circle cx="300" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="300" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">15</text>
+<circle cx="322.4" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="322.4" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="344.8" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="344.8" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<line class="dash" x1="240" y1="24" x2="240" y2="164"/>
+</svg>
+<figcaption>情況 2 → 情況 3（都是左右相反的鏡像）：拐彎先轉成一直線，再轉一次、換色</figcaption>
+</figure>
+
+<p><strong>插入 5</strong>：接在 10 的左邊。父親 10 紅、叔叔 15 也紅，是<strong>情況 1</strong>：10、15 改黑，13 改紅。13 的父親 20 是黑色，結束。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 176" role="img" aria-label="插入 5：5 接在 10 的左邊，叔叔 15 是紅色。10、15 改黑，13 改紅；13 的父親 20 是黑色，結束。">
+<text x="90" y="11" text-anchor="middle" dominant-baseline="central" class="sm">插入 5：叔叔 15 是紅色</text>
+<line class="ln" x1="40" y1="125.8" x2="25.3" y2="146.2"/>
+<line class="ln" x1="68.7" y1="85.8" x2="54" y2="106.2"/>
+<line class="ln" x1="123.2" y1="42.9" x2="85.5" y2="69.1"/>
+<line class="ln" x1="82.7" y1="85.8" x2="97.3" y2="106.2"/>
+<line class="ln" x1="140" y1="45.8" x2="154.7" y2="66.2"/>
+<circle cx="18.3" cy="156" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="18.3" y="156" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">5</text>
+<circle cx="47" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="47" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="75.7" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="75.7" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">13</text>
+<circle cx="104.3" cy="116" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="104.3" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">15</text>
+<circle cx="133" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="133" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="161.7" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="161.7" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<circle class="da" cx="18.3" cy="156" r="16"/>
+<text x="270" y="11" text-anchor="middle" dominant-baseline="central" class="sm">10、15 改黑，13 改紅</text>
+<line class="ln" x1="220" y1="125.8" x2="205.3" y2="146.2"/>
+<line class="ln" x1="248.7" y1="85.8" x2="234" y2="106.2"/>
+<line class="ln" x1="303.2" y1="42.9" x2="265.5" y2="69.1"/>
+<line class="ln" x1="262.7" y1="85.8" x2="277.3" y2="106.2"/>
+<line class="ln" x1="320" y1="45.8" x2="334.7" y2="66.2"/>
+<circle cx="198.3" cy="156" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="198.3" y="156" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">5</text>
+<circle cx="227" cy="116" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="227" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">10</text>
+<circle cx="255.7" cy="76" r="12" style="fill:#d64545;stroke:#d64545;stroke-width:2"/>
+<text x="255.7" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">13</text>
+<circle cx="284.3" cy="116" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="284.3" y="116" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">15</text>
+<circle cx="313" cy="36" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="313" y="36" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">20</text>
+<circle cx="341.7" cy="76" r="12" style="fill:#2b2d31;stroke:var(--ink);stroke-width:2"/>
+<text x="341.7" y="76" text-anchor="middle" dominant-baseline="central" style="fill:#fff" class="k">30</text>
+<line class="dash" x1="180" y1="24" x2="180" y2="164"/>
+</svg>
+<figcaption>情況 1：13 變紅以後，它的父親 20 是黑色，沒有紅紅相連，結束</figcaption>
+</figure>
+
+<p>每一步做完，從根往下每條路都經過一樣多的黑色節點，也沒有紅紅相連。</p>
+<h4 id="_42">刪除：了解流程就好</h4>
+<p>考古題沒有考過紅黑樹刪除的細節，知道想法就好：</p>
+<ol>
+<li>照 BST 刪除（有兩個孩子時，用後繼頂替）。</li>
+<li>真正被拿掉的節點如果是<strong>紅色</strong>，黑色數沒變，結束。</li>
+<li>如果是<strong>黑色</strong>，經過那裡的路少了一個黑色。把「少掉的黑色」先記在頂替上來的節點 <span class="arithmatex">\(x\)</span> 上（叫 double black），再看 <span class="arithmatex">\(x\)</span> 的兄弟 <span class="arithmatex">\(w\)</span>：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>兄弟 <span class="arithmatex">\(w\)</span></th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>紅色</td>
+<td>在父親旋轉、換色，變成 <span class="arithmatex">\(w\)</span> 是黑色的情況</td>
+</tr>
+<tr>
+<td>2</td>
+<td>黑色，兩個孩子都黑</td>
+<td><span class="arithmatex">\(w\)</span> 改紅，多的黑色往上推給父親，繼續往上修</td>
+</tr>
+<tr>
+<td>3</td>
+<td>黑色，近的孩子紅、遠的黑</td>
+<td>在 <span class="arithmatex">\(w\)</span> 旋轉、換色，變成情況 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>黑色，遠的孩子紅</td>
+<td>在父親旋轉、換色，多的黑色消掉，結束</td>
+</tr>
+</tbody>
+</table>
+<p>刪除最多旋轉 3 次，時間也是 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
 <div id="ex-107-q7"></div>
 
 <div class="admonition example">
@@ -12443,15 +12975,198 @@ C   D   F
 </ul>
 </div>
 <h3 id="u7-2">7.2 B-tree 與它的變形</h3>
-<h4 id="minimum-degree-t-2">定義（minimum degree t ≥ 2）</h4>
+<h4 id="b-tree">為什麼需要 B-tree：讀磁碟很慢</h4>
+<p>資料多到放不進記憶體時，樹要放在磁碟上。讀磁碟有兩個特點（<a href="os.html#u5-0">OS 5.0</a>）：</p>
 <ul>
-<li>每個節點最多 <span class="arithmatex">\(2t-1\)</span> 個 key（最多 <span class="arithmatex">\(2t\)</span> 個孩子）。</li>
-<li>根以外的節點至少 <span class="arithmatex">\(t-1\)</span> 個 key（內部節點至少 t 個孩子）；根至少 1 個 key。</li>
+<li><strong>一次讀一整塊</strong>（block，例如 4 KB）：讀 1 個 key 和讀 1000 個 key 花的時間差不多。</li>
+<li><strong>每讀一次都很慢</strong>：要等讀寫頭移過去，比讀記憶體慢上萬倍。</li>
+</ul>
+<p>所以要省的不是「比較幾次」，而是「<strong>讀幾次磁碟</strong>」，也就是樹有幾層。B-tree 的做法是<strong>一個節點 ＝ 一個磁碟區塊，裡面塞很多個 key</strong>。每個節點有很多個孩子，樹就很矮。</p>
+<h4 id="_43">一個節點長什麼樣子</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 138" role="img" aria-label="一個 B-tree 節點放了 4 個 key：G、M、P、X，由小到大。key 之間和兩端共有 5 個孩子指標，第 1 個孩子放比 G 小的，第 2 個放 G 和 M 之間的，依此類推，最後一個放比 X 大的。">
+<rect class="box" x="120" y="14" width="30" height="28"/>
+<text x="135" y="28" text-anchor="middle" dominant-baseline="central" class="k">G</text>
+<rect class="box" x="150" y="14" width="30" height="28"/>
+<text x="165" y="28" text-anchor="middle" dominant-baseline="central" class="k">M</text>
+<rect class="box" x="180" y="14" width="30" height="28"/>
+<text x="195" y="28" text-anchor="middle" dominant-baseline="central" class="k">P</text>
+<rect class="box" x="210" y="14" width="30" height="28"/>
+<text x="225" y="28" text-anchor="middle" dominant-baseline="central" class="k">X</text>
+<circle class="dot" cx="120" cy="42" r="3"/>
+<line class="ln" x1="120" y1="44" x2="48" y2="84"/>
+<rect class="fb" x="19" y="84" width="58" height="30" rx="6"/>
+<text x="48" y="99" text-anchor="middle" dominant-baseline="central" class="sm">&lt; G</text>
+<circle class="dot" cx="150" cy="42" r="3"/>
+<line class="ln" x1="150" y1="44" x2="114" y2="84"/>
+<rect class="fb" x="85" y="84" width="58" height="30" rx="6"/>
+<text x="114" y="99" text-anchor="middle" dominant-baseline="central" class="sm">G～M</text>
+<circle class="dot" cx="180" cy="42" r="3"/>
+<line class="ln" x1="180" y1="44" x2="180" y2="84"/>
+<rect class="fb" x="151" y="84" width="58" height="30" rx="6"/>
+<text x="180" y="99" text-anchor="middle" dominant-baseline="central" class="sm">M～P</text>
+<circle class="dot" cx="210" cy="42" r="3"/>
+<line class="ln" x1="210" y1="44" x2="246" y2="84"/>
+<rect class="fb" x="217" y="84" width="58" height="30" rx="6"/>
+<text x="246" y="99" text-anchor="middle" dominant-baseline="central" class="sm">P～X</text>
+<circle class="dot" cx="240" cy="42" r="3"/>
+<line class="ln" x1="240" y1="44" x2="312" y2="84"/>
+<rect class="fb" x="283" y="84" width="58" height="30" rx="6"/>
+<text x="312" y="99" text-anchor="middle" dominant-baseline="central" class="sm">&gt; X</text>
+<text x="180" y="128" text-anchor="middle" dominant-baseline="central" class="sm">4 個 key → 5 個孩子</text>
+</svg>
+<figcaption>B-tree 的節點像一把「多段的尺」：n 個 key 把數線切成 n + 1 段，每段接一個孩子。二元搜尋樹就是每個節點只有 1 個 key、2 個孩子的特例</figcaption>
+</figure>
+
+<ul>
+<li>節點裡的 key <strong>由小到大</strong>排好：<span class="arithmatex">\(k_1\lt k_2\lt\cdots\lt k_m\)</span>。</li>
+<li><span class="arithmatex">\(m\)</span> 個 key 有 <span class="arithmatex">\({m+1}\)</span> 個孩子，第 <span class="arithmatex">\(i\)</span> 個孩子裡的 key 都夾在 <span class="arithmatex">\(k_{i-1}\)</span> 和 <span class="arithmatex">\(k_i\)</span> 之間。</li>
+<li><strong>搜尋</strong>：在節點裡找 key，找到就結束；沒找到就看它夾在哪兩個 key 之間，往那個孩子走。走到葉子還沒找到，就是不存在。例如在下面 101 Q9 的樹找 R：根 [G M P X] 裡沒有，R 夾在 P 和 X 之間，往第 4 個孩子 [R S T U V] 走，找到。</li>
+</ul>
+<h4 id="minimum-degree-tge2">定義（minimum degree <span class="arithmatex">\(t\ge2\)</span>）</h4>
+<p>CLRS 用 <strong>minimum degree（最小分支度）<span class="arithmatex">\(t\)</span></strong> 規定每個節點的大小：</p>
+<ul>
+<li>每個節點最多 <span class="arithmatex">\({2t-1}\)</span> 個 key（最多 <span class="arithmatex">\(2t\)</span> 個孩子）。</li>
+<li>根以外的節點至少 <span class="arithmatex">\({t-1}\)</span> 個 key（內部節點至少 <span class="arithmatex">\(t\)</span> 個孩子）；根至少 1 個 key。</li>
 <li>節點裡的 key 由小到大排好，孩子夾在 key 之間（左邊的都比較小、右邊的都比較大）。</li>
 <li><strong>所有葉子在同一層</strong>。</li>
 </ul>
-<h4 id="_40">插入：滿了就從中間切開</h4>
-<p>CLRS 的做法是<strong>往下走的時候，遇到滿的節點（<span class="arithmatex">\(2t-1\)</span> 個 key）就先切開</strong>：中間那個 key 往上搬到父親，左右各剩 <span class="arithmatex">\(t-1\)</span> 個。這樣插到葉子時一定有空位，也不用再往回調整。根滿了切開時，樹就長高一層。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(t\)</span></th>
+<th>每個節點的 key 數</th>
+<th>內部節點的孩子數</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1～3</td>
+<td>2～4</td>
+<td>2-3-4 樹</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2～5</td>
+<td>3～6</td>
+<td>101 Q9 的樹</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(t\)</span></td>
+<td><span class="arithmatex">\({t-1}\)</span>～<span class="arithmatex">\({2t-1}\)</span></td>
+<td><span class="arithmatex">\(t\)</span>～<span class="arithmatex">\(2t\)</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>為什麼上限是 <span class="arithmatex">\({2t-1}\)</span>、下限是 <span class="arithmatex">\({t-1}\)</span></strong>：一個滿的節點（<span class="arithmatex">\({2t-1}\)</span> 個 key）切開時，中間 1 個上去，左右各剩 <span class="arithmatex">\({t-1}\)</span> 個，<strong>剛好都合法</strong>。下限讓每個節點至少半滿，樹才不會太高（高度的證明在下面的 107 Q6(1)）。</p>
+<h4 id="_44">插入：一律放在葉子，滿了就切開</h4>
+<p>B-tree 不能像 BST 那樣在下面長出新的一層（所有葉子要在同一層），所以新的 key <strong>一律放進葉子</strong>。葉子滿了就<strong>切開</strong>（split）：</p>
+<ul>
+<li>滿的節點有 <span class="arithmatex">\({2t-1}\)</span> 個 key，把<strong>中間那個</strong>搬到父親，剩下的左右各 <span class="arithmatex">\({t-1}\)</span> 個，變成兩個節點。</li>
+<li>父親多了一個 key，也可能變滿。CLRS 的做法是<strong>往下走的時候，遇到滿的節點就先切開</strong>，這樣中間的 key 搬上去時，父親一定有空位，不用再往回調整。</li>
+<li><strong>根滿了</strong>：切開以後，中間的 key 變成新的根，<strong>樹長高一層</strong>。這是 B-tree 唯一變高的方式，所以葉子永遠在同一層。</li>
+</ul>
+<p>看一個 <span class="arithmatex">\({t=2}\)</span>（每個節點最多 3 個 key）的例子，依序插入 10、20、…、90：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 292" role="img" aria-label="t = 2 的 B-tree，依序插入 10 到 60。插入 10、20、30 以後根是 10 20 30，滿了。插入 40：根滿了先切開，20 上去變成新的根，左右是 10 和 30，40 放進 30 那個節點。再插入 50、60：往右走時 30 40 50 滿了，先切開，40 上去，根變成 20 40，60 放進 50 那個節點。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">① 插入 10、20、30：根滿了（2t − 1 ＝ 3 個）</text>
+<rect class="box" x="144" y="24" width="24" height="22"/>
+<text x="156" y="35" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<rect class="box" x="168" y="24" width="24" height="22"/>
+<text x="180" y="35" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="box" x="192" y="24" width="24" height="22"/>
+<text x="204" y="35" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="dash" x1="10" y1="62" x2="350" y2="62"/>
+<text x="8" y="76" text-anchor="start" dominant-baseline="central" class="sm">② 插入 40：根滿了 → 先切開，20 上去，樹長高一層</text>
+<rect class="fa" x="168" y="88" width="24" height="22"/>
+<text x="180" y="99" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<line class="ln" x1="168" y1="110" x2="152" y2="134"/>
+<rect class="box" x="140" y="134" width="24" height="22"/>
+<text x="152" y="145" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<line class="ln" x1="192" y1="110" x2="196" y2="134"/>
+<rect class="box" x="172" y="134" width="24" height="22"/>
+<text x="184" y="145" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<rect class="fc" x="196" y="134" width="24" height="22"/>
+<text x="208" y="145" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<line class="dash" x1="10" y1="172" x2="350" y2="172"/>
+<text x="8" y="186" text-anchor="start" dominant-baseline="central" class="sm">③ 插入 50、60：30 40 50 滿了 → 先切開，40 上去</text>
+<rect class="box" x="156" y="198" width="24" height="22"/>
+<text x="168" y="209" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="fa" x="180" y="198" width="24" height="22"/>
+<text x="192" y="209" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<line class="ln" x1="156" y1="220" x2="136" y2="244"/>
+<rect class="box" x="124" y="244" width="24" height="22"/>
+<text x="136" y="255" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<line class="ln" x1="180" y1="220" x2="168" y2="244"/>
+<rect class="box" x="156" y="244" width="24" height="22"/>
+<text x="168" y="255" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="204" y1="220" x2="212" y2="244"/>
+<rect class="box" x="188" y="244" width="24" height="22"/>
+<text x="200" y="255" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<rect class="fc" x="212" y="244" width="24" height="22"/>
+<text x="224" y="255" text-anchor="middle" dominant-baseline="central" class="k">60</text>
+</svg>
+<figcaption>紅色是被擠上去的中間 key，綠色是剛插入的 key。新的 key 一律放在葉子</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 360 236" role="img" aria-label="接著插入 70、80：往右走時 50 60 70 滿了，先切開，60 上去，根變成 20 40 60，80 放進 70 那個節點。再插入 90：根 20 40 60 滿了，先切開，40 變成新的根，左邊 20、右邊 60，90 放進 70 80 那個節點。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">④ 插入 70、80：50 60 70 滿了 → 先切開，60 上去</text>
+<rect class="box" x="144" y="24" width="24" height="22"/>
+<text x="156" y="35" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="box" x="168" y="24" width="24" height="22"/>
+<text x="180" y="35" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<rect class="fa" x="192" y="24" width="24" height="22"/>
+<text x="204" y="35" text-anchor="middle" dominant-baseline="central" class="k">60</text>
+<line class="ln" x1="144" y1="46" x2="120" y2="70"/>
+<rect class="box" x="108" y="70" width="24" height="22"/>
+<text x="120" y="81" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<line class="ln" x1="168" y1="46" x2="152" y2="70"/>
+<rect class="box" x="140" y="70" width="24" height="22"/>
+<text x="152" y="81" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="192" y1="46" x2="184" y2="70"/>
+<rect class="box" x="172" y="70" width="24" height="22"/>
+<text x="184" y="81" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<line class="ln" x1="216" y1="46" x2="228" y2="70"/>
+<rect class="box" x="204" y="70" width="24" height="22"/>
+<text x="216" y="81" text-anchor="middle" dominant-baseline="central" class="k">70</text>
+<rect class="fc" x="228" y="70" width="24" height="22"/>
+<text x="240" y="81" text-anchor="middle" dominant-baseline="central" class="k">80</text>
+<line class="dash" x1="10" y1="108" x2="350" y2="108"/>
+<text x="8" y="122" text-anchor="start" dominant-baseline="central" class="sm">⑤ 插入 90：根滿了 → 先切開，40 變成新的根</text>
+<rect class="fa" x="168" y="134" width="24" height="22"/>
+<text x="180" y="145" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<line class="ln" x1="168" y1="156" x2="124" y2="180"/>
+<rect class="box" x="112" y="180" width="24" height="22"/>
+<text x="124" y="191" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<line class="ln" x1="112" y1="202" x2="108" y2="226"/>
+<rect class="box" x="96" y="226" width="24" height="22"/>
+<text x="108" y="237" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<line class="ln" x1="136" y1="202" x2="140" y2="226"/>
+<rect class="box" x="128" y="226" width="24" height="22"/>
+<text x="140" y="237" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="192" y1="156" x2="212" y2="180"/>
+<rect class="box" x="200" y="180" width="24" height="22"/>
+<text x="212" y="191" text-anchor="middle" dominant-baseline="central" class="k">60</text>
+<line class="ln" x1="200" y1="202" x2="172" y2="226"/>
+<rect class="box" x="160" y="226" width="24" height="22"/>
+<text x="172" y="237" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<line class="ln" x1="224" y1="202" x2="228" y2="226"/>
+<rect class="box" x="192" y="226" width="24" height="22"/>
+<text x="204" y="237" text-anchor="middle" dominant-baseline="central" class="k">70</text>
+<rect class="box" x="216" y="226" width="24" height="22"/>
+<text x="228" y="237" text-anchor="middle" dominant-baseline="central" class="k">80</text>
+<rect class="fc" x="240" y="226" width="24" height="22"/>
+<text x="252" y="237" text-anchor="middle" dominant-baseline="central" class="k">90</text>
+</svg>
+<figcaption>B-tree 是從根往上長高的：只有根被切開時，樹才多一層，所以所有葉子永遠在同一層</figcaption>
+</figure>
+
+<p>② 和 ⑤ 插入時根是滿的，<strong>還沒往下走就先切開根</strong>，樹長高一層；③、④ 是往下走時遇到滿的葉子，先切開再放。</p>
+<p>下面是 101 Q9(c) 裡的一次切開（<span class="arithmatex">\({t=3}\)</span>，滿 ＝ 5 個 key）：</p>
 <figure class="fig">
 <svg viewBox="0 0 360 236" role="img" aria-label="t＝3 的 B-tree，往下走時遇到滿的節點 R S T U V 先切開：中間的 T 搬到父親，父親從 G M P X 變成 G M P T X，原本的節點切成 R S 和 U V 兩個，各剩 2 個 key。">
 <text x="8" y="14" text-anchor="start" dominant-baseline="central" class="sm">切之前</text>
@@ -12788,7 +13503,7 @@ C   D   F
 <figcaption>(e) 插入 F：先把滿的 A B C D E 切開，C 上去</figcaption>
 </figure>
 </div>
-<h4 id="_41">高度上界</h4>
+<h4 id="_45">高度上界</h4>
 <div id="ex-107-q6-1"></div>
 
 <div class="admonition example">
@@ -12825,7 +13540,151 @@ C   D   F
 <p><strong>詳解</strong>　讀磁碟的時間主要花在 seek 和 rotational latency（<a href="os.html#u5-0">OS 5.0</a>），而且一次讀一整個區塊（page），讀幾個 byte 和讀一整頁差不多慢。B-tree 的一個節點就是一頁，裡面放很多 key，所以<strong>分支數很大、樹很矮</strong>（高度約 <span class="arithmatex">\(\log_tn\)</span>），找一個 key 只要讀很少頁。讀進記憶體之後，在節點裡找 key 很快。</p>
 <p>例如每個節點放 1000 個 key，高度 2 的 B-tree 就放得下超過 10 億個 key，找任何一個最多讀 3 次磁碟；同樣的資料放在二元搜尋樹，每讀一個節點才往下一層，要讀大約 30 次。</p>
 </div>
-<h4 id="_42">三種變形</h4>
+<h4 id="_46">刪除：往下走之前，先讓孩子夠胖</h4>
+<p>刪除比插入麻煩：key 可能在內部節點，刪掉以後節點也可能少於 <span class="arithmatex">\({t-1}\)</span> 個。CLRS 用跟插入一樣的想法，<strong>一路往下、不回頭</strong>：<strong>準備走進某個孩子之前，先確定它至少有 <span class="arithmatex">\(t\)</span> 個 key</strong>（比下限多 1 個），這樣在它裡面刪掉一個也不會違規。</p>
+<p><strong>要刪的 key <span class="arithmatex">\(k\)</span> 就在目前的節點 <span class="arithmatex">\(x\)</span> 裡：</strong></p>
+<ul>
+<li><strong>情況 1：<span class="arithmatex">\(x\)</span> 是葉子</strong> → 直接刪掉。</li>
+<li><strong>情況 2：<span class="arithmatex">\(x\)</span> 是內部節點</strong> → 不能直接拿掉（兩邊的孩子會少一個夾在中間的 key），改用前一個或後一個 key 頂替：<ul>
+<li><strong>2a</strong>：<span class="arithmatex">\(k\)</span> 左邊的孩子至少 <span class="arithmatex">\(t\)</span> 個 key → 用左子樹最大的 key（前一個，predecessor）取代 <span class="arithmatex">\(k\)</span>，再到左子樹去刪那個 key。</li>
+<li><strong>2b</strong>：左邊不夠、右邊的孩子至少 <span class="arithmatex">\(t\)</span> 個 → 用右子樹最小的 key（後一個，successor）取代 <span class="arithmatex">\(k\)</span>，再到右子樹去刪。</li>
+<li><strong>2c</strong>：兩邊都只有 <span class="arithmatex">\({t-1}\)</span> 個 → 把 <span class="arithmatex">\(k\)</span> 和右邊的孩子整個<strong>併進左邊的孩子</strong>（<span class="arithmatex">\({t-1}\)</span> 個 ＋ <span class="arithmatex">\(k\)</span> ＋ <span class="arithmatex">\({t-1}\)</span> 個 ＝ <span class="arithmatex">\({2t-1}\)</span> 個，剛好滿），再到合併的節點裡刪 <span class="arithmatex">\(k\)</span>。</li>
+</ul>
+</li>
+</ul>
+<p><strong><span class="arithmatex">\(k\)</span> 不在 <span class="arithmatex">\(x\)</span> 裡，要往孩子 <span class="arithmatex">\(c\)</span> 走，而 <span class="arithmatex">\(c\)</span> 只有 <span class="arithmatex">\({t-1}\)</span> 個 key：</strong></p>
+<ul>
+<li><strong>情況 3a：旁邊的兄弟至少 <span class="arithmatex">\(t\)</span> 個 → 借一個</strong>。父親夾在中間的 key 下來給 <span class="arithmatex">\(c\)</span>，兄弟最靠近的 key 上去補父親的位置（像旋轉）；兄弟那一邊的孩子指標也跟著搬過來。</li>
+<li><strong>情況 3b：兩邊的兄弟都只有 <span class="arithmatex">\({t-1}\)</span> 個 → 合併</strong>。<span class="arithmatex">\(c\)</span>、一個兄弟、父親夾在中間的 key 併成一個節點（<span class="arithmatex">\({2t-1}\)</span> 個）。</li>
+</ul>
+<p>合併如果用掉了根的最後一個 key，根就變空，讓它唯一的孩子當新的根，<strong>樹變矮一層</strong>。B-tree 只在根這裡變高、變矮，所以葉子永遠在同一層。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 306" role="img" aria-label="t = 2 的 B-tree，根 20 40，三個孩子 10、30、50 60。下面四格分別從這棵樹刪掉一個 key：刪 10，合併成 20 30，根剩 40。刪 30，向右兄弟借：40 下來、50 上去，結果根 20 50，孩子 10、40、60。刪 40，用後繼 50 取代，結果根 20 50，孩子 10、30、60。刪 20，左右孩子合併成 10 20 30 再刪 20，結果根 40，孩子 10 30、50 60。">
+<text x="180" y="12" text-anchor="middle" dominant-baseline="central" class="sm">原本的樹（t ＝ 2：每個節點 1～3 個 key）</text>
+<rect class="box" x="156" y="24" width="24" height="22"/>
+<text x="168" y="35" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="box" x="180" y="24" width="24" height="22"/>
+<text x="192" y="35" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<line class="ln" x1="156" y1="46" x2="136" y2="68"/>
+<rect class="box" x="124" y="68" width="24" height="22"/>
+<text x="136" y="79" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<line class="ln" x1="180" y1="46" x2="168" y2="68"/>
+<rect class="box" x="156" y="68" width="24" height="22"/>
+<text x="168" y="79" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="204" y1="46" x2="212" y2="68"/>
+<rect class="box" x="188" y="68" width="24" height="22"/>
+<text x="200" y="79" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<rect class="box" x="212" y="68" width="24" height="22"/>
+<text x="224" y="79" text-anchor="middle" dominant-baseline="central" class="k">60</text>
+<line class="dash" x1="10" y1="86" x2="350" y2="86"/>
+<text x="90" y="100" text-anchor="middle" dominant-baseline="central" class="sm">刪 10：合併（情況 3b）</text>
+<rect class="box" x="79" y="114" width="22" height="22"/>
+<text x="90" y="125" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<line class="ln" x1="79" y1="136" x2="65" y2="158"/>
+<rect class="fa" x="43" y="158" width="22" height="22"/>
+<text x="54" y="169" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="fa" x="65" y="158" width="22" height="22"/>
+<text x="76" y="169" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="101" y1="136" x2="115" y2="158"/>
+<rect class="box" x="93" y="158" width="22" height="22"/>
+<text x="104" y="169" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<rect class="box" x="115" y="158" width="22" height="22"/>
+<text x="126" y="169" text-anchor="middle" dominant-baseline="central" class="k">60</text>
+<text x="270" y="100" text-anchor="middle" dominant-baseline="central" class="sm">刪 30：借一個（情況 3a）</text>
+<rect class="box" x="248" y="114" width="22" height="22"/>
+<text x="259" y="125" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="fa" x="270" y="114" width="22" height="22"/>
+<text x="281" y="125" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<line class="ln" x1="248" y1="136" x2="242" y2="158"/>
+<rect class="box" x="231" y="158" width="22" height="22"/>
+<text x="242" y="169" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<line class="ln" x1="270" y1="136" x2="270" y2="158"/>
+<rect class="fa" x="259" y="158" width="22" height="22"/>
+<text x="270" y="169" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<line class="ln" x1="292" y1="136" x2="298" y2="158"/>
+<rect class="box" x="287" y="158" width="22" height="22"/>
+<text x="298" y="169" text-anchor="middle" dominant-baseline="central" class="k">60</text>
+<text x="90" y="206" text-anchor="middle" dominant-baseline="central" class="sm">刪 40：換成後繼（情況 2b）</text>
+<rect class="box" x="68" y="220" width="22" height="22"/>
+<text x="79" y="231" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="fa" x="90" y="220" width="22" height="22"/>
+<text x="101" y="231" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<line class="ln" x1="68" y1="242" x2="62" y2="264"/>
+<rect class="box" x="51" y="264" width="22" height="22"/>
+<text x="62" y="275" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<line class="ln" x1="90" y1="242" x2="90" y2="264"/>
+<rect class="box" x="79" y="264" width="22" height="22"/>
+<text x="90" y="275" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="112" y1="242" x2="118" y2="264"/>
+<rect class="box" x="107" y="264" width="22" height="22"/>
+<text x="118" y="275" text-anchor="middle" dominant-baseline="central" class="k">60</text>
+<text x="270" y="206" text-anchor="middle" dominant-baseline="central" class="sm">刪 20：先合併再刪（2c）</text>
+<rect class="box" x="259" y="220" width="22" height="22"/>
+<text x="270" y="231" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<line class="ln" x1="259" y1="242" x2="245" y2="264"/>
+<rect class="fa" x="223" y="264" width="22" height="22"/>
+<text x="234" y="275" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<rect class="fa" x="245" y="264" width="22" height="22"/>
+<text x="256" y="275" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="281" y1="242" x2="295" y2="264"/>
+<rect class="box" x="273" y="264" width="22" height="22"/>
+<text x="284" y="275" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<rect class="box" x="295" y="264" width="22" height="22"/>
+<text x="306" y="275" text-anchor="middle" dominant-baseline="central" class="k">60</text>
+<line class="dash" x1="180" y1="92" x2="180" y2="300"/>
+<line class="dash" x1="10" y1="196" x2="350" y2="196"/>
+</svg>
+<figcaption>四格都是從最上面那棵樹刪一個 key。紅色是搬動過的 key。往下走之前，先讓要進去的孩子至少有 t 個 key</figcaption>
+</figure>
+
+<p>上圖都是 <span class="arithmatex">\({t=2}\)</span>，從同一棵樹刪一個 key：</p>
+<ul>
+<li><strong>刪 10</strong>：從根往 [10] 走，[10] 只有 1 個（<span class="arithmatex">\({t-1}\)</span>），右兄弟 [30] 也只有 1 個，借不到 → <strong>3b 合併</strong>：[10]、20、[30] 併成 [10 20 30]，根剩 [40]；再到葉子刪 10，剩 [20 30]。</li>
+<li><strong>刪 30</strong>：往 [30] 走，它只有 1 個；左兄弟 [10] 也只有 1 個，右兄弟 [50 60] 有 2 個 → <strong>3a 借</strong>：父親的 40 下來（[30 40]），兄弟的 50 上去（根變成 [20 50]）；再刪 30，剩 [40]。</li>
+<li><strong>刪 40</strong>：40 在根裡（內部節點）。左邊的孩子 [30] 只有 1 個，右邊的 [50 60] 有 2 個 → <strong>2b</strong>：用後繼 50 取代 40，再到右邊刪 50，剩 [60]。</li>
+<li><strong>刪 20</strong>：20 在根裡，左右的孩子 [10]、[30] 都只有 1 個 → <strong>2c</strong>：併成 [10 20 30]，根剩 [40]，再從合併的節點刪 20，剩 [10 30]。</li>
+</ul>
+<h4 id="_47">三種變形</h4>
+<p>B-tree 有幾種變形（105 Q7(3)、107 Q6(2) 考過，答案在下面）。最常用的是 B⁺-tree，資料庫的索引幾乎都是它：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="B⁺-tree：根是 20 40，只當索引。三個葉子 5 10 15、20 25 30、40 45 50 放全部的資料，葉子之間用箭頭由左到右串起來。找 12 到 27 的範圍：先往下找到 12 所在的葉子，再順著箭頭往右讀。">
+<rect class="box" x="156" y="12" width="24" height="24"/>
+<text x="168" y="24" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="box" x="180" y="12" width="24" height="24"/>
+<text x="192" y="24" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<rect class="box" x="14" y="82" width="24" height="24"/>
+<text x="26" y="94" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<rect class="box" x="38" y="82" width="24" height="24"/>
+<text x="50" y="94" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<rect class="fc" x="62" y="82" width="24" height="24"/>
+<text x="74" y="94" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<line class="ln" x1="156" y1="36" x2="50" y2="82"/>
+<rect class="fc" x="134" y="82" width="24" height="24"/>
+<text x="146" y="94" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<rect class="fc" x="158" y="82" width="24" height="24"/>
+<text x="170" y="94" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<rect class="box" x="182" y="82" width="24" height="24"/>
+<text x="194" y="94" text-anchor="middle" dominant-baseline="central" class="k">30</text>
+<line class="ln" x1="180" y1="36" x2="170" y2="82"/>
+<rect class="box" x="254" y="82" width="24" height="24"/>
+<text x="266" y="94" text-anchor="middle" dominant-baseline="central" class="k">40</text>
+<rect class="box" x="278" y="82" width="24" height="24"/>
+<text x="290" y="94" text-anchor="middle" dominant-baseline="central" class="k">45</text>
+<rect class="box" x="302" y="82" width="24" height="24"/>
+<text x="314" y="94" text-anchor="middle" dominant-baseline="central" class="k">50</text>
+<line class="ln" x1="204" y1="36" x2="290" y2="82"/>
+<line class="arw-a" x1="89" y1="94" x2="125" y2="94"/>
+<polygon class="ah-a" points="131,94 125,97.3 125,90.7"/>
+<line class="arw-a" x1="209" y1="94" x2="245" y2="94"/>
+<polygon class="ah-a" points="251,94 245,97.3 245,90.7"/>
+<text x="236" y="24" text-anchor="start" dominant-baseline="central" class="sm">← 內部節點：只放索引</text>
+<text x="180" y="128" text-anchor="middle" dominant-baseline="central" class="sm">葉子：放全部資料，串成一條</text>
+<text x="180" y="144" text-anchor="middle" dominant-baseline="central" class="sm tc">綠色：範圍查詢 12～27 讀到的資料</text>
+</svg>
+<figcaption>B⁺-tree：資料全部在葉子、葉子串成串列。範圍查詢只要找到起點，再沿著葉子往右讀，不用回到上面的節點。資料庫的索引幾乎都用它</figcaption>
+</figure>
+
+<p>2-3-4 tree 就是 <span class="arithmatex">\({t=2}\)</span> 的 B-tree，和紅黑樹一一對應（<a href="#u7-1">7.1</a> 的圖）。</p>
 <div id="ex-105-q7-3"></div>
 
 <div id="ex-107-q6-2"></div>
@@ -12860,8 +13719,51 @@ C   D   F
 </ul>
 </div>
 <h3 id="u7-3">7.3 binomial heap</h3>
+<h4 id="binomial-heap">為什麼需要 binomial heap</h4>
+<p>binary heap 存在陣列裡，要合併兩個 heap，只能把兩個陣列接起來重新 build-heap，要 <span class="arithmatex">\(O(n)\)</span>。binomial heap 換一個存法：<strong>把 <span class="arithmatex">\(n\)</span> 個元素拆成幾棵樹，每棵樹的大小都是 2 的次方</strong>。合併兩個 heap 就像兩個二進位數相加，只要 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
 <h4 id="binomial-tree-b_k">binomial tree <span class="arithmatex">\(B_k\)</span></h4>
 <p><span class="arithmatex">\(B_0\)</span> 是一個點；<span class="arithmatex">\(B_k\)</span> 是兩棵 <span class="arithmatex">\(B_{k-1}\)</span> 連起來：其中一棵的根變成另一棵的根的<strong>最左邊的孩子</strong>。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 182" role="img" aria-label="B0 是一個點。B1 是兩個 B0：一個接在另一個下面。B2 是兩個 B1，B3 是兩個 B2：每次都把其中一棵的根接到另一棵的根下面，當最左邊的孩子。紅色是被接上去的那一棵。">
+<circle class="box" cx="14" cy="30" r="8"/>
+<text x="14" y="12" text-anchor="middle" dominant-baseline="central">B₀</text>
+<text x="14" y="172" text-anchor="middle" dominant-baseline="central" class="sm">1 個點</text>
+<line class="la" x1="74" y1="38" x2="74" y2="58"/>
+<circle class="fa" cx="74" cy="66" r="8"/>
+<circle class="box" cx="74" cy="30" r="8"/>
+<text x="74" y="12" text-anchor="middle" dominant-baseline="central">B₁</text>
+<text x="74" y="172" text-anchor="middle" dominant-baseline="central" class="sm">2 個點</text>
+<line class="ln" x1="134" y1="74" x2="134" y2="94"/>
+<line class="la" x1="144.3" y1="37.5" x2="136.7" y2="58.5"/>
+<line class="ln" x1="149.7" y1="37.5" x2="157.3" y2="58.5"/>
+<circle class="fa" cx="134" cy="102" r="8"/>
+<circle class="fa" cx="134" cy="66" r="8"/>
+<circle class="box" cx="160" cy="66" r="8"/>
+<circle class="box" cx="147" cy="30" r="8"/>
+<text x="147" y="12" text-anchor="middle" dominant-baseline="central">B₂</text>
+<text x="147" y="172" text-anchor="middle" dominant-baseline="central" class="sm">4 個點</text>
+<line class="ln" x1="220" y1="110" x2="220" y2="130"/>
+<line class="ln" x1="230.3" y1="73.5" x2="222.7" y2="94.5"/>
+<line class="ln" x1="235.7" y1="73.5" x2="243.3" y2="94.5"/>
+<line class="la" x1="260.1" y1="35.9" x2="238.4" y2="60.1"/>
+<line class="ln" x1="272" y1="74" x2="272" y2="94"/>
+<line class="ln" x1="266.9" y1="37.9" x2="270.6" y2="58.1"/>
+<line class="ln" x1="270.9" y1="35.9" x2="292.6" y2="60.1"/>
+<circle class="fa" cx="220" cy="138" r="8"/>
+<circle class="fa" cx="220" cy="102" r="8"/>
+<circle class="fa" cx="246" cy="102" r="8"/>
+<circle class="fa" cx="233" cy="66" r="8"/>
+<circle class="box" cx="272" cy="102" r="8"/>
+<circle class="box" cx="272" cy="66" r="8"/>
+<circle class="box" cx="298" cy="66" r="8"/>
+<circle class="box" cx="265.5" cy="30" r="8"/>
+<text x="265.5" y="12" text-anchor="middle" dominant-baseline="central">B₃</text>
+<text x="265.5" y="172" text-anchor="middle" dominant-baseline="central" class="sm">8 個點</text>
+</svg>
+<figcaption>B_k ＝ 兩棵 B_(k−1)：紅色那棵整棵接到另一棵的根下面（紅線），當最左邊的孩子。所以點數每次加倍、高度每次加 1</figcaption>
+</figure>
+
+<p>從這個做法直接看得出來：每連一次，點數加倍（<span class="arithmatex">\(2^k\)</span> 個）、高度加 1（高度 <span class="arithmatex">\(k\)</span>）、根多一個孩子（根的度數是 <span class="arithmatex">\(k\)</span>）。換個角度看，<strong><span class="arithmatex">\(B_k\)</span> 的根有 <span class="arithmatex">\(k\)</span> 個孩子，從左到右分別是 <span class="arithmatex">\(B_{k-1},B_{k-2},\dots,B_0\)</span> 的根</strong>。下圖的 <span class="arithmatex">\(B_3\)</span>，根的孩子由左到右是 <span class="arithmatex">\(B_2\)</span>、<span class="arithmatex">\(B_1\)</span>、<span class="arithmatex">\(B_0\)</span>：</p>
 <figure class="fig">
 <svg viewBox="0 0 360 196" role="img" aria-label="binomial tree B0 到 B3。B0 是一個點；B1 是兩個點；B2 的根有兩個孩子，分別是 B1 和 B0 的根；B3 的根有三個孩子，分別是 B2、B1、B0 的根。B3 各深度的節點數是 1、3、3、1。">
 <circle class="box" cx="26" cy="28" r="9"/>
@@ -12944,17 +13846,326 @@ C   D   F
 <div class="arithmatex">\[\begin{aligned}&amp;D(k,i)\\&amp;=D(k-1,i)+D(k-1,i-1)\\&amp;=\binom{k-1}i+\binom{k-1}{i-1}=\binom ki\end{aligned}\]</div>
 <p>最後一步是 Pascal 恆等式（<a href="discrete.html#u1-6">離散 1.6</a>）。<span class="arithmatex">\(i=0\)</span> 或 <span class="arithmatex">\(i=k\)</span> 時，其中一項的節點數是 0（<span class="arithmatex">\(\binom{k-1}{-1}=\binom{k-1}k=0\)</span>），式子一樣成立。∎</p>
 </div>
-<h4 id="binomial-heap">binomial heap</h4>
+<h4 id="binomial-heap_1">binomial heap</h4>
 <p>一群 binomial tree，滿足兩個性質（103 Q10(2)）：</p>
 <ol>
 <li>每一棵都是 <strong>min-heap</strong>（父親 ≤ 孩子）。</li>
 <li>每種度數<strong>最多一棵</strong>。</li>
 </ol>
-<p>所以 n 個節點的 binomial heap，有哪幾棵樹就看 n 的<strong>二進位</strong>：13 ＝ 1101₂，就是 <span class="arithmatex">\(B_3\)</span>、<span class="arithmatex">\(B_2\)</span>、<span class="arithmatex">\(B_0\)</span> 各一棵，最多 <span class="arithmatex">\(\lfloor\lg n\rfloor+1\)</span> 棵。</p>
+<p>所有的根用一條串列（root list）照度數由小到大串起來，head 指向第一棵。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="13 個節點的 binomial heap：head 指向第一棵樹，root list 依度數由小到大是 12（B0）、7（B2）、3（B3）。13 的二進位是 1101，剛好是 B3、B2、B0 各一棵。每一棵都是 min-heap，整個 heap 的最小值 3 在某一棵的根。">
+<line class="ln" x1="82" y1="101" x2="82" y2="115"/>
+<line class="ln" x1="93.9" y1="60" x2="87.1" y2="76"/>
+<line class="ln" x1="104.1" y1="60" x2="110.9" y2="76"/>
+<line class="ln" x1="158" y1="141" x2="158" y2="155"/>
+<line class="ln" x1="169.9" y1="100" x2="163.1" y2="116"/>
+<line class="ln" x1="180.1" y1="100" x2="186.9" y2="116"/>
+<line class="ln" x1="208" y1="56.9" x2="184.5" y2="79.1"/>
+<line class="ln" x1="226" y1="101" x2="226" y2="115"/>
+<line class="ln" x1="220.2" y1="60.7" x2="223.3" y2="75.3"/>
+<line class="ln" x1="227" y1="56.9" x2="250.5" y2="79.1"/>
+<line class="arw" x1="54" y1="48" x2="79" y2="48"/>
+<polygon class="ah" points="85,48 79,51.3 79,44.7"/>
+<line class="arw" x1="113" y1="48" x2="197.5" y2="48"/>
+<polygon class="ah" points="203.5,48 197.5,51.3 197.5,44.7"/>
+<circle class="box" cx="40" cy="48" r="13"/>
+<text x="40" y="48" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<circle class="box" cx="82" cy="128" r="13"/>
+<text x="82" y="128" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<circle class="box" cx="82" cy="88" r="13"/>
+<text x="82" y="88" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+<circle class="box" cx="116" cy="88" r="13"/>
+<text x="116" y="88" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="99" cy="48" r="13"/>
+<text x="99" y="48" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<circle class="box" cx="158" cy="168" r="13"/>
+<text x="158" y="168" text-anchor="middle" dominant-baseline="central" class="k">14</text>
+<circle class="box" cx="158" cy="128" r="13"/>
+<text x="158" y="128" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="192" cy="128" r="13"/>
+<text x="192" y="128" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<circle class="box" cx="175" cy="88" r="13"/>
+<text x="175" y="88" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="box" cx="226" cy="128" r="13"/>
+<text x="226" y="128" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+<circle class="box" cx="226" cy="88" r="13"/>
+<text x="226" y="88" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="260" cy="88" r="13"/>
+<text x="260" y="88" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="fc" cx="217.5" cy="48" r="13"/>
+<text x="217.5" y="48" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<text x="40" y="10" text-anchor="middle" dominant-baseline="central" class="sm">head</text>
+<line class="arw" x1="40" y1="18" x2="40" y2="28"/>
+<polygon class="ah" points="40,34 36.7,28 43.3,28"/>
+<text x="40" y="186" text-anchor="middle" dominant-baseline="central" class="sm">B₀</text>
+<text x="99" y="186" text-anchor="middle" dominant-baseline="central" class="sm">B₂</text>
+<text x="237.5" y="186" text-anchor="middle" dominant-baseline="central" class="sm">B₃</text>
+<text x="340" y="120" text-anchor="end" dominant-baseline="central" class="sm ta">13 ＝ 1101₂</text>
+</svg>
+<figcaption>n 的二進位哪幾位是 1，就有哪幾種度數的樹：13 ＝ 8 ＋ 4 ＋ 1。樹最多 ⌊lg n⌋ ＋ 1 棵，所以找最小值要比較 O(lg n) 個根</figcaption>
+</figure>
+
+<p><strong><span class="arithmatex">\(n\)</span> 個節點有哪幾棵樹，就看 <span class="arithmatex">\(n\)</span> 的二進位</strong>：<span class="arithmatex">\(B_k\)</span> 有 <span class="arithmatex">\(2^k\)</span> 個點，每種最多一棵，等於把 <span class="arithmatex">\(n\)</span> 寫成 2 的次方相加。13 ＝ 1101₂ ＝ 8 ＋ 4 ＋ 1，所以是 <span class="arithmatex">\(B_3\)</span>、<span class="arithmatex">\(B_2\)</span>、<span class="arithmatex">\(B_0\)</span> 各一棵。樹最多 <span class="arithmatex">\({\lfloor\lg n\rfloor+1}\)</span> 棵。</p>
+<p><strong>找最小值</strong>：每棵都是 min-heap，最小值一定在某一棵的根，比較所有的根就好，<span class="arithmatex">\(O(\lg n)\)</span>。</p>
+<h4 id="union">合併（union）＝ 二進位加法</h4>
+<ol>
+<li>把兩條 root list 照度數<strong>排在一起</strong>（像合併兩個排好的串列）。</li>
+<li>由小到大掃過去，<strong>度數一樣的兩棵就連起來</strong>：key 比較大的根接到比較小的根下面，當最左邊的孩子，變成高一級的樹。這就是二進位加法的<strong>進位</strong>。</li>
+<li>連出來的新樹可能又跟下一棵度數一樣，就繼續連。（CLRS 的細節：連續三棵度數一樣時，留下第一棵，連後面兩棵。）</li>
+</ol>
+<p>例子：5 個點的 <span class="arithmatex">\(H_1\)</span> 和 3 個點的 <span class="arithmatex">\(H_2\)</span> 合併。用二進位算是 <span class="arithmatex">\({101+011}\)</span>，每一位都會進位：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 266" role="img" aria-label="合併兩個 binomial heap。H1 有 5 個點：9（B0）、4（B2）。H2 有 3 個點：7（B0）、2（B1）。第一步把兩條 root list 照度數排在一起：9、7、2、4。第二步 9 和 7 都是 B0，7 比較小，9 接到 7 下面，變成 B1，像二進位的進位。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">H1：5 ＝ 101₂</text>
+<line class="ln" x1="70" y1="90" x2="70" y2="104"/>
+<line class="ln" x1="80.6" y1="51.2" x2="74.4" y2="66.8"/>
+<line class="ln" x1="89.4" y1="51.2" x2="95.6" y2="66.8"/>
+<line class="arw" x1="37" y1="40" x2="66" y2="40"/>
+<polygon class="ah" points="72,40 66,43.3 66,36.7"/>
+<circle class="box" cx="24" cy="40" r="12"/>
+<text x="24" y="40" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="70" cy="116" r="12"/>
+<text x="70" y="116" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<circle class="box" cx="70" cy="78" r="12"/>
+<text x="70" y="78" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="100" cy="78" r="12"/>
+<text x="100" y="78" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="85" cy="40" r="12"/>
+<text x="85" y="40" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<text x="196" y="12" text-anchor="start" dominant-baseline="central" class="sm">H2：3 ＝ 011₂</text>
+<line class="ln" x1="258" y1="52" x2="258" y2="66"/>
+<line class="arw" x1="225" y1="40" x2="239" y2="40"/>
+<polygon class="ah" points="245,40 239,43.3 239,36.7"/>
+<circle class="box" cx="212" cy="40" r="12"/>
+<text x="212" y="40" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<circle class="box" cx="258" cy="78" r="12"/>
+<text x="258" y="78" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="box" cx="258" cy="40" r="12"/>
+<text x="258" y="40" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<line class="dash" x1="10" y1="138" x2="350" y2="138"/>
+<text x="8" y="152" text-anchor="start" dominant-baseline="central" class="sm">① 照度數排在一起</text>
+<line class="ln" x1="234" y1="188" x2="234" y2="200"/>
+<line class="ln" x1="276" y1="224" x2="276" y2="236"/>
+<line class="ln" x1="286.4" y1="187.1" x2="280.6" y2="200.9"/>
+<line class="ln" x1="295.6" y1="187.1" x2="301.4" y2="200.9"/>
+<line class="arw" x1="163" y1="176" x2="173" y2="176"/>
+<polygon class="ah" points="179,176 173,179.3 173,172.7"/>
+<line class="arw" x1="205" y1="176" x2="215" y2="176"/>
+<polygon class="ah" points="221,176 215,179.3 215,172.7"/>
+<line class="arw" x1="247" y1="176" x2="272" y2="176"/>
+<polygon class="ah" points="278,176 272,179.3 272,172.7"/>
+<circle class="fa" cx="150" cy="176" r="12"/>
+<text x="150" y="176" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="fa" cx="192" cy="176" r="12"/>
+<text x="192" y="176" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<circle class="box" cx="234" cy="212" r="12"/>
+<text x="234" y="212" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="box" cx="234" cy="176" r="12"/>
+<text x="234" y="176" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="276" cy="248" r="12"/>
+<text x="276" y="248" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<circle class="box" cx="276" cy="212" r="12"/>
+<text x="276" y="212" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="306" cy="212" r="12"/>
+<text x="306" y="212" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="291" cy="176" r="12"/>
+<text x="291" y="176" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<text x="8" y="176" text-anchor="start" dominant-baseline="central" class="sm">B₀、B₀、B₁、B₂</text>
+</svg>
+<figcaption>兩個 heap 的樹照度數排好。紅色的兩棵都是 B₀：度數一樣，就要連起來</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 360 262" role="img" aria-label="接著：7 和 9 連成 B1（7 當根），跟 2 那棵 B1 度數一樣，2 比較小，7 接到 2 下面變成 B2；它又跟 4 那棵 B2 度數一樣，2 比較小，4 接到 2 下面，最後只剩一棵 B3，根是 2，共 8 個點。二進位：101 ＋ 011 ＝ 1000，每一位都進位。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">② 9、7 連起來（7 小，當根）→ B₁，進位</text>
+<line class="la" x1="150" y1="52" x2="150" y2="64"/>
+<line class="ln" x1="194" y1="52" x2="194" y2="64"/>
+<line class="ln" x1="238" y1="88" x2="238" y2="100"/>
+<line class="ln" x1="248.4" y1="51.1" x2="242.6" y2="64.9"/>
+<line class="ln" x1="257.6" y1="51.1" x2="263.4" y2="64.9"/>
+<line class="arw" x1="163" y1="40" x2="175" y2="40"/>
+<polygon class="ah" points="181,40 175,43.3 175,36.7"/>
+<line class="arw" x1="207" y1="40" x2="234" y2="40"/>
+<polygon class="ah" points="240,40 234,43.3 234,36.7"/>
+<circle class="box" cx="150" cy="76" r="12"/>
+<text x="150" y="76" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="fa" cx="150" cy="40" r="12"/>
+<text x="150" y="40" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<circle class="box" cx="194" cy="76" r="12"/>
+<text x="194" y="76" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="fa" cx="194" cy="40" r="12"/>
+<text x="194" y="40" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="238" cy="112" r="12"/>
+<text x="238" y="112" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<circle class="box" cx="238" cy="76" r="12"/>
+<text x="238" y="76" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="268" cy="76" r="12"/>
+<text x="268" y="76" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="253" cy="40" r="12"/>
+<text x="253" y="40" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<line class="dash" x1="10" y1="132" x2="350" y2="132"/>
+<text x="8" y="146" text-anchor="start" dominant-baseline="central" class="sm">③ 7、2 連起來（2 小）→ B₂，又進位</text>
+<line class="ln" x1="170" y1="220" x2="170" y2="232"/>
+<line class="la" x1="180.4" y1="183.1" x2="174.6" y2="196.9"/>
+<line class="ln" x1="189.6" y1="183.1" x2="195.4" y2="196.9"/>
+<line class="ln" x1="244" y1="220" x2="244" y2="232"/>
+<line class="ln" x1="254.4" y1="183.1" x2="248.6" y2="196.9"/>
+<line class="ln" x1="263.6" y1="183.1" x2="269.4" y2="196.9"/>
+<line class="arw" x1="198" y1="172" x2="240" y2="172"/>
+<polygon class="ah" points="246,172 240,175.3 240,168.7"/>
+<circle class="box" cx="170" cy="244" r="12"/>
+<text x="170" y="244" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="170" cy="208" r="12"/>
+<text x="170" y="208" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<circle class="box" cx="200" cy="208" r="12"/>
+<text x="200" y="208" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="fa" cx="185" cy="172" r="12"/>
+<text x="185" y="172" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="244" cy="244" r="12"/>
+<text x="244" y="244" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<circle class="box" cx="244" cy="208" r="12"/>
+<text x="244" y="208" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="274" cy="208" r="12"/>
+<text x="274" y="208" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="fa" cx="259" cy="172" r="12"/>
+<text x="259" y="172" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<text x="8" y="196" text-anchor="start" dominant-baseline="central" class="sm">④ 2、4 連起來 → B₃</text>
+<text x="8" y="214" text-anchor="start" dominant-baseline="central" class="sm ta">101 ＋ 011 ＝ 1000</text>
+</svg>
+<figcaption>紅線是剛連上的邊。合併就是兩個二進位數相加：度數一樣的兩棵連成高一級的樹，就是進位</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 360 176" role="img" aria-label="合併的結果：一棵 B3，根是 2。2 的孩子從左到右是 4（B2：孩子 6、8，6 的孩子 11）、7（B1：孩子 9）、5（B0）。">
+<line class="ln" x1="110" y1="121" x2="110" y2="137"/>
+<line class="ln" x1="122.1" y1="78.1" x2="114.9" y2="95.9"/>
+<line class="ln" x1="131.9" y1="78.1" x2="139.1" y2="95.9"/>
+<line class="la" x1="160.3" y1="33.1" x2="136.2" y2="56.9"/>
+<line class="ln" x1="178" y1="79" x2="178" y2="95"/>
+<line class="ln" x1="172.1" y1="36.7" x2="175.4" y2="53.3"/>
+<line class="ln" x1="178.7" y1="33.1" x2="202.8" y2="56.9"/>
+<circle class="box" cx="110" cy="150" r="13"/>
+<text x="110" y="150" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<circle class="box" cx="110" cy="108" r="13"/>
+<text x="110" y="108" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="144" cy="108" r="13"/>
+<text x="144" y="108" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="127" cy="66" r="13"/>
+<text x="127" y="66" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="box" cx="178" cy="108" r="13"/>
+<text x="178" y="108" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="178" cy="66" r="13"/>
+<text x="178" y="66" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<circle class="box" cx="212" cy="66" r="13"/>
+<text x="212" y="66" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="box" cx="169.5" cy="24" r="13"/>
+<text x="169.5" y="24" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+</svg>
+<figcaption>④ 2 和 4 連起來（紅線），結果是一棵 B₃，共 8 個點，最小值 2 在根</figcaption>
+</figure>
+
+<p>最後只剩一棵 <span class="arithmatex">\(B_3\)</span>，因為 <span class="arithmatex">\({5+3}=8=1000_2\)</span>。每一種度數最多連一次，總共 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
+<h4 id="union_1">其他操作都靠 union</h4>
 <ul>
-<li><strong>合併（union）</strong>：把兩邊的根照度數排好，度數一樣的兩棵就連起來（key 小的當根），像二進位加法的進位。有 <span class="arithmatex">\(n_1\)</span>、<span class="arithmatex">\(n_2\)</span> 個節點時是 <span class="arithmatex">\(O(\lg n)\)</span>，<span class="arithmatex">\(n=n_1+n_2\)</span>（103 Q10(3)）。</li>
-<li><strong>extract-min</strong>：最小值一定在某個根，找出來拿掉；它的孩子（倒過來排）自己形成一個 heap，再跟剩下的 union，<span class="arithmatex">\(O(\lg n)\)</span>。</li>
+<li><strong>insert</strong>：新的 key 自己當一個只有 <span class="arithmatex">\(B_0\)</span> 的 heap，跟原本的 heap union。就是計數器<strong>加 1</strong>（<a href="#u7-0">7.0</a> 的均攤），最壞 <span class="arithmatex">\(O(\lg n)\)</span>，均攤 <span class="arithmatex">\(O(1)\)</span>。</li>
+<li><strong>extract-min</strong>：最小值一定在某個根，找出來拿掉；它的孩子（倒過來排）自己形成一個 heap，再跟剩下的 union，<span class="arithmatex">\(O(\lg n)\)</span>。完整的例子在下面的 <a href="#ex-105-q5-2">105 Q5(2)</a>。</li>
+<li><strong>decrease-key</strong>：把 key 改小以後，跟 binary heap 一樣<strong>往上冒泡</strong>，比父親小就交換：</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 360 188" role="img" aria-label="decrease-key：左邊是 13 個點那個 heap 裡的 B3，把 14 改成 1。1 比父親 8 小，交換；比 5 小，再交換；比 3 小，再交換，最後 1 到了根。右邊是結果：根 1，路上的 3、5、8 各往下移一層。">
+<text x="90" y="12" text-anchor="middle" dominant-baseline="central" class="sm">把 14 改成 1</text>
+<line class="la" x1="20" y1="131" x2="20" y2="145"/>
+<line class="la" x1="31.9" y1="90" x2="25.1" y2="106"/>
+<line class="ln" x1="42.1" y1="90" x2="48.9" y2="106"/>
+<line class="la" x1="70" y1="46.9" x2="46.5" y2="69.1"/>
+<line class="ln" x1="88" y1="91" x2="88" y2="105"/>
+<line class="ln" x1="82.2" y1="50.7" x2="85.3" y2="65.3"/>
+<line class="ln" x1="89" y1="46.9" x2="112.5" y2="69.1"/>
+<circle class="fa" cx="20" cy="158" r="13"/>
+<text x="20" y="158" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="fb" cx="20" cy="118" r="13"/>
+<text x="20" y="118" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="54" cy="118" r="13"/>
+<text x="54" y="118" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<circle class="fb" cx="37" cy="78" r="13"/>
+<text x="37" y="78" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="box" cx="88" cy="118" r="13"/>
+<text x="88" y="118" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+<circle class="box" cx="88" cy="78" r="13"/>
+<text x="88" y="78" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="122" cy="78" r="13"/>
+<text x="122" y="78" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="fb" cx="79.5" cy="38" r="13"/>
+<text x="79.5" y="38" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<line class="dash" x1="180" y1="20" x2="180" y2="180"/>
+<text x="270" y="12" text-anchor="middle" dominant-baseline="central" class="sm">一路往上換到根</text>
+<line class="ln" x1="200" y1="131" x2="200" y2="145"/>
+<line class="ln" x1="211.9" y1="90" x2="205.1" y2="106"/>
+<line class="ln" x1="222.1" y1="90" x2="228.9" y2="106"/>
+<line class="ln" x1="250" y1="46.9" x2="226.5" y2="69.1"/>
+<line class="ln" x1="268" y1="91" x2="268" y2="105"/>
+<line class="ln" x1="262.2" y1="50.7" x2="265.3" y2="65.3"/>
+<line class="ln" x1="269" y1="46.9" x2="292.5" y2="69.1"/>
+<circle class="box" cx="200" cy="158" r="13"/>
+<text x="200" y="158" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="200" cy="118" r="13"/>
+<text x="200" y="118" text-anchor="middle" dominant-baseline="central" class="k">5</text>
+<circle class="box" cx="234" cy="118" r="13"/>
+<text x="234" y="118" text-anchor="middle" dominant-baseline="central" class="k">11</text>
+<circle class="box" cx="217" cy="78" r="13"/>
+<text x="217" y="78" text-anchor="middle" dominant-baseline="central" class="k">3</text>
+<circle class="box" cx="268" cy="118" r="13"/>
+<text x="268" y="118" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+<circle class="box" cx="268" cy="78" r="13"/>
+<text x="268" y="78" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="302" cy="78" r="13"/>
+<text x="302" y="78" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="fa" cx="259.5" cy="38" r="13"/>
+<text x="259.5" y="38" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+</svg>
+<figcaption>跟 binary heap 一樣「往上冒泡」：比父親小就交換。B_k 的高度是 k ≤ lg n，所以最多換 O(lg n) 次</figcaption>
+</figure>
+
+<ul>
+<li><strong>delete</strong>：先 decrease-key 成 <span class="arithmatex">\(-\infty\)</span>，它就冒到根；再做一次 extract-min。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>binary heap</th>
+<th>binomial heap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>insert</td>
+<td><span class="arithmatex">\(O(\lg n)\)</span></td>
+<td><span class="arithmatex">\(O(\lg n)\)</span>，均攤 <span class="arithmatex">\(O(1)\)</span></td>
+</tr>
+<tr>
+<td>find-min</td>
+<td><span class="arithmatex">\(O(1)\)</span></td>
+<td><span class="arithmatex">\(O(\lg n)\)</span></td>
+</tr>
+<tr>
+<td>extract-min</td>
+<td><span class="arithmatex">\(O(\lg n)\)</span></td>
+<td><span class="arithmatex">\(O(\lg n)\)</span></td>
+</tr>
+<tr>
+<td>union</td>
+<td><span class="arithmatex">\(O(n)\)</span></td>
+<td><span class="arithmatex">\(O(\lg n)\)</span></td>
+</tr>
+<tr>
+<td>decrease-key</td>
+<td><span class="arithmatex">\(O(\lg n)\)</span></td>
+<td><span class="arithmatex">\(O(\lg n)\)</span></td>
+</tr>
+</tbody>
+</table>
 <div id="ex-105-q5-2"></div>
 
 <div class="admonition example">
@@ -13153,11 +14364,401 @@ C   D   F
 </ol>
 </div>
 <h3 id="u7-4">7.4 Fibonacci heap</h3>
+<h4 id="_48">長什麼樣子</h4>
+<figure class="fig">
+<svg viewBox="0 0 360 312" role="img" aria-label="Fibonacci heap：root list 有五棵樹，根依序是 15、4、20、9、31，用虛線串成一圈，min 指標指向最小的根 4。4 的孩子是 8（孩子 12）和 10；20 的孩子 25 被 mark（青綠色）；9 的孩子 13，13 的孩子 18。下面是插入 6 以後：6 直接放進 root list，其他什麼都不動，min 還是 4。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">root list：虛線串起來，最後一棵接回第一棵</text>
+<line class="ln" x1="82" y1="105" x2="82" y2="119"/>
+<line class="ln" x1="94.7" y1="63.9" x2="87.3" y2="80.1"/>
+<line class="ln" x1="105.3" y1="63.9" x2="112.7" y2="80.1"/>
+<line class="ln" x1="166" y1="65" x2="166" y2="79"/>
+<line class="ln" x1="214" y1="105" x2="214" y2="119"/>
+<line class="ln" x1="214" y1="65" x2="214" y2="79"/>
+<line class="dash" x1="47" y1="52" x2="87" y2="52"/>
+<line class="dash" x1="113" y1="52" x2="153" y2="52"/>
+<line class="dash" x1="179" y1="52" x2="201" y2="52"/>
+<line class="dash" x1="227" y1="52" x2="249" y2="52"/>
+<circle class="box" cx="34" cy="52" r="13"/>
+<text x="34" y="52" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<circle class="box" cx="82" cy="132" r="13"/>
+<text x="82" y="132" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<circle class="box" cx="82" cy="92" r="13"/>
+<text x="82" y="92" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="118" cy="92" r="13"/>
+<text x="118" y="92" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<circle class="box" cx="100" cy="52" r="13"/>
+<text x="100" y="52" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="fk" cx="166" cy="92" r="13"/>
+<text x="166" y="92" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<circle class="box" cx="166" cy="52" r="13"/>
+<text x="166" y="52" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="box" cx="214" cy="132" r="13"/>
+<text x="214" y="132" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+<circle class="box" cx="214" cy="92" r="13"/>
+<text x="214" y="92" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+<circle class="box" cx="214" cy="52" r="13"/>
+<text x="214" y="52" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="262" cy="52" r="13"/>
+<text x="262" y="52" text-anchor="middle" dominant-baseline="central" class="k">31</text>
+<text x="134" y="26" text-anchor="middle" dominant-baseline="central" class="sm ta">min</text>
+<line class="arw-a" x1="122" y1="30" x2="114.1" y2="34.9"/>
+<polygon class="ah-a" points="109,38 112.4,32 115.8,37.7"/>
+<line class="dash" x1="10" y1="166" x2="350" y2="166"/>
+<text x="8" y="180" text-anchor="start" dominant-baseline="central" class="sm">insert(6)：丟進 root list 就好</text>
+<line class="ln" x1="70" y1="267" x2="70" y2="281"/>
+<line class="ln" x1="81.9" y1="226" x2="75.1" y2="242"/>
+<line class="ln" x1="92.1" y1="226" x2="98.9" y2="242"/>
+<line class="ln" x1="148" y1="227" x2="148" y2="241"/>
+<line class="ln" x1="192" y1="267" x2="192" y2="281"/>
+<line class="ln" x1="192" y1="227" x2="192" y2="241"/>
+<line class="dash" x1="39" y1="214" x2="74" y2="214"/>
+<line class="dash" x1="100" y1="214" x2="135" y2="214"/>
+<line class="dash" x1="161" y1="214" x2="179" y2="214"/>
+<line class="dash" x1="205" y1="214" x2="223" y2="214"/>
+<line class="dash" x1="249" y1="214" x2="267" y2="214"/>
+<circle class="box" cx="26" cy="214" r="13"/>
+<text x="26" y="214" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<circle class="box" cx="70" cy="294" r="13"/>
+<text x="70" y="294" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<circle class="box" cx="70" cy="254" r="13"/>
+<text x="70" y="254" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="104" cy="254" r="13"/>
+<text x="104" y="254" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<circle class="box" cx="87" cy="214" r="13"/>
+<text x="87" y="214" text-anchor="middle" dominant-baseline="central" class="k">4</text>
+<circle class="fk" cx="148" cy="254" r="13"/>
+<text x="148" y="254" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<circle class="box" cx="148" cy="214" r="13"/>
+<text x="148" y="214" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="box" cx="192" cy="294" r="13"/>
+<text x="192" y="294" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+<circle class="box" cx="192" cy="254" r="13"/>
+<text x="192" y="254" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+<circle class="box" cx="192" cy="214" r="13"/>
+<text x="192" y="214" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="236" cy="214" r="13"/>
+<text x="236" y="214" text-anchor="middle" dominant-baseline="central" class="k">31</text>
+<circle class="fa" cx="280" cy="214" r="13"/>
+<text x="280" y="214" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<line class="arw-a" x1="87" y1="196" x2="87" y2="194"/>
+<polygon class="ah-a" points="87,200 83.7,194 90.3,194"/>
+<text x="91" y="190" text-anchor="start" dominant-baseline="central" class="sm ta">min</text>
+</svg>
+<figcaption>上：一個 Fibonacci heap，青綠色的 25 被 mark（它當孩子以後失去過一個孩子）。下：insert 只把新節點丟進 root list，O(1)；union 也只是把兩圈 root list 接起來</figcaption>
+</figure>
+
 <ul>
-<li>一群 min-heap 樹，根串成一條（root list），有一個指標指向最小的根。</li>
-<li><strong>很懶</strong>：插入只是把新節點丟進 root list，合併只是把兩條 root list 接起來，都是 <span class="arithmatex">\(O(1)\)</span>。整理（把度數一樣的樹連起來）留到 extract-min 才做。</li>
-<li>每個節點有一個 <strong>mark</strong>：它當了別人的孩子之後，有沒有失去過孩子。</li>
+<li>一群 min-heap 樹，根串成一圈（root list，雙向環狀串列），有一個 <strong>min 指標</strong>指向最小的根。</li>
+<li>樹的形狀<strong>沒有限制</strong>（不一定是 binomial tree），也不要求每種度數只有一棵。</li>
+<li>每個節點有一個 <strong>mark</strong>：它當了別人的孩子以後，<strong>有沒有失去過孩子</strong>。根不需要 mark。</li>
 </ul>
+<p>Fibonacci heap 的精神是<strong>能拖就拖</strong>：平常只把樹丟進 root list，不整理；等到 extract-min 不得不找下一個最小值時，才一次整理乾淨。</p>
+<h4 id="insertunion">insert、union：串起來就好</h4>
+<ul>
+<li><strong>insert</strong>：新節點自己是一棵樹，丟進 root list；比 min 小就改 min 指標。<span class="arithmatex">\(O(1)\)</span>。</li>
+<li><strong>union</strong>：兩圈 root list 剪開、接成一圈，min 取兩邊比較小的。<span class="arithmatex">\(O(1)\)</span>。</li>
+<li><strong>find-min</strong>：看 min 指標，<span class="arithmatex">\(O(1)\)</span>。</li>
+</ul>
+<h4 id="extract-minconsolidate">extract-min：拿掉最小值，再整理（consolidate）</h4>
+<ol>
+<li>拿掉 min 指的根，<strong>它的孩子全部搬進 root list</strong>（變成根）。</li>
+<li><strong>整理</strong>：準備一張表 <span class="arithmatex">\(A\)</span>，<span class="arithmatex">\(A[d]\)</span> 記住「目前看到的、度數 <span class="arithmatex">\(d\)</span> 的那棵樹」。照 root list 一棵一棵看：<ul>
+<li><span class="arithmatex">\(A[d]\)</span> 是空的 → 把這棵放進 <span class="arithmatex">\(A[d]\)</span>。</li>
+<li><span class="arithmatex">\(A[d]\)</span> 已經有一棵 → 兩棵<strong>連起來</strong>（key 大的根接到 key 小的根下面），度數變 <span class="arithmatex">\({d+1}\)</span>，<span class="arithmatex">\(A[d]\)</span> 清空，再拿新的樹去查 <span class="arithmatex">\(A[d+1]\)</span>，直到放得進去為止。</li>
+</ul>
+</li>
+<li>全部看完，表 <span class="arithmatex">\(A\)</span> 裡的樹就是新的 root list，每種度數最多一棵；從這些根裡找出新的 min。</li>
+</ol>
+<p>接著上面的例子（已經插入 6），做一次 extract-min：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 384" role="img" aria-label="extract-min 第一步：拿掉最小的 4，它的孩子 8（孩子 12）和 10 搬進 root list，root list 變成 15、8、10、20、9、31、6。表 A 是空的。接著一棵一棵看：15 放進 A[0]，8 放進 A[1]；10 是度數 0，跟 A[0] 的 15 連，10 當根，變度數 1，又跟 A[1] 的 8 連，8 當根，變度數 2，放進 A[2]。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">① 拿掉 4，孩子 8、10 搬進 root list</text>
+<line class="ln" x1="68" y1="59" x2="68" y2="71"/>
+<line class="ln" x1="160" y1="59" x2="160" y2="71"/>
+<line class="ln" x1="206" y1="97" x2="206" y2="109"/>
+<line class="ln" x1="206" y1="59" x2="206" y2="71"/>
+<line class="dash" x1="35" y1="46" x2="55" y2="46"/>
+<line class="dash" x1="81" y1="46" x2="101" y2="46"/>
+<line class="dash" x1="127" y1="46" x2="147" y2="46"/>
+<line class="dash" x1="173" y1="46" x2="193" y2="46"/>
+<line class="dash" x1="219" y1="46" x2="239" y2="46"/>
+<line class="dash" x1="265" y1="46" x2="285" y2="46"/>
+<circle class="box" cx="22" cy="46" r="13"/>
+<text x="22" y="46" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<circle class="box" cx="68" cy="84" r="13"/>
+<text x="68" y="84" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<circle class="fa" cx="68" cy="46" r="13"/>
+<text x="68" y="46" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="fa" cx="114" cy="46" r="13"/>
+<text x="114" y="46" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<circle class="fk" cx="160" cy="84" r="13"/>
+<text x="160" y="84" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<circle class="box" cx="160" cy="46" r="13"/>
+<text x="160" y="46" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="box" cx="206" cy="122" r="13"/>
+<text x="206" y="122" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+<circle class="box" cx="206" cy="84" r="13"/>
+<text x="206" y="84" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+<circle class="box" cx="206" cy="46" r="13"/>
+<text x="206" y="46" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="252" cy="46" r="13"/>
+<text x="252" y="46" text-anchor="middle" dominant-baseline="central" class="k">31</text>
+<circle class="box" cx="298" cy="46" r="13"/>
+<text x="298" y="46" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<text x="106" y="158" text-anchor="end" dominant-baseline="central" class="sm">A</text>
+<rect class="box" x="112" y="146" width="34" height="24"/>
+<text x="129" y="158" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="129" y="180" text-anchor="middle" dominant-baseline="central" class="sm">[0]</text>
+<rect class="box" x="146" y="146" width="34" height="24"/>
+<text x="163" y="158" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="163" y="180" text-anchor="middle" dominant-baseline="central" class="sm">[1]</text>
+<rect class="box" x="180" y="146" width="34" height="24"/>
+<text x="197" y="158" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="197" y="180" text-anchor="middle" dominant-baseline="central" class="sm">[2]</text>
+<rect class="box" x="214" y="146" width="34" height="24"/>
+<text x="231" y="158" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="231" y="180" text-anchor="middle" dominant-baseline="central" class="sm">[3]</text>
+<line class="dash" x1="10" y1="196" x2="350" y2="196"/>
+<text x="8" y="210" text-anchor="start" dominant-baseline="central" class="sm">② 看完 15、8、10：10＋15 → 度數 1，再＋8 → 度數 2</text>
+<line class="ln" x1="32.2" y1="256.1" x2="26.8" y2="269.9"/>
+<line class="la" x1="52" y1="295" x2="52" y2="307"/>
+<line class="la" x1="41.8" y1="256.1" x2="47.2" y2="269.9"/>
+<line class="ln" x1="94" y1="257" x2="94" y2="269"/>
+<line class="ln" x1="136" y1="295" x2="136" y2="307"/>
+<line class="ln" x1="136" y1="257" x2="136" y2="269"/>
+<line class="dash" x1="50" y1="244" x2="81" y2="244"/>
+<line class="dash" x1="107" y1="244" x2="123" y2="244"/>
+<line class="dash" x1="149" y1="244" x2="165" y2="244"/>
+<line class="dash" x1="191" y1="244" x2="207" y2="244"/>
+<circle class="box" cx="22" cy="282" r="13"/>
+<text x="22" y="282" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<circle class="box" cx="52" cy="320" r="13"/>
+<text x="52" y="320" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<circle class="box" cx="52" cy="282" r="13"/>
+<text x="52" y="282" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<circle class="box" cx="37" cy="244" r="13"/>
+<text x="37" y="244" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="fk" cx="94" cy="282" r="13"/>
+<text x="94" y="282" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<circle class="box" cx="94" cy="244" r="13"/>
+<text x="94" y="244" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="box" cx="136" cy="320" r="13"/>
+<text x="136" y="320" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+<circle class="box" cx="136" cy="282" r="13"/>
+<text x="136" y="282" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+<circle class="box" cx="136" cy="244" r="13"/>
+<text x="136" y="244" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="178" cy="244" r="13"/>
+<text x="178" y="244" text-anchor="middle" dominant-baseline="central" class="k">31</text>
+<circle class="box" cx="220" cy="244" r="13"/>
+<text x="220" y="244" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<text x="204" y="312" text-anchor="end" dominant-baseline="central" class="sm">A</text>
+<rect class="box" x="210" y="300" width="34" height="24"/>
+<text x="227" y="312" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="227" y="334" text-anchor="middle" dominant-baseline="central" class="sm">[0]</text>
+<rect class="box" x="244" y="300" width="34" height="24"/>
+<text x="261" y="312" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="261" y="334" text-anchor="middle" dominant-baseline="central" class="sm">[1]</text>
+<rect class="fa" x="278" y="300" width="34" height="24"/>
+<text x="295" y="312" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<text x="295" y="334" text-anchor="middle" dominant-baseline="central" class="sm">[2]</text>
+<rect class="box" x="312" y="300" width="34" height="24"/>
+<text x="329" y="312" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="329" y="334" text-anchor="middle" dominant-baseline="central" class="sm">[3]</text>
+</svg>
+<figcaption>表 A[d] 記住「目前看過的、度數 d 的那棵樹」。遇到度數一樣的就連起來（key 小的當根），連完度數加 1，再查一次表</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 360 452" role="img" aria-label="接著看 20：度數 1，放進 A[1]。看 9：度數 1，跟 A[1] 的 20 連，9 當根，度數 2；再跟 A[2] 的 8 連，8 當根，度數 3，放進 A[3]。最後看 31 放進 A[0]，看 6 跟 31 連，6 當根，度數 1，放進 A[1]。結束時 root list 只剩 6（孩子 31）和 8 兩棵，min 指向 6。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">③ 看完 20、9：9＋20 → 度數 2，再＋8 → 度數 3</text>
+<line class="ln" x1="68.1" y1="49" x2="49.4" y2="67"/>
+<line class="ln" x1="70" y1="89" x2="70" y2="99"/>
+<line class="ln" x1="74.8" y1="52.7" x2="72.7" y2="63.3"/>
+<line class="ln" x1="100" y1="125" x2="100" y2="135"/>
+<line class="ln" x1="110" y1="88" x2="105" y2="100"/>
+<line class="ln" x1="130" y1="125" x2="130" y2="135"/>
+<line class="la" x1="120" y1="88" x2="125" y2="100"/>
+<line class="la" x1="86.9" y1="49" x2="105.6" y2="67"/>
+<line class="dash" x1="90.5" y1="40" x2="165" y2="40"/>
+<line class="dash" x1="191" y1="40" x2="213" y2="40"/>
+<circle class="box" cx="40" cy="76" r="13"/>
+<text x="40" y="76" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<circle class="box" cx="70" cy="112" r="13"/>
+<text x="70" y="112" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<circle class="box" cx="70" cy="76" r="13"/>
+<text x="70" y="76" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<circle class="box" cx="100" cy="148" r="13"/>
+<text x="100" y="148" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+<circle class="box" cx="100" cy="112" r="13"/>
+<text x="100" y="112" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+<circle class="fk" cx="130" cy="148" r="13"/>
+<text x="130" y="148" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<circle class="box" cx="130" cy="112" r="13"/>
+<text x="130" y="112" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="box" cx="115" cy="76" r="13"/>
+<text x="115" y="76" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="77.5" cy="40" r="13"/>
+<text x="77.5" y="40" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="178" cy="40" r="13"/>
+<text x="178" y="40" text-anchor="middle" dominant-baseline="central" class="k">31</text>
+<circle class="box" cx="226" cy="40" r="13"/>
+<text x="226" y="40" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<text x="106" y="184" text-anchor="end" dominant-baseline="central" class="sm">A</text>
+<rect class="box" x="112" y="172" width="34" height="24"/>
+<text x="129" y="184" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="129" y="206" text-anchor="middle" dominant-baseline="central" class="sm">[0]</text>
+<rect class="box" x="146" y="172" width="34" height="24"/>
+<text x="163" y="184" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="163" y="206" text-anchor="middle" dominant-baseline="central" class="sm">[1]</text>
+<rect class="box" x="180" y="172" width="34" height="24"/>
+<text x="197" y="184" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="197" y="206" text-anchor="middle" dominant-baseline="central" class="sm">[2]</text>
+<rect class="fa" x="214" y="172" width="34" height="24"/>
+<text x="231" y="184" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<text x="231" y="206" text-anchor="middle" dominant-baseline="central" class="sm">[3]</text>
+<line class="dash" x1="10" y1="222" x2="350" y2="222"/>
+<text x="8" y="236" text-anchor="start" dominant-baseline="central" class="sm">④ 看完 31、6：6＋31 → 度數 1。整理完，min 改指 6</text>
+<line class="la" x1="60" y1="289" x2="60" y2="299"/>
+<line class="ln" x1="142.1" y1="285" x2="123.4" y2="303"/>
+<line class="ln" x1="144" y1="325" x2="144" y2="335"/>
+<line class="ln" x1="148.8" y1="288.7" x2="146.7" y2="299.3"/>
+<line class="ln" x1="174" y1="361" x2="174" y2="371"/>
+<line class="ln" x1="184" y1="324" x2="179" y2="336"/>
+<line class="ln" x1="204" y1="361" x2="204" y2="371"/>
+<line class="ln" x1="194" y1="324" x2="199" y2="336"/>
+<line class="ln" x1="160.9" y1="285" x2="179.6" y2="303"/>
+<line class="dash" x1="73" y1="276" x2="138.5" y2="276"/>
+<circle class="box" cx="60" cy="312" r="13"/>
+<text x="60" y="312" text-anchor="middle" dominant-baseline="central" class="k">31</text>
+<circle class="fc" cx="60" cy="276" r="13"/>
+<text x="60" y="276" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="114" cy="312" r="13"/>
+<text x="114" y="312" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<circle class="box" cx="144" cy="348" r="13"/>
+<text x="144" y="348" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<circle class="box" cx="144" cy="312" r="13"/>
+<text x="144" y="312" text-anchor="middle" dominant-baseline="central" class="k">10</text>
+<circle class="box" cx="174" cy="384" r="13"/>
+<text x="174" y="384" text-anchor="middle" dominant-baseline="central" class="k">18</text>
+<circle class="box" cx="174" cy="348" r="13"/>
+<text x="174" y="348" text-anchor="middle" dominant-baseline="central" class="k">13</text>
+<circle class="fk" cx="204" cy="384" r="13"/>
+<text x="204" y="384" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<circle class="box" cx="204" cy="348" r="13"/>
+<text x="204" y="348" text-anchor="middle" dominant-baseline="central" class="k">20</text>
+<circle class="box" cx="189" cy="312" r="13"/>
+<text x="189" y="312" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="151.5" cy="276" r="13"/>
+<text x="151.5" y="276" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<text x="30" y="252" text-anchor="middle" dominant-baseline="central" class="sm ta">min</text>
+<line class="arw-a" x1="38" y1="258" x2="45.4" y2="260.8"/>
+<polygon class="ah-a" points="51,263 44.2,263.9 46.6,257.8"/>
+<text x="106" y="420" text-anchor="end" dominant-baseline="central" class="sm">A</text>
+<rect class="box" x="112" y="408" width="34" height="24"/>
+<text x="129" y="420" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="129" y="442" text-anchor="middle" dominant-baseline="central" class="sm">[0]</text>
+<rect class="fa" x="146" y="408" width="34" height="24"/>
+<text x="163" y="420" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<text x="163" y="442" text-anchor="middle" dominant-baseline="central" class="sm">[1]</text>
+<rect class="box" x="180" y="408" width="34" height="24"/>
+<text x="197" y="420" text-anchor="middle" dominant-baseline="central" class="k">—</text>
+<text x="197" y="442" text-anchor="middle" dominant-baseline="central" class="sm">[2]</text>
+<rect class="fa" x="214" y="408" width="34" height="24"/>
+<text x="231" y="420" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<text x="231" y="442" text-anchor="middle" dominant-baseline="central" class="sm">[3]</text>
+</svg>
+<figcaption>整理完，每種度數最多一棵（這裡是度數 1 和 3），root list 從 7 棵變 2 棵。6 比 8 小，所以新的 min 是 6</figcaption>
+</figure>
+
+<p>整理的工作量跟 root list 的長度成正比。前面每次 insert 都偷懶多放一棵樹，這筆工作留到整理時一次還；均攤下來 extract-min 是 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
+<h4 id="decrease-key-root-list">decrease-key：剪下來放到 root list</h4>
+<p>把 x 的 key 改小之後，如果比父親 y 還小（違反 heap 順序）：</p>
+<ol>
+<li><strong>cut</strong>：把 x 從 y 剪下來，放到 root list，x 的 mark 清掉。</li>
+<li><strong>cascading cut</strong>：看 y——y 是根就停；y 沒被 mark → mark 它（記住它失去過一個孩子）；y 已經被 mark → 把 y 也剪下來放到 root list，再對 y 的父親做同樣的檢查，一路往上。</li>
+<li>更新 min 指標。</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 360 340" role="img" aria-label="cascading cut。上：2 的孩子 6，6 的孩子 12（已 mark），12 的孩子 17（已 mark），17 的孩子 25。把 25 改成 1：1 比父親 17 小，剪下來放進 root list；17 已經 mark，也剪下來；12 已經 mark，也剪下來；6 沒有 mark，把 6 mark 起來，停。下：root list 變成 2、7、1、17、12，min 指向 1，被剪下來的 17、12 的 mark 清掉，6 變成 mark。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">把 25 改成 1（青綠色＝已經 mark）</text>
+<line class="da" x1="100" y1="160" x2="95" y2="172"/>
+<line class="ln" x1="110" y1="160" x2="115" y2="172"/>
+<line class="da" x1="120.6" y1="123" x2="111.9" y2="137"/>
+<line class="ln" x1="134.4" y1="123" x2="143.1" y2="137"/>
+<line class="da" x1="146.1" y1="86.5" x2="135.2" y2="101.5"/>
+<line class="ln" x1="161.4" y1="86.5" x2="172.3" y2="101.5"/>
+<line class="ln" x1="173.9" y1="50.2" x2="161.8" y2="65.8"/>
+<line class="ln" x1="189.9" y1="50.2" x2="202" y2="65.8"/>
+<line class="dash" x1="194.9" y1="40" x2="267" y2="40"/>
+<circle class="fa" cx="90" cy="184" r="13"/>
+<text x="90" y="184" text-anchor="middle" dominant-baseline="central" class="k">25</text>
+<circle class="box" cx="120" cy="184" r="13"/>
+<text x="120" y="184" text-anchor="middle" dominant-baseline="central" class="k">21</text>
+<circle class="fk" cx="105" cy="148" r="13"/>
+<text x="105" y="148" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+<circle class="box" cx="150" cy="148" r="13"/>
+<text x="150" y="148" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<circle class="fk" cx="127.5" cy="112" r="13"/>
+<text x="127.5" y="112" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<circle class="box" cx="180" cy="112" r="13"/>
+<text x="180" y="112" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="box" cx="153.8" cy="76" r="13"/>
+<text x="153.8" y="76" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="210" cy="76" r="13"/>
+<text x="210" y="76" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="181.9" cy="40" r="13"/>
+<text x="181.9" y="40" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="280" cy="40" r="13"/>
+<text x="280" y="40" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<text x="300" y="70" text-anchor="end" dominant-baseline="central" class="sm ta">1 ＜ 17：剪</text>
+<text x="300" y="90" text-anchor="end" dominant-baseline="central" class="sm ta">17 有 mark：剪</text>
+<text x="300" y="110" text-anchor="end" dominant-baseline="central" class="sm ta">12 有 mark：剪</text>
+<text x="300" y="130" text-anchor="end" dominant-baseline="central" class="sm tk">6 沒有 mark：</text>
+<text x="300" y="148" text-anchor="end" dominant-baseline="central" class="sm tk">mark 6，停</text>
+<line class="dash" x1="10" y1="200" x2="350" y2="200"/>
+<text x="8" y="214" text-anchor="start" dominant-baseline="central" class="sm">結果：剪下來的三個都進 root list</text>
+<line class="ln" x1="30" y1="305" x2="30" y2="315"/>
+<line class="ln" x1="41.4" y1="267.8" x2="35.6" y2="280.2"/>
+<line class="ln" x1="52.6" y1="267.8" x2="58.4" y2="280.2"/>
+<line class="ln" x1="202" y1="269" x2="202" y2="279"/>
+<line class="ln" x1="248" y1="269" x2="248" y2="279"/>
+<line class="dash" x1="60" y1="256" x2="97" y2="256"/>
+<line class="dash" x1="123" y1="256" x2="143" y2="256"/>
+<line class="dash" x1="169" y1="256" x2="189" y2="256"/>
+<line class="dash" x1="215" y1="256" x2="235" y2="256"/>
+<circle class="box" cx="30" cy="328" r="13"/>
+<text x="30" y="328" text-anchor="middle" dominant-baseline="central" class="k">8</text>
+<circle class="fk" cx="30" cy="292" r="13"/>
+<text x="30" y="292" text-anchor="middle" dominant-baseline="central" class="k">6</text>
+<circle class="box" cx="64" cy="292" r="13"/>
+<text x="64" y="292" text-anchor="middle" dominant-baseline="central" class="k">9</text>
+<circle class="box" cx="47" cy="256" r="13"/>
+<text x="47" y="256" text-anchor="middle" dominant-baseline="central" class="k">2</text>
+<circle class="box" cx="110" cy="256" r="13"/>
+<text x="110" y="256" text-anchor="middle" dominant-baseline="central" class="k">7</text>
+<circle class="fa" cx="156" cy="256" r="13"/>
+<text x="156" y="256" text-anchor="middle" dominant-baseline="central" class="k">1</text>
+<circle class="box" cx="202" cy="292" r="13"/>
+<text x="202" y="292" text-anchor="middle" dominant-baseline="central" class="k">21</text>
+<circle class="fc" cx="202" cy="256" r="13"/>
+<text x="202" y="256" text-anchor="middle" dominant-baseline="central" class="k">17</text>
+<circle class="box" cx="248" cy="292" r="13"/>
+<text x="248" y="292" text-anchor="middle" dominant-baseline="central" class="k">15</text>
+<circle class="fc" cx="248" cy="256" r="13"/>
+<text x="248" y="256" text-anchor="middle" dominant-baseline="central" class="k">12</text>
+<line class="arw-a" x1="178" y1="234" x2="169.6" y2="241.1"/>
+<polygon class="ah-a" points="165,245 167.4,238.6 171.7,243.6"/>
+<text x="180" y="230" text-anchor="start" dominant-baseline="central" class="sm ta">min</text>
+</svg>
+<figcaption>虛線是被剪掉的邊。一個節點當孩子以後第二次失去孩子，就連它也剪掉，一路往上；遇到沒有 mark 的就 mark 它、停下來（根不用 mark）</figcaption>
+</figure>
+
+<p><strong>為什麼要 mark</strong>：一個節點失去兩個孩子就被剪掉，樹才不會變得太稀疏，度數才能保持 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
+<p><strong>delete</strong>：先 decrease-key 成 <span class="arithmatex">\(-\infty\)</span>，再 extract-min，均攤 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
+<h4 id="fibonacci">為什麼叫 Fibonacci</h4>
+<p>可以證明：度數 <span class="arithmatex">\(k\)</span> 的節點，它的子樹至少有 <span class="arithmatex">\(F_{k+2}\)</span> 個點（<span class="arithmatex">\(F\)</span> 是費氏數列 1, 1, 2, 3, 5, 8, …），而 <span class="arithmatex">\({F_{k+2}}\ge\phi^k\)</span>，<span class="arithmatex">\(\phi=\frac{1+\sqrt5}2\approx1.618\)</span>。所以 <span class="arithmatex">\(n\)</span> 個點的 heap，度數最多 <span class="arithmatex">\({\log_\phi n}=O(\lg n)\)</span>，整理用的表 <span class="arithmatex">\(A\)</span> 只要 <span class="arithmatex">\(O(\lg n)\)</span> 格。名字就是從這裡來的。</p>
+<p>均攤分析用的位能函數是 <span class="arithmatex">\({\Phi=t(H)+2m(H)}\)</span>：<span class="arithmatex">\(t\)</span> 是 root list 有幾棵樹，<span class="arithmatex">\(m\)</span> 是有幾個被 mark 的節點。insert 讓 <span class="arithmatex">\(t\)</span> 多 1，先存下一點位能，整理時拿來付；cascading cut 每剪掉一個被 mark 的節點，<span class="arithmatex">\(t\)</span> 多 1、<span class="arithmatex">\(m\)</span> 少 1，<span class="arithmatex">\(\Phi\)</span> 淨減 1，剛好付掉這一剪的成本。</p>
 <table>
 <thead>
 <tr>
@@ -13200,15 +14801,7 @@ C   D   F
 </tr>
 </tbody>
 </table>
-<p>Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 <span class="arithmatex">\(O(E+V\lg V)\)</span>。</p>
-<h4 id="decrease-key-root-list">decrease-key：剪下來放到 root list</h4>
-<p>把 x 的 key 改小之後，如果比父親 y 還小（違反 heap 順序）：</p>
-<ol>
-<li><strong>cut</strong>：把 x 從 y 剪下來，放到 root list，x 的 mark 清掉。</li>
-<li><strong>cascading cut</strong>：看 y——y 是根就停；y 沒被 mark → mark 它（記住它失去過一個孩子）；y 已經被 mark → 把 y 也剪到 root list，再對 y 的父親做同樣的事。</li>
-<li>更新最小值的指標。</li>
-</ol>
-<p><strong>為什麼要 mark</strong>：一個節點失去兩個孩子就被剪掉，樹才不會變得太稀疏，度數才能保持 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
+<p>Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 <span class="arithmatex">\({O(E+V\lg V)}\)</span>。</p>
 <div id="ex-104-q4-2"></div>
 
 <div class="admonition example">
@@ -13335,11 +14928,32 @@ C   D   F
 <li><strong>看 priority，是一個 min-heap</strong>：每個節點的 priority 都比孩子小，所以 priority <strong>最小的在根</strong>。</li>
 </ol>
 <p>名字就是 tree ＋ heap。（CLRS 習題 13-4 用 min-heap；有些課本用 max-heap，規則反過來，做法一樣。）</p>
+<figure class="fig">
+<svg viewBox="0 0 360 158" role="img" aria-label="一棵 treap，每個節點寫成 key:priority。根 C:1；左孩子 A:4，A 的右孩子 B:7；右孩子 E:2，E 的左孩子 D:5。看 key：A &lt; B &lt; C &lt; D &lt; E，是 BST。看 priority：每個節點都比孩子小，1 在最上面，是 min-heap。">
+<line class="ln" x1="180" y1="35" x2="60" y2="57"/>
+<line class="ln" x1="60" y1="83" x2="120" y2="105"/>
+<line class="ln" x1="300" y1="83" x2="240" y2="105"/>
+<line class="ln" x1="180" y1="35" x2="300" y2="57"/>
+<ellipse class="box" cx="60" cy="70" rx="24" ry="13"/>
+<text x="60" y="70" text-anchor="middle" dominant-baseline="central" class="k">A:4</text>
+<ellipse class="box" cx="120" cy="118" rx="24" ry="13"/>
+<text x="120" y="118" text-anchor="middle" dominant-baseline="central" class="k">B:7</text>
+<ellipse class="fa" cx="180" cy="22" rx="24" ry="13"/>
+<text x="180" y="22" text-anchor="middle" dominant-baseline="central" class="k">C:1</text>
+<ellipse class="box" cx="240" cy="118" rx="24" ry="13"/>
+<text x="240" y="118" text-anchor="middle" dominant-baseline="central" class="k">D:5</text>
+<ellipse class="box" cx="300" cy="70" rx="24" ry="13"/>
+<text x="300" y="70" text-anchor="middle" dominant-baseline="central" class="k">E:2</text>
+<text x="180" y="150" text-anchor="middle" dominant-baseline="central" class="sm">左右看 key；上下看 priority（越小越上面）</text>
+</svg>
+<figcaption>treap ＝ tree ＋ heap：key 決定左右，priority 決定上下</figcaption>
+</figure>
+
 <p><strong>為什麼要隨機的 priority</strong>：同一組 key 和 priority，treap 的形狀<strong>只有一種</strong>（priority 最小的當根，比它小的 key 去左邊、大的去右邊，兩邊再各自這樣做）。priority 隨機抽，就好像把 key 用隨機的順序插入 BST，<strong>期望高度 <span class="arithmatex">\(O(\log n)\)</span></strong>，不會長歪。</p>
-<h4 id="bst_1">插入：先照 BST 放，再往上轉</h4>
+<h4 id="bst_2">插入：先照 BST 放，再往上轉</h4>
 <ol>
 <li>照 key 走 BST，放在葉子的位置（暫時不管 priority）。</li>
-<li>如果它的 priority <strong>比父親小</strong>，違反 heap 的規則，就<strong>旋轉</strong>把它轉上去：<ul>
+<li>如果它的 priority <strong>比父親小</strong>，違反 heap 的規則，就<strong>旋轉</strong>（<a href="#u7-rot">7.1</a> 的圖）把它轉上去：<ul>
 <li>它是父親的<strong>左</strong>孩子 → 在父親<strong>右旋</strong>（right rotation）。</li>
 <li>它是父親的<strong>右</strong>孩子 → 在父親<strong>左旋</strong>（left rotation）。</li>
 </ul>
@@ -13347,7 +14961,7 @@ C   D   F
 <li>一直轉到父親的 priority 比它小，或它變成根。</li>
 </ol>
 <p><strong>旋轉不會破壞 BST 的順序</strong>：右旋時，x 是 y 的左孩子，x 轉上去、y 變成 x 的右孩子，原本 x 的右子樹（比 x 大、比 y 小）改掛到 y 的左邊。中序走訪的順序完全不變。</p>
-<h4 id="_43">刪除：把它轉到下面再拿掉</h4>
+<h4 id="_49">刪除：把它轉到下面再拿掉</h4>
 <p>要刪的節點有兩個孩子時，跟 <strong>priority 比較小的那個孩子</strong>旋轉（讓那個孩子上來當父親，heap 規則才會對），一直轉到它只剩一個孩子或沒有孩子，再直接拿掉。</p>
 <div id="ex-103-q8"></div>
 
@@ -13395,6 +15009,66 @@ C   D   F
 <li><strong>第 2 次旋轉</strong>：9 &lt; 23（父親 E），D 是左孩子 → 在 E <strong>右旋</strong>，D 上來，E 變成 D 的右孩子。</li>
 <li><strong>停</strong>：9 &gt; 7（父親 B），heap 的規則滿足了。</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 360 382" role="img" aria-label="103 Q8(1) 的過程。先照 key 走 BST：D 放在 C 的右孩子（紅色）。9 比父親 C 的 25 小，D 是右孩子，在 C 左旋，D 上去，C 變成 D 的左孩子。">
+<text x="8" y="12" text-anchor="start" dominant-baseline="central" class="sm">① 照 key 走 BST：D 放在 C 的右孩子</text>
+<line class="ln" x1="62.7" y1="86" x2="23.6" y2="98"/>
+<line class="ln" x1="219.1" y1="50" x2="62.7" y2="62"/>
+<line class="ln" x1="180" y1="122" x2="101.8" y2="134"/>
+<line class="ln" x1="101.8" y1="158" x2="140.9" y2="170"/>
+<line class="ln" x1="62.7" y1="86" x2="180" y2="98"/>
+<line class="ln" x1="219.1" y1="50" x2="258.2" y2="62"/>
+<line class="ln" x1="336.4" y1="122" x2="297.3" y2="134"/>
+<line class="ln" x1="258.2" y1="86" x2="336.4" y2="98"/>
+<ellipse class="box" cx="23.6" cy="110" rx="20" ry="12"/>
+<text x="23.6" y="110" text-anchor="middle" dominant-baseline="central" class="k">A:10</text>
+<ellipse class="box" cx="62.7" cy="74" rx="20" ry="12"/>
+<text x="62.7" y="74" text-anchor="middle" dominant-baseline="central" class="k">B:7</text>
+<ellipse class="box" cx="101.8" cy="146" rx="20" ry="12"/>
+<text x="101.8" y="146" text-anchor="middle" dominant-baseline="central" class="k">C:25</text>
+<ellipse class="fa" cx="140.9" cy="182" rx="20" ry="12"/>
+<text x="140.9" y="182" text-anchor="middle" dominant-baseline="central" class="k">D:9</text>
+<ellipse class="box" cx="180" cy="110" rx="20" ry="12"/>
+<text x="180" y="110" text-anchor="middle" dominant-baseline="central" class="k">E:23</text>
+<ellipse class="box" cx="219.1" cy="38" rx="20" ry="12"/>
+<text x="219.1" y="38" text-anchor="middle" dominant-baseline="central" class="k">G:4</text>
+<ellipse class="box" cx="258.2" cy="74" rx="20" ry="12"/>
+<text x="258.2" y="74" text-anchor="middle" dominant-baseline="central" class="k">H:5</text>
+<ellipse class="box" cx="297.3" cy="146" rx="20" ry="12"/>
+<text x="297.3" y="146" text-anchor="middle" dominant-baseline="central" class="k">I:73</text>
+<ellipse class="box" cx="336.4" cy="110" rx="20" ry="12"/>
+<text x="336.4" y="110" text-anchor="middle" dominant-baseline="central" class="k">K:65</text>
+<line class="dash" x1="10" y1="192" x2="350" y2="192"/>
+<text x="8" y="206" text-anchor="start" dominant-baseline="central" class="sm">② 9 ＜ 25（父親 C）：D 是右孩子，在 C 左旋</text>
+<line class="ln" x1="62.7" y1="280" x2="23.6" y2="292"/>
+<line class="ln" x1="219.1" y1="244" x2="62.7" y2="256"/>
+<line class="ln" x1="140.9" y1="352" x2="101.8" y2="364"/>
+<line class="ln" x1="180" y1="316" x2="140.9" y2="328"/>
+<line class="ln" x1="62.7" y1="280" x2="180" y2="292"/>
+<line class="ln" x1="219.1" y1="244" x2="258.2" y2="256"/>
+<line class="ln" x1="336.4" y1="316" x2="297.3" y2="328"/>
+<line class="ln" x1="258.2" y1="280" x2="336.4" y2="292"/>
+<ellipse class="box" cx="23.6" cy="304" rx="20" ry="12"/>
+<text x="23.6" y="304" text-anchor="middle" dominant-baseline="central" class="k">A:10</text>
+<ellipse class="box" cx="62.7" cy="268" rx="20" ry="12"/>
+<text x="62.7" y="268" text-anchor="middle" dominant-baseline="central" class="k">B:7</text>
+<ellipse class="box" cx="101.8" cy="376" rx="20" ry="12"/>
+<text x="101.8" y="376" text-anchor="middle" dominant-baseline="central" class="k">C:25</text>
+<ellipse class="fa" cx="140.9" cy="340" rx="20" ry="12"/>
+<text x="140.9" y="340" text-anchor="middle" dominant-baseline="central" class="k">D:9</text>
+<ellipse class="box" cx="180" cy="304" rx="20" ry="12"/>
+<text x="180" y="304" text-anchor="middle" dominant-baseline="central" class="k">E:23</text>
+<ellipse class="box" cx="219.1" cy="232" rx="20" ry="12"/>
+<text x="219.1" y="232" text-anchor="middle" dominant-baseline="central" class="k">G:4</text>
+<ellipse class="box" cx="258.2" cy="268" rx="20" ry="12"/>
+<text x="258.2" y="268" text-anchor="middle" dominant-baseline="central" class="k">H:5</text>
+<ellipse class="box" cx="297.3" cy="340" rx="20" ry="12"/>
+<text x="297.3" y="340" text-anchor="middle" dominant-baseline="central" class="k">I:73</text>
+<ellipse class="box" cx="336.4" cy="304" rx="20" ry="12"/>
+<text x="336.4" y="304" text-anchor="middle" dominant-baseline="central" class="k">K:65</text>
+</svg>
+<figcaption>② 之後 9 還是比父親 E 的 23 小，D 是左孩子，在 E 右旋，就是下面 (1) 的答案</figcaption>
+</figure>
 <figure class="fig">
 <svg viewBox="0 0 360 182" role="img" aria-label="插入 D:9 之後：B:7 的右孩子變成 D:9，D 的左孩子 C:25、右孩子 E:23；其他不變。">
 <line class="ln" x1="180" y1="33" x2="100" y2="53"/>
@@ -13473,7 +15147,7 @@ C   D   F
 </figure>
 <p>最後的樹，中序走訪是 A、B、C、D、E、F、G、H、I、K，照字母排好（BST 的規則還在）；每個節點的 priority 都比孩子小（heap 的規則也在）。</p>
 </div>
-<h4 id="_44">觀念小考</h4>
+<h4 id="_50">觀念小考</h4>
 <div class="mcq" data-ans="2">
 <p><strong>C-1.</strong> 用 min-heap 規則的 treap，根是哪一個節點？</p>
 <ol>
@@ -13624,7 +15298,7 @@ C   D   F
 </details>
 <h3 id="u7-drill">7.7 換數字練習</h3>
 <p>同一種題型換數字多做幾次，直到不用看筆記也算得出來。每題都附完整解答，答案都用程式驗算過；先自己算，再打開對答案。</p>
-<h4 id="b-tree">題型一：B-tree 依序插入</h4>
+<h4 id="b-tree_1">題型一：B-tree 依序插入</h4>
 <p><strong>做法</strong>：滿的節點有 <span class="arithmatex">\(2t-1\)</span> 個 key；往下走時遇到就先切開，中間的 key 搬到父親，根被切開時樹長高一層（<a href="#u7-2">7.2</a>）。</p>
 <p><strong>P-1.</strong> minimum degree <span class="arithmatex">\(t=2\)</span> 的 B-tree，從空樹開始依序插入 1, 2, 3, 4, 5, 6, 7, 8, 9, 10（照 CLRS：往下走時遇到滿的節點就先切開）。畫出最後的樹，過程中切開了幾次？</p>
 <details class="quiz">
@@ -13716,7 +15390,7 @@ C   D   F
 `-- [60 70 80]</code></pre>
 <p><strong>答案</strong>：共切開 <strong>2</strong> 次，樹高 1（根在第 0 層）。我用程式照 CLRS 的插入演算法跑過，也檢查了每個節點的 key 數和葉子都在同一層。</p>
 </details>
-<h4 id="binomial-heap_1">題型二：binomial heap 的形狀</h4>
+<h4 id="binomial-heap_2">題型二：binomial heap 的形狀</h4>
 <p><strong>做法</strong>：n 個節點的 heap 有哪些樹看 n 的二進位；union 就是二進位加法，每次進位連一次（<a href="#u7-3">7.3</a>）。</p>
 <p><strong>P-6.</strong> 13 個節點的 binomial heap 由哪幾棵 binomial tree 組成？共幾棵？最高的那棵高度多少？</p>
 <details class="quiz">

@@ -2066,9 +2066,126 @@ window.MathJax = {
 </tbody>
 </table>
 <h3 id="u3-0">3.0 觀念課：span、獨立、基底、維度</h3>
+<h4 id="_29">先複習：向量是一串數字，也是一支箭頭</h4>
+<p><span class="arithmatex">\(\mathbb R^2\)</span> 裡的向量是兩個數 <span class="arithmatex">\((x,y)\)</span>，畫成從原點指到點 <span class="arithmatex">\((x,y)\)</span> 的箭頭；<span class="arithmatex">\(\mathbb R^3\)</span> 的向量是三個數，<span class="arithmatex">\(\mathbb R^n\)</span> 的向量是 <span class="arithmatex">\(n\)</span> 個數。同一個向量有兩種看法：</p>
+<ul>
+<li><strong>一串數字</strong>：<span class="arithmatex">\(\mathbf u=(1,2)\)</span>，計算的時候用這個。</li>
+<li><strong>一支箭頭</strong>：往右 1、往上 2，想像的時候用這個。</li>
+</ul>
+<p>這個單元的所有觀念，只用到向量的兩種運算：</p>
+<ol>
+<li><strong>相加</strong>：對應的位置相加，<span class="arithmatex">\({(1,2)+(3,1)=(4,3)}\)</span>。畫成箭頭就是<strong>頭接尾</strong>：先走 <span class="arithmatex">\(\mathbf u\)</span>，再從它的終點接著走 <span class="arithmatex">\(\mathbf v\)</span>。</li>
+<li><strong>乘倍數</strong>（純量乘法）：每個位置都乘同一個數，<span class="arithmatex">\({2(2,1)=(4,2)}\)</span>。方向不變、長度變 2 倍；乘負數就反向。「純量」（scalar）就是一個普通的數，用來和向量區分。</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 360 196" style="max-width:440px" role="img" aria-label="左：u=(1,2) 加 v=(3,1)。先走 u 再從 u 的終點走 v，到達 (4,3)；先走 v 再走 u 也到同一點，所以 u+v=(4,3)。右：v=(2,1)、2v=(4,2)、−v=(−2,−1) 都在通過原點的同一條直線上。">
+<path class="ax" style="stroke-opacity:.38" d="M26,165 L26,36 M56,165 L56,36 M86,165 L86,36 M116,165 L116,36 M146,165 L146,36 M11,150 L173,150 M11,120 L173,120 M11,90 L173,90 M11,60 L173,60"/>
+<path class="ax" d="M11,150 L173,150 M26,165 L26,36"/>
+<path class="db" d="M56,90 L146,60"/>
+<path class="da" d="M116,120 L146,60"/>
+<path class="arw-a" d="M26,150 L52,98"/>
+<polygon class="ah-a" points="56,90 56.4,100.3 47.5,95.8"/>
+<path class="arw-b" d="M26,150 L107.5,122.8"/>
+<polygon class="ah-b" points="116,120 109,127.5 105.9,118.2"/>
+<path class="arw-c" d="M26,150 L138.8,65.4"/>
+<polygon class="ah-c" points="146,60 141.8,69.4 135.8,61.4"/>
+<text x="47" y="86" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="124" y="126" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="146" y="46" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u + v</text>
+<text x="101" y="64" text-anchor="middle" dominant-baseline="central" class="tb sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="142" y="90" text-anchor="start" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="90" y="176" text-anchor="middle" dominant-baseline="central">相加：頭接尾</text>
+<path class="ax" d="M190,98 L358,98 M272,154 L272,40"/>
+<path class="dash" d="M190,139 L358,55"/>
+<path class="arw-c" d="M268.9,91.7 L340.9,55.7"/>
+<polygon class="ah-c" points="348.9,51.7 343.1,60.2 338.6,51.3"/>
+<path class="arw-b" d="M272,98 L304,82"/>
+<polygon class="ah-b" points="312,78 306.2,86.5 301.7,77.6"/>
+<path class="arw-a" d="M272,98 L240,114"/>
+<polygon class="ah-a" points="232,118 237.8,109.5 242.3,118.4"/>
+<text x="338" y="42" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">2v</text>
+<text x="316" y="91" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="234" y="132" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−v</text>
+<text x="272" y="176" text-anchor="middle" dominant-baseline="central">乘倍數：同一條線上伸縮</text>
+</svg>
+<figcaption>左：u + v 就是「先走 u，再接著走 v」（虛線是另一種順序，終點一樣）。右：乘 2 變兩倍長、乘 −1 反向，乘倍數永遠留在 v 所在的那條直線上。</figcaption>
+</figure>
+
 <h4 id="span">線性組合與 span</h4>
 <p>向量 <span class="arithmatex">\(\mathbf v_1,\dots,\mathbf v_k\)</span> 的<strong>線性組合</strong>是 <span class="arithmatex">\(c_1\mathbf v_1+\cdots+c_k\mathbf v_k\)</span>（<span class="arithmatex">\(c_i\)</span> 是任意實數）。所有線性組合放在一起，叫做它們的 <strong>span</strong>：「用這些向量組得出來的所有向量」。</p>
-<p>3Blue1Brown 第 2 集的想法：每個 <span class="arithmatex">\(c_i\)</span> 是一個旋鈕，轉動所有旋鈕，箭頭的尖端能走到的所有地方，就是 span。在 <span class="arithmatex">\(\mathbb R^3\)</span> 裡想像：</p>
+<p>白話：線性組合就是「每個向量各拿幾份，加起來」。<span class="arithmatex">\(c_i\)</span> 叫做<strong>係數</strong>，可以是負數（反方向走）、0（不用它）或小數。</p>
+<p><strong>例</strong>：<span class="arithmatex">\(\mathbf u=(1,2)\)</span>、<span class="arithmatex">\(\mathbf v=(3,1)\)</span>。拿 2 份 <span class="arithmatex">\(\mathbf u\)</span>、1 份 <span class="arithmatex">\(\mathbf v\)</span>：</p>
+<div class="arithmatex">\[2\mathbf u+\mathbf v=(2,4)+(3,1)=(5,5)\]</div>
+<p>所以 <span class="arithmatex">\((5,5)\)</span> 是 <span class="arithmatex">\(\mathbf u\)</span>、<span class="arithmatex">\(\mathbf v\)</span> 的一個線性組合。畫成箭頭：沿著 <span class="arithmatex">\(\mathbf u\)</span> 走兩步，再接著走一步 <span class="arithmatex">\(\mathbf v\)</span>。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 222" style="max-width:440px" role="img" aria-label="u=(1,2)、v=(3,1)。沿 u 走兩次到 (2,4)，再走一次 v 到 (5,5)，所以 (5,5)=2u+v。虛線是先走 v 再走兩次 u，終點一樣。">
+<path class="ax" style="stroke-opacity:.38" d="M30,209.5 L30,42.1 M57,209.5 L57,42.1 M84,209.5 L84,42.1 M111,209.5 L111,42.1 M138,209.5 L138,42.1 M165,209.5 L165,42.1 M192,209.5 L192,42.1 M16.5,196 L200.1,196 M16.5,169 L200.1,169 M16.5,142 L200.1,142 M16.5,115 L200.1,115 M16.5,88 L200.1,88 M16.5,61 L200.1,61"/>
+<path class="ax" d="M16.5,196 L200.1,196 M30,209.5 L30,42.1"/>
+<path class="db" d="M30,196 L111,169"/>
+<path class="da" d="M111,169 L165,61"/>
+<path class="arw-a" d="M30,196 L53,150"/>
+<polygon class="ah-a" points="57,142 57.4,152.3 48.5,147.8"/>
+<path class="arw-a" d="M57,142 L80,96"/>
+<polygon class="ah-a" points="84,88 84.4,98.3 75.5,93.8"/>
+<path class="arw-b" d="M84,88 L156.5,63.8"/>
+<polygon class="ah-b" points="165,61 158,68.5 154.9,59.2"/>
+<path class="arw-c" d="M30,196 L158.6,67.4"/>
+<polygon class="ah-c" points="165,61 162.1,70.9 155.1,63.9"/>
+<text x="34.5" y="169" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="61.5" y="115" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="122.5" y="61.5" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="175" y="55" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">w</text>
+<text x="226" y="62" text-anchor="start" dominant-baseline="central" class="ta">u = (1, 2)</text>
+<text x="226" y="88" text-anchor="start" dominant-baseline="central" class="tb">v = (3, 1)</text>
+<text x="226" y="114" text-anchor="start" dominant-baseline="central" class="tc">w = (5, 5)</text>
+<text x="226" y="150" text-anchor="start" dominant-baseline="central" class="tc">w = 2u + v</text>
+<text x="226" y="172" text-anchor="start" dominant-baseline="central" class="sm">先走 2 個 u，</text>
+<text x="226" y="191" text-anchor="start" dominant-baseline="central" class="sm">再走 1 個 v</text>
+</svg>
+<figcaption>(5, 5) = 2u + v：沿著 u 走兩步，再接一步 v。虛線是先走 v、再走兩步 u，終點一樣。</figcaption>
+</figure>
+
+<p><strong>反過來問</strong>：<span class="arithmatex">\((5,5)\)</span> 要用幾份 <span class="arithmatex">\(\mathbf u\)</span>、幾份 <span class="arithmatex">\(\mathbf v\)</span>？令份數是 <span class="arithmatex">\(c_1\)</span>、<span class="arithmatex">\(c_2\)</span>：</p>
+<div class="arithmatex">\[c_1\begin{bmatrix}1\\2\end{bmatrix}+c_2\begin{bmatrix}3\\1\end{bmatrix}=\begin{bmatrix}5\\5\end{bmatrix}\]</div>
+<p>每個位置分開寫，就是單元 1 的方程組：</p>
+<div class="arithmatex">\[\begin{cases}c_1+3c_2=5\\2c_1+c_2=5\end{cases}\]</div>
+<p>第一式乘 2 減第二式：<span class="arithmatex">\(5c_2=5\)</span>，<span class="arithmatex">\(c_2=1\)</span>，再代回去 <span class="arithmatex">\(c_1=2\)</span>。<strong>「組不組得出來」永遠是解方程組</strong>：有解就組得出來，無解就組不出來。</p>
+<p>3Blue1Brown 第 2 集的想法：每個 <span class="arithmatex">\(c_i\)</span> 是一個旋鈕，轉動所有旋鈕，箭頭的尖端能走到的所有地方，就是 span。先看平面 <span class="arithmatex">\(\mathbb R^2\)</span>，只有這幾種情況：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 178" role="img" aria-label="三個小圖。左：只有一個向量 v，span 是通過原點的一條直線。中：w 和 v 平行，span 還是那條直線。右：u 和 v 不平行，各走整數步的格子已經鋪滿，span 是整個平面。">
+<path class="ax" d="M6,72 L114,72 M60,129 L60,15"/>
+<path class="lc" style="stroke-width:3;stroke-opacity:.55" d="M6,99 L114,45"/>
+<path class="arw-b" d="M60,72 L82,61"/>
+<polygon class="ah-b" points="90,57 84.2,65.5 79.7,56.6"/>
+<text x="92" y="45" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="60" y="145" text-anchor="middle" dominant-baseline="central">直線</text>
+<text x="60" y="164" text-anchor="middle" dominant-baseline="central" class="sm">span{v}</text>
+<path class="ax" d="M126,72 L234,72 M180,129 L180,15"/>
+<path class="lc" style="stroke-width:3;stroke-opacity:.55" d="M126,99 L234,45"/>
+<path class="arw-b" d="M180,72 L202,61"/>
+<polygon class="ah-b" points="210,57 204.2,65.5 199.7,56.6"/>
+<text x="212" y="45" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<path class="arw-a" d="M180,72 L165.5,79.2"/>
+<polygon class="ah-a" points="157.5,83.2 163.3,74.8 167.8,83.7"/>
+<text x="153.5" y="95.2" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">w</text>
+<text x="180" y="145" text-anchor="middle" dominant-baseline="central">還是直線</text>
+<text x="180" y="164" text-anchor="middle" dominant-baseline="central" class="sm">w 和 v 平行</text>
+<polygon class="rc" points="246,129 354,129 354,15 246,15"/>
+<path class="ax" style="stroke-opacity:.45" d="M279,129 L354,104 M246,115 L354,79 M246,90 L354,54 M246,65 L354,29 M246,40 L321,15 M246,30 L253.5,15 M246,105 L291,15 M271.5,129 L328.5,15 M309,129 L354,39 M346.5,129 L354,114"/>
+<path class="ax" d="M246,72 L354,72 M300,129 L300,15"/>
+<path class="arw-a" d="M300,72 L311,50"/>
+<polygon class="ah-a" points="315,42 315.4,52.3 306.5,47.8"/>
+<path class="arw-b" d="M300,72 L336.5,59.8"/>
+<polygon class="ah-b" points="345,57 338,64.5 334.9,55.2"/>
+<text x="307" y="38" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="335" y="69" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="300" y="145" text-anchor="middle" dominant-baseline="central">整個平面</text>
+<text x="300" y="164" text-anchor="middle" dominant-baseline="central" class="sm">u、v 不平行</text>
+</svg>
+<figcaption>綠色是 span。左：一個向量只能走自己的倍數，是一條直線。中：w 和 v 平行，沒有帶來新方向，還是同一條直線。右：u、v 不平行，各走整數步就鋪出斜格子，配上小數倍，整個平面都走得到。</figcaption>
+</figure>
+
+<p>（只有零向量的話，span 就只有原點 <span class="arithmatex">\(\{\mathbf 0\}\)</span> 一個點。）再到 <span class="arithmatex">\(\mathbb R^3\)</span> 裡想像：</p>
 <table>
 <thead>
 <tr>
@@ -2095,22 +2212,172 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
+<figure class="fig">
+<svg viewBox="0 0 360 250" style="max-width:420px" role="img" aria-label="立體圖：藍色的 a、b 不平行，張出一個通過原點的平面（綠色）。橘色的 c 不在這個平面上。a、b、c 三個的 span 是整個 R³。">
+<polygon class="fc" style="fill-opacity:.12;stroke-width:1.2" points="243.9,70.2 312.1,185.8 92.1,185.8 23.9,70.2"/>
+<path class="ax" d="M203.5,102.3 L108,171.6"/>
+<path class="ax" d="M40.4,128 L326.4,128"/>
+<path class="ax" d="M168,211.6 L168,26.8"/>
+<text x="102.5" y="175.5" text-anchor="middle" dominant-baseline="central" class="sm">x</text>
+<text x="337.4" y="128" text-anchor="middle" dominant-baseline="central" class="sm">y</text>
+<text x="168" y="15.8" text-anchor="middle" dominant-baseline="central" class="sm">z</text>
+<path class="arw-b" d="M168,128 L207.9,108.8"/>
+<polygon class="ah-b" points="216,104.9 210,113.3 205.7,104.3"/>
+<path class="arw-b" d="M168,128 L121.1,87.7"/>
+<polygon class="ah-b" points="114.3,81.8 124.4,83.9 117.9,91.5"/>
+<path class="dash" style="stroke-width:1.2" d="M168,128 L252,151.1"/>
+<path class="dash" style="stroke-width:1.2" d="M252,151.1 L252,34.5"/>
+<path class="lt" d="M168,128 L246,41.2"/>
+<polygon class="tt" points="252,34.5 249.7,44.5 242.3,37.9"/>
+<text x="226" y="102.9" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">a</text>
+<text x="104.3" y="77.8" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b</text>
+<text x="262" y="34.5" text-anchor="start" dominant-baseline="central" class="tt" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">c</text>
+<text x="282.1" y="171.8" text-anchor="end" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">a、b 的 span</text>
+</svg>
+<figcaption>a、b（藍）不平行，張出通過原點的平面（綠）。c（橘）不在這個平面上，帶來第三個方向，所以 a、b、c 的 span 是整個 R³。如果 c 也躺在綠色平面上，span 就還是那個平面。</figcaption>
+</figure>
+
+<p>規律：<strong>每多一個「帶來新方向」的向量，span 就多一個維度</strong>（點 → 線 → 面 → 整個空間）。新向量如果只是舊方向的組合，span 不會變大。</p>
 <p><strong>跟單元 1 的關係</strong>：把向量排成矩陣 <span class="arithmatex">\(A\)</span> 的欄，<span class="arithmatex">\(A\mathbf x\)</span> 就是各欄的線性組合（<a href="#u2-0">2.0</a>）。所以</p>
 <div class="arithmatex">\[A\mathbf x=\mathbf b\ \text{有解}\iff\mathbf b\ \text{在}\ A\ \text{各欄的 span 裡}\]</div>
 <p>「<span class="arithmatex">\(\mathbf p\)</span> 在不在 span 裡」的題目，就是解一個方程組。</p>
-<h4 id="_29">線性獨立：沒有多餘的向量</h4>
+<h4 id="_30">線性獨立：沒有多餘的向量</h4>
 <p>把向量一個一個加進來：如果每個新向量都帶來<strong>新的方向</strong>（不在前面那些向量的 span 裡），span 就一直變大，這組向量<strong>線性獨立</strong>。如果某個向量已經能用其他向量組出來，它就是多餘的，這組向量<strong>線性相依</strong>。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 180" role="img" aria-label="三個小圖。左：u、v 不平行，線性獨立。中：w=2u 和 u 平行，相依。右：w=(5,5)=2u+v，可以用 u、v 組出來，相依。">
+<path class="ax" d="M9.4,124 L122.5,124 M18,132.6 L18,21.4"/>
+<path class="arw-a" d="M18,124 L33,94"/>
+<polygon class="ah-a" points="37,86 37.4,96.3 28.5,91.8"/>
+<path class="arw-b" d="M18,124 L66.5,107.8"/>
+<polygon class="ah-b" points="75,105 68,112.5 64.9,103.2"/>
+<text x="77" y="117" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="29" y="83" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="60" y="150" text-anchor="middle" dominant-baseline="central" class="tc">獨立</text>
+<text x="60" y="168" text-anchor="middle" dominant-baseline="central" class="sm">u、v 不平行</text>
+<path class="ax" d="M129.4,124 L242.5,124 M138,132.6 L138,21.4"/>
+<path class="arw-a" d="M138,124 L153,94"/>
+<polygon class="ah-a" points="157,86 157.4,96.3 148.5,91.8"/>
+<path class="arw-c" d="M145,120.5 L179,52.5"/>
+<polygon class="ah-c" points="183,44.5 183.4,54.8 174.5,50.3"/>
+<text x="192" y="48" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">w</text>
+<text x="149" y="83" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="180" y="150" text-anchor="middle" dominant-baseline="central" class="ta">相依</text>
+<text x="180" y="168" text-anchor="middle" dominant-baseline="central" class="sm">w = 2u</text>
+<path class="ax" d="M249.4,124 L362.5,124 M258,132.6 L258,21.4"/>
+<path class="arw-a" d="M258,124 L273,94"/>
+<polygon class="ah-a" points="277,86 277.4,96.3 268.5,91.8"/>
+<path class="da" d="M277,86 L296,48"/>
+<path class="db" d="M296,48 L353,29"/>
+<path class="arw-b" d="M258,124 L306.5,107.8"/>
+<polygon class="ah-b" points="315,105 308,112.5 304.9,103.2"/>
+<path class="arw-c" d="M258,124 L346.6,35.4"/>
+<polygon class="ah-c" points="353,29 350.1,38.9 343.1,31.9"/>
+<text x="317" y="117" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="351" y="17" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">w</text>
+<text x="269" y="83" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="300" y="150" text-anchor="middle" dominant-baseline="central" class="ta">相依</text>
+<text x="300" y="168" text-anchor="middle" dominant-baseline="central" class="sm">w = 2u + v</text>
+</svg>
+<figcaption>左：兩個不平行的向量，誰都不是誰的倍數，獨立。中：w 只是 u 的 2 倍，多餘。右：w 可以用 2 個 u 加 1 個 v 組出來（虛線），也是多餘的。R² 裡放 3 個向量一定會有多餘的。</figcaption>
+</figure>
+
 <p>考試證明用的定義：</p>
 <div class="arithmatex">\[c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0\ \text{只有}\ c_1=\cdots=c_k=0\ \text{這組解}\]</div>
 <p>如果有不全為 0 的 <span class="arithmatex">\(c\)</span> 讓它等於 <span class="arithmatex">\(\mathbf 0\)</span>，就是相依：例如 <span class="arithmatex">\(2(1,2,0)-(2,4,0)=\mathbf 0\)</span>，所以 <span class="arithmatex">\((2,4,0)=2(1,2,0)\)</span> 是多餘的。</p>
-<p>用單元 1 的話說：向量排成 <span class="arithmatex">\(A\)</span> 的欄，<strong><span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 只有零解（沒有自由變數）⟺ 獨立</strong>。</p>
-<h4 id="_30">子空間、基底、維度</h4>
+<p><strong>為什麼「有多餘的」和「有不全為 0 的解」是同一件事</strong>：用上圖右邊的例子，<span class="arithmatex">\(\mathbf w=(5,5)=2\mathbf u+\mathbf v\)</span>。</p>
 <ul>
-<li><strong>子空間</strong>：一個集合，裡面的向量怎麼相加、怎麼乘倍數都不會跑出去。在 <span class="arithmatex">\(\mathbb R^3\)</span> 裡就是：<span class="arithmatex">\(\{\mathbf 0\}\)</span>、通過原點的直線、通過原點的平面、整個 <span class="arithmatex">\(\mathbb R^3\)</span>。<strong>沒通過原點的直線或平面不是子空間</strong>（<a href="#u3-1">3.1</a> 有圖）。任何一組向量的 span 都是子空間。</li>
-<li><strong>基底</strong>：一組<strong>線性獨立</strong>而且 <strong>span 整個空間</strong>的向量，「剛好夠用、沒有多餘」。</li>
-<li><strong>維度</strong>：基底裡有幾個向量，也就是「描述這個空間需要幾個參數」。平面是 2 維、直線是 1 維。同一個空間可以有很多組基底，但向量個數都一樣。</li>
+<li><strong>有多餘的 ⟹ 有不全為 0 的解</strong>：把 <span class="arithmatex">\(\mathbf w\)</span> 移到同一邊，<span class="arithmatex">\({2\mathbf u+\mathbf v-\mathbf w=\mathbf 0}\)</span>，係數 <span class="arithmatex">\((2,1,-1)\)</span> 不全為 0。</li>
+<li><strong>有不全為 0 的解 ⟹ 有多餘的</strong>：反過來，從 <span class="arithmatex">\({2\mathbf u+\mathbf v-\mathbf w=\mathbf 0}\)</span> 可以解出 <span class="arithmatex">\({\mathbf w=2\mathbf u+\mathbf v}\)</span>。只要某個係數不是 0，那個向量就能移項、除掉係數，寫成其他向量的組合。</li>
 </ul>
-<h4 id="_31">不只是箭頭：多項式、矩陣也是向量</h4>
+<p>所以定義說「只有全部係數都是 0，才湊得出 <span class="arithmatex">\(\mathbf 0\)</span>」，意思就是「沒有任何一個向量能用其他的組出來」。</p>
+<p>用單元 1 的話說：向量排成 <span class="arithmatex">\(A\)</span> 的欄，<strong><span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 只有零解（沒有自由變數）⟺ 獨立</strong>。</p>
+<p><strong>例</strong>：<span class="arithmatex">\(\mathbf u=(1,2)\)</span>、<span class="arithmatex">\(\mathbf v=(3,1)\)</span> 獨立嗎？解 <span class="arithmatex">\({c_1\mathbf u+c_2\mathbf v=\mathbf 0}\)</span>：</p>
+<div class="arithmatex">\[\begin{cases}c_1+3c_2=0\\2c_1+c_2=0\end{cases}\]</div>
+<p>第一式乘 2 減第二式：<span class="arithmatex">\(5c_2=0\)</span>，所以 <span class="arithmatex">\(c_2=0\)</span>，代回去 <span class="arithmatex">\(c_1=0\)</span>。只有零解，<strong>獨立</strong>，和上圖左邊一致：兩支箭頭不平行，誰都不是誰的倍數。</p>
+<h4 id="_31">子空間：加來加去、乘來乘去都跑不出去</h4>
+<p><span class="arithmatex">\(\mathbb R^n\)</span> 裡的一個集合 <span class="arithmatex">\(W\)</span>，如果同時滿足</p>
+<ul>
+<li><span class="arithmatex">\(W\)</span> 裡任兩個向量相加，結果還在 <span class="arithmatex">\(W\)</span> 裡；</li>
+<li><span class="arithmatex">\(W\)</span> 裡任何一個向量乘任何倍數，結果還在 <span class="arithmatex">\(W\)</span> 裡；</li>
+</ul>
+<p><span class="arithmatex">\(W\)</span> 就叫做<strong>子空間</strong>（subspace）。乘 0 倍會得到 <span class="arithmatex">\(\mathbf 0\)</span>，所以子空間一定包含原點。</p>
+<p><span class="arithmatex">\(\mathbb R^2\)</span> 的子空間只有三種：<span class="arithmatex">\(\{\mathbf 0\}\)</span>、通過原點的直線、整個 <span class="arithmatex">\(\mathbb R^2\)</span>。<span class="arithmatex">\(\mathbb R^3\)</span> 的有四種：<span class="arithmatex">\(\{\mathbf 0\}\)</span>、通過原點的直線、通過原點的平面、整個 <span class="arithmatex">\(\mathbb R^3\)</span>。<strong>沒通過原點的直線或平面不是子空間</strong>，第一象限、兩條座標軸合起來也不是（<a href="#u3-1">3.1</a> 有圖）。</p>
+<p><strong>任何一組向量的 span 都是子空間</strong>：兩個線性組合相加，還是線性組合；線性組合乘倍數，也還是線性組合。反過來，每個子空間也都是某幾個向量的 span（例如通過原點的平面，就是平面上兩個不平行向量的 span）。所以可以把子空間想成：<strong>通過原點、平平直直的線、面或整個空間</strong>。</p>
+<h4 id="_32">基底：剛好夠用，沒有多餘</h4>
+<p>子空間 <span class="arithmatex">\(V\)</span> 的<strong>基底</strong>（basis）是一組向量，同時滿足：</p>
+<ol>
+<li><strong>span 是整個 <span class="arithmatex">\(V\)</span></strong>：<span class="arithmatex">\(V\)</span> 裡每個向量都組得出來，夠用；</li>
+<li><strong>線性獨立</strong>：沒有多餘的向量。</li>
+</ol>
+<p>基底就像一套座標格子。下圖的兩組都是 <span class="arithmatex">\(\mathbb R^2\)</span> 的基底：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 190" style="max-width:440px" role="img" aria-label="左：標準基底 e1=(1,0)、e2=(0,1) 的方格。右：基底 b1=(2,1)、b2=(−1,1) 的斜格子。兩種格子都鋪滿整個平面。">
+<path class="ax" style="stroke-opacity:.5" d="M15,151.5 L15,16.5 M40,151.5 L40,16.5 M65,151.5 L65,16.5 M90,151.5 L90,16.5 M115,151.5 L115,16.5 M140,151.5 L140,16.5 M165,151.5 L165,16.5 M10,134 L170,134 M10,109 L170,109 M10,84 L170,84 M10,59 L170,59 M10,34 L170,34"/>
+<path class="ax" d="M10,84 L170,84 M90,151.5 L90,16.5"/>
+<path class="arw-a" d="M90,84 L106,84"/>
+<polygon class="ah-a" points="115,84 106,89 106,79"/>
+<path class="arw-b" d="M90,84 L90,68"/>
+<polygon class="ah-b" points="90,59 95,68 85,68"/>
+<text x="121" y="96" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁</text>
+<text x="84" y="49" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₂</text>
+<text x="90" y="172" text-anchor="middle" dominant-baseline="central">標準基底 e₁、e₂</text>
+<path class="ax" style="stroke-opacity:.5" d="M262.5,151.5 L190,79 M337.5,151.5 L202.5,16.5 M350,89 L277.5,16.5 M285,151.5 L350,119 M210,151.5 L350,81.5 M190,124 L350,44 M190,86.5 L330,16.5 M190,49 L255,16.5"/>
+<path class="ax" d="M190,84 L350,84 M270,151.5 L270,16.5"/>
+<path class="arw-a" d="M270,84 L312,63"/>
+<polygon class="ah-a" points="320,59 314.2,67.5 309.7,58.6"/>
+<path class="arw-b" d="M270,84 L251.4,65.4"/>
+<polygon class="ah-b" points="245,59 254.9,61.9 247.9,68.9"/>
+<text x="326" y="71" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₁</text>
+<text x="239" y="49" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₂</text>
+<text x="270" y="172" text-anchor="middle" dominant-baseline="central">另一組基底 b₁、b₂</text>
+</svg>
+<figcaption>兩組都是 R² 的基底。左邊是平常的方格；右邊是 b₁、b₂ 拉出來的斜格子。兩種格子都鋪滿整個平面，而且每個點都只落在一個「格子座標」上。</figcaption>
+</figure>
+
+<p>基底最重要的性質：<strong><span class="arithmatex">\(V\)</span> 裡每個向量的組法只有一種</strong>。假設 <span class="arithmatex">\(\mathbf x\)</span> 有兩種組法：</p>
+<div class="arithmatex">\[\mathbf x=a_1\mathbf b_1+a_2\mathbf b_2=c_1\mathbf b_1+c_2\mathbf b_2\]</div>
+<p>兩式相減得到 <span class="arithmatex">\({(a_1-c_1)\mathbf b_1+(a_2-c_2)\mathbf b_2=\mathbf 0}\)</span>。<span class="arithmatex">\(\mathbf b_1\)</span>、<span class="arithmatex">\(\mathbf b_2\)</span> 獨立，係數只能都是 0，所以 <span class="arithmatex">\(a_1=c_1\)</span>、<span class="arithmatex">\(a_2=c_2\)</span>，兩種組法其實是同一種。這組唯一的「份數」，就是 <span class="arithmatex">\(\mathbf x\)</span> 的<strong>座標</strong>（<a href="#u3-5">3.5</a>）。</p>
+<h4 id="_33">維度：需要幾個旋鈕</h4>
+<p>同一個空間可以有很多組基底（上圖就是兩組），但<strong>每一組的向量個數都一樣</strong>。這個個數叫做<strong>維度</strong>（dimension），記作 <span class="arithmatex">\(\dim V\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th>子空間</th>
+<th>一組基底</th>
+<th>維度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\{\mathbf 0\}\)</span></td>
+<td>沒有向量（空集合）</td>
+<td>0</td>
+</tr>
+<tr>
+<td>通過原點的直線</td>
+<td>直線上一個非零向量</td>
+<td>1</td>
+</tr>
+<tr>
+<td>通過原點的平面</td>
+<td>平面上兩個不平行的向量</td>
+<td>2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\mathbb R^n\)</span></td>
+<td><span class="arithmatex">\(\mathbf e_1,\dots,\mathbf e_n\)</span>（標準基底）</td>
+<td><span class="arithmatex">\(n\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>白話：維度就是「描述這個空間裡的一個點，需要幾個數」，也就是需要幾個旋鈕。標準基底 <span class="arithmatex">\(\mathbf e_i\)</span> 是第 <span class="arithmatex">\(i\)</span> 個位置是 1、其他是 0 的向量，例如 <span class="arithmatex">\(\mathbb R^3\)</span> 的 <span class="arithmatex">\({\mathbf e_2=(0,1,0)}\)</span>。</p>
+<p>在 <span class="arithmatex">\(n\)</span> 維的空間裡，有三個常用的結論（選擇題、是非題很常考）：</p>
+<ul>
+<li><strong>超過 <span class="arithmatex">\(n\)</span> 個向量，一定相依</strong>：例如 <span class="arithmatex">\(\mathbb R^2\)</span> 裡放 3 個向量，一定有一個是多餘的（上面獨立的圖，右邊那組）。</li>
+<li><strong>少於 <span class="arithmatex">\(n\)</span> 個向量，一定 span 不了整個空間</strong>：<span class="arithmatex">\(\mathbb R^3\)</span> 裡 2 個向量最多張出一個平面。</li>
+<li><strong>剛好 <span class="arithmatex">\(n\)</span> 個向量：獨立 ⟺ span 整個空間</strong>。兩個條件只要檢查一個，另一個自動成立。所以要判斷「<span class="arithmatex">\(n\)</span> 個向量是不是 <span class="arithmatex">\(\mathbb R^n\)</span> 的基底」，排成方陣算行列式（<a href="#u2-3">2.3</a>）就好：<span class="arithmatex">\(\det\ne0\)</span> 就是基底。</li>
+</ul>
+<h4 id="_34">不只是箭頭：多項式、矩陣也是向量</h4>
 <p>只要能相加、能乘倍數，就能當向量（3Blue1Brown 第 16 集）。考試常見：</p>
 <ul>
 <li><span class="arithmatex">\(P_3\)</span>（次數 <span class="arithmatex">\(\le3\)</span> 的多項式）：<span class="arithmatex">\(a+bx+cx^2+dx^3\)</span> 對應到 <span class="arithmatex">\((a,b,c,d)\)</span>，維度 4。<span class="arithmatex">\(P_n\)</span> 的維度是 <span class="arithmatex">\(n+1\)</span>。</li>
@@ -2126,7 +2393,7 @@ window.MathJax = {
 <li><strong>中文筆記（資工所考生整理）</strong>：<a href="https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter03/01.html">向量空間</a>、<a href="https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter03/02.html">子空間</a>、<a href="https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter03/03.html">生成與線性獨立</a>、<a href="https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter03/04.html">基底與維度</a>。</li>
 </ul>
 </div>
-<h4 id="_32">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_35">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\((1,2,3)\)</span>、<span class="arithmatex">\((2,4,6)\)</span>、<span class="arithmatex">\((0,1,1)\)</span> 的 span 是直線、平面還是 <span class="arithmatex">\(\mathbb R^3\)</span>？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -2171,6 +2438,60 @@ window.MathJax = {
 <li>條件是「<strong>齊次線性方程式</strong>」（等號右邊是 0，沒有平方、絕對值、變數相乘、常數項）的，一定是子空間。可以寫成「參數 × 固定向量」相加，也就是某些向量的 span。</li>
 <li>有常數、平方、「可逆」「不可逆」這類條件的，通常不是，<strong>舉一個反例</strong>就好。</li>
 </ul>
+<h4 id="_36">兩種常見的「不是」</h4>
+<p>含 <span class="arithmatex">\(\mathbf 0\)</span> 只是第一關，加法、乘倍數兩條都要檢查。下面兩個集合都含原點，卻都不是子空間：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 196" role="img" aria-label="左：第一象限含原點、加法封閉，但 u=(2,1) 乘 −1 變成 (−2,−1)，跑出第一象限。右：x 軸和 y 軸的聯集含原點、乘倍數封閉，但 u=(2,0) 加 v=(0,1.5) 得 (2,1.5)，不在任何一條軸上。">
+<polygon class="rb" points="92,92 173.2,92 173.2,22 92,22"/>
+<path class="ax" d="M10.8,92 L173.2,92 M92,150.8 L92,22"/>
+<path class="arw-b" d="M92,92 L140,68"/>
+<polygon class="ah-b" points="148,64 142.2,72.5 137.7,63.6"/>
+<path class="arw-a" d="M92,92 L44,116"/>
+<polygon class="ah-a" points="36,120 41.8,111.5 46.3,120.4"/>
+<text x="150" y="52" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="40" y="134" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−u</text>
+<text x="92" y="170" text-anchor="middle" dominant-baseline="central">第一象限</text>
+<text x="92" y="188" text-anchor="middle" dominant-baseline="central" class="sm">乘 −1 跑出去</text>
+<path class="ax" d="M188.8,92 L351.2,92 M270,150.8 L270,22"/>
+<path class="lb" style="stroke-width:7;stroke-opacity:.28" d="M188.8,92 L351.2,92 M270,150.8 L270,22"/>
+<path class="db" d="M326,92 L326,50"/>
+<path class="db" d="M270,50 L326,50"/>
+<path class="arw-b" d="M270,92 L317,92"/>
+<polygon class="ah-b" points="326,92 317,97 317,87"/>
+<path class="arw-b" d="M270,92 L270,59"/>
+<polygon class="ah-b" points="270,50 274.9,59 265.1,59"/>
+<path class="arw-a" d="M270,92 L318.8,55.4"/>
+<polygon class="ah-a" points="326,50 321.8,59.4 315.8,51.4"/>
+<text x="326" y="105" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u</text>
+<text x="261" y="50" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="328" y="37" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">u + v</text>
+<text x="270" y="170" text-anchor="middle" dominant-baseline="central">x 軸 ∪ y 軸</text>
+<text x="270" y="188" text-anchor="middle" dominant-baseline="central" class="sm">相加跑出去</text>
+</svg>
+<figcaption>兩個都含原點，但都不是子空間。左：第一象限（藍色）裡的 u 乘 −1，跑到第三象限。右：只有兩條座標軸（藍色粗線），u 在 x 軸、v 在 y 軸，u + v 卻兩條軸都不在。</figcaption>
+</figure>
+
+<h4 id="_37">證明「是子空間」的完整寫法</h4>
+<p><strong>例</strong>：證明 <span class="arithmatex">\(W=\{(x,y,z):x-2y+z=0\}\)</span> 是 <span class="arithmatex">\(\mathbb R^3\)</span> 的子空間。</p>
+<ol>
+<li><strong>含 <span class="arithmatex">\(\mathbf 0\)</span></strong>：<span class="arithmatex">\({0-2\cdot0+0=0}\)</span>，所以 <span class="arithmatex">\((0,0,0)\in W\)</span>。</li>
+<li>
+<p><strong>加法封閉</strong>：設 <span class="arithmatex">\({\mathbf u=(u_1,u_2,u_3)}\)</span>、<span class="arithmatex">\({\mathbf v=(v_1,v_2,v_3)}\)</span> 都在 <span class="arithmatex">\(W\)</span> 裡，也就是 <span class="arithmatex">\({u_1-2u_2+u_3=0}\)</span>、<span class="arithmatex">\({v_1-2v_2+v_3=0}\)</span>。把 <span class="arithmatex">\(\mathbf u+\mathbf v\)</span> 代進條件：</p>
+<div class="arithmatex">\[(u_1+v_1)-2(u_2+v_2)+(u_3+v_3)\]</div>
+<div class="arithmatex">\[=(u_1-2u_2+u_3)+(v_1-2v_2+v_3)\]</div>
+<div class="arithmatex">\[=0+0=0\]</div>
+<p>所以 <span class="arithmatex">\({\mathbf u+\mathbf v\in W}\)</span>。</p>
+</li>
+<li>
+<p><strong>乘倍數封閉</strong>：<span class="arithmatex">\({(cu_1)-2(cu_2)+(cu_3)}\)</span> <span class="arithmatex">\({=c(u_1-2u_2+u_3)=c\cdot0=0}\)</span>，所以 <span class="arithmatex">\({c\mathbf u\in W}\)</span>。</p>
+</li>
+</ol>
+<p>三條都成立，<span class="arithmatex">\(W\)</span> 是子空間。</p>
+<p><strong>套路</strong>：條件寫成「某個式子 <span class="arithmatex">\(=0\)</span>」，相加以後式子可以拆回兩個原本的式子，乘倍數以後可以提出 <span class="arithmatex">\(c\)</span>，所以結果還是 0。條件右邊如果是 1，這一步就會變成 <span class="arithmatex">\({1+1=2\ne1}\)</span>，證不下去，這時就該找反例。</p>
+<p><strong>更快的寫法</strong>：用條件把 <span class="arithmatex">\(z\)</span> 換掉，<span class="arithmatex">\(z=-x+2y\)</span>，所以</p>
+<div class="arithmatex">\[(x,y,z)=x(1,0,-1)+y(0,1,2)\]</div>
+<p><span class="arithmatex">\(W\)</span> 是兩個向量的 span，一定是子空間（<a href="#u3-0">3.0</a>）。</p>
+<h4 id="_38">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中正 113 Q2（10 分）</p>
 <div class="en-q" markdown="1">
@@ -2253,7 +2574,7 @@ window.MathJax = {
 <p><strong>怎麼解</strong>　對照三個條件：題目只給了第 1、2 條，少了第 3 條（乘倍數封閉）。找一個「含 <span class="arithmatex">\(\mathbf 0\)</span>、加法封閉，但乘倍數會跑出去」的集合。</p>
 <p><strong>詳解</strong>　<strong>錯（B）</strong>。反例：第一象限 <span class="arithmatex">\(\{(x,y):x\ge0,\ y\ge0\}\)</span>。它含 <span class="arithmatex">\(\mathbf 0\)</span>，兩個第一象限的向量相加還在第一象限，但 <span class="arithmatex">\((-1)(1,1)=(-1,-1)\)</span> 跑出去了。</p>
 </div>
-<h4 id="_33">換你試試</h4>
+<h4 id="_39">換你試試</h4>
 <p><strong>T-1.</strong> 判斷是不是 <span class="arithmatex">\(\mathbb R^3\)</span> 的子空間：(a) <span class="arithmatex">\(x+y+z=0\)</span>；(b) <span class="arithmatex">\(x+y+z=1\)</span>；(c) <span class="arithmatex">\(xy=0\)</span>；(d) <span class="arithmatex">\(x=2y\)</span> 且 <span class="arithmatex">\(z=0\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -2266,6 +2587,31 @@ window.MathJax = {
 <li><strong><span class="arithmatex">\(\mathbf p\)</span> 在 span 裡嗎？</strong> 解 <span class="arithmatex">\(c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf p\)</span>，也就是化簡 <span class="arithmatex">\([\mathbf v_1\ \cdots\ \mathbf v_k\mid\mathbf p]\)</span>。有解 ⟺ 在 span 裡。</li>
 <li><strong>快速結論</strong>：<span class="arithmatex">\(\mathbb R^n\)</span> 裡超過 <span class="arithmatex">\(n\)</span> 個向量一定相依；含零向量一定相依；兩個向量相依 ⟺ 互為倍數。</li>
 </ul>
+<h4 id="pivot_1">為什麼「每一欄都有 pivot」就是獨立</h4>
+<p><span class="arithmatex">\(\mathbf v_1,\dots,\mathbf v_k\)</span> 排成 <span class="arithmatex">\(A\)</span> 的欄，<span class="arithmatex">\({c_1\mathbf v_1+\cdots+c_k\mathbf v_k}\)</span> 就是 <span class="arithmatex">\(A\mathbf c\)</span>（<a href="#u2-0">2.0</a>：矩陣乘向量 ＝ 各欄的線性組合）。所以「只有 <span class="arithmatex">\(\mathbf c=\mathbf 0\)</span> 才湊得出 <span class="arithmatex">\(\mathbf 0\)</span>」就是「<span class="arithmatex">\(A\mathbf c=\mathbf 0\)</span> 只有零解」。化簡以後：</p>
+<ul>
+<li><strong>每一欄都有 pivot</strong>：沒有自由變數，只有零解 → <strong>獨立</strong>。</li>
+<li><strong>有一欄沒有 pivot</strong>：那個變數是自由的，令它是 1，就得到不全為 0 的解 → <strong>相依</strong>。解出來的 <span class="arithmatex">\(\mathbf c\)</span> 還直接告訴你誰是多餘的。</li>
+</ul>
+<h4 id="1">例 1：判斷獨立，並找出多餘的向量</h4>
+<p><span class="arithmatex">\(\mathbf v_1=(1,2,1)\)</span>、<span class="arithmatex">\(\mathbf v_2=(2,1,0)\)</span>、<span class="arithmatex">\(\mathbf v_3=(1,-1,-1)\)</span> 獨立嗎？</p>
+<p>排成欄，用第 1 列消掉下面的數：</p>
+<div class="arithmatex">\[\begin{bmatrix}1&amp;2&amp;1\\2&amp;1&amp;-1\\1&amp;0&amp;-1\end{bmatrix}\xrightarrow[R_3-R_1]{R_2-2R_1}\begin{bmatrix}1&amp;2&amp;1\\0&amp;-3&amp;-3\\0&amp;-2&amp;-2\end{bmatrix}\]</div>
+<p>第 2 列除以 <span class="arithmatex">\(-3\)</span> 得 <span class="arithmatex">\((0,1,1)\)</span>，再用它消掉第 3 列和第 1 列的 2：</p>
+<div class="arithmatex">\[\to\begin{bmatrix}1&amp;2&amp;1\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\xrightarrow{R_1-2R_2}\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>第 3 欄沒有 pivot，<strong>相依</strong>。寫回方程式：<span class="arithmatex">\({c_1-c_3=0}\)</span>、<span class="arithmatex">\({c_2+c_3=0}\)</span>。令 <span class="arithmatex">\(c_3=1\)</span>，得 <span class="arithmatex">\(c_1=1\)</span>、<span class="arithmatex">\(c_2=-1\)</span>：</p>
+<div class="arithmatex">\[\mathbf v_1-\mathbf v_2+\mathbf v_3=\mathbf 0\quad\Longrightarrow\quad\mathbf v_3=\mathbf v_2-\mathbf v_1\]</div>
+<p>代數字看：<span class="arithmatex">\({(2,1,0)-(1,2,1)=(1,-1,-1)}\)</span>，正是 <span class="arithmatex">\(\mathbf v_3\)</span>。三個向量其實都在 <span class="arithmatex">\(\mathbf v_1\)</span>、<span class="arithmatex">\(\mathbf v_2\)</span> 張出的平面上。</p>
+<h4 id="2-span">例 2：判斷在不在 span 裡</h4>
+<p>一樣用 <span class="arithmatex">\(\mathbf v_1=(1,2,1)\)</span>、<span class="arithmatex">\(\mathbf v_2=(2,1,0)\)</span>。</p>
+<p><strong>(a)</strong> <span class="arithmatex">\(\mathbf p=(3,3,1)\)</span> 在 span 裡嗎？化簡增廣矩陣 <span class="arithmatex">\([\,\mathbf v_1\ \mathbf v_2\mid\mathbf p\,]\)</span>：</p>
+<div class="arithmatex">\[\left[\begin{array}{cc|c}1&amp;2&amp;3\\2&amp;1&amp;3\\1&amp;0&amp;1\end{array}\right]\xrightarrow[R_3-R_1]{R_2-2R_1}\left[\begin{array}{cc|c}1&amp;2&amp;3\\0&amp;-3&amp;-3\\0&amp;-2&amp;-2\end{array}\right]\]</div>
+<p>第 2 列說 <span class="arithmatex">\(-3c_2=-3\)</span>，第 3 列說 <span class="arithmatex">\(-2c_2=-2\)</span>，都是 <span class="arithmatex">\(c_2=1\)</span>，沒有矛盾；再由第 1 列 <span class="arithmatex">\({c_1+2=3}\)</span> 得 <span class="arithmatex">\(c_1=1\)</span>。所以 <span class="arithmatex">\({\mathbf p=\mathbf v_1+\mathbf v_2}\)</span>，<strong>在</strong> span 裡。</p>
+<p><strong>(b)</strong> <span class="arithmatex">\(\mathbf q=(1,0,0)\)</span> 呢？</p>
+<div class="arithmatex">\[\left[\begin{array}{cc|c}1&amp;2&amp;1\\2&amp;1&amp;0\\1&amp;0&amp;0\end{array}\right]\xrightarrow[R_3-R_1]{R_2-2R_1}\left[\begin{array}{cc|c}1&amp;2&amp;1\\0&amp;-3&amp;-2\\0&amp;-2&amp;-1\end{array}\right]\]</div>
+<p>第 2 列說 <span class="arithmatex">\(c_2=\frac23\)</span>，第 3 列說 <span class="arithmatex">\(c_2=\frac12\)</span>，<strong>矛盾</strong>（繼續化簡會出現 <span class="arithmatex">\([\,0\ \ 0\mid\text{非零}\,]\)</span> 這種列），所以 <span class="arithmatex">\(\mathbf q\)</span> <strong>不在</strong> span 裡。</p>
+<p>用 rank 的說法：加上 <span class="arithmatex">\(\mathbf p\)</span> 這一欄，rank 還是 2 → 在 span 裡；加上 <span class="arithmatex">\(\mathbf q\)</span>，rank 從 2 變成 3 → 不在。</p>
+<h4 id="_40">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 108 Q5（10%）</p>
 <div class="en-q" markdown="1">
@@ -2361,7 +2707,7 @@ window.MathJax = {
 </table>
 <p>(3) 的三個座標向量排成欄，第 1、2 列都是 <span class="arithmatex">\((1,1,-2)\)</span>，兩列相同，行列式是 0，相依。確實 <span class="arithmatex">\(-\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}+3\begin{bmatrix}1&amp;1\\1&amp;0\end{bmatrix}+\begin{bmatrix}-2&amp;-2\\-2&amp;1\end{bmatrix}=0\)</span>。答案 <strong>(3)</strong>。</p>
 </div>
-<h4 id="_34">換你試試</h4>
+<h4 id="_41">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\((1,1,0)\)</span>、<span class="arithmatex">\((0,1,1)\)</span>、<span class="arithmatex">\((1,0,1)\)</span> 獨立嗎？<span class="arithmatex">\((1,2,3)\)</span> 用它們怎麼組？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -2375,6 +2721,28 @@ window.MathJax = {
 <li><strong>把基底補成整個空間的基底</strong>：加入不在 span 裡的向量（例如標準基底向量），用行列式或化簡確認獨立。</li>
 </ul>
 <p><strong>為什麼挑「原本的」pivot 欄</strong>：列運算不會改變「欄和欄之間的關係」。化簡後如果第 2 欄 ＝ <span class="arithmatex">\(-\)</span>第 1 欄，原本的矩陣也是第 2 欄 ＝ <span class="arithmatex">\(-\)</span>第 1 欄（因為 <span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 和 <span class="arithmatex">\(R\mathbf x=\mathbf 0\)</span> 的解一樣）。所以 <span class="arithmatex">\(R\)</span> 告訴你哪幾欄是多餘的，但基底要拿 <span class="arithmatex">\(A\)</span> 自己的欄。</p>
+<h4 id="1_1">例 1：用參數算維度</h4>
+<p><span class="arithmatex">\(W=\{(a,b,c):a+b+c=0\}\)</span>。條件只有一條，用它把 <span class="arithmatex">\(c\)</span> 換掉：<span class="arithmatex">\(c=-a-b\)</span>，</p>
+<div class="arithmatex">\[(a,b,c)=(a,\ b,\ -a-b)\]</div>
+<div class="arithmatex">\[=a(1,0,-1)+b(0,1,-1)\]</div>
+<p><span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 可以隨便選，是兩個旋鈕，所以 <span class="arithmatex">\(\dim W=2\)</span>（<span class="arithmatex">\(\mathbb R^3\)</span> 裡通過原點的平面），基底是 <span class="arithmatex">\(\{(1,0,-1),(0,1,-1)\}\)</span>。</p>
+<p>為什麼這兩個一定獨立：第 1 個位置只有 <span class="arithmatex">\((1,0,-1)\)</span> 有東西，第 2 個位置只有 <span class="arithmatex">\((0,1,-1)\)</span> 有東西。要湊出 <span class="arithmatex">\(\mathbf 0\)</span>，第 1 個位置逼 <span class="arithmatex">\(a=0\)</span>，第 2 個位置逼 <span class="arithmatex">\(b=0\)</span>。</p>
+<p><strong>算維度的捷徑</strong>：變數個數 <span class="arithmatex">\(-\)</span> 獨立條件的個數。這裡是 <span class="arithmatex">\({3-1=2}\)</span>。</p>
+<h4 id="2">例 2：從一堆向量挑出基底</h4>
+<p><span class="arithmatex">\(\mathbf v_1=(1,2,1)\)</span>、<span class="arithmatex">\(\mathbf v_2=(2,4,2)\)</span>、<span class="arithmatex">\(\mathbf v_3=(0,1,0)\)</span>、<span class="arithmatex">\(\mathbf v_4=(1,3,1)\)</span>。求 <span class="arithmatex">\(V=\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3,\mathbf v_4\}\)</span> 的一組基底。</p>
+<p>排成欄化簡：</p>
+<div class="arithmatex">\[\begin{bmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;3\\1&amp;2&amp;0&amp;1\end{bmatrix}\xrightarrow[R_3-R_1]{R_2-2R_1}\begin{bmatrix}1&amp;2&amp;0&amp;1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;0\end{bmatrix}=R\]</div>
+<p>pivot 在第 1、3 欄，所以<strong>基底是 <span class="arithmatex">\(\{\mathbf v_1,\mathbf v_3\}\)</span></strong>，<span class="arithmatex">\(\dim V=2\)</span>。<span class="arithmatex">\(R\)</span> 也告訴你多餘的向量怎麼組：</p>
+<ul>
+<li><span class="arithmatex">\(R\)</span> 的第 2 欄 <span class="arithmatex">\(=2\times\)</span> 第 1 欄，所以 <span class="arithmatex">\({\mathbf v_2=2\mathbf v_1}\)</span>；</li>
+<li><span class="arithmatex">\(R\)</span> 的第 4 欄 <span class="arithmatex">\(=\)</span> 第 1 欄 <span class="arithmatex">\(+\)</span> 第 3 欄，所以 <span class="arithmatex">\({\mathbf v_4=\mathbf v_1+\mathbf v_3}\)</span>。</li>
+</ul>
+<p><strong>為什麼不能拿 <span class="arithmatex">\(R\)</span> 的欄</strong>：<span class="arithmatex">\(V\)</span> 裡的向量都長成 <span class="arithmatex">\({a(1,2,1)+b(0,1,0)}\)</span> <span class="arithmatex">\({=(a,\ 2a+b,\ a)}\)</span>，第 1 和第 3 個位置一定相等。<span class="arithmatex">\(R\)</span> 的第 1 欄 <span class="arithmatex">\((1,0,0)\)</span> 不滿足，根本不在 <span class="arithmatex">\(V\)</span> 裡，當然不能當 <span class="arithmatex">\(V\)</span> 的基底。</p>
+<h4 id="3">例 3：補成整個空間的基底</h4>
+<p>把例 2 的 <span class="arithmatex">\(\{\mathbf v_1,\mathbf v_3\}\)</span> 補成 <span class="arithmatex">\(\mathbb R^3\)</span> 的基底。<span class="arithmatex">\(V\)</span> 是一個平面（第 1、3 個位置相等的向量），找一個不在平面上的向量，例如 <span class="arithmatex">\(\mathbf e_1=(1,0,0)\)</span>。三個排成欄算行列式（沿第 3 列展開）：</p>
+<div class="arithmatex">\[\det\begin{bmatrix}1&amp;0&amp;1\\2&amp;1&amp;0\\1&amp;0&amp;0\end{bmatrix}=1\cdot\det\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}=-1\ne0\]</div>
+<p>獨立，而且剛好 3 個，所以 <span class="arithmatex">\(\{\mathbf v_1,\mathbf v_3,\mathbf e_1\}\)</span> 是 <span class="arithmatex">\(\mathbb R^3\)</span> 的基底（<a href="#u3-0">3.0</a> 的結論：<span class="arithmatex">\(n\)</span> 維空間裡 <span class="arithmatex">\(n\)</span> 個獨立的向量就是基底）。幾何上就是 <a href="#u3-0">3.0</a> 的立體圖：一個平面，加上一支不在平面上的箭頭，就能到達整個空間。</p>
+<h4 id="_42">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中正 109 Q2（15%）</p>
 <div class="en-q" markdown="1">
@@ -2422,7 +2790,7 @@ window.MathJax = {
 <div class="arithmatex">\[\to\begin{bmatrix}1&amp;1&amp;2&amp;1\\0&amp;1&amp;0&amp;-1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{bmatrix}\xrightarrow{R_1-R_2-2R_3}\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;-1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{bmatrix}\]</div>
 <p>pivot 在第 1、2、3 欄：<strong>基底 <span class="arithmatex">\(\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}\)</span></strong>，<span class="arithmatex">\(\dim V=3\)</span>。</p>
 </div>
-<h4 id="_35">換你試試</h4>
+<h4 id="_43">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(W=\{(a,b,c,d):a+b=0,\ c=2d\}\)</span> 的維度和一組基底？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -2434,7 +2802,80 @@ window.MathJax = {
 <li><strong>column space</strong> <span class="arithmatex">\(C(A)\)</span>：<span class="arithmatex">\(A\)</span> 的各欄的 span，也就是「<span class="arithmatex">\(A\mathbf x\)</span> 能到達的所有地方」，也就是讓 <span class="arithmatex">\(A\mathbf x=\mathbf b\)</span> <strong>有解</strong>的所有 <span class="arithmatex">\(\mathbf b\)</span>。</li>
 <li><strong>null space</strong> <span class="arithmatex">\(N(A)\)</span>：被 <span class="arithmatex">\(A\)</span> 送到 <span class="arithmatex">\(\mathbf 0\)</span> 的所有向量，也就是 <span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 的所有解。</li>
 <li><strong>row space</strong>：<span class="arithmatex">\(A\)</span> 的各列的 span。</li>
+<li><strong>left null space</strong> <span class="arithmatex">\(N(A^T)\)</span>：<span class="arithmatex">\(A^T\mathbf y=\mathbf 0\)</span> 的所有解。考題比較少直接問，但「四大子空間」指的就是這四個。</li>
 </ul>
+<h4 id="_44">先用一個小例子看懂</h4>
+<p><span class="arithmatex">\(A=\begin{bmatrix}1&amp;1\\2&amp;2\end{bmatrix}\)</span>。兩欄都是 <span class="arithmatex">\((1,2)\)</span>，所以</p>
+<div class="arithmatex">\[A\mathbf x=x_1\begin{bmatrix}1\\2\end{bmatrix}+x_2\begin{bmatrix}1\\2\end{bmatrix}=(x_1+x_2)\begin{bmatrix}1\\2\end{bmatrix}\]</div>
+<p>不管輸入什麼 <span class="arithmatex">\(\mathbf x\)</span>，輸出都是 <span class="arithmatex">\((1,2)\)</span> 的倍數。一個一個看：</p>
+<ul>
+<li><strong>column space</strong>：所有輸出，也就是 <span class="arithmatex">\((1,2)\)</span> 的倍數，是輸出平面上的一條直線，1 維。所以 <span class="arithmatex">\({A\mathbf x=(3,6)}\)</span> 有解（在線上），<span class="arithmatex">\({A\mathbf x=(1,0)}\)</span> 無解（不在線上）。</li>
+<li><strong>null space</strong>：<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> ⟺ <span class="arithmatex">\({x_1+x_2=0}\)</span>，解是 <span class="arithmatex">\(t(-1,1)\)</span>，輸入平面上的一條直線，1 維。這條線上的點全部被送到原點。</li>
+<li><strong>row space</strong>：兩列 <span class="arithmatex">\((1,1)\)</span>、<span class="arithmatex">\((2,2)\)</span> 的 span，是 <span class="arithmatex">\((1,1)\)</span> 方向的直線，1 維。</li>
+<li><strong>left null space</strong>：<span class="arithmatex">\(A^T\mathbf y=\mathbf 0\)</span> ⟺ <span class="arithmatex">\({y_1+2y_2=0}\)</span>，解是 <span class="arithmatex">\(t(-2,1)\)</span>，1 維。</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 360 204" role="img" aria-label="A=[[1,1],[2,2]] 的四個子空間。左邊是輸入平面：row space 是 (1,1) 方向的直線，null space 是 (−1,1) 方向的直線，兩條互相垂直。右邊是輸出平面：column space 是 (1,2) 方向的直線，left null space 是 (−2,1) 方向的直線，也互相垂直。">
+<path class="ax" d="M10.8,88 L169.2,88 M90,158.4 L90,17.6"/>
+<path class="lb" d="M19.6,158.4 L160.4,17.6"/>
+<path class="la" d="M160.4,158.4 L19.6,17.6"/>
+<path class="ln" style="stroke-width:1.2" d="M96.4,81.6 L90,75.3 L83.6,81.6"/>
+<text x="62.5" y="141.9" text-anchor="start" dominant-baseline="central" class="tb sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">row space</text>
+<text x="42" y="56" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">N(A)</text>
+<path class="ax" d="M190.8,88 L349.2,88 M270,158.4 L270,17.6"/>
+<path class="lc" d="M234.8,158.4 L305.2,17.6"/>
+<path class="lt" d="M349.2,127.6 L190.8,48.4"/>
+<path class="ln" style="stroke-width:1.2" d="M274,80 L266,75.9 L262,84"/>
+<text x="311" y="24" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">C(A)</text>
+<text x="348.1" y="138.6" text-anchor="end" dominant-baseline="central" class="tt" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">N(Aᵀ)</text>
+<text x="90" y="176" text-anchor="middle" dominant-baseline="central">輸入 R²（x）</text>
+<text x="270" y="176" text-anchor="middle" dominant-baseline="central">輸出 R²（Ax）</text>
+<line class="arw" x1="158" y1="176" x2="193" y2="176"/>
+<polygon class="ah" points="202,176 193,180.9 193,171.1"/>
+<text x="180" y="194" text-anchor="middle" dominant-baseline="central" class="sm">乘 A</text>
+</svg>
+<figcaption>左（輸入）：row space（藍）和 null space（紅）互相垂直；紅線上的點都被送到 0。右（輸出）：所有 Ax 都落在 column space（綠）上；left null space（橘）和它垂直。</figcaption>
+</figure>
+
+<p>圖上看得出兩件事：</p>
+<ol>
+<li><strong>row space 和 null space 互相垂直</strong>：<span class="arithmatex">\({(1,1)\cdot(-1,1)=0}\)</span>。這不是巧合：<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 的意思是「<span class="arithmatex">\(A\)</span> 的每一列和 <span class="arithmatex">\(\mathbf x\)</span> 的內積都是 0」，也就是 <span class="arithmatex">\(\mathbf x\)</span> 和每一列都垂直（內積在 <a href="#u6-0">6.0</a>）。同理，column space 和 left null space 也互相垂直。</li>
+<li><strong>維度剛好分完</strong>：輸入有 2 個方向，1 個方向（row space）被送出去，變成 column space；另 1 個方向（null space）被壓成 <span class="arithmatex">\(\mathbf 0\)</span>。這就是下面的 rank–nullity：<span class="arithmatex">\({1+1=2}\)</span>。</li>
+</ol>
+<p>一般的 <span class="arithmatex">\(m\times n\)</span> 矩陣，rank 是 <span class="arithmatex">\(r\)</span> 的話（MIT Strang 教授的「四大子空間」圖）：</p>
+<table>
+<thead>
+<tr>
+<th>子空間</th>
+<th>住在哪裡</th>
+<th>維度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>row space</td>
+<td><span class="arithmatex">\(\mathbb R^n\)</span>（輸入）</td>
+<td><span class="arithmatex">\(r\)</span></td>
+</tr>
+<tr>
+<td>null space <span class="arithmatex">\(N(A)\)</span></td>
+<td><span class="arithmatex">\(\mathbb R^n\)</span>（輸入）</td>
+<td><span class="arithmatex">\({n-r}\)</span></td>
+</tr>
+<tr>
+<td>column space <span class="arithmatex">\(C(A)\)</span></td>
+<td><span class="arithmatex">\(\mathbb R^m\)</span>（輸出）</td>
+<td><span class="arithmatex">\(r\)</span></td>
+</tr>
+<tr>
+<td>left null space <span class="arithmatex">\(N(A^T)\)</span></td>
+<td><span class="arithmatex">\(\mathbb R^m\)</span>（輸出）</td>
+<td><span class="arithmatex">\({m-r}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>rank 到底是什麼</strong>：pivot 的個數 ＝ 真正有用（獨立）的欄有幾個 ＝ column space 的維度 ＝ row space 的維度。上面的例子兩欄一樣，只有一欄有用，rank 是 1。</p>
+<h4 id="_45">一般的矩陣：化簡以後讀答案</h4>
 <p>化簡成 RREF <span class="arithmatex">\(R\)</span> 以後，基底這樣讀：</p>
 <table>
 <thead>
@@ -2473,6 +2914,7 @@ window.MathJax = {
 </ul>
 <p>所以 column space 的基底要回去拿 <span class="arithmatex">\(A\)</span> 的欄，row space 可以直接用 <span class="arithmatex">\(R\)</span> 的列。中山 109 #11–#15 就是考這件事。</p>
 </div>
+<h4 id="_46">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中正 110 Q1（12 分）</p>
 <div class="en-q" markdown="1">
@@ -2565,7 +3007,7 @@ window.MathJax = {
 </table>
 </div>
 <p>學完這節，可以做 <a href="#u8-2">8.2</a> 的 C-3（中正 113 Q3，求 <span class="arithmatex">\(\mathbf u\mathbf v^T\)</span> 的 rank）。</p>
-<h4 id="_36">換你試試</h4>
+<h4 id="_47">換你試試</h4>
 <div class="exq">
 <p><strong>T-1.</strong>（中正 112 Q1(a)，2 分）單選題：選出<strong>正確</strong>的敘述。homogeneous linear system 是齊次方程組（右邊全是 0）。</p>
 <div class="en-q">
@@ -2609,17 +3051,78 @@ window.MathJax = {
 </ul>
 </details>
 <h3 id="u3-5">3.5 座標與換底</h3>
+<h4 id="_48">座標：用基底當格子</h4>
 <p><span class="arithmatex">\(B=\{\mathbf b_1,\dots,\mathbf b_n\}\)</span> 是基底，<span class="arithmatex">\(\mathbf v=c_1\mathbf b_1+\cdots+c_n\mathbf b_n\)</span>，則 <span class="arithmatex">\(\mathbf v\)</span> 相對於 <span class="arithmatex">\(B\)</span> 的<strong>座標</strong>是 <span class="arithmatex">\([\mathbf v]_B=(c_1,\dots,c_n)\)</span>。</p>
 <p><strong>座標就是一份配方</strong>（3Blue1Brown 第 13 集）：<span class="arithmatex">\([\mathbf v]_B=(3,-2)\)</span> 的意思是「拿 3 份 <span class="arithmatex">\(\mathbf b_1\)</span>、<span class="arithmatex">\(-2\)</span> 份 <span class="arithmatex">\(\mathbf b_2\)</span>，加起來就是 <span class="arithmatex">\(\mathbf v\)</span>」。同一個向量，換一組基底，配方就不一樣。</p>
+<p><strong>例</strong>：<a href="#u3-0">3.0</a> 圖裡的那組基底 <span class="arithmatex">\(B=\{\mathbf b_1,\mathbf b_2\}\)</span>，<span class="arithmatex">\(\mathbf b_1=(2,1)\)</span>、<span class="arithmatex">\(\mathbf b_2=(-1,1)\)</span>。向量 <span class="arithmatex">\(\mathbf v=(1,5)\)</span> 的 <span class="arithmatex">\(B\)</span> 座標是多少？</p>
+<p>解 <span class="arithmatex">\({c_1(2,1)+c_2(-1,1)=(1,5)}\)</span>，每個位置分開寫：</p>
+<div class="arithmatex">\[\begin{cases}2c_1-c_2=1\\c_1+c_2=5\end{cases}\]</div>
+<p>兩式相加 <span class="arithmatex">\(3c_1=6\)</span>，<span class="arithmatex">\(c_1=2\)</span>，<span class="arithmatex">\(c_2=3\)</span>。所以 <span class="arithmatex">\([\mathbf v]_B=(2,3)\)</span>：同一個點，用標準格子是「右 1、上 5」，用 <span class="arithmatex">\(B\)</span> 的格子是「<span class="arithmatex">\(\mathbf b_1\)</span> 走 2 步、<span class="arithmatex">\(\mathbf b_2\)</span> 走 3 步」。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 216" style="max-width:440px" role="img" aria-label="同一個點 v=(1,5)。左：標準格子，往右 1 步、往上 5 步。右：b1=(2,1)、b2=(−1,1) 的斜格子，沿 b1 走 2 步到 (4,2)，再沿 b2 走 3 步到 (1,5)，所以 B 座標是 (2,3)。">
+<path class="ax" style="stroke-opacity:.38" d="M22,173.2 L22,25.6 M46,173.2 L46,25.6 M70,173.2 L70,25.6 M94,173.2 L94,25.6 M118,173.2 L118,25.6 M142,173.2 L142,25.6 M7.6,160 L158.8,160 M7.6,136 L158.8,136 M7.6,112 L158.8,112 M7.6,88 L158.8,88 M7.6,64 L158.8,64 M7.6,40 L158.8,40"/>
+<path class="ax" d="M7.6,160 L158.8,160 M46,173.2 L46,25.6"/>
+<path class="da" d="M46,160 L70,160"/>
+<path class="db" d="M70,160 L70,40"/>
+<circle class="dot" cx="70" cy="160" r="2.4"/>
+<circle class="dot" cx="70" cy="136" r="2.4"/>
+<circle class="dot" cx="70" cy="112" r="2.4"/>
+<circle class="dot" cx="70" cy="88" r="2.4"/>
+<circle class="dot" cx="70" cy="64" r="2.4"/>
+<circle class="dot" cx="70" cy="40" r="2.4"/>
+<path class="arw-c" d="M46,160 L68.2,48.8"/>
+<polygon class="ah-c" points="70,40 73.1,49.8 63.4,47.9"/>
+<path class="arw-a" d="M46,160 L61,160"/>
+<polygon class="ah-a" points="70,160 61,164.9 61,155.1"/>
+<path class="arw-b" d="M46,160 L46,145"/>
+<polygon class="ah-b" points="46,136 51,145 41,145"/>
+<text x="74" y="172" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁</text>
+<text x="40" y="128" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₂</text>
+<text x="80" y="42" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<path class="ax" style="stroke-opacity:.5" d="M239.2,173.2 L187.6,121.6 M311.2,173.2 L187.6,49.6 M338.8,128.8 L235.6,25.6 M338.8,56.8 L307.6,25.6 M271.6,173.2 L338.8,139.6 M199.6,173.2 L338.8,103.6 M187.6,143.2 L338.8,67.6 M187.6,107.2 L338.8,31.6 M187.6,71.2 L278.8,25.6 M187.6,35.2 L206.8,25.6"/>
+<path class="ax" d="M187.6,160 L338.8,160 M226,173.2 L226,25.6"/>
+<path class="da" d="M226,160 L322,112"/>
+<path class="db" d="M322,112 L250,40"/>
+<circle class="dot" cx="274" cy="136" r="2.4"/>
+<circle class="dot" cx="322" cy="112" r="2.4"/>
+<circle class="dot" cx="298" cy="88" r="2.4"/>
+<circle class="dot" cx="274" cy="64" r="2.4"/>
+<circle class="dot" cx="250" cy="40" r="2.4"/>
+<path class="arw-c" d="M226,160 L248.2,48.8"/>
+<polygon class="ah-c" points="250,40 253.1,49.8 243.4,47.9"/>
+<path class="arw-a" d="M226,160 L266,140"/>
+<polygon class="ah-a" points="274,136 268.2,144.5 263.7,135.6"/>
+<path class="arw-b" d="M226,160 L208.4,142.4"/>
+<polygon class="ah-b" points="202,136 211.9,138.9 204.9,145.9"/>
+<text x="278" y="148" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₁</text>
+<text x="196" y="128" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₂</text>
+<text x="260" y="42" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v</text>
+<text x="91" y="200" text-anchor="middle" dominant-baseline="central">標準座標 (1, 5)</text>
+<text x="271" y="200" text-anchor="middle" dominant-baseline="central">B 座標 (2, 3)</text>
+</svg>
+<figcaption>同一個點 v。左：標準格子，e₁ 方向 1 步、e₂ 方向 5 步，座標 (1, 5)。右：B 的斜格子，b₁ 方向 2 步（紅虛線）、b₂ 方向 3 步（藍虛線），座標 (2, 3)。</figcaption>
+</figure>
+
+<p><span class="arithmatex">\([\mathbf v]_B\)</span> 習慣寫成直的：<span class="arithmatex">\([\mathbf v]_B=\begin{bmatrix}2\\3\end{bmatrix}\)</span>。標準基底 <span class="arithmatex">\(S=\{\mathbf e_1,\dots,\mathbf e_n\}\)</span> 的座標就是向量本身的數字，<span class="arithmatex">\({[\mathbf v]_S=(1,5)}\)</span>。</p>
+<h4 id="_49">轉移矩陣：在兩種座標之間翻譯</h4>
 <ul>
 <li><strong>求座標</strong>：解 <span class="arithmatex">\(c_1\mathbf b_1+\cdots+c_n\mathbf b_n=\mathbf v\)</span>，也就是化簡 <span class="arithmatex">\([\mathbf b_1\ \cdots\ \mathbf b_n\mid\mathbf v]\)</span>。</li>
 <li><strong>轉移矩陣</strong>：從 <span class="arithmatex">\(B\)</span> 到標準基底 <span class="arithmatex">\(S\)</span> 的轉移矩陣是 <span class="arithmatex">\(P_{B\to S}=[\mathbf b_1\ \cdots\ \mathbf b_n]\)</span>（基底向量直接排成欄），滿足 <span class="arithmatex">\([\mathbf v]_S=P_{B\to S}[\mathbf v]_B\)</span>。為什麼：<span class="arithmatex">\(P_{B\to S}[\mathbf v]_B=c_1\mathbf b_1+\cdots+c_n\mathbf b_n\)</span>，照著配方加起來，得到的就是 <span class="arithmatex">\(\mathbf v\)</span> 的標準座標。</li>
 <li><strong>反方向</strong>：<span class="arithmatex">\(P_{S\to B}=P_{B\to S}^{-1}\)</span>。</li>
 </ul>
+<p>用上面的例子走一遍。基底向量直接排成欄：</p>
+<div class="arithmatex">\[P_{B\to S}=\big[\,\mathbf b_1\ \ \mathbf b_2\,\big]=\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix}\]</div>
+<p>輸入 <span class="arithmatex">\(B\)</span> 座標 <span class="arithmatex">\((2,3)\)</span>。矩陣乘向量就是「第 1 欄乘 2、第 2 欄乘 3，加起來」（<a href="#u2-0">2.0</a>），剛好照著配方組出 <span class="arithmatex">\(\mathbf v\)</span> 的標準座標：</p>
+<div class="arithmatex">\[\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix}\begin{bmatrix}2\\3\end{bmatrix}=2\begin{bmatrix}2\\1\end{bmatrix}+3\begin{bmatrix}-1\\1\end{bmatrix}=\begin{bmatrix}1\\5\end{bmatrix}\]</div>
+<p>反方向用反矩陣（2×2 的口訣在 <a href="#u2-0">2.0</a>，行列式是 <span class="arithmatex">\({2\cdot1-(-1)\cdot1=3}\)</span>）：</p>
+<div class="arithmatex">\[P_{S\to B}=\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix}^{-1}=\frac13\begin{bmatrix}1&amp;1\\-1&amp;2\end{bmatrix}\]</div>
+<div class="arithmatex">\[P_{S\to B}\begin{bmatrix}1\\5\end{bmatrix}=\frac13\begin{bmatrix}1+5\\-1+10\end{bmatrix}=\begin{bmatrix}2\\3\end{bmatrix}\]</div>
+<p>又翻回 <span class="arithmatex">\(B\)</span> 座標 <span class="arithmatex">\((2,3)\)</span>。</p>
 <div class="admonition trap">
 <p class="admonition-title">方向不要搞反</p>
 <p>「from <span class="arithmatex">\(B\)</span> to <span class="arithmatex">\(S\)</span>」是<strong>輸入 <span class="arithmatex">\(B\)</span> 座標、輸出 <span class="arithmatex">\(S\)</span> 座標</strong>的矩陣，它的欄是「<span class="arithmatex">\(B\)</span> 的向量用 <span class="arithmatex">\(S\)</span> 座標寫」。記法：轉移矩陣乘在<strong>舊</strong>座標上，算出<strong>新</strong>座標。</p>
 </div>
+<h4 id="_50">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中正 111 Q3（10%）</p>
 <div class="en-q" markdown="1">
@@ -2655,14 +3158,14 @@ window.MathJax = {
 <p><strong>c) 詳解</strong></p>
 <div class="arithmatex">\[[\mathbf w]_B=P_{S\to B}\begin{bmatrix}5\\-3\\1\end{bmatrix}=\begin{bmatrix}-200-48+9\\65+15-3\\25+6-1\end{bmatrix}=\begin{bmatrix}-239\\77\\30\end{bmatrix}\]</div>
 </div>
-<h4 id="_37">換你試試</h4>
+<h4 id="_51">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(B=\{(1,1),(1,-1)\}\)</span>，求 <span class="arithmatex">\(P_{B\to S}\)</span>、<span class="arithmatex">\(P_{S\to B}\)</span>，以及 <span class="arithmatex">\((5,1)\)</span> 的 <span class="arithmatex">\(B\)</span> 座標。</p>
 <details class="quiz">
 <summary>看答案</summary>
 <p><span class="arithmatex">\(P_{B\to S}=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span>，<span class="arithmatex">\(P_{S\to B}=\frac1{-2}\begin{bmatrix}-1&amp;-1\\-1&amp;1\end{bmatrix}=\begin{bmatrix}\frac12&amp;\frac12\\\frac12&amp;-\frac12\end{bmatrix}\)</span>。</p>
 <p><span class="arithmatex">\([(5,1)]_B=(3,2)\)</span>。驗算：<span class="arithmatex">\({3(1,1)+2(1,-1)=(5,1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
-<h4 id="_38">觀念小考</h4>
+<h4 id="_52">觀念小考</h4>
 <div class="mcq" data-ans="3">
 <p><strong>C-1.</strong> 下面哪一個是 <span class="arithmatex">\(\mathbb R^3\)</span> 的子空間？</p>
 <ol>
@@ -2723,7 +3226,7 @@ window.MathJax = {
 <p class="admonition-title">一句話重點</p>
 <p>線性轉換就是「乘上一個矩陣」。要找這個矩陣，看<strong>基底向量被送到哪裡</strong>，把結果排成欄。題目給的如果是別的向量被送到哪裡，就把向量拆成那些向量的組合，或直接用公式 <span class="arithmatex">\({A=[\,T(\mathbf v_1)\ T(\mathbf v_2)\,][\,\mathbf v_1\ \mathbf v_2\,]^{-1}}\)</span>。</p>
 </div>
-<h4 id="_39">考卷上的英文</h4>
+<h4 id="_53">考卷上的英文</h4>
 <table>
 <thead>
 <tr>
@@ -2801,11 +3304,11 @@ window.MathJax = {
 </tbody>
 </table>
 <h3 id="u4-0">4.0 觀念課：轉換、矩陣、基底的去向</h3>
-<h4 id="_40">轉換：輸入一個向量，輸出一個向量</h4>
+<h4 id="_54">轉換：輸入一個向量，輸出一個向量</h4>
 <p><span class="arithmatex">\(T:\mathbb R^n\to\mathbb R^m\)</span> 讀作「<span class="arithmatex">\(T\)</span> 從 <span class="arithmatex">\(\mathbb R^n\)</span> 送到 <span class="arithmatex">\(\mathbb R^m\)</span>」：輸入一個 <span class="arithmatex">\(n\)</span> 維向量，輸出一個 <span class="arithmatex">\(m\)</span> 維向量，就像函數 <span class="arithmatex">\(f(x)\)</span> 輸入一個數、輸出一個數。輸出的向量叫做<strong>像</strong>（image）。</p>
 <p>例如 <span class="arithmatex">\(T{(x_1,x_2)}={(x_1+x_2,\ 2x_2)}\)</span> 是 <span class="arithmatex">\(\mathbb R^2\to\mathbb R^2\)</span>，<span class="arithmatex">\(T{(3,1)}={(4,2)}\)</span>：點 <span class="arithmatex">\({(3,1)}\)</span> 被搬到 <span class="arithmatex">\({(4,2)}\)</span>。</p>
 <p>3Blue1Brown 第 3 集建議這樣想：不要只看一個點，想像<strong>整個平面的每個點同時被搬家</strong>。平面上畫滿格子線，看格子被搬成什麼樣子。</p>
-<h4 id="_41">什麼叫「線性」</h4>
+<h4 id="_55">什麼叫「線性」</h4>
 <p>用看的（3Blue1Brown 的說法）：搬完以後</p>
 <ol>
 <li><strong>原點不動</strong>；</li>
@@ -2843,9 +3346,51 @@ window.MathJax = {
 <li>要說「不是線性」，舉一個反例就夠了。</li>
 </ol>
 <p><span class="arithmatex">\(T(\mathbf 0)=\mathbf 0\)</span> 只是<strong>必要條件</strong>：<span class="arithmatex">\(T{(x,y)}={(xy,\ y)}\)</span> 把原點送到原點，但 <span class="arithmatex">\({T(2,2)=(4,2)}\)</span>，<span class="arithmatex">\({2T(1,1)=(2,2)}\)</span>，兩個不一樣，所以不是線性。</p>
-<h4 id="_42">每個線性轉換都是一個矩陣</h4>
+<h4 id="_56">每個線性轉換都是一個矩陣</h4>
 <p><a href="#u2-0">2.0</a> 看過：矩陣的第 <span class="arithmatex">\(j\)</span> 欄，就是 <span class="arithmatex">\(\mathbf e_j\)</span> 被送到的位置。反過來也成立：<strong>任何線性轉換都是「乘上一個矩陣」</strong>。理由只有一行。任何向量都能拆成 <span class="arithmatex">\(\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2\)</span>，用線性的兩個條件：</p>
 <div class="arithmatex">\[T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,\big]\begin{bmatrix}x_1\\x_2\end{bmatrix}\]</div>
+<p>用前面的 <span class="arithmatex">\({T(x_1,x_2)=(x_1+x_2,\ 2x_2)}\)</span> 一步一步看。<span class="arithmatex">\(\mathbf x=(3,2)\)</span> 拆成 <span class="arithmatex">\({3\mathbf e_1+2\mathbf e_2}\)</span>：</p>
+<div class="arithmatex">\[T(3\mathbf e_1+2\mathbf e_2)=T(3\mathbf e_1)+T(2\mathbf e_2)\]</div>
+<div class="arithmatex">\[=3T(\mathbf e_1)+2T(\mathbf e_2)\]</div>
+<p>第一個等號用「先加再送 ＝ 先送再加」，第二個等號用「先放大再送 ＝ 先送再放大」。代入 <span class="arithmatex">\({T(\mathbf e_1)=(1,0)}\)</span>、<span class="arithmatex">\({T(\mathbf e_2)=(1,2)}\)</span>：</p>
+<div class="arithmatex">\[T(\mathbf x)=3(1,0)+2(1,2)=(5,4)\]</div>
+<p>和直接代公式 <span class="arithmatex">\({(3+2,\ 2\cdot2)=(5,4)}\)</span> 一樣。圖上看：<span class="arithmatex">\(\mathbf x\)</span> 在原本的格子是「<span class="arithmatex">\(\mathbf e_1\)</span> 方向走 3 步、<span class="arithmatex">\(\mathbf e_2\)</span> 方向走 2 步」；搬家以後，格子變成 <span class="arithmatex">\(T(\mathbf e_1)\)</span>、<span class="arithmatex">\(T(\mathbf e_2)\)</span> 拉出來的斜格子，<span class="arithmatex">\(T(\mathbf x)\)</span> 還是「走 3 步、走 2 步」，只是改在新的格子上走。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 214" style="max-width:440px" role="img" aria-label="T(x1,x2)=(x1+x2, 2x2)。左：原本的方格，x=(3,2) 是 e1 走 3 步、e2 走 2 步。右：T 把方格搬成斜格子，T(e1)=(1,0)、T(e2)=(1,2)，T(x)=(5,4) 是 T(e1) 走 3 步、T(e2) 走 2 步。">
+<path class="ax" style="stroke-opacity:.38" d="M22,157 L22,27 M47,157 L47,27 M72,157 L72,27 M97,157 L97,27 M122,157 L122,27 M147,157 L147,27 M5.8,142 L165.8,142 M5.8,117 L165.8,117 M5.8,92 L165.8,92 M5.8,67 L165.8,67 M5.8,42 L165.8,42"/>
+<path class="ax" d="M5.8,142 L165.8,142 M22,157 L22,27"/>
+<path class="da" d="M22,142 L97,142"/>
+<path class="db" d="M97,142 L97,92"/>
+<path class="arw-c" d="M22,142 L89.5,97"/>
+<polygon class="ah-c" points="97,92 92.3,101.1 86.8,92.9"/>
+<path class="arw-a" d="M22,142 L38,142"/>
+<polygon class="ah-a" points="47,142 38,146.9 38,137.1"/>
+<path class="arw-b" d="M22,142 L22,126"/>
+<polygon class="ah-b" points="22,117 26.9,126 17.1,126"/>
+<text x="47" y="155" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁</text>
+<text x="16" y="111" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₂</text>
+<text x="97" y="79" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">x</text>
+<path class="ax" style="stroke-opacity:.5" d="M185.8,74.5 L209.5,27 M185.8,124.5 L234.5,27 M194.5,157 L259.5,27 M219.5,157 L284.5,27 M244.5,157 L309.5,27 M269.5,157 L334.5,27 M294.5,157 L345.8,54.5 M319.5,157 L345.8,104.5 M344.5,157 L345.8,154.5 M185.8,142 L345.8,142 M185.8,92 L345.8,92 M185.8,42 L345.8,42"/>
+<path class="ax" d="M185.8,142 L345.8,142 M202,157 L202,27"/>
+<path class="da" d="M202,142 L277,142"/>
+<path class="db" d="M277,142 L327,42"/>
+<path class="arw-c" d="M202,142 L320,47.6"/>
+<polygon class="ah-c" points="327,42 323.1,51.5 316.9,43.8"/>
+<path class="arw-a" d="M202,142 L218,142"/>
+<polygon class="ah-a" points="227,142 218,146.9 218,137.1"/>
+<path class="arw-b" d="M202,142 L223,100"/>
+<polygon class="ah-b" points="227,92 227.4,102.3 218.5,97.8"/>
+<text x="227" y="155" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(e₁)</text>
+<text x="221" y="86" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(e₂)</text>
+<text x="327" y="29" text-anchor="middle" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(x)</text>
+<text x="91" y="182" text-anchor="middle" dominant-baseline="central">原本的格子</text>
+<text x="91" y="200" text-anchor="middle" dominant-baseline="central" class="sm">x = 3e₁ + 2e₂</text>
+<text x="271" y="182" text-anchor="middle" dominant-baseline="central">T 搬完以後</text>
+<text x="271" y="200" text-anchor="middle" dominant-baseline="central" class="sm">T(x) = 3T(e₁) + 2T(e₂)</text>
+</svg>
+<figcaption>T(x₁, x₂) = (x₁ + x₂, 2x₂)。左：x = (3, 2) 是「e₁ 走 3 步、e₂ 走 2 步」。右：格子被搬成 T(e₁)、T(e₂) 的斜格子，T(x) 還是「走 3 步、走 2 步」，只是換成新格子走，到達 (5, 4)。</figcaption>
+</figure>
+
 <p>所以只要知道<strong>基底向量去哪裡</strong>，就知道每個向量去哪裡。<span class="arithmatex">\(n\)</span> 維也一樣：</p>
 <div class="arithmatex">\[A=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)\,\big]\]</div>
 <p>這個 <span class="arithmatex">\(A\)</span> 叫做 <span class="arithmatex">\(T\)</span> 的<strong>標準矩陣</strong>（standard matrix），<span class="arithmatex">\(T(\mathbf x)=A\mathbf x\)</span>。<span class="arithmatex">\(T:\mathbb R^n\to\mathbb R^m\)</span> 的標準矩陣是 <span class="arithmatex">\(m\times n\)</span>：輸入幾維就有幾欄，輸出幾維每欄就有幾個數。</p>
@@ -2856,7 +3401,7 @@ window.MathJax = {
 <li><span class="arithmatex">\(T(\mathbf e_3)=T{(0,0,1)}={(2,-1)}\)</span></li>
 </ul>
 <p>排成欄：<span class="arithmatex">\(A=\begin{bmatrix}1&amp;0&amp;2\\0&amp;1&amp;-1\end{bmatrix}\)</span>，是 <span class="arithmatex">\(2\times3\)</span>。你會發現<strong>公式的係數直接抄成矩陣的每一列</strong>就是答案：第 1 列是 <span class="arithmatex">\(x_1+0x_2+2x_3\)</span> 的係數 <span class="arithmatex">\(1,0,2\)</span>。</p>
-<h4 id="_43">平面上常見的轉換</h4>
+<h4 id="_57">平面上常見的轉換</h4>
 <p>只要看 <span class="arithmatex">\(\mathbf e_1={(1,0)}\)</span> 和 <span class="arithmatex">\(\mathbf e_2={(0,1)}\)</span> 被送到哪裡，就能寫出矩陣。下圖用一個 F 字看每種轉換在做什麼（F 左右不對稱，翻面看得出來）：</p>
 <figure class="fig">
 <svg viewBox="0 0 340 320" style="max-width:400px" role="img" aria-label="灰色虛線是原本的 F，紅色是轉換以後的 F。逆時針轉 90 度：F 躺下來朝左。對 x 軸鏡射：F 上下顛倒。對 y=x 鏡射：F 躺下來朝右而且翻面。投影到 x 軸：整個 F 被壓扁成 x 軸上的一小段。">
@@ -2933,8 +3478,49 @@ window.MathJax = {
 </table>
 <p><strong>旋轉矩陣怎麼來的</strong>：<span class="arithmatex">\(\mathbf e_1\)</span> 在單位圓上 <span class="arithmatex">\(0^\circ\)</span> 的位置，逆時針轉 <span class="arithmatex">\(\theta\)</span> 以後到 <span class="arithmatex">\({(\cos\theta,\sin\theta)}\)</span>。<span class="arithmatex">\(\mathbf e_2\)</span> 本來在 <span class="arithmatex">\(90^\circ\)</span>，轉完在 <span class="arithmatex">\(90^\circ+\theta\)</span>，座標是 <span class="arithmatex">\({(\cos(90^\circ+\theta),\ \sin(90^\circ+\theta))}\)</span> <span class="arithmatex">\(={(-\sin\theta,\ \cos\theta)}\)</span>。兩個排成欄就是旋轉矩陣。<strong>順時針</strong>轉 <span class="arithmatex">\(\theta\)</span> 就是逆時針轉 <span class="arithmatex">\(-\theta\)</span>，矩陣是 <span class="arithmatex">\(\begin{bmatrix}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{bmatrix}\)</span>（中山 105 Q4 就是它，在 <a href="#u4-2">4.2</a>）。</p>
 <p><strong>投影矩陣怎麼來的</strong>：把 <span class="arithmatex">\(\mathbf x\)</span> 投影到單位向量 <span class="arithmatex">\(\mathbf u\)</span> 的方向，結果是 <span class="arithmatex">\((\mathbf u\cdot\mathbf x)\,\mathbf u\)</span>（<a href="#u6-2">6.2</a> 會細講）。<span class="arithmatex">\(\mathbf e_1\)</span> 的投影是 <span class="arithmatex">\({(\mathbf u\cdot\mathbf e_1)\mathbf u=u_1\mathbf u}\)</span>，<span class="arithmatex">\(\mathbf e_2\)</span> 的是 <span class="arithmatex">\(u_2\mathbf u\)</span>，排成欄就是 <span class="arithmatex">\(\mathbf u\mathbf u^T\)</span>。</p>
-<h4 id="_44">連續做兩個轉換 ＝ 矩陣相乘（右邊先做）</h4>
+<h4 id="_58">連續做兩個轉換 ＝ 矩陣相乘（右邊先做）</h4>
 <p>「先做 <span class="arithmatex">\(S\)</span>，再做 <span class="arithmatex">\(T\)</span>」是 <span class="arithmatex">\({T(S(\mathbf x))=[T]\,[S]\,\mathbf x}\)</span>。<strong>先做的寫在右邊</strong>，跟函數合成 <span class="arithmatex">\(f(g(x))\)</span> 先算 <span class="arithmatex">\(g\)</span> 一樣（3Blue1Brown 第 4 集）。順序通常不能換：<a href="#u2-0">2.0</a> 的兩個推移是一個例子，<a href="#u4-1">4.1</a> 的 T-2 會看到「先鏡射再轉」和「先轉再鏡射」也不一樣。</p>
+<p><strong>例</strong>：<span class="arithmatex">\(R\)</span> 是逆時針轉 90°，<span class="arithmatex">\(M\)</span> 是對 <span class="arithmatex">\(x\)</span> 軸鏡射（矩陣從上面的表查）：</p>
+<div class="arithmatex">\[R=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix},\qquad M=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\]</div>
+<ul>
+<li><strong>先轉再鏡射</strong>：<span class="arithmatex">\(MR=\begin{bmatrix}0&amp;-1\\-1&amp;0\end{bmatrix}\)</span>。點的去向 <span class="arithmatex">\({(x,y)\to(-y,x)\to(-y,-x)}\)</span>。</li>
+<li><strong>先鏡射再轉</strong>：<span class="arithmatex">\(RM=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\)</span>。點的去向 <span class="arithmatex">\({(x,y)\to(x,-y)\to(y,x)}\)</span>。</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 360 300" role="img" aria-label="上排：F 先逆時針轉 90 度，再對 x 軸鏡射，結果等於對 y=−x 鏡射。下排：F 先對 x 軸鏡射，再逆時針轉 90 度，結果等於對 y=x 鏡射。兩排的最後結果不一樣。">
+<text x="180" y="12" text-anchor="middle" dominant-baseline="central">先轉 90°，再對 x 軸鏡射</text>
+<path class="ax" d="M6.6,76 L105.4,76 M56,123.5 L56,28.5"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M56,76 L56,38 M56,38 L78.8,38 M56,57 L71.2,57"/>
+<text x="56" y="136" text-anchor="middle" dominant-baseline="central" class="sm">原本</text>
+<path class="ax" d="M130.6,76 L229.4,76 M180,123.5 L180,28.5"/>
+<path class="ln" style="stroke-opacity:.22;stroke-width:3.4;stroke-linecap:round" d="M180,76 L180,38 M180,38 L202.8,38 M180,57 L195.2,57"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M180,76 L142,76 M142,76 L142,53.2 M161,76 L161,60.8"/>
+<text x="180" y="136" text-anchor="middle" dominant-baseline="central" class="sm">① 轉 90° 之後</text>
+<path class="ax" d="M254.6,76 L353.4,76 M304,123.5 L304,28.5"/>
+<path class="ln" style="stroke-opacity:.22;stroke-width:3.4;stroke-linecap:round" d="M304,76 L304,38 M304,38 L326.8,38 M304,57 L319.2,57"/>
+<path class="lc" style="stroke-width:1.3" d="M351.5,123.5 L256.5,28.5"/>
+<text x="273.1" y="44.1" text-anchor="start" dominant-baseline="central" class="tc sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">y = −x</text>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M304,76 L266,76 M266,76 L266,98.8 M285,76 L285,91.2"/>
+<text x="304" y="136" text-anchor="middle" dominant-baseline="central" class="sm">② 再鏡射之後</text>
+<text x="180" y="162" text-anchor="middle" dominant-baseline="central">先對 x 軸鏡射，再轉 90°</text>
+<path class="ax" d="M6.6,226 L105.4,226 M56,273.5 L56,178.5"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M56,226 L56,188 M56,188 L78.8,188 M56,207 L71.2,207"/>
+<text x="56" y="286" text-anchor="middle" dominant-baseline="central" class="sm">原本</text>
+<path class="ax" d="M130.6,226 L229.4,226 M180,273.5 L180,178.5"/>
+<path class="ln" style="stroke-opacity:.22;stroke-width:3.4;stroke-linecap:round" d="M180,226 L180,188 M180,188 L202.8,188 M180,207 L195.2,207"/>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M180,226 L180,264 M180,264 L202.8,264 M180,245 L195.2,245"/>
+<text x="180" y="286" text-anchor="middle" dominant-baseline="central" class="sm">① 鏡射之後</text>
+<path class="ax" d="M254.6,226 L353.4,226 M304,273.5 L304,178.5"/>
+<path class="ln" style="stroke-opacity:.22;stroke-width:3.4;stroke-linecap:round" d="M304,226 L304,188 M304,188 L326.8,188 M304,207 L319.2,207"/>
+<path class="lc" style="stroke-width:1.3" d="M256.5,273.5 L351.5,178.5"/>
+<text x="334.9" y="194.2" text-anchor="end" dominant-baseline="central" class="tc sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">y = x</text>
+<path class="la" style="stroke-width:3.4;stroke-linecap:round" d="M304,226 L342,226 M342,226 L342,203.2 M323,226 L323,210.8"/>
+<text x="304" y="286" text-anchor="middle" dominant-baseline="central" class="sm">② 再轉 90° 之後</text>
+</svg>
+<figcaption>淡灰色是原本的 F，紅色是做完的樣子。上排：先轉再鏡射，最後是對 y = −x 鏡射。下排：先鏡射再轉，最後是對 y = x 鏡射。同樣兩個動作，順序不同，結果就不同。</figcaption>
+</figure>
+
+<p>兩個結果不一樣，<span class="arithmatex">\(MR\ne RM\)</span>：<span class="arithmatex">\(RM\)</span> 是「對 <span class="arithmatex">\(y=x\)</span> 鏡射」，<span class="arithmatex">\(MR\)</span> 是「對 <span class="arithmatex">\({y=-x}\)</span> 鏡射」。</p>
 <h4 id="kernel-range">kernel 和 range</h4>
 <ul>
 <li><strong>kernel</strong>（核，也寫成 <span class="arithmatex">\(\ker T\)</span> 或 <span class="arithmatex">\(\operatorname{Null}(T)\)</span>）：所有被送到 <span class="arithmatex">\(\mathbf 0\)</span> 的向量。就是 <span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> 的解，也就是 <span class="arithmatex">\(A\)</span> 的 null space。</li>
@@ -2953,7 +3539,7 @@ window.MathJax = {
 <li><strong>中文筆記（資工所考生整理）</strong>：<a href="https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter04/01.html">線性映射</a>、<a href="https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter04/03.html">矩陣表示法與換底公式</a>、<a href="https://saberliou.github.io/PrepareCSEMaster/LinearAlgebra/Chapter04/04.html">核空間與像集</a>。</li>
 </ul>
 </div>
-<h4 id="_45">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_59">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> 哪些是線性轉換？(a) <span class="arithmatex">\(T{(x,y)}={(2x-y,\ 3y)}\)</span>；(b) <span class="arithmatex">\(T{(x,y)}={(x,\ y+2)}\)</span>；(c) <span class="arithmatex">\(T{(x,y)}={(x^2,\ y)}\)</span>；(d) <span class="arithmatex">\(T{(x,y,z)}=x+y+z\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -2971,6 +3557,12 @@ window.MathJax = {
 <h3 id="u4-1">4.1 找標準矩陣</h3>
 <p>題目會用兩種方式告訴你 <span class="arithmatex">\(T\)</span>：</p>
 <p><strong>題型 1：給公式</strong> <span class="arithmatex">\(T{(x_1,x_2)}=(\dots)\)</span>。把每個輸出分量的係數抄成矩陣的一列；或代 <span class="arithmatex">\(\mathbf e_1\)</span>、<span class="arithmatex">\(\mathbf e_2\)</span>，把結果排成欄。兩種做法答案一樣。</p>
+<p><strong>為什麼兩種做法一樣</strong>：矩陣乘向量有兩種讀法。</p>
+<ul>
+<li><strong>欄的讀法</strong>：<span class="arithmatex">\(A\mathbf x\)</span> ＝ 各欄的組合，第 <span class="arithmatex">\(j\)</span> 欄乘 <span class="arithmatex">\(x_j\)</span>（<a href="#u2-0">2.0</a>）。代 <span class="arithmatex">\(\mathbf e_j\)</span> 只留下第 <span class="arithmatex">\(j\)</span> 欄，所以第 <span class="arithmatex">\(j\)</span> 欄就是 <span class="arithmatex">\(T(\mathbf e_j)\)</span>。</li>
+<li><strong>列的讀法</strong>：<span class="arithmatex">\(A\mathbf x\)</span> 的第 <span class="arithmatex">\(i\)</span> 個數 ＝ 第 <span class="arithmatex">\(i\)</span> 列和 <span class="arithmatex">\(\mathbf x\)</span> 對應位置相乘再相加。所以第 <span class="arithmatex">\(i\)</span> 列就是「第 <span class="arithmatex">\(i\)</span> 個輸出」的係數。</li>
+</ul>
+<p>例如 <span class="arithmatex">\({T(x_1,x_2)=(x_1-3x_2,\ 4x_1+x_2)}\)</span>：第 1 個輸出的係數是 <span class="arithmatex">\(1,-3\)</span>，第 2 個是 <span class="arithmatex">\(4,1\)</span>，抄成列得 <span class="arithmatex">\(\begin{bmatrix}1&amp;-3\\4&amp;1\end{bmatrix}\)</span>；代 <span class="arithmatex">\({\mathbf e_1}\)</span> 得 <span class="arithmatex">\({(1,4)}\)</span>、代 <span class="arithmatex">\({\mathbf e_2}\)</span> 得 <span class="arithmatex">\({(-3,1)}\)</span>，排成欄也是同一個矩陣。</p>
 <p><strong>題型 2：給「別的向量」被送到哪裡</strong>，例如只告訴你 <span class="arithmatex">\(T(\mathbf v_1)\)</span>、<span class="arithmatex">\(T(\mathbf v_2)\)</span>。有兩種做法：</p>
 <ul>
 <li><strong>做法一：拆向量。</strong> 把要算的向量（例如 <span class="arithmatex">\(\mathbf e_1\)</span>）寫成 <span class="arithmatex">\(c_1\mathbf v_1+c_2\mathbf v_2\)</span>，再用線性：<span class="arithmatex">\({T(\mathbf e_1)=c_1T(\mathbf v_1)+c_2T(\mathbf v_2)}\)</span>。</li>
@@ -2980,6 +3572,59 @@ window.MathJax = {
 <p>兩邊<strong>右乘</strong>反矩陣（<span class="arithmatex">\(\mathbf v\)</span> 排成的矩陣本來就在 <span class="arithmatex">\(A\)</span> 的右邊）：</p>
 <div class="arithmatex">\[A=\big[\,T(\mathbf v_1)\ \ T(\mathbf v_2)\,\big]\,\big[\,\mathbf v_1\ \ \mathbf v_2\,\big]^{-1}\]</div>
 <p><span class="arithmatex">\(\mathbf v_1\)</span>、<span class="arithmatex">\(\mathbf v_2\)</span> 必須線性獨立，反矩陣才存在；不獨立的話，資訊不夠決定 <span class="arithmatex">\(T\)</span>。</p>
+<h4 id="_60">為什麼可以「拆向量」：配方會被保留</h4>
+<p>線性轉換最好用的性質：<strong><span class="arithmatex">\(\mathbf x\)</span> 用什麼配方組出來，<span class="arithmatex">\(T(\mathbf x)\)</span> 就用同一個配方，從 <span class="arithmatex">\(T(\mathbf v_1)\)</span>、<span class="arithmatex">\(T(\mathbf v_2)\)</span> 組出來</strong>。</p>
+<div class="arithmatex">\[\mathbf x=c_1\mathbf v_1+c_2\mathbf v_2\]</div>
+<div class="arithmatex">\[\Longrightarrow\ T(\mathbf x)=c_1T(\mathbf v_1)+c_2T(\mathbf v_2)\]</div>
+<p><strong>例</strong>：已知 <span class="arithmatex">\({T(1,2)=(2,1)}\)</span>、<span class="arithmatex">\({T(1,1)=(1,1)}\)</span>，求標準矩陣。令 <span class="arithmatex">\({\mathbf v_1=(1,2)}\)</span>、<span class="arithmatex">\({\mathbf v_2=(1,1)}\)</span>。</p>
+<ol>
+<li><strong>拆 <span class="arithmatex">\(\mathbf e_1\)</span></strong>：解 <span class="arithmatex">\({c_1(1,2)+c_2(1,1)=(1,0)}\)</span>，也就是 <span class="arithmatex">\({c_1+c_2=1}\)</span>、<span class="arithmatex">\({2c_1+c_2=0}\)</span>，得 <span class="arithmatex">\(c_1=-1\)</span>、<span class="arithmatex">\(c_2=2\)</span>：<span class="arithmatex">\({\mathbf e_1=-\mathbf v_1+2\mathbf v_2}\)</span>。</li>
+<li><strong>照同一個配方</strong>：<span class="arithmatex">\({T(\mathbf e_1)=-(2,1)+2(1,1)=(0,1)}\)</span>。</li>
+<li><strong>拆 <span class="arithmatex">\(\mathbf e_2\)</span></strong>：同樣解出 <span class="arithmatex">\({\mathbf e_2=\mathbf v_1-\mathbf v_2}\)</span>，所以 <span class="arithmatex">\({T(\mathbf e_2)=(2,1)-(1,1)=(1,0)}\)</span>。</li>
+<li><strong>排成欄</strong>：<span class="arithmatex">\(A=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\)</span>。</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 360 214" style="max-width:440px" role="img" aria-label="左：v1=(1,2)、v2=(1,1)，e1=(1,0)=−v1+2v2。右：T(v1)=(2,1)、T(v2)=(1,1)，用同一個配方 T(e1)=−T(v1)+2T(v2)=(0,1)。">
+<path class="ax" style="stroke-opacity:.38" d="M30,163.5 L30,13.5 M60,163.5 L60,13.5 M90,163.5 L90,13.5 M120,163.5 L120,13.5 M150,163.5 L150,13.5 M13.5,150 L168,150 M13.5,120 L168,120 M13.5,90 L168,90 M13.5,60 L168,60 M13.5,30 L168,30"/>
+<path class="ax" d="M13.5,90 L168,90 M90,163.5 L90,13.5"/>
+<path class="da" d="M90,90 L60,150"/>
+<path class="db" d="M60,150 L120,90"/>
+<path class="arw-a" d="M90,90 L116,38"/>
+<polygon class="ah-a" points="120,30 120.4,40.3 111.5,35.8"/>
+<path class="arw-b" d="M90,90 L113.6,66.4"/>
+<polygon class="ah-b" points="120,60 117.1,69.9 110.1,62.9"/>
+<path class="arw-c" d="M90,90 L111,90"/>
+<polygon class="ah-c" points="120,90 111,95 111,85"/>
+<circle class="dot" cx="60" cy="150" r="2.4"/>
+<text x="114" y="24" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v₁</text>
+<text x="128" y="58" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">v₂</text>
+<text x="126" y="102" text-anchor="start" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁</text>
+<text x="66" y="160" text-anchor="start" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−v₁</text>
+<path class="ax" style="stroke-opacity:.38" d="M210,163.5 L210,13.5 M240,163.5 L240,13.5 M270,163.5 L270,13.5 M300,163.5 L300,13.5 M330,163.5 L330,13.5 M193.5,150 L348,150 M193.5,120 L348,120 M193.5,90 L348,90 M193.5,60 L348,60 M193.5,30 L348,30"/>
+<path class="ax" d="M193.5,90 L348,90 M270,163.5 L270,13.5"/>
+<path class="da" d="M270,90 L210,120"/>
+<path class="db" d="M210,120 L270,60"/>
+<path class="arw-a" d="M270,90 L322,64"/>
+<polygon class="ah-a" points="330,60 324.2,68.5 319.7,59.6"/>
+<path class="arw-b" d="M270,90 L293.6,66.4"/>
+<polygon class="ah-b" points="300,60 297.1,69.9 290.1,62.9"/>
+<path class="arw-c" d="M270,90 L270,69"/>
+<polygon class="ah-c" points="270,60 274.9,69 265.1,69"/>
+<circle class="dot" cx="210" cy="120" r="2.4"/>
+<text x="332" y="73" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(v₁)</text>
+<text x="306" y="52" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(v₂)</text>
+<text x="264" y="54" text-anchor="end" dominant-baseline="central" class="tc" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">T(e₁)</text>
+<text x="206" y="132" text-anchor="end" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−T(v₁)</text>
+<text x="90" y="182" text-anchor="middle" dominant-baseline="central">原本</text>
+<text x="90" y="201" text-anchor="middle" dominant-baseline="central" class="sm">e₁ = −v₁ + 2v₂</text>
+<text x="270" y="182" text-anchor="middle" dominant-baseline="central">T 之後</text>
+<text x="270" y="201" text-anchor="middle" dominant-baseline="central" class="sm">T(e₁) = −T(v₁) + 2T(v₂)</text>
+</svg>
+<figcaption>左：e₁ = −v₁ + 2v₂（先反著走一個 v₁，再走兩個 v₂）。右：T 之後照同一份配方走，就得到 T(e₁) = (0, 1)。</figcaption>
+</figure>
+
+<p>這個 <span class="arithmatex">\(A\)</span> 正是 <a href="#u4-0">4.0</a> 表裡的「對 <span class="arithmatex">\(y=x\)</span> 鏡射」：<span class="arithmatex">\((1,1)\)</span> 在直線 <span class="arithmatex">\(y=x\)</span> 上，鏡射後不動；<span class="arithmatex">\((1,2)\)</span> 被翻成 <span class="arithmatex">\((2,1)\)</span>。和題目給的兩個條件對得上。</p>
+<h4 id="_61">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 102 Q3(d)（5%）</p>
 <div class="en-q" markdown="1">
@@ -3049,7 +3694,7 @@ window.MathJax = {
 <div class="arithmatex">\[[S]=\begin{bmatrix}\cos180^\circ&amp;-\sin180^\circ\\\sin180^\circ&amp;\cos180^\circ\end{bmatrix}=\begin{bmatrix}-1&amp;0\\0&amp;-1\end{bmatrix}\]</div>
 <p>兩個一樣，答案<strong>對（A）</strong>。</p>
 </div>
-<h4 id="_46">換你試試</h4>
+<h4 id="_62">換你試試</h4>
 <p><strong>T-1.</strong> 求「投影到直線 <span class="arithmatex">\(y=2x\)</span>」的矩陣。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3065,6 +3710,68 @@ window.MathJax = {
 <p>這是<strong>對 <span class="arithmatex">\(y\)</span> 軸鏡射</strong>。順序反過來，<span class="arithmatex">\({\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}}\)</span>，是對 <span class="arithmatex">\(x\)</span> 軸鏡射。所以順序很重要。</p>
 </details>
 <h3 id="u4-2">4.2 旋轉矩陣與它的次方</h3>
+<h4 id="cossin">先複習：單位圓上的 cos、sin</h4>
+<p>從原點出發、長度 1、和 <span class="arithmatex">\(x\)</span> 軸正向夾角 <span class="arithmatex">\(\theta\)</span>（逆時針量）的箭頭，終點座標就是 <span class="arithmatex">\({(\cos\theta,\sin\theta)}\)</span>。這其實就是 cos、sin 的定義：<strong>cos 是終點的 <span class="arithmatex">\(x\)</span> 座標，sin 是 <span class="arithmatex">\(y\)</span> 座標</strong>。</p>
+<figure class="fig">
+<svg viewBox="0 0 340 250" style="max-width:400px" role="img" aria-label="單位圓。e1=(1,0) 逆時針轉 θ 到 (cos θ, sin θ)；e2=(0,1) 轉 θ 到 (−sin θ, cos θ)。">
+<path class="ax" d="M37,138 H305 M165,242 V14"/>
+<circle class="dash" cx="165" cy="138" r="96"/>
+<path class="dash" style="stroke-width:1.2" d="M248.1,90 V138"/>
+<line class="arw" x1="165" y1="138" x2="252" y2="138"/>
+<polygon class="ah" points="261,138 252,142.9 252,133.1"/>
+<line class="arw" x1="165" y1="138" x2="165" y2="51"/>
+<polygon class="ah" points="165,42 169.9,51 160.1,51"/>
+<line class="arw-a" x1="165" y1="138" x2="240.3" y2="94.5"/>
+<polygon class="ah-a" points="248.1,90 242.8,98.8 237.9,90.2"/>
+<line class="arw-b" x1="165" y1="138" x2="121.5" y2="62.7"/>
+<polygon class="ah-b" points="117,54.9 125.8,60.2 117.2,65.1"/>
+<path class="la" d="M199,138 A34,34 0 0 0 194.4,121"/>
+<path class="lb" d="M165,104 A34,34 0 0 0 148,108.6"/>
+<text x="211" y="126" text-anchor="middle" dominant-baseline="central" class="ta">θ</text>
+<text x="151" y="91" text-anchor="middle" dominant-baseline="central" class="tb">θ</text>
+<text x="265" y="151" text-anchor="start" dominant-baseline="central" class="sm">e₁</text>
+<text x="173" y="36" text-anchor="start" dominant-baseline="central" class="sm">e₂</text>
+<text x="230.1" y="74" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">(cos θ, sin θ)</text>
+<text x="111" y="42.9" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">(−sin θ, cos θ)</text>
+<text x="206.6" y="152" text-anchor="middle" dominant-baseline="central" class="sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">cos θ</text>
+<text x="254.1" y="114" text-anchor="start" dominant-baseline="central" class="sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">sin θ</text>
+</svg>
+<figcaption>半徑 1 的圓。紅：e₁ 逆時針轉 θ，終點 (cos θ, sin θ)，橫的長度是 cos θ、直的高度是 sin θ。藍：e₂ 本來在 90°，轉完在 90° + θ，終點 (−sin θ, cos θ)。</figcaption>
+</figure>
+
+<p>所以逆時針轉 <span class="arithmatex">\(\theta\)</span> 的時候：</p>
+<ul>
+<li><span class="arithmatex">\(\mathbf e_1=(1,0)\)</span> 本來在 <span class="arithmatex">\(0^\circ\)</span>，轉完在 <span class="arithmatex">\(\theta\)</span>，到 <span class="arithmatex">\({(\cos\theta,\sin\theta)}\)</span>；</li>
+<li><span class="arithmatex">\(\mathbf e_2=(0,1)\)</span> 本來在 <span class="arithmatex">\(90^\circ\)</span>，轉完在 <span class="arithmatex">\({90^\circ+\theta}\)</span>，到 <span class="arithmatex">\({(-\sin\theta,\cos\theta)}\)</span>。圖上看：藍色箭頭就是紅色箭頭再轉 <span class="arithmatex">\(90^\circ\)</span>，兩個座標交換、前面那個變號。</li>
+</ul>
+<p>兩個排成欄，就是旋轉矩陣（<a href="#u4-0">4.0</a> 的表）。</p>
+<p><strong>常用角度</strong>：只要記 <span class="arithmatex">\(30^\circ\)</span>、<span class="arithmatex">\(45^\circ\)</span>、<span class="arithmatex">\(60^\circ\)</span>，其他角度用象限決定正負號。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\theta\)</span></th>
+<th><span class="arithmatex">\(30^\circ\)</span></th>
+<th><span class="arithmatex">\(45^\circ\)</span></th>
+<th><span class="arithmatex">\(60^\circ\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\cos\theta\)</span></td>
+<td><span class="arithmatex">\(\frac{\sqrt3}2\)</span></td>
+<td><span class="arithmatex">\(\frac{\sqrt2}2\)</span></td>
+<td><span class="arithmatex">\(\frac12\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sin\theta\)</span></td>
+<td><span class="arithmatex">\(\frac12\)</span></td>
+<td><span class="arithmatex">\(\frac{\sqrt2}2\)</span></td>
+<td><span class="arithmatex">\(\frac{\sqrt3}2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>例如 <span class="arithmatex">\({150^\circ=180^\circ-30^\circ}\)</span> 在第二象限（<span class="arithmatex">\(x\)</span> 負、<span class="arithmatex">\(y\)</span> 正）：<span class="arithmatex">\({\cos150^\circ=-\frac{\sqrt3}2}\)</span>、<span class="arithmatex">\({\sin150^\circ=\frac12}\)</span>。<span class="arithmatex">\({330^\circ=360^\circ-30^\circ}\)</span> 在第四象限（<span class="arithmatex">\(x\)</span> 正、<span class="arithmatex">\(y\)</span> 負）：<span class="arithmatex">\({\cos330^\circ=\frac{\sqrt3}2}\)</span>、<span class="arithmatex">\({\sin330^\circ=-\frac12}\)</span>。</p>
+<h4 id="_63">旋轉矩陣的次方</h4>
 <p><strong>想法</strong>：轉 <span class="arithmatex">\(\theta\)</span> 再轉 <span class="arithmatex">\(\theta\)</span>，就是轉 <span class="arithmatex">\(2\theta\)</span>；轉 <span class="arithmatex">\(n\)</span> 次就是轉 <span class="arithmatex">\(n\theta\)</span>。用 <span class="arithmatex">\(R(\theta)\)</span> 表示逆時針轉 <span class="arithmatex">\(\theta\)</span> 的矩陣：</p>
 <div class="arithmatex">\[R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}\]</div>
 <div class="arithmatex">\[R(\theta)^n=R(n\theta)\]</div>
@@ -3075,7 +3782,42 @@ window.MathJax = {
 <li><strong>找週期</strong>：找最小的 <span class="arithmatex">\(k\)</span>，讓 <span class="arithmatex">\(k\theta\)</span> 是 <span class="arithmatex">\(360^\circ\)</span> 的倍數，這時 <span class="arithmatex">\(A^k=I\)</span>（轉一整圈回到原位）。</li>
 <li><strong>次方取餘數</strong>：<span class="arithmatex">\(n\)</span> 除以 <span class="arithmatex">\(k\)</span> 的餘數是 <span class="arithmatex">\(r\)</span>，<span class="arithmatex">\(A^n=A^r\)</span>。也可以直接算 <span class="arithmatex">\(n\theta\)</span>，減掉 <span class="arithmatex">\(360^\circ\)</span> 的倍數。</li>
 </ol>
-<p>常用的值：<span class="arithmatex">\(\cos30^\circ=\frac{\sqrt3}2\)</span>、<span class="arithmatex">\(\sin30^\circ=\frac12\)</span>；<span class="arithmatex">\(\cos60^\circ=\frac12\)</span>、<span class="arithmatex">\(\sin60^\circ=\frac{\sqrt3}2\)</span>；<span class="arithmatex">\(\cos45^\circ=\sin45^\circ=\frac{\sqrt2}2\)</span>。</p>
+<p><strong>為什麼會有週期</strong>：例如 <span class="arithmatex">\(A\)</span> 是轉 <span class="arithmatex">\(45^\circ\)</span> 的矩陣，<span class="arithmatex">\({\cos45^\circ=\sin45^\circ=\frac{\sqrt2}2}\)</span>。每乘一次 <span class="arithmatex">\(A\)</span>，箭頭就再逆時針轉 <span class="arithmatex">\(45^\circ\)</span>；乘 8 次轉了 <span class="arithmatex">\(360^\circ\)</span>，回到原位，所以 <span class="arithmatex">\(A^8=I\)</span>。之後就開始重複：<span class="arithmatex">\({A^9=A}\)</span>、<span class="arithmatex">\({A^{10}=A^2}\)</span>……所以 <span class="arithmatex">\(A^n\)</span> 只要看 <span class="arithmatex">\(n\)</span> 除以 8 的餘數。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 252" style="max-width:420px" role="img" aria-label="轉 45 度的矩陣 A。從 e1 出發，每乘一次 A 就再轉 45 度：Ae1、A²e1……A⁷e1，乘 8 次轉一整圈回到 e1。">
+<circle class="dash" cx="172" cy="126" r="80"/>
+<line class="arw-a" x1="172" y1="126" x2="244" y2="126"/>
+<polygon class="ah-a" points="252,126 244,130.4 244,121.6"/>
+<text x="268" y="126" text-anchor="start" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">e₁ = A⁸e₁</text>
+<line class="arw" x1="172" y1="126" x2="222.9" y2="75.1"/>
+<polygon class="ah" points="228.6,69.4 226,78.2 219.8,72"/>
+<text x="239.9" y="59.5" text-anchor="start" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">Ae₁</text>
+<line class="arw" x1="172" y1="126" x2="172" y2="54"/>
+<polygon class="ah" points="172,46 176.4,54 167.6,54"/>
+<text x="172" y="32" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A²e₁</text>
+<line class="arw" x1="172" y1="126" x2="121.1" y2="75.1"/>
+<polygon class="ah" points="115.4,69.4 124.2,72 118,78.2"/>
+<text x="104.1" y="59.5" text-anchor="end" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A³e₁</text>
+<line class="arw" x1="172" y1="126" x2="100" y2="126"/>
+<polygon class="ah" points="92,126 100,121.6 100,130.4"/>
+<text x="76" y="126" text-anchor="end" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A⁴e₁</text>
+<line class="arw" x1="172" y1="126" x2="121.1" y2="176.9"/>
+<polygon class="ah" points="115.4,182.6 118,173.8 124.2,180"/>
+<text x="104.1" y="192.5" text-anchor="end" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A⁵e₁</text>
+<line class="arw" x1="172" y1="126" x2="172" y2="198"/>
+<polygon class="ah" points="172,206 167.6,198 176.4,198"/>
+<text x="172" y="220" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A⁶e₁</text>
+<line class="arw" x1="172" y1="126" x2="222.9" y2="176.9"/>
+<polygon class="ah" points="228.6,182.6 219.8,180 226,173.8"/>
+<text x="239.9" y="192.5" text-anchor="start" dominant-baseline="central" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">A⁷e₁</text>
+<path class="la" d="M213.9,123.1 A42,42 0 0 0 203.7,98.4"/>
+<polygon class="ah-a" points="203.7,98.4 211.2,101.2 205.4,106.3"/>
+<text x="224" y="106" text-anchor="start" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">45°</text>
+</svg>
+<figcaption>A 是逆時針轉 45° 的矩陣。從 e₁ 出發，每乘一次 A 就再轉 45°；乘 8 次剛好轉 360°，回到 e₁，所以 A⁸ = I，之後的次方開始重複。</figcaption>
+</figure>
+
+<h4 id="_64">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 111 Q2（14%）</p>
 <div class="en-q" markdown="1">
@@ -3137,7 +3879,7 @@ window.MathJax = {
 <li>所以 <span class="arithmatex">\(k+1\)</span> 也成立。由數學歸納法，猜測對所有正整數 <span class="arithmatex">\(k\)</span> 成立（prove）。</li>
 </ol>
 </div>
-<h4 id="_47">換你試試</h4>
+<h4 id="_65">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(A=\begin{bmatrix}\frac12&amp;-\frac{\sqrt3}2\\\frac{\sqrt3}2&amp;\frac12\end{bmatrix}\)</span>，求 <span class="arithmatex">\(A^{100}\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3146,6 +3888,83 @@ window.MathJax = {
 <div class="arithmatex">\[A^{100}=\begin{bmatrix}\cos240^\circ&amp;-\sin240^\circ\\\sin240^\circ&amp;\cos240^\circ\end{bmatrix}=\begin{bmatrix}-\frac12&amp;\frac{\sqrt3}2\\-\frac{\sqrt3}2&amp;-\frac12\end{bmatrix}\]</div>
 </details>
 <h3 id="u4-3">4.3 kernel、range、一對一</h3>
+<h4 id="_66">先弄懂「一對一」和「映成」</h4>
+<p>這兩個詞是函數的一般概念，不只用在線性轉換。把 <span class="arithmatex">\(T\)</span> 想成「每個輸入射出一支箭，射到一個輸出」：</p>
+<ul>
+<li><strong>一對一</strong>（one-to-one，也叫 injective）：<strong>不會有兩支箭射到同一個輸出</strong>。不同的輸入，一定送到不同的地方。</li>
+<li><strong>映成</strong>（onto，也叫 surjective）：<strong>每個輸出都至少被一支箭射到</strong>。輸出空間裡沒有送不到的地方。</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 360 266" role="img" aria-label="四個小圖，左邊橢圓是輸入、右邊是輸出，箭頭表示送到哪裡。一對一但不映成：有輸出沒被射到。一對一而且映成：一個配一個。映成但不一對一：兩個輸入射到同一個輸出。都不是：兩個輸入射到同一個輸出，而且有輸出沒被射到。">
+<ellipse class="box" cx="48" cy="68" rx="25" ry="44"/>
+<ellipse class="box" cx="132" cy="68" rx="25" ry="44"/>
+<text x="48" y="9" text-anchor="middle" dominant-baseline="central" class="sm">輸入</text>
+<text x="132" y="9" text-anchor="middle" dominant-baseline="central" class="sm">輸出</text>
+<line class="arw" x1="53.9" y1="51.2" x2="118.1" y2="42"/>
+<polygon class="ah" points="126.1,40.8 118.8,46.3 117.5,37.6"/>
+<line class="arw" x1="53.9" y1="82.9" x2="118.2" y2="70.6"/>
+<polygon class="ah" points="126.1,69.1 119.1,74.9 117.4,66.3"/>
+<circle class="dot" cx="48" cy="52" r="3.6"/>
+<circle class="dot" cx="48" cy="84" r="3.6"/>
+<circle class="dot" cx="132" cy="40" r="3.6"/>
+<circle class="dot" cx="132" cy="68" r="3.6"/>
+<circle class="dot" cx="132" cy="96" r="3.6"/>
+<circle class="la" cx="132" cy="96" r="8"/>
+<text x="90" y="128" text-anchor="middle" dominant-baseline="central">一對一，不是映成</text>
+<ellipse class="box" cx="228" cy="68" rx="25" ry="44"/>
+<ellipse class="box" cx="312" cy="68" rx="25" ry="44"/>
+<text x="228" y="9" text-anchor="middle" dominant-baseline="central" class="sm">輸入</text>
+<text x="312" y="9" text-anchor="middle" dominant-baseline="central" class="sm">輸出</text>
+<line class="arw" x1="234" y1="40" x2="298" y2="40"/>
+<polygon class="ah" points="306,40 298,44.4 298,35.6"/>
+<line class="arw" x1="234" y1="68" x2="298" y2="68"/>
+<polygon class="ah" points="306,68 298,72.4 298,63.6"/>
+<line class="arw" x1="234" y1="96" x2="298" y2="96"/>
+<polygon class="ah" points="306,96 298,100.4 298,91.6"/>
+<circle class="dot" cx="228" cy="40" r="3.6"/>
+<circle class="dot" cx="228" cy="68" r="3.6"/>
+<circle class="dot" cx="228" cy="96" r="3.6"/>
+<circle class="dot" cx="312" cy="40" r="3.6"/>
+<circle class="dot" cx="312" cy="68" r="3.6"/>
+<circle class="dot" cx="312" cy="96" r="3.6"/>
+<text x="270" y="128" text-anchor="middle" dominant-baseline="central" class="tc">一對一，也是映成</text>
+<ellipse class="box" cx="48" cy="190" rx="25" ry="44"/>
+<ellipse class="box" cx="132" cy="190" rx="25" ry="44"/>
+<line class="arw-a" x1="53.9" y1="162.8" x2="118.1" y2="172"/>
+<polygon class="ah-a" points="126.1,173.2 117.5,176.4 118.8,167.7"/>
+<line class="arw-a" x1="53.9" y1="188.9" x2="118.2" y2="176.6"/>
+<polygon class="ah-a" points="126.1,175.1 119.1,180.9 117.4,172.3"/>
+<line class="arw" x1="53.9" y1="217.2" x2="118.1" y2="208"/>
+<polygon class="ah" points="126.1,206.8 118.8,212.3 117.5,203.6"/>
+<circle class="dot" cx="48" cy="162" r="3.6"/>
+<circle class="dot" cx="48" cy="190" r="3.6"/>
+<circle class="dot" cx="48" cy="218" r="3.6"/>
+<circle class="dot" cx="132" cy="174" r="3.6"/>
+<circle class="dot" cx="132" cy="206" r="3.6"/>
+<text x="90" y="250" text-anchor="middle" dominant-baseline="central">映成，不是一對一</text>
+<ellipse class="box" cx="228" cy="190" rx="25" ry="44"/>
+<ellipse class="box" cx="312" cy="190" rx="25" ry="44"/>
+<line class="arw-a" x1="234" y1="162" x2="298" y2="162"/>
+<polygon class="ah-a" points="306,162 298,166.4 298,157.6"/>
+<line class="arw-a" x1="233.7" y1="188.1" x2="298.7" y2="166.4"/>
+<polygon class="ah-a" points="306.3,163.9 300.1,170.6 297.3,162.3"/>
+<line class="arw" x1="233.7" y1="216.1" x2="298.7" y2="194.4"/>
+<polygon class="ah" points="306.3,191.9 300.1,198.6 297.3,190.3"/>
+<circle class="dot" cx="228" cy="162" r="3.6"/>
+<circle class="dot" cx="228" cy="190" r="3.6"/>
+<circle class="dot" cx="228" cy="218" r="3.6"/>
+<circle class="dot" cx="312" cy="162" r="3.6"/>
+<circle class="dot" cx="312" cy="190" r="3.6"/>
+<circle class="dot" cx="312" cy="218" r="3.6"/>
+<circle class="la" cx="312" cy="218" r="8"/>
+<text x="270" y="250" text-anchor="middle" dominant-baseline="central">兩個都不是</text>
+</svg>
+<figcaption>左邊的點是輸入，右邊是輸出。紅圈：沒有被射到的輸出（不映成）。紅箭頭：兩個輸入射到同一個輸出（不一對一）。右上兩個都滿足，一個配一個，可以反過來送回去，就是可逆。</figcaption>
+</figure>
+
+<p>兩個都滿足的時候，輸入和輸出一個配一個，可以反過來送回去，就是<strong>可逆</strong>。</p>
+<p>對線性轉換來說，這兩件事都能用前面學的東西判斷：一對一看 kernel（被送到 <span class="arithmatex">\(\mathbf 0\)</span> 的有哪些），映成看 range（送得到哪些）。</p>
+<h4 id="x">例：投影到 x 軸</h4>
 <p>先看最簡單的例子 <span class="arithmatex">\(T{(x,y)}={(x,0)}\)</span>：把每個點<strong>垂直壓到 <span class="arithmatex">\(x\)</span> 軸上</strong>，也就是投影到 <span class="arithmatex">\(x\)</span> 軸。</p>
 <figure class="fig">
 <svg viewBox="0 0 300 200" style="max-width:380px" role="img" aria-label="T(x,y)=(x,0) 把每個點垂直壓到 x 軸上，例如 (3,2) 被送到 (3,0)。y 軸上的點全部被送到原點，所以 kernel 是 y 軸；送得到的點是整條 x 軸，所以 range 是 x 軸。">
@@ -3185,6 +4004,71 @@ window.MathJax = {
 <li><strong>不是映成</strong>：<span class="arithmatex">\({(0,1)}\)</span> 送不到。</li>
 <li>檢查 rank–nullity：<span class="arithmatex">\({\dim\ker+\dim\operatorname{range}=1+1=2}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</li>
 </ul>
+<h4 id="_67">不是一對一的時候：整條線被壓成一個點</h4>
+<p><a href="#u3-4">3.4</a> 的 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;1\\2&amp;2\end{bmatrix}\)</span>：<span class="arithmatex">\(T(\mathbf x)=A\mathbf x={(x_1+x_2)(1,2)}\)</span>，輸出只看 <span class="arithmatex">\({x_1+x_2}\)</span> 這一個數。</p>
+<ul>
+<li><span class="arithmatex">\({x_1+x_2=0}\)</span> 的點（kernel，紅線）全部送到原點；</li>
+<li><span class="arithmatex">\({x_1+x_2=1}\)</span> 的點（藍線）全部送到 <span class="arithmatex">\((1,2)\)</span>；</li>
+<li>每一條和 kernel 平行的線，都被壓成 range 上的<strong>一個點</strong>。</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 360 214" role="img" aria-label="A=[[1,1],[2,2]]，T(x)=(x1+x2)(1,2)。左：輸入平面上 x1+x2 分別等於 −2、−1、0、1、2 的五條平行線，紅色那條 x1+x2=0 是 kernel。右：每條線被送到 range（(1,2) 方向的直線）上的一個點，顏色對應：紅線全部送到原點。">
+<path class="ax" d="M14.3,90 L169.7,90 M92,159.3 L92,20.7"/>
+<path class="lt" d="M119.3,159.3 L14.3,54.3"/>
+<path class="lk" d="M140.3,159.3 L14.3,33.3"/>
+<path class="la" style="stroke-width:2.6" d="M161.3,159.3 L22.7,20.7"/>
+<path class="lb" d="M169.7,146.7 L43.7,20.7"/>
+<path class="lc" d="M169.7,125.7 L64.7,20.7"/>
+<text x="45.1" y="49.1" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">kernel</text>
+<text x="92" y="178" text-anchor="middle" dominant-baseline="central">輸入 R²</text>
+<text x="92" y="198" text-anchor="middle" dominant-baseline="central" class="sm">每條線上 x₁ + x₂ 一樣</text>
+<path class="ax" d="M195.2,90 L348.8,90 M272,167.6 L272,12.4"/>
+<path class="dash" d="M233.2,167.6 L310.8,12.4"/>
+<circle class="tt" cx="240" cy="154" r="5.2"/>
+<circle class="tk" cx="256" cy="122" r="5.2"/>
+<circle class="ta" cx="272" cy="90" r="5.2"/>
+<circle class="tb" cx="288" cy="58" r="5.2"/>
+<circle class="tc" cx="304" cy="26" r="5.2"/>
+<text x="314" y="28" text-anchor="start" dominant-baseline="central" class="tc sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">(2, 4)</text>
+<text x="298" y="60" text-anchor="start" dominant-baseline="central" class="tb sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">(1, 2)</text>
+<text x="282" y="98" text-anchor="start" dominant-baseline="central" class="ta sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">0</text>
+<text x="253.2" y="158.8" text-anchor="start" dominant-baseline="central" class="sm" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">range</text>
+<text x="272" y="178" text-anchor="middle" dominant-baseline="central">輸出 R²</text>
+<text x="272" y="198" text-anchor="middle" dominant-baseline="central" class="sm">一整條線 → 一個點</text>
+<line class="arw" x1="178" y1="178" x2="213" y2="178"/>
+<polygon class="ah" points="222,178 213,182.9 213,173.1"/>
+</svg>
+<figcaption>T(x) = (x₁ + x₂)(1, 2)，輸出只看 x₁ + x₂。左邊每條平行線上 x₁ + x₂ 都一樣，所以一整條線被壓成右邊的一個點（同顏色）。紅線 x₁ + x₂ = 0 是 kernel，被壓到原點。</figcaption>
+</figure>
+
+<p>所以 kernel 不只是「被送到 <span class="arithmatex">\(\mathbf 0\)</span> 的點」：它決定了<strong>每個輸出背後疊了多少個輸入</strong>。只要 kernel 裡有非零向量 <span class="arithmatex">\(\mathbf k\)</span>，<span class="arithmatex">\(\mathbf p\)</span> 和 <span class="arithmatex">\(\mathbf p+\mathbf k\)</span> 就一定送到同一個地方；kernel 只有 <span class="arithmatex">\(\mathbf 0\)</span>，每個輸出背後只有一個輸入，就是一對一。</p>
+<p><strong>用 rank 判斷</strong>（<span class="arithmatex">\(A\)</span> 是 <span class="arithmatex">\(m\times n\)</span>，rank 是 <span class="arithmatex">\(r\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th>性質</th>
+<th>條件</th>
+<th>白話</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一對一</td>
+<td><span class="arithmatex">\({r=n}\)</span>（每一欄都有 pivot）</td>
+<td>沒有自由變數，kernel 只有 <span class="arithmatex">\(\mathbf 0\)</span></td>
+</tr>
+<tr>
+<td>映成</td>
+<td><span class="arithmatex">\({r=m}\)</span>（每一列都有 pivot）</td>
+<td>化簡後沒有全 0 列，每個 <span class="arithmatex">\(\mathbf b\)</span> 都有解</td>
+</tr>
+</tbody>
+</table>
+<p>rank 不會超過 <span class="arithmatex">\(m\)</span> 也不會超過 <span class="arithmatex">\(n\)</span>，所以：</p>
+<ul>
+<li><span class="arithmatex">\({n&gt;m}\)</span>（例如 <span class="arithmatex">\(\mathbb R^3\to\mathbb R^2\)</span>）：一定<strong>不是一對一</strong>。3 維塞進 2 維，一定有方向被壓扁。</li>
+<li><span class="arithmatex">\({n\lt m}\)</span>（例如 <span class="arithmatex">\(\mathbb R^2\to\mathbb R^3\)</span>）：一定<strong>不是映成</strong>。2 維的輸入最多鋪出一個平面，蓋不滿 <span class="arithmatex">\(\mathbb R^3\)</span>。</li>
+</ul>
 <p><strong>步驟模板</strong>（<span class="arithmatex">\(T(\mathbf x)=A\mathbf x\)</span>，<span class="arithmatex">\(A\)</span> 是 <span class="arithmatex">\(m\times n\)</span>）</p>
 <ol>
 <li>化簡 <span class="arithmatex">\(A\)</span>，化到 RREF 最方便。</li>
@@ -3193,6 +4077,7 @@ window.MathJax = {
 <li><strong>一對一</strong> ⟺ 沒有自由變數 ⟺ rank <span class="arithmatex">\(=n\)</span>（欄數）。<strong>映成</strong> ⟺ 每一列都有 pivot ⟺ rank <span class="arithmatex">\(=m\)</span>（列數）。</li>
 <li><strong>方陣</strong>（<span class="arithmatex">\({m=n}\)</span>）：一對一 ⟺ 映成 ⟺ 可逆 ⟺ <span class="arithmatex">\({\det A\ne0}\)</span>（<a href="#u2-4">2.4</a> 的可逆矩陣定理）。</li>
 </ol>
+<h4 id="_68">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 109 #19（2%，是非題）</p>
 <div class="en-q" markdown="1">
@@ -3214,7 +4099,7 @@ window.MathJax = {
 <p><strong>詳解</strong>　<strong>不存在。</strong> 假設像重疊，也就是有 <span class="arithmatex">\(\mathbf p\in P\)</span>、<span class="arithmatex">\(\mathbf q\in Q\)</span> 使 <span class="arithmatex">\(T(\mathbf p)=T(\mathbf q)\)</span>。則 <span class="arithmatex">\({T(\mathbf p-\mathbf q)=T(\mathbf p)-T(\mathbf q)=\mathbf 0}\)</span>，<span class="arithmatex">\(\mathbf p-\mathbf q\)</span> 在 kernel 裡。<span class="arithmatex">\(T\)</span> 可逆，kernel 只有 <span class="arithmatex">\(\mathbf 0\)</span>，所以 <span class="arithmatex">\(\mathbf p=\mathbf q\)</span>：這個點同時在 <span class="arithmatex">\(P\)</span> 和 <span class="arithmatex">\(Q\)</span> 裡，和「不重疊」矛盾。</p>
 <p><strong>直覺</strong>　可逆的轉換可以把球拉成橢球、轉方向、翻面，但不會讓兩個不同的點撞在一起。<strong>不可逆</strong>就不一定了：例如投影到 <span class="arithmatex">\(xy\)</span> 平面，上下疊著的兩顆球會被壓成同一個圓盤。</p>
 </div>
-<h4 id="_48">換你試試</h4>
+<h4 id="_69">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(T(\mathbf x)=A\mathbf x\)</span>，<span class="arithmatex">\(A=\begin{bmatrix}1&amp;2&amp;0\\2&amp;4&amp;1\end{bmatrix}\)</span>。求 kernel 的基底，判斷 <span class="arithmatex">\(T\)</span> 是否一對一、是否映成。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3268,7 +4153,98 @@ window.MathJax = {
 <p>用上面的例子檢查：<span class="arithmatex">\(P=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span>，<span class="arithmatex">\(P^{-1}=\frac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span>，</p>
 <div class="arithmatex">\[P\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}P^{-1}=\begin{bmatrix}1&amp;0\\1&amp;0\end{bmatrix}\cdot\frac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\frac12\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}\]</div>
 <p>和標準矩陣一樣 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
+<h4 id="_70">完整例子：選對基底，矩陣變簡單</h4>
+<p><span class="arithmatex">\(T(\mathbf x)=A\mathbf x\)</span>，<span class="arithmatex">\(A=\begin{bmatrix}1&amp;2\\1&amp;0\end{bmatrix}\)</span>。光看 <span class="arithmatex">\(A\)</span>，很難說出 <span class="arithmatex">\(T\)</span> 在做什麼。改用 <a href="#u3-5">3.5</a> 的基底 <span class="arithmatex">\({\mathbf b_1=(2,1)}\)</span>、<span class="arithmatex">\({\mathbf b_2=(-1,1)}\)</span>，照步驟模板：</p>
+<ol>
+<li><strong>算像</strong>：<span class="arithmatex">\({A\mathbf b_1=(1\cdot2+2\cdot1,\ 1\cdot2+0\cdot1)=(4,2)}\)</span>，<span class="arithmatex">\({A\mathbf b_2=(-1+2,\ -1+0)=(1,-1)}\)</span>。</li>
+<li><strong>寫成 <span class="arithmatex">\(B\)</span> 的組合</strong>：<span class="arithmatex">\({(4,2)=2\mathbf b_1+0\mathbf b_2}\)</span>，<span class="arithmatex">\({(1,-1)=0\mathbf b_1-1\mathbf b_2}\)</span>。</li>
+<li><strong>係數排成欄</strong>：</li>
+</ol>
+<div class="arithmatex">\[[T]_B=\begin{bmatrix}2&amp;0\\0&amp;-1\end{bmatrix}\]</div>
+<p>意思一目了然：<strong>沿 <span class="arithmatex">\(\mathbf b_1\)</span> 的方向拉長 2 倍，沿 <span class="arithmatex">\(\mathbf b_2\)</span> 的方向翻面</strong>。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 196" style="max-width:440px" role="img" aria-label="A=[[1,2],[1,0]]。左：標準格子，單位正方形被送成以 (1,1) 和 (2,0) 為邊的平行四邊形，看不出規律。右：基底 b1=(2,1)、b2=(−1,1) 的格子，b1 被拉長成 2b1，b2 被翻成 −b2。">
+<path class="ax" style="stroke-opacity:.38" d="M34,150.5 L34,23.4 M65,150.5 L65,23.4 M96,150.5 L96,23.4 M127,150.5 L127,23.4 M12.3,135 L145.6,135 M12.3,104 L145.6,104 M12.3,73 L145.6,73 M12.3,42 L145.6,42"/>
+<path class="ax" d="M12.3,104 L145.6,104 M34,150.5 L34,23.4"/>
+<polygon class="fc" style="fill-opacity:.16;stroke-width:1.4" points="34,104 65,73 127,73 96,104"/>
+<polygon class="dash" style="fill:none" points="34,104 65,104 65,73 34,73"/>
+<path class="arw-a" d="M34,104 L58.6,79.4"/>
+<polygon class="ah-a" points="65,73 62.1,82.9 55.1,75.9"/>
+<path class="arw-b" d="M34,104 L87,104"/>
+<polygon class="ah-b" points="96,104 87,109 87,99"/>
+<text x="59" y="65" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">Ae₁</text>
+<text x="100" y="118" text-anchor="middle" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">Ae₂</text>
+<text x="90" y="170" text-anchor="middle" dominant-baseline="central">標準格子：A</text>
+<text x="90" y="188" text-anchor="middle" dominant-baseline="central" class="sm">看不出在做什麼</text>
+<path class="ax" style="stroke-opacity:.5" d="M193.8,148.8 L180.1,135.1 M262.9,148.8 L180.1,66.1 M331.9,148.8 L212.2,29.2 M344.5,92.5 L281.2,29.2 M335.3,148.8 L344.5,144.2 M266.3,148.8 L344.5,109.8 M197.3,148.8 L344.5,75.2 M180.1,123 L344.5,40.8 M180.1,88.5 L298.5,29.2 M180.1,54 L229.5,29.2"/>
+<path class="ax" d="M180.1,104 L344.5,104 M218,148.8 L218,29.2"/>
+<polygon class="fc" style="fill-opacity:.16;stroke-width:1.4" points="218,104 310,58 333,81 241,127"/>
+<polygon class="dash" style="fill:none" points="218,104 264,81 241,58 195,81"/>
+<path class="arw-a" style="stroke-width:3" d="M218,104 L302,62"/>
+<polygon class="ah-a" points="310,58 304.2,66.5 299.7,57.6"/>
+<path class="arw-b" style="stroke-width:3" d="M218,104 L234.6,120.6"/>
+<polygon class="ah-b" points="241,127 231.1,124.1 238.1,117.1"/>
+<path class="arw-b" d="M218,104 L201.4,87.4"/>
+<polygon class="ah-b" points="195,81 204.9,83.9 197.9,90.9"/>
+<text x="306" y="45" text-anchor="middle" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">2b₁</text>
+<text x="262" y="69" text-anchor="end" dominant-baseline="central" class="ta" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₁</text>
+<text x="189" y="75" text-anchor="end" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">b₂</text>
+<text x="247" y="135" text-anchor="start" dominant-baseline="central" class="tb" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">−b₂</text>
+<text x="270" y="170" text-anchor="middle" dominant-baseline="central">B 格子：[T]<tspan dy="4" font-size="11">B</tspan></text>
+<text x="270" y="188" text-anchor="middle" dominant-baseline="central" class="sm">b₁ 拉長 2 倍、b₂ 翻面</text>
+</svg>
+<figcaption>同一個轉換 T。左：用標準格子看，正方形（虛線）被送成綠色的平行四邊形，很難說出規律。右：用 b₁、b₂ 的格子看，格子（虛線）只是沿 b₁ 拉長 2 倍、沿 b₂ 翻面（綠色），所以 [T]<sub>B</sub> 是對角矩陣。</figcaption>
+</figure>
+
+<p>用公式也會得到同一個答案。把 <span class="arithmatex">\({A=P[T]_BP^{-1}}\)</span> 兩邊左乘 <span class="arithmatex">\(P^{-1}\)</span>、右乘 <span class="arithmatex">\(P\)</span>，得 <span class="arithmatex">\({[T]_B=P^{-1}AP}\)</span>，其中 <span class="arithmatex">\({P=[\,\mathbf b_1\ \mathbf b_2\,]}\)</span>：</p>
+<div class="arithmatex">\[AP=\begin{bmatrix}1&amp;2\\1&amp;0\end{bmatrix}\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix}=\begin{bmatrix}4&amp;1\\2&amp;-1\end{bmatrix}\]</div>
+<div class="arithmatex">\[P^{-1}(AP)=\frac13\begin{bmatrix}1&amp;1\\-1&amp;2\end{bmatrix}\begin{bmatrix}4&amp;1\\2&amp;-1\end{bmatrix}\]</div>
+<div class="arithmatex">\[=\frac13\begin{bmatrix}6&amp;0\\0&amp;-3\end{bmatrix}=\begin{bmatrix}2&amp;0\\0&amp;-1\end{bmatrix}\]</div>
+<p>（<span class="arithmatex">\(P^{-1}\)</span> 在 <a href="#u3-5">3.5</a> 算過。）</p>
+<p>拿一個向量 <span class="arithmatex">\(\mathbf x=(1,2)\)</span> 實際走一遍「翻譯」的流程：</p>
+<figure class="fig">
+<svg viewBox="0 0 360 226" role="img" aria-label="翻譯流程圖。下排是標準座標：x=(1,2) 乘 A 得 T(x)=(5,1)。也可以繞上面走：x 乘 P⁻¹ 得 B 座標 (1,1)，乘 [T]_B 得 (2,−1)，再乘 P 翻回標準座標 (5,1)。兩條路到同一個地方。">
+<rect class="box" x="16" y="21" width="124" height="50" rx="8"/>
+<text x="78" y="38" text-anchor="middle" dominant-baseline="central">[x]<tspan font-size="11" dy="4">B</tspan></text>
+<text x="78" y="58" text-anchor="middle" dominant-baseline="central" class="sm">= (1, 1)</text>
+<rect class="box" x="220" y="21" width="124" height="50" rx="8"/>
+<text x="282" y="38" text-anchor="middle" dominant-baseline="central">[T(x)]<tspan font-size="11" dy="4">B</tspan></text>
+<text x="282" y="58" text-anchor="middle" dominant-baseline="central" class="sm">= (2, −1)</text>
+<rect class="box" x="16" y="143" width="124" height="50" rx="8"/>
+<text x="78" y="160" text-anchor="middle" dominant-baseline="central">x</text>
+<text x="78" y="180" text-anchor="middle" dominant-baseline="central" class="sm">= (1, 2)</text>
+<rect class="box" x="220" y="143" width="124" height="50" rx="8"/>
+<text x="282" y="160" text-anchor="middle" dominant-baseline="central">T(x)</text>
+<text x="282" y="180" text-anchor="middle" dominant-baseline="central" class="sm">= (5, 1)</text>
+<line class="arw-b" x1="142" y1="46" x2="209" y2="46"/>
+<polygon class="ah-b" points="218,46 209,51 209,41"/>
+<text x="180" y="30" text-anchor="middle" dominant-baseline="central" class="tb">[T]<tspan font-size="11" dy="4">B</tspan></text>
+<line class="arw-c" x1="142" y1="168" x2="209" y2="168"/>
+<polygon class="ah-c" points="218,168 209,172.9 209,163.1"/>
+<text x="180" y="154" text-anchor="middle" dominant-baseline="central" class="tc">A</text>
+<line class="arw-a" x1="78" y1="141" x2="78" y2="82"/>
+<polygon class="ah-a" points="78,73 83,82 73,82"/>
+<text x="86" y="104" text-anchor="start" dominant-baseline="central" class="ta">P⁻¹</text>
+<text x="86" y="122" text-anchor="start" dominant-baseline="central" class="sm">翻成 B 座標</text>
+<line class="arw-a" x1="282" y1="73" x2="282" y2="132"/>
+<polygon class="ah-a" points="282,141 277.1,132 286.9,132"/>
+<text x="274" y="98" text-anchor="end" dominant-baseline="central" class="ta">P</text>
+<text x="274" y="116" text-anchor="end" dominant-baseline="central" class="sm">翻回標準</text>
+<text x="180" y="214" text-anchor="middle" dominant-baseline="central" class="sm">A = P[T]<tspan dy="4" font-size="11">B</tspan><tspan dy="-4">P⁻¹：從右往左讀，上去、橫走、下來</tspan></text>
+</svg>
+<figcaption>下面直接走（乘 A）和從上面繞（P⁻¹ → [T]<sub>B</sub> → P）會到同一個地方，這就是 A = P[T]<sub>B</sub>P⁻¹。</figcaption>
+</figure>
+
+<ol>
+<li><strong>翻成 <span class="arithmatex">\(B\)</span> 座標</strong>：<span class="arithmatex">\({[\mathbf x]_B=P^{-1}\mathbf x=\frac13(1+2,\ -1+4)=(1,1)}\)</span>，也就是 <span class="arithmatex">\({\mathbf x=\mathbf b_1+\mathbf b_2}\)</span>。</li>
+<li><strong>在 <span class="arithmatex">\(B\)</span> 座標裡做 <span class="arithmatex">\(T\)</span></strong>：<span class="arithmatex">\({[T]_B(1,1)=(2,-1)}\)</span>。</li>
+<li><strong>翻回標準座標</strong>：<span class="arithmatex">\({2\mathbf b_1-\mathbf b_2=(4,2)-(-1,1)=(5,1)}\)</span>。</li>
+</ol>
+<p>直接算 <span class="arithmatex">\({A\mathbf x=(1+4,\ 1+0)=(5,1)}\)</span>，兩條路走到同一個地方。</p>
+<p>這組讓矩陣變成對角的基底，其實就是 <span class="arithmatex">\(A\)</span> 的<strong>特徵向量</strong>，對角線上的 2 和 <span class="arithmatex">\(-1\)</span> 就是<strong>特徵值</strong>：<span class="arithmatex">\(A\mathbf b_1=2\mathbf b_1\)</span>、<span class="arithmatex">\({A\mathbf b_2=-\mathbf b_2}\)</span>，方向不變、只被伸縮。單元 5 會教怎麼把它們找出來。</p>
+<h4 id="_71">相似矩陣</h4>
 <p><strong>相似矩陣</strong>：<span class="arithmatex">\(A=PCP^{-1}\)</span>（<span class="arithmatex">\(P\)</span> 可逆）時，說 <span class="arithmatex">\(A\)</span> 和 <span class="arithmatex">\(C\)</span> <strong>相似</strong>（similar）。相似矩陣是<strong>同一個轉換用不同基底寫</strong>，所以和座標無關的性質都一樣：<strong>特徵值、行列式、trace、rank</strong>。會變的是特徵向量，因為座標換了。單元 5 的對角化 <span class="arithmatex">\(A=PDP^{-1}\)</span>，就是「找一組基底，讓矩陣變成對角」。</p>
+<h4 id="_72">考古題</h4>
 <div class="admonition example">
 <p class="admonition-title">中山乙組 109 #18（2%，是非題）</p>
 <div class="en-q" markdown="1">
@@ -3321,7 +4297,7 @@ window.MathJax = {
 <p><strong>這題在問什麼</strong>　和上一題 110 Q4(a) 一模一樣（中正會重複出題）。第一行印成「<span class="arithmatex">\(\mathbf v_1\)</span> and <span class="arithmatex">\(\mathbf v_3\)</span>」，但下面給的是 <span class="arithmatex">\(\mathbf v_1\)</span>、<span class="arithmatex">\(\mathbf v_2\)</span>，應該是「<span class="arithmatex">\(\mathbf v_1\)</span> and <span class="arithmatex">\(\mathbf v_2\)</span>」。</p>
 <p><strong>詳解</strong>　同上：<span class="arithmatex">\(\mathbf v_3=\pm\frac{\sqrt2}6{(1,4,-1)}\)</span>，<strong>2 種</strong>。</p>
 </div>
-<h4 id="_49">換你試試</h4>
+<h4 id="_73">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(B=\{(1,1),{(1,-1)}\}\)</span>，<span class="arithmatex">\(T\)</span> 是對 <span class="arithmatex">\(y=x\)</span> 的鏡射。求 <span class="arithmatex">\([T]_B\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3329,7 +4305,7 @@ window.MathJax = {
 <div class="arithmatex">\[[T]_B=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\]</div>
 <p>和上面的投影一樣，選對基底，矩陣就變成對角的：這就是下一單元對角化的想法。</p>
 </details>
-<h4 id="_50">觀念小考</h4>
+<h4 id="_74">觀念小考</h4>
 <div class="mcq" data-ans="3">
 <p><strong>C-1.</strong> 下面哪一個<strong>不是</strong>線性轉換？</p>
 <ol>
@@ -3377,7 +4353,7 @@ window.MathJax = {
 <p class="admonition-title">一句話重點</p>
 <p>特徵向量是「被 <span class="arithmatex">\(A\)</span> 作用以後<strong>方向不變</strong>、只被拉長 <span class="arithmatex">\(\lambda\)</span> 倍」的向量。找到 <span class="arithmatex">\(n\)</span> 個獨立的特徵向量，就能寫成 <span class="arithmatex">\(A=PDP^{-1}\)</span>，<span class="arithmatex">\(A^n\)</span>、<span class="arithmatex">\(f(A)\)</span> 都變得很好算。中山 16 年裡有 13 年考這個單元，<strong>一定要練到又快又準</strong>。</p>
 </div>
-<h4 id="_51">考卷上的英文</h4>
+<h4 id="_75">考卷上的英文</h4>
 <table>
 <thead>
 <tr>
@@ -3445,7 +4421,7 @@ window.MathJax = {
 </tbody>
 </table>
 <h3 id="u5-0">5.0 觀念課：方向不變的向量</h3>
-<h4 id="_52">大部分的向量都會被轉歪</h4>
+<h4 id="_76">大部分的向量都會被轉歪</h4>
 <p><a href="#u4-0">單元 4</a> 說過，矩陣 <span class="arithmatex">\(A\)</span> 會把平面上每個向量搬到新的位置。大部分的向量搬完以後<strong>方向變了</strong>，離開了原本那條通過原點的直線。但有少數特別的向量，搬完以後<strong>還在原本的直線上</strong>，只是被拉長、縮短或反向。這些就是<strong>特徵向量</strong>，拉長的倍數就是<strong>特徵值</strong>（3Blue1Brown 第 14 集）。</p>
 <p><span class="arithmatex">\(A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span> 作用在三個向量上：</p>
 <figure class="fig">
@@ -3498,7 +4474,7 @@ window.MathJax = {
 </tbody>
 </table>
 <p><span class="arithmatex">\({(1,1)}\)</span> 是特徵值 3 的<strong>特徵向量</strong>，<span class="arithmatex">\({(1,-1)}\)</span> 是特徵值 1 的特徵向量。特徵向量乘上任何非零倍數還是特徵向量（<span class="arithmatex">\({(2,2)}\)</span> 也被拉長 3 倍），所以答案寫 <span class="arithmatex">\({(1,1)}\)</span> 或 <span class="arithmatex">\({(2,2)}\)</span> 都對，通常取最簡單的整數。</p>
-<h4 id="_53">定義與求法</h4>
+<h4 id="_77">定義與求法</h4>
 <div class="arithmatex">\[A\mathbf v=\lambda\mathbf v,\quad\mathbf v\ne\mathbf 0\]</div>
 <p><strong>怎麼找</strong>：移項得 <span class="arithmatex">\(A\mathbf v-\lambda\mathbf v=\mathbf 0\)</span>，也就是 <span class="arithmatex">\((A-\lambda I)\mathbf v=\mathbf 0\)</span>（<span class="arithmatex">\(\lambda\mathbf v\)</span> 要寫成 <span class="arithmatex">\(\lambda I\mathbf v\)</span> 才能和 <span class="arithmatex">\(A\mathbf v\)</span> 合併）。這是一個齊次方程組，<span class="arithmatex">\(\mathbf v=\mathbf 0\)</span> 永遠是解，但特徵向量不能是 <span class="arithmatex">\(\mathbf 0\)</span>。要有<strong>非零</strong>解，<span class="arithmatex">\(A-\lambda I\)</span> 必須不可逆（可逆的話只有零解，<a href="#u2-4">2.4</a>），也就是</p>
 <div class="arithmatex">\[\det(A-\lambda I)=0\]</div>
@@ -3511,7 +4487,7 @@ window.MathJax = {
 <p>用上面的例子跑一次：</p>
 <div class="arithmatex">\[\det\begin{bmatrix}2-\lambda&amp;1\\1&amp;2-\lambda\end{bmatrix}=(2-\lambda)^2-1\]</div>
 <p>因式分解 <span class="arithmatex">\({(2-\lambda)^2-1=(\lambda-1)(\lambda-3)}\)</span>，所以 <span class="arithmatex">\(\lambda=1,3\)</span>。<span class="arithmatex">\(\lambda=3\)</span> 時 <span class="arithmatex">\(A-3I=\begin{bmatrix}-1&amp;1\\1&amp;-1\end{bmatrix}\)</span>，方程式 <span class="arithmatex">\(-v_1+v_2=0\)</span>，取 <span class="arithmatex">\(\mathbf v={(1,1)}\)</span> <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
-<h4 id="_54">不用算就知道的事</h4>
+<h4 id="_78">不用算就知道的事</h4>
 <ul>
 <li><strong>特徵值加起來 ＝ trace</strong>（對角線和），<strong>乘起來 ＝ 行列式</strong>。拿來驗算。</li>
 <li><strong>三角矩陣的特徵值就是對角線</strong>。</li>
@@ -3519,7 +4495,7 @@ window.MathJax = {
 <li><strong>3×3</strong>：<span class="arithmatex">\(\det(\lambda I-A)=\lambda^3-(\operatorname{tr}A)\lambda^2+S\lambda-\det A\)</span>，其中 <span class="arithmatex">\({S=M_{11}+M_{22}+M_{33}}\)</span>，<span class="arithmatex">\(M_{ii}\)</span> 是刪掉第 <span class="arithmatex">\(i\)</span> 列第 <span class="arithmatex">\(i\)</span> 欄剩下的 2×2 行列式（主子式）。手算時這條公式比硬展開不容易錯。</li>
 <li>0 是特徵值 ⟺ <span class="arithmatex">\(\det A=0\)</span> ⟺ <span class="arithmatex">\(A\)</span> 不可逆。</li>
 </ul>
-<h4 id="_55">對角化：用特徵向量當基底，矩陣就變對角</h4>
+<h4 id="_79">對角化：用特徵向量當基底，矩陣就變對角</h4>
 <p>如果 <span class="arithmatex">\(A\)</span> 有 <span class="arithmatex">\(n\)</span> 個獨立的特徵向量 <span class="arithmatex">\(\mathbf v_1,\dots,\mathbf v_n\)</span>（特徵值 <span class="arithmatex">\(\lambda_1,\dots,\lambda_n\)</span>），令</p>
 <div class="arithmatex">\[P=\big[\,\mathbf v_1\ \cdots\ \mathbf v_n\,\big],\quad D=\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{bmatrix}\]</div>
 <p><span class="arithmatex">\(A\mathbf v_i=\lambda_i\mathbf v_i\)</span> 這 <span class="arithmatex">\(n\)</span> 條並排寫，就是 <span class="arithmatex">\(AP=PD\)</span>（<span class="arithmatex">\(PD\)</span> 是把 <span class="arithmatex">\(P\)</span> 的第 <span class="arithmatex">\(i\)</span> 欄乘上 <span class="arithmatex">\(\lambda_i\)</span>）。<span class="arithmatex">\(P\)</span> 的欄獨立，所以可逆，兩邊右乘 <span class="arithmatex">\(P^{-1}\)</span>：</p>
@@ -3537,7 +4513,7 @@ window.MathJax = {
 <li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/">第 21 講 Eigenvalues and Eigenvectors</a>、<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/">第 22 講 Diagonalization and Powers of A</a>，第 22 講正好是 5.3 的 <span class="arithmatex">\(A^n\)</span>。</li>
 </ul>
 </div>
-<h4 id="_56">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_80">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\)</span> 的特徵值和特徵向量。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3652,7 +4628,7 @@ window.MathJax = {
 <div class="arithmatex">\[=(3-\lambda)(\lambda-1)(\lambda-3)\]</div>
 <p>特徵多項式寫成 <span class="arithmatex">\(\det(\lambda I-A)=(\lambda-3)^2(\lambda-1)\)</span>。兩種寫法差一個負號（3×3 時 <span class="arithmatex">\(\det(A-\lambda I)=-\det(\lambda I-A)\)</span>），都算對，<strong>寫清楚你用的是哪一個</strong>。特徵值 <span class="arithmatex">\(3,3,1\)</span>。</p>
 </div>
-<h4 id="_57">換你試試</h4>
+<h4 id="_81">換你試試</h4>
 <div class="exq">
 <p><strong>T-1.</strong>（中山乙組 105 Q1 的 1.2、1.3，8%）A、B 兩個槽各裝鹽水（200、300 加侖），兩條管子每分鐘各把 20 加侖從 A 抽到 B、從 B 抽到 A。槽裡鹽的量 <span class="arithmatex">\(x(t)\)</span>、<span class="arithmatex">\(y(t)\)</span> 滿足 <span class="arithmatex">\(\mathbf x'=A\mathbf x\)</span>，</p>
 <div class="arithmatex">\[A=\begin{bmatrix}-\frac1{10}&amp;\frac1{15}\\\frac1{10}&amp;-\frac1{15}\end{bmatrix}\]</div>
@@ -3755,7 +4731,7 @@ window.MathJax = {
 <li><span class="arithmatex">\(A^{-1}\)</span>：特徵值沒有 0，所以 <span class="arithmatex">\(A\)</span> 可逆。<span class="arithmatex">\(A^{-1}=(PDP^{-1})^{-1}=PD^{-1}P^{-1}\)</span>，<span class="arithmatex">\(D^{-1}=\operatorname{diag}{(\frac12,\frac12,\frac14)}\)</span> 也是對角矩陣。</li>
 </ul>
 </div>
-<h4 id="_58">換你試試</h4>
+<h4 id="_82">換你試試</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\begin{bmatrix}5&amp;1\\0&amp;5\end{bmatrix}\)</span> 可以對角化嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3838,7 +4814,7 @@ window.MathJax = {
 <p><strong>詳解 4.2</strong>　<span class="arithmatex">\(B\)</span> 的特徵值是 1、2，所以 <span class="arithmatex">\(f(B)\)</span> 的特徵值是 <span class="arithmatex">\(f(1)=4\)</span>、<span class="arithmatex">\(f(2)=18\)</span>。</p>
 <p><strong>詳解 4.3</strong>　行列式是特徵值的乘積：<span class="arithmatex">\(4\times18=72\)</span>。</p>
 </div>
-<h4 id="_59">換你試試</h4>
+<h4 id="_83">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}^n\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -3900,7 +4876,7 @@ window.MathJax = {
 <div class="arithmatex">\[=3^{100}\begin{bmatrix}2&amp;2\\-1&amp;-1\end{bmatrix}\]</div>
 <p>第二個特徵值是 0，只剩第一項：<span class="arithmatex">\(P\)</span> 的第 1 欄乘上 <span class="arithmatex">\(P^{-1}\)</span> 的第 1 列，再乘 <span class="arithmatex">\(3^{100}\)</span>。</p>
 </div>
-<h4 id="_60">換你試試</h4>
+<h4 id="_84">換你試試</h4>
 <p><strong>T-1.</strong> 求 2×2 矩陣 <span class="arithmatex">\(A\)</span>：特徵值 1、3，特徵向量 <span class="arithmatex">\({(1,0)}\)</span>、<span class="arithmatex">\({(1,1)}\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4115,7 +5091,7 @@ window.MathJax = {
 <p><strong>怎麼解</strong>　<span class="arithmatex">\(A\)</span> 是下三角，特徵值直接讀對角線；<span class="arithmatex">\(A^7\)</span> 的特徵值是 <span class="arithmatex">\(\lambda^7\)</span>。不用真的算 <span class="arithmatex">\(A^7\)</span>。</p>
 <p><strong>詳解</strong>　<span class="arithmatex">\(A\)</span> 的特徵值 <span class="arithmatex">\(2,-1,0.5,0\)</span>。<span class="arithmatex">\(A^7\)</span> 的特徵值是 <span class="arithmatex">\(2^7=128\)</span>、<span class="arithmatex">\((-1)^7=-1\)</span>、<span class="arithmatex">\(0.5^7=\frac1{128}\)</span>、<span class="arithmatex">\(0\)</span>。選項裡有的是 <span class="arithmatex">\(-1\)</span> 和 128，答案 <strong>(b)(e)</strong>。</p>
 </div>
-<h4 id="_61">觀念小考</h4>
+<h4 id="_85">觀念小考</h4>
 <div class="mcq" data-ans="3">
 <p><strong>C-1.</strong>（中正 112 Q1(d)，2 分）單選題：選出<strong>錯誤</strong>的敘述（incorrect）。</p>
 <div class="en-q">
@@ -4189,7 +5165,7 @@ window.MathJax = {
 <p class="admonition-title">一句話重點</p>
 <p>內積算長度和角度；<strong>投影</strong>是這個單元的核心：投影公式、Gram–Schmidt、最小平方，全部都是「扣掉在某個方向上的分量，剩下的就垂直」。中正幾乎每年考；中山考過夾角、平面、QR 分解、最小平方。</p>
 </div>
-<h4 id="_62">考卷上的英文</h4>
+<h4 id="_86">考卷上的英文</h4>
 <table>
 <thead>
 <tr>
@@ -4262,7 +5238,7 @@ window.MathJax = {
 </tbody>
 </table>
 <h3 id="u6-0">6.0 觀念課：長度、角度、垂直</h3>
-<h4 id="_63">內積：對應相乘再相加</h4>
+<h4 id="_87">內積：對應相乘再相加</h4>
 <div class="arithmatex">\[\mathbf u\cdot\mathbf v=u_1v_1+u_2v_2+\cdots+u_nv_n\]</div>
 <p>例：<span class="arithmatex">\({(1,2,2)}\cdot{(2,0,-1)}=2+0-2=0\)</span>。結果是<strong>一個數</strong>，不是向量。</p>
 <p>內積有幾何意義：<span class="arithmatex">\(\mathbf u\cdot\mathbf v=\|\mathbf u\|\,\|\mathbf v\|\cos\theta\)</span>（<span class="arithmatex">\(\theta\)</span> 是兩個向量的夾角）。所以看內積的正負號，就知道夾角：</p>
@@ -4277,7 +5253,7 @@ window.MathJax = {
 <li><strong>角度</strong>：<span class="arithmatex">\(\cos\theta=\dfrac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|}\)</span>。因為 <span class="arithmatex">\(|\cos\theta|\le1\)</span>，一定有 <span class="arithmatex">\(|\mathbf u\cdot\mathbf v|\le\|\mathbf u\|\,\|\mathbf v\|\)</span>（Cauchy–Schwarz 不等式），可以拿來檢查算出來的 <span class="arithmatex">\(\cos\theta\)</span> 有沒有超過 1。</li>
 <li><strong>單位向量</strong>：長度 1 的向量。把 <span class="arithmatex">\(\mathbf v\)</span> 除以自己的長度叫<strong>正規化</strong>（normalize），例如 <span class="arithmatex">\(\frac13{(1,2,2)}\)</span> 的長度是 1。</li>
 </ul>
-<h4 id="_64">投影：一個向量在另一個方向上的影子</h4>
+<h4 id="_88">投影：一個向量在另一個方向上的影子</h4>
 <p>想像光線垂直照向 <span class="arithmatex">\(\mathbf a\)</span> 所在的直線，<span class="arithmatex">\(\mathbf u\)</span> 落在這條直線上的影子，就是 <span class="arithmatex">\(\mathbf u\)</span> 在 <span class="arithmatex">\(\mathbf a\)</span> 上的<strong>投影</strong>。</p>
 <figure class="fig">
 <svg viewBox="0 0 300 230" style="max-width:360px" role="img" aria-label="u=(2,4) 拆成沿著 a=(6,2) 的投影 (3,1) 和垂直 a 的分量 (-1,3)。垂直分量從投影的終點畫到 u 的終點，和 a 成直角。">
@@ -4331,13 +5307,13 @@ window.MathJax = {
 <li><span class="arithmatex">\(\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v\)</span>（順序換了變號），<span class="arithmatex">\(\mathbf u\times\mathbf u=\mathbf 0\)</span>。</li>
 <li><strong>三重積</strong> <span class="arithmatex">\(\mathbf u\cdot(\mathbf v\times\mathbf w)=\det[\mathbf u\ \mathbf v\ \mathbf w]\)</span>（三個向量排成 3×3 行列式），絕對值是平行六面體的體積。交換任兩個向量會變號，因為行列式交換兩列變號。</li>
 </ul>
-<h4 id="_65">平面方程式</h4>
+<h4 id="_89">平面方程式</h4>
 <p>平面由一個點 <span class="arithmatex">\(P_0\)</span> 和一個<strong>法向量</strong> <span class="arithmatex">\(\mathbf n={(a,b,c)}\)</span>（垂直平面的方向）決定。平面上任何一點 <span class="arithmatex">\(X={(x,y,z)}\)</span>，<span class="arithmatex">\(X-P_0\)</span> 都躺在平面上，所以和 <span class="arithmatex">\(\mathbf n\)</span> 垂直：</p>
 <div class="arithmatex">\[\mathbf n\cdot(X-P_0)=0\]</div>
 <p>展開就是</p>
 <div class="arithmatex">\[ax+by+cz=\mathbf n\cdot P_0\]</div>
 <p>給三個點時：兩個邊向量做外積得到 <span class="arithmatex">\(\mathbf n\)</span>，再代一個點（6.1 的中山 103 Q3）。</p>
-<h4 id="_66">正交補空間</h4>
+<h4 id="_90">正交補空間</h4>
 <p><span class="arithmatex">\(W^\perp\)</span>（讀作 W perp）＝ 和 <span class="arithmatex">\(W\)</span> 裡<strong>每個</strong>向量都垂直的所有向量。例：<span class="arithmatex">\(W\)</span> 是 <span class="arithmatex">\(\mathbb R^3\)</span> 裡的一條直線，<span class="arithmatex">\(W^\perp\)</span> 是垂直它、通過原點的平面。</p>
 <ul>
 <li><strong>維度</strong>：<span class="arithmatex">\(\dim W+\dim W^\perp=n\)</span>。</li>
@@ -4352,7 +5328,7 @@ window.MathJax = {
 <li><strong>MIT 公開課（英文）</strong>：Strang〈18.06〉<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/">第 15 講 Projections onto Subspaces</a> 從投影到一條直線講起，推法和上面一樣，再推廣到投影到平面。</li>
 </ul>
 </div>
-<h4 id="_67">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_91">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\mathbf u={(1,2,2)}\)</span>、<span class="arithmatex">\(\mathbf v={(2,0,-1)}\)</span>，求 <span class="arithmatex">\(\|\mathbf u\|\)</span>、<span class="arithmatex">\(\mathbf u\cdot\mathbf v\)</span>，兩者垂直嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4434,7 +5410,7 @@ window.MathJax = {
 </ul>
 <p>答案 <strong>(b)(c)(d)</strong>。</p>
 </div>
-<h4 id="_68">換你試試</h4>
+<h4 id="_92">換你試試</h4>
 <p><strong>T-1.</strong> 求通過 <span class="arithmatex">\({(1,0,0)}\)</span>、<span class="arithmatex">\({(0,2,0)}\)</span>、<span class="arithmatex">\({(0,0,3)}\)</span> 的平面。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4442,7 +5418,7 @@ window.MathJax = {
 <p><strong>驗算</strong>：三點代入都等於 6 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。兩邊除以 6 得 <span class="arithmatex">\(x+\frac y2+\frac z3=1\)</span>，三個截距正好是 1、2、3 <svg class="ico ico-ok" viewBox="0 0 24 24" role="img" aria-label="對" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>。</p>
 </details>
 <h3 id="u6-2">6.2 投影與正交補空間</h3>
-<h4 id="_69">投影到平面（子空間）</h4>
+<h4 id="_93">投影到平面（子空間）</h4>
 <p>投影到一個方向會了（6.0），投影到一個平面 <span class="arithmatex">\(W\)</span> 呢？<strong>如果 <span class="arithmatex">\(W\)</span> 的基底 <span class="arithmatex">\(\mathbf w_1,\mathbf w_2\)</span> 互相垂直</strong>，就是「分別投影到每個方向，再加起來」：</p>
 <div class="arithmatex">\[\operatorname{proj}_W\mathbf v=c_1\mathbf w_1+c_2\mathbf w_2\]</div>
 <div class="arithmatex">\[c_1=\frac{\mathbf v\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1},\quad c_2=\frac{\mathbf v\cdot\mathbf w_2}{\mathbf w_2\cdot\mathbf w_2}\]</div>
@@ -4514,7 +5490,7 @@ window.MathJax = {
 <p class="admonition-title">投影到平面：基底要先正交</p>
 <p>「投影 ＝ 各方向的投影相加」只有在基底<strong>互相垂直</strong>時才對。例如中正 108 Q5 的 <span class="arithmatex">\({(1,-1,0)}\)</span>、<span class="arithmatex">\({(1,0,-1)}\)</span> 不垂直，直接相加會得到 <span class="arithmatex">\({(\frac12,-\frac12,0)}\)</span>，是錯的。基底不垂直時，先用 Gram–Schmidt 變垂直，或改用最小平方的正規方程式（<a href="#u6-4">6.4</a>）。</p>
 </div>
-<h4 id="_70">換你試試</h4>
+<h4 id="_94">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\({(3,4)}\)</span> 投影到 <span class="arithmatex">\({(1,2)}\)</span> 方向的向量，以及垂直的分量。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4613,7 +5589,7 @@ window.MathJax = {
 <div class="arithmatex">\[\varphi_3=x^2-\frac{2/3}{2}\cdot1-0\cdot x=x^2-\frac13\]</div>
 <p>答案 <span class="arithmatex">\(\{1,\ x,\ x^2-\frac13\}\)</span>（這就是 Legendre 多項式，只差倍數）。</p>
 </div>
-<h4 id="_71">換你試試</h4>
+<h4 id="_95">換你試試</h4>
 <p><strong>T-1.</strong> 對 <span class="arithmatex">\(\mathbf a_1={(1,1,0)}\)</span>、<span class="arithmatex">\(\mathbf a_2={(1,0,1)}\)</span> 做 Gram–Schmidt。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4707,7 +5683,7 @@ window.MathJax = {
 <p>第一式除以 2 得 <span class="arithmatex">\(b=15-10a\)</span>，代入第二式：<span class="arithmatex">\(2a+45-30a=-11\)</span>，<span class="arithmatex">\(a=2\)</span>，<span class="arithmatex">\(b=-5\)</span>。</p>
 <div class="arithmatex">\[y=2x-5\]</div>
 </div>
-<h4 id="_72">換你試試</h4>
+<h4 id="_96">換你試試</h4>
 <p><strong>T-1.</strong> 求配合 <span class="arithmatex">\({(0,1)}\)</span>、<span class="arithmatex">\({(1,3)}\)</span>、<span class="arithmatex">\({(2,4)}\)</span> 的最小平方直線。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -4848,7 +5824,7 @@ window.MathJax = {
 </ul>
 </details>
 </div>
-<h4 id="_73">觀念小考</h4>
+<h4 id="_97">觀念小考</h4>
 <div class="mcq" data-ans="2">
 <p><strong>C-3.</strong> <span class="arithmatex">\(W\)</span> 是 <span class="arithmatex">\(\mathbb R^5\)</span> 裡的 2 維子空間，<span class="arithmatex">\(W^\perp\)</span> 是幾維？</p>
 <ol>
@@ -4883,7 +5859,7 @@ window.MathJax = {
 <p class="admonition-title">一句話重點</p>
 <p><strong>對稱矩陣一定能用正交矩陣對角化</strong>：<span class="arithmatex">\(A=QDQ^T\)</span>。<strong>任何矩陣都有 SVD</strong>：<span class="arithmatex">\(A=U\Sigma V^T\)</span>，算法是先對角化 <span class="arithmatex">\(A^TA\)</span>。兩個都只用到單元 5 的特徵值和單元 6 的 Gram–Schmidt。中正幾乎每年一題（正交對角化、SVD 或說明題）；中山考過正交矩陣、正交對角化、SVD。</p>
 </div>
-<h4 id="_74">考卷上的英文</h4>
+<h4 id="_98">考卷上的英文</h4>
 <table>
 <thead>
 <tr>
@@ -4951,7 +5927,7 @@ window.MathJax = {
 </tbody>
 </table>
 <h3 id="u7-0">7.0 觀念課：正交矩陣、對稱矩陣、SVD 是什麼</h3>
-<h4 id="_75">正交矩陣：反矩陣就是轉置</h4>
+<h4 id="_99">正交矩陣：反矩陣就是轉置</h4>
 <p>方陣 <span class="arithmatex">\(Q=[\mathbf q_1\ \cdots\ \mathbf q_n]\)</span> 的各欄<strong>兩兩垂直、長度都是 1</strong>（單位正交，orthonormal），就叫<strong>正交矩陣</strong>。</p>
 <p><strong>為什麼 <span class="arithmatex">\(Q^TQ=I\)</span></strong>：<span class="arithmatex">\(Q^TQ\)</span> 的第 <span class="arithmatex">\({(i,j)}\)</span> 格是「<span class="arithmatex">\(Q^T\)</span> 的第 <span class="arithmatex">\(i\)</span> 列」乘「<span class="arithmatex">\(Q\)</span> 的第 <span class="arithmatex">\(j\)</span> 欄」，也就是 <span class="arithmatex">\(\mathbf q_i\cdot\mathbf q_j\)</span>：</p>
 <ul>
@@ -4978,7 +5954,7 @@ window.MathJax = {
 <p class="admonition-title">欄互相垂直還不夠</p>
 <p>正交矩陣的欄要<strong>單位</strong>正交，長度不是 1 就不算。例如 <span class="arithmatex">\(\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\)</span> 的兩欄互相垂直，但長度是 <span class="arithmatex">\(\sqrt2\)</span>，<span class="arithmatex">\(Q^TQ=2I\)</span>，不是正交矩陣。每一欄除以 <span class="arithmatex">\(\sqrt2\)</span> 才是。</p>
 </div>
-<h4 id="_76">對稱矩陣的三個好性質（譜定理）</h4>
+<h4 id="_100">對稱矩陣的三個好性質（譜定理）</h4>
 <p><span class="arithmatex">\(A^T=A\)</span> 的實矩陣（沿著對角線對折，兩邊一樣）：</p>
 <ol>
 <li>特徵值<strong>全部是實數</strong>。</li>
@@ -5058,7 +6034,7 @@ window.MathJax = {
 <li><strong>課本</strong>：Anton《Elementary Linear Algebra》的 Orthogonal Diagonalization 和 Singular Value Decomposition 兩節。中山、中正的題目都很接近它的例題。</li>
 </ul>
 </div>
-<h4 id="_77">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_101">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> <span class="arithmatex">\(\begin{bmatrix}\frac35&amp;-\frac45\\\frac45&amp;\frac35\end{bmatrix}\)</span> 是正交矩陣嗎？反矩陣是什麼？</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -5170,7 +6146,7 @@ window.MathJax = {
 <p><strong>詳解</strong>　<span class="arithmatex">\(v_1\cdot v_3=0\cdot(-3)+1\cdot2+(-1)(-2)=4\ne0\)</span>，不垂直，所以<strong>沒有</strong>這樣的對稱矩陣。（<span class="arithmatex">\(v_2\cdot v_3=-6\)</span> 也不是 0。）</p>
 <p>其實還有更強的理由：<span class="arithmatex">\(v_3=2v_1-\frac32v_2\)</span>，三個向量線性相依。不同特徵值的特徵向量一定線性獨立（這也是 <a href="#u5-2">5.2</a>「特徵值全部不同就一定能對角化」的原因），所以<strong>任何</strong> 3×3 矩陣，對稱或不對稱，都不可能有這三組特徵值和特徵向量。</p>
 </div>
-<h4 id="_78">換你試試</h4>
+<h4 id="_102">換你試試</h4>
 <p><strong>T-1.</strong> 正交對角化 <span class="arithmatex">\(A=\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\)</span>。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -5254,7 +6230,7 @@ window.MathJax = {
 <div class="arithmatex">\[\mathbf M=\sqrt2\,\mathbf u_1\mathbf v_1^T+\sqrt2\,\mathbf u_2\mathbf v_2^T\]</div>
 <p>兩項各是 rank 1。<span class="arithmatex">\(\mathbf M^T\mathbf M=2I\)</span> 時，任何一對單位正交的 <span class="arithmatex">\(\mathbf v_1,\mathbf v_2\)</span> 都可以；取 <span class="arithmatex">\(\mathbf v_1={(1,0)}\)</span>、<span class="arithmatex">\(\mathbf v_2={(0,1)}\)</span>，得 <span class="arithmatex">\(\mathbf u_1=\frac1{\sqrt2}{(1,1)}\)</span>、<span class="arithmatex">\(\mathbf u_2=\frac1{\sqrt2}{(-1,1)}\)</span>，兩項正好就是上面按欄拆的 <span class="arithmatex">\(\mathbf B\)</span>、<span class="arithmatex">\(\mathbf C\)</span>。</p>
 </div>
-<h4 id="_79">換你試試</h4>
+<h4 id="_103">換你試試</h4>
 <p><strong>T-1.</strong> 求 <span class="arithmatex">\(A=\begin{bmatrix}1&amp;0\\1&amp;1\\0&amp;1\end{bmatrix}\)</span> 的奇異值和 reduced SVD。</p>
 <details class="quiz">
 <summary>看答案</summary>
@@ -5371,7 +6347,7 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<h4 id="_80">觀念小考</h4>
+<h4 id="_104">觀念小考</h4>
 <div class="mcq" data-ans="2">
 <p><strong>C-1.</strong> <span class="arithmatex">\(Q\)</span> 是正交矩陣。哪一個<strong>不一定</strong>對？</p>
 <ol>
@@ -5419,7 +6395,7 @@ window.MathJax = {
 <p class="admonition-title">一句話重點</p>
 <p>是非題、選擇題不是靠背，是靠<strong>反例</strong>：手邊備好幾個 2×2 小矩陣，看到「如果……就……」「任何」「所有」（If … then …、any、every、all）就拿出來試，<strong>一個反例就能判錯</strong>。試不出反例，才說出用到哪一個定理來判對。中山 108 有選擇題、109 的線代全部是是非題；中正 112、113 都有選擇題，113 還有複選。</p>
 </div>
-<h4 id="_81">考卷上的英文</h4>
+<h4 id="_105">考卷上的英文</h4>
 <table>
 <thead>
 <tr>
@@ -5487,20 +6463,20 @@ window.MathJax = {
 </tbody>
 </table>
 <h3 id="u8-0">8.0 觀念課：反例工具箱</h3>
-<h4 id="_82">是非題在問什麼</h4>
+<h4 id="_106">是非題在問什麼</h4>
 <p>是非題的敘述幾乎都長這樣：「<strong>如果</strong>（條件），<strong>那麼</strong>（結論）」，英文是 If …, then …。中山 109 第 IV 部分的 10 題裡，有 8 題是這個句型。判斷的意思是：<strong>只要條件成立，結論是不是每一次都成立？</strong></p>
 <ul>
 <li><strong>判錯</strong>：找<strong>一個</strong>例子，條件成立、結論卻不成立。這個例子叫<strong>反例</strong>（counterexample），一個就夠。</li>
 <li><strong>判對</strong>：要說明<strong>每一個</strong>滿足條件的例子都成立。試了三、四個例子都成立<strong>不算</strong>證明，要用定理或兩三行推導。</li>
 </ul>
 <p>例如「任何 2×2 的 <span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span> 都有 <span class="arithmatex">\(AB=BA\)</span>」：取 <span class="arithmatex">\(A=I\)</span> 時 <span class="arithmatex">\(AB=BA\)</span> 成立，但那只是剛好；拿下面工具箱的 <span class="arithmatex">\(S\)</span> 和 <span class="arithmatex">\(S^T\)</span> 一乘就不相等，所以這個敘述是錯的。</p>
-<h4 id="_83">三個步驟</h4>
+<h4 id="_107">三個步驟</h4>
 <ol>
 <li><strong>翻成中文，圈出條件和結論。</strong> 例如「If A and B are square matrices, then <span class="arithmatex">\((A+B)^{-1}=A^{-1}+B^{-1}\)</span>」：條件只有「<span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span> 是方陣」，連可逆都沒說。條件越少，越容易找到反例。</li>
 <li><strong>拿工具箱裡的矩陣試。</strong> 先試最簡單的 <span class="arithmatex">\(O\)</span>、<span class="arithmatex">\(I\)</span>、<span class="arithmatex">\(2I\)</span>，再試下面的 <span class="arithmatex">\(N\)</span>、<span class="arithmatex">\(E\)</span>、<span class="arithmatex">\(R\)</span>、<span class="arithmatex">\(S\)</span>。2×2 就夠，算得快。</li>
 <li><strong>試不出反例，就找定理。</strong> 最常用的四個：可逆矩陣定理（<a href="#u2-4">2.4</a>）、<span class="arithmatex">\(\det(AB)=\det A\det B\)</span>（<a href="#u2-3">2.3</a>）、rank ＋ nullity ＝ 欄數（<a href="#u3-4">3.4</a>）、特徵值性質總表（<a href="#u5-6">5.6</a>）。</li>
 </ol>
-<h4 id="_84">反例工具箱</h4>
+<h4 id="_108">反例工具箱</h4>
 <p>下面這幾個 2×2 矩陣可以推翻大部分的錯誤敘述，<strong>全部背起來</strong>：</p>
 <table>
 <thead>
@@ -5605,7 +6581,7 @@ window.MathJax = {
 <li>對的：寫出用到的定理，或兩三行推導。例如 <span class="arithmatex">\(\det(PDP^{-1})=\det P\det D\frac{1}{\det P}=\det D\)</span>。</li>
 </ul>
 <p>中山 108、109 只要選答案，但新考卷的題型還不確定，<strong>練習時一律寫理由</strong>：寫得出理由，才是真的會。</p>
-<h4 id="_85">換你試試（答案就在下面，先遮住）</h4>
+<h4 id="_109">換你試試（答案就在下面，先遮住）</h4>
 <p><strong>T-1.</strong> 「若 <span class="arithmatex">\(AB=O\)</span>，則 <span class="arithmatex">\(A=O\)</span> 或 <span class="arithmatex">\(B=O\)</span>」對嗎？</p>
 <details class="quiz">
 <summary>看答案</summary>
