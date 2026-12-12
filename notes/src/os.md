@@ -15015,6 +15015,30 @@ True or false: With a write-back cache, a block that is written many times befor
 
     恐龍書把「讓合法使用者用不了」另外列成 denial of service；一般講 CIA 時，它也算破壞 availability。
 
+<div class="vq mcq" data-ans="2" data-qid="v-115-q1j" markdown="1">
+
+**變化題 115 Q1j.** 同樣是安全破壞的種類，改成給一個情境，判斷破壞的是哪一項。
+
+<div class="en-q" markdown="1">
+
+An attacker on the network changes the amount in a funds-transfer message while it is in transit, and the altered message is still delivered. Which security violation is this?
+
+</div>
+
+1. Breach of confidentiality
+2. Breach of integrity
+3. Breach of availability
+4. Theft of service
+
+??? quiz "看答案"
+    **怎麼解**　看資料遭遇了什麼：被讀、被改、被毀掉或讓人用不了，還是資源被偷用。
+
+    **詳解**　資料被**改**了，是 breach of integrity（未經授權修改資料）。如果只是被偷看金額，是 breach of confidentiality；訊息被刪掉、系統被癱瘓，讓合法使用者用不了，是 breach of availability 或 denial of service；偷用別人的電腦資源（例如偷架一個伺服器）是 theft of service。
+
+    **答案**：B（breach of integrity）。
+
+</div>
+
 <div class="mcq" data-ans="3" data-qid="u6-0-cia" markdown="1">
 
 **觀念題 1.** 員工把公司的客戶名單複製回家，資料沒有被改，系統也照常運作。破壞的是 CIA 的哪一項？
@@ -15161,6 +15185,30 @@ True or false: With a write-back cache, a block that is written many times befor
 
     **詳解**　答案是 **E. virus**。這一句幾乎就是恐龍書對 virus 的定義：嵌在合法程式裡的一段程式碼，會自我複製，設計來「感染」其他程式。被感染的程式一執行，病毒就去感染更多程式；檔案被複製、寄出去，病毒就跟著到別台電腦。三種的差別在上面的表：virus 要寄生、worm 自己透過網路散播、Trojan horse 靠偽裝騙使用者執行。
 
+<div class="vq mcq" data-ans="3" data-qid="v-102-q6-3" markdown="1">
+
+**變化題 102 Q6(3).** 同樣是從惡意程式裡選一個，改成描述「自己透過網路散播」的那一種。
+
+<div class="en-q" markdown="1">
+
+Choose the BEST ONE ANSWER: A standalone program that uses a spawn mechanism to copy itself to other computers over the network, consuming system resources, without attaching itself to any host program.
+
+</div>
+
+1. Virus
+2. Trojan horse
+3. Worm
+4. Logic bomb
+
+??? quiz "看答案"
+    **怎麼解**　用描述的特徵一個一個刪：獨立的程式（不寄生）、自己複製、透過網路散播。
+
+    **詳解**　答案是 worm。virus 要嵌在合法程式裡，跟著被感染的程式散播；Trojan horse 偽裝成有用的程式騙人執行，不會自己複製；logic bomb 平常不動作、條件成立才發作，也不一定會複製。worm 是獨立的程式，用 spawn 的機制把自己複製到網路上的其他電腦，大量複製、吃光資源，恐龍書的例子是 1988 年的 Morris worm。
+
+    **答案**：C（worm）。
+
+</div>
+
 <div class="mcq" data-ans="3" data-qid="u6-0-trojan" markdown="1">
 
 **觀念題 4.** 一個號稱免費的遊戲，安裝之後暗中把你的密碼傳出去，但它不會把自己複製到別的程式或電腦。這是什麼？
@@ -15242,6 +15290,29 @@ True or false: With a write-back cache, a block that is written many times befor
 
     它和 least privilege 是同一類想法，差在說法：least privilege 是「只給剛好夠用的**權限**」，need-to-know 是「每個時間點，只能碰目前需要的**資源**」。102 Q5(1) 的是非題就考這個差別（[6.2](#ex-102-q5)）。
 
+<div class="vq" data-qid="v-115-q1i" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 Q1i.** 同樣是 need-to-know 原則，改成跟 least privilege 放在一起填，分辨兩者。
+
+<div class="en-q" markdown="1">
+
+Fill in the blanks: The principle of \_\_\_\_\_\_ privilege dictates that programs, users, and even systems be given just enough privileges to perform their tasks. The \_\_\_\_\_\_ principle says that at any time, a process should be able to access only those resources that it currently requires to complete its task.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　兩句的關鍵字不一樣：第一句講給多少「權限」（privileges），第二句講「任何時候」能碰哪些「資源」（resources）。
+
+    **詳解**　第一格是 **least**（principle of least privilege），第二格是 **need-to-know**。least privilege 決定一個程式或使用者總共拿到多少權限，例如做管理工作不用整個變成 root；need-to-know 更細，限制每個時間點能碰的物件，例如程序 A() 只能存取自己的變數和傳進來的參數。兩者都是為了讓出錯或被入侵時，損害限制在最小的範圍。
+
+    **答案**：least；need-to-know。
+
+</div>
+
 <div id="ex-113-q8h"></div>
 
 !!! example "113 Q8h（2%）"
@@ -15263,6 +15334,30 @@ True or false: With a write-back cache, a block that is written many times befor
     - privilege 和程式也可以組成角色。使用者被指派角色，需要時（例如輸入角色的密碼）才扮演那個角色，拿到這些 privilege，去做特定的管理工作。
 
     這樣做管理工作不用整個變成 root，就是最小權限原則的實作（[107 Q4(1)](#ex-107-q4)）。
+
+<div class="vq mcq" data-ans="1" data-qid="v-113-q8h" markdown="1">
+
+**變化題 113 Q8h.** 同樣是 role-based access control，改問使用者實際上怎麼拿到需要的 privilege。
+
+<div class="en-q" markdown="1">
+
+In role-based access control as implemented in Solaris 10, how does an ordinary user perform an administrative task that needs a privilege the user does not normally have?
+
+</div>
+
+1. The user takes on a role that includes the privilege (for example, by entering the role's password), performs the task, and then leaves the role.
+2. The user logs in as root to perform the task.
+3. The privilege is permanently added to every process the user runs.
+4. The user asks the kernel to turn off access checking for a while.
+
+??? quiz "看答案"
+    **怎麼解**　RBAC 有三層：privilege 組成 role，role 再指派給使用者。使用者平常不帶著這些 privilege，需要時才扮演角色。
+
+    **詳解**　答案是 A。使用者被指派某個角色後，需要時輸入角色的密碼、扮演這個角色，才拿到角色裡的 privilege，做完再離開角色。B 違反最小權限：root 什麼都能做，一出錯損害最大。C 讓使用者隨時帶著不需要的權限。D 等於取消保護。
+
+    **答案**：A（扮演含有這個 privilege 的角色）。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u6-1-rbac" markdown="1">
 
@@ -15300,6 +15395,49 @@ True or false: With a write-back cache, a block that is written many times befor
     **怎麼解**　AES 的三種金鑰長度是 128、192、256，每次多 64 位元。不要跟區塊大小搞混：區塊固定 128 位元，題目最後已經寫了。
 
     **詳解**　答案是 **192**。AES（Advanced Encryption Standard）是對稱式的區塊加密法（block cipher），2001 年成為標準，取代 DES。DES 的金鑰只有 56 位元，用暴力法把所有金鑰試一遍已經做得到，不再安全。AES-128、AES-192、AES-256 的金鑰越長，越難暴力破解，但加密的回合數也越多（10、12、14 回合），速度慢一點。
+
+<div class="vq" data-qid="v-113-q8i" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q8i.** 同樣是 AES 的金鑰長度，改算金鑰變長之後，暴力破解要多久。
+
+<div class="en-q" markdown="1">
+
+DES uses 56-bit keys, and AES can use 128-, 192- or 256-bit keys.
+
+(a) How many times larger is the key space of AES-128 than that of DES?
+
+(b) Suppose a machine can try all $2^{56}$ DES keys in one hour. How long would it take to try all AES-128 keys? Give the order of magnitude in years.
+
+(c) How many rounds does AES use with a 192-bit key?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. $n$ 位元的金鑰有 $2^n$ 種，倍數是 ${2^{128}\div2^{56}}$。
+    2. 試的速度一樣，時間就是 1 小時乘上這個倍數，再換成年（一年大約 8766 小時）。
+    3. AES 的回合數跟金鑰長度有關：128、192、256 位元分別是 10、12、14 回合。
+
+    **詳解**
+
+    **(a)** ${2^{128}\div2^{56}=2^{72}}$，大約 ${4.7\times10^{21}}$ 倍。
+
+    **(b)** 要 $2^{72}$ 小時：
+
+    $$\frac{2^{72}}{8766}\approx5.4\times10^{17}\text{ 年}$$
+
+    宇宙的年齡大約是 ${1.4\times10^{10}}$ 年，暴力破解完全不可行。DES 只有 56 位元，已經能在可接受的時間內試完，所以被 AES 取代。
+
+    **(c)** **12 回合**（128 位元是 10 回合、256 位元是 14 回合）。
+
+    **答案**：(a) $2^{72}$ 倍，約 ${4.7\times10^{21}}$；(b) 約 ${5.4\times10^{17}}$ 年；(c) 12 回合。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u6-1-aes" markdown="1">
 
@@ -15349,6 +15487,30 @@ True or false: With a write-back cache, a block that is written many times befor
 
     **詳解**　答案是 **stealth**。恐龍書的例子：stealth virus 修改 `read` system call，有人讀被它感染的檔案時，回傳的是**原本**的內容，而不是被感染後的內容，防毒軟體讀檔比對也看不出異狀。對照：polymorphic virus 是每次感染都改變自己的樣子，讓特徵碼（signature）對不上；armored virus 是把自己弄得很難被分析、反組譯。
 
+<div class="vq mcq" data-ans="4" data-qid="v-113-q8j" markdown="1">
+
+**變化題 113 Q8j.** 同樣是躲避偵測的病毒種類，改問「讓自己很難被分析」的那一種。
+
+<div class="en-q" markdown="1">
+
+Which kind of virus is written to be hard for antivirus researchers to unravel and understand, for example by compressing or obfuscating its code, and often hides its files using special file attributes?
+
+</div>
+
+1. Stealth virus
+2. Polymorphic virus
+3. Encrypted virus
+4. Armored virus
+
+??? quiz "看答案"
+    **怎麼解**　四種都想躲過防毒軟體，差在用什麼方法：改系統、改自己的樣子、把自己加密、讓自己難以分析。
+
+    **詳解**　答案是 armored virus：程式碼被壓縮、混淆，研究人員很難反組譯、看懂它在做什麼，也就很難寫出偵測和清除的方法；相關的檔案還用特殊屬性或看不到的檔名藏起來。stealth virus 是修改系統（例如 `read`），讓人看不到被感染的內容；polymorphic virus 是每次感染都改變自己的樣子；encrypted virus 是把病毒本體加密，只留一小段解密的程式。
+
+    **答案**：D（armored virus）。
+
+</div>
+
 <div id="ex-112-q9c"></div>
 
 !!! example "112 Q9c（2%）"
@@ -15381,6 +15543,30 @@ True or false: With a write-back cache, a block that is written many times befor
     **怎麼解**　名詞解釋寫三件事：它是什麼（藏在正常程式裡的一段程式碼）、什麼時候發作（特定條件成立時）、和別的惡意程式差在哪裡（平常不動作，也不一定會複製自己）。最後舉一個例子。
 
     **詳解**　**logic bomb** 是藏在正常程式裡的一段惡意程式碼，平常完全不動作，只有**預先設定的條件成立**時才發作，例如到了某個日期、或某個事件發生。因為平常運作一切正常，系統沒有任何安全漏洞，很難被發現。恐龍書的例子：程式設計師寫一段程式，檢查自己是不是還在職；哪天他被開除、檢查失敗，這段程式就開一個後門讓他能遠端登入，或直接破壞系統。logic bomb 不一定會自我複製，所以和 virus、worm 不同；它和 trap door（設計者故意留的後門）一樣，常常是內部的人留下的。
+
+<div class="vq mcq" data-ans="3" data-qid="v-112-q9c" markdown="1">
+
+**變化題 112 Q9c.** 同樣是 logic bomb，改成給一個情境，從幾種惡意程式裡選出它。
+
+<div class="en-q" markdown="1">
+
+A payroll programmer adds code to the payroll system that deletes all payroll files if the programmer's name ever disappears from the employee list. Until then, the code does nothing and the system works normally. This code is a
+
+</div>
+
+1. Worm
+2. Trap door
+3. Logic bomb
+4. Trojan horse
+
+??? quiz "看答案"
+    **怎麼解**　抓兩個特徵：平常完全不動作、特定條件成立才發作。
+
+    **詳解**　答案是 logic bomb。它藏在正常的程式裡，條件（名字從員工名單消失）成立才發作，平常一切正常，很難被發現。worm 會自己透過網路複製；trap door 是留給自己繞過安全檢查的後門（例如某個帳號不用密碼就能登入），不是條件觸發的破壞；Trojan horse 偽裝成有用的程式，騙使用者執行。
+
+    **答案**：C（logic bomb）。
+
+</div>
 
 <div class="mcq" data-ans="3" data-qid="u6-1-mal" markdown="1">
 
@@ -15432,6 +15618,30 @@ True or false: With a write-back cache, a block that is written many times befor
     **怎麼解**　拆字：safety 是人身安全，critical 是「出錯的後果很嚴重」。寫三件事：定義（出錯會造成災難的即時系統）、例子、對系統的要求（通常是 hard real-time，一定要在期限內做完）。
 
     **詳解**　**safety-critical system** 是一種即時系統：運作出錯（通常是因為錯過期限）就會造成災難，例如有人受傷或死亡。恐龍書的例子有武器系統、汽車的防鎖死煞車（antilock brake system）、飛航管理系統，以及心律調節器（pacemaker）這類醫療用的嵌入式系統。它們必須在規定的期限內回應事件，所以通常是 **hard real-time**：晚了就算失敗。OS 要保證最差情況下的反應時間，例如用可搶先（preemptive）、依優先權的排程，把延遲壓到最小（下面 [112 Q8b](#ex-112-q8b) 的三種延遲）。不是所有嵌入式系統都算：微波爐、手錶、路由器出錯不會造成災難。
+
+<div class="vq mcq" data-ans="4" data-qid="v-112-q9b" markdown="1">
+
+**變化題 112 Q9b.** 同樣是 safety-critical system，改成判斷一個系統屬於哪一類。
+
+<div class="en-q" markdown="1">
+
+A car's airbag controller must fire the airbag within 15 ms after detecting a crash; a late response could injure the passengers. How should this system be classified?
+
+</div>
+
+1. Soft real-time, not safety-critical
+2. Soft real-time, safety-critical
+3. Hard real-time, not safety-critical
+4. Hard real-time, safety-critical
+
+??? quiz "看答案"
+    **怎麼解**　問兩件事：錯過期限算不算失敗（hard 還是 soft），出錯會不會造成人身傷害（是不是 safety-critical）。
+
+    **詳解**　答案是 D。安全氣囊晚了才打開等於沒用，錯過期限就是失敗，所以是 hard real-time；出錯會讓人受傷，所以是 safety-critical。對照：影音串流偶爾晚一點只是畫面卡一下，是 soft real-time，也不是 safety-critical。
+
+    **答案**：D（hard real-time、safety-critical）。
+
+</div>
 
 #### 三種延遲：事件發生到開始處理要多久（112 Q8b）
 
@@ -15510,6 +15720,45 @@ True or false: With a write-back cache, a block that is written many times befor
     - **interrupt latency**：從中斷到達 CPU，到開始執行對應的 ISR。這段時間 CPU 要先做完正在執行的指令、判斷是哪一種中斷、把目前 process 的狀態存起來。kernel 關中斷的時間要盡量短，不然中斷要等很久才會被處理。
     - **dispatch latency**：排程器（dispatcher）停掉一個 process、把另一個換上 CPU 要花的時間。最有效的縮短方法是用**可搶先的 kernel**（preemptive kernel）：高優先權的 process 一就緒，就能搶下正在 kernel 裡執行的低優先權 process；低優先權的 process 也要把高優先權 process 需要的資源放出來。
 
+<div class="vq" data-qid="v-112-q8b" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q8b.** 同樣是即時系統的幾種延遲，改成給每一段的時間，算出各種延遲。
+
+<div class="en-q" markdown="1">
+
+In a real-time system, an interrupt from a sensor arrives at time 0. The CPU needs 2 μs to complete the current instruction and determine the type of interrupt, and 3 μs to save the state of the current process. Then the interrupt service routine (ISR) starts and runs for 10 μs, making a real-time task ready. Dispatching the task takes a conflict phase of 20 μs (preempting a lower-priority process running in the kernel and releasing the resources it holds) plus 5 μs to switch to the task.
+
+(a) What are the interrupt latency and the dispatch latency?
+
+(b) When does the real-time task start running?
+
+(c) With a nonpreemptive kernel, the conflict phase could take up to 500 μs, because the kernel call in progress must finish first. When would the task start then?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. interrupt latency：中斷到達 → ISR 開始執行。
+    2. dispatch latency：conflict phase ＋ 真正切換的時間。
+    3. 從中斷到即時工作開始 ＝ interrupt latency ＋ ISR ＋ dispatch latency。
+
+    **詳解**
+
+    **(a)** interrupt latency ＝ ${2+3=5}$ μs；dispatch latency ＝ ${20+5=25}$ μs。
+
+    **(b)** ${5+10+25=40}$ μs 時開始執行。
+
+    **(c)** dispatch latency 變成 ${500+5=505}$ μs，要到 ${5+10+505=520}$ μs 才開始，慢了 13 倍。所以即時系統要用可搶先的 kernel：高優先權的工作一就緒，就能搶下正在 kernel 裡執行的低優先權 process。
+
+    **答案**：(a) 5 μs、25 μs；(b) 40 μs；(c) 520 μs。
+
+</div>
+
 <div class="mcq" data-ans="3" data-qid="u6-1-lat" markdown="1">
 
 **觀念題 8.** dispatch latency 指的是哪一段時間？
@@ -15557,6 +15806,30 @@ True or false: With a write-back cache, a block that is written many times befor
     4. **資料很少被重複存取**：cache 靠同一份資料被讀很多次才划算；只讀一次的資料先搬進 cache，反而多做一次複製。
 
     另外，remote service 對用戶端來說就是把本機檔案系統的介面延伸到網路上，用戶端和伺服器之間的溝通比較單純；caching 要處理一致性，協定比較複雜。
+
+<div class="vq mcq" data-ans="2" data-qid="v-112-q8c" markdown="1">
+
+**變化題 112 Q8c.** 同樣是分散式檔案系統不適合用 cache 的情況，改成選出哪一種情況 cache 最沒幫助。
+
+<div class="en-q" markdown="1">
+
+In which situation is client caching in a distributed file system LEAST beneficial?
+
+</div>
+
+1. Many clients repeatedly read the same files, which rarely change.
+2. Several clients write the same file very often and must see each other's updates immediately.
+3. A client with a large local disk repeatedly opens the same large read-only file.
+4. Users mostly read and write their own private files.
+
+??? quiz "看答案"
+    **怎麼解**　cache 划算的條件：讀多寫少、同一份資料被重複讀、需要的一致性不嚴格。找出最不符合的。
+
+    **詳解**　答案是 B。一直有人寫，每次寫都要讓其他用戶端的 cache 作廢或更新；要求「馬上看到」又等於要做到 UNIX semantics。cache 一致性的訊息來來回回，可能比每次都直接到伺服器存取（remote service）還慢。A、C 是讀多寫少、重複讀，正是 cache 最有用的情況；D 的檔案沒有人共享，不太需要處理一致性。
+
+    **答案**：B（好幾個用戶端頻繁寫同一個檔案）。
+
+</div>
 
 <div class="mcq" data-ans="3" data-qid="u6-1-dfs" markdown="1">
 
@@ -15620,6 +15893,57 @@ True or false: With a write-back cache, a block that is written many times befor
     **為什麼是 conflict serializable**：兩個衝突的操作（同一個 Q、至少一個是 write），只有在照 timestamp 由小到大的順序發生時才會被允許。所以 precedence graph 的每一條邊都從 timestamp 小的交易指向大的，不可能有環，排程就等價於照 timestamp 順序執行的序列排程。
 
     **附帶的好處**：交易從來不等別人，只會 rollback 重來，所以**不會死結**。代價是衝突多的時候，交易可能一再被 rollback 重做。
+
+<div class="vq" data-qid="v-113-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q7.** 同樣是 timestamp-ordering protocol，改成判斷兩個排程是不是 conflict serializable，再看 protocol 怎麼處理。另外 [6.6 考古變化 1](#q-u6-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Transactions T1 and T2 have timestamps TS(T1) = 1 and TS(T2) = 2. Initially R-timestamp(Q) = W-timestamp(Q) = 0. For each schedule below, decide whether it is conflict serializable, and trace the timestamp-ordering protocol.
+
+S1: T1 read(Q); T2 read(Q); T2 write(Q); T1 write(Q)
+
+S2: T2 read(Q); T1 write(Q)
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. conflict serializable：找出衝突的操作對（同一個 Q、不同交易、至少一個是 write），畫 precedence graph，看有沒有環。
+    2. protocol：read 時跟 W-timestamp 比；write 時跟 R-timestamp、W-timestamp 比；違反就 rollback。
+
+    **詳解**
+
+    **S1**：衝突的操作對有三組：
+
+    - T1 read(Q) 在 T2 write(Q) 之前：T1 → T2。
+    - T2 read(Q) 在 T1 write(Q) 之前：T2 → T1。
+    - T2 write(Q) 在 T1 write(Q) 之前：T2 → T1。
+
+    有環（T1 → T2 → T1），**不是** conflict serializable。protocol 的追蹤：
+
+    | 操作 | 檢查 | 結果 | R-ts | W-ts |
+    |---|---|---|---|---|
+    | T1 read(Q) | 1 ≥ W-ts 0 | 執行 | 1 | 0 |
+    | T2 read(Q) | 2 ≥ W-ts 0 | 執行 | 2 | 0 |
+    | T2 write(Q) | 2 ≥ R-ts 2、2 ≥ W-ts 0 | 執行 | 2 | 2 |
+    | T1 write(Q) | 1 ＜ R-ts 2 | **rollback T1** | 2 | 2 |
+
+    protocol 擋下了最後一步，不會產生不可序列化的結果。
+
+    **S2**：只有一組衝突：T2 read(Q) 在 T1 write(Q) 之前，T2 → T1，沒有環，**是** conflict serializable（等於先做 T2、再做 T1）。但 protocol 只接受照 timestamp 順序（先 T1 再 T2）的排程：T2 read(Q) 之後 R-ts(Q) ＝ 2，T1 write(Q) 時 1 ＜ 2，**rollback T1**，T1 拿新的 timestamp（例如 3）重新開始。
+
+    timestamp-ordering 保證排程是 conflict serializable，但比較嚴格：有些 conflict serializable 的排程也會被它擋下來。
+
+    **答案**：S1 不是 conflict serializable，T1 write(Q) 被拒絕、T1 rollback；S2 是 conflict serializable（等於先 T2 再 T1），但 T1 write(Q) 還是被拒絕、T1 rollback。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u6-1-ts" markdown="1">
 
@@ -15735,6 +16059,30 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
 
     **差別**：MAC 的金鑰雙方都有，接收方自己也做得出同樣的 MAC，所以無法向第三者證明訊息是誰送的。數位簽章只有傳送方有私鑰，任何人都能用公鑰驗證，傳送方事後不能否認，這叫 **nonrepudiation**（不可否認性）。代價是數位簽章比 MAC 慢很多。
 
+<div class="vq mcq" data-ans="3" data-qid="v-101-q5" markdown="1">
+
+**變化題 101 Q5.** 同樣是 MAC 和數位簽章，改問 MAC 能不能讓傳送方賴不掉。另外 [6.6 考古變化 2](#q-u6-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Alice and Bob share a secret key k. Alice sends Bob a message together with its MAC computed with k. Later, Alice denies having sent the message. Can Bob prove to a judge that Alice sent it?
+
+</div>
+
+1. Yes, because only Alice knows k.
+2. Yes, because a valid MAC proves that the message was not modified.
+3. No, because Bob also knows k and could have computed the same MAC.
+4. No, because anyone can compute a valid MAC without knowing k.
+
+??? quiz "看答案"
+    **怎麼解**　MAC 用的是雙方共用的同一把金鑰。想想除了 Alice，還有誰算得出這個 MAC。
+
+    **詳解**　答案是 C。MAC 能讓 Bob 自己確定訊息沒被改過、是有 k 的人送的；但 k 雙方都有，Bob 也算得出一模一樣的 MAC，對法官來說，這則訊息也可能是 Bob 自己做的。所以 MAC 做不到 nonrepudiation。要讓 Alice 賴不掉，得用數位簽章：只有 Alice 有私鑰，任何人都能用 Alice 的公鑰驗證。D 錯：沒有 k 算不出正確的 MAC。
+
+    **答案**：C（Bob 也有 k）。
+
+</div>
+
 <div id="ex-102-q6-4"></div>
 
 !!! example "102 Q6(4)（2%）"
@@ -15773,6 +16121,30 @@ $H(m)$ 是 [資結 4.2](ds.html#u4-theory) 的密碼學雜湊函數，先把訊�
     **詳解**　答案是 **F. authentication**。恐龍書在認證那一節說：數位簽章是 nonrepudiation 的核心；nonrepudiation 提供「某個人確實做過某件事」的證明，例如用電子表單取代紙本合約的簽名，填表的人事後不能否認填過。
 
     為什麼不是 H. encryption：加密保護的是**機密性**（別人看不懂內容），不證明是誰送的。對稱式加密的雙方用同一把金鑰，接收方自己也做得出一樣的密文，更不能證明是對方送的。
+
+<div class="vq mcq" data-ans="2" data-qid="v-102-q6-4" markdown="1">
+
+**變化題 102 Q6(4).** 同樣是支援 nonrepudiation 的數位簽章，改問驗證簽章要用哪一把金鑰。
+
+<div class="en-q" markdown="1">
+
+Alice signs a contract with a digital-signature algorithm such as RSA and sends it to Bob. Which key does Bob use to verify the signature?
+
+</div>
+
+1. Alice's private key
+2. Alice's public key
+3. Bob's private key
+4. Bob's public key
+
+??? quiz "看答案"
+    **怎麼解**　簽章要「只有本人做得出來、大家都能檢查」。簽的那一步和檢查的那一步，各用誰的哪一把金鑰？
+
+    **詳解**　答案是 B。Alice 用自己的**私鑰**簽，Bob 用 Alice 的**公鑰**驗證。只有 Alice 有私鑰，所以簽章證明是 Alice 簽的、內容沒被改過，Alice 事後不能否認；公鑰是公開的，任何人（包括法官）都能驗證。Bob 自己的金鑰跟這份簽章無關；如果還要讓內容保密，才會另外用 Bob 的公鑰加密。
+
+    **答案**：B（Alice 的公鑰）。
+
+</div>
 
 <div class="mcq" data-qid="u6-more-1" data-ans="2" markdown="1">
 
@@ -15957,6 +16329,45 @@ Java 的例子：
     - **signature-based detection**：比對已知攻擊的特徵（signature），例如某段病毒碼、某種封包樣式。誤報少，但**沒見過的新攻擊抓不到**。
     - **anomaly detection**：先學系統平常「正常」的樣子（例如某個 daemon 平常呼叫哪些 system call、使用者通常幾點登入），偏離太多就警告。能抓到**沒見過的攻擊**（zero-day attack），但正常的行為本來就會變，**誤報比較多**。
 
+<div class="vq" data-qid="v-105-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q4.** 同樣是 signature-based 和 anomaly detection，改算 anomaly detection 的誤報有多嚴重。
+
+<div class="en-q" markdown="1">
+
+A site produces 1,000,000 audit records per day, and 20 of them are actual intrusions. An anomaly-detection system detects 95% of the intrusions, and it also raises a false alarm on 0.1% of the normal records.
+
+(a) About how many alarms does it raise per day?
+
+(b) What fraction of the alarms are real intrusions?
+
+(c) Why is this a more serious problem for anomaly detection than for signature-based detection?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 真的警報 ＝ 入侵數 × 偵測率。
+    2. 誤報 ＝ 正常記錄數 × 誤報率；正常的記錄有 999,980 筆，多得多。
+    3. 真的比例 ＝ 真的警報 ÷ 全部警報。
+
+    **詳解**
+
+    **(a)** 真的警報 ${20\times0.95=19}$ 個，誤報 ${999980\times0.001\approx1000}$ 個，一天大約 **1019** 個警報。
+
+    **(b)** ${19\div1019\approx1.9\%}$，大約 54 個警報裡才有 1 個是真的。
+
+    **(c)** 正常的記錄遠遠多於入侵，誤報率就算只有 0.1%，誤報的數量也會把真的警報淹沒，管理者看久了就不理警報。anomaly detection 把「跟平常不一樣」都當成可疑，而正常的行為本來就會變，誤報率比較高；signature-based detection 只比對已知攻擊的特徵，誤報少，但抓不到沒見過的新攻擊。
+
+    **答案**：(a) 約 1019 個；(b) 約 1.9%；(c) 正常記錄太多，誤報把真的警報淹沒，而 anomaly detection 的誤報率本來就比較高。
+
+</div>
+
 <div id="ex-107-q4"></div>
 
 !!! example "107 Q4（15%）"
@@ -16011,6 +16422,30 @@ Java 的例子：
 
     **(5)** 攻擊者先入侵、控制大量的電腦（殭屍網路，botnet），再讓這些電腦**同時**對同一個目標送大量的要求（例如大量的連線要求或封包），耗光目標的頻寬、CPU 或連線數，正常使用者就用不了服務。流量來自四面八方，很多看起來也像正常的要求，很難只封鎖一個來源就擋掉，也很難分辨哪些是攻擊。
 
+<div class="vq mcq" data-ans="1" data-qid="v-107-q4" markdown="1">
+
+**變化題 107 Q4.** 同樣是病毒怎麼躲過防毒軟體，改問 tunneling virus 用的方法。另外 [6.6 考古變化 2](#q-u6-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+How does a tunneling virus avoid detection by antivirus software?
+
+</div>
+
+1. It installs itself below the antivirus software, for example in the interrupt-handler chain or in device drivers.
+2. It changes its own code each time it infects a new program, so that its signature never matches.
+3. It modifies the read system call so that infected files appear clean.
+4. It compresses and obfuscates its code so that it is hard to analyze.
+
+??? quiz "看答案"
+    **怎麼解**　防毒軟體靠監看 system call 和中斷、比對特徵碼來抓病毒。tunneling 是「從底下鑽過去」。
+
+    **詳解**　答案是 A。tunneling virus 把自己裝到比防毒軟體更底層的地方（中斷處理程式的串列、裝置驅動程式），防毒軟體監看 system call 和中斷時，病毒已經在它下面，看不到它在做什麼。B 是 polymorphic virus，C 是 stealth virus，D 是 armored virus。
+
+    **答案**：A（裝到防毒軟體的下層）。
+
+</div>
+
 <div id="ex-102-q5"></div>
 
 !!! example "102 Q5(1)(4)(5)(7)（8%）"
@@ -16062,6 +16497,28 @@ Java 的例子：
     - **(4) X**：後門在**編譯器**裡，不在被編譯的程式裡。被編譯的程式的原始碼完全正常，後門是編譯器在產生目的碼時偷偷加進去的，所以搜尋程式的原始碼找不到；恐龍書說，只有**編譯器的原始碼**裡才看得到它，這種後門特別難發現。Ken Thompson 的〈Reflections on Trusting Trust〉就是這個例子。
     - **(5) X**：一方假裝成別人叫 **masquerading**（偽裝）。後半句「破壞身分識別的正確性、取得原本不允許的存取或提升權限」，也是恐龍書對 masquerading 的描述。man-in-the-middle 是攻擊者**夾在通訊的兩方中間**，對兩邊各假裝成另一方，可以讀取、修改雙方傳的資料。
     - **(7) X**：兩句都說反了。前一句：**location independence** 才是動態對應：檔案搬到別的位置，名字不用改，所以同一個名字在不同時間可以對應到不同位置；**location transparency** 只保證檔名看不出檔案存在哪裡，名字和位置的對應是固定的。後一句：比較強的是 **independence**，有 independence 一定有 transparency，反過來不一定。
+
+<div class="vq mcq" data-ans="1" data-qid="v-102-q5" markdown="1">
+
+**變化題 102 Q5.** 同樣是分散式檔案系統命名的是非題，改成判斷 location independence 的敘述。另外 [6.6 考古變化 5](#q-u6-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+True or false: In a location-independent naming scheme, the name of a file does not need to be changed when the file's physical storage location changes.
+
+</div>
+
+1. True (O)
+2. False (X)
+
+??? quiz "看答案"
+    **怎麼解**　分清楚兩個名詞：location transparency 是「從檔名看不出存在哪裡」；location independence 是「檔案搬家，名字不用改」。
+
+    **詳解**　答案是 **O**，這就是 location independence 的定義：名字和位置的對應是動態的，同一個名字在不同時間可以對應到不同的位置，所以檔案可以搬家、名字不變。location transparency 只保證從名字看不出位置，名字和位置的對應是固定的。independence 比較強：有 independence 一定有 transparency，反過來不一定。
+
+    **答案**：O（True）。
+
+</div>
 
 ### 6.3 分散式系統與網路：CSMA/CD、token passing、事件的先後 {#u6-dist}
 
@@ -16152,6 +16609,41 @@ Java 的例子：
     4. token 可能弄丟（例如拿著 token 的電腦當機），系統要能偵測到，再選出一台電腦重新產生 token。
 
     **比較**：負載輕時 CSMA/CD 比較好，想傳就傳，幾乎不用等；負載重時碰撞一直發生，效率變差。token passing 負載重時也有效率，而且等待時間有上限（最多等 token 繞一圈），適合需要保證延遲的系統。
+
+<div class="vq" data-qid="v-101-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q6.** 同樣是 token passing，改算拿到 token 最久要等多久。另外 [6.6 考古變化 4](#q-u6-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A token-ring network has 10 stations. Passing the token from one station to the next takes 1 ms, and a station holding the token may transmit for at most 4 ms before passing it on.
+
+(a) After a station releases the token, what is the longest time before it gets the token again?
+
+(b) What is that time if no other station has anything to send?
+
+(c) Why can CSMA/CD not give such a bound?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　token 要繞一圈回來：每一站傳給下一站都要 1 ms，其他每一站最多再拿著 token 傳 4 ms。
+
+    **詳解**
+
+    **(a)** 繞一圈要傳 10 次 token，共 10 ms；其他 9 站各傳 4 ms，共 36 ms。最久 ${10+36=46}$ ms。
+
+    **(b)** 沒人要傳，token 直接繞一圈：**10 ms**。
+
+    **(c)** CSMA/CD 想傳就傳，碰撞之後隨機等一段時間重傳，運氣不好可以一直碰撞，等待時間沒有上限。token passing 輪流傳，最久等 token 繞一圈，所以適合需要保證延遲的系統；代價是負載輕時，也要等 token 轉過來才能傳。
+
+    **答案**：(a) 46 ms；(b) 10 ms；(c) CSMA/CD 碰撞後隨機重傳，等待時間沒有上限。
+
+</div>
 
 #### 分散式系統裡，為什麼很難知道誰先發生（102 Q8(1)）
 
@@ -16297,6 +16789,45 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
 
     **(3)** **atomic transaction** 是一組讀寫操作，執行起來像一個不可分割的單位：要嘛**全部完成**（commit），要嘛**全部不做**（abort，所有改過的資料都回到交易開始前的樣子），不會只做一半。例如轉帳：從 A 帳戶扣款、存進 B 帳戶這兩步一定要一起成功；做到一半當機，就要把已經扣掉的款恢復。系統用 log 記下每一筆改動的舊值和新值，才能做到這件事（[2.2](#u2-more)）。
 
+<div class="vq" data-qid="v-102-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q8.** 同樣是 atomic transaction，改成用 log 實際回復一次當機。另外 [6.6 考古變化 3](#q-u6-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A transaction T transfers 100 from account A (balance 1000) to account B (balance 500). Before each write, the system appends a log record of the form `<T, X, old value, new value>` to stable storage. The log contains:
+
+```
+<T starts>
+<T, A, 1000, 900>
+<T, B, 500, 600>
+```
+
+(a) The system crashes at this point, before `<T commits>` is written. What values must A and B have after recovery, and how are they obtained from the log?
+
+(b) If the crash happens after `<T commits>` has been written, but before the new values of A and B have reached the disk, what values must A and B have after recovery?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　atomic 就是「全部做完或全部不做」。看 log 裡有沒有 `<T commits>`：沒有，就把 T 做過的寫入全部還原（undo，用舊值）；有，就保證全部生效（redo，用新值）。
+
+    **詳解**
+
+    **(a)** 沒有 `<T commits>`，T 沒做完，要**全部不做**：照 log 由後往前，用舊值還原，B ＝ 500、A ＝ 1000（undo）。轉帳像從來沒發生過，總額還是 1500。
+
+    **(b)** 有 `<T commits>`，T 算做完了，要**全部生效**：照 log 由前往後，用新值重做，A ＝ 900、B ＝ 600（redo）。就算新值在當機前還沒寫到磁碟，log 裡有記錄，也能補回來。
+
+    所以 log 一定要在改資料**之前**先寫到 stable storage（write-ahead logging），不然當機時就不知道要還原或重做什麼。
+
+    **答案**：(a) undo，A ＝ 1000、B ＝ 500；(b) redo，A ＝ 900、B ＝ 600。
+
+</div>
+
 #### 分散式檔案系統的名詞（104 Q6(3)、102 Q5(7)）
 
 **分散式檔案系統**（distributed file system，DFS）：檔案實際上放在網路上好幾台伺服器裡，使用者卻像在用自己電腦上的檔案一樣，給一個檔名就能打開。所以系統要維護一張「**名稱 → 位置**」的對照表（name mapping）：使用者給檔名，系統查出它在哪一台機器、哪個位置。
@@ -16371,6 +16902,30 @@ A → B 和 B → A **都不成立**的兩個事件叫**同時發生**（concurr
     **怎麼解**　1 分的名詞解釋，一兩句寫出定義就好。關鍵字：最小的一組檔案（smallest set of files）、放在單一台機器上、跟其他 unit 互相獨立。
 
     **詳解**　**component unit** 是可以存放在**單一台機器**上、跟其他 unit 互相獨立的**最小的一組檔案**。同一個 component unit 裡的檔案一定放在同一個地方，所以系統記錄「名稱對應到哪台機器」時，可以一個 unit 記一筆，不用一個檔案記一筆。例如 AFS 的 component unit 是 volume，通常是一個使用者的檔案。
+
+<div class="vq mcq" data-ans="3" data-qid="v-104-q6-3" markdown="1">
+
+**變化題 104 Q6(3).** 同樣是分散式檔案系統的 component unit，改問以它為單位記錄位置有什麼好處。
+
+<div class="en-q" markdown="1">
+
+In a distributed file system, the mapping from file names to locations is kept per component unit instead of per file. What is the main benefit?
+
+</div>
+
+1. The files of one component unit can be spread over many machines.
+2. All files in a component unit are encrypted automatically.
+3. The location table becomes much smaller, because one entry covers a whole set of files stored together.
+4. Clients no longer need to cache any files.
+
+??? quiz "看答案"
+    **怎麼解**　component unit 是放在同一台機器上、跟其他 unit 互相獨立的最小一組檔案。想想「一組檔案一定放在一起」對記錄位置有什麼幫助。
+
+    **詳解**　答案是 C。同一個 component unit 的檔案一定放在同一台機器，所以只要記「這個 unit 在哪台機器」，一筆就涵蓋整組檔案，表比一個檔案一筆小得多，也比較好維護。A 說反了：同一個 unit 的檔案一定放在一起。B、D 跟 component unit 無關。AFS 的 component unit 叫 volume，通常是一個使用者的所有檔案。
+
+    **答案**：C（位置表小很多）。
+
+</div>
 
 這兩個名詞在 [102 Q5(7)](#ex-102-q5) 的是非題考過。
 
