@@ -11489,6 +11489,29 @@ i-node 像一本書的**目錄頁**：前面幾格直接寫「第 1 章在第幾
 
     **詳解**　答案是 **named**。恐龍書的定義：A file is a named collection of related information that is recorded on secondary storage. 從使用者的角度，檔案是次要儲存上最小的邏輯單位：資料一定要放進某個檔案，才寫得進磁碟。名字是給人用的，系統內部另外用 identifier（唯一的編號）認檔案（下面 [114 Q5a](#ex-114-q5a) 的屬性）。
 
+<div class="vq" data-qid="v-115-q1h" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 Q1h.** 同樣是檔案系統的名詞填空，改問記錄所有檔案資訊的結構。
+
+<div class="en-q" markdown="1">
+
+Fill in the blank: Information about all files is kept in the \_\_\_\_\_\_ structure, which resides on the same device as the files themselves. Typically, each entry of it consists of a file's name and its unique identifier, and the identifier in turn locates the other file attributes.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　檔案存在磁碟上，要找到它，得先有一份「名字 → 檔案在哪裡」的清單。
+
+    **詳解**　答案是 **directory**（directory structure）。目錄的每一筆（directory entry）通常記檔名和檔案唯一的 identifier，再用 identifier 找到檔案的其他屬性（UNIX 就是 i-node）。目錄本身也存在次要儲存裝置上，跟它管的檔案放在同一個裝置。
+
+    **答案**：directory。
+
+</div>
+
 <div id="ex-113-q8f"></div>
 
 !!! example "113 Q8f（2%）"
@@ -11505,6 +11528,35 @@ i-node 像一本書的**目錄頁**：前面幾格直接寫「第 1 章在第幾
     **怎麼解**　關鍵字是 any entity：不管它實際上是一個 partition、一整顆硬碟，還是好幾顆硬碟組成的 RAID，只要上面有一個檔案系統就算。這個不管實體是什麼的總稱，就是上面講的 volume。
 
     **詳解**　答案是 **volume**。volume 可以是一個裝置的一部分（partition）、一整個裝置，或好幾個裝置連成的 RAID。所以一顆硬碟切成三個 partition、各放一個檔案系統，就是三個 volume；四顆硬碟組成一個 RAID、上面只有一個檔案系統，就是一個 volume。
+
+<div class="vq" data-qid="v-113-q8f" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q8f.** 同樣是 volume，改成給一組磁碟的配置，數數看有幾個 volume。
+
+<div class="en-q" markdown="1">
+
+A server has five disks. Disk 1 is divided into three partitions: partitions 1 and 3 each hold a file system, and partition 2 is a raw partition used as swap space. Disks 2–5 are combined into one RAID array that holds a single file system. Using the definition "an entity containing a file system," how many volumes does the server have?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　volume 看的是「上面有沒有一個檔案系統」，不管實體是 partition、整顆硬碟還是 RAID。一個一個檢查。
+
+    **詳解**
+
+    - 磁碟 1 的 partition 1、partition 3：各有一個檔案系統，各算一個 volume。
+    - partition 2：raw partition，沒有檔案系統（swap space 由 swap-space manager 直接管理），不算 volume。
+    - 磁碟 2～5 組成的 RAID：四顆硬碟上只有一個檔案系統，算一個 volume。
+
+    共 **3 個** volume。
+
+    **答案**：3 個。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u5-1-vol" markdown="1">
 
@@ -11550,6 +11602,44 @@ i-node 像一本書的**目錄頁**：前面幾格直接寫「第 1 章在第幾
     5. **protection**：存取控制的資訊，決定誰可以讀、寫、執行這個檔案。
     6. **timestamps and user identification**：建立、最後修改、最後使用的時間，以及使用者（例如擁有者）的資料。這些資料用在保護、安全和監控使用情形。
 
+<div class="vq mcq" data-ans="3" data-qid="v-114-q5a" markdown="1">
+
+**變化題 114 Q5a.** 同樣是檔案的屬性，改成從一行 `ls -l` 的輸出，找出哪個屬性沒有顯示。
+
+<div class="en-q" markdown="1">
+
+On a UNIX system, the command `ls -l` prints the following line. Which of the following file attributes does this line NOT show?
+
+```
+-rw-r----- 1 user1 staff 4096 Mar 3 10:15 notes.txt
+```
+
+</div>
+
+1. Protection
+2. Size
+3. Identifier
+4. Time stamp
+
+??? quiz "看答案"
+    **怎麼解**　把這一行一段一段對到屬性：種類和權限、連結數、擁有者、群組、大小、時間、名字。沒對到的就是答案。
+
+    **詳解**
+
+    - `-`：檔案的種類（type），`-` 是一般檔案，`d` 是目錄。
+    - `rw-r-----`：protection，擁有者可以讀寫、同群組可以讀、其他人不能用。
+    - `1`：有幾個 hard link 指到這個檔案。
+    - `user1`、`staff`：擁有者和群組（user identification）。
+    - `4096`：size，4096 bytes。
+    - `Mar 3 10:15`：最後修改的時間（time stamp）。
+    - `notes.txt`：name。
+
+    **identifier**（檔案系統內部的編號，UNIX 是 i-node 號碼）沒有顯示，要用 `ls -i` 才看得到。location（資料區塊在哪裡）也沒有顯示，它記在 i-node 裡。
+
+    **答案**：C（identifier）。
+
+</div>
+
 這些屬性放在每個檔案的 **FCB**（file control block）裡；UNIX 的 FCB 就是 i-node。名字不在 i-node 裡，而是在**目錄**裡：目錄的每一格記「檔名 → i-node 編號」。所以同一個檔案可以在不同目錄有不同的名字（[5.5](#u5-more) 的 link）。
 
 <div id="ex-102-q6-5"></div>
@@ -11584,6 +11674,30 @@ i-node 像一本書的**目錄頁**：前面幾格直接寫「第 1 章在第幾
     **怎麼解**　FCB 是每個檔案一份、記錄檔案屬性和資料區塊位置的結構（上面那一段）。框框裡跟它長得像的有 J. bnode、L. inode、N. cnode，恐龍書講 UNIX 時用的名字是 inode。
 
     **詳解**　答案是 **L. inode**。UNIX 每個檔案有一個 i-node，記錄擁有者、權限、大小、時間，以及資料區塊在哪裡（direct 和 indirect pointer，[5.0](#u5-0)）。檔名不在 i-node 裡，而在目錄裡。Windows 的 NTFS 則把這些資訊放在 master file table 的一筆記錄裡。
+
+<div class="vq mcq" data-ans="4" data-qid="v-102-q6-5" markdown="1">
+
+**變化題 102 Q6(5).** 同樣是 UNIX 的 inode，改問哪一項資訊不在 inode 裡。
+
+<div class="en-q" markdown="1">
+
+Which of the following is NOT stored in a UNIX i-node?
+
+</div>
+
+1. The size of the file
+2. The owner and the access permissions
+3. Pointers to the file's data blocks
+4. The name of the file
+
+??? quiz "看答案"
+    **怎麼解**　i-node 是 UNIX 的 FCB，記的是檔案本身的屬性和資料放在哪裡。想想一個檔案可以有幾個名字。
+
+    **詳解**　檔名放在**目錄**裡：目錄的每一筆是（檔名, i-node 號碼）。同一個 i-node 可以被好幾筆目錄項目指到（hard link），所以一個檔案可以有好幾個名字；名字如果放在 i-node 裡就做不到。其他三項都在 i-node 裡：大小、擁有者和權限、時間，以及 direct、indirect 指標。
+
+    **答案**：D（檔名）。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u5-1-attr" markdown="1">
 
@@ -11754,6 +11868,45 @@ A 正在改一個檔案，B 也開著同一個檔案。A 寫進去的東西，B 
     - **session semantics**（AFS 用）：寫入時別人看不到；檔案**關閉**之後，**之後才開檔**的使用者才看得到，已經開著的人還是看舊的。
     - **immutable-shared-files semantics**：檔案一旦宣告成共享，就不能再修改，名字和內容都固定。
 
+<div class="vq" data-qid="v-112-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q7.** 同樣是 sequential 和 direct access，改成算出某一筆記錄在哪一塊，比較兩種方式要讀幾塊。另外 [5.8 考古變化 7](#q-u5-exam-7) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A file consists of fixed-length 128-byte records stored one after another in 4,096-byte blocks; block 0 holds records 0–31.
+
+(a) With direct access, which block holds record 1000, and at what byte offset within the block does the record start?
+
+(b) With sequential access starting from the beginning of the file, how many blocks must be read to reach record 1000? How many with direct access?
+
+(c) Which access method fits a compiler reading a source file, and which fits an airline reservation system looking up the record of one flight?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 一塊放 ${4096\div128=32}$ 筆。
+    2. 第 $n$ 筆在第 ${\lfloor n/32\rfloor}$ 塊，是塊裡的第 ${n\bmod32}$ 筆，offset ＝ 這個數字 × 128。
+    3. 循序存取要從第 0 塊一路讀到那一塊。
+
+    **詳解**
+
+    **(a)** ${1000=32\times31+8}$，記錄 1000 在**第 31 塊**，是塊裡的第 8 筆（從 0 算），offset ＝ ${8\times128=1024}$ bytes。
+
+    **(b)** 循序存取要讀第 0～31 塊，共 **32 塊**；direct access 直接算出第 31 塊，只讀 **1 塊**。
+
+    **(c)** 編譯器從頭到尾讀原始碼，用 sequential access。訂位系統要直接找到某個航班的那一筆，用 direct access（或先查索引、再用指標直接讀那一塊的 index access）。
+
+    **答案**：(a) 第 31 塊，offset 1024 bytes；(b) 循序 32 塊，direct 1 塊；(c) 編譯器用 sequential，訂位系統用 direct（或 index）。
+
+</div>
+
 - **direct 和 indexed 的差別**：direct 要知道「第幾筆」才能直接算出位置；indexed 是用**關鍵字**（例如學號）先查索引，再找到那一筆。
 - **session**：從 `open()` 到 `close()` 這一段。session semantics 下，A 的修改要等 A 關檔，而且別人**之後重新開檔**才看得到。
 
@@ -11877,6 +12030,56 @@ A 正在改一個檔案，B 也開著同一個檔案。A 寫進去的東西，B 
 
     ＝ **9,016,003,946,217,472 bytes**，大約 8 PB（光是 quadruple 的 $2^{53}$ bytes 就有 8 PB）。
 
+<div class="vq" data-qid="v-111-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q5.** 同樣是 i-node 的 direct 和 indirect 指標，改問檔案裡某個位置要經過哪一層、讀幾次磁碟。另外 [5.8 考古變化 1](#q-u5-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+An i-node has ten direct pointers and one single, one double and one triple indirect pointer. Pointers are 8 bytes and blocks are 8 KB. The i-node is already in memory.
+
+(a) Byte offset 100,000,000 of a file is reached through which kind of pointer?
+
+(b) How many disk reads are needed to read that byte?
+
+(c) What is the largest file size, in bytes, that needs only the direct and single indirect pointers?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 一個區塊放 ${k=8\text{ KB}\div8\text{ B}=1024}$ 個指標。
+    2. 先算這個位置在檔案的第幾個區塊（從 0 算）：位移 ÷ 8192 的商。
+    3. 依序扣掉每一層管的區塊數：direct 10 塊、single $k$ 塊、double $k^2$ 塊……看落在哪一層。
+    4. 每經過一個索引區塊，就多讀一次磁碟。
+
+    **詳解**
+
+    **(a)** ${100000000=8192\times12207+256}$，在第 12207 個區塊（從 0 算）。
+
+    - direct 管第 0～9 塊。
+    - single indirect 管接下來的 1024 塊：第 10～1033 塊。
+    - double indirect 管接下來的 $2^{20}$ 塊：從第 1034 塊開始。
+
+    12207 ≥ 1034，所以經過 **double indirect** 指標。扣掉前面的 1034 塊，是 double 裡的第 11173 塊：${11173=1024\times10+933}$，也就是第一層索引區塊的第 10 格、第二層的第 933 格。
+
+    **(b)** **3 次**：讀 double indirect 指到的索引區塊、讀第二層的索引區塊，再讀資料區塊本身。i-node 已經在記憶體裡，不用讀。
+
+    **(c)** direct 和 single 共 ${10+1024=1034}$ 塊：
+
+    $$1034\times8192=8{,}470{,}528\text{ bytes}$$
+
+    比這大（大約 8 MB 以上）的檔案就會用到 double indirect。
+
+    **答案**：(a) double indirect；(b) 3 次；(c) 8,470,528 bytes。
+
+</div>
+
 <div class="mcq" data-ans="2" data-qid="u5-1-size" markdown="1">
 
 **觀念題 10.** 用 [111 Q5](#ex-111-q5) 的 i-node（10 個 direct、區塊 8 KB），一個 100 KB 的檔案要幾個資料區塊？會用到 indirect 嗎？
@@ -11925,6 +12128,45 @@ A 正在改一個檔案，B 也開著同一個檔案。A 寫進去的東西，B 
 
     **詳解**　答案是 **rotational latency**。seek time 是手臂把讀寫頭移到正確磁柱的時間；rotational latency 是等要讀的 sector 轉到讀寫頭下面的時間，平均是轉半圈。兩段都是機械動作，比傳資料慢得多，所以 HDD 隨機讀寫比循序讀寫慢很多。[105 Q2(3)](#ex-105-q2) 問「隨機存取時間的兩個部分」，答案就是這兩個。
 
+<div class="vq" data-qid="v-114-q8g" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q8g.** 同樣是 seek time 和 rotational latency，改成從轉速算出平均的 rotational latency。
+
+<div class="en-q" markdown="1">
+
+A hard disk spins at 7,200 RPM and has an average seek time of 8 ms.
+
+(a) What is its average rotational latency?
+
+(b) What is its average random-access time? (Ignore the transfer time.)
+
+(c) About how many random accesses can it perform per second?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 轉一圈的時間 ＝ 60 秒 ÷ 每分鐘的轉數。
+    2. 平均要等轉半圈。
+    3. 隨機存取時間 ＝ seek time ＋ rotational latency。
+
+    **詳解**
+
+    **(a)** 轉一圈 ${60000\div7200\approx8.33}$ ms，平均等半圈，約 **4.17 ms**。
+
+    **(b)** ${8+4.17=12.17}$ ms。
+
+    **(c)** ${1000\div12.17\approx82}$，每秒大約 82 次。照順序讀的時候不用每次都 seek、等碟片轉，傳輸率高很多；這就是 HDD 隨機讀寫慢、循序讀寫快的原因。
+
+    **答案**：(a) 約 4.17 ms；(b) 約 12.17 ms；(c) 每秒約 82 次。
+
+</div>
+
 <div id="ex-115-q1e"></div>
 
 !!! example "115 Q1e（2%）"
@@ -11941,6 +12183,30 @@ A 正在改一個檔案，B 也開著同一個檔案。A 寫進去的東西，B 
     **怎麼解**　除了 HDD，另一種常見的次要儲存是 SSD、隨身碟這類快閃記憶體。它們跟 RAM 最大的不同是斷電後資料還在，恐龍書把這一類統稱為 NVM。
 
     **詳解**　答案是 **nonvolatile**（NVM，nonvolatile memory）。nonvolatile 就是「斷電不會消失」：SSD、USB 隨身碟、記憶卡都是 NVM 裝置。它們沒有讀寫頭、不用轉，隨機存取很快；但不能直接覆寫，要先把整個 block 抹掉才能再寫，每個 block 能抹的次數也有限。
+
+<div class="vq mcq" data-ans="2" data-qid="v-115-q1e" markdown="1">
+
+**變化題 115 Q1e.** 同樣是 nonvolatile memory（NVM）裝置，改問哪一句對 SSD 的描述是錯的。
+
+<div class="en-q" markdown="1">
+
+Which statement about NVM devices such as SSDs is FALSE?
+
+</div>
+
+1. They have no moving parts, so there is no seek time or rotational latency.
+2. Data can be overwritten in place, one page at a time, without erasing anything first.
+3. Each block can be erased only a limited number of times.
+4. They keep their data when the power is turned off.
+
+??? quiz "看答案"
+    **怎麼解**　逐句對照 NVM 的特性：沒有機械動作、斷電不會消失、寫入前要先抹除、抹除的次數有限。
+
+    **詳解**　錯的是 B。NVM 以 page 為單位寫入，但**不能直接覆寫**：要先把整個 block（好幾個 page）抹掉才能再寫。所以 controller 通常把新資料寫到別的空 page，把舊的標成無效，之後再由 garbage collection 回收整個 block。A、C、D 都對：沒有讀寫頭和碟片；每個 block 抹除的次數有限，所以 controller 要做 wear leveling，讓各個 block 平均被抹；nonvolatile 就是斷電不消失。
+
+    **答案**：B（不能直接覆寫）。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u5-2-nvm" markdown="1">
 
@@ -11979,6 +12245,30 @@ swap space 是 virtual memory 把 page 換出去時放的地方，有兩種放�
     **怎麼解**　題目的第二句就是提示：沒有檔案系統的分割區，就是上面講的 raw partition。
 
     **詳解**　答案是 **raw**。swap space 有兩種放法：當成一般檔案系統裡的一個大檔案，或放在 raw partition。放在 raw partition 時，由 swap-space manager 直接配置和管理，不經過檔案系統，存取比較快；配置的方法以速度為主，不在意浪費一點空間。缺點是大小固定，要改就得重新分割磁碟。
+
+<div class="vq mcq" data-ans="1" data-qid="v-114-q8j" markdown="1">
+
+**變化題 114 Q8j.** 同樣是 swap space 放在 raw partition，改成比較兩種放法的優缺點。
+
+<div class="en-q" markdown="1">
+
+Swap space can be a large file in the normal file system or a separate raw partition. Which statement is TRUE?
+
+</div>
+
+1. A raw partition is faster because the swap-space manager bypasses the file system, but its size is fixed unless the disk is repartitioned.
+2. A swap file is faster because every swap operation goes through the directory structure.
+3. A raw partition can grow easily whenever more swap space is needed.
+4. A raw partition must contain a directory structure to locate the swapped pages.
+
+??? quiz "看答案"
+    **怎麼解**　raw partition 上沒有檔案系統、沒有目錄。想想「少了檔案系統」帶來什麼好處和限制。
+
+    **詳解**　A 對。放在 raw partition 時，swap-space manager 自己配置這塊空間，不經過檔案系統和目錄，存取比較快；配置方式以速度為主，浪費一點空間也無所謂。缺點是大小在分割磁碟時就固定了，要加大得重新分割（或另外再加一塊 swap 空間）。B 錯：經過目錄結構和檔案系統反而比較慢。C 錯：容易變大的是 swap 檔案。D 錯：raw partition 上沒有檔案系統，也沒有目錄。
+
+    **答案**：A（raw partition 比較快，但大小固定）。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u5-2-swap" markdown="1">
 
@@ -12104,6 +12394,28 @@ swap space 是 virtual memory 把 page 換出去時放的地方，有兩種放�
 
     **詳解**　答案是 **O**，這一段幾乎就是恐龍書的原文。RAID 0+1 先把資料分散存在一組硬碟（RAID 0），再把整組鏡像一份（RAID 1）；代價跟 RAID 1 一樣，硬碟要兩倍，比較貴。另一種組合 RAID 1+0 是先兩兩鏡像、再分散存放。壞一顆硬碟時，RAID 0+1 那一整組分散的硬碟都不能用，只剩另一組；RAID 1+0 只少了那一顆，它的鏡像和其他硬碟都還能用，所以 1+0 比較能撐。
 
+<div class="vq mcq" data-ans="2" data-qid="v-102-q5-6" markdown="1">
+
+**變化題 102 Q5(6).** 同樣是 RAID 0+1 的是非題，改問壞一顆硬碟時 0+1 和 1+0 誰比較能撐。
+
+<div class="en-q" markdown="1">
+
+True or false: RAID 0+1 and RAID 1+0 both combine striping and mirroring. When a single disk fails, RAID 0+1 is more robust than RAID 1+0, because in RAID 0+1 all the other disks remain fully usable.
+
+</div>
+
+1. True (O)
+2. False (X)
+
+??? quiz "看答案"
+    **怎麼解**　畫出來看：RAID 0+1 是「先 striping 成兩組，再把整組鏡像」；RAID 1+0 是「先兩兩鏡像，再把這些鏡像對 striping」。壞一顆時，各自少掉什麼。
+
+    **詳解**　說反了。RAID 0+1 壞一顆時，它所在的那一整組 striping 都不能用，只剩另一組在撐；這時另一組再壞任何一顆，資料就沒了。RAID 1+0 壞一顆時，只有那一對鏡像少了一顆，其他硬碟都正常；只要不是同一對的另一顆也壞，就還能運作。所以 **RAID 1+0 比較能撐**，這句是錯的。兩種的可用容量都只有總量的一半。
+
+    **答案**：X（False）。
+
+</div>
+
 #### RAID 6 的 P＋Q（113 Q8g）
 
 RAID 5 只有一份 parity，壞一顆還救得回來；但現在的硬碟很大，**重建**一顆壞掉的硬碟可能要好幾個小時，這段時間如果再壞一顆，資料就毀了。**RAID 6** 存兩份用不同方法算出來的校驗（P 是 XOR，Q 是另一種 error-correcting code），可以同時壞兩顆；$n$ 顆硬碟的可用容量是 $n-2$ 顆。
@@ -12124,6 +12436,40 @@ RAID 5 只有一份 parity，壞一顆還救得回來；但現在的硬碟很大
     **怎麼解**　RAID 5 只存一份 parity（P）；RAID 6 多存一份用不同方法算出來的校驗（Q），所以叫「P＋Q」。
 
     **詳解**　答案是 **P + Q**（RAID 6 也叫 P + Q redundancy scheme）。P 是一般的 XOR parity；Q 不能也用 XOR（兩份會一模一樣，沒有多出資訊），而是用 Galois field 的運算算出另一種 error-correcting code。兩份校驗加起來，可以同時壞兩顆硬碟；$n$ 顆硬碟的可用容量是 $n-2$ 顆。
+
+<div class="vq" data-qid="v-113-q8g" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q8g.** 同樣是 RAID 6 的 P＋Q，改算各種 RAID 的可用容量和能壞幾顆。
+
+<div class="en-q" markdown="1">
+
+A storage array has eight 2 TB disks. For each organization below, give the usable capacity and the number of disk failures it is guaranteed to survive.
+
+(a) RAID 0 (b) RAID 1+0 (c) RAID 5 (d) RAID 6
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　看每種方式拿多少容量去存冗餘：RAID 0 沒有冗餘；鏡像存兩份；RAID 5 用一顆的量存 parity；RAID 6 用兩顆的量存 P 和 Q。
+
+    **詳解**
+
+    | | 可用容量 | 保證能壞幾顆 |
+    |---|---|---|
+    | (a) RAID 0 | ${8\times2=16}$ TB | 0 |
+    | (b) RAID 1+0 | ${16\div2=8}$ TB | 1 |
+    | (c) RAID 5 | ${(8-1)\times2=14}$ TB | 1 |
+    | (d) RAID 6 | ${(8-2)\times2=12}$ TB | 2 |
+
+    RAID 1+0 運氣好時可以壞到 4 顆（每一對各壞一顆），但同一對的兩顆都壞就完了，所以保證的只有 1 顆。RAID 6 的 P 是 XOR parity，Q 是用另一種方法算的 error-correcting code，所以能同時救回兩顆。
+
+    **答案**：(a) 16 TB、0 顆；(b) 8 TB、1 顆；(c) 14 TB、1 顆；(d) 12 TB、2 顆。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u5-2-raid6" markdown="1">
 
@@ -12272,6 +12618,43 @@ seek 的長短看相鄰的兩塊**相隔多遠**。檔案的區塊如果隨便�
     - (a) $300\times9.01=$ **2703 ms**。
     - (b) $300\times3.21=$ **963 ms**。
 
+<div class="vq" data-qid="v-111-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q7.** 同樣是檔案的區塊放得散或放得近，改成比較隨便放和連續放，rotational latency 從轉速算。另外 [5.8 考古變化 2](#q-u5-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A disk spins at 6,000 RPM, its average seek time is 8 ms, and transferring one block takes 0.04 ms. How long does it take to read a 500-block file
+
+(a) if the blocks are placed randomly, so that every block needs an average seek and an average rotational latency?
+
+(b) if the blocks are stored contiguously, so that only the first block needs a seek and a rotational latency? (Ignore the time to switch tracks.)
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 轉一圈 ${60000\div6000=10}$ ms，平均 rotational latency 是半圈 5 ms。
+    2. 隨便放：每一塊都是 seek ＋ latency ＋ transfer。
+    3. 連續放：一次 seek、一次 latency，之後連續傳完 500 塊。
+
+    **詳解**
+
+    **(a)** 每塊 ${8+5+0.04=13.04}$ ms，500 塊是 **6520 ms**（約 6.5 秒）。
+
+    **(b)** ${8+5+500\times0.04=33}$ ms。
+
+    連續放快了大約 200 倍：時間幾乎都花在機械動作（seek 和等碟片轉），真正傳資料只要 20 ms。contiguous allocation、把區塊聚集在一起、磁碟排程，想省的都是這段時間。
+
+    **答案**：(a) 6520 ms；(b) 33 ms。
+
+</div>
+
 把同一個檔案的區塊放在相近的磁柱上，讀寫頭不用移動太遠，省的是 **seek time**。rotational latency 還在，所以聚集後它變成最大的一段；要再快，就要讓同一圈能連續讀到好幾塊。
 
 <div class="mcq" data-ans="2" data-qid="u5-2-cluster" markdown="1">
@@ -12359,6 +12742,30 @@ seek 的長短看相鄰的兩塊**相隔多遠**。檔案的區塊如果隨便�
 
     作業系統看到的 logical block 編號都沒變，換位置的事全由 controller 處理。
 
+<div class="vq mcq" data-ans="3" data-qid="v-115-q4" markdown="1">
+
+**變化題 115 Q4.** 同樣是 sector sparing 的步驟，改問哪一步是作業系統做的。另外 [5.8 考古變化 5](#q-u5-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+In a typical sector-sparing transaction for logical block 87, which step is performed by the operating system rather than by the disk controller?
+
+</div>
+
+1. Calculating the ECC and finding that the sector is bad
+2. Reporting the failure as an I/O error
+3. Trying to read logical block 87
+4. Redirecting later requests for block 87 to the spare sector
+
+??? quiz "看答案"
+    **怎麼解**　照五個步驟排一次：讀取 → 算 ECC 發現壞了 → 回報 I/O error → 換成備用 sector → 之後轉址。想想哪一步發生在 controller 外面。
+
+    **詳解**　只有第一步「嘗試讀取 logical block 87」是作業系統做的。之後算 ECC、回報 I/O error、用備用 sector 取代、把之後的要求轉到備用 sector，全都是 controller 做的。作業系統只收到一次 I/O error，之後照樣讀 logical block 87，完全不知道它已經換了位置。
+
+    **答案**：C（嘗試讀取 logical block 87）。
+
+</div>
+
 硬碟出廠時就在**每個磁柱**保留幾個備用 sector。換到同一個磁柱的備用 sector，讀寫頭不用多移動，作業系統排好的磁碟排程也不會被打亂。另一種做法是 sector slipping：把壞掉那格之後的 sector 都往後挪一格（[5.8](#u5-exam) 有一題比較兩種）。
 
 <div class="mcq" data-ans="2" data-qid="u5-2-spare" markdown="1">
@@ -12407,6 +12814,29 @@ seek 的長短看相鄰的兩塊**相隔多遠**。檔案的區塊如果隨便�
 
     **詳解**　答案是 **daisy**（daisy chain）。電腦這邊只用到一個 port，後面串了好幾個裝置；這一整串通常當成一條 bus 來用：好幾個裝置共用同一組線，照規定好的協定輪流傳訊號。
 
+<div class="vq" data-qid="v-114-q8a" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q8a.** 同樣是 I/O 硬體接線的名詞填空，改問 port 和 bus。
+
+<div class="en-q" markdown="1">
+
+Fill in the blanks: A device communicates with a computer system by sending signals over a cable or even through the air. It connects to the machine via a connection point, called a \_\_\_\_\_\_. If devices share a common set of wires with a rigidly defined protocol that specifies the messages that can be sent on the wires, the connection is called a \_\_\_\_\_\_.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　第一格是裝置插上去的接口；第二格是好幾個裝置共用的一組線，加上一套規定好的協定。
+
+    **詳解**　第一格是 **port**（例如 serial port、USB port），第二格是 **bus**。daisy chain（A 接 B、B 接 C、C 接到電腦）通常也當成一條 bus 來用。電腦裡常見的 bus 有接 CPU 和記憶體的 system bus、接高速裝置的 PCIe bus，以及接慢速裝置的 expansion bus。
+
+    **答案**：port；bus。
+
+</div>
+
 <div id="ex-115-q1f"></div>
 
 !!! example "115 Q1f（2%）"
@@ -12423,6 +12853,30 @@ seek 的長短看相鄰的兩塊**相隔多遠**。檔案的區塊如果隨便�
     **怎麼解**　每種裝置的控制方式都不一樣，kernel 不想每換一種裝置就改一次。把「跟這種裝置打交道」的程式包成一個模組，對上提供統一的介面，這種模組就是上面講的 device driver。
 
     **詳解**　答案是 **driver**（device-driver modules）。driver 內部針對某一種裝置的 controller 量身打造，對上只露出幾種標準介面，例如 block 裝置都是「讀、寫某一塊」。I/O 子系統用同一套方式操作所有裝置；新的硬體只要附上 driver，不用改 kernel 的其他部分。這跟 system call 替應用程式包住作業系統是同一個想法。
+
+<div class="vq mcq" data-ans="4" data-qid="v-115-q1f" markdown="1">
+
+**變化題 115 Q1f.** 同樣是 device driver，改成給一個新裝置的情境。
+
+<div class="en-q" markdown="1">
+
+A company attaches a new kind of document scanner to a computer. Which component must be added so that the kernel's I/O subsystem can use the scanner without changing the rest of the kernel?
+
+</div>
+
+1. A new system call for the scanner
+2. A new interrupt vector table
+3. A new file system
+4. A device driver for the scanner
+
+??? quiz "看答案"
+    **怎麼解**　kernel 把每種裝置的細節包在一個模組裡，對上提供統一的介面。新裝置要補的就是這個模組。
+
+    **詳解**　答案是 device driver。driver 知道這台掃描器的 controller 怎麼操作（暫存器、命令、中斷），對 I/O 子系統只露出標準的介面，所以 kernel 其他部分不用改。不需要新的 system call（應用程式照樣用 open、read、ioctl 這些）、不用換 interrupt vector table，也跟檔案系統無關。
+
+    **答案**：D（device driver）。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u5-3-driver" markdown="1">
 
@@ -12483,6 +12937,41 @@ seek 的長短看相鄰的兩塊**相隔多遠**。檔案的區塊如果隨便�
     2. 不用先把資料照順序複製到一塊大的緩衝區再傳，少了一次複製。
     3. 有些實作保證整串是 atomic 的：一次做完、不被打斷，其他 thread 對這些緩衝區做 I/O 時，資料也不會被弄亂。
 
+<div class="vq" data-qid="v-112-q9a" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q9a.** 同樣是 vectored I/O，改算用和不用時各要幾次 system call、多複製多少資料。
+
+<div class="en-q" markdown="1">
+
+A program must write three buffers, of 512, 1,024 and 256 bytes, to a file in this order.
+
+(a) How many system calls are needed if it calls `write()` once per buffer?
+
+(b) How many if it uses vectored I/O (`writev()`)?
+
+(c) Another way is to copy the three buffers into one large buffer and then call `write()` once. How many extra bytes must be copied?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　一次 system call 只交給 kernel 一塊緩衝區時，三塊就要三次；vectored I/O 一次交一整串。另一種做法是先自己湊成一塊，代價是多複製一次。
+
+    **詳解**
+
+    **(a)** **3 次**，每次都要切換到 kernel mode 再回來。
+
+    **(b)** **1 次**。程式傳給 `writev()` 一個有 3 格的向量，每格是（緩衝區位址, 長度），kernel 依序把三塊收集起來寫出去（gather）。
+
+    **(c)** 要多複製 ${512+1024+256=1792}$ bytes，再呼叫 1 次 `write()`。vectored I/O 不用這次複製，也只要 1 次 system call。
+
+    **答案**：(a) 3 次；(b) 1 次；(c) 多複製 1792 bytes。
+
+</div>
+
 <div class="mcq" data-ans="2" data-qid="u5-3-vec" markdown="1">
 
 **觀念題 17.** 程式要把不在一起的三塊緩衝區（header、body、footer）依序寫進一個檔案。用 vectored I/O 的好處是？
@@ -12530,6 +13019,30 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
     一句話：maskable 可以被 CPU 暫時擋下、延後處理；non-maskable 不能被擋，一定立刻處理。
 
+<div class="vq mcq" data-ans="1" data-qid="v-113-q5b" markdown="1">
+
+**變化題 113 Q5b.** 同樣是 maskable 和 non-maskable interrupt，改成判斷哪個事件該走 non-maskable 那一條線。
+
+<div class="en-q" markdown="1">
+
+Which event should be signaled on the non-maskable interrupt line?
+
+</div>
+
+1. An unrecoverable memory error
+2. A key press on the keyboard
+3. A disk controller finishing a DMA transfer
+4. A network packet arriving
+
+??? quiz "看答案"
+    **怎麼解**　non-maskable 不能被 CPU 關掉，保留給不能等、不處理就會出大事的事件；一般裝置要求服務都走 maskable 那一條。
+
+    **詳解**　答案是 A。無法修正的記憶體錯誤代表資料已經壞了，CPU 不能延後處理。鍵盤、磁碟、網路卡都是一般裝置的 controller 要求服務，走 maskable interrupt：CPU 在執行不能被打斷的關鍵指令序列時，可以暫時關掉這一條，晚一點再處理也不會出事。
+
+    **答案**：A（unrecoverable memory error）。
+
+</div>
+
 中斷發生時，CPU 用中斷號碼查 **interrupt vector**（一張「中斷號碼 → 處理程式位址」的表）。裝置比表的格子還多時，就用 interrupt chaining：
 
 <div id="ex-114-q5b"></div>
@@ -12563,6 +13076,45 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     3. 每個處理程式檢查這個中斷是不是自己的裝置發出的，直到找到能處理（service）這個要求的那一個為止。
 
     這是兩種極端之間的折衷：每個裝置都配一格，表會非常大；全部只用一個中斷處理程式，每次中斷都要把所有裝置一個個問過，太慢。chaining 先用查表把範圍縮小到一串，再在這一串裡找。
+
+<div class="vq" data-qid="v-114-q5b" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q5b.** 同樣是 interrupt chaining，改算裝置比格子多時，每一格要串幾個處理程式。
+
+<div class="en-q" markdown="1">
+
+A CPU's interrupt vector has 256 entries. Entries 0–31 are reserved for non-maskable events and exceptions, so entries 32–255 are available to devices. A large server has 600 devices, and their interrupt handlers are spread as evenly as possible over these entries using interrupt chaining.
+
+(a) How many entries hold a chain of 3 handlers, and how many hold a chain of 2?
+
+(b) In the worst case, how many handlers are called before the right one is found?
+
+(c) What would the worst case be if a single handler served all 600 devices?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 給裝置用的格子有 ${255-32+1=224}$ 格。
+    2. 600 個平均分到 224 格：每格先放 2 個，剩下的再一格多放 1 個。
+    3. chaining 時，一次中斷最多呼叫一整串。
+
+    **詳解**
+
+    **(a)** ${2\times224=448}$，還剩 ${600-448=152}$ 個，所以 **152 格**串 3 個，其餘 ${224-152=72}$ 格串 2 個。檢查：${152\times3+72\times2=600}$。
+
+    **(b)** 最多 **3 個**：查表找到那一格，再沿著串列一個一個問，最壞是第 3 個才對。
+
+    **(c)** 只有一個處理程式的話，最壞要把 **600 個**裝置都問過一次。每個裝置都配一格的話，又要 600 格，表不夠大。chaining 先用查表把範圍縮到 2～3 個，再在串列裡找。
+
+    **答案**：(a) 152 格串 3 個、72 格串 2 個；(b) 3 個；(c) 600 個。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u5-3-nmi" markdown="1">
 
@@ -12719,6 +13271,48 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     - **(d) SCAN：1775**。往上服務到 825 之後，繼續走到盡頭 1000（$1000-175=825$），回頭服務 100, 50（$1000-50=950$），共 1775。
     - **(e) C-SCAN：1925**（不算跳回是 925）。往上走到盡頭 1000（825），跳回 0（1000），再往上服務 50, 100（100）。$825+1000+100=1925$；不算跳回那段是 $825+100=925$。
 
+<div class="vq" data-qid="v-110-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q2.** 同樣是各種磁碟排程的總移動距離，改成讀寫頭往 0 的方向移動，並加上 SSTF。另外 [5.8 考古變化 3](#q-u5-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A disk drive has 1,000 cylinders, numbered from 0 to 999. The drive is currently serving a request at cylinder 400, and the previous request was at cylinder 450. The queue of pending requests, in FIFO order, is
+
+120, 860, 330, 710, 45, 590, 260, 950.
+
+Starting from the current head position, what is the total distance (in cylinders) that the disk arm moves to satisfy all the pending requests for each of the following disk scheduling algorithms?
+
+(a) FCFS (b) SSTF (c) SCAN (d) LOOK (e) C-SCAN (f) C-LOOK
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 定方向：上一個在 450、現在在 400，正往編號**小**的方向走。
+    2. 分兩邊：400 下面有 330, 260, 120, 45；上面有 590, 710, 860, 950。
+    3. 電梯類先往下服務，再看要不要走到盡頭、要不要跳到另一端；FCFS、SSTF 一段一段加。
+
+    **詳解**
+
+    - **(a) FCFS：4160**。400 → 120 → 860 → 330 → 710 → 45 → 590 → 260 → 950，每段是 280、740、530、380、665、545、330、690。
+    - **(b) SSTF：1260**。400 → 330 → 260 → 120 → 45 → 590 → 710 → 860 → 950。在 400 時 330 差 70、590 差 190，之後一路往下服務到 45 才往上。
+    - **(c) SCAN：1350**。往下服務到 45，繼續走到 0（400），再回頭往上服務到 950（950）。
+    - **(d) LOOK：1260**。往下到 45 就回頭（${400-45=355}$），往上到 950（${950-45=905}$）。
+    - **(e) C-SCAN：1808**（不算跳回是 809）。往下走到 0（400），跳到另一端 999（999），再往下服務 950, 860, 710, 590（${999-590=409}$）。
+    - **(f) C-LOOK：1620**（不算跳回是 715）。往下到 45（355），跳到最遠的 950（905），再往下服務到 590（360）。
+
+    這組數字裡 SSTF 剛好跟 LOOK 走一樣的路，一般不一定如此。
+
+    **答案**：(a) 4160；(b) 1260；(c) 1350；(d) 1260；(e) 1808（不算跳回 809）；(f) 1620（不算跳回 715）。
+
+</div>
+
 <div class="viz" data-viz="disk" data-reqs="50,500,225,825,350,550,400,600,100" data-head="175" data-dir="up" data-max="1000" data-algo="look" data-title="110 Q2：五種演算法都可以切換來對答案"></div>
 
 <div id="ex-102-q7"></div>
@@ -12765,6 +13359,30 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     如果假設往編號大的方向：65, 67, 98, 122, 124, 183，走到盡頭 199，回頭 37, 14。往上走 $199-53=146$，回頭走 $199-14=185$，共 331。方向不同答案就不同，所以一定要寫出假設。
 
     **SSTF 不一定最短**：照 37, 14, 65, 67, 98, 122, 124, 183 的順序（往 0 的方向 LOOK），往下走 $53-14=39$，再往上走 $183-14=169$，只要 208，比 SSTF 的 236 少。SSTF 每一步只看最近的（貪心），整體不一定最好。
+
+<div class="vq mcq" data-ans="2" data-qid="v-102-q7" markdown="1">
+
+**變化題 102 Q7.** 同樣是 SSTF 和 SCAN，改問哪一種可能讓遠處的要求一直等不到。另外 [5.8 考古變化 4](#q-u5-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+The disk head is at cylinder 100, and a request for cylinder 190 is waiting. New requests keep arriving for cylinders between 90 and 110. With which algorithm may the request for cylinder 190 wait forever?
+
+</div>
+
+1. FCFS
+2. SSTF
+3. SCAN
+4. C-SCAN
+
+??? quiz "看答案"
+    **怎麼解**　想想每種演算法挑下一個要求的規則：照到達順序、挑最近的、照方向掃過去。哪一種會一直被附近的新要求吸住？
+
+    **詳解**　答案是 SSTF。它每一步都挑離讀寫頭最近的要求，附近一直有新的要求進來，讀寫頭就一直在 90～110 之間服務；190 永遠不是最近的，可能餓死（starvation）。FCFS 照到達順序，比 190 晚到的要求都排在它後面。SCAN、C-SCAN 照方向掃過去，掃到 190 時一定會服務它，最多等讀寫頭來回一趟。
+
+    **答案**：B（SSTF）。
+
+</div>
 
 <div class="viz" data-viz="disk" data-reqs="98,183,37,122,14,124,65,67" data-head="53" data-dir="down" data-max="199" data-algo="sstf" data-title="102 Q7 的資料：切換演算法和方向，比較總距離"></div>
 
@@ -12821,6 +13439,40 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     - **C-SCAN**：55 → 65 → 70 → 99 → 124 → 131 → 187 → 200，跳回 1，再 → 14 → 39。往上 145，跳回 199，再往上 $39-1=38$：共 382（不算跳回是 183）。
     - **C-LOOK**：55 → 65 → 70 → 99 → 124 → 131 → 187，跳回 14，再 → 39。往上 $187-55=132$，跳回 $187-14=173$，再往上 $39-14=25$：共 330（不算跳回是 157）。
 
+<div class="vq" data-qid="v-104-q6-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q6(2).** 同樣是 SSTF、SCAN、C-SCAN、C-LOOK 四種，換一組數字，讀寫頭改往 1 的方向移動。另外 [5.8 考古變化 4](#q-u5-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Suppose that the range of a disk's cylinders is [1, 300] and the disk head is currently at cylinder 150, moving toward cylinder 1. The disk queue contains requests for blocks on cylinders 280, 32, 197, 64, 241, 12, 133 and 170. Show how the disk head moves, and give the total distance, under the SSTF, SCAN, C-SCAN and C-LOOK disk scheduling schemes.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 盡頭是 1 和 300。
+    2. SSTF 跟方向無關；其他三種先往 1 的方向服務 133, 64, 32, 12。
+    3. C-SCAN 走到 1 之後跳到 300，C-LOOK 服務完 12 之後跳到最遠的 280，然後都繼續往下。
+
+    **詳解**
+
+    - **SSTF**：150 → 133 → 170 → 197 → 241 → 280 → 64 → 32 → 12，共 432。在 133 時 170 差 37、64 差 69，所以先往上，到 280 才回頭。
+    - **SCAN**：150 → 133 → 64 → 32 → 12 → 1 → 170 → 197 → 241 → 280。往下 ${150-1=149}$，回頭往上 ${280-1=279}$，共 428。
+    - **C-SCAN**：150 → 133 → 64 → 32 → 12 → 1，跳到 300，再 → 280 → 241 → 197 → 170。往下 149，跳 299，再往下 ${300-170=130}$，共 578（不算跳回是 279）。
+    - **C-LOOK**：150 → 133 → 64 → 32 → 12，跳到 280，再 → 241 → 197 → 170。往下 ${150-12=138}$，跳 ${280-12=268}$，再往下 ${280-170=110}$，共 516（不算跳回是 248）。
+
+    這組數字裡 SCAN（428）比 SSTF（432）還短：SSTF 一開始往上、最後又回頭，多走了路。
+
+    **答案**：SSTF 432；SCAN 428；C-SCAN 578（不算跳回 279）；C-LOOK 516（不算跳回 248）。
+
+</div>
+
 <div id="ex-107-q3-2"></div>
 
 !!! example "107 Q3(2)（6%）"
@@ -12860,6 +13512,43 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     - **C-LOOK**（往編號大的方向）：60 → 75 → 87 → 100 → 120 → 138 → 185，跳回 2，再 → 40。往上 $185-60=125$，跳回 $185-2=183$，再往上 $40-2=38$：共 346（不算跳回是 163）。
 
     如果假設往編號小的方向，C-LOOK 是 60 → 40 → 2，跳回 185 → 138 → 120 → 100 → 87 → 75，共 351（不算跳回是 168）。
+
+<div class="vq" data-qid="v-107-q3-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q3(2).** 同樣是 SSTF 和 C-LOOK，改成 SSTF 遇到兩個一樣近的要求，看平手的處理方式會不會影響結果。另外 [5.8 考古變化 4](#q-u5-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Consider a disk queue with requests for I/O to blocks on cylinders 70, 130, 85, 160, 20 and 115, in this arrival order. The disk head is at cylinder 100, and the maximum cylinder is 199.
+
+(a) Give the SSTF order and total distance if ties are broken in favor of the request that arrived first.
+
+(b) Repeat (a) if ties are broken in favor of the higher cylinder.
+
+(c) Give the C-LOOK order and total distance, assuming that the head is moving toward higher cylinders.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　在 100 時，85 和 115 都差 15，一樣近。先照題目的規則選一個，之後每一步再挑最近的。
+
+    **詳解**
+
+    **(a)** 85 比 115 先到，先去 85：100 → 85 → 70 → 115 → 130 → 160 → 20。距離 15、15、45、15、30、140，共 **260**。在 70 時，115 差 45、20 差 50，所以往上。
+
+    **(b)** 先去 115：100 → 115 → 130 → 160 → 85 → 70 → 20。距離 15、15、30、75、15、50，共 **200**。在 130 時，160 差 30、85 差 45，所以繼續往上。
+
+    **(c)** 100 → 115 → 130 → 160，跳到 20，再 → 70 → 85。往上 ${160-100=60}$，跳 ${160-20=140}$，再往上 ${85-20=65}$，共 **265**（不算跳回是 125）。
+
+    平手的處理方式不同，SSTF 的結果就差了 60。作答時遇到平手，要寫出用的是哪一種規則。
+
+    **答案**：(a) 85, 70, 115, 130, 160, 20，共 260；(b) 115, 130, 160, 85, 70, 20，共 200；(c) 115, 130, 160, 20, 70, 85，共 265（不算跳回 125）。
+
+</div>
 
 <div data-qid="u5-sched-6" markdown="1">
 
@@ -13010,6 +13699,47 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
     如果不分批，截止時間又都不一樣，SCAN-EDF 就等於單純的 EDF：F, D, H, A, G, B, J, E, I, C。所以分批的方法一定要寫出來。
 
+<div class="vq" data-qid="v-101-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q4.** 同樣是 SCAN-EDF，改成截止時間相同的要求是一批，批裡照 SCAN 的方向服務。
+
+<div class="en-q" markdown="1">
+
+A multimedia server uses SCAN-EDF: requests are served in order of deadline, and requests with the same deadline are served in SCAN order. The pending requests (request, deadline, cylinder) are:
+
+(A, 100, 80), (B, 100, 20), (C, 100, 150), (D, 200, 60), (E, 200, 190), (F, 300, 30), (G, 300, 120), (H, 300, 10).
+
+The disk head is on cylinder 70 and moving toward higher cylinders. Show how the disk head moves to satisfy all requests. (Within a batch, assume that the head reverses as soon as no request of the batch remains in its current direction.)
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 照截止時間分批：100 是 A、B、C；200 是 D、E；300 是 F、G、H。
+    2. 一批一批做。每一批從讀寫頭現在的位置和方向出發，先服務這個方向上的，沒有了再回頭。
+    3. 記住每一批做完時讀寫頭的方向，下一批從這個方向開始。
+
+    **詳解**
+
+    | 批 | 要求（磁柱） | 出發時 | 服務順序 |
+    |---|---|---|---|
+    | 100 | A(80)、B(20)、C(150) | 70，往上 | A → C，回頭 → B |
+    | 200 | D(60)、E(190) | 20，往下 | 下面沒有，回頭 → D → E |
+    | 300 | F(30)、G(120)、H(10) | 190，往上 | 上面沒有，回頭 → G → F → H |
+
+    讀寫頭的路徑：70 → 80 → 150 → 20 → 60 → 190 → 120 → 30 → 10，服務順序是 **A, C, B, D, E, G, F, H**。每段移動 10、70、130、40、130、70、90、20，總共 560 個磁柱。
+
+    截止時間相同的要求，單純的 EDF 不知道要先做哪一個；SCAN-EDF 用 SCAN 的方向決定，省下移動的距離。
+
+    **答案**：A, C, B, D, E, G, F, H；路徑 70 → 80 → 150 → 20 → 60 → 190 → 120 → 30 → 10，共 560 個磁柱。
+
+</div>
+
 <div class="mcq" data-ans="3" data-qid="u5-sched-edf" markdown="1">
 
 **觀念題 26.** 多媒體系統為什麼用 SCAN-EDF，而不是單純的 EDF 或單純的 SCAN？
@@ -13068,6 +13798,41 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     1. **tree-structured directories**：目錄底下可以再開子目錄，形成一棵樹。每個檔案有唯一的路徑：絕對路徑從根目錄開始，相對路徑從 current directory 開始。使用者可以自己把檔案分類。
     2. **acyclic-graph directories**：在樹的基礎上允許共享，同一個檔案或子目錄可以透過 link 出現在好幾個目錄裡，但不能形成迴圈。刪除時要用 reference count，避免留下指到不存在檔案的 link（dangling pointer）。
     3. **general graph directories**：link 可以任意連，允許迴圈，最有彈性。但走訪目錄時可能繞不出來；迴圈裡的檔案可能已經沒人用，reference count 卻不會歸 0，要靠 garbage collection 才回收得了。
+
+<div class="vq" data-qid="v-104-q6-1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q6(1).** 同樣是目錄結構，改用 acyclic graph 的 hard link 和 symbolic link，看刪除檔案時會怎樣。
+
+<div class="en-q" markdown="1">
+
+An acyclic-graph directory uses hard links with reference counts. A file is created as /a/F, and then hard links /b/G and /c/H to the same file are added. In addition, /d/S is a symbolic link to /a/F.
+
+(a) What is the file's reference count?
+
+(b) After /a/F and /b/G are deleted, is the file's data still on disk? What happens when a process opens /d/S?
+
+(c) When is the file's space finally freed?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　hard link 是目錄裡另一筆指到同一個檔案（同一個 i-node）的項目，會算進 reference count；symbolic link 只記一個路徑名稱，不算。每刪掉一個名字 count 就減 1，減到 0 才真的刪掉檔案。
+
+    **詳解**
+
+    **(a)** /a/F、/b/G、/c/H 三個名字都指到這個檔案，reference count 是 **3**。/d/S 是 symbolic link，只存了路徑「/a/F」，不算。
+
+    **(b)** 刪掉兩個名字後 count 是 1，資料**還在**，可以用 /c/H 開。但 /d/S 存的路徑 /a/F 已經不存在，開 /d/S 會失敗（找不到檔案），它變成懸空的連結（dangling link）。
+
+    **(c)** 等 /c/H 也被刪掉、count 變成 0 時，系統才回收這個檔案的 i-node 和資料區塊。
+
+    **答案**：(a) 3；(b) 資料還在（count 是 1），開 /d/S 會失敗；(c) /c/H 也刪掉、count 變成 0 時。
+
+</div>
 
 <div class="mcq" data-qid="u5-more-1" data-ans="3" markdown="1">
 
@@ -13208,6 +13973,30 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
 
     缺點是這段位址很容易被寫錯的指標改到，所以要靠記憶體保護，只讓 kernel 存取。
 
+<div class="vq mcq" data-ans="3" data-qid="v-104-q7-4" markdown="1">
+
+**變化題 104 Q7(4).** 同樣是 memory-mapped I/O，改問它的缺點。
+
+<div class="en-q" markdown="1">
+
+Which of the following is a drawback of memory-mapped I/O?
+
+</div>
+
+1. The CPU needs special I/O instructions to access the device registers.
+2. It cannot be used for graphics controllers.
+3. A stray write through a bad pointer can change device registers, so the region must be protected.
+4. It is always slower than using I/O instructions for large transfers.
+
+??? quiz "看答案"
+    **怎麼解**　memory-mapped I/O 把裝置的暫存器對應到一段記憶體位址，用一般的 load／store 存取。好處和壞處都來自「它看起來就像記憶體」。
+
+    **詳解**　答案是 C。裝置暫存器看起來就是記憶體，程式裡一個寫錯的指標也可能寫到這段位址、改掉裝置的狀態，所以要靠記憶體保護，只讓 kernel（driver）存取。A 說反了：不用特殊的 I/O 指令正是它的好處。B 錯：顯示卡的 frame buffer 正是最典型的例子。D 錯：大量資料直接用一般的記憶體指令寫進去，通常比用 I/O 指令一個一個送快。
+
+    **答案**：C（寫錯的指標可能改到裝置暫存器）。
+
+</div>
+
 **blocking、nonblocking、asynchronous I/O**：blocking 是等 I/O 做完才回來（process 被暫停）；nonblocking 是馬上回來，有多少資料就給多少；asynchronous 是馬上回來，I/O 在背後做，**做完再通知**。
 
 <div class="mcq" data-ans="3" data-qid="u5-more-async" markdown="1">
@@ -13274,6 +14063,37 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     - **non-maskable interrupt**：不能被關掉，保留給不能等的事件，例如無法修正的記憶體錯誤。
     - **maskable interrupt**：CPU 在執行不能被打斷的關鍵指令序列之前，可以先把它關掉，之後再處理。一般裝置的 controller 用這一條要求服務。
 
+<div class="vq" data-qid="v-105-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q2.** 同樣是 mount point，改成實際掛載一個隨身碟，看路徑怎麼變、原本目錄裡的檔案會怎樣。
+
+<div class="en-q" markdown="1">
+
+A USB flash drive holds a file system whose root directory contains the directory docs, and docs contains the file a.txt. The drive is mounted at /mnt/usb.
+
+(a) What is the full path name of a.txt after mounting?
+
+(b) Before mounting, /mnt/usb contained a file old.txt. What happens to old.txt while the drive is mounted, and after it is unmounted?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　mount 之後，隨身碟上檔案系統的根目錄就接在 mount point 上：mount point 這個目錄的內容，變成隨身碟根目錄的內容。
+
+    **詳解**
+
+    **(a)** 隨身碟的根目錄接到 /mnt/usb，所以 a.txt 的完整路徑是 **/mnt/usb/docs/a.txt**。
+
+    **(b)** 掛載期間，/mnt/usb 顯示的是隨身碟的內容，old.txt 被**蓋住**看不到，但沒有被刪掉。unmount 之後，/mnt/usb 又變回原本的目錄，old.txt 重新出現。所以 mount point 通常選空的目錄。
+
+    **答案**：(a) /mnt/usb/docs/a.txt；(b) 掛載期間被蓋住、看不到，unmount 後又出現，不會被刪掉。
+
+</div>
+
 <div id="ex-107-q3"></div>
 
 !!! example "107 Q3(1)(3)(4)（9%）"
@@ -13328,6 +14148,38 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     - **polling**（busy waiting）：CPU 一直讀裝置 controller 的 status register，看 busy 位元；變成 0 就代表做完、資料好了。簡單，但裝置慢的時候 CPU 一直空轉。
     - **interrupt**：CPU 先去做別的事。裝置好了，controller 拉起中斷要求線；CPU 每執行完一個指令都會檢查這條線，發現有中斷就跳去執行中斷處理程式。
     - **DMA**（direct memory access）：資料量大時，CPU 只告訴 DMA controller 要從哪裡搬到哪裡、搬多少，DMA controller 自己在裝置和記憶體之間搬，整塊搬完才發一次中斷通知 CPU。
+
+<div class="vq" data-qid="v-107-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q3.** 同樣是開檔時記住的資訊和 CPU 知道 I/O 完成的方法，改用實際的情況算數字。另外 [5.8 考古變化 6](#q-u5-exam-6) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+(a) Processes P1 and P2 both open the same file. P1 then reads 100 bytes and P2 reads 50 bytes. What are the file pointers of P1 and P2, and what is the file-open count? After P1 closes the file, what is the open count, and when is the file's entry removed from the system-wide open-file table?
+
+(b) A device delivers 64 KB of data to memory. How many interrupts does the CPU handle if the device interrupts once per byte (interrupt-driven I/O), and how many with DMA?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. file pointer 每個 process 各一份，記自己讀到哪裡；file-open count 整個系統一份，記有幾個 process 開著。
+    2. 一個 byte 一次中斷，就要中斷 64 KB 次；DMA 整塊搬完才中斷一次。
+
+    **詳解**
+
+    **(a)** P1 的 file pointer 是 **100**、P2 的是 **50**：各讀各的，互不影響。file-open count 是 **2**。P1 關檔後 count 變成 **1**；等 P2 也關檔、count 變成 0 時，系統才把這個檔案從 system-wide open-file table 移除。
+
+    **(b)** 每個 byte 一次中斷：${64\times1024=65536}$ 次。DMA：CPU 設定好 DMA controller（從哪裡搬到哪裡、搬多少）之後，整塊搬完只中斷 **1 次**。
+
+    **答案**：(a) P1 是 100、P2 是 50，open count 是 2，P1 關檔後是 1，兩個都關、count 變成 0 時才移除；(b) 65,536 次和 1 次。
+
+</div>
 
 #### cache 的寫入策略（107 Q7(10)）
 
@@ -13393,6 +14245,28 @@ CPU 有兩條中斷要求線（[105 Q2(4)](#ex-105-q2) 也考過）：
     **詳解**　答案是 **O**。write-through 每次寫入都馬上寫到下一層，下一層的資料永遠是最新的，cache 的內容不見了也不會遺失修改。write-back 改過的資料（dirty）只在 cache 裡，還沒寫回之前出事，這些修改就不見了。代價是 write-through 每次寫入都要寫下一層，比較慢，所以常搭配 write buffer。
 
     恐龍書講分散式檔案系統的 cache 更新策略時，也是同樣的取捨：write-through 的優點就是可靠，client 當機時幾乎不會遺失資料，但每次寫入都要等資料送到 server；delayed-write（也就是 write-back）比較快，但 client 當機時，還沒寫回的資料就不見了。硬體 cache 的寫入策略在計算機結構的 [2.5](arch.html#u2-write)。
+
+<div class="vq mcq" data-ans="1" data-qid="v-107-q7-10" markdown="1">
+
+**變化題 107 Q7(10).** 同樣是 write-through 和 write-back 的是非題，改問寫回下一層的次數。
+
+<div class="en-q" markdown="1">
+
+True or false: With a write-back cache, a block that is written many times before it is replaced is written to main memory only once.
+
+</div>
+
+1. True (O)
+2. False (X)
+
+??? quiz "看答案"
+    **怎麼解**　write-back 只寫 cache、把這一塊標成 dirty，等這一塊要被換出去時才寫回下一層。
+
+    **詳解**　答案是 **O**。不管這一塊在 cache 裡被改了幾次，都只是改 cache 裡的內容；被換出去時才把最後的內容寫回主記憶體一次。write-through 則是每寫一次就寫下一層一次，寫 100 次就要寫 100 次。所以 write-back 寫回的流量少、比較快；代價是 dirty 的資料還沒寫回之前出事就會遺失，比較不可靠（原題問的就是這一點）。
+
+    **答案**：O（True）。
+
+</div>
 
 ### 5.6 練習：簡單觀念題 {#u5-concept}
 
