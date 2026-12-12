@@ -77,6 +77,8 @@
 | 114 | [Q1](#ex-114-q1)、[Q2](#ex-114-q2)、[Q3](#ex-114-q3)、[Q4](#ex-114-q4)、[Q5](#ex-114-q5)、[Q6](#ex-114-q6)、[Q7](#ex-114-q7)、[Q8](#ex-114-q8)、[Q9](#ex-114-q9) |
 | 115 | [A1](#ex-115-a1)、[A2](#ex-115-a2)、[A3](#ex-115-a3)、[A4](#ex-115-a4)、[A5](#ex-115-a5)、[A6](#ex-115-a6)、[A7](#ex-115-a7)、[A8](#ex-115-a8)、[A9](#ex-115-a9)、[A10](#ex-115-a10)、[B1](#ex-115-b1)、[B2](#ex-115-b2)、[B3](#ex-115-b3) |
 
+**變化題**：考古題下面的綠色框是「變化題」，用同一個方法、換了數字或條件，題目一樣用英文。先自己做，可以按「手寫作答」直接寫在題目下面；做完再打開「看答案」，按「答對了」或「答錯了，記錯題」記下來。答錯的題目會列在目錄裡「本頁小考」的錯題清單，之後可以回來重做。
+
 **建議讀的順序**：單元 1 計數 → 2 排容 → 3 生成函數 → 4 遞迴 → 5 數論 → 6 鴿籠 → 7 關係與邏輯 → 8 有限狀態機 → 9 機率 → 10 圖論 → 11 群、環、體。前四個單元環環相扣，一定要照順序。
 
 ## 單元 1：計數基本功 {#u1}
@@ -343,6 +345,39 @@ $$r(m,n)=\binom m2\binom n2$$
 
     **答案**：$r(m,n)=\dbinom m2\dbinom n2$，也就是 $\dfrac{m{(m-1)}n{(n-1)}}4$。
 
+<div class="vq" data-qid="v-100-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q1.** 同樣是橫線、直線圍成的棋盤格，這次線的間距都一樣，還要數其中有幾個正方形。
+
+<div class="en-q" markdown="1">
+
+Five horizontal lines and seven vertical lines are drawn so that consecutive lines are one unit apart, forming a grid of ${4\times6}$ unit squares.
+
+(a) How many rectangles (squares included) are formed by these lines?
+
+(b) How many of these rectangles are squares?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 跟原題一樣：挑 2 條橫線、2 條直線。(b) 正方形要求上下兩條橫線的距離，等於左右兩條直線的距離：照邊長 $k$ 分類，每一類用乘法原理。
+
+    **詳解**　(a) 挑 2 條橫線有 $\binom52=10$ 種，挑 2 條直線有 $\binom72=21$ 種：
+
+    $$\binom52\binom72=10\times21=210$$
+
+    (b) 邊長 $k$ 的正方形：上下兩條橫線相距 $k$，5 條橫線裡有 ${5-k}$ 對；左右兩條直線相距 $k$，7 條直線裡有 ${7-k}$ 對。橫的方向只有 4 格，$k$ 最大是 4：
+
+    $$4\cdot6+3\cdot5+2\cdot4+1\cdot3=24+15+8+3=50$$
+
+    **答案**：(a) 210；(b) 50。
+
+</div>
+
 ### 1.2 球放進箱子：四種情況 {#u1-2}
 
 這是中山最愛考的模型。$n$ 個球放進 $k$ 個箱子：
@@ -397,6 +432,39 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
 
     **答案**：$6^{20}$（不能用計算機，寫成次方就是答案）。
 
+<div class="vq" data-qid="v-111-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q8.** 同樣是彈珠放進不同的罐子，差別在彈珠分不分得出來、可不可以有空罐。
+
+<div class="en-q" markdown="1">
+
+Ten marbles are to be placed in four distinct jars. In how many ways can this be done if
+
+(a) the marbles all have different colors?
+
+(b) the marbles are identical?
+
+(c) the marbles are identical and every jar must receive at least one marble?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先判斷球（彈珠）分不分得出來、箱子（罐子）分不分得出來，再看能不能有空的。(a) 球不同、箱子不同：每顆球各自挑罐子。(b) 球相同、箱子不同：數 ${x_1+x_2+x_3+x_4=10}$ 的非負整數解（星棒法）。(c) 每個 ${x_i\ge1}$：先每個罐子放 1 顆。
+
+    **詳解**
+
+    - (a) 每顆彈珠有 4 個罐子可以挑，10 顆各自獨立：${4^{10}=1048576}$。
+    - (b) 只看每個罐子放幾顆：${x_1+x_2+x_3+x_4=10}$，${x_i\ge0}$。10 顆球和 3 根隔板排成一列：${\binom{13}{3}=286}$。
+    - (c) 先在每個罐子放 1 顆，剩下 6 顆隨便放：${y_1+y_2+y_3+y_4=6}$，${\binom{9}{3}=84}$。
+
+    **答案**：(a) ${4^{10}=1048576}$；(b) ${\binom{13}3=286}$；(c) ${\binom93=84}$。
+
+</div>
+
 <div id="ex-113-q1"></div>
 
 !!! example "113 Q1（10%）"
@@ -419,6 +487,36 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
 
     **答案**：30。
 
+<div class="vq" data-qid="v-113-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q1.** 同樣是相同的球分到不同的桶子，條件改成第 3 桶的球數是 3 的倍數。
+
+<div class="en-q" markdown="1">
+
+In how many ways can we distribute ten identical balls into three distinct buckets so that the number of balls in the third bucket is a multiple of 3? (Zero counts as a multiple of 3.)
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　照第 3 桶的球數分類：0、3、6、9。每一類把剩下的球分到前兩桶，前兩桶沒有限制。
+
+    **詳解**　第 3 桶放 $c$ 顆，剩下 ${10-c}$ 顆分給前兩桶：${a+b=10-c}$ 的非負整數解有 ${11-c}$ 組（$a$ 可以是 0 到 ${10-c}$）。
+
+    - ${c=0}$：11 組。
+    - ${c=3}$：8 組。
+    - ${c=6}$：5 組。
+    - ${c=9}$：2 組。
+
+    合計 ${11+8+5+2=26}$。
+
+    **答案**：26。
+
+</div>
+
 <div id="ex-110-q8"></div>
 
 !!! example "110 Q8（10%）"
@@ -440,6 +538,35 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
     $$\begin{aligned}\binom{37+5-1}{5-1}&=\binom{41}{4}\\&=\frac{41\times40\times39\times38}{4\times3\times2\times1}\\&=101270\end{aligned}$$
 
     **答案**：$\binom{41}4=101270$。
+
+<div class="vq" data-qid="v-110-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q8.** 同樣是數整數解，這次每個變數的下限不一樣，有一個還可以是負的。
+
+<div class="en-q" markdown="1">
+
+How many integer solutions are there of the equation ${c_1+c_2+c_3+c_4=30}$ if ${c_1\ge2}$, ${c_2\ge0}$, ${c_3\ge5}$, and ${c_4\ge-3}$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　換變數，讓每個變數的下限都變成 0：${d_1=c_1-2}$、${d_3=c_3-5}$、${d_4=c_4+3}$，再用星棒法。
+
+    **詳解**　代進去：
+
+    $$(d_1+2)+c_2+(d_3+5)+(d_4-3)=30$$
+
+    整理得 ${d_1+c_2+d_3+d_4=26}$，四個變數都 ${\ge0}$。26 顆星、3 根棒：${\binom{29}{3}=3654}$。
+
+    $c_4$ 的下限是負的，換變數時是加 3，右邊反而變大：${30-2-5+3=26}$。
+
+    **答案**：${\binom{29}3=3654}$。
+
+</div>
 
 <div id="ex-113-q5"></div>
 
@@ -468,6 +595,38 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
     **答案**：$S{(6,3)}=90$。每一種分組對應一種分解：同一組的質數乘起來就是一個因數，例如 {2,3}{7,13}{23,31} → $6\times91\times713$。質數都不同，不同的分組乘出來一定不同。
 
     $S{(6,3)}$ 用遞迴 $S{(n,k)}=S{(n-1,k-1)}+{k\,S{(n-1,k)}}$ 算：$S{(5,2)}=15$、$S{(5,3)}=25$，所以 $S{(6,3)}=15+3\times25=90$。
+
+<div class="vq" data-qid="v-113-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q5.** 同樣是把一個數分解成 3 個大於 1 的因數，再問因數有順序時有幾種。
+
+<div class="en-q" markdown="1">
+
+(a) How many three-factor unordered factorizations, where each factor is greater than 1, are there for 2310?
+
+(b) How many are there if the order of the factors matters? (For example, ${2\cdot3\cdot385}$ and ${3\cdot2\cdot385}$ are counted as different.)
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先質因數分解：${2310=2\cdot3\cdot5\cdot7\cdot11}$，5 個不同的質數。(a) 把 5 個質數分成 3 個沒有順序、不能空的組：Stirling 數 ${S(5,3)}$。(b) 有順序就是分好的 3 組再排順序，乘 ${3!}$。
+
+    **詳解**　(a) 每個因數大於 1，所以每組至少一個質數；因數沒有順序，組也沒有順序。5 個質數分成 3 組，組的大小只有兩種：
+
+    - 3、1、1：挑 3 個放同一組，${\binom53=10}$ 種。
+    - 2、2、1：先挑單獨的那個（5 種），剩下 4 個配成兩對（3 種），${5\times3=15}$ 種。
+
+    合計 ${10+15=25}$，就是 ${S(5,3)=25}$。
+
+    (b) 質數都不同，每一種分解的 3 個因數都不一樣，排順序有 ${3!=6}$ 種：${25\times6=150}$。
+
+    **答案**：(a) ${S(5,3)=25}$；(b) 150。
+
+</div>
 
 <div id="ex-114-q3"></div>
 
@@ -498,6 +657,37 @@ $$k!\,S(n,k)=\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$$
     $3^9$ 是只用 a、b、c 的所有函數；扣掉「某一個值沒用到」的 $\binom31 2^9$；「兩個值都沒用到」被扣了兩次，加回 $\binom32 1^9$。
 
     (b) 先從 8 個裡選 3 個當像集，再 onto：$\binom83\times18150=56\times18150=1016400$。
+
+<div class="vq" data-qid="v-114-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q3.** 同樣是數「像集指定好」的函數，換成 7 個元素送到 6 個元素。
+
+<div class="en-q" markdown="1">
+
+Let ${A=\{1,2,3,4,5,6,7\}}$ and ${B=\{a,b,c,d,e,f\}}$. Determine the number of functions ${f:A\to B}$, where
+
+(a) ${f(A)=\{a,b,c,d\}}$
+
+(b) ${|f(A)|=4}$
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 像集剛好是 $\{a,b,c,d\}$，就是從 $A$ 映成到 $\{a,b,c,d\}$ 的函數：用排容，所有只用這 4 個字母的函數，扣掉漏掉某些字母的。(b) 先挑像集是哪 4 個字母 ${\binom64}$，每一種的個數都跟 (a) 一樣。
+
+    **詳解**　(a) 只用 $a,b,c,d$ 的函數有 $4^7$ 個。排容扣掉沒用到某些字母的：
+
+    $$4^7-\binom41 3^7+\binom42 2^7-\binom43 1^7=16384-8748+768-4=8400$$
+
+    (b) 像集是 $B$ 的某個 4 元子集，有 ${\binom64=15}$ 種挑法，每一種有 8400 個函數：${15\times8400=126000}$。
+
+    **答案**：(a) 8400；(b) 126000。
+
+</div>
 
 ### Stirling 數：定義、公式、遞迴、查表 {#u1-stirling}
 
@@ -651,6 +841,31 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
 
     **答案**：$1680\times84=141120$。
 
+<div class="vq" data-qid="v-115-a1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A1.** 同樣是「某個字母不能相鄰」的排列，換成 MISSISSIPPI 的 S。
+
+<div class="en-q" markdown="1">
+
+How many arrangements of the letters in MISSISSIPPI have no adjacent S's?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　插空法：先排不是 S 的字母，再把 4 個 S 插進空隙，每個空隙最多一個。
+
+    **詳解**　不是 S 的字母是 M、I、I、I、I、P、P 共 7 個（4 個 I、2 個 P），排法 ${\dfrac{7!}{4!\,2!}=105}$。7 個字母的前面、後面和中間一共 8 個空隙，4 個 S 都一樣，挑 4 個空隙各放一個：${\binom84=70}$。
+
+    $$105\times70=7350$$
+
+    **答案**：${105\times70=7350}$。
+
+</div>
+
 <div id="ex-115-a6"></div>
 
 !!! example "115 A6（7 分）"
@@ -674,6 +889,36 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
     **原因二（平移）**：選出的 $a_1\lt a_2\lt\cdots\lt a_k$ 不相鄰 ⇔ $a_{i+1}\ge a_i+2$。令 $b_i=a_i-{(i-1)}$，則 $b_{i+1}\ge b_i+1$，只要嚴格遞增就好，而且 $b_k\le n-{(k-1)}$。所以變成從 $\{1,\dots,n-k+1\}$ 任選 $k$ 個，反過來也一一對應。
 
     **答案**：$\binom{9-3+1}{3}=\binom{7}{3}=35$。
+
+<div class="vq" data-qid="v-115-a6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A6.** 同樣是挑子集合、數字不能太靠近，條件從「不相鄰」改成「任兩個數至少差 3」。
+
+<div class="en-q" markdown="1">
+
+Let ${S=\{1,2,\ldots,15\}}$. How many 3-member subsets of $S$ are there in which any two members differ by at least 3, e.g. $\{1,4,9\}$ but not $\{1,3,9\}$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　三個數由小排到大 ${a\lt b\lt c}$，條件是 ${b-a\ge3}$、${c-b\ge3}$。把多出來的間隔「壓掉」：令 ${a'=a}$、${b'=b-2}$、${c'=c-4}$，就變成從比較小的範圍裡隨便挑 3 個不同的數。
+
+    **詳解**　令 ${a'=a}$、${b'=b-2}$、${c'=c-4}$：
+
+    - ${b-a\ge3}$ 等於 ${b'-a'\ge1}$，也就是 ${a'\lt b'}$；同理 ${b'\lt c'}$。
+    - ${c\le15}$ 等於 ${c'\le11}$，而且 ${a'\ge1}$。
+
+    所以 $\{a,b,c\}$ 和「從 1 到 11 挑 3 個不同的數」一一對應：${\binom{11}{3}=165}$。
+
+    跟原題比：不相鄰是相差至少 2，每個數往前壓 1 格，所以是 ${\binom{9-3+1}3}$；這裡相差至少 3，每個數要多壓 1 格。
+
+    **答案**：${\binom{11}3=165}$。
+
+</div>
 
 #### 要相鄰：先綁成一包
 
@@ -760,6 +1005,41 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
 
     **答案**：(a) $15!$；(b) $5!\,10!$；(c) $4!\,8!\,3!$。
 
+<div class="vq" data-qid="v-102-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q1.** 同樣是排工作的順序，條件換成「幾個工作要連在一起」和「兩個工作不能相鄰」。
+
+<div class="en-q" markdown="1">
+
+Twelve different jobs have been submitted to a computer for batch processing. In how many ways can the operator order the processing of these jobs if
+
+(a) there are no restrictions?
+
+(b) three particular jobs must be processed consecutively (in any order among themselves)?
+
+(c) two particular jobs, $J_1$ and $J_2$, must not be processed one right after the other?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 全排列。(b) 要連在一起的三個工作綁成一個大工作，再乘它們內部的排法。(c) 反面比較好算：全部扣掉 $J_1$、$J_2$ 相鄰的。
+
+    **詳解**
+
+    - (a) ${12!=479001600}$。
+    - (b) 三個工作綁成一包，和其他 9 個工作一共 10 個東西：${10!}$；包裡面三個工作的順序：${3!}$。合計 ${3!\,10!=21772800}$。
+    - (c) $J_1$、$J_2$ 相鄰：綁成一包有 ${11!}$ 種，包裡面可以是 $J_1J_2$ 或 $J_2J_1$，再乘 2。不相鄰的個數：
+
+    $$12!-2\cdot11!=11!\,(12-2)=10\cdot11!=399168000$$
+
+    **答案**：(a) ${12!=479001600}$；(b) ${3!\,10!=21772800}$；(c) ${10\cdot11!=399168000}$。
+
+</div>
+
 <div id="ex-102-q2"></div>
 
 !!! example "102 Q2（12%）"
@@ -792,6 +1072,45 @@ $p(n,k)$ ＝ 把 $n$ 寫成**剛好 $k$ 個**正整數的和、不計順序。�
     **常見的錯**：(b) 多乘 2。兩種書數量一樣時才有「C++ 開頭」和「Java 開頭」兩種模式；這題 Java 多一本，C++ 不能站在頭尾。
 
     **答案**：(a) $13!$；(b) $7!\,6!$；(c) $7!\,7!$；(d) $2\cdot6!\,7!$。
+
+<div class="vq" data-qid="v-102-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q2.** 同樣是不同的書排在書架上，換成三種科目。
+
+<div class="en-q" markdown="1">
+
+A student has twelve different books on a shelf: five mathematics books, four physics books, and three chemistry books. In how many ways can the books be arranged
+
+(a) if books on the same subject must be next to each other?
+
+(b) if only the mathematics books are required to be next to each other?
+
+(c) if no two physics books are next to each other?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 每一科綁成一包：包的順序 × 每包裡面的順序。(b) 只綁數學書，其他書不管。(c) 插空法：先排不是物理的 8 本，物理書再插進空隙。
+
+    **詳解**　(a) 三包排順序 ${3!}$，包裡面各自是 ${5!}$、${4!}$、${3!}$：
+
+    $$3!\cdot5!\cdot4!\cdot3!=6\cdot120\cdot24\cdot6=103680$$
+
+    (b) 5 本數學書綁成一包，和其他 7 本書一共 8 個東西，排法 ${8!}$；包裡面 ${5!}$。合計 ${8!\cdot5!=4838400}$。
+
+    (c) 先排數學、化學共 8 本，有 ${8!}$ 種。8 本書有 9 個空隙，4 本物理書（每本都不同）挑 4 個空隙依序放進去：
+
+    $$P(9,4)=9\cdot8\cdot7\cdot6=3024$$
+
+    合計 ${8!\cdot3024=121927680}$。
+
+    **答案**：(a) 103680；(b) 4838400；(c) 121927680。
+
+</div>
 
 ### 1.4 多項式係數 {#u1-4}
 
@@ -826,6 +1145,37 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
 
     $$-\frac{25!}{6!\,8!\,5!\,5!}\cdot3^6\cdot5^8\cdot8^5$$
 
+<div class="vq" data-qid="v-112-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q1.** 同樣是多項式展開的係數，括號裡換成四項，其中一項是常數。
+
+<div class="en-q" markdown="1">
+
+What is the coefficient of $a^3b^2c^4$ in the expansion of ${(2a-3b+c-1)^{10}}$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　多項式定理：10 個括號裡，3 個挑 $2a$、2 個挑 $-3b$、4 個挑 $c$，剩下的 ${10-3-2-4=1}$ 個一定挑常數 $-1$。係數 ＝ 挑法的個數 × 挑到的係數相乘（連正負號）。
+
+    **詳解**　挑法的個數是多項式係數：
+
+    $$\frac{10!}{3!\,2!\,4!\,1!}=\frac{3628800}{6\cdot2\cdot24\cdot1}=12600$$
+
+    挑到的係數相乘：
+
+    $$2^3\cdot(-3)^2\cdot1^4\cdot(-1)^1=8\cdot9\cdot1\cdot(-1)=-72$$
+
+    所以係數是 ${12600\times(-72)=-907200}$。$a,b,c$ 的次方加起來是 9，不到 10，剩下的那個括號挑的 $-1$ 不能忘。
+
+    **答案**：$-907200$。
+
+</div>
+
 !!! trap "陷阱"
     最常見的錯誤是忘了常數項也佔一個位置。看到 ${(\cdots-8)^{25}}$，先檢查次方加總是否等於 25。
 
@@ -855,6 +1205,33 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
 
     **等比級數怎麼加**：令 $S=6+6^2+\cdots+6^8$，則 $6S=6^2+\cdots+6^8+6^9$。兩式相減，中間全部消掉：$5S=6^9-6$，所以 $S=\frac{6^9-6}{5}=\frac{10077696-6}{5}=2015538$。
 
+<div class="vq" data-qid="v-112-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q4.** 同樣是「某個字串當真前綴」，再多一個結尾的條件。
+
+<div class="en-q" markdown="1">
+
+Let ${\Sigma=\{a,b,c,d\}}$ and ${A=\bigcup_{n=1}^{9}\Sigma^n}$. How many strings in $A$ have $ab$ as a proper prefix and do not end with the letter $a$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　proper prefix（真前綴）表示字串比 $ab$ 長，長度是 3 到 9。照長度分類：前兩個字母固定，最後一個字母不能是 $a$，中間隨便。
+
+    **詳解**　長度 $n$（${3\le n\le9}$）：前兩個字母是 $a,b$；最後一個字母是 $b,c,d$ 其中一個（3 種）；中間 ${n-3}$ 個字母各 4 種。個數是 ${3\cdot4^{n-3}}$：
+
+    $$\sum_{n=3}^{9}3\cdot4^{n-3}=3\,(1+4+4^2+\cdots+4^6)=3\cdot\frac{4^7-1}{3}=4^7-1=16383$$
+
+    長度 3 時中間沒有字母，就是 $abb$、$abc$、$abd$ 三個，公式給 ${3\cdot4^0=3}$，對得上。
+
+    **答案**：${4^7-1=16383}$。
+
+</div>
+
 <div id="ex-110-q4"></div>
 
 !!! example "110 Q4（10%）"
@@ -879,6 +1256,33 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
 
     **答案**：19530。
 
+<div class="vq" data-qid="v-110-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q4.** 同樣是「真」的條件，這次把前綴改成後綴（結尾）。
+
+<div class="en-q" markdown="1">
+
+Let ${\Sigma=\{0,1,2\}}$ and ${A=\bigcup_{n=1}^{10}\Sigma^n}$. How many strings in $A$ have $012$ as a proper suffix?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　proper suffix（真後綴）是「結尾是 012，而且比 012 長」。長度 4 到 10，最後三個字母固定，前面隨便。
+
+    **詳解**　長度 $n$（${4\le n\le10}$）：前面 ${n-3}$ 個字母各 3 種，共 ${3^{n-3}}$ 個。
+
+    $$\sum_{n=4}^{10}3^{n-3}=3+3^2+\cdots+3^7=\frac{3^8-3}{2}=\frac{6561-3}{2}=3279$$
+
+    012 本身（長度 3）不算，因為 proper 要比它長。
+
+    **答案**：3279。
+
+</div>
+
 <div id="ex-113-q2"></div>
 
 !!! example "113 Q2（10%）"
@@ -901,6 +1305,35 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     - 每個 $b$ 出現 8 次（配上 8 種 $a$）：$10\times8\times{(0+\cdots+9)}=10\times8\times45=3600$
 
     **答案**：$44440+3600=48040$。
+
+<div class="vq" data-qid="v-113-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q2.** 同樣是不把回文數列出來、直接求總和，換成五位數。
+
+<div class="en-q" markdown="1">
+
+Among the five-digit integers from 30000 to 99999, those such as 30003, 45654, 98789, which read the same from left to right and from right to left, are called palindromes. Without actually listing them, find the sum of all these palindromes.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　五位數回文寫成 $abcba$，值是 ${10001a+1010b+100c}$。數每個數字出現幾次，三個部分分開加。
+
+    **詳解**　$a$ 是 3 到 9（7 種），$b$、$c$ 是 0 到 9（各 10 種），一共 ${7\times10\times10=700}$ 個回文。
+
+    - $a$ 的部分：每個 $a$ 出現 100 次，${3+4+\cdots+9=42}$，貢獻 ${10001\times100\times42=42004200}$。
+    - $b$ 的部分：每個 $b$ 出現 ${7\times10=70}$ 次，${0+1+\cdots+9=45}$，貢獻 ${1010\times70\times45=3181500}$。
+    - $c$ 的部分：每個 $c$ 也出現 70 次，貢獻 ${100\times70\times45=315000}$。
+
+    $$42004200+3181500+315000=45500700$$
+
+    **答案**：45500700。
+
+</div>
 
 <div id="ex-111-q4"></div>
 
@@ -931,6 +1364,40 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     理由（插棒法）：$m$ 個點排一列有 $m-1$ 個空隙，每個空隙放不放隔板決定一個組合。回文 ＝ 隔板位置左右對稱，所以空隙兩兩配對（第 $i$ 個和第 $m-i$ 個）。$m$ 是奇數時有 $\frac{m-1}{2}$ 對；$m$ 是偶數時有 $\frac{m-2}{2}$ 對再加正中間 1 個空隙。兩種情況可自由決定的都是 $\lfloor m/2\rfloor$ 個，所以有 $2^{\lfloor m/2\rfloor}$ 種。
 
     **答案**：$2^{\lfloor {(n-2t)}/2\rfloor}$。$n=2t$ 時只有 $t+t$ 一種，公式剛好也給 $2^0=1$。
+
+<div class="vq" data-qid="v-111-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q4.** 同樣是 $n$ 的回文組合（palindromes of $n$），先數全部，再數以 2 開頭的。
+
+<div class="en-q" markdown="1">
+
+A palindrome of a positive integer $n$ is a composition of $n$ that reads the same from left to right and from right to left, e.g. $12$, ${3+6+3}$, and ${2+1+6+1+2}$ are palindromes of 12.
+
+(a) How many palindromes of 12 are there?
+
+(b) How many palindromes of 12 start with 2?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　回文組合從中間對折，由左半邊決定。(a) 照「有沒有正中間那一項」分兩類。(b) 以 2 開頭就以 2 結尾，拿掉頭尾，中間剩下的也是一個回文組合。
+
+    **詳解**　(a) 12 是偶數。
+
+    - 沒有正中間那一項：左半邊加起來是 6，可以是 6 的任何一種組合，${2^5=32}$ 個。
+    - 有正中間那一項 $m$：左半邊加起來是 $h$，${m=12-2h}$。$h=0$ 是 12 自己（1 個）；${h=1,\dots,5}$ 時左半邊是 $h$ 的組合，有 ${2^{h-1}}$ 個。合計 ${1+1+2+4+8+16=32}$ 個。
+
+    一共 ${32+32=64=2^6}$，跟原題的公式 ${2^{\lfloor n/2\rfloor}}$ 一樣。
+
+    (b) 拿掉頭尾的 2，中間加起來是 ${12-4=8}$，而且也要是回文組合。照 (a) 的方法，8 的回文組合有 ${2^4=16}$ 個，就是原題的公式 ${2^{\lfloor(12-4)/2\rfloor}}$。
+
+    **答案**：(a) ${2^6=64}$；(b) ${2^4=16}$。
+
+</div>
 
 <div id="ex-114-q1"></div>
 
@@ -966,6 +1433,47 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     $\binom{14}{3}=\frac{14\times13\times12}{3\times2\times1}=364$。
 
     increment 依序是 $1,2,\dots,364$，所以 $\text{sum}=1+2+\cdots+364=\dfrac{364\times365}{2}=66430$（$1+\cdots+m=\frac{m{(m+1)}}{2}$：頭尾配對，每對和是 $m+1$，共 $\frac m2$ 對）。
+
+<div class="vq" data-qid="v-114-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q1.** 同樣是三層迴圈裡的累加，這次每一層都從外面那一層的變數開始。
+
+<div class="en-q" markdown="1">
+
+What is the value of *total* after the following program segment is executed? (Here *i, j, k, count,* and *total* are integer variables.)
+
+```
+count = 0
+total = 0
+for i = 1 to 9 do
+  for j = i to 9 do
+    for k = j to 9 do
+    begin
+      count = count + 1
+      total = total + count
+    end
+```
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先數最裡面跑幾次：每跑一次對應一組 ${1\le i\le j\le k\le9}$，就是「從 1 到 9 可以重複地挑 3 個數」。count 依序變成 ${1,2,\dots,N}$，total 是 ${1+2+\cdots+N}$。
+
+    **詳解**　$i\le j\le k$ 的三元組，跟「從 1 到 9 可重複挑 3 個數」一一對應（挑出來由小排到大就是 $i,j,k$）：
+
+    $$N=\binom{9+3-1}{3}=\binom{11}{3}=165$$
+
+    total 是 ${1+2+\cdots+165}$：
+
+    $$\frac{165\cdot166}{2}=13695$$
+
+    **答案**：13695。
+
+</div>
 
 <div id="ex-110-q1"></div>
 
@@ -1010,6 +1518,47 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
 
     **答案**：(a) 161028；(b) 60922260。
 
+<div class="vq" data-qid="v-110-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q1.** 同樣是數 print 執行幾次，內層迴圈的範圍換掉了。
+
+<div class="en-q" markdown="1">
+
+Consider the following program segment (written in pseudocode):
+
+```
+for i := 1 to 250 do
+  for j := i to 2*i do
+    print i+j
+```
+
+(a) How many times is the print statement of the third line executed?
+
+(b) Replace 2\*i in the second line by i\*i and answer the question in part (a).
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每個 $i$，內層跑「上限 − 下限 + 1」次，再對 $i$ 加總，用 ${\sum i}$ 和 ${\sum i^2}$ 的公式。
+
+    **詳解**　(a) $j$ 從 $i$ 到 $2i$，跑 ${2i-i+1=i+1}$ 次：
+
+    $$\sum_{i=1}^{250}(i+1)=\frac{250\cdot251}{2}+250=31375+250=31625$$
+
+    (b) $j$ 從 $i$ 到 $i^2$，跑 ${i^2-i+1}$ 次（${i=1}$ 時是 1 次，也對）：
+
+    $$\sum_{i=1}^{250}(i^2-i+1)=\frac{250\cdot251\cdot501}{6}-31375+250=5208500$$
+
+    其中 ${\dfrac{250\cdot251\cdot501}{6}=5239625}$。
+
+    **答案**：(a) 31625；(b) 5208500。
+
+</div>
+
 <div id="ex-115-a5"></div>
 
 !!! example "115 A5（7 分）"
@@ -1039,6 +1588,38 @@ ${(x_1+\cdots+x_m)^n}$ 中 $x_1^{k_1}\cdots x_m^{k_m}$ 的係數是 $\dfrac{n!}{
     | 4 | 4 | $\frac{4!}{0!\,0!\,4!}=1$ |
 
     **答案**：$70+140+90+20+1=$ **321**。
+
+<div class="vq" data-qid="v-115-a5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A5.** 同樣可以往右、往上、往右上走，棋盤換成 6 欄 4 列。
+
+<div class="en-q" markdown="1">
+
+Suppose a stone is allowed to move from a square to an adjacent square in the direction of Right, Up, or Right-and-Up. Consider a board of 6 columns and 4 rows, where the square in column $x$ and row $y$ is labeled ${(x,y)}$. What is the number of possible paths that the stone can move from the lower-left corner ${(1,1)}$ to the upper-right corner ${(6,4)}$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣，照「斜走幾步」分類。斜走 $k$ 步，就剩 ${5-k}$ 步往右、${3-k}$ 步往上，三種步一共 ${8-k}$ 步，再排順序。
+
+    **詳解**　要往右 5 格、往上 3 格。斜走 $k$ 步（${k=0,1,2,3}$）時，三種步一共 ${8-k}$ 步，排法是
+
+    $$\frac{(8-k)!}{k!\,(5-k)!\,(3-k)!}$$
+
+    - ${k=0}$：${8!/(5!\,3!)=56}$。
+    - ${k=1}$：${7!/(1!\,4!\,2!)=105}$。
+    - ${k=2}$：${6!/(2!\,3!\,1!)=60}$。
+    - ${k=3}$：${5!/(3!\,2!)=10}$。
+
+    合計 ${56+105+60+10=231}$。
+
+    **答案**：231。
+
+</div>
 
 ### 1.6 二項式係數的恆等式與證明 {#u1-6}
 
@@ -1102,6 +1683,40 @@ $$\begin{aligned}&\binom{n-1}{k}+\binom{n-1}{k-1}\\&=\frac{(n-1)!}{k!\,(n-1-k)!}
 
     **詳解**　寫上面的代數證明，再加上「小明被選、沒被選」的組合解釋。兩個都寫最保險：題目要求 show that 和 combinatorial explanation 兩件事。
 
+<div class="vq" data-qid="v-106-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 106 Q3.** 同樣是證明一個二項式係數的恆等式，並給組合解釋。
+
+<div class="en-q" markdown="1">
+
+Show that ${k\dbinom nk=n\dbinom{n-1}{k-1}}$ for ${1\le k\le n}$. Give combinatorial explanation to the equation.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　組合解釋就是「同一件事數兩次」。兩邊都在數：從 $n$ 個人選出 $k$ 人的委員會，再從委員裡指定一位主席。
+
+    **詳解**　代數證明：兩邊都化成同一個式子。
+
+    $$k\binom nk=k\cdot\frac{n!}{k!\,(n-k)!}=\frac{n!}{(k-1)!\,(n-k)!}$$
+
+    $$n\binom{n-1}{k-1}=n\cdot\frac{(n-1)!}{(k-1)!\,(n-k)!}=\frac{n!}{(k-1)!\,(n-k)!}$$
+
+    組合解釋：數「從 $n$ 個人選 $k$ 人的委員會，再指定其中一人當主席」有幾種。
+
+    - 先選委員會再選主席：委員會有 ${\binom nk}$ 種，主席從 $k$ 個委員裡挑 1 個，合計 ${k\binom nk}$。
+    - 先選主席再補委員：主席從 $n$ 個人裡挑 1 個，再從剩下 ${n-1}$ 人裡挑 ${k-1}$ 個委員，合計 ${n\binom{n-1}{k-1}}$。
+
+    同一件事數兩次，答案一定一樣，所以兩邊相等。
+
+    **答案**：兩邊都在數「選 $k$ 人的委員會並指定一位主席」的方法數，所以相等。
+
+</div>
+
 <div id="ex-100-q8"></div>
 
 !!! example "100 Q8（20%）、106 Q7（20%）"
@@ -1141,6 +1756,47 @@ $$\begin{aligned}&\binom{n-1}{k}+\binom{n-1}{k-1}\\&=\frac{(n-1)!}{k!\,(n-1-k)!}
     - **分母有幾個 p**：$p!$ 裡只有 p 本身，1 個。
 
     所以 $\binom np$ 裡只有 $a-1$ 個 p，$p^a\nmid\binom np$，因此 $n\nmid\binom np$。∎
+
+<div class="vq" data-qid="v-100-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q8.** 用原題 (a) 的結論證明一個同餘式，再用 (b) 的想法找一個不整除的例子。
+
+<div class="en-q" markdown="1">
+
+(a) Let $p$ be a prime. Using the fact that $p$ divides $\binom pi$ for ${1\le i\lt p}$, show that ${(a+b)^p\equiv a^p+b^p\pmod p}$ for all integers $a$ and $b$.
+
+(b) Find the smallest $i$, ${1\le i\lt15}$, such that 15 does not divide $\binom{15}{i}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 用二項式定理展開，中間每一項的係數都是 $p$ 的倍數，mod $p$ 是 0。(b) 從小的 $i$ 開始試；原題 (b) 的想法是挑 15 的質因數 3 當 $i$，算 $\binom{15}3$ 裡還剩幾個因數 3。
+
+    **詳解**　(a) 二項式定理：
+
+    $$(a+b)^p=a^p+\sum_{i=1}^{p-1}\binom pi a^ib^{p-i}+b^p$$
+
+    ${1\le i\le p-1}$ 時 ${p\mid\binom pi}$，中間每一項都是 $p$ 的倍數，mod $p$ 都是 0，所以 ${(a+b)^p\equiv a^p+b^p\pmod p}$。
+
+    (b) 從小的開始試：
+
+    - ${i=1}$：${\binom{15}1=15}$，是 15 的倍數。
+    - ${i=2}$：${\binom{15}2=105=15\times7}$，是 15 的倍數。
+    - ${i=3}$：${\binom{15}3=455=5\cdot7\cdot13}$，沒有因數 3，所以不是 15 的倍數。
+
+    這就是原題 (b) 的方法：
+
+    $$\binom{15}3=\frac{15\cdot14\cdot13}{3\cdot2\cdot1}$$
+
+    分子裡只有 15 含一個 3，分母 $3!$ 也有一個 3，約掉之後就沒有 3 了。
+
+    **答案**：(a) 證明見詳解；(b) ${i=3}$（${\binom{15}3=455}$ 不是 15 的倍數）。
+
+</div>
 
 #### 觀念小考
 
@@ -1340,6 +1996,33 @@ $$C_n=\binom{2n}{n}-\binom{2n}{n+1}=\frac{1}{n+1}\binom{2n}{n}$$
     **碰到或穿過 x 軸的（120）**：用反射原理，把起點翻到 (0, −1)。從 (0, −1) 走到 (10, 3)：$U-D=4$，$U=7$、$D=3$，共 $\binom{10}{3}=120$ 條。
 
     **不碰 x 軸的（90）**：$210-120=$ **90**。
+
+<div class="vq" data-qid="v-101-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q5.** 同樣是每步 $y$ 加減 1 的格子路徑，換了起點和終點。
+
+<div class="en-q" markdown="1">
+
+Use the definition of a *lattice path* in the problem above: each step increases $x$ by 1 and changes $y$ by $\pm1$. How many lattice paths are there from ${(0,2)}$ to ${(12,4)}$? How many of them do not touch or cross the $x$ axis?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先算往上、往下各幾步，就知道全部有幾條。碰到 $x$ 軸的路徑用反射原理：把第一次碰到 $x$ 軸之前的那一段上下翻過來，起點變成 ${(0,-2)}$。
+
+    **詳解**　12 步，$y$ 從 2 變成 4：往上 $u$ 步、往下 $d$ 步，${u+d=12}$、${u-d=2}$，所以 ${u=7}$、${d=5}$。全部的路徑有 ${\binom{12}{5}=792}$ 條。
+
+    碰到（或穿過）$x$ 軸的路徑：把第一次碰到 $x$ 軸之前的那一段對 $x$ 軸翻過來，起點變成 ${(0,-2)}$，終點不變；反過來，從 ${(0,-2)}$ 出發的路徑一定會穿過 $x$ 軸，翻回去就是一條碰到 $x$ 軸的路徑。所以個數等於從 ${(0,-2)}$ 到 ${(12,4)}$ 的路徑：${u-d=6}$，${u=9}$、${d=3}$，有 ${\binom{12}{3}=220}$ 條。
+
+    不碰 $x$ 軸的：${792-220=572}$ 條。
+
+    **答案**：全部 792 條；不碰 $x$ 軸的有 572 條。
+
+</div>
 
 #### 觀念小考
 
@@ -10391,12 +11074,16 @@ $$|E(G)|+|E(\bar G)|=\binom n2$$
 
 #### 換你試試
 
+<div class="exq" markdown="1">
+
 **T-3.** 用上面「走法、路徑、環」那個梯子形的圖（邊是 AB、BC、CD、DE、EF、FA、BE）。下面各是走法、路徑、環，還是都不是？長度多少？
 
 - (a) A→B→C→D→E→F
 - (b) A→B→E→F→A
 - (c) F→E→B→C→D→E
 - (d) A→B→D
+
+</div>
 
 ??? quiz "看答案"
     - **(a) 路徑，長度 5**：每一步都有邊（AB、BC、CD、DE、EF），6 個點都不重複。

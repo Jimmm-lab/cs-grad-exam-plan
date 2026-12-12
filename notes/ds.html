@@ -104,6 +104,8 @@ div.arithmatex { padding: 4px 0; }
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 /* 放得進一行的行內公式不在中間換行（nav.js 的 keepShortMath 加上 mj-keep） */
 mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
+/* 公式和緊鄰的中文標點不拆開（nav.js 的 keepShortMath 包上 mj-glue） */
+.mj-glue { white-space: nowrap; }
 /* 手寫作答板 */
 /* 選擇題：選項是一顆顆按鈕，選了馬上顯示對錯 */
 .mcq { margin: 18px 0; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
@@ -181,6 +183,14 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
 .en-q pre.code-ln .l { display: block; position: relative; min-height: 1.5em; padding-left: calc((var(--i) + 4) * 1ch); }
 .en-q pre.code-ln .l i { position: absolute; left: 0; width: 2ch; text-align: right; font-style: normal; color: var(--muted); }
 @media (max-width: 480px) { .en-q { padding: 8px 9px 6px; } .en-q pre.code-ln { padding: 10px 8px; font-size: 12px; } }
+/* 變化題：考古題下面換了數字或條件的練習題（<div class="vq" data-qid="v-…" markdown="1">，固定 id 不會挪動舊題目）。
+   題目一樣用英文，框的標籤改成「題目」；答案折疊在「看答案」，可以手寫作答、自己對答案 */
+.vq { margin: 14px 0 26px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 8px; background: var(--ok-soft); }
+.vq .exq > p:first-child { margin-top: 0; }
+.vq .exq > p:first-child > strong:first-child { color: var(--ok); }
+.vq .en-q::before { content: "題目"; }
+.vq details.quiz { margin-bottom: 0; }
+@media (max-width: 480px) { .vq { padding: 10px; } }
 .ink { margin: 12px 0 0; }
 .ink + details.quiz { margin-top: 8px; }
 .ink-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ex); font: 500 14px/1 var(--font-body); cursor: pointer; }
@@ -16166,7 +16176,7 @@ C   D   F
 <script src="assets/ink.js?v=8db01c9f"></script>
 <script src="assets/viz.js?v=1e5c289a"></script>
 <script src="assets/glide.js?v=93f8e086"></script>
-<script src="assets/nav.js?v=8aa8af52"></script>
+<script src="assets/nav.js?v=f0b965fd"></script>
 <script src="assets/avatars.js?v=9ec06a79"></script>
 <script src="assets/supabase-config.js?v=c59adce0"></script>
 <script src="assets/sync.js?v=ec20ed5f"></script>

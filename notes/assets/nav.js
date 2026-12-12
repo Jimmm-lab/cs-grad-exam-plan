@@ -240,6 +240,27 @@
       for (var k = c.firstElementChild; k; k = k.nextElementSibling) if (k.tagName.toLowerCase() === "svg") w += parseFloat(k.getAttribute("width")) || 0;
       if (w < (c.closest("td, th") ? cell : limit)) c.classList.add("mj-keep");
     });
+    // 公式和緊鄰的中文標點黏在一起：後面的「，。、；：）」』！？」不會被換到下一行的行首，前面的「（「『」不會留在上一行的行尾。
+    // 只黏整個公式不會在中間換行的（短公式、或沒有換行點的），而且公式要放得進一行，不然加上標點會超出畫面
+    var full = 0.9 * (Math.min(document.documentElement.clientWidth, 820) - 32) / ex;
+    el.querySelectorAll("span.arithmatex").forEach(function (s) {
+      var c = s.querySelector('mjx-container:not([display="true"])');
+      if (!c || !s.parentNode || s.parentNode.classList.contains("mj-glue") || c.closest("td, th")) return;
+      if (c.querySelector("mjx-break") && !c.classList.contains("mj-keep")) return;
+      var w = 0;
+      for (var k = c.firstElementChild; k; k = k.nextElementSibling) if (k.tagName.toLowerCase() === "svg") w += parseFloat(k.getAttribute("width")) || 0;
+      if (w > full) return;
+      var nx = s.nextSibling, pv = s.previousSibling;
+      var after = nx && nx.nodeType === 3 && /^[，。、；：）」』！？]/.test(nx.nodeValue);
+      var before = pv && pv.nodeType === 3 && /[（「『]$/.test(pv.nodeValue);
+      if (!after && !before) return;
+      var g = document.createElement("span");
+      g.className = "mj-glue";
+      s.parentNode.insertBefore(g, s);
+      if (before) { g.appendChild(document.createTextNode(pv.nodeValue.slice(-1))); pv.nodeValue = pv.nodeValue.slice(0, -1); }
+      g.appendChild(s);
+      if (after) { g.appendChild(document.createTextNode(nx.nodeValue.charAt(0))); nx.nodeValue = nx.nodeValue.slice(1); }
+    });
   }
   // 目錄裡的公式（例如「2.2 伴隨矩陣、(AB)⁻¹」）：MathJax 載入後排版一次；都很短，不讓它在中間換行
   function typesetToc() {
