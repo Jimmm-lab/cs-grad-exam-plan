@@ -8200,6 +8200,39 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     127 個子集、126 種和 → 一定有兩個子集的和相同。∎
 
+<div class="vq" data-qid="v-111-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q1.** 同樣是子集合的和用鴿籠，這次還要找兩個「不相交」的子集合。
+
+<div class="en-q" markdown="1">
+
+Let $S$ be a set of ten distinct positive integers, each of which is at most 100. Prove that $S$ has two disjoint nonempty subsets whose elements have the same sum.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 鴿子：$S$ 的非空子集合有 ${2^{10}-1=1023}$ 個。
+    2. 籠子：子集合的和最小是 1，最大是 ${91+92+\cdots+100=955}$，最多 955 種值。
+    3. ${1023\gt955}$，有兩個不同的子集合和一樣；再把共同的元素拿掉，就變成不相交。
+
+    **詳解**
+
+    - 非空子集合有 ${2^{10}-1=1023}$ 個。
+    - 每個子集合的和都在 1 到 955 之間：10 個不超過 100 的相異正整數，和最大是 ${91+92+\cdots+100=955}$。
+    - ${1023\gt955}$，鴿籠原理：有兩個不同的子集合 $B$、$C$，和一樣。
+    - $B$、$C$ 可能有共同的元素。令 ${B'=B-C}$、${C'=C-B}$：兩邊都扣掉共同的部分，和還是一樣，而且 $B'$、$C'$ 不相交。
+    - $B'$ 不是空的：如果是空的，${B\subseteq C}$，又 ${B\ne C}$，$C$ 多出來的都是正數，$C$ 的和會比較大，矛盾。同理 $C'$ 也不是空的。
+
+    **答案**：1023 個非空子集合、和最多 955 種，鴿籠得到兩個和一樣的子集合，再拿掉共同的元素。
+
+</div>
+
 ### 6.2 Erdős–Szekeres 定理 {#u6-2}
 
 **任何 $n^2+1$ 個相異實數組成的序列，都含有長度 $n+1$ 的遞增或遞減子序列。** 而且 $n^2$ 個是「剛好做不到」的界線。
@@ -8226,6 +8259,36 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **為什麼 $a_i\lt a_j$ 推得到 $x_j\ge {x_i+1}$**：以 $a_i$ 結尾的最長遞增子序列有 $x_i$ 個數，後面接上 $a_j$（位置在後面、又比 $a_i$ 大）還是遞增，長度變成 $x_i+1$。所以以 $a_j$ 結尾的最長遞增至少是 $x_i+1$。$a_i\gt a_j$ 時看遞減，道理一樣。
 
+<div class="vq" data-qid="v-114-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q4.** 同樣是 Erdős–Szekeres，長度換成 4：9 個數做得到，10 個數做不到。
+
+<div class="en-q" markdown="1">
+
+(a) Find a sequence of nine distinct real numbers with no decreasing or increasing subsequence of length 4.
+
+(b) Show that no such sequence of ten distinct real numbers exists.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 分成 3 組，每組 3 個數遞減，組和組之間整體遞增：遞增的每組最多挑 1 個，遞減的只能在同一組裡挑。(b) Erdős–Szekeres：${n^2+1}$ 個相異數一定有長度 ${n+1}$ 的單調子序列；長度 4 是 ${n=3}$，${3^2+1=10}$ 個數就夠。
+
+    **詳解**　(a) 3, 2, 1, 6, 5, 4, 9, 8, 7。
+
+    - 遞增子序列：同一組裡是遞減的，每組最多挑 1 個，最長 3（例如 1, 4, 7）。
+    - 遞減子序列：後面的組都比前面的大，不能跨組，只能在同一組裡挑，最長 3。
+
+    (b) 對每個位置 $i$ 記 ${(x_i,y_i)}$：以 $a_i$ 結尾的最長遞增、最長遞減子序列的長度。如果都不超過 3，只有 ${3\times3=9}$ 種組合，10 個位置一定有兩個位置 ${i\lt j}$ 的組合一樣。但 ${a_i\lt a_j}$ 時 ${x_j\ge x_i+1}$，${a_i\gt a_j}$ 時 ${y_j\ge y_i+1}$，不可能一樣，矛盾。
+
+    **答案**：(a) 例如 3, 2, 1, 6, 5, 4, 9, 8, 7；(b) 不存在（${3^2+1=10}$）。
+
+</div>
+
 <div id="ex-112-q3"></div>
 
 !!! example "112 Q3（10%）"
@@ -8251,6 +8314,38 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     路線可以反著走（遞增反過來就是遞減），所以**答案是 5**。寫答案時要說明這個詮釋。
 
     **不保證 6 的排法**：把 1 到 25 分成 5 組，組內遞增、組和組之間遞減：$21,\dots,25$，$16,\dots,20$，$11,\dots,15$，$6,\dots,10$，$1,\dots,5$。遞增的只能在同一組裡挑（後面的組都比較小），最長 5；遞減的每組最多挑一個，最長也是 5。
+
+<div class="vq" data-qid="v-112-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q3.** 同樣問「一定挑得出多長的單調子序列」，換成 50 個人排隊。
+
+<div class="en-q" markdown="1">
+
+Fifty students, no two of the same height, stand in a line. What is the largest number $k$ such that, no matter how they stand, we can always pick $k$ students (keeping their order in the line) whose heights are either increasing or decreasing? Justify your answer.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. Erdős–Szekeres：${n^2+1}$ 個相異數一定有長度 ${n+1}$ 的遞增或遞減子序列。找最大的 $n$ 讓 ${n^2+1\le50}$。
+    2. 再舉一個排法，說明不保證更長。
+
+    **詳解**　${7^2+1=50}$，所以一定有長度 8 的遞增或遞減子序列。
+
+    ${8^2+1=65\gt50}$，不保證長度 9。排法：身高 1 到 50 分成 7 組：43–50、35–42、27–34、19–26、11–18、3–10、1–2。組內由矮到高，組和組之間照這個順序（由高的組排到矮的組）：
+
+    $$43,\dots,50,\ 35,\dots,42,\ \dots,\ 3,\dots,10,\ 1,2$$
+
+    遞增的只能在同一組裡挑，最長 8；遞減的每組最多挑 1 個，最長 7。所以 ${k=8}$。
+
+    **答案**：${k=8}$。
+
+</div>
 
 ### 6.3 Ramsey：R(3,3)=6 {#u6-3}
 
@@ -8281,6 +8376,40 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     - 如果 B、C、D 中有任兩人認識，這兩人加上 A 就是互相認識的三人組。
     - 如果 B、C、D 兩兩都不認識，他們就是互不認識的三人組。∎
+
+<div class="vq" data-qid="v-115-b3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 B3.** 同樣是「認識或陌生」的 Ramsey 問題：先說明 5 個人不夠，再用 6 個人的結果證明 10 個人的情形。
+
+<div class="en-q" markdown="1">
+
+Every pair of people *either* know each other *or* are strangers.
+
+(a) Give an example of 5 people in which there is no subgroup of 3 people who totally know each other, and no subgroup of 3 people who are totally strangers.
+
+(b) Using the result for 6 people, prove that in any group of 10 people, there are *either* 3 people who totally know each other *or* 4 people who are totally strangers.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 5 個人圍成一圈，每個人只認識左右兩個鄰居。(b) 挑一個人 A，看其他 9 個人：A 認識的至少 4 個，或 A 不認識的至少 6 個（不然加起來不到 9）。兩種情況分開討論。
+
+    **詳解**　(a) 5 人圍成一圈，只認識相鄰的兩人。任挑 3 人：圈上 5 個位置挑 3 個，一定有兩人相鄰（認識），也一定有兩人不相鄰（陌生），所以沒有 3 人全認識，也沒有 3 人全陌生。
+
+    (b) 挑一個人 A，其他 9 人分成 A 認識的、A 不認識的。
+
+    - A 認識的有 4 人以上：這 4 人裡如果有兩人互相認識，加上 A 就是 3 人全認識；如果這 4 人兩兩都不認識，就是 4 人全陌生。
+    - A 不認識的有 6 人以上：照原題的結果，這 6 人裡有 3 人全認識（完成），或 3 人全陌生，再加上 A 就是 4 人全陌生。
+
+    A 認識的不超過 3 人時，不認識的就有 6 人以上，所以兩種情況一定有一種發生。
+
+    **答案**：(a) 5 人圍成一圈、只認識左右鄰居；(b) 證明見詳解。
+
+</div>
 
 用圖看這個證明（實線是認識、虛線是不認識）：
 
@@ -8416,6 +8545,35 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **重點**：證明只用到「任兩條線段不是相交就是不相交」，跟線段的位置、長短都無關，所以這題就是 R(3,3)=6 換了一個說法。
 
+<div class="vq" data-qid="v-105-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q4.** 同樣是把問題翻成「兩兩之間塗顏色」，這次有 3 種顏色、17 個人。
+
+<div class="en-q" markdown="1">
+
+Seventeen scientists correspond with each other, and each pair of them discusses exactly one of three topics. Prove that there are at least three scientists who correspond with each other about the same topic.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　科學家當點，兩人討論的主題當邊的顏色（3 種顏色）。挑一個人 A：其他 16 人分成 3 種主題，鴿籠一定有 6 人跟 A 討論同一個主題；再對這 6 人用原題的 ${R(3,3)=6}$。
+
+    **詳解**
+
+    - 挑一位科學家 A。其他 16 位跟 A 討論的主題只有 3 種，${\lceil16/3\rceil=6}$，所以至少 6 位跟 A 討論同一個主題，叫它主題 1。
+    - 這 6 位之間如果有兩位也討論主題 1，加上 A 就是 3 人兩兩都討論主題 1。
+    - 如果這 6 位之間都不討論主題 1，他們兩兩之間只用主題 2、3。照 ${R(3,3)=6}$，一定有 3 人兩兩都討論主題 2，或兩兩都討論主題 3。
+
+    所以一定有 3 位科學家兩兩討論同一個主題。
+
+    **答案**：鴿籠找到 6 人跟 A 討論同一個主題，再用 ${R(3,3)=6}$。
+
+</div>
+
 ### 6.4 鴿籠的經典構造 {#u6-4}
 
 100、101、105、106、110 年一共考了 7 題（每題 10–20%）。鴿籠原理本身很簡單，難的是**想到籠子是什麼**。下面這幾種構造幾乎涵蓋所有考題，直接背起來。
@@ -8459,6 +8617,34 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     **為什麼要加 $S_0=0$**：只有 $S_1,\dots,S_k$ 的話是 k 個數、k 種餘數，不一定重複。加了 $S_0$ 才有 $k+1$ 個；而且如果某個 $S_j$ 本身就是 k 的倍數，它就跟 $S_0$ 同餘，答案是從頭到 $x_j$。
 
     **小例子**：3, 5, 2, 7、$k=4$。前綴和 0, 3, 8, 10, 17，除以 4 的餘數 0, 3, 0, 2, 1。$S_0\equiv S_2$，所以 ${x_1+x_2}=8$ 是 4 的倍數。
+
+<div class="vq" data-qid="v-100-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q2.** 同樣是「前綴和＋鴿籠」找連續的一段，換成讀書時數。
+
+<div class="en-q" markdown="1">
+
+A student studies at least one hour each day for 30 consecutive days, and studies at most 45 hours in total. Studying time is counted in whole hours. Show that there is a period of consecutive days during which the student studies exactly 14 hours.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　令 $s_i$ 是前 $i$ 天的總時數。看 ${s_1,\dots,s_{30}}$ 和 ${s_1+14,\dots,s_{30}+14}$ 這 60 個數，它們都在 1 到 59 之間，鴿籠一定有兩個相等。
+
+    **詳解**
+
+    - 每天至少 1 小時，所以 ${1\le s_1\lt s_2\lt\cdots\lt s_{30}\le45}$。
+    - 每個都加 14：${15\le s_1+14\lt\cdots\lt s_{30}+14\le59}$。
+    - 這 60 個數都在 1 到 59 之間，只有 59 種值，一定有兩個相等。同一組裡的數都不一樣（嚴格遞增），所以一定是某個 ${s_j=s_i+14}$，而且 ${j\gt i}$。
+    - ${s_j-s_i=14}$ 就是第 ${i+1}$ 天到第 $j$ 天的總時數。
+
+    **答案**：第 ${i+1}$ 天到第 $j$ 天剛好讀 14 小時（${s_j=s_i+14}$）。
+
+</div>
 
 <div id="ex-100-q7c"></div>
 
@@ -8516,6 +8702,33 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     這也是 [7.4](#u7-4) 的等價關係：「奇數部分相同」把 $1\sim n$ 分成幾類，每一類裡任兩個數都有整除關係。
 
+<div class="vq" data-qid="v-100-q7c" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q7(c).** 同樣是「從 $\{1,\dots,2n\}$ 挑 ${n+1}$ 個」的鴿籠，這次要找兩個互質的數。
+
+<div class="en-q" markdown="1">
+
+(a) Prove that if 101 integers are selected from ${\{1,2,3,\cdots,200\}}$, then the selection must include two integers that are relatively prime.
+
+(b) Show that the statement is false if only 100 integers are selected.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 籠子：把 1 到 200 配成 100 對相鄰的數 $\{1,2\}$、$\{3,4\}$、……、$\{199,200\}$。101 個數放進 100 對，一定有一對兩個都被挑到；相鄰的兩個整數一定互質。(b) 挑 100 個偶數。
+
+    **詳解**　(a) 100 個籠子 ${\{2k-1,2k\}}$（${k=1,\dots,100}$），101 個數，鴿籠：某個籠子的兩個數都被挑到。它們是相鄰的整數 $m$ 和 ${m+1}$，任何公因數 $d$ 都整除 ${(m+1)-m=1}$，所以互質。
+
+    (b) 挑 ${2,4,6,\dots,200}$ 這 100 個偶數：任兩個都有公因數 2，沒有互質的一對。
+
+    **答案**：(a) 101 個數放進 100 對相鄰的數，一定有一對都被挑到；(b) 挑 100 個偶數就不成立。
+
+</div>
+
 <div id="ex-101-q7"></div>
 
 !!! example "101 Q7（10%）"
@@ -8551,6 +8764,36 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **答案**：(b) $k={\lfloor\frac{n+1}2\rfloor+1}$（$n$ 是偶數時是 $\frac n2+1$，奇數時是 $\frac{n+3}2$）。
 
+<div class="vq" data-qid="v-101-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q7.** 同樣是「一定有兩個數加起來是某個值」，這次和換成 25，有些數配不成對。
+
+<div class="en-q" markdown="1">
+
+Let ${S=\{1,2,\dots,20\}}$. Determine the smallest $k$ such that any $k$-element subset of $S$ contains two numbers whose sum is 25. Justify your answer.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 列出加起來是 25 的配對：${(5,20)}$、${(6,19)}$、……、${(12,13)}$，共 8 對。
+    2. 1、2、3、4 配不到（${25-4=21\gt20}$）。
+    3. 不含任何一對的子集合最多 ${4+8=12}$ 個數，所以 ${k=13}$。
+
+    **詳解**　和是 25 的兩個數：${(5,20)}$、${(6,19)}$、${(7,18)}$、${(8,17)}$、${(9,16)}$、${(10,15)}$、${(11,14)}$、${(12,13)}$，共 8 對；1、2、3、4 找不到夥伴。
+
+    - 挑 1、2、3、4，再從每一對各挑一個（例如 5 到 12），一共 12 個數，沒有兩個加起來是 25。所以 ${k\ge13}$。
+    - 挑 13 個數：最多 4 個來自 $\{1,2,3,4\}$，至少 9 個落在那 8 對裡，鴿籠：某一對兩個都被挑到。所以 13 個一定有。
+
+    **答案**：${k=13}$。
+
+</div>
+
 <div id="ex-105-q1"></div>
 
 !!! example "105 Q1（15%）"
@@ -8581,6 +8824,34 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
 
     **餘數怎麼算比較快**：下一個數是「上一個 ×10＋1」，所以餘數也這樣算：新餘數 ＝（舊餘數 ×10＋1）除以 $n$ 的餘數。例如除以 7：1 → ${1\times10+1}=11$，餘 4 → ${4\times10+1}=41$，餘 6……不用除大數。
 
+<div class="vq" data-qid="v-105-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q1.** 同樣用鴿籠找只有 1、0 的倍數，這次要「全部是 1」（$n$ 和 10 互質）。
+
+<div class="en-q" markdown="1">
+
+Show that for any positive integer $n$ with ${\gcd(n,10)=1}$, there exists a positive integer $m$ whose decimal digits are all 1 (such as 11111) and $n$ divides $m$. In addition, use ${n=7}$ and ${n=41}$ to find the smallest such $m$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣，看 1、11、111、……（${n+1}$ 個數）除以 $n$ 的餘數，鴿籠找到兩個餘數一樣的；相減得到「一串 1 後面接一串 0」，再用 $n$ 和 10 互質把後面的 0 拿掉。
+
+    **詳解**　令 $R_k$ 是 $k$ 個 1 組成的數。${R_1,\dots,R_{n+1}}$ 共 ${n+1}$ 個數，除以 $n$ 的餘數只有 $n$ 種，所以有 ${i\lt j}$ 讓 ${R_i\equiv R_j\pmod n}$。
+
+    ${R_j-R_i=R_{j-i}\cdot10^i}$（前面 ${j-i}$ 個 1、後面 $i$ 個 0），所以 $n$ 整除 ${R_{j-i}\cdot10^i}$。${\gcd(n,10)=1}$，所以 $n$ 和 $10^i$ 也互質，$n$ 整除 $R_{j-i}$，${m=R_{j-i}}$ 就是要找的數。
+
+    - ${n=7}$：${R_1,\dots,R_6}$ 除以 7 的餘數是 1、4、6、5、2、0，所以 ${m=111111=7\times15873}$。
+    - ${n=41}$：${R_1,\dots,R_5}$ 除以 41 的餘數是 1、11、29、4、0，所以 ${m=11111=41\times271}$。
+
+    **答案**：${n=7}$ 時 ${m=111111}$；${n=41}$ 時 ${m=11111}$。
+
+</div>
+
 <div id="ex-106-q5"></div>
 
 !!! example "106 Q5（10%）"
@@ -8603,6 +8874,33 @@ $n+1$ 隻鴿子放進 $n$ 個籠子，至少一個籠子有 2 隻。推廣：$kn
     **點剛好在切線上怎麼辦**：這個點同時屬於兩個（或四個）小正方形，隨便算進其中一個就好。每個小正方形都含邊界，「同一個小正方形裡的兩點距離 $\le\sqrt2$」照樣成立。
 
     **$\sqrt2$ 不能再小**：4 個角各放一點、中心放一點。中心到每個角剛好 $\sqrt2$，角和角之間至少 2，所以最近的兩點剛好是 $\sqrt2$。
+
+<div class="vq" data-qid="v-106-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 106 Q5.** 同樣是正方形裡的點和距離，換成邊長 3、10 個點，再說明 9 個點不夠。
+
+<div class="en-q" markdown="1">
+
+(a) Suppose that 10 points are chosen in a square whose sides have length 3. Show that there must be at least two points such that the distance between them is no more than $\sqrt2$.
+
+(b) Show that 9 points are not enough.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 把正方形切成 9 個邊長 1 的小正方形（對角線是 $\sqrt2$），10 個點放進 9 格，鴿籠。(b) 找 9 個點，兩兩的距離都大於 $\sqrt2$。
+
+    **詳解**　(a) 切成 ${3\times3}$ 個小正方形，每格邊長 1，同一格裡兩點的距離不超過對角線 ${\sqrt{1^2+1^2}=\sqrt2}$（邊界上的點隨便算進其中一格）。10 個點、9 格，一定有一格有兩個點，距離 ${\le\sqrt2}$。
+
+    (b) 9 個點放在間隔 1.5 的 ${3\times3}$ 格點上：$x$、$y$ 座標都從 0、1.5、3 裡挑。最近的兩點距離是 1.5，比 ${\sqrt2\approx1.414}$ 大，所以 9 個點不保證。
+
+    **答案**：(a) 切成 9 個邊長 1 的小正方形，鴿籠；(b) 間隔 1.5 的 ${3\times3}$ 格點，最近的距離 1.5 大於 $\sqrt2$。
+
+</div>
 
 #### 觀念小考
 
@@ -9179,6 +9477,47 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **答案**：(a) 110 (b) 2256。
 
+<div class="vq" data-qid="v-113-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q7.** 同樣是數「剛好幾個有序對」的對稱關係，換成 5 個元素。
+
+<div class="en-q" markdown="1">
+
+Let ${A=\{1,2,3,4,5\}}$. How many symmetric relations on $A$ contain exactly
+
+(a) four ordered pairs?
+
+(b) five ordered pairs?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　對稱關係由兩部分決定：對角線上的 ${(x,x)}$（5 個，每個要或不要），和不在對角線上的「一對」${\{(x,y),(y,x)\}}$（${\binom52=10}$ 對，要就兩個一起要，一次貢獻 2 個有序對）。挑 $d$ 個對角線、$e$ 對非對角線，有序對的個數是 ${d+2e}$。
+
+    **詳解**　(a) ${d+2e=4}$：
+
+    - ${d=0}$、${e=2}$：${\binom{10}2=45}$。
+    - ${d=2}$、${e=1}$：${\binom52\binom{10}1=10\times10=100}$。
+    - ${d=4}$、${e=0}$：${\binom54=5}$。
+
+    合計 ${45+100+5=150}$。
+
+    (b) ${d+2e=5}$：
+
+    - ${d=1}$、${e=2}$：${5\times45=225}$。
+    - ${d=3}$、${e=1}$：${\binom53\times10=100}$。
+    - ${d=5}$、${e=0}$：1。
+
+    合計 ${225+100+1=326}$。
+
+    **答案**：(a) 150；(b) 326。
+
+</div>
+
 <div id="ex-111-q3"></div>
 
 !!! example "111 Q3（10%）"
@@ -9203,6 +9542,35 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     **為什麼是 $\binom{e+2}{2}$**：${(a,a')}$ 就是從 $\{0,1,\dots,e\}$（$e+1$ 個值）可重複選 2 個、小的放前面，重複組合 $\binom{ {(e+1)}+2-1}{2}=\binom{e+2}{2}$。例：$e=1$：(0,0)、(0,1)、(1,1) 共 3 種 ＝ $\binom32$。三個質數互不影響，相乘。
 
     **答案**：$\binom52\binom32\binom32={10\times3\times3}=90$。
+
+<div class="vq" data-qid="v-111-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q3.** 同樣是數「因數裡 $x$ 整除 $y$」的有序對，換成 ${n=3600}$。
+
+<div class="en-q" markdown="1">
+
+Let $A$ be the set of positive integer divisors of $n$. Define the relation $R$ on $A$ by $xRy$ if $x$ (exactly) divides $y$. Determine how many ordered pairs are in the relation $R$ when $n$ is 3600.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　質因數分解 ${3600=2^4\cdot3^2\cdot5^2}$。$x$ 整除 $y$，就是每個質數的指數都是「$x$ 的不超過 $y$ 的」。每個質數各自數「指數 ${a\le b}$」的方法數，再相乘。
+
+    **詳解**　${x=2^{a_1}3^{a_2}5^{a_3}}$、${y=2^{b_1}3^{b_2}5^{b_3}}$，${x\mid y}$ 等於 ${a_1\le b_1}$、${a_2\le b_2}$、${a_3\le b_3}$。指數在 0 到 $e$ 之間、${a\le b}$ 的數對，等於從 ${e+1}$ 個數可重複地挑 2 個，有 ${\binom{e+2}2}$ 種：
+
+    - 2 的指數（0 到 4）：${\binom62=15}$。
+    - 3 的指數（0 到 2）：${\binom42=6}$。
+    - 5 的指數（0 到 2）：${\binom42=6}$。
+
+    $$15\times6\times6=540$$
+
+    **答案**：540。
+
+</div>
 
 ### 7.2 函數與二元運算 {#u7-2}
 
@@ -9235,6 +9603,35 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     - 剩下 2、4、5、6：1、3 沒有人能送去（逆像是空的）；能送到 4、6 的只有 1、3、7；能送到 7、9 的只有 8、9。所以它們不能送到 $\{1,3,4,6,7,9\}$，只能送到 $\{2,5,8\}$：$3^4$
 
     **答案**：${8\times4\times81}=2592$。
+
+<div class="vq" data-qid="v-115-a8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A8.** 同樣是用逆像（preimage）限制函數，換了三個條件。
+
+<div class="en-q" markdown="1">
+
+Let ${A=\{1,2,3,4,5,6,7,8,9\}}$. How many functions ${f:A\to A}$ satisfy ${f^{-1}(\{4,6\})=\{1,2,3\}}$, ${f^{-1}(\{5,7,9\})=\{4\}}$, and ${f^{-1}(\{2\})=\emptyset}$ simultaneously?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　逆像的條件同時說了兩件事：裡面的元素一定要送進那個集合，外面的元素一定不能送進去。把每個元素可以送到哪些值列出來，再相乘。
+
+    **詳解**
+
+    - 1、2、3：一定送到 $\{4,6\}$，各 2 種，${2^3=8}$。
+    - 4：一定送到 $\{5,7,9\}$，3 種。
+    - 5、6、7、8、9：不能送到 $\{4,6\}$、$\{5,7,9\}$、$\{2\}$，只剩 $\{1,3,8\}$，各 3 種，${3^5=243}$。
+
+    1、2、3 送到 $\{4,6\}$，自動不會碰到 $\{5,7,9\}$ 和 2；4 也一樣，所以條件不會互相衝突。
+
+    **答案**：${8\times3\times243=5832}$。
+
+</div>
 
 <div id="ex-103-q2"></div>
 
@@ -9279,6 +9676,51 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **答案**：(a) $n^{m-2}$；(b) $\dfrac{n!}{(n-m)!}$；(c) ${n!-(n-1)!}$；(d) $2^{mn}$；(e) $2^{mn-2}$。
 
+<div class="vq" data-qid="v-103-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q2.** 同樣是數函數和關係，五小題的條件都換了。
+
+<div class="en-q" markdown="1">
+
+Let ${X=\{x_1,x_2,\dots,x_m\}}$ and ${Y=\{y_1,y_2,\dots,y_n\}}$ with ${|X|=m\ge2}$ and ${|Y|=n\ge2}$.
+
+(a) How many functions ${f:X\to Y}$ satisfy ${f(x_1)\ne f(x_2)}$?
+
+(b) Let ${m\le n}$. How many one-to-one functions ${f:X\to Y}$ satisfy ${f(x_1)=y_1}$?
+
+(c) Let ${m=n}$. How many bijective functions ${f:X\to Y}$ satisfy ${f(x_1)\ne y_1}$ and ${f(x_2)\ne y_2}$?
+
+(d) How many relations from $X$ to $Y$ contain no ordered pair whose first component is $x_1$?
+
+(e) How many relations $R$ from $X$ to $Y$ contain exactly one of ${(x_1,y_1)}$ and ${(x_2,y_2)}$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 先挑 ${f(x_1)}$，再挑和它不一樣的 ${f(x_2)}$，其他隨便。(b) $x_1$ 固定送到 $y_1$，剩下 ${m-1}$ 個一對一送到剩下的 ${n-1}$ 個。(c) 排容：全部 − ${f(x_1)=y_1}$ 的 − ${f(x_2)=y_2}$ 的 ＋ 兩個都成立的。(d) 關係是 ${X\times Y}$ 的子集合；以 $x_1$ 開頭的 $n$ 個有序對都不能要，其他 ${(m-1)n}$ 個隨便。(e) 兩個指定的有序對恰好要一個（2 種），其他 ${mn-2}$ 個隨便。
+
+    **詳解**
+
+    - (a) ${n(n-1)n^{m-2}=(n-1)n^{m-1}}$。
+    - (b) 剩下 ${m-1}$ 個元素依序有 ${n-1}$、${n-2}$、……種選擇：
+
+        $$(n-1)(n-2)\cdots(n-m+1)=\frac{(n-1)!}{(n-m)!}$$
+
+    - (c) 排容：
+
+        $$n!-(n-1)!-(n-1)!+(n-2)!=n!-2(n-1)!+(n-2)!$$
+
+    - (d) ${2^{(m-1)n}}$。
+    - (e) ${2\cdot2^{mn-2}=2^{mn-1}}$。
+
+    **答案**：(a) ${(n-1)n^{m-1}}$；(b) ${\frac{(n-1)!}{(n-m)!}}$；(c) ${n!-2(n-1)!+(n-2)!}$；(d) ${2^{(m-1)n}}$；(e) ${2^{mn-1}}$。
+
+</div>
+
 <div id="ex-113-q6"></div>
 
 !!! example "113 Q6（10%）"
@@ -9315,6 +9757,39 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **答案**：(a)、(b) 都**不交換、也不結合**。
 
+<div class="vq" data-qid="v-113-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q6.** 同樣判斷二元運算是否交換、結合，這次一個都成立、一個都不成立。
+
+<div class="en-q" markdown="1">
+
+Each of the following functions ${f:\mathbb Z\times\mathbb Z\to\mathbb Z}$ is a closed binary operation on $\mathbb Z$. Determine in each case whether $f$ is commutative and/or associative.
+
+(a) ${f(x,y)=x+y+2xy}$
+
+(b) ${f(x,y)=x^2y}$
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　交換：比較 ${f(x,y)}$ 和 ${f(y,x)}$。結合：把 ${f(f(x,y),z)}$ 和 ${f(x,f(y,z))}$ 都展開比較；不成立就舉一組數字。
+
+    **詳解**　(a) ${f(y,x)=y+x+2yx=f(x,y)}$，交換。結合：
+
+    $$f(f(x,y),z)=(x+y+2xy)+z+2(x+y+2xy)z=x+y+z+2xy+2xz+2yz+4xyz$$
+
+    這個式子對 $x,y,z$ 是對稱的，${f(x,f(y,z))}$ 展開也是同一個式子，所以結合。
+
+    (b) ${f(1,2)=2}$、${f(2,1)=4}$，不交換。${f(f(2,1),1)=f(4,1)=16}$，${f(2,f(1,1))=f(2,1)=4}$，不結合。
+
+    **答案**：(a) 交換、也結合；(b) 不交換、也不結合。
+
+</div>
+
 ### 7.3 邏輯與證明 {#u7-3}
 
 <div id="ex-115-b2"></div>
@@ -9350,6 +9825,42 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     | F | F | F | F | T | T | F |
 
     **看結果欄**：$p$ 是 T 的 4 列，結果跟中括號一樣；$p$ 是 F 的 4 列，結果跟中括號相反（$\leftrightarrow$ 是「兩邊一樣才真」）。
+
+<div class="vq" data-qid="v-115-b2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 B2.** 同樣是三個命題的真值表，換一個式子。
+
+<div class="en-q" markdown="1">
+
+Let $p,q,r$ be primitive statements. Construct the truth table for the statement ${[p\to(q\vee\neg r)]\leftrightarrow(\neg p\wedge r)}$ (Explanation is not required for this question.)
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　一欄一欄算：先算 ${q\vee\neg r}$，再算 ${p\to(q\vee\neg r)}$（只有 $p$ 是 T、後面是 F 時才是 F），再算 ${\neg p\wedge r}$，最後比較兩邊（一樣是 T，不一樣是 F）。8 列照 TTT 到 FFF 的順序排。
+
+    **詳解**
+
+    | p | q | r | q∨¬r | p→(q∨¬r) | ¬p∧r | 整個式子 |
+    |---|---|---|---|---|---|---|
+    | T | T | T | T | T | F | F |
+    | T | T | F | T | T | F | F |
+    | T | F | T | F | F | F | T |
+    | T | F | F | T | T | F | F |
+    | F | T | T | T | T | T | T |
+    | F | T | F | T | T | F | F |
+    | F | F | T | F | T | T | T |
+    | F | F | F | T | T | F | F |
+
+    只有 TFT、FTT、FFT 三列是 T。
+
+    **答案**：最後一欄由上到下是 F、F、T、F、T、F、T、F。
+
+</div>
 
 #### 恆真式：每一列都是 T
 
@@ -9406,6 +9917,39 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **答案**：(a)、(c) 是 theorem；(b) 不是（它永遠是 F）。
 
+<div class="vq" data-qid="v-101-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q9.** 同樣判斷哪些命題是 theorem（永遠為真），三個式子換掉。
+
+<div class="en-q" markdown="1">
+
+A *theorem* of a propositional calculus is a proposition that is always true. Determine which of the followings are theorems. Justify your answers.
+
+(a) ${((x\wedge(x\Rightarrow y))\Rightarrow y)}$
+
+(b) ${((x\Rightarrow y)\Rightarrow(y\Rightarrow x))}$
+
+(c) ${(((x\Rightarrow y)\wedge(y\Rightarrow z))\Rightarrow(x\Rightarrow z))}$
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　「⇒」只有「前面 T、後面 F」時才是 F。要證明是 theorem：假設整個式子是 F，推出矛盾；要說明不是：找一組讓它是 F 的值。
+
+    **詳解**　(a) 要是 F，得要 ${x\wedge(x\Rightarrow y)}$ 是 T、$y$ 是 F。$x$ 是 T、${x\Rightarrow y}$ 也是 T，那 $y$ 一定是 T，矛盾。所以永遠是 T，是 theorem（這就是 modus ponens）。
+
+    (b) ${x=F}$、${y=T}$：${x\Rightarrow y}$ 是 T，${y\Rightarrow x}$ 是 F，整個是「T ⇒ F」，是 F。不是 theorem。
+
+    (c) 要是 F，得要 ${(x\Rightarrow y)\wedge(y\Rightarrow z)}$ 是 T、${x\Rightarrow z}$ 是 F，也就是 $x$ 是 T、$z$ 是 F。${x\Rightarrow y}$ 是 T，所以 $y$ 是 T；${y\Rightarrow z}$ 是 T，所以 $z$ 是 T，跟 $z$ 是 F 矛盾。永遠是 T，是 theorem（三段論）。
+
+    **答案**：(a)、(c) 是 theorem；(b) 不是（${x=F}$、${y=T}$ 時是 F）。
+
+</div>
+
 <div id="ex-103-q1"></div>
 
 <div id="ex-114-q2"></div>
@@ -9451,6 +9995,35 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     **為什麼要先說 $m\ne1$**：這樣 $m-1$ 才是正整數，才能說「$m-1$ 比 $m$ 小，不在 $S$ 裡，所以 $P{(m-1)}$ 成立」。
 
     **103 Q1 的答案**：(a) 良序原理：正整數的任何非空子集合都有最小元素。(b) 數學歸納法：若 $P(1)$ 成立，而且對每個 $k\ge1$，由 $P(k)$ 成立可以推出 $P{(k+1)}$ 成立，則所有正整數 $n$ 都滿足 $P(n)$。(c) 就是上面的證明。
+
+<div class="vq" data-qid="v-114-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q2.** 同樣用良序原理證明，這次證明「每個 ${n\ge2}$ 都能寫成質數的乘積」。
+
+<div class="en-q" markdown="1">
+
+Please use the Well-Ordering Principle to prove that every integer ${n\ge2}$ can be written as a product of (one or more) primes.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　反證法：假設有整數不能寫成質數的乘積，把它們收集成一個非空的集合，良序原理給出最小的那個 $m$，再推出矛盾。
+
+    **詳解**　設 $S$ 是「大於等於 2、不能寫成質數乘積」的整數所成的集合，假設 $S$ 不是空的。$S$ 是正整數的非空子集合，照良序原理有最小元素 $m$。
+
+    - $m$ 不是質數（質數自己就是一個質數的乘積），所以 $m$ 是合數：${m=ab}$，${2\le a,b\lt m}$。
+    - $a$、$b$ 都比 $m$ 小，而且 ${\ge2}$，所以不在 $S$ 裡（$m$ 是 $S$ 裡最小的），都能寫成質數的乘積。
+    - 兩個乘積接起來，${m=ab}$ 也是質數的乘積，跟 ${m\in S}$ 矛盾。
+
+    所以 $S$ 是空集合，每個 ${n\ge2}$ 都能寫成質數的乘積。
+
+    **答案**：取不能分解的數裡最小的 $m$，$m$ 是合數 $ab$，$a$、$b$ 比較小所以能分解，矛盾。
+
+</div>
 
 #### 歸納法證明怎麼寫
 
@@ -9501,6 +10074,34 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     $2f_{3k+1}$ 是偶數，$f_{3k}$ 由假設是偶數，偶數加偶數還是偶數，所以 $f_{3(k+1)}$ 是偶數。由數學歸納法，所有正整數 $k$ 都成立。∎
 
     **另一種寫法**：只看奇偶，每一項的奇偶由前兩項決定。前三項是「偶、奇、奇」，接著 奇＋奇＝偶、奇＋偶＝奇、偶＋奇＝奇，又回到「偶、奇、奇」，所以奇偶每 3 項重複一次，$f_{3k}$ 跟 $f_0$ 一樣是偶數。這個寫法也要用歸納說清楚「每 3 項重複」。
+
+<div class="vq" data-qid="v-101-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q6.** 同樣是 Fibonacci 數的整除性質，換成「每隔四項是 3 的倍數」。
+
+<div class="en-q" markdown="1">
+
+Fibonacci numbers are defined as ${f_0=0}$, ${f_1=1}$ and ${f_n=f_{n-1}+f_{n-2}}$ for ${n\gt1}$. Show that $f_{4k}$ is divisible by 3, for every positive integer $k$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　用遞迴式把 $f_{n+4}$ 寫成 $f_{n+1}$ 和 $f_n$ 的組合：${f_{n+4}=3f_{n+1}+2f_n}$，再對 $k$ 做數學歸納法。
+
+    **詳解**　
+
+    $$f_{n+4}=f_{n+3}+f_{n+2}=2f_{n+2}+f_{n+1}=3f_{n+1}+2f_n$$
+
+    - 基底：${f_4=3}$，是 3 的倍數。
+    - 歸納：假設 3 整除 $f_{4k}$。取 ${n=4k}$：${f_{4k+4}=3f_{4k+1}+2f_{4k}}$，第一項是 3 的倍數，第二項照假設也是，所以 3 整除 ${f_{4(k+1)}}$。
+
+    **答案**：用 ${f_{n+4}=3f_{n+1}+2f_n}$ 做數學歸納法。
+
+</div>
 
 ### 7.4 等價關係與分割 {#u7-4}
 
@@ -9573,6 +10174,39 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     類的個數 ＝ $1\sim n$ 的奇數個數 $\lfloor\frac{n+1}2\rfloor$，[(c)](#ex-100-q7c) 就是用這個當籠子。
 
+<div class="vq" data-qid="v-100-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q7(a)(b).** 同樣是「差一個次方」的等價關係，把 2 換成 3。
+
+<div class="en-q" markdown="1">
+
+Let ${S=\{1,2,\dots,n\}}$. Define a relation $\sim$ on $S$, such that ${x\sim y}$ if and only if ${x=3^ky}$ for some integer $k$.
+
+(a) Show that the relation $\sim$ is an equivalence relation.
+
+(b) Show the equivalence classes for ${n=15}$, and find the number of equivalence classes for ${n=30}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 檢查反身、對稱、遞移，$k$ 可以是 0 和負數。(b) 每個數寫成 ${3^a\cdot m}$（$m$ 不是 3 的倍數），同一類的數 $m$ 都一樣，$m$ 就是那一類的代表。
+
+    **詳解**　(a) 反身：${x=3^0x}$。對稱：${x=3^ky}$ 推出 ${y=3^{-k}x}$。遞移：${x=3^ky}$、${y=3^jz}$ 推出 ${x=3^{k+j}z}$。所以是等價關係。
+
+    (b) ${n=15}$，照「去掉所有因數 3 之後剩下的數」分類：
+
+    $$\{1,3,9\},\ \{2,6\},\ \{4,12\},\ \{5,15\},\ \{7\},\ \{8\},\ \{10\},\ \{11\},\ \{13\},\ \{14\}$$
+
+    共 10 類。${n=30}$：每一類剛好對應一個「不是 3 的倍數」的代表 $m$，1 到 30 裡有 ${30-10=20}$ 個，所以是 20 類。
+
+    **答案**：(b) ${n=15}$ 有 10 類（如上）；${n=30}$ 有 20 類。
+
+</div>
+
 <div id="ex-104-q2"></div>
 
 !!! example "104 Q2（20%）"
@@ -9611,6 +10245,41 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
 
     **$B_7$ 怎麼來**：Bell 數 $B_n$ 是 $n$ 個元素的分割總數（[Stirling 數](#u1-stirling) 那節）：$B_1,\dots,B_8=1,2,5,15,52,203,877,4140$。
 
+<div class="vq" data-qid="v-104-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q2.** 同樣是等價關係和分割：算 $|R|$、數有幾種等價關係。
+
+<div class="en-q" markdown="1">
+
+Let ${A=\{1,2,3,4,5,6,7\}}$.
+
+(a) If an equivalence relation $R$ on $A$ induces the partition ${A=\{1,2\}\cup\{3\}\cup\{4,5,6,7\}}$, then ${|R|=}$ ?
+
+(b) How many equivalence relations on $A$ have exactly three equivalence classes?
+
+(c) How many equivalence relations on $A$ satisfy ${1\in[2]}$ and ${3\notin[1]}$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 每一塊 $A_i$ 貢獻 ${|A_i|^2}$ 個有序對。(b) 等價關係和分割一一對應；剛好 3 塊是 Stirling 數 ${S(7,3)}$。(c) 1、2 在同一塊：把 1、2 綁成一個元素；再扣掉 3 也跟它們同一塊的。分割的總數用 Bell 數。
+
+    **詳解**　(a) ${2^2+1^2+4^2=4+1+16=21}$。
+
+    (b) 用 ${S(n,k)=S(n-1,k-1)+k\,S(n-1,k)}$：
+
+    $$S(7,3)=S(6,2)+3S(6,3)=31+3\times90=301$$
+
+    (c) 1、2 在同一塊：把 $\{1,2\}$ 看成一個元素，剩下 6 個元素，分割有 ${B_6=203}$ 種。其中 3 也跟 $\{1,2\}$ 同一塊的：再把 3 綁進去，5 個元素，${B_5=52}$ 種。所以 ${203-52=151}$。
+
+    **答案**：(a) 21；(b) 301；(c) 151。
+
+</div>
+
 <div id="ex-104-q1a"></div>
 
 !!! example "104 Q1(a)（3%）"
@@ -9643,6 +10312,39 @@ $|A|=n$，關係是 $n\times n$ 矩陣的子集。
     **詳解**　集合 A 上反身、反對稱、遞移的關係 R 叫偏序，${(A,R)}$ 叫偏序集（poset）。例：$(\mathcal P(S),\subseteq)$、正整數的整除關係。跟全序不同的地方是，不一定任兩個元素都能比較（例如 {1} 和 {2} 誰也不包含誰）。
 
     **反對稱不是「不對稱」**：反對稱（antisymmetric）是「$xRy$ 而且 $yRx$，就一定 $x=y$」，允許 $xRx$。例：整除關係裡 $2\mid4$ 但 $4\nmid2$；$3\mid3$ 也沒問題。
+
+<div class="vq" data-qid="v-104-q1a" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q1(a).** 同樣是偏序的觀念，這次比較偏序和全序，再判斷一個例子。
+
+<div class="en-q" markdown="1">
+
+(a) Explain the terminology *total ordering relation*, and how it differs from a partial ordering relation.
+
+(b) Let ${S=\{1,2,3,4,6,12\}}$. Is the relation "$x$ divides $y$" on $S$ a partial ordering? Is it a total ordering? Justify your answers.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　偏序：反身、反對稱、遞移。全序：是偏序，而且任兩個元素都能比較。(b) 逐條檢查三個性質，再找兩個不能比較的元素。
+
+    **詳解**　(a) 全序（total ordering）是偏序再多一個條件：任兩個元素 $a$、$b$，$aRb$ 或 $bRa$ 至少一個成立（都能比較）。偏序允許有些元素不能比較，例如集合的包含 $\subseteq$；全序像數字的 $\le$，全部排成一條線，Hasse 圖是一條直線。
+
+    (b)
+
+    - 反身：$x$ 整除 $x$。
+    - 反對稱：$x$ 整除 $y$ 而且 $y$ 整除 $x$，正整數只能 ${x=y}$。
+    - 遞移：$x$ 整除 $y$、$y$ 整除 $z$，則 $x$ 整除 $z$。
+
+    所以是偏序。但 2 不整除 3、3 也不整除 2，2 和 3 不能比較，所以不是全序。
+
+    **答案**：(a) 全序是任兩個元素都能比較的偏序；(b) 是偏序，不是全序（2 和 3 不能比較）。
+
+</div>
 
 #### 觀念小考
 
@@ -9804,6 +10506,46 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     **直接數也可以**：每條線 ＝「挑一個元素 x」＋「其他 $n-1$ 個元素各自要不要放進 A」，${n\cdot2^{n-1}}$。
 
     **(b) 頂點數（$v_n=2^n$）**：每個子集合是一個點，共 $2^n$ 個。
+
+<div class="vq" data-qid="v-102-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q7.** 同樣是 Hasse 圖的邊數遞迴，換成 $6^n$ 的因數用整除排序。
+
+<div class="en-q" markdown="1">
+
+For ${n\ge1}$, let $D_n$ be the set of positive divisors of $6^n$, partially ordered by divisibility.
+
+(a) Let $e_n$ be the number of edges in the Hasse diagram for ${(D_n,\mid)}$. Please find a recurrence relation for $e_n$ and then solve the recurrence relation to get $e_n$.
+
+(b) Please find $v_n$, the number of vertices of the diagram in (a).
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　${6^n=2^n3^n}$，因數是 ${2^a3^b}$（${0\le a,b\le n}$），排成 ${(n+1)\times(n+1)}$ 的格子。Hasse 圖的邊就是「乘一個 2」或「乘一個 3」（只差一個質數）。從 $D_{n-1}$ 到 $D_n$，數多出來的邊。
+
+    **詳解**　(b) $a$、$b$ 各有 ${n+1}$ 種，${v_n=(n+1)^2}$。
+
+    (a) 從 $D_{n-1}$（${a,b\le n-1}$）到 $D_n$，多了 ${a=n}$ 的一排和 ${b=n}$ 的一排點。多出來的邊：
+
+    - 乘 2 連到 ${a=n}$ 的邊：$b$ 從 0 到 $n$，${n+1}$ 條。
+    - ${b=n}$ 那一排裡乘 2 的其他邊：$a$ 從 0 到 ${n-2}$，${n-1}$ 條。
+    - 乘 3 連到 ${b=n}$ 的邊：${n+1}$ 條。
+    - ${a=n}$ 那一排裡乘 3 的其他邊：${n-1}$ 條。
+
+    合計 $4n$ 條，所以 ${e_n=e_{n-1}+4n}$，${e_1=4}$（6 的因數 1、2、3、6 排成一個菱形）。解：
+
+    $$e_n=4(1+2+\cdots+n)=2n(n+1)$$
+
+    直接數也一樣：乘 2 的邊有 ${n(n+1)}$ 條、乘 3 的邊也有 ${n(n+1)}$ 條。
+
+    **答案**：(a) ${e_n=e_{n-1}+4n}$，${e_n=2n(n+1)}$；(b) ${v_n=(n+1)^2}$。
+
+</div>
 
 #### 觀念小考
 
@@ -9974,6 +10716,48 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
 
     **也可以圈 0（化成 POS）**：000 和 001 一圈（$f=0$、$g=0$ 不變）→ 括號 ${(f+g)}$；000 和 010 一圈 → ${(f+h)}$。$F={(f+g)}{(f+h)}$，展開就是 $f+gh$（分配律）。
 
+<div class="vq" data-qid="v-100-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q5.** 同樣是三個和項相乘的布林函數，用定律和卡諾圖各化簡一次。
+
+<div class="en-q" markdown="1">
+
+Simplify the Boolean function ${(x+y+\bar z)(x+\bar y+\bar z)(\bar x+y+\bar z)}$, by using
+
+(a) the laws of Boolean algebra, and
+
+(b) the method of Karnaugh maps.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 前兩個括號只差 $y$ 和 $\bar y$，用分配律合併；再跟第三個合併。(b) 函數是 0 的地方，就是某個括號是 0 的地方；在卡諾圖填好 0 和 1，再圈 1。
+
+    **詳解**　(a) 分配律 ${(a+b)(a+c)=a+bc}$，取 ${a=x+\bar z}$，再用 ${y\bar y=0}$：
+
+    $$(x+y+\bar z)(x+\bar y+\bar z)=(x+\bar z)+y\bar y=x+\bar z$$
+
+    再用一次分配律（取 ${a=\bar z}$）和 ${x\bar x=0}$：
+
+    $$(x+\bar z)(\bar x+y+\bar z)=\bar z+x(\bar x+y)=\bar z+x\bar x+xy=\bar z+xy$$
+
+    (b) 每個括號是 0 的地方：${x+y+\bar z=0}$ 是 ${xyz=001}$；${x+\bar y+\bar z=0}$ 是 011；${\bar x+y+\bar z=0}$ 是 101。所以函數只在這 3 格是 0，其他 5 格是 1：
+
+    | | yz=00 | yz=01 | yz=11 | yz=10 |
+    |---|---|---|---|---|
+    | x=0 | 1 | 0 | 0 | 1 |
+    | x=1 | 1 | 0 | 1 | 1 |
+
+    圈法：$z$ 是 0 的四格（第 1、4 欄，左右相鄰）是 $\bar z$；${x=1}$、${y=1}$ 的兩格是 $xy$。所以 ${f=\bar z+xy}$，兩種方法一樣。
+
+    **答案**：${xy+\bar z}$。
+
+</div>
+
 #### 觀念小考
 
 <div class="mcq" data-ans="3" markdown="1">
@@ -10136,6 +10920,34 @@ $(\mathcal P(\{a,b,c\}),\subseteq)$：8 個子集合，A 被 B 蓋住 ⇔ B 比 
     $$\begin{aligned}&1+2+\cdots+(x+y-2)\\&=\frac{(x+y-2)(x+y-1)}{2}\end{aligned}$$
 
     （[3.1](#u3-1) 的「三個常用的和」），這就是前面那項；再加上自己在這條斜線上是第 x 個。例：${(2,3)}$ 在 ${x+y}=5$ 那條，前面 1＋2＋3 ＝ 6 個，它是第 2 個，$f=8$。
+
+<div class="vq" data-qid="v-105-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q2.** 同樣是 ${N\times N}$ 到 $N$ 的一一對應，這次證明一個指定的公式。
+
+<div class="en-q" markdown="1">
+
+Let $N$ be the set of all positive integers. Show that the function ${f:N\times N\to N}$ defined by ${f(x,y)=2^{x-1}(2y-1)}$ is a bijection (one-one and onto).
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每個正整數都可以唯一寫成「2 的次方 × 奇數」：${x-1}$ 是 2 的次方數，${2y-1}$ 是那個奇數。映成：任何正整數拆開就能反推 $x$、$y$；一對一：寫法唯一。
+
+    **詳解**
+
+    - 映成：任給 ${m\in N}$，把 $m$ 的因數 2 全部提出來：${m=2^a\cdot b}$，${a\ge0}$，$b$ 是奇數。令 ${x=a+1}$、${y=\frac{b+1}2}$（$b$ 是奇數，所以 $y$ 是正整數），就有 ${f(x,y)=m}$。
+    - 一對一：設 ${2^{x-1}(2y-1)=2^{x'-1}(2y'-1)}$。如果 ${x\lt x'}$，兩邊除以 $2^{x-1}$，左邊 ${2y-1}$ 是奇數，右邊 ${2^{x'-x}(2y'-1)}$ 是偶數，矛盾；同理 ${x\gt x'}$ 也不行，所以 ${x=x'}$。約掉以後 ${2y-1=2y'-1}$，${y=y'}$。
+
+    所以 $f$ 是一一對應。前幾個值：${f(1,1)=1}$、${f(2,1)=2}$、${f(1,2)=3}$、${f(3,1)=4}$、${f(1,3)=5}$、${f(2,2)=6}$。
+
+    **答案**：每個正整數唯一寫成「2 的次方 × 奇數」，所以 ${f(x,y)=2^{x-1}(2y-1)}$ 是一一對應。
+
+</div>
 
 #### 觀念小考
 
@@ -10766,6 +11578,37 @@ Grimaldi 的 FSM 是 Mealy 型：每條邊標「輸入／輸出」，輸出 1 �
 
     畫圖時就把這張表畫成兩個圓圈和四條邊。
 
+<div class="vq" data-qid="v-111-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q2.** 同樣是辨識「結尾」的有限狀態機，換成最後兩個字元不一樣。
+
+<div class="en-q" markdown="1">
+
+Construct a state diagram for a finite state machine with ${I=O=\{0,1\}}$ that recognizes all strings in the language ${\{0,1\}^*\{01\}\cup\{0,1\}^*\{10\}}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　這個語言就是「長度至少 2，而且最後兩個字元不一樣」。機器只要記住三種情況：還沒讀、上一個讀的是 0、上一個讀的是 1；讀到跟上一個不一樣的字元就輸出 1。
+
+    **詳解**　三個狀態：$s_0$（起始，還沒讀）、$s_1$（上一個字元是 0）、$s_2$（上一個字元是 1）。
+
+    | 狀態 | 讀 0 | 讀 1 |
+    |---|---|---|
+    | $s_0$ | 到 $s_1$，輸出 0 | 到 $s_2$，輸出 0 |
+    | $s_1$ | 到 $s_1$，輸出 0 | 到 $s_2$，輸出 1 |
+    | $s_2$ | 到 $s_1$，輸出 1 | 到 $s_2$，輸出 0 |
+
+    畫圖時每條邊標「輸入/輸出」，例如 $s_1$ 到 $s_2$ 的邊標 1/1。檢查：讀 0110，依序經過 $s_1$、$s_2$、$s_2$、$s_1$，最後一步輸出 1（以 10 結尾）。
+
+    **答案**：3 個狀態，轉移和輸出如上表。
+
+</div>
+
 <div id="ex-114-q5"></div>
 
 !!! example "114 Q5（10%）"
@@ -10822,6 +11665,41 @@ Grimaldi 的 FSM 是 Mealy 型：每條邊標「輸入／輸出」，輸出 1 �
     | $q_2$ | 出現過 1，最後一個字是 0 | $q_2$/1 | $q_1$/0 |
 
     題目沒有要求最少狀態，寫 7 個的版本也對；但狀態越少，畫圖越不容易出錯。
+
+<div class="vq" data-qid="v-114-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q5.** 同樣是「某種開頭的字串」聯集「某種結尾」的語言，化簡後只要 3 個狀態。
+
+<div class="en-q" markdown="1">
+
+Construct a state diagram for a finite state machine with ${I=O=\{0,1\}}$ that recognizes all strings in the language ${\{1\}^*\{0\}\cup\{0,1\}^*\{00\}}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　語言是「前面全是 1、最後一個是 0」（$1^k0$），或「以 00 結尾」。先想機器要記什麼：目前讀到的是不是全部是 1、最後一個字元是 0 還是 1。再把「之後的輸出完全一樣」的狀態合併。
+
+    **詳解**
+
+    - $s_0$：起始，或目前讀到的全是 1。讀 0 變成 $1^k0$，在語言裡，輸出 1，到 $s_1$；讀 1 還是全是 1，輸出 0，留在 $s_0$。
+    - $s_1$：最後一個字元是 0。讀 0 就以 00 結尾，輸出 1，留在 $s_1$；讀 1 輸出 0，到 $s_2$。
+    - $s_2$：最後一個字元是 1，而且前面出現過 0。讀 0 結尾是 10，前面也不全是 1，輸出 0，到 $s_1$；讀 1 輸出 0，留在 $s_2$。
+
+    | 狀態 | 讀 0 | 讀 1 |
+    |---|---|---|
+    | $s_0$ | 到 $s_1$，輸出 1 | 到 $s_0$，輸出 0 |
+    | $s_1$ | 到 $s_1$，輸出 1 | 到 $s_2$，輸出 0 |
+    | $s_2$ | 到 $s_1$，輸出 0 | 到 $s_2$，輸出 0 |
+
+    「$1^k0$」和「……10」、「……00」可以共用 $s_1$：這幾種字串之後不管再讀什麼，輸出都一樣（再讀 0 就以 00 結尾、輸出 1；再讀 1 輸出 0）。$s_0$ 和 $s_2$ 不能合併：讀 0 時 $s_0$ 輸出 1、$s_2$ 輸出 0。
+
+    **答案**：3 個狀態，轉移和輸出如上表。
+
+</div>
 
 #### 化成最少狀態：一次一次分組
 
@@ -10923,6 +11801,39 @@ Grimaldi 的 FSM 是 Mealy 型：每條邊標「輸入／輸出」，輸出 1 �
 
     **答案**：3 個狀態：$s_0$ 讀 1 留在 $s_0$、讀 0 到 $s_1$；$s_1$ 讀 0 留在 $s_1$、讀 1 到 $s_2$，這四條邊都輸出 0；$s_2$ 讀 0、1 都留在 $s_2$，輸出 1。
 
+<div class="vq" data-qid="v-103-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q4.** 同樣要畫化成最少狀態的機器，語言換成 ${\{0,1\}^*\{11\}\{0,1\}^+}$。
+
+<div class="en-q" markdown="1">
+
+Let ${I=\{0,1\}}$ be the input alphabet and ${O=\{0,1\}}$ be the output alphabet of a finite state machine that recognizes all strings in the language ${\{0,1\}^*\{11\}\{0,1\}^+}$. Please draw a state diagram for the finite state machine after minimization.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　語言是「出現過 11，而且 11 後面至少還有一個字元」。機器要記：還沒有進度、剛讀到一個 1、已經讀到 11。讀到 11 以後，再讀任何字元都輸出 1，而且一直留在那裡。
+
+    **詳解**
+
+    | 狀態 | 讀 0 | 讀 1 |
+    |---|---|---|
+    | $s_0$（還沒有進度） | 到 $s_0$，輸出 0 | 到 $s_1$，輸出 0 |
+    | $s_1$（剛讀到一個 1） | 到 $s_0$，輸出 0 | 到 $s_2$，輸出 0 |
+    | $s_2$（已經讀到 11） | 到 $s_2$，輸出 1 | 到 $s_2$，輸出 1 |
+
+    讀到 11 的那一步輸出 0（11 後面還沒有字元，$\{0,1\}^+$ 至少要一個）；之後每一步都輸出 1。
+
+    為什麼最少就是 3 個：$s_2$ 讀任何字元都輸出 1，$s_0$、$s_1$ 讀 0 都輸出 0，所以 $s_2$ 跟它們分得開；$s_1$ 讀「1 再讀 0」最後輸出 1，$s_0$ 讀同樣的字串最後輸出 0，所以 $s_0$、$s_1$ 也分得開。
+
+    **答案**：3 個狀態，轉移和輸出如上表。
+
+</div>
+
 <div id="ex-104-q3"></div>
 
 !!! example "104 Q3（10%）"
@@ -10992,6 +11903,37 @@ Grimaldi 的 FSM 是 Mealy 型：每條邊標「輸入／輸出」，輸出 1 �
 
     **答案**：上面這張 3 個狀態的圖。
 
+<div class="vq" data-qid="v-104-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q3.** 同樣是輸入 $a,b$、限定 3 個狀態的有限狀態機，語言換成以 abb 結尾。
+
+<div class="en-q" markdown="1">
+
+Construct a state diagram for a finite state machine with the input alphabet ${I=\{a,b\}}$ and the output alphabet ${O=\{0,1\}}$ that recognizes all strings in ${\{a,b\}^*\{abb\}}$. Note that the state diagram should contain 3 states only.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　記住「目前的結尾跟 abb 的開頭對上了幾個字元」：0 個、a、ab。讀到 abb 的最後一個 b 時輸出 1，然後回到「0 個」。
+
+    **詳解**
+
+    | 狀態 | 讀 a | 讀 b |
+    |---|---|---|
+    | $s_0$（沒有對上） | 到 $s_1$，輸出 0 | 到 $s_0$，輸出 0 |
+    | $s_1$（結尾是 a） | 到 $s_1$，輸出 0 | 到 $s_2$，輸出 0 |
+    | $s_2$（結尾是 ab） | 到 $s_1$，輸出 0 | 到 $s_0$，輸出 1 |
+
+    重點：$s_1$ 讀 a 還是留在 $s_1$（aa 的最後一個 a 可以當新的開頭）；$s_2$ 讀 a 回到 $s_1$，不是回到 $s_0$（aba 的最後一個 a 是新的開頭）。檢查：讀 aabb，依序經過 $s_1$、$s_1$、$s_2$、$s_0$，最後一步輸出 1。
+
+    **答案**：3 個狀態，轉移和輸出如上表。
+
+</div>
+
 #### 用接受狀態辨識：有限自動機的五元組
 
 Grimaldi 的 Mealy 機器用輸出 1 表示「目前的字串在語言裡」。另一種常見的寫法（自動機課本、105 年考題）是**有限自動機**（finite automaton），寫成五元組 $M={(Q,\Sigma,\delta,q_0,F)}$：
@@ -11056,6 +11998,39 @@ Grimaldi 的 Mealy 機器用輸出 1 表示「目前的字串在語言裡」。�
     **空字串**：這台機器什麼都沒讀時就在 $q_0$，會接受空字串。空字串不算二進位數；如果要排除它，另外加一個起始狀態 $s$（不是接受狀態），$\delta(s,0)=q_0$、$\delta(s,1)=q_1$。
 
     **答案**：上面 7 個狀態的機器，$q_0$ 是起始狀態，也是唯一的接受狀態。
+
+<div class="vq" data-qid="v-105-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q7.** 同樣是辨識「二進位值是某數的倍數」的自動機，換成 5 的倍數。
+
+<div class="en-q" markdown="1">
+
+Let $L$ be the set of binary strings whose values are multiple of 5 (namely, ${L=\{0,101,1010,1111,\dots\}}$). Design a finite state machine ${M=(Q,\Sigma,\delta,q_0,F)}$ to recognize the language $L$, and explain why your machine accepts exactly the strings in $L$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　狀態記「目前讀到的二進位值除以 5 的餘數」。讀進一個位元 $b$，值從 $v$ 變成 ${2v+b}$，所以餘數從 $r$ 變成 ${(2r+b)\bmod5}$。
+
+    **詳解**　${Q=\{q_0,q_1,q_2,q_3,q_4\}}$（$q_r$ 表示餘數是 $r$），${\Sigma=\{0,1\}}$，起始狀態 $q_0$，${F=\{q_0\}}$，${\delta(q_r,b)=q_{(2r+b)\bmod5}}$：
+
+    | 狀態 | 讀 0 | 讀 1 |
+    |---|---|---|
+    | $q_0$ | $q_0$ | $q_1$ |
+    | $q_1$ | $q_2$ | $q_3$ |
+    | $q_2$ | $q_4$ | $q_0$ |
+    | $q_3$ | $q_1$ | $q_2$ |
+    | $q_4$ | $q_3$ | $q_4$ |
+
+    為什麼對：用歸納法，讀完字串 $w$ 時機器停在 $q_r$，$r$ 就是 $w$ 的值除以 5 的餘數（每一步都照 ${v\to2v+b}$ 更新）。所以停在 $q_0$ 若且唯若值是 5 的倍數：$L$ 裡的字串一定被接受，被接受的一定在 $L$ 裡。檢查：1111（值 15）依序經過 $q_1$、$q_3$、$q_2$、$q_0$，被接受。
+
+    **答案**：5 個狀態 $q_0$ 到 $q_4$（記餘數），${q_0}$ 是起始狀態也是唯一的接受狀態，${\delta(q_r,b)=q_{(2r+b)\bmod5}}$。
+
+</div>
 
 ### 8.2 觀念小考 {#u8-concept}
 

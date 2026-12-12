@@ -8980,6 +8980,32 @@ for i = 1 to 12
 </ul>
 <p>127 個子集、126 種和 → 一定有兩個子集的和相同。∎</p>
 </div>
+<div class="vq" data-qid="v-111-q1">
+<div class="exq">
+<p><strong>變化題 111 Q1.</strong> 同樣是子集合的和用鴿籠，這次還要找兩個「不相交」的子集合。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\(S\)</span> be a set of ten distinct positive integers, each of which is at most 100. Prove that <span class="arithmatex">\(S\)</span> has two disjoint nonempty subsets whose elements have the same sum.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>鴿子：<span class="arithmatex">\(S\)</span> 的非空子集合有 <span class="arithmatex">\({2^{10}-1=1023}\)</span> 個。</li>
+<li>籠子：子集合的和最小是 1，最大是 <span class="arithmatex">\({91+92+\cdots+100=955}\)</span>，最多 955 種值。</li>
+<li><span class="arithmatex">\({1023\gt955}\)</span>，有兩個不同的子集合和一樣；再把共同的元素拿掉，就變成不相交。</li>
+</ol>
+<p><strong>詳解</strong></p>
+<ul>
+<li>非空子集合有 <span class="arithmatex">\({2^{10}-1=1023}\)</span> 個。</li>
+<li>每個子集合的和都在 1 到 955 之間：10 個不超過 100 的相異正整數，和最大是 <span class="arithmatex">\({91+92+\cdots+100=955}\)</span>。</li>
+<li><span class="arithmatex">\({1023\gt955}\)</span>，鴿籠原理：有兩個不同的子集合 <span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(C\)</span>，和一樣。</li>
+<li><span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(C\)</span> 可能有共同的元素。令 <span class="arithmatex">\({B'=B-C}\)</span>、<span class="arithmatex">\({C'=C-B}\)</span>：兩邊都扣掉共同的部分，和還是一樣，而且 <span class="arithmatex">\(B'\)</span>、<span class="arithmatex">\(C'\)</span> 不相交。</li>
+<li><span class="arithmatex">\(B'\)</span> 不是空的：如果是空的，<span class="arithmatex">\({B\subseteq C}\)</span>，又 <span class="arithmatex">\({B\ne C}\)</span>，<span class="arithmatex">\(C\)</span> 多出來的都是正數，<span class="arithmatex">\(C\)</span> 的和會比較大，矛盾。同理 <span class="arithmatex">\(C'\)</span> 也不是空的。</li>
+</ul>
+<p><strong>答案</strong>：1023 個非空子集合、和最多 955 種，鴿籠得到兩個和一樣的子集合，再拿掉共同的元素。</p>
+</details>
+</div>
 <h3 id="u6-2">6.2 Erdős–Szekeres 定理</h3>
 <p><strong>任何 <span class="arithmatex">\(n^2+1\)</span> 個相異實數組成的序列，都含有長度 <span class="arithmatex">\(n+1\)</span> 的遞增或遞減子序列。</strong> 而且 <span class="arithmatex">\(n^2\)</span> 個是「剛好做不到」的界線。</p>
 <div id="ex-114-q4"></div>
@@ -8998,6 +9024,26 @@ for i = 1 to 12
 </ol>
 <p><strong>詳解</strong>　<strong>證明</strong>：對每個位置 <span class="arithmatex">\(i\)</span> 記 <span class="arithmatex">\({(x_i,y_i)}\)</span>＝以它結尾的最長遞增、最長遞減子序列長度。若都 <span class="arithmatex">\(\le2\)</span>，只有 <span class="arithmatex">\({2\times2}=4\)</span> 種組合，5 個以上的位置必有 <span class="arithmatex">\(i\lt j\)</span> 的組合相同。但若 <span class="arithmatex">\(a_i\lt a_j\)</span>，則 <span class="arithmatex">\(x_j\ge {x_i+1}\)</span>；若 <span class="arithmatex">\(a_i\gt a_j\)</span>，則 <span class="arithmatex">\(y_j\ge {y_i+1}\)</span>，矛盾。∎</p>
 <p><strong>為什麼 <span class="arithmatex">\(a_i\lt a_j\)</span> 推得到 <span class="arithmatex">\(x_j\ge {x_i+1}\)</span></strong>：以 <span class="arithmatex">\(a_i\)</span> 結尾的最長遞增子序列有 <span class="arithmatex">\(x_i\)</span> 個數，後面接上 <span class="arithmatex">\(a_j\)</span>（位置在後面、又比 <span class="arithmatex">\(a_i\)</span> 大）還是遞增，長度變成 <span class="arithmatex">\(x_i+1\)</span>。所以以 <span class="arithmatex">\(a_j\)</span> 結尾的最長遞增至少是 <span class="arithmatex">\(x_i+1\)</span>。<span class="arithmatex">\(a_i\gt a_j\)</span> 時看遞減，道理一樣。</p>
+</div>
+<div class="vq" data-qid="v-114-q4">
+<div class="exq">
+<p><strong>變化題 114 Q4.</strong> 同樣是 Erdős–Szekeres，長度換成 4：9 個數做得到，10 個數做不到。</p>
+<div class="en-q">
+<p>(a) Find a sequence of nine distinct real numbers with no decreasing or increasing subsequence of length 4.</p>
+<p>(b) Show that no such sequence of ten distinct real numbers exists.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 分成 3 組，每組 3 個數遞減，組和組之間整體遞增：遞增的每組最多挑 1 個，遞減的只能在同一組裡挑。(b) Erdős–Szekeres：<span class="arithmatex">\({n^2+1}\)</span> 個相異數一定有長度 <span class="arithmatex">\({n+1}\)</span> 的單調子序列；長度 4 是 <span class="arithmatex">\({n=3}\)</span>，<span class="arithmatex">\({3^2+1=10}\)</span> 個數就夠。</p>
+<p><strong>詳解</strong>　(a) 3, 2, 1, 6, 5, 4, 9, 8, 7。</p>
+<ul>
+<li>遞增子序列：同一組裡是遞減的，每組最多挑 1 個，最長 3（例如 1, 4, 7）。</li>
+<li>遞減子序列：後面的組都比前面的大，不能跨組，只能在同一組裡挑，最長 3。</li>
+</ul>
+<p>(b) 對每個位置 <span class="arithmatex">\(i\)</span> 記 <span class="arithmatex">\({(x_i,y_i)}\)</span>：以 <span class="arithmatex">\(a_i\)</span> 結尾的最長遞增、最長遞減子序列的長度。如果都不超過 3，只有 <span class="arithmatex">\({3\times3=9}\)</span> 種組合，10 個位置一定有兩個位置 <span class="arithmatex">\({i\lt j}\)</span> 的組合一樣。但 <span class="arithmatex">\({a_i\lt a_j}\)</span> 時 <span class="arithmatex">\({x_j\ge x_i+1}\)</span>，<span class="arithmatex">\({a_i\gt a_j}\)</span> 時 <span class="arithmatex">\({y_j\ge y_i+1}\)</span>，不可能一樣，矛盾。</p>
+<p><strong>答案</strong>：(a) 例如 3, 2, 1, 6, 5, 4, 9, 8, 7；(b) 不存在（<span class="arithmatex">\({3^2+1=10}\)</span>）。</p>
+</details>
 </div>
 <div id="ex-112-q3"></div>
 
@@ -9020,6 +9066,27 @@ for i = 1 to 12
 <p><strong>詳解</strong>　題意是保證存在的單調子序列長度。<span class="arithmatex">\(25\ge{4^2+1}=17\)</span>，所以一定有長度 5 的遞增或遞減子序列；但 <span class="arithmatex">\(25\lt {5^2+1}=26\)</span>，不保證長度 6。</p>
 <p>路線可以反著走（遞增反過來就是遞減），所以<strong>答案是 5</strong>。寫答案時要說明這個詮釋。</p>
 <p><strong>不保證 6 的排法</strong>：把 1 到 25 分成 5 組，組內遞增、組和組之間遞減：<span class="arithmatex">\(21,\dots,25\)</span>，<span class="arithmatex">\(16,\dots,20\)</span>，<span class="arithmatex">\(11,\dots,15\)</span>，<span class="arithmatex">\(6,\dots,10\)</span>，<span class="arithmatex">\(1,\dots,5\)</span>。遞增的只能在同一組裡挑（後面的組都比較小），最長 5；遞減的每組最多挑一個，最長也是 5。</p>
+</div>
+<div class="vq" data-qid="v-112-q3">
+<div class="exq">
+<p><strong>變化題 112 Q3.</strong> 同樣問「一定挑得出多長的單調子序列」，換成 50 個人排隊。</p>
+<div class="en-q">
+<p>Fifty students, no two of the same height, stand in a line. What is the largest number <span class="arithmatex">\(k\)</span> such that, no matter how they stand, we can always pick <span class="arithmatex">\(k\)</span> students (keeping their order in the line) whose heights are either increasing or decreasing? Justify your answer.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>Erdős–Szekeres：<span class="arithmatex">\({n^2+1}\)</span> 個相異數一定有長度 <span class="arithmatex">\({n+1}\)</span> 的遞增或遞減子序列。找最大的 <span class="arithmatex">\(n\)</span> 讓 <span class="arithmatex">\({n^2+1\le50}\)</span>。</li>
+<li>再舉一個排法，說明不保證更長。</li>
+</ol>
+<p><strong>詳解</strong>　<span class="arithmatex">\({7^2+1=50}\)</span>，所以一定有長度 8 的遞增或遞減子序列。</p>
+<p><span class="arithmatex">\({8^2+1=65\gt50}\)</span>，不保證長度 9。排法：身高 1 到 50 分成 7 組：43–50、35–42、27–34、19–26、11–18、3–10、1–2。組內由矮到高，組和組之間照這個順序（由高的組排到矮的組）：</p>
+<div class="arithmatex">\[43,\dots,50,\ 35,\dots,42,\ \dots,\ 3,\dots,10,\ 1,2\]</div>
+<p>遞增的只能在同一組裡挑，最長 8；遞減的每組最多挑 1 個，最長 7。所以 <span class="arithmatex">\({k=8}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({k=8}\)</span>。</p>
+</details>
 </div>
 <h3 id="u6-3">6.3 Ramsey：R(3,3)=6</h3>
 <div id="ex-115-b3"></div>
@@ -9044,6 +9111,28 @@ for i = 1 to 12
 <li>如果 B、C、D 中有任兩人認識，這兩人加上 A 就是互相認識的三人組。</li>
 <li>如果 B、C、D 兩兩都不認識，他們就是互不認識的三人組。∎</li>
 </ul>
+</div>
+<div class="vq" data-qid="v-115-b3">
+<div class="exq">
+<p><strong>變化題 115 B3.</strong> 同樣是「認識或陌生」的 Ramsey 問題：先說明 5 個人不夠，再用 6 個人的結果證明 10 個人的情形。</p>
+<div class="en-q">
+<p>Every pair of people <em>either</em> know each other <em>or</em> are strangers.</p>
+<p>(a) Give an example of 5 people in which there is no subgroup of 3 people who totally know each other, and no subgroup of 3 people who are totally strangers.</p>
+<p>(b) Using the result for 6 people, prove that in any group of 10 people, there are <em>either</em> 3 people who totally know each other <em>or</em> 4 people who are totally strangers.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 5 個人圍成一圈，每個人只認識左右兩個鄰居。(b) 挑一個人 A，看其他 9 個人：A 認識的至少 4 個，或 A 不認識的至少 6 個（不然加起來不到 9）。兩種情況分開討論。</p>
+<p><strong>詳解</strong>　(a) 5 人圍成一圈，只認識相鄰的兩人。任挑 3 人：圈上 5 個位置挑 3 個，一定有兩人相鄰（認識），也一定有兩人不相鄰（陌生），所以沒有 3 人全認識，也沒有 3 人全陌生。</p>
+<p>(b) 挑一個人 A，其他 9 人分成 A 認識的、A 不認識的。</p>
+<ul>
+<li>A 認識的有 4 人以上：這 4 人裡如果有兩人互相認識，加上 A 就是 3 人全認識；如果這 4 人兩兩都不認識，就是 4 人全陌生。</li>
+<li>A 不認識的有 6 人以上：照原題的結果，這 6 人裡有 3 人全認識（完成），或 3 人全陌生，再加上 A 就是 4 人全陌生。</li>
+</ul>
+<p>A 認識的不超過 3 人時，不認識的就有 6 人以上，所以兩種情況一定有一種發生。</p>
+<p><strong>答案</strong>：(a) 5 人圍成一圈、只認識左右鄰居；(b) 證明見詳解。</p>
+</details>
 </div>
 <p>用圖看這個證明（實線是認識、虛線是不認識）：</p>
 <figure class="fig">
@@ -9169,6 +9258,26 @@ for i = 1 to 12
 <p>每一種情況都找得到題目要的 3 條線段。∎</p>
 <p><strong>重點</strong>：證明只用到「任兩條線段不是相交就是不相交」，跟線段的位置、長短都無關，所以這題就是 R(3,3)=6 換了一個說法。</p>
 </div>
+<div class="vq" data-qid="v-105-q4">
+<div class="exq">
+<p><strong>變化題 105 Q4.</strong> 同樣是把問題翻成「兩兩之間塗顏色」，這次有 3 種顏色、17 個人。</p>
+<div class="en-q">
+<p>Seventeen scientists correspond with each other, and each pair of them discusses exactly one of three topics. Prove that there are at least three scientists who correspond with each other about the same topic.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　科學家當點，兩人討論的主題當邊的顏色（3 種顏色）。挑一個人 A：其他 16 人分成 3 種主題，鴿籠一定有 6 人跟 A 討論同一個主題；再對這 6 人用原題的 <span class="arithmatex">\({R(3,3)=6}\)</span>。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>挑一位科學家 A。其他 16 位跟 A 討論的主題只有 3 種，<span class="arithmatex">\({\lceil16/3\rceil=6}\)</span>，所以至少 6 位跟 A 討論同一個主題，叫它主題 1。</li>
+<li>這 6 位之間如果有兩位也討論主題 1，加上 A 就是 3 人兩兩都討論主題 1。</li>
+<li>如果這 6 位之間都不討論主題 1，他們兩兩之間只用主題 2、3。照 <span class="arithmatex">\({R(3,3)=6}\)</span>，一定有 3 人兩兩都討論主題 2，或兩兩都討論主題 3。</li>
+</ul>
+<p>所以一定有 3 位科學家兩兩討論同一個主題。</p>
+<p><strong>答案</strong>：鴿籠找到 6 人跟 A 討論同一個主題，再用 <span class="arithmatex">\({R(3,3)=6}\)</span>。</p>
+</details>
+</div>
 <h3 id="u6-4">6.4 鴿籠的經典構造</h3>
 <p>100、101、105、106、110 年一共考了 7 題（每題 10–20%）。鴿籠原理本身很簡單，難的是<strong>想到籠子是什麼</strong>。下面這幾種構造幾乎涵蓋所有考題，直接背起來。</p>
 <table>
@@ -9241,6 +9350,26 @@ for i = 1 to 12
 <p><strong>為什麼要加 <span class="arithmatex">\(S_0=0\)</span></strong>：只有 <span class="arithmatex">\(S_1,\dots,S_k\)</span> 的話是 k 個數、k 種餘數，不一定重複。加了 <span class="arithmatex">\(S_0\)</span> 才有 <span class="arithmatex">\(k+1\)</span> 個；而且如果某個 <span class="arithmatex">\(S_j\)</span> 本身就是 k 的倍數，它就跟 <span class="arithmatex">\(S_0\)</span> 同餘，答案是從頭到 <span class="arithmatex">\(x_j\)</span>。</p>
 <p><strong>小例子</strong>：3, 5, 2, 7、<span class="arithmatex">\(k=4\)</span>。前綴和 0, 3, 8, 10, 17，除以 4 的餘數 0, 3, 0, 2, 1。<span class="arithmatex">\(S_0\equiv S_2\)</span>，所以 <span class="arithmatex">\({x_1+x_2}=8\)</span> 是 4 的倍數。</p>
 </div>
+<div class="vq" data-qid="v-100-q2">
+<div class="exq">
+<p><strong>變化題 100 Q2.</strong> 同樣是「前綴和＋鴿籠」找連續的一段，換成讀書時數。</p>
+<div class="en-q">
+<p>A student studies at least one hour each day for 30 consecutive days, and studies at most 45 hours in total. Studying time is counted in whole hours. Show that there is a period of consecutive days during which the student studies exactly 14 hours.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　令 <span class="arithmatex">\(s_i\)</span> 是前 <span class="arithmatex">\(i\)</span> 天的總時數。看 <span class="arithmatex">\({s_1,\dots,s_{30}}\)</span> 和 <span class="arithmatex">\({s_1+14,\dots,s_{30}+14}\)</span> 這 60 個數，它們都在 1 到 59 之間，鴿籠一定有兩個相等。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>每天至少 1 小時，所以 <span class="arithmatex">\({1\le s_1\lt s_2\lt\cdots\lt s_{30}\le45}\)</span>。</li>
+<li>每個都加 14：<span class="arithmatex">\({15\le s_1+14\lt\cdots\lt s_{30}+14\le59}\)</span>。</li>
+<li>這 60 個數都在 1 到 59 之間，只有 59 種值，一定有兩個相等。同一組裡的數都不一樣（嚴格遞增），所以一定是某個 <span class="arithmatex">\({s_j=s_i+14}\)</span>，而且 <span class="arithmatex">\({j\gt i}\)</span>。</li>
+<li><span class="arithmatex">\({s_j-s_i=14}\)</span> 就是第 <span class="arithmatex">\({i+1}\)</span> 天到第 <span class="arithmatex">\(j\)</span> 天的總時數。</li>
+</ul>
+<p><strong>答案</strong>：第 <span class="arithmatex">\({i+1}\)</span> 天到第 <span class="arithmatex">\(j\)</span> 天剛好讀 14 小時（<span class="arithmatex">\({s_j=s_i+14}\)</span>）。</p>
+</details>
+</div>
 <div id="ex-100-q7c"></div>
 
 <div class="admonition example">
@@ -9282,6 +9411,22 @@ for i = 1 to 12
 </ul>
 <p>這也是 <a href="#u7-4">7.4</a> 的等價關係：「奇數部分相同」把 <span class="arithmatex">\(1\sim n\)</span> 分成幾類，每一類裡任兩個數都有整除關係。</p>
 </div>
+<div class="vq" data-qid="v-100-q7c">
+<div class="exq">
+<p><strong>變化題 100 Q7(c).</strong> 同樣是「從 <span class="arithmatex">\(\{1,\dots,2n\}\)</span> 挑 <span class="arithmatex">\({n+1}\)</span> 個」的鴿籠，這次要找兩個互質的數。</p>
+<div class="en-q">
+<p>(a) Prove that if 101 integers are selected from <span class="arithmatex">\({\{1,2,3,\cdots,200\}}\)</span>, then the selection must include two integers that are relatively prime.</p>
+<p>(b) Show that the statement is false if only 100 integers are selected.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 籠子：把 1 到 200 配成 100 對相鄰的數 <span class="arithmatex">\(\{1,2\}\)</span>、<span class="arithmatex">\(\{3,4\}\)</span>、……、<span class="arithmatex">\(\{199,200\}\)</span>。101 個數放進 100 對，一定有一對兩個都被挑到；相鄰的兩個整數一定互質。(b) 挑 100 個偶數。</p>
+<p><strong>詳解</strong>　(a) 100 個籠子 <span class="arithmatex">\({\{2k-1,2k\}}\)</span>（<span class="arithmatex">\({k=1,\dots,100}\)</span>），101 個數，鴿籠：某個籠子的兩個數都被挑到。它們是相鄰的整數 <span class="arithmatex">\(m\)</span> 和 <span class="arithmatex">\({m+1}\)</span>，任何公因數 <span class="arithmatex">\(d\)</span> 都整除 <span class="arithmatex">\({(m+1)-m=1}\)</span>，所以互質。</p>
+<p>(b) 挑 <span class="arithmatex">\({2,4,6,\dots,200}\)</span> 這 100 個偶數：任兩個都有公因數 2，沒有互質的一對。</p>
+<p><strong>答案</strong>：(a) 101 個數放進 100 對相鄰的數，一定有一對都被挑到；(b) 挑 100 個偶數就不成立。</p>
+</details>
+</div>
 <div id="ex-101-q7"></div>
 
 <div class="admonition example">
@@ -9308,6 +9453,29 @@ for i = 1 to 12
 <div class="arithmatex">\[k=\left\lfloor\frac{n+1}2\right\rfloor+1\]</div>
 <p>而且少一個不行：選 <span class="arithmatex">\(1,2,\dots,\lfloor\frac{n+1}2\rfloor\)</span>，任兩個加起來最多 n，不會是 <span class="arithmatex">\(n+1\)</span>。</p>
 <p><strong>答案</strong>：(b) <span class="arithmatex">\(k={\lfloor\frac{n+1}2\rfloor+1}\)</span>（<span class="arithmatex">\(n\)</span> 是偶數時是 <span class="arithmatex">\(\frac n2+1\)</span>，奇數時是 <span class="arithmatex">\(\frac{n+3}2\)</span>）。</p>
+</div>
+<div class="vq" data-qid="v-101-q7">
+<div class="exq">
+<p><strong>變化題 101 Q7.</strong> 同樣是「一定有兩個數加起來是某個值」，這次和換成 25，有些數配不成對。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({S=\{1,2,\dots,20\}}\)</span>. Determine the smallest <span class="arithmatex">\(k\)</span> such that any <span class="arithmatex">\(k\)</span>-element subset of <span class="arithmatex">\(S\)</span> contains two numbers whose sum is 25. Justify your answer.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>列出加起來是 25 的配對：<span class="arithmatex">\({(5,20)}\)</span>、<span class="arithmatex">\({(6,19)}\)</span>、……、<span class="arithmatex">\({(12,13)}\)</span>，共 8 對。</li>
+<li>1、2、3、4 配不到（<span class="arithmatex">\({25-4=21\gt20}\)</span>）。</li>
+<li>不含任何一對的子集合最多 <span class="arithmatex">\({4+8=12}\)</span> 個數，所以 <span class="arithmatex">\({k=13}\)</span>。</li>
+</ol>
+<p><strong>詳解</strong>　和是 25 的兩個數：<span class="arithmatex">\({(5,20)}\)</span>、<span class="arithmatex">\({(6,19)}\)</span>、<span class="arithmatex">\({(7,18)}\)</span>、<span class="arithmatex">\({(8,17)}\)</span>、<span class="arithmatex">\({(9,16)}\)</span>、<span class="arithmatex">\({(10,15)}\)</span>、<span class="arithmatex">\({(11,14)}\)</span>、<span class="arithmatex">\({(12,13)}\)</span>，共 8 對；1、2、3、4 找不到夥伴。</p>
+<ul>
+<li>挑 1、2、3、4，再從每一對各挑一個（例如 5 到 12），一共 12 個數，沒有兩個加起來是 25。所以 <span class="arithmatex">\({k\ge13}\)</span>。</li>
+<li>挑 13 個數：最多 4 個來自 <span class="arithmatex">\(\{1,2,3,4\}\)</span>，至少 9 個落在那 8 對裡，鴿籠：某一對兩個都被挑到。所以 13 個一定有。</li>
+</ul>
+<p><strong>答案</strong>：<span class="arithmatex">\({k=13}\)</span>。</p>
+</details>
 </div>
 <div id="ex-105-q1"></div>
 
@@ -9364,6 +9532,25 @@ for i = 1 to 12
 </ul>
 <p><strong>餘數怎麼算比較快</strong>：下一個數是「上一個 ×10＋1」，所以餘數也這樣算：新餘數 ＝（舊餘數 ×10＋1）除以 <span class="arithmatex">\(n\)</span> 的餘數。例如除以 7：1 → <span class="arithmatex">\({1\times10+1}=11\)</span>，餘 4 → <span class="arithmatex">\({4\times10+1}=41\)</span>，餘 6……不用除大數。</p>
 </div>
+<div class="vq" data-qid="v-105-q1">
+<div class="exq">
+<p><strong>變化題 105 Q1.</strong> 同樣用鴿籠找只有 1、0 的倍數，這次要「全部是 1」（<span class="arithmatex">\(n\)</span> 和 10 互質）。</p>
+<div class="en-q">
+<p>Show that for any positive integer <span class="arithmatex">\(n\)</span> with <span class="arithmatex">\({\gcd(n,10)=1}\)</span>, there exists a positive integer <span class="arithmatex">\(m\)</span> whose decimal digits are all 1 (such as 11111) and <span class="arithmatex">\(n\)</span> divides <span class="arithmatex">\(m\)</span>. In addition, use <span class="arithmatex">\({n=7}\)</span> and <span class="arithmatex">\({n=41}\)</span> to find the smallest such <span class="arithmatex">\(m\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　跟原題一樣，看 1、11、111、……（<span class="arithmatex">\({n+1}\)</span> 個數）除以 <span class="arithmatex">\(n\)</span> 的餘數，鴿籠找到兩個餘數一樣的；相減得到「一串 1 後面接一串 0」，再用 <span class="arithmatex">\(n\)</span> 和 10 互質把後面的 0 拿掉。</p>
+<p><strong>詳解</strong>　令 <span class="arithmatex">\(R_k\)</span> 是 <span class="arithmatex">\(k\)</span> 個 1 組成的數。<span class="arithmatex">\({R_1,\dots,R_{n+1}}\)</span> 共 <span class="arithmatex">\({n+1}\)</span> 個數，除以 <span class="arithmatex">\(n\)</span> 的餘數只有 <span class="arithmatex">\(n\)</span> 種，所以有 <span class="arithmatex">\({i\lt j}\)</span> 讓 <span class="arithmatex">\({R_i\equiv R_j\pmod n}\)</span>。</p>
+<p><span class="arithmatex">\({R_j-R_i=R_{j-i}\cdot10^i}\)</span>（前面 <span class="arithmatex">\({j-i}\)</span> 個 1、後面 <span class="arithmatex">\(i\)</span> 個 0），所以 <span class="arithmatex">\(n\)</span> 整除 <span class="arithmatex">\({R_{j-i}\cdot10^i}\)</span>。<span class="arithmatex">\({\gcd(n,10)=1}\)</span>，所以 <span class="arithmatex">\(n\)</span> 和 <span class="arithmatex">\(10^i\)</span> 也互質，<span class="arithmatex">\(n\)</span> 整除 <span class="arithmatex">\(R_{j-i}\)</span>，<span class="arithmatex">\({m=R_{j-i}}\)</span> 就是要找的數。</p>
+<ul>
+<li><span class="arithmatex">\({n=7}\)</span>：<span class="arithmatex">\({R_1,\dots,R_6}\)</span> 除以 7 的餘數是 1、4、6、5、2、0，所以 <span class="arithmatex">\({m=111111=7\times15873}\)</span>。</li>
+<li><span class="arithmatex">\({n=41}\)</span>：<span class="arithmatex">\({R_1,\dots,R_5}\)</span> 除以 41 的餘數是 1、11、29、4、0，所以 <span class="arithmatex">\({m=11111=41\times271}\)</span>。</li>
+</ul>
+<p><strong>答案</strong>：<span class="arithmatex">\({n=7}\)</span> 時 <span class="arithmatex">\({m=111111}\)</span>；<span class="arithmatex">\({n=41}\)</span> 時 <span class="arithmatex">\({m=11111}\)</span>。</p>
+</details>
+</div>
 <div id="ex-106-q5"></div>
 
 <div class="admonition example">
@@ -9381,6 +9568,22 @@ for i = 1 to 12
 <p><strong>詳解</strong>　把正方形切成 4 個邊長 1 的小正方形（籠子），5 個點（鴿子）裡一定有兩個在同一個小正方形（含邊界）。小正方形裡最遠的兩點是對角，距離 <span class="arithmatex">\(\sqrt{1^2+1^2}=\sqrt2\)</span>。∎</p>
 <p><strong>點剛好在切線上怎麼辦</strong>：這個點同時屬於兩個（或四個）小正方形，隨便算進其中一個就好。每個小正方形都含邊界，「同一個小正方形裡的兩點距離 <span class="arithmatex">\(\le\sqrt2\)</span>」照樣成立。</p>
 <p><strong><span class="arithmatex">\(\sqrt2\)</span> 不能再小</strong>：4 個角各放一點、中心放一點。中心到每個角剛好 <span class="arithmatex">\(\sqrt2\)</span>，角和角之間至少 2，所以最近的兩點剛好是 <span class="arithmatex">\(\sqrt2\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-106-q5">
+<div class="exq">
+<p><strong>變化題 106 Q5.</strong> 同樣是正方形裡的點和距離，換成邊長 3、10 個點，再說明 9 個點不夠。</p>
+<div class="en-q">
+<p>(a) Suppose that 10 points are chosen in a square whose sides have length 3. Show that there must be at least two points such that the distance between them is no more than <span class="arithmatex">\(\sqrt2\)</span>.</p>
+<p>(b) Show that 9 points are not enough.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 把正方形切成 9 個邊長 1 的小正方形（對角線是 <span class="arithmatex">\(\sqrt2\)</span>），10 個點放進 9 格，鴿籠。(b) 找 9 個點，兩兩的距離都大於 <span class="arithmatex">\(\sqrt2\)</span>。</p>
+<p><strong>詳解</strong>　(a) 切成 <span class="arithmatex">\({3\times3}\)</span> 個小正方形，每格邊長 1，同一格裡兩點的距離不超過對角線 <span class="arithmatex">\({\sqrt{1^2+1^2}=\sqrt2}\)</span>（邊界上的點隨便算進其中一格）。10 個點、9 格，一定有一格有兩個點，距離 <span class="arithmatex">\({\le\sqrt2}\)</span>。</p>
+<p>(b) 9 個點放在間隔 1.5 的 <span class="arithmatex">\({3\times3}\)</span> 格點上：<span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span> 座標都從 0、1.5、3 裡挑。最近的兩點距離是 1.5，比 <span class="arithmatex">\({\sqrt2\approx1.414}\)</span> 大，所以 9 個點不保證。</p>
+<p><strong>答案</strong>：(a) 切成 9 個邊長 1 的小正方形，鴿籠；(b) 間隔 1.5 的 <span class="arithmatex">\({3\times3}\)</span> 格點，最近的距離 1.5 大於 <span class="arithmatex">\(\sqrt2\)</span>。</p>
+</details>
 </div>
 <h4 id="_57">觀念小考</h4>
 <div class="mcq" data-ans="3">
@@ -10079,6 +10282,35 @@ for i = 1 to 12
 其中 <span class="arithmatex">\(\binom64=\binom62=15\)</span>、<span class="arithmatex">\(\binom{15}2=\frac{15\times14}2=105\)</span>、<span class="arithmatex">\(\binom{15}3=\frac{15\times14\times13}{6}=455\)</span>，所以是 <span class="arithmatex">\({1+15\times15+15\times105+455}={1+225+1575+455}=2256\)</span>。</p>
 <p><strong>答案</strong>：(a) 110 (b) 2256。</p>
 </div>
+<div class="vq" data-qid="v-113-q7">
+<div class="exq">
+<p><strong>變化題 113 Q7.</strong> 同樣是數「剛好幾個有序對」的對稱關係，換成 5 個元素。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({A=\{1,2,3,4,5\}}\)</span>. How many symmetric relations on <span class="arithmatex">\(A\)</span> contain exactly</p>
+<p>(a) four ordered pairs?</p>
+<p>(b) five ordered pairs?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　對稱關係由兩部分決定：對角線上的 <span class="arithmatex">\({(x,x)}\)</span>（5 個，每個要或不要），和不在對角線上的「一對」<span class="arithmatex">\({\{(x,y),(y,x)\}}\)</span>（<span class="arithmatex">\({\binom52=10}\)</span> 對，要就兩個一起要，一次貢獻 2 個有序對）。挑 <span class="arithmatex">\(d\)</span> 個對角線、<span class="arithmatex">\(e\)</span> 對非對角線，有序對的個數是 <span class="arithmatex">\({d+2e}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({d+2e=4}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({d=0}\)</span>、<span class="arithmatex">\({e=2}\)</span>：<span class="arithmatex">\({\binom{10}2=45}\)</span>。</li>
+<li><span class="arithmatex">\({d=2}\)</span>、<span class="arithmatex">\({e=1}\)</span>：<span class="arithmatex">\({\binom52\binom{10}1=10\times10=100}\)</span>。</li>
+<li><span class="arithmatex">\({d=4}\)</span>、<span class="arithmatex">\({e=0}\)</span>：<span class="arithmatex">\({\binom54=5}\)</span>。</li>
+</ul>
+<p>合計 <span class="arithmatex">\({45+100+5=150}\)</span>。</p>
+<p>(b) <span class="arithmatex">\({d+2e=5}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({d=1}\)</span>、<span class="arithmatex">\({e=2}\)</span>：<span class="arithmatex">\({5\times45=225}\)</span>。</li>
+<li><span class="arithmatex">\({d=3}\)</span>、<span class="arithmatex">\({e=1}\)</span>：<span class="arithmatex">\({\binom53\times10=100}\)</span>。</li>
+<li><span class="arithmatex">\({d=5}\)</span>、<span class="arithmatex">\({e=0}\)</span>：1。</li>
+</ul>
+<p>合計 <span class="arithmatex">\({225+100+1=326}\)</span>。</p>
+<p><strong>答案</strong>：(a) 150；(b) 326。</p>
+</details>
+</div>
 <div id="ex-111-q3"></div>
 
 <div class="admonition example">
@@ -10097,6 +10329,26 @@ for i = 1 to 12
 <p>對指數 <span class="arithmatex">\(e\)</span> 的質數，<span class="arithmatex">\({(a,a')}\)</span> 滿足 <span class="arithmatex">\(0\le a\le a'\le e\)</span> 有 <span class="arithmatex">\(\binom{e+2}{2}\)</span> 種。</p>
 <p><strong>為什麼是 <span class="arithmatex">\(\binom{e+2}{2}\)</span></strong>：<span class="arithmatex">\({(a,a')}\)</span> 就是從 <span class="arithmatex">\(\{0,1,\dots,e\}\)</span>（<span class="arithmatex">\(e+1\)</span> 個值）可重複選 2 個、小的放前面，重複組合 <span class="arithmatex">\(\binom{ {(e+1)}+2-1}{2}=\binom{e+2}{2}\)</span>。例：<span class="arithmatex">\(e=1\)</span>：(0,0)、(0,1)、(1,1) 共 3 種 ＝ <span class="arithmatex">\(\binom32\)</span>。三個質數互不影響，相乘。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\(\binom52\binom32\binom32={10\times3\times3}=90\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-111-q3">
+<div class="exq">
+<p><strong>變化題 111 Q3.</strong> 同樣是數「因數裡 <span class="arithmatex">\(x\)</span> 整除 <span class="arithmatex">\(y\)</span>」的有序對，換成 <span class="arithmatex">\({n=3600}\)</span>。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\(A\)</span> be the set of positive integer divisors of <span class="arithmatex">\(n\)</span>. Define the relation <span class="arithmatex">\(R\)</span> on <span class="arithmatex">\(A\)</span> by <span class="arithmatex">\(xRy\)</span> if <span class="arithmatex">\(x\)</span> (exactly) divides <span class="arithmatex">\(y\)</span>. Determine how many ordered pairs are in the relation <span class="arithmatex">\(R\)</span> when <span class="arithmatex">\(n\)</span> is 3600.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　質因數分解 <span class="arithmatex">\({3600=2^4\cdot3^2\cdot5^2}\)</span>。<span class="arithmatex">\(x\)</span> 整除 <span class="arithmatex">\(y\)</span>，就是每個質數的指數都是「<span class="arithmatex">\(x\)</span> 的不超過 <span class="arithmatex">\(y\)</span> 的」。每個質數各自數「指數 <span class="arithmatex">\({a\le b}\)</span>」的方法數，再相乘。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({x=2^{a_1}3^{a_2}5^{a_3}}\)</span>、<span class="arithmatex">\({y=2^{b_1}3^{b_2}5^{b_3}}\)</span>，<span class="arithmatex">\({x\mid y}\)</span> 等於 <span class="arithmatex">\({a_1\le b_1}\)</span>、<span class="arithmatex">\({a_2\le b_2}\)</span>、<span class="arithmatex">\({a_3\le b_3}\)</span>。指數在 0 到 <span class="arithmatex">\(e\)</span> 之間、<span class="arithmatex">\({a\le b}\)</span> 的數對，等於從 <span class="arithmatex">\({e+1}\)</span> 個數可重複地挑 2 個，有 <span class="arithmatex">\({\binom{e+2}2}\)</span> 種：</p>
+<ul>
+<li>2 的指數（0 到 4）：<span class="arithmatex">\({\binom62=15}\)</span>。</li>
+<li>3 的指數（0 到 2）：<span class="arithmatex">\({\binom42=6}\)</span>。</li>
+<li>5 的指數（0 到 2）：<span class="arithmatex">\({\binom42=6}\)</span>。</li>
+</ul>
+<div class="arithmatex">\[15\times6\times6=540\]</div>
+<p><strong>答案</strong>：540。</p>
+</details>
 </div>
 <h3 id="u7-2">7.2 函數與二元運算</h3>
 <div id="ex-115-a8"></div>
@@ -10125,6 +10377,26 @@ for i = 1 to 12
 <li>剩下 2、4、5、6：1、3 沒有人能送去（逆像是空的）；能送到 4、6 的只有 1、3、7；能送到 7、9 的只有 8、9。所以它們不能送到 <span class="arithmatex">\(\{1,3,4,6,7,9\}\)</span>，只能送到 <span class="arithmatex">\(\{2,5,8\}\)</span>：<span class="arithmatex">\(3^4\)</span></li>
 </ul>
 <p><strong>答案</strong>：<span class="arithmatex">\({8\times4\times81}=2592\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-115-a8">
+<div class="exq">
+<p><strong>變化題 115 A8.</strong> 同樣是用逆像（preimage）限制函數，換了三個條件。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({A=\{1,2,3,4,5,6,7,8,9\}}\)</span>. How many functions <span class="arithmatex">\({f:A\to A}\)</span> satisfy <span class="arithmatex">\({f^{-1}(\{4,6\})=\{1,2,3\}}\)</span>, <span class="arithmatex">\({f^{-1}(\{5,7,9\})=\{4\}}\)</span>, and <span class="arithmatex">\({f^{-1}(\{2\})=\emptyset}\)</span> simultaneously?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　逆像的條件同時說了兩件事：裡面的元素一定要送進那個集合，外面的元素一定不能送進去。把每個元素可以送到哪些值列出來，再相乘。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>1、2、3：一定送到 <span class="arithmatex">\(\{4,6\}\)</span>，各 2 種，<span class="arithmatex">\({2^3=8}\)</span>。</li>
+<li>4：一定送到 <span class="arithmatex">\(\{5,7,9\}\)</span>，3 種。</li>
+<li>5、6、7、8、9：不能送到 <span class="arithmatex">\(\{4,6\}\)</span>、<span class="arithmatex">\(\{5,7,9\}\)</span>、<span class="arithmatex">\(\{2\}\)</span>，只剩 <span class="arithmatex">\(\{1,3,8\}\)</span>，各 3 種，<span class="arithmatex">\({3^5=243}\)</span>。</li>
+</ul>
+<p>1、2、3 送到 <span class="arithmatex">\(\{4,6\}\)</span>，自動不會碰到 <span class="arithmatex">\(\{5,7,9\}\)</span> 和 2；4 也一樣，所以條件不會互相衝突。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({8\times3\times243=5832}\)</span>。</p>
+</details>
 </div>
 <div id="ex-103-q2"></div>
 
@@ -10162,6 +10434,40 @@ for i = 1 to 12
 </ul>
 <p><strong>答案</strong>：(a) <span class="arithmatex">\(n^{m-2}\)</span>；(b) <span class="arithmatex">\(\dfrac{n!}{(n-m)!}\)</span>；(c) <span class="arithmatex">\({n!-(n-1)!}\)</span>；(d) <span class="arithmatex">\(2^{mn}\)</span>；(e) <span class="arithmatex">\(2^{mn-2}\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-103-q2">
+<div class="exq">
+<p><strong>變化題 103 Q2.</strong> 同樣是數函數和關係，五小題的條件都換了。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({X=\{x_1,x_2,\dots,x_m\}}\)</span> and <span class="arithmatex">\({Y=\{y_1,y_2,\dots,y_n\}}\)</span> with <span class="arithmatex">\({|X|=m\ge2}\)</span> and <span class="arithmatex">\({|Y|=n\ge2}\)</span>.</p>
+<p>(a) How many functions <span class="arithmatex">\({f:X\to Y}\)</span> satisfy <span class="arithmatex">\({f(x_1)\ne f(x_2)}\)</span>?</p>
+<p>(b) Let <span class="arithmatex">\({m\le n}\)</span>. How many one-to-one functions <span class="arithmatex">\({f:X\to Y}\)</span> satisfy <span class="arithmatex">\({f(x_1)=y_1}\)</span>?</p>
+<p>(c) Let <span class="arithmatex">\({m=n}\)</span>. How many bijective functions <span class="arithmatex">\({f:X\to Y}\)</span> satisfy <span class="arithmatex">\({f(x_1)\ne y_1}\)</span> and <span class="arithmatex">\({f(x_2)\ne y_2}\)</span>?</p>
+<p>(d) How many relations from <span class="arithmatex">\(X\)</span> to <span class="arithmatex">\(Y\)</span> contain no ordered pair whose first component is <span class="arithmatex">\(x_1\)</span>?</p>
+<p>(e) How many relations <span class="arithmatex">\(R\)</span> from <span class="arithmatex">\(X\)</span> to <span class="arithmatex">\(Y\)</span> contain exactly one of <span class="arithmatex">\({(x_1,y_1)}\)</span> and <span class="arithmatex">\({(x_2,y_2)}\)</span>?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 先挑 <span class="arithmatex">\({f(x_1)}\)</span>，再挑和它不一樣的 <span class="arithmatex">\({f(x_2)}\)</span>，其他隨便。(b) <span class="arithmatex">\(x_1\)</span> 固定送到 <span class="arithmatex">\(y_1\)</span>，剩下 <span class="arithmatex">\({m-1}\)</span> 個一對一送到剩下的 <span class="arithmatex">\({n-1}\)</span> 個。(c) 排容：全部 − <span class="arithmatex">\({f(x_1)=y_1}\)</span> 的 − <span class="arithmatex">\({f(x_2)=y_2}\)</span> 的 ＋ 兩個都成立的。(d) 關係是 <span class="arithmatex">\({X\times Y}\)</span> 的子集合；以 <span class="arithmatex">\(x_1\)</span> 開頭的 <span class="arithmatex">\(n\)</span> 個有序對都不能要，其他 <span class="arithmatex">\({(m-1)n}\)</span> 個隨便。(e) 兩個指定的有序對恰好要一個（2 種），其他 <span class="arithmatex">\({mn-2}\)</span> 個隨便。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>(a) <span class="arithmatex">\({n(n-1)n^{m-2}=(n-1)n^{m-1}}\)</span>。</li>
+<li>
+<p>(b) 剩下 <span class="arithmatex">\({m-1}\)</span> 個元素依序有 <span class="arithmatex">\({n-1}\)</span>、<span class="arithmatex">\({n-2}\)</span>、……種選擇：</p>
+<div class="arithmatex">\[(n-1)(n-2)\cdots(n-m+1)=\frac{(n-1)!}{(n-m)!}\]</div>
+</li>
+<li>
+<p>(c) 排容：</p>
+<div class="arithmatex">\[n!-(n-1)!-(n-1)!+(n-2)!=n!-2(n-1)!+(n-2)!\]</div>
+</li>
+<li>
+<p>(d) <span class="arithmatex">\({2^{(m-1)n}}\)</span>。</p>
+</li>
+<li>(e) <span class="arithmatex">\({2\cdot2^{mn-2}=2^{mn-1}}\)</span>。</li>
+</ul>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({(n-1)n^{m-1}}\)</span>；(b) <span class="arithmatex">\({\frac{(n-1)!}{(n-m)!}}\)</span>；(c) <span class="arithmatex">\({n!-2(n-1)!+(n-2)!}\)</span>；(d) <span class="arithmatex">\({2^{(m-1)n}}\)</span>；(e) <span class="arithmatex">\({2^{mn-1}}\)</span>。</p>
+</details>
+</div>
 <div id="ex-113-q6"></div>
 
 <div class="admonition example">
@@ -10188,6 +10494,25 @@ for i = 1 to 12
 <p><strong>技巧</strong>：判斷「不成立」只要舉一個反例；判斷「成立」要展開證明。</p>
 <p><strong>題目的小瑕疵</strong>：(b) 在 <span class="arithmatex">\(x\le-3\)</span> 時指數 <span class="arithmatex">\(3x+7\)</span> 是負的，例如 <span class="arithmatex">\(f{(-3,0)}={(-3)^{-2}}=\frac19\)</span>，不是整數，所以 (b) 其實不是 <span class="arithmatex">\(\mathbb Z\)</span> 上封閉的運算。考試照題目說的當它封閉，判斷交換、結合就好；也可以在答案最後補一句指出來。</p>
 <p><strong>答案</strong>：(a)、(b) 都<strong>不交換、也不結合</strong>。</p>
+</div>
+<div class="vq" data-qid="v-113-q6">
+<div class="exq">
+<p><strong>變化題 113 Q6.</strong> 同樣判斷二元運算是否交換、結合，這次一個都成立、一個都不成立。</p>
+<div class="en-q">
+<p>Each of the following functions <span class="arithmatex">\({f:\mathbb Z\times\mathbb Z\to\mathbb Z}\)</span> is a closed binary operation on <span class="arithmatex">\(\mathbb Z\)</span>. Determine in each case whether <span class="arithmatex">\(f\)</span> is commutative and/or associative.</p>
+<p>(a) <span class="arithmatex">\({f(x,y)=x+y+2xy}\)</span></p>
+<p>(b) <span class="arithmatex">\({f(x,y)=x^2y}\)</span></p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　交換：比較 <span class="arithmatex">\({f(x,y)}\)</span> 和 <span class="arithmatex">\({f(y,x)}\)</span>。結合：把 <span class="arithmatex">\({f(f(x,y),z)}\)</span> 和 <span class="arithmatex">\({f(x,f(y,z))}\)</span> 都展開比較；不成立就舉一組數字。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({f(y,x)=y+x+2yx=f(x,y)}\)</span>，交換。結合：</p>
+<div class="arithmatex">\[f(f(x,y),z)=(x+y+2xy)+z+2(x+y+2xy)z=x+y+z+2xy+2xz+2yz+4xyz\]</div>
+<p>這個式子對 <span class="arithmatex">\(x,y,z\)</span> 是對稱的，<span class="arithmatex">\({f(x,f(y,z))}\)</span> 展開也是同一個式子，所以結合。</p>
+<p>(b) <span class="arithmatex">\({f(1,2)=2}\)</span>、<span class="arithmatex">\({f(2,1)=4}\)</span>，不交換。<span class="arithmatex">\({f(f(2,1),1)=f(4,1)=16}\)</span>，<span class="arithmatex">\({f(2,f(1,1))=f(2,1)=4}\)</span>，不結合。</p>
+<p><strong>答案</strong>：(a) 交換、也結合；(b) 不交換、也不結合。</p>
+</details>
 </div>
 <h3 id="u7-3">7.3 邏輯與證明</h3>
 <div id="ex-115-b2"></div>
@@ -10295,6 +10620,108 @@ for i = 1 to 12
 </table>
 <p><strong>看結果欄</strong>：<span class="arithmatex">\(p\)</span> 是 T 的 4 列，結果跟中括號一樣；<span class="arithmatex">\(p\)</span> 是 F 的 4 列，結果跟中括號相反（<span class="arithmatex">\(\leftrightarrow\)</span> 是「兩邊一樣才真」）。</p>
 </div>
+<div class="vq" data-qid="v-115-b2">
+<div class="exq">
+<p><strong>變化題 115 B2.</strong> 同樣是三個命題的真值表，換一個式子。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\(p,q,r\)</span> be primitive statements. Construct the truth table for the statement <span class="arithmatex">\({[p\to(q\vee\neg r)]\leftrightarrow(\neg p\wedge r)}\)</span> (Explanation is not required for this question.)</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　一欄一欄算：先算 <span class="arithmatex">\({q\vee\neg r}\)</span>，再算 <span class="arithmatex">\({p\to(q\vee\neg r)}\)</span>（只有 <span class="arithmatex">\(p\)</span> 是 T、後面是 F 時才是 F），再算 <span class="arithmatex">\({\neg p\wedge r}\)</span>，最後比較兩邊（一樣是 T，不一樣是 F）。8 列照 TTT 到 FFF 的順序排。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>p</th>
+<th>q</th>
+<th>r</th>
+<th>q∨¬r</th>
+<th>p→(q∨¬r)</th>
+<th>¬p∧r</th>
+<th>整個式子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+</tbody>
+</table>
+<p>只有 TFT、FTT、FFT 三列是 T。</p>
+<p><strong>答案</strong>：最後一欄由上到下是 F、F、T、F、T、F、T、F。</p>
+</details>
+</div>
 <h4 id="t">恆真式：每一列都是 T</h4>
 <p>一個命題公式如果<strong>不管變數取什麼真假值，結果都是 T</strong>，就叫恆真式（tautology）。考題有時叫它 theorem（定理），意思一樣：永遠成立的命題。每一列都是 F 的叫矛盾式（contradiction）。</p>
 <p><strong>判斷的兩種方法</strong></p>
@@ -10374,6 +10801,25 @@ for i = 1 to 12
 <p><strong>白話</strong>：「如果 <span class="arithmatex">\(x\)</span> 則 <span class="arithmatex">\(y\)</span>」而且「如果不是 <span class="arithmatex">\(x\)</span> 也 <span class="arithmatex">\(y\)</span>」，那不管 <span class="arithmatex">\(x\)</span> 是真是假，<span class="arithmatex">\(y\)</span> 都成立。這就是分情況證明（proof by cases）背後的邏輯。</p>
 <p><strong>答案</strong>：(a)、(c) 是 theorem；(b) 不是（它永遠是 F）。</p>
 </div>
+<div class="vq" data-qid="v-101-q9">
+<div class="exq">
+<p><strong>變化題 101 Q9.</strong> 同樣判斷哪些命題是 theorem（永遠為真），三個式子換掉。</p>
+<div class="en-q">
+<p>A <em>theorem</em> of a propositional calculus is a proposition that is always true. Determine which of the followings are theorems. Justify your answers.</p>
+<p>(a) <span class="arithmatex">\({((x\wedge(x\Rightarrow y))\Rightarrow y)}\)</span></p>
+<p>(b) <span class="arithmatex">\({((x\Rightarrow y)\Rightarrow(y\Rightarrow x))}\)</span></p>
+<p>(c) <span class="arithmatex">\({(((x\Rightarrow y)\wedge(y\Rightarrow z))\Rightarrow(x\Rightarrow z))}\)</span></p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　「⇒」只有「前面 T、後面 F」時才是 F。要證明是 theorem：假設整個式子是 F，推出矛盾；要說明不是：找一組讓它是 F 的值。</p>
+<p><strong>詳解</strong>　(a) 要是 F，得要 <span class="arithmatex">\({x\wedge(x\Rightarrow y)}\)</span> 是 T、<span class="arithmatex">\(y\)</span> 是 F。<span class="arithmatex">\(x\)</span> 是 T、<span class="arithmatex">\({x\Rightarrow y}\)</span> 也是 T，那 <span class="arithmatex">\(y\)</span> 一定是 T，矛盾。所以永遠是 T，是 theorem（這就是 modus ponens）。</p>
+<p>(b) <span class="arithmatex">\({x=F}\)</span>、<span class="arithmatex">\({y=T}\)</span>：<span class="arithmatex">\({x\Rightarrow y}\)</span> 是 T，<span class="arithmatex">\({y\Rightarrow x}\)</span> 是 F，整個是「T ⇒ F」，是 F。不是 theorem。</p>
+<p>(c) 要是 F，得要 <span class="arithmatex">\({(x\Rightarrow y)\wedge(y\Rightarrow z)}\)</span> 是 T、<span class="arithmatex">\({x\Rightarrow z}\)</span> 是 F，也就是 <span class="arithmatex">\(x\)</span> 是 T、<span class="arithmatex">\(z\)</span> 是 F。<span class="arithmatex">\({x\Rightarrow y}\)</span> 是 T，所以 <span class="arithmatex">\(y\)</span> 是 T；<span class="arithmatex">\({y\Rightarrow z}\)</span> 是 T，所以 <span class="arithmatex">\(z\)</span> 是 T，跟 <span class="arithmatex">\(z\)</span> 是 F 矛盾。永遠是 T，是 theorem（三段論）。</p>
+<p><strong>答案</strong>：(a)、(c) 是 theorem；(b) 不是（<span class="arithmatex">\({x=F}\)</span>、<span class="arithmatex">\({y=T}\)</span> 時是 F）。</p>
+</details>
+</div>
 <div id="ex-103-q1"></div>
 
 <div id="ex-114-q2"></div>
@@ -10406,6 +10852,26 @@ for i = 1 to 12
 <p><span class="arithmatex">\(P(1)\)</span> 成立，所以 <span class="arithmatex">\(m\ne1\)</span>，<span class="arithmatex">\({m-1}\ge1\)</span>。<span class="arithmatex">\(m\)</span> 是最小的反例，所以 <span class="arithmatex">\(P{(m-1)}\)</span> 成立，再由歸納步驟 <span class="arithmatex">\(P(m)\)</span> 成立，矛盾。∎</p>
 <p><strong>為什麼要先說 <span class="arithmatex">\(m\ne1\)</span></strong>：這樣 <span class="arithmatex">\(m-1\)</span> 才是正整數，才能說「<span class="arithmatex">\(m-1\)</span> 比 <span class="arithmatex">\(m\)</span> 小，不在 <span class="arithmatex">\(S\)</span> 裡，所以 <span class="arithmatex">\(P{(m-1)}\)</span> 成立」。</p>
 <p><strong>103 Q1 的答案</strong>：(a) 良序原理：正整數的任何非空子集合都有最小元素。(b) 數學歸納法：若 <span class="arithmatex">\(P(1)\)</span> 成立，而且對每個 <span class="arithmatex">\(k\ge1\)</span>，由 <span class="arithmatex">\(P(k)\)</span> 成立可以推出 <span class="arithmatex">\(P{(k+1)}\)</span> 成立，則所有正整數 <span class="arithmatex">\(n\)</span> 都滿足 <span class="arithmatex">\(P(n)\)</span>。(c) 就是上面的證明。</p>
+</div>
+<div class="vq" data-qid="v-114-q2">
+<div class="exq">
+<p><strong>變化題 114 Q2.</strong> 同樣用良序原理證明，這次證明「每個 <span class="arithmatex">\({n\ge2}\)</span> 都能寫成質數的乘積」。</p>
+<div class="en-q">
+<p>Please use the Well-Ordering Principle to prove that every integer <span class="arithmatex">\({n\ge2}\)</span> can be written as a product of (one or more) primes.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　反證法：假設有整數不能寫成質數的乘積，把它們收集成一個非空的集合，良序原理給出最小的那個 <span class="arithmatex">\(m\)</span>，再推出矛盾。</p>
+<p><strong>詳解</strong>　設 <span class="arithmatex">\(S\)</span> 是「大於等於 2、不能寫成質數乘積」的整數所成的集合，假設 <span class="arithmatex">\(S\)</span> 不是空的。<span class="arithmatex">\(S\)</span> 是正整數的非空子集合，照良序原理有最小元素 <span class="arithmatex">\(m\)</span>。</p>
+<ul>
+<li><span class="arithmatex">\(m\)</span> 不是質數（質數自己就是一個質數的乘積），所以 <span class="arithmatex">\(m\)</span> 是合數：<span class="arithmatex">\({m=ab}\)</span>，<span class="arithmatex">\({2\le a,b\lt m}\)</span>。</li>
+<li><span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 都比 <span class="arithmatex">\(m\)</span> 小，而且 <span class="arithmatex">\({\ge2}\)</span>，所以不在 <span class="arithmatex">\(S\)</span> 裡（<span class="arithmatex">\(m\)</span> 是 <span class="arithmatex">\(S\)</span> 裡最小的），都能寫成質數的乘積。</li>
+<li>兩個乘積接起來，<span class="arithmatex">\({m=ab}\)</span> 也是質數的乘積，跟 <span class="arithmatex">\({m\in S}\)</span> 矛盾。</li>
+</ul>
+<p>所以 <span class="arithmatex">\(S\)</span> 是空集合，每個 <span class="arithmatex">\({n\ge2}\)</span> 都能寫成質數的乘積。</p>
+<p><strong>答案</strong>：取不能分解的數裡最小的 <span class="arithmatex">\(m\)</span>，<span class="arithmatex">\(m\)</span> 是合數 <span class="arithmatex">\(ab\)</span>，<span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 比較小所以能分解，矛盾。</p>
+</details>
 </div>
 <h4 id="_67">歸納法證明怎麼寫</h4>
 <p>歸納法證明要寫出四個部分，少一個都可能被扣分：</p>
@@ -10444,6 +10910,25 @@ for i = 1 to 12
 <div class="arithmatex">\[\begin{aligned}f_{3k+3}&amp;=f_{3k+2}+f_{3k+1}\\&amp;=(f_{3k+1}+f_{3k})+f_{3k+1}\\&amp;=2f_{3k+1}+f_{3k}\end{aligned}\]</div>
 <p><span class="arithmatex">\(2f_{3k+1}\)</span> 是偶數，<span class="arithmatex">\(f_{3k}\)</span> 由假設是偶數，偶數加偶數還是偶數，所以 <span class="arithmatex">\(f_{3(k+1)}\)</span> 是偶數。由數學歸納法，所有正整數 <span class="arithmatex">\(k\)</span> 都成立。∎</p>
 <p><strong>另一種寫法</strong>：只看奇偶，每一項的奇偶由前兩項決定。前三項是「偶、奇、奇」，接著 奇＋奇＝偶、奇＋偶＝奇、偶＋奇＝奇，又回到「偶、奇、奇」，所以奇偶每 3 項重複一次，<span class="arithmatex">\(f_{3k}\)</span> 跟 <span class="arithmatex">\(f_0\)</span> 一樣是偶數。這個寫法也要用歸納說清楚「每 3 項重複」。</p>
+</div>
+<div class="vq" data-qid="v-101-q6">
+<div class="exq">
+<p><strong>變化題 101 Q6.</strong> 同樣是 Fibonacci 數的整除性質，換成「每隔四項是 3 的倍數」。</p>
+<div class="en-q">
+<p>Fibonacci numbers are defined as <span class="arithmatex">\({f_0=0}\)</span>, <span class="arithmatex">\({f_1=1}\)</span> and <span class="arithmatex">\({f_n=f_{n-1}+f_{n-2}}\)</span> for <span class="arithmatex">\({n\gt1}\)</span>. Show that <span class="arithmatex">\(f_{4k}\)</span> is divisible by 3, for every positive integer <span class="arithmatex">\(k\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　用遞迴式把 <span class="arithmatex">\(f_{n+4}\)</span> 寫成 <span class="arithmatex">\(f_{n+1}\)</span> 和 <span class="arithmatex">\(f_n\)</span> 的組合：<span class="arithmatex">\({f_{n+4}=3f_{n+1}+2f_n}\)</span>，再對 <span class="arithmatex">\(k\)</span> 做數學歸納法。</p>
+<p><strong>詳解</strong>　</p>
+<div class="arithmatex">\[f_{n+4}=f_{n+3}+f_{n+2}=2f_{n+2}+f_{n+1}=3f_{n+1}+2f_n\]</div>
+<ul>
+<li>基底：<span class="arithmatex">\({f_4=3}\)</span>，是 3 的倍數。</li>
+<li>歸納：假設 3 整除 <span class="arithmatex">\(f_{4k}\)</span>。取 <span class="arithmatex">\({n=4k}\)</span>：<span class="arithmatex">\({f_{4k+4}=3f_{4k+1}+2f_{4k}}\)</span>，第一項是 3 的倍數，第二項照假設也是，所以 3 整除 <span class="arithmatex">\({f_{4(k+1)}}\)</span>。</li>
+</ul>
+<p><strong>答案</strong>：用 <span class="arithmatex">\({f_{n+4}=3f_{n+1}+2f_n}\)</span> 做數學歸納法。</p>
+</details>
 </div>
 <h3 id="u7-4">7.4 等價關係與分割</h3>
 <p>100、104 年考過（一共 30%）：證明一個關係是等價關係、寫出等價類、由分割寫出關係、數等價關係的個數。</p>
@@ -10546,6 +11031,25 @@ for i = 1 to 12
 </ul>
 <p>類的個數 ＝ <span class="arithmatex">\(1\sim n\)</span> 的奇數個數 <span class="arithmatex">\(\lfloor\frac{n+1}2\rfloor\)</span>，<a href="#ex-100-q7c">(c)</a> 就是用這個當籠子。</p>
 </div>
+<div class="vq" data-qid="v-100-q7">
+<div class="exq">
+<p><strong>變化題 100 Q7(a)(b).</strong> 同樣是「差一個次方」的等價關係，把 2 換成 3。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({S=\{1,2,\dots,n\}}\)</span>. Define a relation <span class="arithmatex">\(\sim\)</span> on <span class="arithmatex">\(S\)</span>, such that <span class="arithmatex">\({x\sim y}\)</span> if and only if <span class="arithmatex">\({x=3^ky}\)</span> for some integer <span class="arithmatex">\(k\)</span>.</p>
+<p>(a) Show that the relation <span class="arithmatex">\(\sim\)</span> is an equivalence relation.</p>
+<p>(b) Show the equivalence classes for <span class="arithmatex">\({n=15}\)</span>, and find the number of equivalence classes for <span class="arithmatex">\({n=30}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 檢查反身、對稱、遞移，<span class="arithmatex">\(k\)</span> 可以是 0 和負數。(b) 每個數寫成 <span class="arithmatex">\({3^a\cdot m}\)</span>（<span class="arithmatex">\(m\)</span> 不是 3 的倍數），同一類的數 <span class="arithmatex">\(m\)</span> 都一樣，<span class="arithmatex">\(m\)</span> 就是那一類的代表。</p>
+<p><strong>詳解</strong>　(a) 反身：<span class="arithmatex">\({x=3^0x}\)</span>。對稱：<span class="arithmatex">\({x=3^ky}\)</span> 推出 <span class="arithmatex">\({y=3^{-k}x}\)</span>。遞移：<span class="arithmatex">\({x=3^ky}\)</span>、<span class="arithmatex">\({y=3^jz}\)</span> 推出 <span class="arithmatex">\({x=3^{k+j}z}\)</span>。所以是等價關係。</p>
+<p>(b) <span class="arithmatex">\({n=15}\)</span>，照「去掉所有因數 3 之後剩下的數」分類：</p>
+<div class="arithmatex">\[\{1,3,9\},\ \{2,6\},\ \{4,12\},\ \{5,15\},\ \{7\},\ \{8\},\ \{10\},\ \{11\},\ \{13\},\ \{14\}\]</div>
+<p>共 10 類。<span class="arithmatex">\({n=30}\)</span>：每一類剛好對應一個「不是 3 的倍數」的代表 <span class="arithmatex">\(m\)</span>，1 到 30 裡有 <span class="arithmatex">\({30-10=20}\)</span> 個，所以是 20 類。</p>
+<p><strong>答案</strong>：(b) <span class="arithmatex">\({n=15}\)</span> 有 10 類（如上）；<span class="arithmatex">\({n=30}\)</span> 有 20 類。</p>
+</details>
+</div>
 <div id="ex-104-q2"></div>
 
 <div class="admonition example">
@@ -10574,6 +11078,26 @@ for i = 1 to 12
 <p><strong>(c) 滿足 <span class="arithmatex">\(b\in[h]\)</span> 的等價關係有幾個？（877）</strong> b 和 h 一定要在同一類，把它們黏成一個元素，等於數 7 個元素的分割方法：<span class="arithmatex">\(B_7=877\)</span>。</p>
 <p><strong><span class="arithmatex">\(B_7\)</span> 怎麼來</strong>：Bell 數 <span class="arithmatex">\(B_n\)</span> 是 <span class="arithmatex">\(n\)</span> 個元素的分割總數（<a href="#u1-stirling">Stirling 數</a> 那節）：<span class="arithmatex">\(B_1,\dots,B_8=1,2,5,15,52,203,877,4140\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-104-q2">
+<div class="exq">
+<p><strong>變化題 104 Q2.</strong> 同樣是等價關係和分割：算 <span class="arithmatex">\(|R|\)</span>、數有幾種等價關係。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({A=\{1,2,3,4,5,6,7\}}\)</span>.</p>
+<p>(a) If an equivalence relation <span class="arithmatex">\(R\)</span> on <span class="arithmatex">\(A\)</span> induces the partition <span class="arithmatex">\({A=\{1,2\}\cup\{3\}\cup\{4,5,6,7\}}\)</span>, then <span class="arithmatex">\({|R|=}\)</span> ?</p>
+<p>(b) How many equivalence relations on <span class="arithmatex">\(A\)</span> have exactly three equivalence classes?</p>
+<p>(c) How many equivalence relations on <span class="arithmatex">\(A\)</span> satisfy <span class="arithmatex">\({1\in[2]}\)</span> and <span class="arithmatex">\({3\notin[1]}\)</span>?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 每一塊 <span class="arithmatex">\(A_i\)</span> 貢獻 <span class="arithmatex">\({|A_i|^2}\)</span> 個有序對。(b) 等價關係和分割一一對應；剛好 3 塊是 Stirling 數 <span class="arithmatex">\({S(7,3)}\)</span>。(c) 1、2 在同一塊：把 1、2 綁成一個元素；再扣掉 3 也跟它們同一塊的。分割的總數用 Bell 數。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({2^2+1^2+4^2=4+1+16=21}\)</span>。</p>
+<p>(b) 用 <span class="arithmatex">\({S(n,k)=S(n-1,k-1)+k\,S(n-1,k)}\)</span>：</p>
+<div class="arithmatex">\[S(7,3)=S(6,2)+3S(6,3)=31+3\times90=301\]</div>
+<p>(c) 1、2 在同一塊：把 <span class="arithmatex">\(\{1,2\}\)</span> 看成一個元素，剩下 6 個元素，分割有 <span class="arithmatex">\({B_6=203}\)</span> 種。其中 3 也跟 <span class="arithmatex">\(\{1,2\}\)</span> 同一塊的：再把 3 綁進去，5 個元素，<span class="arithmatex">\({B_5=52}\)</span> 種。所以 <span class="arithmatex">\({203-52=151}\)</span>。</p>
+<p><strong>答案</strong>：(a) 21；(b) 301；(c) 151。</p>
+</details>
+</div>
 <div id="ex-104-q1a"></div>
 
 <div class="admonition example">
@@ -10596,6 +11120,28 @@ for i = 1 to 12
 </ol>
 <p><strong>詳解</strong>　集合 A 上反身、反對稱、遞移的關係 R 叫偏序，<span class="arithmatex">\({(A,R)}\)</span> 叫偏序集（poset）。例：<span class="arithmatex">\((\mathcal P(S),\subseteq)\)</span>、正整數的整除關係。跟全序不同的地方是，不一定任兩個元素都能比較（例如 {1} 和 {2} 誰也不包含誰）。</p>
 <p><strong>反對稱不是「不對稱」</strong>：反對稱（antisymmetric）是「<span class="arithmatex">\(xRy\)</span> 而且 <span class="arithmatex">\(yRx\)</span>，就一定 <span class="arithmatex">\(x=y\)</span>」，允許 <span class="arithmatex">\(xRx\)</span>。例：整除關係裡 <span class="arithmatex">\(2\mid4\)</span> 但 <span class="arithmatex">\(4\nmid2\)</span>；<span class="arithmatex">\(3\mid3\)</span> 也沒問題。</p>
+</div>
+<div class="vq" data-qid="v-104-q1a">
+<div class="exq">
+<p><strong>變化題 104 Q1(a).</strong> 同樣是偏序的觀念，這次比較偏序和全序，再判斷一個例子。</p>
+<div class="en-q">
+<p>(a) Explain the terminology <em>total ordering relation</em>, and how it differs from a partial ordering relation.</p>
+<p>(b) Let <span class="arithmatex">\({S=\{1,2,3,4,6,12\}}\)</span>. Is the relation "<span class="arithmatex">\(x\)</span> divides <span class="arithmatex">\(y\)</span>" on <span class="arithmatex">\(S\)</span> a partial ordering? Is it a total ordering? Justify your answers.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　偏序：反身、反對稱、遞移。全序：是偏序，而且任兩個元素都能比較。(b) 逐條檢查三個性質，再找兩個不能比較的元素。</p>
+<p><strong>詳解</strong>　(a) 全序（total ordering）是偏序再多一個條件：任兩個元素 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span>，<span class="arithmatex">\(aRb\)</span> 或 <span class="arithmatex">\(bRa\)</span> 至少一個成立（都能比較）。偏序允許有些元素不能比較，例如集合的包含 <span class="arithmatex">\(\subseteq\)</span>；全序像數字的 <span class="arithmatex">\(\le\)</span>，全部排成一條線，Hasse 圖是一條直線。</p>
+<p>(b)</p>
+<ul>
+<li>反身：<span class="arithmatex">\(x\)</span> 整除 <span class="arithmatex">\(x\)</span>。</li>
+<li>反對稱：<span class="arithmatex">\(x\)</span> 整除 <span class="arithmatex">\(y\)</span> 而且 <span class="arithmatex">\(y\)</span> 整除 <span class="arithmatex">\(x\)</span>，正整數只能 <span class="arithmatex">\({x=y}\)</span>。</li>
+<li>遞移：<span class="arithmatex">\(x\)</span> 整除 <span class="arithmatex">\(y\)</span>、<span class="arithmatex">\(y\)</span> 整除 <span class="arithmatex">\(z\)</span>，則 <span class="arithmatex">\(x\)</span> 整除 <span class="arithmatex">\(z\)</span>。</li>
+</ul>
+<p>所以是偏序。但 2 不整除 3、3 也不整除 2，2 和 3 不能比較，所以不是全序。</p>
+<p><strong>答案</strong>：(a) 全序是任兩個元素都能比較的偏序；(b) 是偏序，不是全序（2 和 3 不能比較）。</p>
+</details>
 </div>
 <h4 id="_70">觀念小考</h4>
 <div class="mcq" data-ans="3">
@@ -10764,6 +11310,32 @@ for i = 1 to 12
 <div class="arithmatex">\[\begin{aligned}&amp;b_{n+1}=b_n+\frac12,\quad b_1=\frac12\\&amp;\Rightarrow\ b_n=\frac n2\\&amp;\Rightarrow\ e_n=n\cdot2^{n-1}\end{aligned}\]</div>
 <p><strong>直接數也可以</strong>：每條線 ＝「挑一個元素 x」＋「其他 <span class="arithmatex">\(n-1\)</span> 個元素各自要不要放進 A」，<span class="arithmatex">\({n\cdot2^{n-1}}\)</span>。</p>
 <p><strong>(b) 頂點數（<span class="arithmatex">\(v_n=2^n\)</span>）</strong>：每個子集合是一個點，共 <span class="arithmatex">\(2^n\)</span> 個。</p>
+</div>
+<div class="vq" data-qid="v-102-q7">
+<div class="exq">
+<p><strong>變化題 102 Q7.</strong> 同樣是 Hasse 圖的邊數遞迴，換成 <span class="arithmatex">\(6^n\)</span> 的因數用整除排序。</p>
+<div class="en-q">
+<p>For <span class="arithmatex">\({n\ge1}\)</span>, let <span class="arithmatex">\(D_n\)</span> be the set of positive divisors of <span class="arithmatex">\(6^n\)</span>, partially ordered by divisibility.</p>
+<p>(a) Let <span class="arithmatex">\(e_n\)</span> be the number of edges in the Hasse diagram for <span class="arithmatex">\({(D_n,\mid)}\)</span>. Please find a recurrence relation for <span class="arithmatex">\(e_n\)</span> and then solve the recurrence relation to get <span class="arithmatex">\(e_n\)</span>.</p>
+<p>(b) Please find <span class="arithmatex">\(v_n\)</span>, the number of vertices of the diagram in (a).</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\({6^n=2^n3^n}\)</span>，因數是 <span class="arithmatex">\({2^a3^b}\)</span>（<span class="arithmatex">\({0\le a,b\le n}\)</span>），排成 <span class="arithmatex">\({(n+1)\times(n+1)}\)</span> 的格子。Hasse 圖的邊就是「乘一個 2」或「乘一個 3」（只差一個質數）。從 <span class="arithmatex">\(D_{n-1}\)</span> 到 <span class="arithmatex">\(D_n\)</span>，數多出來的邊。</p>
+<p><strong>詳解</strong>　(b) <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 各有 <span class="arithmatex">\({n+1}\)</span> 種，<span class="arithmatex">\({v_n=(n+1)^2}\)</span>。</p>
+<p>(a) 從 <span class="arithmatex">\(D_{n-1}\)</span>（<span class="arithmatex">\({a,b\le n-1}\)</span>）到 <span class="arithmatex">\(D_n\)</span>，多了 <span class="arithmatex">\({a=n}\)</span> 的一排和 <span class="arithmatex">\({b=n}\)</span> 的一排點。多出來的邊：</p>
+<ul>
+<li>乘 2 連到 <span class="arithmatex">\({a=n}\)</span> 的邊：<span class="arithmatex">\(b\)</span> 從 0 到 <span class="arithmatex">\(n\)</span>，<span class="arithmatex">\({n+1}\)</span> 條。</li>
+<li><span class="arithmatex">\({b=n}\)</span> 那一排裡乘 2 的其他邊：<span class="arithmatex">\(a\)</span> 從 0 到 <span class="arithmatex">\({n-2}\)</span>，<span class="arithmatex">\({n-1}\)</span> 條。</li>
+<li>乘 3 連到 <span class="arithmatex">\({b=n}\)</span> 的邊：<span class="arithmatex">\({n+1}\)</span> 條。</li>
+<li><span class="arithmatex">\({a=n}\)</span> 那一排裡乘 3 的其他邊：<span class="arithmatex">\({n-1}\)</span> 條。</li>
+</ul>
+<p>合計 <span class="arithmatex">\(4n\)</span> 條，所以 <span class="arithmatex">\({e_n=e_{n-1}+4n}\)</span>，<span class="arithmatex">\({e_1=4}\)</span>（6 的因數 1、2、3、6 排成一個菱形）。解：</p>
+<div class="arithmatex">\[e_n=4(1+2+\cdots+n)=2n(n+1)\]</div>
+<p>直接數也一樣：乘 2 的邊有 <span class="arithmatex">\({n(n+1)}\)</span> 條、乘 3 的邊也有 <span class="arithmatex">\({n(n+1)}\)</span> 條。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({e_n=e_{n-1}+4n}\)</span>，<span class="arithmatex">\({e_n=2n(n+1)}\)</span>；(b) <span class="arithmatex">\({v_n=(n+1)^2}\)</span>。</p>
+</details>
 </div>
 <h4 id="_73">觀念小考</h4>
 <div class="mcq" data-ans="2">
@@ -10993,6 +11565,54 @@ for i = 1 to 12
 </ul>
 <p><span class="arithmatex">\(F={f+gh}\)</span>，跟 (a) 一樣。</p>
 <p><strong>也可以圈 0（化成 POS）</strong>：000 和 001 一圈（<span class="arithmatex">\(f=0\)</span>、<span class="arithmatex">\(g=0\)</span> 不變）→ 括號 <span class="arithmatex">\({(f+g)}\)</span>；000 和 010 一圈 → <span class="arithmatex">\({(f+h)}\)</span>。<span class="arithmatex">\(F={(f+g)}{(f+h)}\)</span>，展開就是 <span class="arithmatex">\(f+gh\)</span>（分配律）。</p>
+</div>
+<div class="vq" data-qid="v-100-q5">
+<div class="exq">
+<p><strong>變化題 100 Q5.</strong> 同樣是三個和項相乘的布林函數，用定律和卡諾圖各化簡一次。</p>
+<div class="en-q">
+<p>Simplify the Boolean function <span class="arithmatex">\({(x+y+\bar z)(x+\bar y+\bar z)(\bar x+y+\bar z)}\)</span>, by using</p>
+<p>(a) the laws of Boolean algebra, and</p>
+<p>(b) the method of Karnaugh maps.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 前兩個括號只差 <span class="arithmatex">\(y\)</span> 和 <span class="arithmatex">\(\bar y\)</span>，用分配律合併；再跟第三個合併。(b) 函數是 0 的地方，就是某個括號是 0 的地方；在卡諾圖填好 0 和 1，再圈 1。</p>
+<p><strong>詳解</strong>　(a) 分配律 <span class="arithmatex">\({(a+b)(a+c)=a+bc}\)</span>，取 <span class="arithmatex">\({a=x+\bar z}\)</span>，再用 <span class="arithmatex">\({y\bar y=0}\)</span>：</p>
+<div class="arithmatex">\[(x+y+\bar z)(x+\bar y+\bar z)=(x+\bar z)+y\bar y=x+\bar z\]</div>
+<p>再用一次分配律（取 <span class="arithmatex">\({a=\bar z}\)</span>）和 <span class="arithmatex">\({x\bar x=0}\)</span>：</p>
+<div class="arithmatex">\[(x+\bar z)(\bar x+y+\bar z)=\bar z+x(\bar x+y)=\bar z+x\bar x+xy=\bar z+xy\]</div>
+<p>(b) 每個括號是 0 的地方：<span class="arithmatex">\({x+y+\bar z=0}\)</span> 是 <span class="arithmatex">\({xyz=001}\)</span>；<span class="arithmatex">\({x+\bar y+\bar z=0}\)</span> 是 011；<span class="arithmatex">\({\bar x+y+\bar z=0}\)</span> 是 101。所以函數只在這 3 格是 0，其他 5 格是 1：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>yz=00</th>
+<th>yz=01</th>
+<th>yz=11</th>
+<th>yz=10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x=0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>x=1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>圈法：<span class="arithmatex">\(z\)</span> 是 0 的四格（第 1、4 欄，左右相鄰）是 <span class="arithmatex">\(\bar z\)</span>；<span class="arithmatex">\({x=1}\)</span>、<span class="arithmatex">\({y=1}\)</span> 的兩格是 <span class="arithmatex">\(xy\)</span>。所以 <span class="arithmatex">\({f=\bar z+xy}\)</span>，兩種方法一樣。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({xy+\bar z}\)</span>。</p>
+</details>
 </div>
 <h4 id="_76">觀念小考</h4>
 <div class="mcq" data-ans="3">
@@ -11229,6 +11849,25 @@ for i = 1 to 12
 <p><strong>公式怎麼來</strong>：<span class="arithmatex">\({x+y}=s\)</span> 那條斜線上有 <span class="arithmatex">\(s-1\)</span> 個點（<span class="arithmatex">\(x=1,2,\dots,s-1\)</span>），同一條斜線照 x 由小到大排。(x, y) 在第 <span class="arithmatex">\(s={x+y}\)</span> 條，它前面的斜線是 <span class="arithmatex">\(s=2,3,\dots,x+y-1\)</span>，點數加起來是</p>
 <div class="arithmatex">\[\begin{aligned}&amp;1+2+\cdots+(x+y-2)\\&amp;=\frac{(x+y-2)(x+y-1)}{2}\end{aligned}\]</div>
 <p>（<a href="#u3-1">3.1</a> 的「三個常用的和」），這就是前面那項；再加上自己在這條斜線上是第 x 個。例：<span class="arithmatex">\({(2,3)}\)</span> 在 <span class="arithmatex">\({x+y}=5\)</span> 那條，前面 1＋2＋3 ＝ 6 個，它是第 2 個，<span class="arithmatex">\(f=8\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-105-q2">
+<div class="exq">
+<p><strong>變化題 105 Q2.</strong> 同樣是 <span class="arithmatex">\({N\times N}\)</span> 到 <span class="arithmatex">\(N\)</span> 的一一對應，這次證明一個指定的公式。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\(N\)</span> be the set of all positive integers. Show that the function <span class="arithmatex">\({f:N\times N\to N}\)</span> defined by <span class="arithmatex">\({f(x,y)=2^{x-1}(2y-1)}\)</span> is a bijection (one-one and onto).</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每個正整數都可以唯一寫成「2 的次方 × 奇數」：<span class="arithmatex">\({x-1}\)</span> 是 2 的次方數，<span class="arithmatex">\({2y-1}\)</span> 是那個奇數。映成：任何正整數拆開就能反推 <span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span>；一對一：寫法唯一。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>映成：任給 <span class="arithmatex">\({m\in N}\)</span>，把 <span class="arithmatex">\(m\)</span> 的因數 2 全部提出來：<span class="arithmatex">\({m=2^a\cdot b}\)</span>，<span class="arithmatex">\({a\ge0}\)</span>，<span class="arithmatex">\(b\)</span> 是奇數。令 <span class="arithmatex">\({x=a+1}\)</span>、<span class="arithmatex">\({y=\frac{b+1}2}\)</span>（<span class="arithmatex">\(b\)</span> 是奇數，所以 <span class="arithmatex">\(y\)</span> 是正整數），就有 <span class="arithmatex">\({f(x,y)=m}\)</span>。</li>
+<li>一對一：設 <span class="arithmatex">\({2^{x-1}(2y-1)=2^{x'-1}(2y'-1)}\)</span>。如果 <span class="arithmatex">\({x\lt x'}\)</span>，兩邊除以 <span class="arithmatex">\(2^{x-1}\)</span>，左邊 <span class="arithmatex">\({2y-1}\)</span> 是奇數，右邊 <span class="arithmatex">\({2^{x'-x}(2y'-1)}\)</span> 是偶數，矛盾；同理 <span class="arithmatex">\({x\gt x'}\)</span> 也不行，所以 <span class="arithmatex">\({x=x'}\)</span>。約掉以後 <span class="arithmatex">\({2y-1=2y'-1}\)</span>，<span class="arithmatex">\({y=y'}\)</span>。</li>
+</ul>
+<p>所以 <span class="arithmatex">\(f\)</span> 是一一對應。前幾個值：<span class="arithmatex">\({f(1,1)=1}\)</span>、<span class="arithmatex">\({f(2,1)=2}\)</span>、<span class="arithmatex">\({f(1,2)=3}\)</span>、<span class="arithmatex">\({f(3,1)=4}\)</span>、<span class="arithmatex">\({f(1,3)=5}\)</span>、<span class="arithmatex">\({f(2,2)=6}\)</span>。</p>
+<p><strong>答案</strong>：每個正整數唯一寫成「2 的次方 × 奇數」，所以 <span class="arithmatex">\({f(x,y)=2^{x-1}(2y-1)}\)</span> 是一一對應。</p>
+</details>
 </div>
 <h4 id="_80">觀念小考</h4>
 <div class="mcq" data-ans="4">
@@ -12069,6 +12708,47 @@ for i = 1 to 12
 </table>
 <p>畫圖時就把這張表畫成兩個圓圈和四條邊。</p>
 </div>
+<div class="vq" data-qid="v-111-q2">
+<div class="exq">
+<p><strong>變化題 111 Q2.</strong> 同樣是辨識「結尾」的有限狀態機，換成最後兩個字元不一樣。</p>
+<div class="en-q">
+<p>Construct a state diagram for a finite state machine with <span class="arithmatex">\({I=O=\{0,1\}}\)</span> that recognizes all strings in the language <span class="arithmatex">\({\{0,1\}^*\{01\}\cup\{0,1\}^*\{10\}}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　這個語言就是「長度至少 2，而且最後兩個字元不一樣」。機器只要記住三種情況：還沒讀、上一個讀的是 0、上一個讀的是 1；讀到跟上一個不一樣的字元就輸出 1。</p>
+<p><strong>詳解</strong>　三個狀態：<span class="arithmatex">\(s_0\)</span>（起始，還沒讀）、<span class="arithmatex">\(s_1\)</span>（上一個字元是 0）、<span class="arithmatex">\(s_2\)</span>（上一個字元是 1）。</p>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>讀 0</th>
+<th>讀 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(s_0\)</span></td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 0</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_1\)</span></td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 0</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_2\)</span></td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 1</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 0</td>
+</tr>
+</tbody>
+</table>
+<p>畫圖時每條邊標「輸入/輸出」，例如 <span class="arithmatex">\(s_1\)</span> 到 <span class="arithmatex">\(s_2\)</span> 的邊標 1/1。檢查：讀 0110，依序經過 <span class="arithmatex">\(s_1\)</span>、<span class="arithmatex">\(s_2\)</span>、<span class="arithmatex">\(s_2\)</span>、<span class="arithmatex">\(s_1\)</span>，最後一步輸出 1（以 10 結尾）。</p>
+<p><strong>答案</strong>：3 個狀態，轉移和輸出如上表。</p>
+</details>
+</div>
 <div id="ex-114-q5"></div>
 
 <div class="admonition example">
@@ -12177,6 +12857,52 @@ for i = 1 to 12
 </tbody>
 </table>
 <p>題目沒有要求最少狀態，寫 7 個的版本也對；但狀態越少，畫圖越不容易出錯。</p>
+</div>
+<div class="vq" data-qid="v-114-q5">
+<div class="exq">
+<p><strong>變化題 114 Q5.</strong> 同樣是「某種開頭的字串」聯集「某種結尾」的語言，化簡後只要 3 個狀態。</p>
+<div class="en-q">
+<p>Construct a state diagram for a finite state machine with <span class="arithmatex">\({I=O=\{0,1\}}\)</span> that recognizes all strings in the language <span class="arithmatex">\({\{1\}^*\{0\}\cup\{0,1\}^*\{00\}}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　語言是「前面全是 1、最後一個是 0」（<span class="arithmatex">\(1^k0\)</span>），或「以 00 結尾」。先想機器要記什麼：目前讀到的是不是全部是 1、最後一個字元是 0 還是 1。再把「之後的輸出完全一樣」的狀態合併。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li><span class="arithmatex">\(s_0\)</span>：起始，或目前讀到的全是 1。讀 0 變成 <span class="arithmatex">\(1^k0\)</span>，在語言裡，輸出 1，到 <span class="arithmatex">\(s_1\)</span>；讀 1 還是全是 1，輸出 0，留在 <span class="arithmatex">\(s_0\)</span>。</li>
+<li><span class="arithmatex">\(s_1\)</span>：最後一個字元是 0。讀 0 就以 00 結尾，輸出 1，留在 <span class="arithmatex">\(s_1\)</span>；讀 1 輸出 0，到 <span class="arithmatex">\(s_2\)</span>。</li>
+<li><span class="arithmatex">\(s_2\)</span>：最後一個字元是 1，而且前面出現過 0。讀 0 結尾是 10，前面也不全是 1，輸出 0，到 <span class="arithmatex">\(s_1\)</span>；讀 1 輸出 0，留在 <span class="arithmatex">\(s_2\)</span>。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>讀 0</th>
+<th>讀 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(s_0\)</span></td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 1</td>
+<td>到 <span class="arithmatex">\(s_0\)</span>，輸出 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_1\)</span></td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 1</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_2\)</span></td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 0</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 0</td>
+</tr>
+</tbody>
+</table>
+<p>「<span class="arithmatex">\(1^k0\)</span>」和「……10」、「……00」可以共用 <span class="arithmatex">\(s_1\)</span>：這幾種字串之後不管再讀什麼，輸出都一樣（再讀 0 就以 00 結尾、輸出 1；再讀 1 輸出 0）。<span class="arithmatex">\(s_0\)</span> 和 <span class="arithmatex">\(s_2\)</span> 不能合併：讀 0 時 <span class="arithmatex">\(s_0\)</span> 輸出 1、<span class="arithmatex">\(s_2\)</span> 輸出 0。</p>
+<p><strong>答案</strong>：3 個狀態，轉移和輸出如上表。</p>
+</details>
 </div>
 <h4 id="_85">化成最少狀態：一次一次分組</h4>
 <p><a href="#ex-114-q5">114 Q5</a> 用「以後的反應完全一樣就合併」化簡。這裡把它整理成一個固定的步驟，照做一定會停，而且停下來就是最少的狀態數（課本的 <span class="arithmatex">\(P_1,P_2,\dots\)</span> 分組法）。</p>
@@ -12315,6 +13041,48 @@ for i = 1 to 12
 <p><strong>如果先畫了 4 個狀態</strong>：常見的畫法是把「剛讀完 01」和「01 之後又讀了字元」分成兩個狀態。它們讀 0、讀 1 都輸出 1、都到「01 之後又讀了字元」那個狀態，分組法分不開，要合併成一個，這就是題目要的 minimization。</p>
 <p><strong>答案</strong>：3 個狀態：<span class="arithmatex">\(s_0\)</span> 讀 1 留在 <span class="arithmatex">\(s_0\)</span>、讀 0 到 <span class="arithmatex">\(s_1\)</span>；<span class="arithmatex">\(s_1\)</span> 讀 0 留在 <span class="arithmatex">\(s_1\)</span>、讀 1 到 <span class="arithmatex">\(s_2\)</span>，這四條邊都輸出 0；<span class="arithmatex">\(s_2\)</span> 讀 0、1 都留在 <span class="arithmatex">\(s_2\)</span>，輸出 1。</p>
 </div>
+<div class="vq" data-qid="v-103-q4">
+<div class="exq">
+<p><strong>變化題 103 Q4.</strong> 同樣要畫化成最少狀態的機器，語言換成 <span class="arithmatex">\({\{0,1\}^*\{11\}\{0,1\}^+}\)</span>。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({I=\{0,1\}}\)</span> be the input alphabet and <span class="arithmatex">\({O=\{0,1\}}\)</span> be the output alphabet of a finite state machine that recognizes all strings in the language <span class="arithmatex">\({\{0,1\}^*\{11\}\{0,1\}^+}\)</span>. Please draw a state diagram for the finite state machine after minimization.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　語言是「出現過 11，而且 11 後面至少還有一個字元」。機器要記：還沒有進度、剛讀到一個 1、已經讀到 11。讀到 11 以後，再讀任何字元都輸出 1，而且一直留在那裡。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>讀 0</th>
+<th>讀 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(s_0\)</span>（還沒有進度）</td>
+<td>到 <span class="arithmatex">\(s_0\)</span>，輸出 0</td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_1\)</span>（剛讀到一個 1）</td>
+<td>到 <span class="arithmatex">\(s_0\)</span>，輸出 0</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_2\)</span>（已經讀到 11）</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 1</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 1</td>
+</tr>
+</tbody>
+</table>
+<p>讀到 11 的那一步輸出 0（11 後面還沒有字元，<span class="arithmatex">\(\{0,1\}^+\)</span> 至少要一個）；之後每一步都輸出 1。</p>
+<p>為什麼最少就是 3 個：<span class="arithmatex">\(s_2\)</span> 讀任何字元都輸出 1，<span class="arithmatex">\(s_0\)</span>、<span class="arithmatex">\(s_1\)</span> 讀 0 都輸出 0，所以 <span class="arithmatex">\(s_2\)</span> 跟它們分得開；<span class="arithmatex">\(s_1\)</span> 讀「1 再讀 0」最後輸出 1，<span class="arithmatex">\(s_0\)</span> 讀同樣的字串最後輸出 0，所以 <span class="arithmatex">\(s_0\)</span>、<span class="arithmatex">\(s_1\)</span> 也分得開。</p>
+<p><strong>答案</strong>：3 個狀態，轉移和輸出如上表。</p>
+</details>
+</div>
 <div id="ex-104-q3"></div>
 
 <div class="admonition example">
@@ -12401,6 +13169,47 @@ for i = 1 to 12
 </figure>
 <p><strong>為什麼不能更少</strong>：<span class="arithmatex">\(s_0\)</span> 和 <span class="arithmatex">\(s_a\)</span> 讀 <span class="arithmatex">\(a\)</span> 的輸出不同（0 和 1）；<span class="arithmatex">\(s_0\)</span> 和 <span class="arithmatex">\(s_b\)</span> 讀 <span class="arithmatex">\(b\)</span> 的輸出不同；<span class="arithmatex">\(s_a\)</span> 和 <span class="arithmatex">\(s_b\)</span> 讀 <span class="arithmatex">\(a\)</span> 的輸出也不同。三個狀態兩兩分得開，不能合併，所以剛好 3 個。</p>
 <p><strong>答案</strong>：上面這張 3 個狀態的圖。</p>
+</div>
+<div class="vq" data-qid="v-104-q3">
+<div class="exq">
+<p><strong>變化題 104 Q3.</strong> 同樣是輸入 <span class="arithmatex">\(a,b\)</span>、限定 3 個狀態的有限狀態機，語言換成以 abb 結尾。</p>
+<div class="en-q">
+<p>Construct a state diagram for a finite state machine with the input alphabet <span class="arithmatex">\({I=\{a,b\}}\)</span> and the output alphabet <span class="arithmatex">\({O=\{0,1\}}\)</span> that recognizes all strings in <span class="arithmatex">\({\{a,b\}^*\{abb\}}\)</span>. Note that the state diagram should contain 3 states only.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　記住「目前的結尾跟 abb 的開頭對上了幾個字元」：0 個、a、ab。讀到 abb 的最後一個 b 時輸出 1，然後回到「0 個」。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>讀 a</th>
+<th>讀 b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(s_0\)</span>（沒有對上）</td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 0</td>
+<td>到 <span class="arithmatex">\(s_0\)</span>，輸出 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_1\)</span>（結尾是 a）</td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 0</td>
+<td>到 <span class="arithmatex">\(s_2\)</span>，輸出 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_2\)</span>（結尾是 ab）</td>
+<td>到 <span class="arithmatex">\(s_1\)</span>，輸出 0</td>
+<td>到 <span class="arithmatex">\(s_0\)</span>，輸出 1</td>
+</tr>
+</tbody>
+</table>
+<p>重點：<span class="arithmatex">\(s_1\)</span> 讀 a 還是留在 <span class="arithmatex">\(s_1\)</span>（aa 的最後一個 a 可以當新的開頭）；<span class="arithmatex">\(s_2\)</span> 讀 a 回到 <span class="arithmatex">\(s_1\)</span>，不是回到 <span class="arithmatex">\(s_0\)</span>（aba 的最後一個 a 是新的開頭）。檢查：讀 aabb，依序經過 <span class="arithmatex">\(s_1\)</span>、<span class="arithmatex">\(s_1\)</span>、<span class="arithmatex">\(s_2\)</span>、<span class="arithmatex">\(s_0\)</span>，最後一步輸出 1。</p>
+<p><strong>答案</strong>：3 個狀態，轉移和輸出如上表。</p>
+</details>
 </div>
 <h4 id="_86">用接受狀態辨識：有限自動機的五元組</h4>
 <p>Grimaldi 的 Mealy 機器用輸出 1 表示「目前的字串在語言裡」。另一種常見的寫法（自動機課本、105 年考題）是<strong>有限自動機</strong>（finite automaton），寫成五元組 <span class="arithmatex">\(M={(Q,\Sigma,\delta,q_0,F)}\)</span>：</p>
@@ -12510,6 +13319,57 @@ for i = 1 to 12
 </ul>
 <p><strong>空字串</strong>：這台機器什麼都沒讀時就在 <span class="arithmatex">\(q_0\)</span>，會接受空字串。空字串不算二進位數；如果要排除它，另外加一個起始狀態 <span class="arithmatex">\(s\)</span>（不是接受狀態），<span class="arithmatex">\(\delta(s,0)=q_0\)</span>、<span class="arithmatex">\(\delta(s,1)=q_1\)</span>。</p>
 <p><strong>答案</strong>：上面 7 個狀態的機器，<span class="arithmatex">\(q_0\)</span> 是起始狀態，也是唯一的接受狀態。</p>
+</div>
+<div class="vq" data-qid="v-105-q7">
+<div class="exq">
+<p><strong>變化題 105 Q7.</strong> 同樣是辨識「二進位值是某數的倍數」的自動機，換成 5 的倍數。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\(L\)</span> be the set of binary strings whose values are multiple of 5 (namely, <span class="arithmatex">\({L=\{0,101,1010,1111,\dots\}}\)</span>). Design a finite state machine <span class="arithmatex">\({M=(Q,\Sigma,\delta,q_0,F)}\)</span> to recognize the language <span class="arithmatex">\(L\)</span>, and explain why your machine accepts exactly the strings in <span class="arithmatex">\(L\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　狀態記「目前讀到的二進位值除以 5 的餘數」。讀進一個位元 <span class="arithmatex">\(b\)</span>，值從 <span class="arithmatex">\(v\)</span> 變成 <span class="arithmatex">\({2v+b}\)</span>，所以餘數從 <span class="arithmatex">\(r\)</span> 變成 <span class="arithmatex">\({(2r+b)\bmod5}\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({Q=\{q_0,q_1,q_2,q_3,q_4\}}\)</span>（<span class="arithmatex">\(q_r\)</span> 表示餘數是 <span class="arithmatex">\(r\)</span>），<span class="arithmatex">\({\Sigma=\{0,1\}}\)</span>，起始狀態 <span class="arithmatex">\(q_0\)</span>，<span class="arithmatex">\({F=\{q_0\}}\)</span>，<span class="arithmatex">\({\delta(q_r,b)=q_{(2r+b)\bmod5}}\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>讀 0</th>
+<th>讀 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(q_0\)</span></td>
+<td><span class="arithmatex">\(q_0\)</span></td>
+<td><span class="arithmatex">\(q_1\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(q_1\)</span></td>
+<td><span class="arithmatex">\(q_2\)</span></td>
+<td><span class="arithmatex">\(q_3\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(q_2\)</span></td>
+<td><span class="arithmatex">\(q_4\)</span></td>
+<td><span class="arithmatex">\(q_0\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(q_3\)</span></td>
+<td><span class="arithmatex">\(q_1\)</span></td>
+<td><span class="arithmatex">\(q_2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(q_4\)</span></td>
+<td><span class="arithmatex">\(q_3\)</span></td>
+<td><span class="arithmatex">\(q_4\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>為什麼對：用歸納法，讀完字串 <span class="arithmatex">\(w\)</span> 時機器停在 <span class="arithmatex">\(q_r\)</span>，<span class="arithmatex">\(r\)</span> 就是 <span class="arithmatex">\(w\)</span> 的值除以 5 的餘數（每一步都照 <span class="arithmatex">\({v\to2v+b}\)</span> 更新）。所以停在 <span class="arithmatex">\(q_0\)</span> 若且唯若值是 5 的倍數：<span class="arithmatex">\(L\)</span> 裡的字串一定被接受，被接受的一定在 <span class="arithmatex">\(L\)</span> 裡。檢查：1111（值 15）依序經過 <span class="arithmatex">\(q_1\)</span>、<span class="arithmatex">\(q_3\)</span>、<span class="arithmatex">\(q_2\)</span>、<span class="arithmatex">\(q_0\)</span>，被接受。</p>
+<p><strong>答案</strong>：5 個狀態 <span class="arithmatex">\(q_0\)</span> 到 <span class="arithmatex">\(q_4\)</span>（記餘數），<span class="arithmatex">\({q_0}\)</span> 是起始狀態也是唯一的接受狀態，<span class="arithmatex">\({\delta(q_r,b)=q_{(2r+b)\bmod5}}\)</span>。</p>
+</details>
 </div>
 <h3 id="u8-concept">8.2 觀念小考</h3>
 <p>選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。</p>
