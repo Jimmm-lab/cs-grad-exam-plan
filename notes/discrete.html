@@ -5939,6 +5939,28 @@ for i = 1 to 12
 <div class="arithmatex">\[b_n=2^{n-1}+(\sqrt2)^n\left(\tfrac12\cos n\theta+\tfrac{\sqrt7}{14}\sin n\theta\right)\]</div>
 <p><strong>另一種寫法（直接數，不用解特徵方程）</strong>：如果停了 <span class="arithmatex">\(k\)</span> 台汽車，就有 <span class="arithmatex">\(n-3k\)</span> 台機車，一共 <span class="arithmatex">\(n-2k\)</span> 台車；從這 <span class="arithmatex">\(n-2k\)</span> 個位置挑 <span class="arithmatex">\(k\)</span> 個停汽車，有 <span class="arithmatex">\(\binom{n-2k}{k}\)</span> 種。所以 <span class="arithmatex">\(a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}\)</span>，(b) 每台汽車再乘 4 種顏色，<span class="arithmatex">\(b_n=\sum_{k=0}^{\lfloor n/3\rfloor}4^k\binom{n-2k}{k}\)</span>。特徵根不好算時，這也是一個完整的答案。</p>
 </div>
+<div class="vq" data-qid="v-112-q7">
+<div class="exq">
+<p><strong>變化題 112 Q7.</strong> 同樣是停車位的遞迴，這次有三種車：1 格、2 格、3 格。</p>
+<div class="en-q">
+<p>Find a recurrence relation for the number of ways to park motorcycles, compact cars, and buses in a row of <span class="arithmatex">\(n\)</span> spaces if each motorcycle requires one space, each compact car needs two, and each bus needs three. (Vehicles of the same type are identical, and all <span class="arithmatex">\(n\)</span> spaces must be used.) Then use it to find the number of ways for <span class="arithmatex">\({n=8}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　看最後面停的是什麼車：機車佔最後 1 格，前面 <span class="arithmatex">\({n-1}\)</span> 格隨便停，有 <span class="arithmatex">\(a_{n-1}\)</span> 種；小客車佔最後 2 格，有 <span class="arithmatex">\(a_{n-2}\)</span> 種；巴士佔最後 3 格，有 <span class="arithmatex">\(a_{n-3}\)</span> 種。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({a_n=a_{n-1}+a_{n-2}+a_{n-3}}\)</span>（<span class="arithmatex">\({n\ge4}\)</span>）。初始值：</p>
+<ul>
+<li><span class="arithmatex">\({a_1=1}\)</span>：一台機車。</li>
+<li><span class="arithmatex">\({a_2=2}\)</span>：兩台機車，或一台小客車。</li>
+<li><span class="arithmatex">\({a_3=4}\)</span>：三台機車；機車＋小客車、小客車＋機車；一台巴士。</li>
+</ul>
+<p>往下算：</p>
+<div class="arithmatex">\[a_4=7,\ a_5=13,\ a_6=24,\ a_7=44,\ a_8=44+24+13=81\]</div>
+<p>特徵方程 <span class="arithmatex">\({r^3=r^2+r+1}\)</span> 沒有漂亮的根，所以這題只問 <span class="arithmatex">\({n=8}\)</span> 的值。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({a_n=a_{n-1}+a_{n-2}+a_{n-3}}\)</span>，<span class="arithmatex">\({a_1=1}\)</span>、<span class="arithmatex">\({a_2=2}\)</span>、<span class="arithmatex">\({a_3=4}\)</span>；<span class="arithmatex">\({n=8}\)</span> 時有 81 種。</p>
+</details>
+</div>
 <div id="ex-102-q4"></div>
 
 <div class="admonition example">
@@ -5975,6 +5997,28 @@ for i = 1 to 12
 <p><span class="arithmatex">\(a_n={2a_{n-1}+3a_{n-2}}\)</span>，<span class="arithmatex">\(a_1=2\)</span>（機車或空）、<span class="arithmatex">\(a_2=7\)</span>（兩格各是機車或空有 4 種，或一台汽車 3 種）。遞迴和初始值都跟 (b) 一樣，所以答案也一樣。</p>
 <p><strong>答案</strong>：(a) <span class="arithmatex">\(a_n={a_{n-1}+a_{n-2}}\)</span>，<span class="arithmatex">\(a_1=1\)</span>、<span class="arithmatex">\(a_2=2\)</span>，<span class="arithmatex">\(a_n=F_{n+1}\)</span>（上面的公式）；(b)(c) <span class="arithmatex">\(a_n={2a_{n-1}+3a_{n-2}}\)</span>，<span class="arithmatex">\(a_1=2\)</span>、<span class="arithmatex">\(a_2=7\)</span>，<span class="arithmatex">\(a_n=\dfrac{3^{n+1}+(-1)^n}{4}\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-102-q4">
+<div class="exq">
+<p><strong>變化題 102 Q4.</strong> 同樣是機車 1 格、小型車 2 格，這次兩種車都有好幾種顏色。</p>
+<div class="en-q">
+<p>Consider parking motorcycles and compact cars in a row of <span class="arithmatex">\(n\)</span> spaces where each motorcycle requires one space and each compact car needs two. The motorcycles come in three different colors and the compact cars come in four different colors, and we want to use up all the <span class="arithmatex">\(n\)</span> spaces. Find and solve a recurrence relation for the number of ways <span class="arithmatex">\(a_n\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　看最後一台車：機車（3 種顏色）佔最後 1 格，有 <span class="arithmatex">\({3a_{n-1}}\)</span> 種；小型車（4 種顏色）佔最後 2 格，有 <span class="arithmatex">\({4a_{n-2}}\)</span> 種。再解特徵方程。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({a_n=3a_{n-1}+4a_{n-2}}\)</span>（<span class="arithmatex">\({n\ge2}\)</span>），<span class="arithmatex">\({a_0=1}\)</span>（空的一排算一種）、<span class="arithmatex">\({a_1=3}\)</span>。</p>
+<p>特徵方程 <span class="arithmatex">\({r^2-3r-4=0}\)</span>，<span class="arithmatex">\({(r-4)(r+1)=0}\)</span>，<span class="arithmatex">\({r=4}\)</span> 或 <span class="arithmatex">\(-1\)</span>。設 <span class="arithmatex">\({a_n=A\cdot4^n+B(-1)^n}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({a_0=A+B=1}\)</span></li>
+<li><span class="arithmatex">\({a_1=4A-B=3}\)</span></li>
+</ul>
+<p><span class="arithmatex">\({A=\frac45}\)</span>、<span class="arithmatex">\({B=\frac15}\)</span>：</p>
+<div class="arithmatex">\[a_n=\frac{4^{n+1}+(-1)^n}{5}\]</div>
+<p>檢查：<span class="arithmatex">\({a_2=3\cdot3+4\cdot1=13}\)</span>，公式給 <span class="arithmatex">\({\frac{64+1}5=13}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({a_n=3a_{n-1}+4a_{n-2}}\)</span>，<span class="arithmatex">\({a_n=\frac{4^{n+1}+(-1)^n}{5}}\)</span>。</p>
+</details>
+</div>
 <div id="ex-114-q6"></div>
 
 <div class="admonition example">
@@ -6004,6 +6048,23 @@ for i = 1 to 12
 </ul>
 <p><strong>連續兩年考同一個模型</strong>，116 年很可能換成「1 格與 2 格」或「三種長度」，一定要練熟。</p>
 </div>
+<div class="vq" data-qid="v-114-q6">
+<div class="exq">
+<p><strong>變化題 114 Q6.</strong> 同樣是兩個程式排滿 <span class="arithmatex">\(n\)</span> 秒，這次沒有 1 秒的程式：一個要 2 秒、一個要 3 秒。</p>
+<div class="en-q">
+<p>Find a recurrence relation for the number of ways to perform two programs P1 and P2 sequentially for exactly <span class="arithmatex">\(n\)</span> seconds if each process of P1 requires two seconds and each process of P2 requires three seconds. Then find the number of ways for <span class="arithmatex">\({n=12}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　看最後執行的是哪個程式：P1 佔最後 2 秒，有 <span class="arithmatex">\(a_{n-2}\)</span> 種；P2 佔最後 3 秒，有 <span class="arithmatex">\(a_{n-3}\)</span> 種。初始值要小心：1 秒排不滿，<span class="arithmatex">\({a_1=0}\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({a_n=a_{n-2}+a_{n-3}}\)</span>（<span class="arithmatex">\({n\ge3}\)</span>），<span class="arithmatex">\({a_0=1}\)</span>、<span class="arithmatex">\({a_1=0}\)</span>、<span class="arithmatex">\({a_2=1}\)</span>。往下算：</p>
+<div class="arithmatex">\[a_3=1,\ a_4=1,\ a_5=2,\ a_6=2,\ a_7=3,\ a_8=4\]</div>
+<div class="arithmatex">\[a_9=5,\ a_{10}=7,\ a_{11}=9,\ a_{12}=12\]</div>
+<p>直接數也可以：P1 跑 <span class="arithmatex">\(x\)</span> 次、P2 跑 <span class="arithmatex">\(y\)</span> 次，<span class="arithmatex">\({2x+3y=12}\)</span> 的解是 <span class="arithmatex">\({(6,0)}\)</span>、<span class="arithmatex">\({(3,2)}\)</span>、<span class="arithmatex">\({(0,4)}\)</span>，排順序各有 1、<span class="arithmatex">\({\binom52=10}\)</span>、1 種，合計 12。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({a_n=a_{n-2}+a_{n-3}}\)</span>，<span class="arithmatex">\({a_0=1}\)</span>、<span class="arithmatex">\({a_1=0}\)</span>、<span class="arithmatex">\({a_2=1}\)</span>；<span class="arithmatex">\({n=12}\)</span> 時有 12 種。</p>
+</details>
+</div>
 <div id="ex-111-q6"></div>
 
 <div class="admonition example">
@@ -6030,6 +6091,24 @@ for i = 1 to 12
 <p>(b) 最後一位固定是 0，前 <span class="arithmatex">\(n-1\)</span> 位只要沒有連續 1。把 0 和 1 對調，就是 (a) 長度 <span class="arithmatex">\(n-1\)</span> 的情形，所以 <span class="arithmatex">\(b_n=F_{n+1}\)</span>（(a) 的 <span class="arithmatex">\(F_{n+2}\)</span> 把 <span class="arithmatex">\(n\)</span> 換成 <span class="arithmatex">\(n-1\)</span>），遞迴 <span class="arithmatex">\(b_n={b_{n-1}+b_{n-2}}\)</span>，<span class="arithmatex">\(b_1=1\)</span>、<span class="arithmatex">\(b_2=2\)</span>。</p>
 <p><strong>(b) 的遞迴直接從結尾看</strong>：最後一位是 0。倒數第二位是 0 → 前 <span class="arithmatex">\(n-1\)</span> 位本身就是「沒有連續 1、結尾是 0」的字串，有 <span class="arithmatex">\(b_{n-1}\)</span> 個；倒數第二位是 1 → 倒數第三位一定是 0，前 <span class="arithmatex">\(n-2\)</span> 位是「沒有連續 1、結尾是 0」的字串，有 <span class="arithmatex">\(b_{n-2}\)</span> 個。</p>
 <p><strong>(b) 的公式</strong>：<span class="arithmatex">\(b_n=F_{n+1}\)</span>，所以 <span class="arithmatex">\(b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-111-q6">
+<div class="exq">
+<p><strong>變化題 111 Q6.</strong> 同樣是「沒有連續兩個 0」的字串，換成三進位（0、1、2）。</p>
+<div class="en-q">
+<p>(a) For <span class="arithmatex">\({n\ge1}\)</span>, let <span class="arithmatex">\(a_n\)</span> count the number of ternary strings (using the digits 0, 1, 2) of length <span class="arithmatex">\(n\)</span>, where there are no consecutive 0's. Find and solve a recurrence relation for <span class="arithmatex">\(a_n\)</span>.</p>
+<p>(b) Find <span class="arithmatex">\(a_6\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　看最後一個字元：是 1 或 2，前面 <span class="arithmatex">\({n-1}\)</span> 個只要符合條件就好，有 <span class="arithmatex">\({2a_{n-1}}\)</span> 種；是 0，倒數第二個一定是 1 或 2，再往前 <span class="arithmatex">\({n-2}\)</span> 個符合條件就好，有 <span class="arithmatex">\({2a_{n-2}}\)</span> 種。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({a_n=2a_{n-1}+2a_{n-2}}\)</span>（<span class="arithmatex">\({n\ge3}\)</span>），<span class="arithmatex">\({a_1=3}\)</span>、<span class="arithmatex">\({a_2=8}\)</span>（9 個裡扣掉 00）。補上 <span class="arithmatex">\({a_0=1}\)</span> 也符合 <span class="arithmatex">\({a_2=2a_1+2a_0}\)</span>。</p>
+<p>特徵方程 <span class="arithmatex">\({r^2-2r-2=0}\)</span>，<span class="arithmatex">\({r=1\pm\sqrt3}\)</span>。設 <span class="arithmatex">\({a_n=A(1+\sqrt3)^n+B(1-\sqrt3)^n}\)</span>，用 <span class="arithmatex">\({a_0=1}\)</span>、<span class="arithmatex">\({a_1=3}\)</span>：<span class="arithmatex">\({A+B=1}\)</span>，<span class="arithmatex">\({(A+B)+\sqrt3(A-B)=3}\)</span>，所以 <span class="arithmatex">\({A-B=\frac2{\sqrt3}}\)</span>：</p>
+<div class="arithmatex">\[a_n=\frac{(2+\sqrt3)(1+\sqrt3)^n-(2-\sqrt3)(1-\sqrt3)^n}{2\sqrt3}\]</div>
+<p>(b) 用遞迴算比較快：<span class="arithmatex">\({a_3=22}\)</span>、<span class="arithmatex">\({a_4=60}\)</span>、<span class="arithmatex">\({a_5=164}\)</span>、<span class="arithmatex">\({a_6=448}\)</span>。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({a_n=2a_{n-1}+2a_{n-2}}\)</span>，解如上；(b) <span class="arithmatex">\({a_6=448}\)</span>。</p>
+</details>
 </div>
 <h4 id="_40">用「字」拼成的字串：看最後一個字</h4>
 <p><span class="arithmatex">\(\Sigma=\{0,1\}\)</span> 是字母表，<span class="arithmatex">\(\Sigma^*\)</span> 是所有 0/1 字串（包含空字串）。給一個字串的集合 <span class="arithmatex">\(A\)</span>（裡面的字串叫「字」），<span class="arithmatex">\(A^*\)</span> 是<strong>把 <span class="arithmatex">\(A\)</span> 的字任意接起來</strong>得到的所有字串，接 0 個字就是空字串。</p>
@@ -6100,6 +6179,26 @@ for i = 1 to 12
 <p><span class="arithmatex">\(n=1\)</span> 時只有字串「1」，是奇數，<span class="arithmatex">\(b_1=0\)</span>；公式給 <span class="arithmatex">\({(2-2)}/3=0\)</span>，也對，所以公式對 <span class="arithmatex">\(n\ge1\)</span> 都成立。</p>
 <p>如果把 exactly divided by 2 讀成「被 2 整除、但不被 4 整除」，就是二進位結尾 10，只剩最後一個字是「10」的情況：<span class="arithmatex">\(a_{n-2}=\frac{2^{n-1}+(-1)^n}{3}\)</span>（<span class="arithmatex">\(n\ge2\)</span>）。考試時寫清楚你採用的讀法。</p>
 <p><strong>答案</strong>：(a) <span class="arithmatex">\(a_n={a_{n-1}+2a_{n-2}}\)</span>，<span class="arithmatex">\(a_n=\dfrac{2^{n+1}+(-1)^n}3\)</span>；(b) <span class="arithmatex">\(b_n=\dfrac{2^n+2(-1)^n}3\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-107-q3">
+<div class="exq">
+<p><strong>變化題 107 Q3.</strong> 同樣是數 <span class="arithmatex">\(A^*\)</span> 裡的字串，換成 <span class="arithmatex">\({A=\{0,10,11\}}\)</span>，再問結尾是 1 的有幾個。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({\Sigma=\{0,1\}}\)</span> be an alphabet and <span class="arithmatex">\({A=\{0,10,11\}}\)</span> be a subset of <span class="arithmatex">\(\Sigma^*\)</span>.</p>
+<p>(a) For each integer <span class="arithmatex">\({n\ge1}\)</span>, let <span class="arithmatex">\(a_n\)</span> be the number of strings in <span class="arithmatex">\(A^*\)</span> of length <span class="arithmatex">\(n\)</span>. Find and solve a recurrence relation for <span class="arithmatex">\(a_n\)</span>.</p>
+<p>(b) For each integer <span class="arithmatex">\({n\ge1}\)</span>, let <span class="arithmatex">\(c_n\)</span> be the number of strings in <span class="arithmatex">\(A^*\)</span> which are of length <span class="arithmatex">\(n\)</span> and represent odd numbers when we regard each of the strings as a binary number. Find <span class="arithmatex">\(c_n\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 0、10、11 沒有哪一個是另一個的開頭（前綴碼），所以 <span class="arithmatex">\(A^*\)</span> 裡的字串只有一種拆法，數字串就是數拆法：看最後一個字是 0（1 個字元），還是 10、11（2 個字元）。(b) 二進位是奇數，就是最後一個字元是 1，也就是最後一個字是 11。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({a_n=a_{n-1}+2a_{n-2}}\)</span>，<span class="arithmatex">\({a_1=1}\)</span>（0）、<span class="arithmatex">\({a_2=3}\)</span>（00、10、11）。特徵方程 <span class="arithmatex">\({r^2-r-2=0}\)</span>，<span class="arithmatex">\({r=2}\)</span> 或 <span class="arithmatex">\(-1\)</span>。設 <span class="arithmatex">\({a_n=A\cdot2^n+B(-1)^n}\)</span>：<span class="arithmatex">\({2A-B=1}\)</span>、<span class="arithmatex">\({4A+B=3}\)</span>，<span class="arithmatex">\({A=\frac23}\)</span>、<span class="arithmatex">\({B=\frac13}\)</span>：</p>
+<div class="arithmatex">\[a_n=\frac{2^{n+1}+(-1)^n}{3}\]</div>
+<p>(b) 最後一個字是 11：拿掉它，前面是 <span class="arithmatex">\(A^*\)</span> 裡長度 <span class="arithmatex">\({n-2}\)</span> 的任意字串，所以 <span class="arithmatex">\({c_n=a_{n-2}}\)</span>（<span class="arithmatex">\({n\ge3}\)</span>），<span class="arithmatex">\({c_1=0}\)</span>、<span class="arithmatex">\({c_2=1}\)</span>。代 (a) 的公式：</p>
+<div class="arithmatex">\[c_n=a_{n-2}=\frac{2^{n-1}+(-1)^{n}}{3}\]</div>
+<p><span class="arithmatex">\({n=1,2}\)</span> 時公式給 0、1，也對。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({a_n=\frac{2^{n+1}+(-1)^n}{3}}\)</span>；(b) <span class="arithmatex">\({c_n=\frac{2^{n-1}+(-1)^n}{3}}\)</span>。</p>
+</details>
 </div>
 <h4 id="_41">常見模型：看到題目先對照</h4>
 <p>用到 <span class="arithmatex">\(a_{n-1}\)</span> 到 <span class="arithmatex">\(a_{n-k}\)</span> 的遞迴，要給 <strong><span class="arithmatex">\(k\)</span> 個初始值</strong>。</p>
@@ -6210,6 +6309,26 @@ for i = 1 to 12
 <p><span class="arithmatex">\(a_n={A\cos\frac{n\pi}2+B\sin\frac{n\pi}2}\)</span>。代 <span class="arithmatex">\(n=0\)</span>：<span class="arithmatex">\(\cos0=1\)</span>、<span class="arithmatex">\(\sin0=0\)</span>，得 <span class="arithmatex">\(A=1\)</span>；代 <span class="arithmatex">\(n=1\)</span>：<span class="arithmatex">\(\cos\frac\pi2=0\)</span>、<span class="arithmatex">\(\sin\frac\pi2=1\)</span>，得 <span class="arithmatex">\(B=5\)</span>。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\(a_n={\cos\frac{n\pi}{2}+5\sin\frac{n\pi}{2}}\)</span>。<span class="arithmatex">\(\cos\frac{n\pi}2\)</span> 依序是 <span class="arithmatex">\(1,0,-1,0\)</span>、<span class="arithmatex">\(\sin\frac{n\pi}2\)</span> 依序是 <span class="arithmatex">\(0,1,0,-1\)</span>，每 4 項循環，所以數列是 <span class="arithmatex">\(1,5,-1,-5,1,5,\dots\)</span>（跟直接用 <span class="arithmatex">\(a_{n+2}=-a_n\)</span> 算的一樣）。</p>
 </div>
+<div class="vq" data-qid="v-113-q9">
+<div class="exq">
+<p><strong>變化題 113 Q9.</strong> 同樣是特徵根是虛數的遞迴，換成 <span class="arithmatex">\({a_{n+2}+4a_n=0}\)</span>。</p>
+<div class="en-q">
+<p>Solve the recurrence relation, <span class="arithmatex">\({a_{n+2}+4a_n=0}\)</span>, <span class="arithmatex">\({n\ge0}\)</span>, <span class="arithmatex">\({a_0=2}\)</span>, <span class="arithmatex">\({a_1=6}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　特徵方程 <span class="arithmatex">\({r^2+4=0}\)</span>，<span class="arithmatex">\({r=\pm2i}\)</span>：長度 2、角度 <span class="arithmatex">\(\frac\pi2\)</span>。實數形式是 <span class="arithmatex">\({a_n=2^n\left(A\cos\frac{n\pi}2+B\sin\frac{n\pi}2\right)}\)</span>，再代初始值。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({r=\pm2i=2\left(\cos\frac\pi2\pm i\sin\frac\pi2\right)}\)</span>，所以</p>
+<div class="arithmatex">\[a_n=2^n\left(A\cos\frac{n\pi}{2}+B\sin\frac{n\pi}{2}\right)\]</div>
+<ul>
+<li><span class="arithmatex">\({n=0}\)</span>：<span class="arithmatex">\({a_0=A=2}\)</span>。</li>
+<li><span class="arithmatex">\({n=1}\)</span>：<span class="arithmatex">\({a_1=2(A\cdot0+B\cdot1)=2B=6}\)</span>，<span class="arithmatex">\({B=3}\)</span>。</li>
+</ul>
+<p>數列是 <span class="arithmatex">\({2,6,-8,-24,32,96,\dots}\)</span>，每兩項乘 <span class="arithmatex">\(-4\)</span>，跟直接用 <span class="arithmatex">\({a_{n+2}=-4a_n}\)</span> 算的一樣。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({a_n=2^n\left(2\cos\frac{n\pi}{2}+3\sin\frac{n\pi}{2}\right)}\)</span>。</p>
+</details>
+</div>
 <div id="ex-111-q7"></div>
 
 <div class="admonition example">
@@ -6281,6 +6400,34 @@ for i = 1 to 12
 <p><strong>日期怎麼加</strong>：8 週是 56 天。12/27 到 12/31 是 4 天，剩 52 天；1 月有 31 天，剩 21 天，落在 2 月 21 日。</p>
 <p>（數值變成負的，代表這個模型只是近似。解題時寫出你的判斷即可。）</p>
 </div>
+<div class="vq" data-qid="v-111-q7">
+<div class="exq">
+<p><strong>變化題 111 Q7.</strong> 同樣是機率的二階遞迴，係數換成 0.24，特徵根剛好是漂亮的小數。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\(q_n\)</span> denote the probability that at least one case is reported during the <span class="arithmatex">\(n\)</span>th week after the first recorded case. The records provide evidence that <span class="arithmatex">\({q_n=q_{n-1}-(0.24)q_{n-2}}\)</span>, where <span class="arithmatex">\({n\ge2}\)</span>, with <span class="arithmatex">\({q_0=0}\)</span> and <span class="arithmatex">\({q_1=1}\)</span>.</p>
+<p>(a) Solve the recurrence relation for <span class="arithmatex">\(q_n\)</span>.</p>
+<p>(b) Find the first week <span class="arithmatex">\(n\)</span> in which <span class="arithmatex">\(q_n\)</span> is less than 0.01.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　特徵方程 <span class="arithmatex">\({r^2-r+0.24=0}\)</span>。兩個根都小於 1，<span class="arithmatex">\(q_n\)</span> 最後會趨近 0。(b) 用 (a) 的公式一週一週代，或直接照遞迴算，看哪一週第一次小於 0.01。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({r=\frac{1\pm\sqrt{1-0.96}}2=\frac{1\pm0.2}2}\)</span>，<span class="arithmatex">\({r=0.6}\)</span> 或 0.4。設 <span class="arithmatex">\({q_n=A(0.6)^n+B(0.4)^n}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({q_0=A+B=0}\)</span></li>
+<li><span class="arithmatex">\({q_1=0.6A+0.4B=1}\)</span></li>
+</ul>
+<p><span class="arithmatex">\({0.2A=1}\)</span>，<span class="arithmatex">\({A=5}\)</span>、<span class="arithmatex">\({B=-5}\)</span>：</p>
+<div class="arithmatex">\[q_n=5\left(0.6^n-0.4^n\right)\]</div>
+<p>(b) <span class="arithmatex">\(0.4^n\)</span> 很快就小到可以不管，主要看 <span class="arithmatex">\({5\cdot0.6^n}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({n=12}\)</span>：<span class="arithmatex">\({0.6^{12}\approx0.002177}\)</span>、<span class="arithmatex">\({0.4^{12}\approx0.000017}\)</span>，<span class="arithmatex">\({q_{12}\approx0.0108}\)</span>，還大於 0.01。</li>
+<li><span class="arithmatex">\({n=13}\)</span>：<span class="arithmatex">\({0.6^{13}\approx0.001306}\)</span>、<span class="arithmatex">\({0.4^{13}\approx0.000007}\)</span>，<span class="arithmatex">\({q_{13}\approx0.0065}\)</span>，小於 0.01。</li>
+</ul>
+<p><span class="arithmatex">\({q_1=q_2=1}\)</span>，之後一直變小，所以第一次小於 0.01 是第 13 週。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({q_n=5(0.6^n-0.4^n)}\)</span>；(b) 第 13 週（<span class="arithmatex">\({n=13}\)</span>）。</p>
+</details>
+</div>
 <h3 id="u4-3">4.3 非齊次遞迴</h3>
 <p><span class="arithmatex">\(a_n=c_1a_{n-1}+c_2a_{n-2}+f(n)\)</span> → 通解 ＝ 齊次解 ＋ 一個特解。</p>
 <table>
@@ -6339,6 +6486,31 @@ for i = 1 to 12
 <div class="arithmatex">\[b_n=\frac{3^{n+1}-4^{n+1}+6n+5}{4}\]</div>
 <p><strong>注意</strong>：<span class="arithmatex">\(b_2=\frac{27-64+12+5}{4}=-5\lt0\)</span>，<span class="arithmatex">\(a_2^2\)</span> 不可能是負數，所以這題在實數範圍其實無解。考試時寫出 <span class="arithmatex">\(b_n\)</span> 的公式，並註明 <span class="arithmatex">\(a_n=\pm\sqrt{b_n}\)</span> 只在 <span class="arithmatex">\(b_n\ge0\)</span> 時有意義，就能拿到換元與求解的分數。</p>
 </div>
+<div class="vq" data-qid="v-114-q9">
+<div class="exq">
+<p><strong>變化題 114 Q9.</strong> 同樣是遞迴裡出現 <span class="arithmatex">\(a_n^2\)</span> 的非齊次遞迴，換了係數、右邊和初始值。</p>
+<div class="en-q">
+<p>Solve the following recurrence relation for <span class="arithmatex">\({n\ge0}\)</span>, where <span class="arithmatex">\({a_0=1}\)</span>, <span class="arithmatex">\({a_1=2}\)</span>, and <span class="arithmatex">\({a_n\gt0}\)</span> for all <span class="arithmatex">\(n\)</span>.</p>
+<div class="arithmatex">\[a_{n+2}^2-5a_{n+1}^2+6a_n^2=4n\]</div>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　令 <span class="arithmatex">\({b_n=a_n^2}\)</span>，就變成一般的非齊次遞迴 <span class="arithmatex">\({b_{n+2}-5b_{n+1}+6b_n=4n}\)</span>：齊次解加特解。右邊是一次式，特徵根 2、3 都不是 1，特解猜 <span class="arithmatex">\({cn+d}\)</span>。最後 <span class="arithmatex">\({a_n=\sqrt{b_n}}\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({b_0=1}\)</span>、<span class="arithmatex">\({b_1=4}\)</span>。齊次：<span class="arithmatex">\({r^2-5r+6=0}\)</span>，<span class="arithmatex">\({r=2}\)</span> 或 3。</p>
+<p>特解 <span class="arithmatex">\({cn+d}\)</span> 代進去：</p>
+<div class="arithmatex">\[c(n+2)+d-5\bigl(c(n+1)+d\bigr)+6(cn+d)=2cn+(2d-3c)=4n\]</div>
+<p><span class="arithmatex">\({c=2}\)</span>，<span class="arithmatex">\({2d-6=0}\)</span>，<span class="arithmatex">\({d=3}\)</span>。設 <span class="arithmatex">\({b_n=A\cdot2^n+B\cdot3^n+2n+3}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({b_0=A+B+3=1}\)</span>，<span class="arithmatex">\({A+B=-2}\)</span></li>
+<li><span class="arithmatex">\({b_1=2A+3B+5=4}\)</span>，<span class="arithmatex">\({2A+3B=-1}\)</span></li>
+</ul>
+<p><span class="arithmatex">\({B=3}\)</span>、<span class="arithmatex">\({A=-5}\)</span>：</p>
+<div class="arithmatex">\[b_n=3^{n+1}-5\cdot2^n+2n+3\]</div>
+<p>檢查：<span class="arithmatex">\({b_2=27-20+4+3=14}\)</span>，遞迴給 <span class="arithmatex">\({5\cdot4-6\cdot1+0=14}\)</span>。<span class="arithmatex">\({a_n\gt0}\)</span>，取正的平方根。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({a_n=\sqrt{3^{n+1}-5\cdot2^n+2n+3}}\)</span>。</p>
+</details>
+</div>
 <h4 id="_42">右邊撞到特徵根：完整的例子</h4>
 <p>上面的表說「若 <span class="arithmatex">\(k\)</span> 是特徵根，改猜 <span class="arithmatex">\(Ank^n\)</span>」。這裡用一個例子把整個過程做一次，看清楚為什麼要乘 <span class="arithmatex">\(n\)</span>。</p>
 <p><strong>例子</strong>：<span class="arithmatex">\(a_n={3a_{n-1}+3^n}\)</span>，<span class="arithmatex">\(a_0=1\)</span>。</p>
@@ -6379,6 +6551,27 @@ for i = 1 to 12
 <p>兩式相減 <span class="arithmatex">\(2B=120\)</span>，<span class="arithmatex">\(B=60\)</span>、<span class="arithmatex">\(A=2940\)</span>。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\(a_n={2940+60\cdot3^n+180n}\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-110-q6">
+<div class="exq">
+<p><strong>變化題 110 Q6.</strong> 同樣是右邊是常數、而且 1 是特徵根的非齊次遞迴。</p>
+<div class="en-q">
+<p>Solve the recurrence relation <span class="arithmatex">\({a_{n+2}-3a_{n+1}+2a_n=50}\)</span>, <span class="arithmatex">\({n\ge0}\)</span>, <span class="arithmatex">\({a_0=100}\)</span>, <span class="arithmatex">\({a_1=120}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　特徵根是 1 和 2。右邊是常數（看成 <span class="arithmatex">\({50\cdot1^n}\)</span>），1 剛好是特徵根，特解不能猜常數，要猜 <span class="arithmatex">\(cn\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({r^2-3r+2=0}\)</span>，<span class="arithmatex">\({r=1}\)</span> 或 2，齊次解 <span class="arithmatex">\({A+B\cdot2^n}\)</span>。</p>
+<p>特解 <span class="arithmatex">\(cn\)</span>：<span class="arithmatex">\({c(n+2)-3c(n+1)+2cn=-c=50}\)</span>，<span class="arithmatex">\({c=-50}\)</span>。（猜常數 <span class="arithmatex">\(c\)</span> 的話，<span class="arithmatex">\({c-3c+2c=0}\)</span>，不可能等於 50，所以要乘 <span class="arithmatex">\(n\)</span>。）</p>
+<p>設 <span class="arithmatex">\({a_n=A+B\cdot2^n-50n}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({a_0=A+B=100}\)</span></li>
+<li><span class="arithmatex">\({a_1=A+2B-50=120}\)</span>，<span class="arithmatex">\({A+2B=170}\)</span></li>
+</ul>
+<p><span class="arithmatex">\({B=70}\)</span>、<span class="arithmatex">\({A=30}\)</span>。檢查：<span class="arithmatex">\({a_2=3\cdot120-2\cdot100+50=210}\)</span>，公式給 <span class="arithmatex">\({30+280-100=210}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({a_n=30+70\cdot2^n-50n}\)</span>。</p>
+</details>
+</div>
 <div id="ex-100-q3"></div>
 
 <div class="admonition example">
@@ -6405,6 +6598,29 @@ for i = 1 to 12
 <p>兩式相加 <span class="arithmatex">\(3A=\frac73\)</span>，<span class="arithmatex">\(A=\frac79\)</span>、<span class="arithmatex">\(B=\frac29\)</span>：</p>
 <div class="arithmatex">\[\begin{aligned}g_n&amp;=\frac79\cdot2^n+\frac29(-1)^n+\frac n3(-1)^n\\&amp;=\frac{7\cdot2^n+(3n+2)(-1)^n}{9}\end{aligned}\]</div>
 <p><strong>答案</strong>：<span class="arithmatex">\(g_n=\dfrac{7\cdot2^n+(3n+2)(-1)^n}{9}\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-100-q3">
+<div class="exq">
+<p><strong>變化題 100 Q3.</strong> 同樣是右邊撞到特徵根的非齊次遞迴，這次撞到的是 3。</p>
+<div class="en-q">
+<p>Let the sequence of numbers <span class="arithmatex">\({g_0,g_1,\dots,g_n,\dots}\)</span> be defined by <span class="arithmatex">\({g_0=2}\)</span>, <span class="arithmatex">\({g_1=0}\)</span> and, for every <span class="arithmatex">\({n\gt1}\)</span>, <span class="arithmatex">\({g_n=g_{n-1}+6g_{n-2}+5\cdot3^n}\)</span>. Express <span class="arithmatex">\(g_n\)</span> in terms of <span class="arithmatex">\(n\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　特徵方程 <span class="arithmatex">\({r^2-r-6=0}\)</span>，<span class="arithmatex">\({r=3}\)</span> 或 <span class="arithmatex">\(-2\)</span>。右邊 <span class="arithmatex">\({5\cdot3^n}\)</span> 的 3 是特徵根，特解要猜 <span class="arithmatex">\({Cn\cdot3^n}\)</span>，不能只猜 <span class="arithmatex">\({C\cdot3^n}\)</span>。</p>
+<p><strong>詳解</strong>　齊次解 <span class="arithmatex">\({A\cdot3^n+B(-2)^n}\)</span>。特解 <span class="arithmatex">\({Cn\cdot3^n}\)</span> 代進去，兩邊除以 <span class="arithmatex">\(3^{n-2}\)</span>：</p>
+<div class="arithmatex">\[9Cn=3C(n-1)+6C(n-2)+45=9Cn-15C+45\]</div>
+<p><span class="arithmatex">\({C=3}\)</span>，特解是 <span class="arithmatex">\({3n\cdot3^n=n\cdot3^{n+1}}\)</span>。設 <span class="arithmatex">\({g_n=A\cdot3^n+B(-2)^n+n\cdot3^{n+1}}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({g_0=A+B=2}\)</span></li>
+<li><span class="arithmatex">\({g_1=3A-2B+9=0}\)</span>，<span class="arithmatex">\({3A-2B=-9}\)</span></li>
+</ul>
+<p><span class="arithmatex">\({B=3}\)</span>、<span class="arithmatex">\({A=-1}\)</span>：</p>
+<div class="arithmatex">\[g_n=-3^n+3(-2)^n+n\cdot3^{n+1}=(3n-1)3^n+3(-2)^n\]</div>
+<p>檢查：<span class="arithmatex">\({g_2=0+12+45=57}\)</span>，公式給 <span class="arithmatex">\({5\cdot9+12=57}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({g_n=(3n-1)3^n+3(-2)^n}\)</span>。</p>
+</details>
 </div>
 <div id="ex-103-q3"></div>
 
@@ -6447,6 +6663,32 @@ for i = 1 to 12
 <p>兩式相減 <span class="arithmatex">\(\frac13B=\frac53\)</span>，<span class="arithmatex">\(B=5\)</span>、<span class="arithmatex">\(A=3\)</span>。</p>
 <p><strong>答案</strong>：(a) <span class="arithmatex">\(a_n={6(-1)^n-5(-2)^n}\)</span>；(b) <span class="arithmatex">\(a_n={(1-n)5^n}\)</span>；(c) <span class="arithmatex">\(a_n={3(-1)^n+5{\left(-\frac23\right)}^n+n+2}\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-103-q3">
+<div class="exq">
+<p><strong>變化題 103 Q3.</strong> 同樣三種遞迴：相異根、重根、右邊是一次式（<span class="arithmatex">\(a_n\)</span> 前面的係數不是 1）。</p>
+<div class="en-q">
+<p>Solve the following recurrence relations:</p>
+<p>(a) <span class="arithmatex">\({a_n-a_{n-1}-12a_{n-2}=0}\)</span>, <span class="arithmatex">\({n\ge2}\)</span>, <span class="arithmatex">\({a_0=2}\)</span>, <span class="arithmatex">\({a_1=1}\)</span></p>
+<p>(b) <span class="arithmatex">\({a_n-6a_{n-1}+9a_{n-2}=0}\)</span>, <span class="arithmatex">\({n\ge2}\)</span>, <span class="arithmatex">\({a_0=2}\)</span>, <span class="arithmatex">\({a_1=3}\)</span></p>
+<p>(c) <span class="arithmatex">\({2a_n+3a_{n-1}+a_{n-2}=6n+7}\)</span>, <span class="arithmatex">\({n\ge2}\)</span>, <span class="arithmatex">\({a_0=5}\)</span>, <span class="arithmatex">\({a_1=1}\)</span></p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 特徵根 4、<span class="arithmatex">\(-3\)</span>。(b) 重根 3，解是 <span class="arithmatex">\({(A+Bn)3^n}\)</span>。(c) 特徵方程 <span class="arithmatex">\({2r^2+3r+1=0}\)</span>，根是 <span class="arithmatex">\(-\frac12\)</span>、<span class="arithmatex">\(-1\)</span>，都不是 1，特解猜 <span class="arithmatex">\({cn+d}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({r^2-r-12=(r-4)(r+3)}\)</span>，<span class="arithmatex">\({a_n=A\cdot4^n+B(-3)^n}\)</span>。<span class="arithmatex">\({A+B=2}\)</span>、<span class="arithmatex">\({4A-3B=1}\)</span>，<span class="arithmatex">\({A=B=1}\)</span>：<span class="arithmatex">\({a_n=4^n+(-3)^n}\)</span>。</p>
+<p>(b) <span class="arithmatex">\({r^2-6r+9=(r-3)^2}\)</span>，<span class="arithmatex">\({a_n=(A+Bn)3^n}\)</span>。<span class="arithmatex">\({A=2}\)</span>；<span class="arithmatex">\({3(A+B)=3}\)</span>，<span class="arithmatex">\({B=-1}\)</span>：<span class="arithmatex">\({a_n=(2-n)3^n}\)</span>。</p>
+<p>(c) <span class="arithmatex">\({2r^2+3r+1=(2r+1)(r+1)}\)</span>，齊次解 <span class="arithmatex">\({A\left(-\frac12\right)^n+B(-1)^n}\)</span>。特解 <span class="arithmatex">\({cn+d}\)</span>：</p>
+<div class="arithmatex">\[2(cn+d)+3\bigl(c(n-1)+d\bigr)+c(n-2)+d=6cn+(6d-5c)=6n+7\]</div>
+<p><span class="arithmatex">\({c=1}\)</span>，<span class="arithmatex">\({6d-5=7}\)</span>，<span class="arithmatex">\({d=2}\)</span>。代初始值：</p>
+<ul>
+<li><span class="arithmatex">\({a_0=A+B+2=5}\)</span>，<span class="arithmatex">\({A+B=3}\)</span></li>
+<li><span class="arithmatex">\({a_1=-\frac A2-B+3=1}\)</span>，<span class="arithmatex">\({\frac A2+B=2}\)</span></li>
+</ul>
+<p><span class="arithmatex">\({A=2}\)</span>、<span class="arithmatex">\({B=1}\)</span>。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({a_n=4^n+(-3)^n}\)</span>；(b) <span class="arithmatex">\({a_n=(2-n)3^n}\)</span>；(c) <span class="arithmatex">\({a_n=2\left(-\frac12\right)^n+(-1)^n+n+2}\)</span>。</p>
+</details>
+</div>
 <div id="ex-104-q5"></div>
 
 <div class="admonition example">
@@ -6487,6 +6729,35 @@ for i = 1 to 12
 </ul>
 <p><span class="arithmatex">\(a_n={(\sqrt2)^n\left(\cos\frac{3n\pi}4+2\sin\frac{3n\pi}4\right)}\)</span>。</p>
 <p><strong>答案</strong>：(a) <span class="arithmatex">\(a_n={-2^n-2(-1)^n}\)</span>；(b) <span class="arithmatex">\(a_n={-2^n+(n+1)(-2)^n}\)</span>；(c) <span class="arithmatex">\(a_n={3\cdot5^n+7^{n+1}}\)</span>；(d) <span class="arithmatex">\(a_n={(\sqrt2)^n\left(\cos\frac{3n\pi}4+2\sin\frac{3n\pi}4\right)}\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-104-q5">
+<div class="exq">
+<p><strong>變化題 104 Q5.</strong> 同樣四種遞迴：相異根、三階有重根、一階非齊次、複數根（答案只能有實數）。</p>
+<div class="en-q">
+<p>Solve the following recurrence relations:</p>
+<p>(a) <span class="arithmatex">\({a_n=2a_{n-1}+3a_{n-2}}\)</span>, <span class="arithmatex">\({n\ge2}\)</span>, <span class="arithmatex">\({a_0=1}\)</span>, <span class="arithmatex">\({a_1=7}\)</span></p>
+<p>(b) <span class="arithmatex">\({a_n-3a_{n-1}+4a_{n-3}=0}\)</span>, <span class="arithmatex">\({n\ge3}\)</span>, <span class="arithmatex">\({a_0=2}\)</span>, <span class="arithmatex">\({a_1=3}\)</span>, <span class="arithmatex">\({a_2=13}\)</span></p>
+<p>(c) <span class="arithmatex">\({a_n-3a_{n-1}=4(5^n)}\)</span>, <span class="arithmatex">\({n\ge1}\)</span>, <span class="arithmatex">\({a_0=6}\)</span></p>
+<p>(d) <span class="arithmatex">\({a_n-2a_{n-1}+4a_{n-2}=0}\)</span>, <span class="arithmatex">\({n\ge2}\)</span>, <span class="arithmatex">\({a_0=1}\)</span>, <span class="arithmatex">\({a_1=3}\)</span>. Note that the solutions should contain real numbers only.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 特徵根 3、<span class="arithmatex">\(-1\)</span>。(b) <span class="arithmatex">\({r^3-3r^2+4=0}\)</span>，試 <span class="arithmatex">\({r=-1}\)</span>、2：<span class="arithmatex">\({(r+1)(r-2)^2}\)</span>。(c) 齊次根 3，右邊的 5 沒有撞到，特解猜 <span class="arithmatex">\({C\cdot5^n}\)</span>。(d) <span class="arithmatex">\({r=1\pm\sqrt3\,i}\)</span>，寫成 <span class="arithmatex">\({2\left(\cos\frac\pi3\pm i\sin\frac\pi3\right)}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({a_n=A\cdot3^n+B(-1)^n}\)</span>，<span class="arithmatex">\({A+B=1}\)</span>、<span class="arithmatex">\({3A-B=7}\)</span>，<span class="arithmatex">\({A=2}\)</span>、<span class="arithmatex">\({B=-1}\)</span>：<span class="arithmatex">\({a_n=2\cdot3^n-(-1)^n}\)</span>。</p>
+<p>(b) <span class="arithmatex">\({a_n=A(-1)^n+(B+Cn)2^n}\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\({a_0}\)</span>：<span class="arithmatex">\({A+B=2}\)</span></li>
+<li><span class="arithmatex">\({a_1}\)</span>：<span class="arithmatex">\({-A+2B+2C=3}\)</span></li>
+<li><span class="arithmatex">\({a_2}\)</span>：<span class="arithmatex">\({A+4B+8C=13}\)</span></li>
+</ul>
+<p>把 <span class="arithmatex">\({A=2-B}\)</span> 代進後兩式：<span class="arithmatex">\({3B+2C=5}\)</span>、<span class="arithmatex">\({3B+8C=11}\)</span>，所以 <span class="arithmatex">\({C=1}\)</span>、<span class="arithmatex">\({B=1}\)</span>、<span class="arithmatex">\({A=1}\)</span>：<span class="arithmatex">\({a_n=(-1)^n+(n+1)2^n}\)</span>。</p>
+<p>(c) 特解 <span class="arithmatex">\({C\cdot5^n}\)</span>：<span class="arithmatex">\({C\cdot5^n-3C\cdot5^{n-1}=4\cdot5^n}\)</span>，<span class="arithmatex">\({C\left(1-\frac35\right)=4}\)</span>，<span class="arithmatex">\({C=10}\)</span>。<span class="arithmatex">\({a_n=A\cdot3^n+10\cdot5^n}\)</span>，<span class="arithmatex">\({a_0=A+10=6}\)</span>，<span class="arithmatex">\({A=-4}\)</span>：<span class="arithmatex">\({a_n=2\cdot5^{n+1}-4\cdot3^n}\)</span>。</p>
+<p>(d) <span class="arithmatex">\({r^2-2r+4=0}\)</span>，<span class="arithmatex">\({r=1\pm\sqrt3\,i}\)</span>，長度 2、角度 <span class="arithmatex">\(\frac\pi3\)</span>：</p>
+<div class="arithmatex">\[a_n=2^n\left(A\cos\frac{n\pi}3+B\sin\frac{n\pi}3\right)\]</div>
+<p><span class="arithmatex">\({a_0=A=1}\)</span>；<span class="arithmatex">\({a_1=2\left(\frac A2+\frac{\sqrt3}2B\right)=A+\sqrt3B=3}\)</span>，<span class="arithmatex">\({B=\frac2{\sqrt3}=\frac{2\sqrt3}3}\)</span>。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({a_n=2\cdot3^n-(-1)^n}\)</span>；(b) <span class="arithmatex">\({a_n=(-1)^n+(n+1)2^n}\)</span>；(c) <span class="arithmatex">\({a_n=2\cdot5^{n+1}-4\cdot3^n}\)</span>；(d) <span class="arithmatex">\({a_n=2^n\left(\cos\frac{n\pi}3+\frac{2\sqrt3}3\sin\frac{n\pi}3\right)}\)</span>。</p>
+</details>
 </div>
 <div class="admonition key">
 <p class="admonition-title">解常係數線性遞迴的流程</p>
@@ -6613,6 +6884,24 @@ for i = 1 to 12
 <p><strong>換回 n（答案：<span class="arithmatex">\(\frac{\lg n{(\lg n+1)}}{2}\)</span>）</strong>：<span class="arithmatex">\(k=\lg n\)</span>，</p>
 <div class="arithmatex">\[T(n)=\frac{\lg n\,(\lg n+1)}{2}=\Theta(\lg^2n)\]</div>
 <p><strong>n 不是 2 的次方時（加分）</strong>：設 <span class="arithmatex">\(2^k\le n\lt2^{k+1}\)</span>，<span class="arithmatex">\(T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor\)</span>，每一項介於 <span class="arithmatex">\(k-i\)</span> 和 <span class="arithmatex">\(k-i+1\)</span> 之間，所以 <span class="arithmatex">\(\frac{k{(k+1)}}2\le T(n)\lt{\frac{k{(k+1)}}2+k}\)</span>，一樣是 <span class="arithmatex">\(\Theta(\lg^2n)\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-101-q2">
+<div class="exq">
+<p><strong>變化題 101 Q2.</strong> 同樣是 <span class="arithmatex">\(n\)</span> 每次減半的分治遞迴，換成 <span class="arithmatex">\({T(n)=4T(\lfloor n/2\rfloor)+n^2}\)</span>。</p>
+<div class="en-q">
+<p>Solve the following recurrence equation for <span class="arithmatex">\(T(n)\)</span> when <span class="arithmatex">\(n\)</span> is a power of 2.</p>
+<div class="arithmatex">\[T(n)=\begin{cases}1, &amp; \text{if } n=1\\ 4T(\lfloor n/2\rfloor)+n^2, &amp; \text{if } n\gt1.\end{cases}\]</div>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　令 <span class="arithmatex">\({n=2^k}\)</span>、<span class="arithmatex">\({a_k=T(2^k)}\)</span>，變成 <span class="arithmatex">\({a_k=4a_{k-1}+4^k}\)</span>。兩邊除以 <span class="arithmatex">\(4^k\)</span>，就變成每次加 1。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({a_0=T(1)=1}\)</span>，<span class="arithmatex">\({\lfloor2^k/2\rfloor=2^{k-1}}\)</span>，<span class="arithmatex">\({(2^k)^2=4^k}\)</span>：</p>
+<div class="arithmatex">\[a_k=4a_{k-1}+4^k\]</div>
+<p>令 <span class="arithmatex">\({s_k=\frac{a_k}{4^k}}\)</span>：兩邊除以 <span class="arithmatex">\(4^k\)</span> 得 <span class="arithmatex">\({s_k=s_{k-1}+1}\)</span>，<span class="arithmatex">\({s_0=1}\)</span>，所以 <span class="arithmatex">\({s_k=k+1}\)</span>，<span class="arithmatex">\({a_k=(k+1)4^k}\)</span>。</p>
+<p>換回 <span class="arithmatex">\(n\)</span>：<span class="arithmatex">\({k=\lg n}\)</span>、<span class="arithmatex">\({4^k=n^2}\)</span>，所以 <span class="arithmatex">\({T(n)=n^2(\lg n+1)}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({T(2^k)=(k+1)4^k}\)</span>，也就是 <span class="arithmatex">\({T(n)=n^2(\lg n+1)}\)</span>。</p>
+</details>
 </div>
 <h4 id="_44">觀念小考</h4>
 <div class="mcq" data-ans="3">
@@ -7346,6 +7635,23 @@ for i = 1 to 12
 <p>設 <span class="arithmatex">\(d=\gcd{(12n+17,8n+11)}\)</span>，則 <span class="arithmatex">\(d\)</span> 整除兩者的任何線性組合，所以 <span class="arithmatex">\(d\mid1\)</span>，<span class="arithmatex">\(d=1\)</span>。∎</p>
 <p><strong>為什麼 <span class="arithmatex">\(d\)</span> 整除線性組合</strong>：<span class="arithmatex">\(d\)</span> 整除兩個數，就能寫成 <span class="arithmatex">\({12n+17}=ds\)</span>、<span class="arithmatex">\({8n+11}=dt\)</span>（<span class="arithmatex">\(s,t\)</span> 是整數）。<span class="arithmatex">\({2{(12n+17)}-3{(8n+11)}}=d{(2s-3t)}\)</span> 也是 <span class="arithmatex">\(d\)</span> 的倍數。</p>
 </div>
+<div class="vq" data-qid="v-112-q2">
+<div class="exq">
+<p><strong>變化題 112 Q2.</strong> 同樣是證明兩個一次式互質，換成 <span class="arithmatex">\({21n+4}\)</span> 和 <span class="arithmatex">\({14n+3}\)</span>。</p>
+<div class="en-q">
+<p>Prove that for any <span class="arithmatex">\({n\in Z^+}\)</span>, <span class="arithmatex">\({21n+4}\)</span> and <span class="arithmatex">\({14n+3}\)</span> are co-prime.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　找整數 <span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span>，讓 <span class="arithmatex">\({x(21n+4)+y(14n+3)}\)</span> 裡的 <span class="arithmatex">\(n\)</span> 消掉、剩下 1：21 和 14 的最小公倍數是 42，所以用 <span class="arithmatex">\({3(14n+3)-2(21n+4)}\)</span>。</p>
+<p><strong>詳解</strong>　設 <span class="arithmatex">\(d\)</span> 是兩數的最大公因數。<span class="arithmatex">\(d\)</span> 整除兩個數，就整除它們的任何整數組合：</p>
+<div class="arithmatex">\[3(14n+3)-2(21n+4)=42n+9-42n-8=1\]</div>
+<p>所以 <span class="arithmatex">\({d\mid1}\)</span>，<span class="arithmatex">\({d=1}\)</span>，兩數互質。</p>
+<p>用歐幾里得演算法也可以：<span class="arithmatex">\({(21n+4)-(14n+3)=7n+1}\)</span>，<span class="arithmatex">\({(14n+3)-2(7n+1)=1}\)</span>，所以 <span class="arithmatex">\({\gcd(21n+4,14n+3)=\gcd(7n+1,1)=1}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({3(14n+3)-2(21n+4)=1}\)</span>，所以最大公因數是 1。</p>
+</details>
+</div>
 <div id="ex-112-q8"></div>
 
 <div class="admonition example">
@@ -7364,6 +7670,24 @@ for i = 1 to 12
 <p>設 <span class="arithmatex">\(d=\gcd{(b,n)}\)</span>：<span class="arithmatex">\(d\mid b\)</span> 且 <span class="arithmatex">\(d\mid n\)</span> → <span class="arithmatex">\(d\mid {b+kn}=a\)</span>，所以 <span class="arithmatex">\(d\)</span> 是 <span class="arithmatex">\(a,n\)</span> 的公因數，<span class="arithmatex">\(d\le\gcd{(a,n)}\)</span>。</p>
 <p>同理（<span class="arithmatex">\(b={a-kn}\)</span>）<span class="arithmatex">\(\gcd{(a,n)}\le\gcd{(b,n)}\)</span>。兩邊夾，相等。∎</p>
 <p><strong>換個角度看</strong>：上面其實證明了「<span class="arithmatex">\(a,n\)</span> 的公因數」和「<span class="arithmatex">\(b,n\)</span> 的公因數」是同一批數，所以最大的那個也一樣。這跟歐幾里得演算法 <span class="arithmatex">\(\gcd{(a,b)}=\gcd{(b,a\bmod b)}\)</span> 是同一個道理（<a href="#u5-2">5.2</a>）。</p>
+</div>
+<div class="vq" data-qid="v-112-q8">
+<div class="exq">
+<p><strong>變化題 112 Q8.</strong> 同樣是同餘和最大公因數，這次也要判斷原題反過來成不成立。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({a,b,n\in\mathbf Z^+}\)</span> and <span class="arithmatex">\({n\gt1}\)</span>.</p>
+<p>(a) Prove that if <span class="arithmatex">\({a\equiv b\pmod n}\)</span> and <span class="arithmatex">\(d\)</span> is a positive divisor of <span class="arithmatex">\(n\)</span>, then <span class="arithmatex">\({a\equiv b\pmod d}\)</span>.</p>
+<p>(b) Is the converse of the statement in the problem above true? That is, does <span class="arithmatex">\({\gcd(a,n)=\gcd(b,n)}\)</span> imply <span class="arithmatex">\({a\equiv b\pmod n}\)</span>? Prove it or give a counterexample.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 同餘就是「差是 <span class="arithmatex">\(n\)</span> 的倍數」，再用整除的遞移性。(b) 找最大公因數一樣、但除以 <span class="arithmatex">\(n\)</span> 的餘數不一樣的例子：取 <span class="arithmatex">\(n\)</span> 是質數，<span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 都不是 <span class="arithmatex">\(n\)</span> 的倍數就好。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({a\equiv b\pmod n}\)</span> 表示 <span class="arithmatex">\({n\mid(a-b)}\)</span>。<span class="arithmatex">\({d\mid n}\)</span> 而且 <span class="arithmatex">\({n\mid(a-b)}\)</span>，所以 <span class="arithmatex">\({d\mid(a-b)}\)</span>，也就是 <span class="arithmatex">\({a\equiv b\pmod d}\)</span>。</p>
+<p>(b) 不成立。反例：<span class="arithmatex">\({n=5}\)</span>、<span class="arithmatex">\({a=1}\)</span>、<span class="arithmatex">\({b=2}\)</span>。<span class="arithmatex">\({\gcd(1,5)=\gcd(2,5)=1}\)</span>，但 <span class="arithmatex">\({1-2=-1}\)</span> 不是 5 的倍數，所以 <span class="arithmatex">\({1\not\equiv2\pmod5}\)</span>。</p>
+<p>原題說的是「同餘就有同樣的最大公因數」，反過來「最大公因數一樣」只告訴你兩個數和 <span class="arithmatex">\(n\)</span> 的共同因數一樣，餘數可以完全不同。</p>
+<p><strong>答案</strong>：(a) 證明見詳解；(b) 不成立，例如 <span class="arithmatex">\({n=5}\)</span>、<span class="arithmatex">\({a=1}\)</span>、<span class="arithmatex">\({b=2}\)</span>。</p>
+</details>
 </div>
 <h3 id="u5-2">5.2 歐幾里得演算法與模反元素</h3>
 <p><span class="arithmatex">\(\gcd(a,b)=\gcd(b,a\bmod b)\)</span>，一直做到餘數為 0。</p>
@@ -7427,6 +7751,22 @@ for i = 1 to 12
 <p><strong>答案</strong>：1103。</p>
 <p><strong>每一列怎麼算</strong>：例如第一列，<span class="arithmatex">\({343033\times3}=1029099\)</span>，<span class="arithmatex">\({1066601-1029099=37502}\)</span>。商大概是多少，先看前幾位估：<span class="arithmatex">\({1066\div343}\approx3\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-115-a4">
+<div class="exq">
+<p><strong>變化題 115 A4.</strong> 同樣是兩個大數字的最大公因數，用歐幾里得演算法。</p>
+<div class="en-q">
+<p>What is the greatest common divisor of 1,005,973 and 611,161?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　輾轉相除：大的除以小的取餘數，再拿除數除以餘數，一直做到餘數是 0；最後一個不是 0 的餘數就是答案。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\begin{aligned}1005973&amp;=1\times611161+394812\\611161&amp;=1\times394812+216349\\394812&amp;=1\times216349+178463\\216349&amp;=1\times178463+37886\\178463&amp;=4\times37886+26919\\37886&amp;=1\times26919+10967\\26919&amp;=2\times10967+4985\\10967&amp;=2\times4985+997\\4985&amp;=5\times997\end{aligned}\]</div>
+<p>最後一個不是 0 的餘數是 997。其實 <span class="arithmatex">\({1005973=997\times1009}\)</span>、<span class="arithmatex">\({611161=997\times613}\)</span>，而 1009 和 613 互質。</p>
+<p><strong>答案</strong>：997。</p>
+</details>
+</div>
 <div id="ex-113-q4"></div>
 
 <div class="admonition example">
@@ -7456,6 +7796,26 @@ for i = 1 to 12
 往回代：<span class="arithmatex">\(1={9-8}={9-{(17-9)}}={2\cdot9-17}={2{(43-2\cdot17)}-17}={2\cdot43-5\cdot17}\)</span>。
 所以 <span class="arithmatex">\(17^{-1}\equiv-5\equiv38\pmod{43}\)</span>。</p>
 <p><strong>往回代的訣竅</strong>：每一步只換掉一個餘數。<span class="arithmatex">\(1={9-8}\)</span> 裡的 8 用 <span class="arithmatex">\(8={17-9}\)</span> 換掉，整理成 9 和 17 的組合；再把 9 用 <span class="arithmatex">\(9={43-2\cdot17}\)</span> 換掉，整理成 43 和 17 的組合。不想往回代，可以用下面的「往下填表」，一路往下算就好。</p>
+</div>
+<div class="vq" data-qid="v-113-q4">
+<div class="exq">
+<p><strong>變化題 113 Q4.</strong> 同樣是模反元素：先說明什麼時候不存在，再用歐幾里得演算法求一個。</p>
+<div class="en-q">
+<p>(a) Explain why 6 has no inverse under modulo 15.</p>
+<p>(b) Use the Euclidean algorithm to find <span class="arithmatex">\({11^{-1}\ (\text{mod } 26)}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) <span class="arithmatex">\(a\)</span> 在 mod <span class="arithmatex">\(b\)</span> 有反元素，若且唯若 <span class="arithmatex">\({\gcd(a,b)=1}\)</span>。(b) 先輾轉相除做到餘數 1，再倒回去，把 1 寫成 <span class="arithmatex">\({26x+11y}\)</span>，<span class="arithmatex">\(y\)</span> 就是答案（調到 0 到 25 之間）。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({\gcd(6,15)=3}\)</span>。如果 <span class="arithmatex">\({6x\equiv1\pmod{15}}\)</span>，就有整數 <span class="arithmatex">\(k\)</span> 讓 <span class="arithmatex">\({6x-15k=1}\)</span>；左邊是 3 的倍數、右邊是 1，不可能。所以 6 在 mod 15 沒有反元素。</p>
+<p>(b) 輾轉相除：</p>
+<div class="arithmatex">\[\begin{aligned}26&amp;=2\cdot11+4\\11&amp;=2\cdot4+3\\4&amp;=1\cdot3+1\end{aligned}\]</div>
+<p>倒回去：</p>
+<div class="arithmatex">\[\begin{aligned}1&amp;=4-3=4-(11-2\cdot4)=3\cdot4-11\\&amp;=3(26-2\cdot11)-11=3\cdot26-7\cdot11\end{aligned}\]</div>
+<p>所以 <span class="arithmatex">\({-7\cdot11\equiv1\pmod{26}}\)</span>，<span class="arithmatex">\({11^{-1}\equiv-7\equiv19}\)</span>。檢查：<span class="arithmatex">\({11\cdot19=209=8\cdot26+1}\)</span>。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({\gcd(6,15)=3\ne1}\)</span>；(b) <span class="arithmatex">\({11^{-1}\equiv19\pmod{26}}\)</span>。</p>
+</details>
 </div>
 <h4 id="_50">不想往回代：往下填表</h4>
 <p>每一列都寫成 <span class="arithmatex">\(r=43x+17y\)</span>。前兩列是 43（<span class="arithmatex">\(x=1\)</span>、<span class="arithmatex">\(y=0\)</span>）和 17（<span class="arithmatex">\(x=0\)</span>、<span class="arithmatex">\(y=1\)</span>）；之後每一列 ＝ <strong>上上列 − 商 × 上一列</strong>，商 <span class="arithmatex">\(q\)</span> 是上上列的 <span class="arithmatex">\(r\)</span> 除以上一列的 <span class="arithmatex">\(r\)</span>：</p>
@@ -7574,6 +7934,25 @@ for i = 1 to 12
 <p>最後一列：<span class="arithmatex">\(1={82\times(-7)+23\times25}\)</span>，一樣得到 25。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\([23]^{-1}=[25]\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-110-q7">
+<div class="exq">
+<p><strong>變化題 110 Q7.</strong> 同樣是用歐幾里得演算法求反元素，換成 <span class="arithmatex">\(Z_{100}\)</span> 裡的 <span class="arithmatex">\([37]\)</span>。</p>
+<div class="en-q">
+<p>Find <span class="arithmatex">\([37]^{-1}\)</span> in <span class="arithmatex">\(Z_{100}\)</span> by Euclidean algorithm.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　輾轉相除做到餘數 1，再一步一步倒回去，每一步把最小的那個餘數換掉，最後寫成 <span class="arithmatex">\({100x+37y=1}\)</span>。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\begin{aligned}100&amp;=2\cdot37+26\\37&amp;=1\cdot26+11\\26&amp;=2\cdot11+4\\11&amp;=2\cdot4+3\\4&amp;=1\cdot3+1\end{aligned}\]</div>
+<p>倒回去：</p>
+<div class="arithmatex">\[\begin{aligned}1&amp;=4-3=3\cdot4-11\\&amp;=3\cdot26-7\cdot11\\&amp;=10\cdot26-7\cdot37\\&amp;=10\cdot100-27\cdot37\end{aligned}\]</div>
+<p>每一行都是把上一行最小的數用輾轉相除那一行換掉：<span class="arithmatex">\({3=11-2\cdot4}\)</span>、<span class="arithmatex">\({4=26-2\cdot11}\)</span>、<span class="arithmatex">\({11=37-26}\)</span>、<span class="arithmatex">\({26=100-2\cdot37}\)</span>。</p>
+<p>所以 <span class="arithmatex">\({-27\cdot37\equiv1\pmod{100}}\)</span>，<span class="arithmatex">\({[37]^{-1}=[-27]=[73]}\)</span>。檢查：<span class="arithmatex">\({37\cdot73=2701=27\cdot100+1}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({[37]^{-1}=[73]}\)</span>。</p>
+</details>
+</div>
 <h3 id="u5-3">5.3 質數與同餘</h3>
 <div id="ex-113-q3"></div>
 
@@ -7597,6 +7976,27 @@ for i = 1 to 12
 <li><strong>常見的錯</strong>：說「<span class="arithmatex">\(N\)</span> 是質數」。<span class="arithmatex">\(N\)</span> 不一定是質數，例如 <span class="arithmatex">\({2\cdot3\cdot5\cdot7\cdot11\cdot13+1}=30031={59\times509}\)</span>。證明只需要「<span class="arithmatex">\(N\)</span> 的質因數不在清單上」。</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-113-q3">
+<div class="exq">
+<p><strong>變化題 113 Q3.</strong> 同樣用歐幾里得的反證法，證明「除以 4 餘 3」的質數有無限多個。</p>
+<div class="en-q">
+<p>Prove that there are infinitely many primes of the form <span class="arithmatex">\({4k+3}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　反證法：假設只有有限多個 <span class="arithmatex">\({p_1,\dots,p_r}\)</span>，造一個數 <span class="arithmatex">\({N=4p_1p_2\cdots p_r-1}\)</span>。<span class="arithmatex">\(N\)</span> 除以 4 餘 3，它的質因數裡一定有一個也是 <span class="arithmatex">\({4k+3}\)</span> 型，但它不能是任何一個 <span class="arithmatex">\(p_i\)</span>。</p>
+<p><strong>詳解</strong>　假設 <span class="arithmatex">\({4k+3}\)</span> 型的質數只有 <span class="arithmatex">\({p_1,p_2,\dots,p_r}\)</span>，令</p>
+<div class="arithmatex">\[N=4p_1p_2\cdots p_r-1\]</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span> 是奇數，所以它的質因數都是奇數，每一個不是 <span class="arithmatex">\({4k+1}\)</span> 型就是 <span class="arithmatex">\({4k+3}\)</span> 型。</li>
+<li><span class="arithmatex">\({4k+1}\)</span> 型的數相乘還是 <span class="arithmatex">\({4k+1}\)</span> 型：<span class="arithmatex">\({(4a+1)(4b+1)=4(4ab+a+b)+1}\)</span>。<span class="arithmatex">\(N\)</span> 除以 4 餘 3，所以 <span class="arithmatex">\(N\)</span> 的質因數不可能全是 <span class="arithmatex">\({4k+1}\)</span> 型，至少有一個 <span class="arithmatex">\({4k+3}\)</span> 型的質因數 <span class="arithmatex">\(q\)</span>。</li>
+<li>照假設，<span class="arithmatex">\(q\)</span> 是某一個 <span class="arithmatex">\(p_i\)</span>。但 <span class="arithmatex">\(p_i\)</span> 整除 <span class="arithmatex">\({4p_1\cdots p_r}\)</span>，如果也整除 <span class="arithmatex">\(N\)</span>，就整除兩者的差 1，不可能。</li>
+</ul>
+<p>矛盾，所以 <span class="arithmatex">\({4k+3}\)</span> 型的質數有無限多個。用 <span class="arithmatex">\(-1\)</span> 而不用 <span class="arithmatex">\(+1\)</span>：<span class="arithmatex">\({4p_1\cdots p_r+1}\)</span> 除以 4 餘 1，它的質因數可能全是 <span class="arithmatex">\({4k+1}\)</span> 型，推不出矛盾。</p>
+<p><strong>答案</strong>：假設只有有限多個，<span class="arithmatex">\({N=4p_1\cdots p_r-1}\)</span> 會有一個不在名單裡的 <span class="arithmatex">\({4k+3}\)</span> 型質因數，矛盾。</p>
+</details>
+</div>
 <div id="ex-110-q2"></div>
 
 <div class="admonition example">
@@ -7614,6 +8014,22 @@ for i = 1 to 12
 <p><strong>詳解</strong>　令 <span class="arithmatex">\(S=\{d\in\mathbf Z^+ : d\gt1,\ d\mid n\}\)</span>。<span class="arithmatex">\(n\in S\)</span>，所以 <span class="arithmatex">\(S\ne\emptyset\)</span>，由良序原理（<a href="#u7-0">7.0</a>）<span class="arithmatex">\(S\)</span> 有最小元素 <span class="arithmatex">\(p\)</span>。</p>
 <p><strong><span class="arithmatex">\(p\)</span> 是質數</strong>：假設不是，<span class="arithmatex">\(p\)</span> 可以寫成 <span class="arithmatex">\(p=ab\)</span>，<span class="arithmatex">\(1\lt a\lt p\)</span>。<span class="arithmatex">\(a\mid p\)</span>、<span class="arithmatex">\(p\mid n\)</span>，所以 <span class="arithmatex">\(a\mid n\)</span>，<span class="arithmatex">\(a\in S\)</span>；但 <span class="arithmatex">\(a\lt p\)</span>，跟 <span class="arithmatex">\(p\)</span> 是 <span class="arithmatex">\(S\)</span> 的最小元素矛盾。所以 <span class="arithmatex">\(p\)</span> 是質數，而且 <span class="arithmatex">\(p\mid n\)</span>。∎</p>
 <p>上面 <a href="#ex-113-q3">113 Q3</a> 用到的「<span class="arithmatex">\(N\)</span> 一定有質因數」，就是這個結論。證明裡其實沒用到「合數」，任何大於 1 的正整數都有質因數。</p>
+</div>
+<div class="vq" data-qid="v-110-q2">
+<div class="exq">
+<p><strong>變化題 110 Q2.</strong> 同樣是合數和質因數，這次要證明一定有一個質因數不超過 <span class="arithmatex">\(\sqrt n\)</span>。</p>
+<div class="en-q">
+<p>If <span class="arithmatex">\({n\in\mathbf Z^+}\)</span> and <span class="arithmatex">\(n\)</span> is composite, prove that there is a prime <span class="arithmatex">\(p\)</span> such that <span class="arithmatex">\({p\mid n}\)</span> and <span class="arithmatex">\({p\le\sqrt n}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　合數可以寫成 <span class="arithmatex">\({n=ab}\)</span>，<span class="arithmatex">\({1\lt a\le b\lt n}\)</span>。比較小的 <span class="arithmatex">\(a\)</span> 不超過 <span class="arithmatex">\(\sqrt n\)</span>；再用原題的結論：<span class="arithmatex">\(a\)</span> 有一個質因數 <span class="arithmatex">\(p\)</span>，<span class="arithmatex">\({p\le a\le\sqrt n}\)</span>，而且 <span class="arithmatex">\({p\mid n}\)</span>。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(n\)</span> 是合數，<span class="arithmatex">\({n=ab}\)</span>，<span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 都在 1 和 <span class="arithmatex">\(n\)</span> 之間，可以假設 <span class="arithmatex">\({a\le b}\)</span>。如果 <span class="arithmatex">\({a\gt\sqrt n}\)</span>，那 <span class="arithmatex">\({b\ge a\gt\sqrt n}\)</span>，<span class="arithmatex">\({ab\gt n}\)</span>，矛盾；所以 <span class="arithmatex">\({a\le\sqrt n}\)</span>。</p>
+<p><span class="arithmatex">\({a\gt1}\)</span>：<span class="arithmatex">\(a\)</span> 是質數就取 <span class="arithmatex">\({p=a}\)</span>；<span class="arithmatex">\(a\)</span> 是合數，照原題的結論有質數 <span class="arithmatex">\({p\mid a}\)</span>。兩種情況都有 <span class="arithmatex">\({p\mid a}\)</span>、<span class="arithmatex">\({p\le a\le\sqrt n}\)</span>，又 <span class="arithmatex">\({a\mid n}\)</span>，所以 <span class="arithmatex">\({p\mid n}\)</span>。</p>
+<p>用途：判斷 <span class="arithmatex">\(n\)</span> 是不是質數，只要試除到 <span class="arithmatex">\(\sqrt n\)</span>。例如 221：<span class="arithmatex">\({\sqrt{221}\lt15}\)</span>，試 2、3、5、7、11、13，<span class="arithmatex">\({13\times17=221}\)</span>，所以 221 不是質數。</p>
+<p><strong>答案</strong>：寫成 <span class="arithmatex">\({n=ab}\)</span>（<span class="arithmatex">\({a\le b}\)</span>），則 <span class="arithmatex">\({a\le\sqrt n}\)</span>，<span class="arithmatex">\(a\)</span> 的質因數 <span class="arithmatex">\(p\)</span> 就符合。</p>
+</details>
 </div>
 <h4 id="_51">因數個數：質因數分解後，每個次方各選一個</h4>
 <p><span class="arithmatex">\(n={p_1^{e_1}p_2^{e_2}\cdots p_k^{e_k}}\)</span>（質因數分解）。<span class="arithmatex">\(n\)</span> 的每個正因數都長成 <span class="arithmatex">\({p_1^{f_1}\cdots p_k^{f_k}}\)</span>，每個 <span class="arithmatex">\(f_i\)</span> 可以是 <span class="arithmatex">\(0,1,\dots,e_i\)</span>，有 <span class="arithmatex">\({e_i+1}\)</span> 種選法；不同的選法給不同的因數（質因數分解唯一）。乘法原理：</p>
@@ -7700,6 +8116,31 @@ for i = 1 to 12
 <p>1 到 400 裡超過 18 次的只有這三枚，任舉兩枚即可。</p>
 <p><strong>答案</strong>：(a) 15 次；(b) 第 144 枚和第 324 枚（還有第 400 枚自己）；(c) 例如第 240 枚（20 次）和第 360 枚（24 次）。</p>
 </div>
+<div class="vq" data-qid="v-102-q3">
+<div class="exq">
+<p><strong>變化題 102 Q3.</strong> 同樣是翻硬幣（數因數個數），換成 500 枚硬幣，最後再問有幾枚翻面。</p>
+<div class="en-q">
+<p>Five hundred coins numbered 1 to 500 are put in a row, all heads up. Five hundred students are assigned numbers from 1 to 500, and the student assigned the number <span class="arithmatex">\(n\)</span> turns over every <span class="arithmatex">\(n\)</span>th coin, starting with the <span class="arithmatex">\(n\)</span>th coin.</p>
+<p>(a) How many times will the 360th coin be turned over?</p>
+<p>(b) Which other coin(s) will be turned over as many times as the 360th coin?</p>
+<p>(c) After all 500 students have finished, how many coins are tails up?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　第 <span class="arithmatex">\(c\)</span> 枚硬幣被第 <span class="arithmatex">\(n\)</span> 號學生翻到，若且唯若 <span class="arithmatex">\({n\mid c}\)</span>，所以翻的次數就是 <span class="arithmatex">\(c\)</span> 的正因數個數。<span class="arithmatex">\({c=p^aq^b\cdots}\)</span> 的因數個數是 <span class="arithmatex">\({(a+1)(b+1)\cdots}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({360=2^3\cdot3^2\cdot5}\)</span>，因數個數 <span class="arithmatex">\({4\cdot3\cdot2=24}\)</span>。</p>
+<p>(b) 要找 500 以內因數個數是 24 的數。把 24 拆成 <span class="arithmatex">\({(a+1)(b+1)\cdots}\)</span>，每種拆法讓小的質數配大的指數，數字最小：</p>
+<ul>
+<li><span class="arithmatex">\({4\cdot3\cdot2}\)</span>：<span class="arithmatex">\({2^3\cdot3^2\cdot5=360}\)</span>，下一個 <span class="arithmatex">\({2^3\cdot3^2\cdot7=504}\)</span> 已經超過 500。</li>
+<li><span class="arithmatex">\({3\cdot2\cdot2\cdot2}\)</span>：<span class="arithmatex">\({2^2\cdot3\cdot5\cdot7=420}\)</span>。</li>
+<li><span class="arithmatex">\({6\cdot2\cdot2}\)</span>：<span class="arithmatex">\({2^5\cdot3\cdot5=480}\)</span>。</li>
+<li><span class="arithmatex">\({6\cdot4}\)</span>、<span class="arithmatex">\({8\cdot3}\)</span> 等其他拆法：最小的是 <span class="arithmatex">\({2^5\cdot3^3=864}\)</span>、<span class="arithmatex">\({2^7\cdot3^2=1152}\)</span>，都超過 500。</li>
+</ul>
+<p>(c) 最後是反面 ⟺ 被翻奇數次 ⟺ 因數個數是奇數。因數可以兩兩配對（<span class="arithmatex">\(k\)</span> 和 <span class="arithmatex">\(c/k\)</span>），只有 <span class="arithmatex">\({k=\sqrt c}\)</span> 時配不成對，所以因數個數是奇數 ⟺ <span class="arithmatex">\(c\)</span> 是完全平方數。500 以內的完全平方數是 <span class="arithmatex">\({1^2,2^2,\dots,22^2=484}\)</span>（<span class="arithmatex">\({23^2=529}\)</span>），共 22 個。</p>
+<p><strong>答案</strong>：(a) 24 次；(b) 第 420 枚和第 480 枚；(c) 22 枚。</p>
+</details>
+</div>
 <div id="ex-115-a7"></div>
 
 <div class="admonition example">
@@ -7717,6 +8158,20 @@ for i = 1 to 12
 <p><strong>詳解</strong>　Fermat 小定理：<span class="arithmatex">\(2^{12}\equiv1\)</span>，所以答案（2 的「階」）一定整除 12，只要試 <span class="arithmatex">\(1,2,3,4,6,12\)</span>。</p>
 <p><strong>為什麼一定整除 12</strong>：設最小的是 <span class="arithmatex">\(x\)</span>，把 12 寫成 <span class="arithmatex">\(12={qx+r}\)</span>（<span class="arithmatex">\(0\le r\lt x\)</span>）。<span class="arithmatex">\(2^{12}={(2^x)^q\cdot2^r}\equiv2^r\)</span>，又 <span class="arithmatex">\(2^{12}\equiv1\)</span>，所以 <span class="arithmatex">\(2^r\equiv1\)</span>。<span class="arithmatex">\(r\)</span> 比 <span class="arithmatex">\(x\)</span> 小，又不能違反「<span class="arithmatex">\(x\)</span> 最小」，只能 <span class="arithmatex">\(r=0\)</span>。</p>
 <p><span class="arithmatex">\(2^1=2\)</span>、<span class="arithmatex">\(2^2=4\)</span>、<span class="arithmatex">\(2^3=8\)</span>、<span class="arithmatex">\(2^4=16\equiv3\)</span>、<span class="arithmatex">\(2^6=64\equiv12\)</span>，都不是 1。<strong>答案 12。</strong></p>
+</div>
+<div class="vq" data-qid="v-115-a7">
+<div class="exq">
+<p><strong>變化題 115 A7.</strong> 同樣是求「階」，換成 2 在 mod 17。</p>
+<div class="en-q">
+<p>What is the smallest positive integer <span class="arithmatex">\(x\)</span> such that <span class="arithmatex">\({2^x\equiv1\pmod{17}}\)</span>?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　Fermat 小定理：<span class="arithmatex">\({2^{16}\equiv1\pmod{17}}\)</span>，所以答案一定是 16 的因數：1、2、4、8、16，從小的開始試。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({2^1=2}\)</span>、<span class="arithmatex">\({2^2=4}\)</span>、<span class="arithmatex">\({2^4=16\equiv-1}\)</span>、<span class="arithmatex">\({2^8=(2^4)^2\equiv(-1)^2=1\pmod{17}}\)</span>。1、2、4 都不行，8 可以，所以最小的是 8，不是 16。</p>
+<p><strong>答案</strong>：8。</p>
+</details>
 </div>
 <h4 id="axequiv-bpmod-n">解一次同餘 <span class="arithmatex">\(ax\equiv b\pmod n\)</span></h4>
 <ol>

@@ -5331,6 +5331,39 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     **另一種寫法（直接數，不用解特徵方程）**：如果停了 $k$ 台汽車，就有 $n-3k$ 台機車，一共 $n-2k$ 台車；從這 $n-2k$ 個位置挑 $k$ 個停汽車，有 $\binom{n-2k}{k}$ 種。所以 $a_n=\sum_{k=0}^{\lfloor n/3\rfloor}\binom{n-2k}{k}$，(b) 每台汽車再乘 4 種顏色，$b_n=\sum_{k=0}^{\lfloor n/3\rfloor}4^k\binom{n-2k}{k}$。特徵根不好算時，這也是一個完整的答案。
 
+<div class="vq" data-qid="v-112-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q7.** 同樣是停車位的遞迴，這次有三種車：1 格、2 格、3 格。
+
+<div class="en-q" markdown="1">
+
+Find a recurrence relation for the number of ways to park motorcycles, compact cars, and buses in a row of $n$ spaces if each motorcycle requires one space, each compact car needs two, and each bus needs three. (Vehicles of the same type are identical, and all $n$ spaces must be used.) Then use it to find the number of ways for ${n=8}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　看最後面停的是什麼車：機車佔最後 1 格，前面 ${n-1}$ 格隨便停，有 $a_{n-1}$ 種；小客車佔最後 2 格，有 $a_{n-2}$ 種；巴士佔最後 3 格，有 $a_{n-3}$ 種。
+
+    **詳解**　${a_n=a_{n-1}+a_{n-2}+a_{n-3}}$（${n\ge4}$）。初始值：
+
+    - ${a_1=1}$：一台機車。
+    - ${a_2=2}$：兩台機車，或一台小客車。
+    - ${a_3=4}$：三台機車；機車＋小客車、小客車＋機車；一台巴士。
+
+    往下算：
+
+    $$a_4=7,\ a_5=13,\ a_6=24,\ a_7=44,\ a_8=44+24+13=81$$
+
+    特徵方程 ${r^3=r^2+r+1}$ 沒有漂亮的根，所以這題只問 ${n=8}$ 的值。
+
+    **答案**：${a_n=a_{n-1}+a_{n-2}+a_{n-3}}$，${a_1=1}$、${a_2=2}$、${a_3=4}$；${n=8}$ 時有 81 種。
+
+</div>
+
 <div id="ex-102-q4"></div>
 
 !!! example "102 Q4（15%）"
@@ -5379,6 +5412,40 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     **答案**：(a) $a_n={a_{n-1}+a_{n-2}}$，$a_1=1$、$a_2=2$，$a_n=F_{n+1}$（上面的公式）；(b)(c) $a_n={2a_{n-1}+3a_{n-2}}$，$a_1=2$、$a_2=7$，$a_n=\dfrac{3^{n+1}+(-1)^n}{4}$。
 
+<div class="vq" data-qid="v-102-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q4.** 同樣是機車 1 格、小型車 2 格，這次兩種車都有好幾種顏色。
+
+<div class="en-q" markdown="1">
+
+Consider parking motorcycles and compact cars in a row of $n$ spaces where each motorcycle requires one space and each compact car needs two. The motorcycles come in three different colors and the compact cars come in four different colors, and we want to use up all the $n$ spaces. Find and solve a recurrence relation for the number of ways $a_n$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　看最後一台車：機車（3 種顏色）佔最後 1 格，有 ${3a_{n-1}}$ 種；小型車（4 種顏色）佔最後 2 格，有 ${4a_{n-2}}$ 種。再解特徵方程。
+
+    **詳解**　${a_n=3a_{n-1}+4a_{n-2}}$（${n\ge2}$），${a_0=1}$（空的一排算一種）、${a_1=3}$。
+
+    特徵方程 ${r^2-3r-4=0}$，${(r-4)(r+1)=0}$，${r=4}$ 或 $-1$。設 ${a_n=A\cdot4^n+B(-1)^n}$：
+
+    - ${a_0=A+B=1}$
+    - ${a_1=4A-B=3}$
+
+    ${A=\frac45}$、${B=\frac15}$：
+
+    $$a_n=\frac{4^{n+1}+(-1)^n}{5}$$
+
+    檢查：${a_2=3\cdot3+4\cdot1=13}$，公式給 ${\frac{64+1}5=13}$。
+
+    **答案**：${a_n=3a_{n-1}+4a_{n-2}}$，${a_n=\frac{4^{n+1}+(-1)^n}{5}}$。
+
+</div>
+
 <div id="ex-114-q6"></div>
 
 !!! example "114 Q6（20%）"
@@ -5415,6 +5482,35 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
 
     **連續兩年考同一個模型**，116 年很可能換成「1 格與 2 格」或「三種長度」，一定要練熟。
 
+<div class="vq" data-qid="v-114-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q6.** 同樣是兩個程式排滿 $n$ 秒，這次沒有 1 秒的程式：一個要 2 秒、一個要 3 秒。
+
+<div class="en-q" markdown="1">
+
+Find a recurrence relation for the number of ways to perform two programs P1 and P2 sequentially for exactly $n$ seconds if each process of P1 requires two seconds and each process of P2 requires three seconds. Then find the number of ways for ${n=12}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　看最後執行的是哪個程式：P1 佔最後 2 秒，有 $a_{n-2}$ 種；P2 佔最後 3 秒，有 $a_{n-3}$ 種。初始值要小心：1 秒排不滿，${a_1=0}$。
+
+    **詳解**　${a_n=a_{n-2}+a_{n-3}}$（${n\ge3}$），${a_0=1}$、${a_1=0}$、${a_2=1}$。往下算：
+
+    $$a_3=1,\ a_4=1,\ a_5=2,\ a_6=2,\ a_7=3,\ a_8=4$$
+
+    $$a_9=5,\ a_{10}=7,\ a_{11}=9,\ a_{12}=12$$
+
+    直接數也可以：P1 跑 $x$ 次、P2 跑 $y$ 次，${2x+3y=12}$ 的解是 ${(6,0)}$、${(3,2)}$、${(0,4)}$，排順序各有 1、${\binom52=10}$、1 種，合計 12。
+
+    **答案**：${a_n=a_{n-2}+a_{n-3}}$，${a_0=1}$、${a_1=0}$、${a_2=1}$；${n=12}$ 時有 12 種。
+
+</div>
+
 <div id="ex-111-q6"></div>
 
 !!! example "111 Q6（20%）"
@@ -5449,6 +5545,37 @@ $a_n=2a_{n-1}+1$，$a_0=0$（$n$ 個盤子的河內塔步數）。
     **(b) 的遞迴直接從結尾看**：最後一位是 0。倒數第二位是 0 → 前 $n-1$ 位本身就是「沒有連續 1、結尾是 0」的字串，有 $b_{n-1}$ 個；倒數第二位是 1 → 倒數第三位一定是 0，前 $n-2$ 位是「沒有連續 1、結尾是 0」的字串，有 $b_{n-2}$ 個。
 
     **(b) 的公式**：$b_n=F_{n+1}$，所以 $b_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{n+1}-\left(\frac{1-\sqrt5}2\right)^{n+1}\right]$。
+
+<div class="vq" data-qid="v-111-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q6.** 同樣是「沒有連續兩個 0」的字串，換成三進位（0、1、2）。
+
+<div class="en-q" markdown="1">
+
+(a) For ${n\ge1}$, let $a_n$ count the number of ternary strings (using the digits 0, 1, 2) of length $n$, where there are no consecutive 0's. Find and solve a recurrence relation for $a_n$.
+
+(b) Find $a_6$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　看最後一個字元：是 1 或 2，前面 ${n-1}$ 個只要符合條件就好，有 ${2a_{n-1}}$ 種；是 0，倒數第二個一定是 1 或 2，再往前 ${n-2}$ 個符合條件就好，有 ${2a_{n-2}}$ 種。
+
+    **詳解**　(a) ${a_n=2a_{n-1}+2a_{n-2}}$（${n\ge3}$），${a_1=3}$、${a_2=8}$（9 個裡扣掉 00）。補上 ${a_0=1}$ 也符合 ${a_2=2a_1+2a_0}$。
+
+    特徵方程 ${r^2-2r-2=0}$，${r=1\pm\sqrt3}$。設 ${a_n=A(1+\sqrt3)^n+B(1-\sqrt3)^n}$，用 ${a_0=1}$、${a_1=3}$：${A+B=1}$，${(A+B)+\sqrt3(A-B)=3}$，所以 ${A-B=\frac2{\sqrt3}}$：
+
+    $$a_n=\frac{(2+\sqrt3)(1+\sqrt3)^n-(2-\sqrt3)(1-\sqrt3)^n}{2\sqrt3}$$
+
+    (b) 用遞迴算比較快：${a_3=22}$、${a_4=60}$、${a_5=164}$、${a_6=448}$。
+
+    **答案**：(a) ${a_n=2a_{n-1}+2a_{n-2}}$，解如上；(b) ${a_6=448}$。
+
+</div>
 
 #### 用「字」拼成的字串：看最後一個字
 
@@ -5537,6 +5664,41 @@ $\Sigma=\{0,1\}$ 是字母表，$\Sigma^*$ 是所有 0/1 字串（包含空字�
 
     **答案**：(a) $a_n={a_{n-1}+2a_{n-2}}$，$a_n=\dfrac{2^{n+1}+(-1)^n}3$；(b) $b_n=\dfrac{2^n+2(-1)^n}3$。
 
+<div class="vq" data-qid="v-107-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q3.** 同樣是數 $A^*$ 裡的字串，換成 ${A=\{0,10,11\}}$，再問結尾是 1 的有幾個。
+
+<div class="en-q" markdown="1">
+
+Let ${\Sigma=\{0,1\}}$ be an alphabet and ${A=\{0,10,11\}}$ be a subset of $\Sigma^*$.
+
+(a) For each integer ${n\ge1}$, let $a_n$ be the number of strings in $A^*$ of length $n$. Find and solve a recurrence relation for $a_n$.
+
+(b) For each integer ${n\ge1}$, let $c_n$ be the number of strings in $A^*$ which are of length $n$ and represent odd numbers when we regard each of the strings as a binary number. Find $c_n$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 0、10、11 沒有哪一個是另一個的開頭（前綴碼），所以 $A^*$ 裡的字串只有一種拆法，數字串就是數拆法：看最後一個字是 0（1 個字元），還是 10、11（2 個字元）。(b) 二進位是奇數，就是最後一個字元是 1，也就是最後一個字是 11。
+
+    **詳解**　(a) ${a_n=a_{n-1}+2a_{n-2}}$，${a_1=1}$（0）、${a_2=3}$（00、10、11）。特徵方程 ${r^2-r-2=0}$，${r=2}$ 或 $-1$。設 ${a_n=A\cdot2^n+B(-1)^n}$：${2A-B=1}$、${4A+B=3}$，${A=\frac23}$、${B=\frac13}$：
+
+    $$a_n=\frac{2^{n+1}+(-1)^n}{3}$$
+
+    (b) 最後一個字是 11：拿掉它，前面是 $A^*$ 裡長度 ${n-2}$ 的任意字串，所以 ${c_n=a_{n-2}}$（${n\ge3}$），${c_1=0}$、${c_2=1}$。代 (a) 的公式：
+
+    $$c_n=a_{n-2}=\frac{2^{n-1}+(-1)^{n}}{3}$$
+
+    ${n=1,2}$ 時公式給 0、1，也對。
+
+    **答案**：(a) ${a_n=\frac{2^{n+1}+(-1)^n}{3}}$；(b) ${c_n=\frac{2^{n-1}+(-1)^n}{3}}$。
+
+</div>
+
 #### 常見模型：看到題目先對照
 
 用到 $a_{n-1}$ 到 $a_{n-k}$ 的遞迴，要給 **$k$ 個初始值**。
@@ -5605,6 +5767,36 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
 
     **答案**：$a_n={\cos\frac{n\pi}{2}+5\sin\frac{n\pi}{2}}$。$\cos\frac{n\pi}2$ 依序是 $1,0,-1,0$、$\sin\frac{n\pi}2$ 依序是 $0,1,0,-1$，每 4 項循環，所以數列是 $1,5,-1,-5,1,5,\dots$（跟直接用 $a_{n+2}=-a_n$ 算的一樣）。
 
+<div class="vq" data-qid="v-113-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q9.** 同樣是特徵根是虛數的遞迴，換成 ${a_{n+2}+4a_n=0}$。
+
+<div class="en-q" markdown="1">
+
+Solve the recurrence relation, ${a_{n+2}+4a_n=0}$, ${n\ge0}$, ${a_0=2}$, ${a_1=6}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　特徵方程 ${r^2+4=0}$，${r=\pm2i}$：長度 2、角度 $\frac\pi2$。實數形式是 ${a_n=2^n\left(A\cos\frac{n\pi}2+B\sin\frac{n\pi}2\right)}$，再代初始值。
+
+    **詳解**　${r=\pm2i=2\left(\cos\frac\pi2\pm i\sin\frac\pi2\right)}$，所以
+
+    $$a_n=2^n\left(A\cos\frac{n\pi}{2}+B\sin\frac{n\pi}{2}\right)$$
+
+    - ${n=0}$：${a_0=A=2}$。
+    - ${n=1}$：${a_1=2(A\cdot0+B\cdot1)=2B=6}$，${B=3}$。
+
+    數列是 ${2,6,-8,-24,32,96,\dots}$，每兩項乘 $-4$，跟直接用 ${a_{n+2}=-4a_n}$ 算的一樣。
+
+    **答案**：${a_n=2^n\left(2\cos\frac{n\pi}{2}+3\sin\frac{n\pi}{2}\right)}$。
+
+</div>
+
 <div id="ex-111-q7"></div>
 
 !!! example "111 Q7（10%）"
@@ -5645,6 +5837,47 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}$ → 特徵方程 $r^2-c_1r-c_2=0$。
     **日期怎麼加**：8 週是 56 天。12/27 到 12/31 是 4 天，剩 52 天；1 月有 31 天，剩 21 天，落在 2 月 21 日。
 
     （數值變成負的，代表這個模型只是近似。解題時寫出你的判斷即可。）
+
+<div class="vq" data-qid="v-111-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q7.** 同樣是機率的二階遞迴，係數換成 0.24，特徵根剛好是漂亮的小數。
+
+<div class="en-q" markdown="1">
+
+Let $q_n$ denote the probability that at least one case is reported during the $n$th week after the first recorded case. The records provide evidence that ${q_n=q_{n-1}-(0.24)q_{n-2}}$, where ${n\ge2}$, with ${q_0=0}$ and ${q_1=1}$.
+
+(a) Solve the recurrence relation for $q_n$.
+
+(b) Find the first week $n$ in which $q_n$ is less than 0.01.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　特徵方程 ${r^2-r+0.24=0}$。兩個根都小於 1，$q_n$ 最後會趨近 0。(b) 用 (a) 的公式一週一週代，或直接照遞迴算，看哪一週第一次小於 0.01。
+
+    **詳解**　(a) ${r=\frac{1\pm\sqrt{1-0.96}}2=\frac{1\pm0.2}2}$，${r=0.6}$ 或 0.4。設 ${q_n=A(0.6)^n+B(0.4)^n}$：
+
+    - ${q_0=A+B=0}$
+    - ${q_1=0.6A+0.4B=1}$
+
+    ${0.2A=1}$，${A=5}$、${B=-5}$：
+
+    $$q_n=5\left(0.6^n-0.4^n\right)$$
+
+    (b) $0.4^n$ 很快就小到可以不管，主要看 ${5\cdot0.6^n}$：
+
+    - ${n=12}$：${0.6^{12}\approx0.002177}$、${0.4^{12}\approx0.000017}$，${q_{12}\approx0.0108}$，還大於 0.01。
+    - ${n=13}$：${0.6^{13}\approx0.001306}$、${0.4^{13}\approx0.000007}$，${q_{13}\approx0.0065}$，小於 0.01。
+
+    ${q_1=q_2=1}$，之後一直變小，所以第一次小於 0.01 是第 13 週。
+
+    **答案**：(a) ${q_n=5(0.6^n-0.4^n)}$；(b) 第 13 週（${n=13}$）。
+
+</div>
 
 ### 4.3 非齊次遞迴 {#u4-3}
 
@@ -5697,6 +5930,46 @@ $a_n=c_1a_{n-1}+c_2a_{n-2}+f(n)$ → 通解 ＝ 齊次解 ＋ 一個特解。
     $$b_n=\frac{3^{n+1}-4^{n+1}+6n+5}{4}$$
 
     **注意**：$b_2=\frac{27-64+12+5}{4}=-5\lt0$，$a_2^2$ 不可能是負數，所以這題在實數範圍其實無解。考試時寫出 $b_n$ 的公式，並註明 $a_n=\pm\sqrt{b_n}$ 只在 $b_n\ge0$ 時有意義，就能拿到換元與求解的分數。
+
+<div class="vq" data-qid="v-114-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q9.** 同樣是遞迴裡出現 $a_n^2$ 的非齊次遞迴，換了係數、右邊和初始值。
+
+<div class="en-q" markdown="1">
+
+Solve the following recurrence relation for ${n\ge0}$, where ${a_0=1}$, ${a_1=2}$, and ${a_n\gt0}$ for all $n$.
+
+$$a_{n+2}^2-5a_{n+1}^2+6a_n^2=4n$$
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　令 ${b_n=a_n^2}$，就變成一般的非齊次遞迴 ${b_{n+2}-5b_{n+1}+6b_n=4n}$：齊次解加特解。右邊是一次式，特徵根 2、3 都不是 1，特解猜 ${cn+d}$。最後 ${a_n=\sqrt{b_n}}$。
+
+    **詳解**　${b_0=1}$、${b_1=4}$。齊次：${r^2-5r+6=0}$，${r=2}$ 或 3。
+
+    特解 ${cn+d}$ 代進去：
+
+    $$c(n+2)+d-5\bigl(c(n+1)+d\bigr)+6(cn+d)=2cn+(2d-3c)=4n$$
+
+    ${c=2}$，${2d-6=0}$，${d=3}$。設 ${b_n=A\cdot2^n+B\cdot3^n+2n+3}$：
+
+    - ${b_0=A+B+3=1}$，${A+B=-2}$
+    - ${b_1=2A+3B+5=4}$，${2A+3B=-1}$
+
+    ${B=3}$、${A=-5}$：
+
+    $$b_n=3^{n+1}-5\cdot2^n+2n+3$$
+
+    檢查：${b_2=27-20+4+3=14}$，遞迴給 ${5\cdot4-6\cdot1+0=14}$。${a_n\gt0}$，取正的平方根。
+
+    **答案**：${a_n=\sqrt{3^{n+1}-5\cdot2^n+2n+3}}$。
+
+</div>
 
 #### 右邊撞到特徵根：完整的例子
 
@@ -5760,6 +6033,38 @@ $$\begin{aligned}Cn\cdot3^n&=3C(n-1)3^{n-1}+3^n\\&=Cn\cdot3^n-C\cdot3^n+3^n\end{
 
     **答案**：$a_n={2940+60\cdot3^n+180n}$。
 
+<div class="vq" data-qid="v-110-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q6.** 同樣是右邊是常數、而且 1 是特徵根的非齊次遞迴。
+
+<div class="en-q" markdown="1">
+
+Solve the recurrence relation ${a_{n+2}-3a_{n+1}+2a_n=50}$, ${n\ge0}$, ${a_0=100}$, ${a_1=120}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　特徵根是 1 和 2。右邊是常數（看成 ${50\cdot1^n}$），1 剛好是特徵根，特解不能猜常數，要猜 $cn$。
+
+    **詳解**　${r^2-3r+2=0}$，${r=1}$ 或 2，齊次解 ${A+B\cdot2^n}$。
+
+    特解 $cn$：${c(n+2)-3c(n+1)+2cn=-c=50}$，${c=-50}$。（猜常數 $c$ 的話，${c-3c+2c=0}$，不可能等於 50，所以要乘 $n$。）
+
+    設 ${a_n=A+B\cdot2^n-50n}$：
+
+    - ${a_0=A+B=100}$
+    - ${a_1=A+2B-50=120}$，${A+2B=170}$
+
+    ${B=70}$、${A=30}$。檢查：${a_2=3\cdot120-2\cdot100+50=210}$，公式給 ${30+280-100=210}$。
+
+    **答案**：${a_n=30+70\cdot2^n-50n}$。
+
+</div>
+
 <div id="ex-100-q3"></div>
 
 !!! example "100 Q3（10%）"
@@ -5795,6 +6100,42 @@ $$\begin{aligned}Cn\cdot3^n&=3C(n-1)3^{n-1}+3^n\\&=Cn\cdot3^n-C\cdot3^n+3^n\end{
     $$\begin{aligned}g_n&=\frac79\cdot2^n+\frac29(-1)^n+\frac n3(-1)^n\\&=\frac{7\cdot2^n+(3n+2)(-1)^n}{9}\end{aligned}$$
 
     **答案**：$g_n=\dfrac{7\cdot2^n+(3n+2)(-1)^n}{9}$。
+
+<div class="vq" data-qid="v-100-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q3.** 同樣是右邊撞到特徵根的非齊次遞迴，這次撞到的是 3。
+
+<div class="en-q" markdown="1">
+
+Let the sequence of numbers ${g_0,g_1,\dots,g_n,\dots}$ be defined by ${g_0=2}$, ${g_1=0}$ and, for every ${n\gt1}$, ${g_n=g_{n-1}+6g_{n-2}+5\cdot3^n}$. Express $g_n$ in terms of $n$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　特徵方程 ${r^2-r-6=0}$，${r=3}$ 或 $-2$。右邊 ${5\cdot3^n}$ 的 3 是特徵根，特解要猜 ${Cn\cdot3^n}$，不能只猜 ${C\cdot3^n}$。
+
+    **詳解**　齊次解 ${A\cdot3^n+B(-2)^n}$。特解 ${Cn\cdot3^n}$ 代進去，兩邊除以 $3^{n-2}$：
+
+    $$9Cn=3C(n-1)+6C(n-2)+45=9Cn-15C+45$$
+
+    ${C=3}$，特解是 ${3n\cdot3^n=n\cdot3^{n+1}}$。設 ${g_n=A\cdot3^n+B(-2)^n+n\cdot3^{n+1}}$：
+
+    - ${g_0=A+B=2}$
+    - ${g_1=3A-2B+9=0}$，${3A-2B=-9}$
+
+    ${B=3}$、${A=-1}$：
+
+    $$g_n=-3^n+3(-2)^n+n\cdot3^{n+1}=(3n-1)3^n+3(-2)^n$$
+
+    檢查：${g_2=0+12+45=57}$，公式給 ${5\cdot9+12=57}$。
+
+    **答案**：${g_n=(3n-1)3^n+3(-2)^n}$。
+
+</div>
 
 <div id="ex-103-q3"></div>
 
@@ -5849,6 +6190,48 @@ $$\begin{aligned}Cn\cdot3^n&=3C(n-1)3^{n-1}+3^n\\&=Cn\cdot3^n-C\cdot3^n+3^n\end{
     兩式相減 $\frac13B=\frac53$，$B=5$、$A=3$。
 
     **答案**：(a) $a_n={6(-1)^n-5(-2)^n}$；(b) $a_n={(1-n)5^n}$；(c) $a_n={3(-1)^n+5{\left(-\frac23\right)}^n+n+2}$。
+
+<div class="vq" data-qid="v-103-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q3.** 同樣三種遞迴：相異根、重根、右邊是一次式（$a_n$ 前面的係數不是 1）。
+
+<div class="en-q" markdown="1">
+
+Solve the following recurrence relations:
+
+(a) ${a_n-a_{n-1}-12a_{n-2}=0}$, ${n\ge2}$, ${a_0=2}$, ${a_1=1}$
+
+(b) ${a_n-6a_{n-1}+9a_{n-2}=0}$, ${n\ge2}$, ${a_0=2}$, ${a_1=3}$
+
+(c) ${2a_n+3a_{n-1}+a_{n-2}=6n+7}$, ${n\ge2}$, ${a_0=5}$, ${a_1=1}$
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 特徵根 4、$-3$。(b) 重根 3，解是 ${(A+Bn)3^n}$。(c) 特徵方程 ${2r^2+3r+1=0}$，根是 $-\frac12$、$-1$，都不是 1，特解猜 ${cn+d}$。
+
+    **詳解**　(a) ${r^2-r-12=(r-4)(r+3)}$，${a_n=A\cdot4^n+B(-3)^n}$。${A+B=2}$、${4A-3B=1}$，${A=B=1}$：${a_n=4^n+(-3)^n}$。
+
+    (b) ${r^2-6r+9=(r-3)^2}$，${a_n=(A+Bn)3^n}$。${A=2}$；${3(A+B)=3}$，${B=-1}$：${a_n=(2-n)3^n}$。
+
+    (c) ${2r^2+3r+1=(2r+1)(r+1)}$，齊次解 ${A\left(-\frac12\right)^n+B(-1)^n}$。特解 ${cn+d}$：
+
+    $$2(cn+d)+3\bigl(c(n-1)+d\bigr)+c(n-2)+d=6cn+(6d-5c)=6n+7$$
+
+    ${c=1}$，${6d-5=7}$，${d=2}$。代初始值：
+
+    - ${a_0=A+B+2=5}$，${A+B=3}$
+    - ${a_1=-\frac A2-B+3=1}$，${\frac A2+B=2}$
+
+    ${A=2}$、${B=1}$。
+
+    **答案**：(a) ${a_n=4^n+(-3)^n}$；(b) ${a_n=(2-n)3^n}$；(c) ${a_n=2\left(-\frac12\right)^n+(-1)^n+n+2}$。
+
+</div>
 
 <div id="ex-104-q5"></div>
 
@@ -5907,6 +6290,53 @@ $$\begin{aligned}Cn\cdot3^n&=3C(n-1)3^{n-1}+3^n\\&=Cn\cdot3^n-C\cdot3^n+3^n\end{
     $a_n={(\sqrt2)^n\left(\cos\frac{3n\pi}4+2\sin\frac{3n\pi}4\right)}$。
 
     **答案**：(a) $a_n={-2^n-2(-1)^n}$；(b) $a_n={-2^n+(n+1)(-2)^n}$；(c) $a_n={3\cdot5^n+7^{n+1}}$；(d) $a_n={(\sqrt2)^n\left(\cos\frac{3n\pi}4+2\sin\frac{3n\pi}4\right)}$。
+
+<div class="vq" data-qid="v-104-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q5.** 同樣四種遞迴：相異根、三階有重根、一階非齊次、複數根（答案只能有實數）。
+
+<div class="en-q" markdown="1">
+
+Solve the following recurrence relations:
+
+(a) ${a_n=2a_{n-1}+3a_{n-2}}$, ${n\ge2}$, ${a_0=1}$, ${a_1=7}$
+
+(b) ${a_n-3a_{n-1}+4a_{n-3}=0}$, ${n\ge3}$, ${a_0=2}$, ${a_1=3}$, ${a_2=13}$
+
+(c) ${a_n-3a_{n-1}=4(5^n)}$, ${n\ge1}$, ${a_0=6}$
+
+(d) ${a_n-2a_{n-1}+4a_{n-2}=0}$, ${n\ge2}$, ${a_0=1}$, ${a_1=3}$. Note that the solutions should contain real numbers only.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 特徵根 3、$-1$。(b) ${r^3-3r^2+4=0}$，試 ${r=-1}$、2：${(r+1)(r-2)^2}$。(c) 齊次根 3，右邊的 5 沒有撞到，特解猜 ${C\cdot5^n}$。(d) ${r=1\pm\sqrt3\,i}$，寫成 ${2\left(\cos\frac\pi3\pm i\sin\frac\pi3\right)}$。
+
+    **詳解**　(a) ${a_n=A\cdot3^n+B(-1)^n}$，${A+B=1}$、${3A-B=7}$，${A=2}$、${B=-1}$：${a_n=2\cdot3^n-(-1)^n}$。
+
+    (b) ${a_n=A(-1)^n+(B+Cn)2^n}$：
+
+    - ${a_0}$：${A+B=2}$
+    - ${a_1}$：${-A+2B+2C=3}$
+    - ${a_2}$：${A+4B+8C=13}$
+
+    把 ${A=2-B}$ 代進後兩式：${3B+2C=5}$、${3B+8C=11}$，所以 ${C=1}$、${B=1}$、${A=1}$：${a_n=(-1)^n+(n+1)2^n}$。
+
+    (c) 特解 ${C\cdot5^n}$：${C\cdot5^n-3C\cdot5^{n-1}=4\cdot5^n}$，${C\left(1-\frac35\right)=4}$，${C=10}$。${a_n=A\cdot3^n+10\cdot5^n}$，${a_0=A+10=6}$，${A=-4}$：${a_n=2\cdot5^{n+1}-4\cdot3^n}$。
+
+    (d) ${r^2-2r+4=0}$，${r=1\pm\sqrt3\,i}$，長度 2、角度 $\frac\pi3$：
+
+    $$a_n=2^n\left(A\cos\frac{n\pi}3+B\sin\frac{n\pi}3\right)$$
+
+    ${a_0=A=1}$；${a_1=2\left(\frac A2+\frac{\sqrt3}2B\right)=A+\sqrt3B=3}$，${B=\frac2{\sqrt3}=\frac{2\sqrt3}3}$。
+
+    **答案**：(a) ${a_n=2\cdot3^n-(-1)^n}$；(b) ${a_n=(-1)^n+(n+1)2^n}$；(c) ${a_n=2\cdot5^{n+1}-4\cdot3^n}$；(d) ${a_n=2^n\left(\cos\frac{n\pi}3+\frac{2\sqrt3}3\sin\frac{n\pi}3\right)}$。
+
+</div>
 
 !!! key "解常係數線性遞迴的流程"
     1. **特徵方程**：$a_n=c_1a_{n-1}+c_2a_{n-2}$ → $r^2-c_1r-c_2=0$。
@@ -5993,6 +6423,37 @@ $T(n)=aT(n/b)+f(n)$：每個問題分成 $a$ 個子問題，每個大小 $\frac 
     $$T(n)=\frac{\lg n\,(\lg n+1)}{2}=\Theta(\lg^2n)$$
 
     **n 不是 2 的次方時（加分）**：設 $2^k\le n\lt2^{k+1}$，$T(n)=\sum_{i=0}^{k-1}\lg\lfloor n/2^i\rfloor$，每一項介於 $k-i$ 和 $k-i+1$ 之間，所以 $\frac{k{(k+1)}}2\le T(n)\lt{\frac{k{(k+1)}}2+k}$，一樣是 $\Theta(\lg^2n)$。
+
+<div class="vq" data-qid="v-101-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q2.** 同樣是 $n$ 每次減半的分治遞迴，換成 ${T(n)=4T(\lfloor n/2\rfloor)+n^2}$。
+
+<div class="en-q" markdown="1">
+
+Solve the following recurrence equation for $T(n)$ when $n$ is a power of 2.
+
+$$T(n)=\begin{cases}1, & \text{if } n=1\\ 4T(\lfloor n/2\rfloor)+n^2, & \text{if } n\gt1.\end{cases}$$
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　令 ${n=2^k}$、${a_k=T(2^k)}$，變成 ${a_k=4a_{k-1}+4^k}$。兩邊除以 $4^k$，就變成每次加 1。
+
+    **詳解**　${a_0=T(1)=1}$，${\lfloor2^k/2\rfloor=2^{k-1}}$，${(2^k)^2=4^k}$：
+
+    $$a_k=4a_{k-1}+4^k$$
+
+    令 ${s_k=\frac{a_k}{4^k}}$：兩邊除以 $4^k$ 得 ${s_k=s_{k-1}+1}$，${s_0=1}$，所以 ${s_k=k+1}$，${a_k=(k+1)4^k}$。
+
+    換回 $n$：${k=\lg n}$、${4^k=n^2}$，所以 ${T(n)=n^2(\lg n+1)}$。
+
+    **答案**：${T(2^k)=(k+1)4^k}$，也就是 ${T(n)=n^2(\lg n+1)}$。
+
+</div>
 
 #### 觀念小考
 
@@ -6632,6 +7093,35 @@ $$\begin{aligned}&(3\cdot1)(3\cdot2)\cdots(3\cdot6)\\&\equiv1\cdot2\cdots6\pmod7
 
     **為什麼 $d$ 整除線性組合**：$d$ 整除兩個數，就能寫成 ${12n+17}=ds$、${8n+11}=dt$（$s,t$ 是整數）。${2{(12n+17)}-3{(8n+11)}}=d{(2s-3t)}$ 也是 $d$ 的倍數。
 
+<div class="vq" data-qid="v-112-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q2.** 同樣是證明兩個一次式互質，換成 ${21n+4}$ 和 ${14n+3}$。
+
+<div class="en-q" markdown="1">
+
+Prove that for any ${n\in Z^+}$, ${21n+4}$ and ${14n+3}$ are co-prime.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　找整數 $x$、$y$，讓 ${x(21n+4)+y(14n+3)}$ 裡的 $n$ 消掉、剩下 1：21 和 14 的最小公倍數是 42，所以用 ${3(14n+3)-2(21n+4)}$。
+
+    **詳解**　設 $d$ 是兩數的最大公因數。$d$ 整除兩個數，就整除它們的任何整數組合：
+
+    $$3(14n+3)-2(21n+4)=42n+9-42n-8=1$$
+
+    所以 ${d\mid1}$，${d=1}$，兩數互質。
+
+    用歐幾里得演算法也可以：${(21n+4)-(14n+3)=7n+1}$，${(14n+3)-2(7n+1)=1}$，所以 ${\gcd(21n+4,14n+3)=\gcd(7n+1,1)=1}$。
+
+    **答案**：${3(14n+3)-2(21n+4)=1}$，所以最大公因數是 1。
+
+</div>
+
 <div id="ex-112-q8"></div>
 
 !!! example "112 Q8（10%）"
@@ -6656,6 +7146,37 @@ $$\begin{aligned}&(3\cdot1)(3\cdot2)\cdots(3\cdot6)\\&\equiv1\cdot2\cdots6\pmod7
     同理（$b={a-kn}$）$\gcd{(a,n)}\le\gcd{(b,n)}$。兩邊夾，相等。∎
 
     **換個角度看**：上面其實證明了「$a,n$ 的公因數」和「$b,n$ 的公因數」是同一批數，所以最大的那個也一樣。這跟歐幾里得演算法 $\gcd{(a,b)}=\gcd{(b,a\bmod b)}$ 是同一個道理（[5.2](#u5-2)）。
+
+<div class="vq" data-qid="v-112-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q8.** 同樣是同餘和最大公因數，這次也要判斷原題反過來成不成立。
+
+<div class="en-q" markdown="1">
+
+Let ${a,b,n\in\mathbf Z^+}$ and ${n\gt1}$.
+
+(a) Prove that if ${a\equiv b\pmod n}$ and $d$ is a positive divisor of $n$, then ${a\equiv b\pmod d}$.
+
+(b) Is the converse of the statement in the problem above true? That is, does ${\gcd(a,n)=\gcd(b,n)}$ imply ${a\equiv b\pmod n}$? Prove it or give a counterexample.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 同餘就是「差是 $n$ 的倍數」，再用整除的遞移性。(b) 找最大公因數一樣、但除以 $n$ 的餘數不一樣的例子：取 $n$ 是質數，$a$、$b$ 都不是 $n$ 的倍數就好。
+
+    **詳解**　(a) ${a\equiv b\pmod n}$ 表示 ${n\mid(a-b)}$。${d\mid n}$ 而且 ${n\mid(a-b)}$，所以 ${d\mid(a-b)}$，也就是 ${a\equiv b\pmod d}$。
+
+    (b) 不成立。反例：${n=5}$、${a=1}$、${b=2}$。${\gcd(1,5)=\gcd(2,5)=1}$，但 ${1-2=-1}$ 不是 5 的倍數，所以 ${1\not\equiv2\pmod5}$。
+
+    原題說的是「同餘就有同樣的最大公因數」，反過來「最大公因數一樣」只告訴你兩個數和 $n$ 的共同因數一樣，餘數可以完全不同。
+
+    **答案**：(a) 證明見詳解；(b) 不成立，例如 ${n=5}$、${a=1}$、${b=2}$。
+
+</div>
 
 ### 5.2 歐幾里得演算法與模反元素 {#u5-2}
 
@@ -6692,6 +7213,33 @@ $\gcd(a,b)=\gcd(b,a\bmod b)$，一直做到餘數為 0。
 
     **每一列怎麼算**：例如第一列，${343033\times3}=1029099$，${1066601-1029099=37502}$。商大概是多少，先看前幾位估：${1066\div343}\approx3$。
 
+<div class="vq" data-qid="v-115-a4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A4.** 同樣是兩個大數字的最大公因數，用歐幾里得演算法。
+
+<div class="en-q" markdown="1">
+
+What is the greatest common divisor of 1,005,973 and 611,161?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　輾轉相除：大的除以小的取餘數，再拿除數除以餘數，一直做到餘數是 0；最後一個不是 0 的餘數就是答案。
+
+    **詳解**
+
+    $$\begin{aligned}1005973&=1\times611161+394812\\611161&=1\times394812+216349\\394812&=1\times216349+178463\\216349&=1\times178463+37886\\178463&=4\times37886+26919\\37886&=1\times26919+10967\\26919&=2\times10967+4985\\10967&=2\times4985+997\\4985&=5\times997\end{aligned}$$
+
+    最後一個不是 0 的餘數是 997。其實 ${1005973=997\times1009}$、${611161=997\times613}$，而 1009 和 613 互質。
+
+    **答案**：997。
+
+</div>
+
 <div id="ex-113-q4"></div>
 
 !!! example "113 Q4（10%）"
@@ -6724,6 +7272,41 @@ $\gcd(a,b)=\gcd(b,a\bmod b)$，一直做到餘數為 0。
     所以 $17^{-1}\equiv-5\equiv38\pmod{43}$。
 
     **往回代的訣竅**：每一步只換掉一個餘數。$1={9-8}$ 裡的 8 用 $8={17-9}$ 換掉，整理成 9 和 17 的組合；再把 9 用 $9={43-2\cdot17}$ 換掉，整理成 43 和 17 的組合。不想往回代，可以用下面的「往下填表」，一路往下算就好。
+
+<div class="vq" data-qid="v-113-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q4.** 同樣是模反元素：先說明什麼時候不存在，再用歐幾里得演算法求一個。
+
+<div class="en-q" markdown="1">
+
+(a) Explain why 6 has no inverse under modulo 15.
+
+(b) Use the Euclidean algorithm to find ${11^{-1}\ (\text{mod } 26)}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) $a$ 在 mod $b$ 有反元素，若且唯若 ${\gcd(a,b)=1}$。(b) 先輾轉相除做到餘數 1，再倒回去，把 1 寫成 ${26x+11y}$，$y$ 就是答案（調到 0 到 25 之間）。
+
+    **詳解**　(a) ${\gcd(6,15)=3}$。如果 ${6x\equiv1\pmod{15}}$，就有整數 $k$ 讓 ${6x-15k=1}$；左邊是 3 的倍數、右邊是 1，不可能。所以 6 在 mod 15 沒有反元素。
+
+    (b) 輾轉相除：
+
+    $$\begin{aligned}26&=2\cdot11+4\\11&=2\cdot4+3\\4&=1\cdot3+1\end{aligned}$$
+
+    倒回去：
+
+    $$\begin{aligned}1&=4-3=4-(11-2\cdot4)=3\cdot4-11\\&=3(26-2\cdot11)-11=3\cdot26-7\cdot11\end{aligned}$$
+
+    所以 ${-7\cdot11\equiv1\pmod{26}}$，${11^{-1}\equiv-7\equiv19}$。檢查：${11\cdot19=209=8\cdot26+1}$。
+
+    **答案**：(a) ${\gcd(6,15)=3\ne1}$；(b) ${11^{-1}\equiv19\pmod{26}}$。
+
+</div>
 
 #### 不想往回代：往下填表
 
@@ -6783,6 +7366,39 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
 
     **答案**：$[23]^{-1}=[25]$。
 
+<div class="vq" data-qid="v-110-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q7.** 同樣是用歐幾里得演算法求反元素，換成 $Z_{100}$ 裡的 $[37]$。
+
+<div class="en-q" markdown="1">
+
+Find $[37]^{-1}$ in $Z_{100}$ by Euclidean algorithm.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　輾轉相除做到餘數 1，再一步一步倒回去，每一步把最小的那個餘數換掉，最後寫成 ${100x+37y=1}$。
+
+    **詳解**
+
+    $$\begin{aligned}100&=2\cdot37+26\\37&=1\cdot26+11\\26&=2\cdot11+4\\11&=2\cdot4+3\\4&=1\cdot3+1\end{aligned}$$
+
+    倒回去：
+
+    $$\begin{aligned}1&=4-3=3\cdot4-11\\&=3\cdot26-7\cdot11\\&=10\cdot26-7\cdot37\\&=10\cdot100-27\cdot37\end{aligned}$$
+
+    每一行都是把上一行最小的數用輾轉相除那一行換掉：${3=11-2\cdot4}$、${4=26-2\cdot11}$、${11=37-26}$、${26=100-2\cdot37}$。
+
+    所以 ${-27\cdot37\equiv1\pmod{100}}$，${[37]^{-1}=[-27]=[73]}$。檢查：${37\cdot73=2701=27\cdot100+1}$。
+
+    **答案**：${[37]^{-1}=[73]}$。
+
+</div>
+
 ### 5.3 質數與同餘 {#u5-3}
 
 <div id="ex-113-q3"></div>
@@ -6811,6 +7427,37 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
     - **為什麼 $N$ 一定有質因數**：$N$ 大於 1 的因數裡，最小的那個一定是質數（它如果能再拆，就有更小的因數）。
     - **常見的錯**：說「$N$ 是質數」。$N$ 不一定是質數，例如 ${2\cdot3\cdot5\cdot7\cdot11\cdot13+1}=30031={59\times509}$。證明只需要「$N$ 的質因數不在清單上」。
 
+<div class="vq" data-qid="v-113-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q3.** 同樣用歐幾里得的反證法，證明「除以 4 餘 3」的質數有無限多個。
+
+<div class="en-q" markdown="1">
+
+Prove that there are infinitely many primes of the form ${4k+3}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　反證法：假設只有有限多個 ${p_1,\dots,p_r}$，造一個數 ${N=4p_1p_2\cdots p_r-1}$。$N$ 除以 4 餘 3，它的質因數裡一定有一個也是 ${4k+3}$ 型，但它不能是任何一個 $p_i$。
+
+    **詳解**　假設 ${4k+3}$ 型的質數只有 ${p_1,p_2,\dots,p_r}$，令
+
+    $$N=4p_1p_2\cdots p_r-1$$
+
+    - $N$ 是奇數，所以它的質因數都是奇數，每一個不是 ${4k+1}$ 型就是 ${4k+3}$ 型。
+    - ${4k+1}$ 型的數相乘還是 ${4k+1}$ 型：${(4a+1)(4b+1)=4(4ab+a+b)+1}$。$N$ 除以 4 餘 3，所以 $N$ 的質因數不可能全是 ${4k+1}$ 型，至少有一個 ${4k+3}$ 型的質因數 $q$。
+    - 照假設，$q$ 是某一個 $p_i$。但 $p_i$ 整除 ${4p_1\cdots p_r}$，如果也整除 $N$，就整除兩者的差 1，不可能。
+
+    矛盾，所以 ${4k+3}$ 型的質數有無限多個。用 $-1$ 而不用 $+1$：${4p_1\cdots p_r+1}$ 除以 4 餘 1，它的質因數可能全是 ${4k+1}$ 型，推不出矛盾。
+
+    **答案**：假設只有有限多個，${N=4p_1\cdots p_r-1}$ 會有一個不在名單裡的 ${4k+3}$ 型質因數，矛盾。
+
+</div>
+
 <div id="ex-110-q2"></div>
 
 !!! example "110 Q2（10%）"
@@ -6833,6 +7480,33 @@ $r=1$ 那一列：$1=43\times2+17\times(-5)$，所以 $17^{-1}\equiv-5\equiv38$�
     **$p$ 是質數**：假設不是，$p$ 可以寫成 $p=ab$，$1\lt a\lt p$。$a\mid p$、$p\mid n$，所以 $a\mid n$，$a\in S$；但 $a\lt p$，跟 $p$ 是 $S$ 的最小元素矛盾。所以 $p$ 是質數，而且 $p\mid n$。∎
 
     上面 [113 Q3](#ex-113-q3) 用到的「$N$ 一定有質因數」，就是這個結論。證明裡其實沒用到「合數」，任何大於 1 的正整數都有質因數。
+
+<div class="vq" data-qid="v-110-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q2.** 同樣是合數和質因數，這次要證明一定有一個質因數不超過 $\sqrt n$。
+
+<div class="en-q" markdown="1">
+
+If ${n\in\mathbf Z^+}$ and $n$ is composite, prove that there is a prime $p$ such that ${p\mid n}$ and ${p\le\sqrt n}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　合數可以寫成 ${n=ab}$，${1\lt a\le b\lt n}$。比較小的 $a$ 不超過 $\sqrt n$；再用原題的結論：$a$ 有一個質因數 $p$，${p\le a\le\sqrt n}$，而且 ${p\mid n}$。
+
+    **詳解**　$n$ 是合數，${n=ab}$，$a$、$b$ 都在 1 和 $n$ 之間，可以假設 ${a\le b}$。如果 ${a\gt\sqrt n}$，那 ${b\ge a\gt\sqrt n}$，${ab\gt n}$，矛盾；所以 ${a\le\sqrt n}$。
+
+    ${a\gt1}$：$a$ 是質數就取 ${p=a}$；$a$ 是合數，照原題的結論有質數 ${p\mid a}$。兩種情況都有 ${p\mid a}$、${p\le a\le\sqrt n}$，又 ${a\mid n}$，所以 ${p\mid n}$。
+
+    用途：判斷 $n$ 是不是質數，只要試除到 $\sqrt n$。例如 221：${\sqrt{221}\lt15}$，試 2、3、5、7、11、13，${13\times17=221}$，所以 221 不是質數。
+
+    **答案**：寫成 ${n=ab}$（${a\le b}$），則 ${a\le\sqrt n}$，$a$ 的質因數 $p$ 就符合。
+
+</div>
 
 #### 因數個數：質因數分解後，每個次方各選一個
 
@@ -6897,6 +7571,44 @@ $$d(n)=(e_1+1)(e_2+1)\cdots(e_k+1)$$
 
     **答案**：(a) 15 次；(b) 第 144 枚和第 324 枚（還有第 400 枚自己）；(c) 例如第 240 枚（20 次）和第 360 枚（24 次）。
 
+<div class="vq" data-qid="v-102-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q3.** 同樣是翻硬幣（數因數個數），換成 500 枚硬幣，最後再問有幾枚翻面。
+
+<div class="en-q" markdown="1">
+
+Five hundred coins numbered 1 to 500 are put in a row, all heads up. Five hundred students are assigned numbers from 1 to 500, and the student assigned the number $n$ turns over every $n$th coin, starting with the $n$th coin.
+
+(a) How many times will the 360th coin be turned over?
+
+(b) Which other coin(s) will be turned over as many times as the 360th coin?
+
+(c) After all 500 students have finished, how many coins are tails up?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　第 $c$ 枚硬幣被第 $n$ 號學生翻到，若且唯若 ${n\mid c}$，所以翻的次數就是 $c$ 的正因數個數。${c=p^aq^b\cdots}$ 的因數個數是 ${(a+1)(b+1)\cdots}$。
+
+    **詳解**　(a) ${360=2^3\cdot3^2\cdot5}$，因數個數 ${4\cdot3\cdot2=24}$。
+
+    (b) 要找 500 以內因數個數是 24 的數。把 24 拆成 ${(a+1)(b+1)\cdots}$，每種拆法讓小的質數配大的指數，數字最小：
+
+    - ${4\cdot3\cdot2}$：${2^3\cdot3^2\cdot5=360}$，下一個 ${2^3\cdot3^2\cdot7=504}$ 已經超過 500。
+    - ${3\cdot2\cdot2\cdot2}$：${2^2\cdot3\cdot5\cdot7=420}$。
+    - ${6\cdot2\cdot2}$：${2^5\cdot3\cdot5=480}$。
+    - ${6\cdot4}$、${8\cdot3}$ 等其他拆法：最小的是 ${2^5\cdot3^3=864}$、${2^7\cdot3^2=1152}$，都超過 500。
+
+    (c) 最後是反面 ⟺ 被翻奇數次 ⟺ 因數個數是奇數。因數可以兩兩配對（$k$ 和 $c/k$），只有 ${k=\sqrt c}$ 時配不成對，所以因數個數是奇數 ⟺ $c$ 是完全平方數。500 以內的完全平方數是 ${1^2,2^2,\dots,22^2=484}$（${23^2=529}$），共 22 個。
+
+    **答案**：(a) 24 次；(b) 第 420 枚和第 480 枚；(c) 22 枚。
+
+</div>
+
 <div id="ex-115-a7"></div>
 
 !!! example "115 A7（7 分）"
@@ -6919,6 +7631,29 @@ $$d(n)=(e_1+1)(e_2+1)\cdots(e_k+1)$$
     **為什麼一定整除 12**：設最小的是 $x$，把 12 寫成 $12={qx+r}$（$0\le r\lt x$）。$2^{12}={(2^x)^q\cdot2^r}\equiv2^r$，又 $2^{12}\equiv1$，所以 $2^r\equiv1$。$r$ 比 $x$ 小，又不能違反「$x$ 最小」，只能 $r=0$。
 
     $2^1=2$、$2^2=4$、$2^3=8$、$2^4=16\equiv3$、$2^6=64\equiv12$，都不是 1。**答案 12。**
+
+<div class="vq" data-qid="v-115-a7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A7.** 同樣是求「階」，換成 2 在 mod 17。
+
+<div class="en-q" markdown="1">
+
+What is the smallest positive integer $x$ such that ${2^x\equiv1\pmod{17}}$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　Fermat 小定理：${2^{16}\equiv1\pmod{17}}$，所以答案一定是 16 的因數：1、2、4、8、16，從小的開始試。
+
+    **詳解**　${2^1=2}$、${2^2=4}$、${2^4=16\equiv-1}$、${2^8=(2^4)^2\equiv(-1)^2=1\pmod{17}}$。1、2、4 都不行，8 可以，所以最小的是 8，不是 16。
+
+    **答案**：8。
+
+</div>
 
 #### 解一次同餘 $ax\equiv b\pmod n$
 
