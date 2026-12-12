@@ -3589,6 +3589,29 @@ for i = 1 to 12
 </table>
 <p><strong>3. 排容（488）</strong>：<span class="arithmatex">\({(300+180+128)}-{(60+43+26)}+9=608-129+9=\)</span> <strong>488</strong>。</p>
 </div>
+<div class="vq" data-qid="v-115-a3">
+<div class="exq">
+<p><strong>變化題 115 A3.</strong> 同樣是「或」的倍數問題，這次三個數不互質，交集要用最小公倍數。</p>
+<div class="en-q">
+<p>How many integers from 1 to 2000 (inclusive) are</p>
+<p>(a) divisible by 4 or 6 or 15?</p>
+<p>(b) divisible by none of 4, 6, and 15?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　排容：三個集合的聯集 ＝ 各自的個數 − 兩兩交集 ＋ 三個的交集。「同時被 4 和 6 整除」是被最小公倍數 12 整除，不是被 24 整除。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(A,B,C\)</span> 是被 4、6、15 整除的數。</p>
+<ul>
+<li>各自：<span class="arithmatex">\({\lfloor2000/4\rfloor=500}\)</span>、<span class="arithmatex">\({\lfloor2000/6\rfloor=333}\)</span>、<span class="arithmatex">\({\lfloor2000/15\rfloor=133}\)</span>。</li>
+<li>兩兩：<span class="arithmatex">\({\operatorname{lcm}(4,6)=12}\)</span> 有 166 個；<span class="arithmatex">\({\operatorname{lcm}(4,15)=60}\)</span> 有 33 個；<span class="arithmatex">\({\operatorname{lcm}(6,15)=30}\)</span> 有 66 個。</li>
+<li>三個：<span class="arithmatex">\({\operatorname{lcm}(4,6,15)=60}\)</span> 有 33 個。</li>
+</ul>
+<div class="arithmatex">\[500+333+133-166-33-66+33=734\]</div>
+<p>(b) 是 (a) 的反面：<span class="arithmatex">\({2000-734=1266}\)</span>。</p>
+<p><strong>答案</strong>：(a) 734；(b) 1266。</p>
+</details>
+</div>
 <h3 id="u2-3">2.3 有上限的整數解</h3>
 <p><span class="arithmatex">\(x_1+\cdots+x_k=n\)</span>、<span class="arithmatex">\(0\le x_i\le u\)</span> 的解數：</p>
 <div class="arithmatex">\[\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}\]</div>
@@ -3617,6 +3640,32 @@ for i = 1 to 12
 <p><strong>3. 用「離上限還差多少」（總和 4）</strong>：36 很接近上限總和 <span class="arithmatex">\(5\times8=40\)</span>。令 <span class="arithmatex">\(z_i=8-y_i\)</span>（離上限還差幾包），<span class="arithmatex">\(z_1+\cdots+z_5=40-36=4\)</span>、<span class="arithmatex">\(0\le z_i\le8\)</span>，而總和只有 4，上限自動滿足。</p>
 <p><strong>4. 星星與隔板（70）</strong>：<span class="arithmatex">\(\binom{4+4}{4}=\)</span> <strong>70</strong>。</p>
 </div>
+<div class="vq" data-qid="v-113-q8">
+<div class="exq">
+<p><strong>變化題 113 Q8.</strong> 同樣是「一包一包」地分，每人有上下限，換成硬幣分給 4 個人。</p>
+<div class="en-q">
+<p>In how many ways can 3000 identical coins be divided, in bags of 100, among 4 people so that each person gets at least 300, but not more than 1100 of the coins?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong></p>
+<ol>
+<li>改用「袋」當單位：一共 30 袋，每人 3 到 11 袋。</li>
+<li>先每人發 3 袋，剩下 18 袋，每人再拿 0 到 8 袋。</li>
+<li>上限用排容：扣掉有人多拿 9 袋以上的。</li>
+</ol>
+<p><strong>詳解</strong>　每人多拿 <span class="arithmatex">\(y_i\)</span> 袋：<span class="arithmatex">\({y_1+y_2+y_3+y_4=18}\)</span>，<span class="arithmatex">\({0\le y_i\le8}\)</span>。</p>
+<ul>
+<li>不管上限：<span class="arithmatex">\({\binom{21}3=1330}\)</span>。</li>
+<li>某一人 <span class="arithmatex">\({y_i\ge9}\)</span>：先給他 9 袋，剩 9 袋隨便分，<span class="arithmatex">\({\binom{12}3=220}\)</span>；4 個人選一個：<span class="arithmatex">\({4\times220=880}\)</span>。</li>
+<li>某兩人都 <span class="arithmatex">\({\ge9}\)</span>：先給 18 袋，剩 0 袋，1 種；<span class="arithmatex">\({\binom42=6}\)</span> 對：6。</li>
+<li>三人都 <span class="arithmatex">\({\ge9}\)</span> 要 27 袋，比 18 多，不可能。</li>
+</ul>
+<div class="arithmatex">\[1330-880+6=456\]</div>
+<p><strong>答案</strong>：456。</p>
+</details>
+</div>
 <div id="ex-115-a2"></div>
 
 <div class="admonition example">
@@ -3635,6 +3684,26 @@ for i = 1 to 12
 <p><strong>3. 扣掉某個 <span class="arithmatex">\(\ge5\)</span> 的（18）</strong>：先塞 5 個，剩 2 個分給 3 個變數，<span class="arithmatex">\(\binom{2+2}{2}=6\)</span>；選哪一個有 3 種，共 18。</p>
 <p><strong>4. 加回兩個同時 <span class="arithmatex">\(\ge5\)</span> 的（0）</strong>：至少要 10，超過 7，不可能。</p>
 <p><strong>答案（18）</strong>：<span class="arithmatex">\(36-18+0=\)</span> <strong>18</strong>。</p>
+</div>
+<div class="vq" data-qid="v-115-a2">
+<div class="exq">
+<p><strong>變化題 115 A2.</strong> 同樣是有上下限的整數解，換成 4 個變數、每個 1 到 6（就像擲 4 顆骰子點數和是 15）。</p>
+<div class="en-q">
+<p>How many 4-tuples <span class="arithmatex">\({(w,x,y,z)}\)</span> satisfy <span class="arithmatex">\({w+x+y+z=15}\)</span> with <span class="arithmatex">\({w,x,y,z\in\{1,2,3,4,5,6\}}\)</span>?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　先把下限變成 0：每個變數減 1，總和變成 11，每個在 0 到 5 之間。上限 5 用排容。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({w'+x'+y'+z'=11}\)</span>，每個 <span class="arithmatex">\({0\le\cdot\le5}\)</span>。</p>
+<ul>
+<li>不管上限：<span class="arithmatex">\({\binom{14}3=364}\)</span>。</li>
+<li>某一個 <span class="arithmatex">\({\ge6}\)</span>：先給它 6，剩 5 隨便分，<span class="arithmatex">\({\binom83=56}\)</span>；4 個變數選一個：224。</li>
+<li>兩個都 <span class="arithmatex">\({\ge6}\)</span> 要 12，比 11 多，不可能。</li>
+</ul>
+<div class="arithmatex">\[364-224=140\]</div>
+<p><strong>答案</strong>：140。</p>
+</details>
 </div>
 <div id="ex-112-q6b"></div>
 
@@ -3661,6 +3730,25 @@ for i = 1 to 12
 <p><strong>3. <span class="arithmatex">\(|B|\)</span></strong>：每個位置只剩 3 色：<span class="arithmatex">\(3^{15}\)</span>。</p>
 <p><strong>4. <span class="arithmatex">\({|A\cap B|}\)</span></strong>：沒有藍旗而且白旗 <span class="arithmatex">\(\ge5\)</span>：同樣用反面，<span class="arithmatex">\(3^{15}-\sum_{k=0}^{4}\binom{15}{k}2^{15-k}\)</span>。</p>
 <p><strong>答案</strong>：寫成 <span class="arithmatex">\(|A|+|B|-{|A\cap B|}\)</span> 的式子就可以拿分；數值是 336633157 ＋ 14348907 − 8551019 ＝ <strong>342431045</strong>（程式算的）。</p>
+</div>
+<div class="vq" data-qid="v-112-q6b">
+<div class="exq">
+<p><strong>變化題 112 Q6(b).</strong> 同樣是旗子信號的「或」，換成掛 12 面旗、兩個新條件。</p>
+<div class="en-q">
+<p>A ship carries 60 flags, 15 each of the colors red, white, blue, and black. Twelve of these flags are placed on a vertical pole in order to communicate a signal to other ships. How many of the signals have at least three blue flags or no black flags at all?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每色 15 面，只掛 12 面，顏色不會不夠：信號就是長度 12、4 種字母的字串。<span class="arithmatex">\(A\)</span> ＝ 藍旗至少 3 面，<span class="arithmatex">\(B\)</span> ＝ 沒有黑旗，算 <span class="arithmatex">\({|A|+|B|-|A\cap B|}\)</span>；「至少 3 面」用反面，扣掉藍旗剛好 0、1、2 面的。</p>
+<p><strong>詳解</strong>　藍旗剛好 <span class="arithmatex">\(k\)</span> 面：挑位置 <span class="arithmatex">\({\binom{12}k}\)</span>，其他位置用另外 3 色。</p>
+<div class="arithmatex">\[|A|=4^{12}-\left(3^{12}+12\cdot3^{11}+66\cdot3^{10}\right)=16777216-6554439=10222777\]</div>
+<p><span class="arithmatex">\(|B|\)</span>：只用紅、白、藍三色，<span class="arithmatex">\({3^{12}=531441}\)</span>。</p>
+<p><span class="arithmatex">\({|A\cap B|}\)</span>：只用紅、白、藍，而且藍旗至少 3 面，同樣用反面（其他位置剩 2 色）：</p>
+<div class="arithmatex">\[|A\cap B|=3^{12}-\left(2^{12}+12\cdot2^{11}+66\cdot2^{10}\right)=531441-96256=435185\]</div>
+<div class="arithmatex">\[|A\cup B|=10222777+531441-435185=10319033\]</div>
+<p><strong>答案</strong>：10319033。</p>
+</details>
 </div>
 <h3 id="u2-4">2.4 錯排</h3>
 <p><span class="arithmatex">\(n\)</span> 個東西都不在原位（derangement）：</p>
@@ -3721,6 +3809,28 @@ for i = 1 to 12
 <p><strong>3. 長度 5（48）</strong>：bay 從第 1、2、3 位開始，各剩 2 位任意：<span class="arithmatex">\(3\times4^2=48\)</span>。兩兩交集：第 1、2 位（或 2、3 位）開始，跟上面一樣打架；第 1、3 位開始，第 3 位要同時是 y 和 b，也不可能。交集全是 0。</p>
 <p><strong>答案（57）</strong>：<span class="arithmatex">\(1+8+48=\)</span> <strong>57</strong>。</p>
 <p><strong>要小心</strong>：bay 不會跟自己重疊，所以交集全是 0。換成 aba，ababa 在第 1、3 位都出現，交集就不是 0，要照排容扣掉。</p>
+</div>
+<div class="vq" data-qid="v-115-a9">
+<div class="exq">
+<p><strong>變化題 115 A9.</strong> 同樣是數含有某個子字串的字串，換成三個字母、長度到 6。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({\Sigma=\{a,b,c\}}\)</span> and <span class="arithmatex">\({L=\bigcup_{k=1}^{6}\Sigma^k}\)</span>. How many strings in <span class="arithmatex">\(L\)</span> have substring <em>abc</em>?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　照長度分開算。abc 不會跟自己重疊（開頭的 a 不是結尾的 c），長度 5 以下最多只出現一次；長度 6 才可能出現兩次（abcabc），要用排容扣掉重複算的。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>長度 1、2：放不下，0 個。</li>
+<li>長度 3：只有 abc，1 個。</li>
+<li>長度 4：abc 從第 1 或第 2 個字母開始，剩下一個字母 3 種：<span class="arithmatex">\({2\times3=6}\)</span>。</li>
+<li>長度 5：從第 1、2、3 個字母開始，剩下兩個字母：<span class="arithmatex">\({3\times9=27}\)</span>。5 個字母放不下兩個 abc，沒有重複算。</li>
+<li>長度 6：從第 1 到第 4 個字母開始，剩下三個字母各 3 種，先算 <span class="arithmatex">\({4\times27}\)</span> 個；abcabc 在「從第 1 個開始」和「從第 4 個開始」各算了一次，要扣 1：<span class="arithmatex">\({4\times27-1=107}\)</span>。</li>
+</ul>
+<div class="arithmatex">\[1+6+27+107=141\]</div>
+<p><strong>答案</strong>：141。</p>
+</details>
 </div>
 <h3 id="u2-concept">2.6 觀念小考</h3>
 <p>選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。</p>
@@ -4439,6 +4549,28 @@ for i = 1 to 12
 </ul>
 <p><strong>兩種情況合起來</strong>：<span class="arithmatex">\(n\)</span> 偶數時 <span class="arithmatex">\(\left(\frac n2+1\right)^2=\frac{(n+2)^2}{4}\)</span>；<span class="arithmatex">\(n\)</span> 奇數時 <span class="arithmatex">\(\frac{ {(n+1)}{(n+3)}}{4}=\frac{ {(n+2)^2}-1}{4}\)</span>。所以也可以合寫成 <span class="arithmatex">\(\left\lfloor\frac{(n+2)^2}{4}\right\rfloor\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-114-q7">
+<div class="exq">
+<p><strong>變化題 114 Q7.</strong> 同樣用生成函數數「買 <span class="arithmatex">\(n\)</span> 個」的方法，條件換成「至少一個」和「最多兩個」。</p>
+<div class="en-q">
+<p>In how many ways can Bob buy <span class="arithmatex">\(n\)</span> bottles of drinks from a store that sells tea, coffee, and juice (bottles of the same kind are identical) if he must buy at least one bottle of coffee and at most two bottles of juice? Express the answer in terms of <span class="arithmatex">\(n\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每種飲料寫一個因式：茶沒有限制 <span class="arithmatex">\({\frac1{1-x}}\)</span>；咖啡至少 1 瓶 <span class="arithmatex">\({x+x^2+\cdots=\frac{x}{1-x}}\)</span>；果汁最多 2 瓶 <span class="arithmatex">\({1+x+x^2}\)</span>。答案是乘積裡 <span class="arithmatex">\(x^n\)</span> 的係數。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\frac{1}{1-x}\cdot\frac{x}{1-x}\cdot(1+x+x^2)=\frac{x+x^2+x^3}{(1-x)^2}\]</div>
+<p><span class="arithmatex">\({\frac1{(1-x)^2}=\sum_{m\ge0}(m+1)x^m}\)</span>，<span class="arithmatex">\(x^n\)</span> 的係數是三項加起來：</p>
+<ul>
+<li><span class="arithmatex">\(x\)</span> 那一項：要 <span class="arithmatex">\(x^{n-1}\)</span> 的係數，是 <span class="arithmatex">\(n\)</span>。</li>
+<li><span class="arithmatex">\(x^2\)</span> 那一項：要 <span class="arithmatex">\(x^{n-2}\)</span> 的係數，是 <span class="arithmatex">\({n-1}\)</span>（<span class="arithmatex">\({n\ge2}\)</span> 才有）。</li>
+<li><span class="arithmatex">\(x^3\)</span> 那一項：要 <span class="arithmatex">\(x^{n-3}\)</span> 的係數，是 <span class="arithmatex">\({n-2}\)</span>（<span class="arithmatex">\({n\ge3}\)</span> 才有；<span class="arithmatex">\({n=2}\)</span> 時剛好也是 0）。</li>
+</ul>
+<p><span class="arithmatex">\({n\ge2}\)</span> 時合計 <span class="arithmatex">\({n+(n-1)+(n-2)=3n-3}\)</span>。<span class="arithmatex">\({n=1}\)</span> 只有「買 1 瓶咖啡」1 種。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({n\ge2}\)</span> 時 <span class="arithmatex">\({3n-3}\)</span> 種；<span class="arithmatex">\({n=1}\)</span> 時 1 種。</p>
+</details>
+</div>
 <div id="ex-112-q5"></div>
 
 <div class="admonition example">
@@ -4465,6 +4597,31 @@ for i = 1 to 12
 <li><span class="arithmatex">\(n\)</span> 偶數：<span class="arithmatex">\(\frac n2\)</span> 組再加最後一項 <span class="arithmatex">\(n+1\)</span>，<span class="arithmatex">\(d_n=-\frac n2+{(n+1)}=\frac n2+1\)</span></li>
 </ul>
 <p>兩種情況可以合寫成 <span class="arithmatex">\(d_n={(-1)^n}\left(\left\lfloor\frac n2\right\rfloor+1\right)\)</span>，前幾項是 <span class="arithmatex">\(1,-1,2,-2,3,-3,\dots\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-112-q5">
+<div class="exq">
+<p><strong>變化題 112 Q5.</strong> 同樣是三個數列的卷積，換成 1、1、<span class="arithmatex">\(2^n\)</span>。</p>
+<div class="en-q">
+<p>Find a formula for the convolution of the following sequences, <span class="arithmatex">\({a_n=1}\)</span>, <span class="arithmatex">\({b_n=1}\)</span>, <span class="arithmatex">\({c_n=2^n}\)</span>, for all <span class="arithmatex">\({n\in\mathbf N}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　卷積的生成函數 ＝ 三個生成函數相乘：<span class="arithmatex">\({\frac1{1-x}\cdot\frac1{1-x}\cdot\frac1{1-2x}}\)</span>。再用部分分式拆開，取 <span class="arithmatex">\(x^n\)</span> 的係數。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\frac{1}{(1-x)^2(1-2x)}=\frac{A}{1-x}+\frac{B}{(1-x)^2}+\frac{C}{1-2x}\]</div>
+<p>兩邊乘 <span class="arithmatex">\({(1-x)^2(1-2x)}\)</span>：</p>
+<div class="arithmatex">\[1=A(1-x)(1-2x)+B(1-2x)+C(1-x)^2\]</div>
+<ul>
+<li>代 <span class="arithmatex">\({x=1}\)</span>：<span class="arithmatex">\({1=-B}\)</span>，<span class="arithmatex">\({B=-1}\)</span>。</li>
+<li>代 <span class="arithmatex">\({x=\frac12}\)</span>：<span class="arithmatex">\({1=\frac14C}\)</span>，<span class="arithmatex">\({C=4}\)</span>。</li>
+<li>代 <span class="arithmatex">\({x=0}\)</span>：<span class="arithmatex">\({1=A+B+C}\)</span>，<span class="arithmatex">\({A=-2}\)</span>。</li>
+</ul>
+<p><span class="arithmatex">\(x^n\)</span> 的係數：</p>
+<div class="arithmatex">\[-2+(-1)(n+1)+4\cdot2^n=2^{n+2}-n-3\]</div>
+<p><span class="arithmatex">\({n=1}\)</span> 檢查：三個下標加起來是 1 的只有 3 種，<span class="arithmatex">\({1+1+2=4}\)</span>；公式給 <span class="arithmatex">\({8-1-3=4}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({2^{n+2}-n-3}\)</span>。</p>
+</details>
 </div>
 <h4 id="_30">下限是負數：先平移</h4>
 <p>變數有下限 <span class="arithmatex">\(c\ge a\)</span> 時，它的因子是 <span class="arithmatex">\(x^a+x^{a+1}+\cdots\)</span>。<span class="arithmatex">\(a\)</span> 是負數時照寫也可以（會出現 <span class="arithmatex">\(x^{-3}\)</span> 這種負次方），但取係數比較容易出錯。通常先<strong>平移</strong>：令 <span class="arithmatex">\(y={c-a}\)</span>，<span class="arithmatex">\(y\)</span> 就從 0 開始；方程式右邊跟著加減，再寫 <span class="arithmatex">\(1+x+x^2+\cdots\)</span>。</p>
@@ -4498,6 +4655,27 @@ for i = 1 to 12
 <p>用同樣的方法，(b) 的解數是 <span class="arithmatex">\({\binom{30}2+\binom{29}2+\binom{28}2}=1219\)</span>（<span class="arithmatex">\({435+406+378}\)</span>）。</p>
 <p><strong>不平移的寫法</strong>：<span class="arithmatex">\(c_1\)</span> 的因子是 <span class="arithmatex">\(x^{-3}+x^{-2}+\cdots=\frac{x^{-3}}{1-x}\)</span>，四個因子相乘得 <span class="arithmatex">\(\frac{x^{-5}{(1+x+x^2)}}{(1-x)^3}\)</span>，次方往前移了 <span class="arithmatex">\({3+2+2-2}=5\)</span> 格。這時 (b) 的答案是 <span class="arithmatex">\(n=23\)</span>；(c) 要的 <span class="arithmatex">\(x^{100}\)</span> 係數，等於 <span class="arithmatex">\(f(x)\)</span> 的 <span class="arithmatex">\(x^{105}\)</span> 係數：<span class="arithmatex">\(\binom{107}2+\binom{106}2+\binom{105}2=16696\)</span>。</p>
 <p><strong>答案</strong>（平移的寫法）：(a) <span class="arithmatex">\(\dfrac{1+x+x^2}{(1-x)^3}\)</span>；(b) <span class="arithmatex">\(n=28\)</span>；(c) 15151。</p>
+</div>
+<div class="vq" data-qid="v-102-q5">
+<div class="exq">
+<p><strong>變化題 102 Q5.</strong> 同樣是有下限、有上限的整數解：先寫生成函數，再看要取哪一項的係數。</p>
+<div class="en-q">
+<p>Consider the equation <span class="arithmatex">\({c_1+c_2+c_3=20}\)</span> where <span class="arithmatex">\({-2\le c_1}\)</span>, <span class="arithmatex">\({1\le c_2\le4}\)</span>, and <span class="arithmatex">\({3\le c_3}\)</span>.</p>
+<p>(a) Find the generating function for the number of integer solutions, written so that every factor starts from <span class="arithmatex">\(x^0\)</span>.</p>
+<p>(b) The number of integer solutions equals the coefficient of <span class="arithmatex">\(x^n\)</span> of the above generating function. What is <span class="arithmatex">\(n\)</span>?</p>
+<p>(c) Find this coefficient.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　平移：<span class="arithmatex">\({c_1'=c_1+2}\)</span>、<span class="arithmatex">\({c_2'=c_2-1}\)</span>、<span class="arithmatex">\({c_3'=c_3-3}\)</span>，都從 0 開始；右邊變成 <span class="arithmatex">\({20+2-1-3=18}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({c_1'\ge0}\)</span> 的因式是 <span class="arithmatex">\({\frac1{1-x}}\)</span>；<span class="arithmatex">\({c_2'}\)</span> 是 0 到 3，因式是 <span class="arithmatex">\({1+x+x^2+x^3}\)</span>；<span class="arithmatex">\({c_3'\ge0}\)</span> 的因式是 <span class="arithmatex">\({\frac1{1-x}}\)</span>：</p>
+<div class="arithmatex">\[\frac{1+x+x^2+x^3}{(1-x)^2}\]</div>
+<p>(b) <span class="arithmatex">\({c_1'+c_2'+c_3'=18}\)</span>，所以 <span class="arithmatex">\({n=18}\)</span>。</p>
+<p>(c) <span class="arithmatex">\({\frac1{(1-x)^2}}\)</span> 的 <span class="arithmatex">\(x^m\)</span> 係數是 <span class="arithmatex">\({m+1}\)</span>，分子的四項各往後挪 0、1、2、3：</p>
+<div class="arithmatex">\[19+18+17+16=70\]</div>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({\dfrac{1+x+x^2+x^3}{(1-x)^2}}\)</span>；(b) <span class="arithmatex">\({n=18}\)</span>；(c) 70。</p>
+</details>
 </div>
 <h3 id="u3-2">3.2 指數生成函數 EGF：處理「有順序」和奇偶限制</h3>
 <p>字串、排列這類<strong>有順序</strong>的問題，要用 EGF：<span class="arithmatex">\(\sum a_n\frac{x^n}{n!}\)</span>。</p>
@@ -4553,6 +4731,23 @@ for i = 1 to 12
 <p>長度 <span class="arithmatex">\(n\)</span> 的個數 <span class="arithmatex">\(=\frac{8^n+2\cdot6^n+4^n}{4}\)</span>，除以全部的 <span class="arithmatex">\(8^n\)</span> 個字串，機率是：</p>
 <div class="arithmatex">\[\frac{8^{28}+2\cdot6^{28}+4^{28}}{4\cdot8^{28}}\]</div>
 </div>
+<div class="vq" data-qid="v-114-q8">
+<div class="exq">
+<p><strong>變化題 114 Q8.</strong> 同樣是用指數生成函數算機率，換成四進位、一個要奇數次、一個要偶數次。</p>
+<div class="en-q">
+<p>If a 20-digit quaternary (0, 1, 2, 3) sequence is randomly generated, what is the probability that it has an odd number of 0's and an even number of 1's?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　數字有順序，用指數生成函數。0 出現奇數次：<span class="arithmatex">\({x+\frac{x^3}{3!}+\cdots=\frac{e^x-e^{-x}}2}\)</span>；1 出現偶數次：<span class="arithmatex">\({\frac{e^x+e^{-x}}2}\)</span>；2、3 沒有限制，各是 <span class="arithmatex">\(e^x\)</span>。符合的序列數是乘積裡 <span class="arithmatex">\({\frac{x^{20}}{20!}}\)</span> 的係數，再除以 <span class="arithmatex">\({4^{20}}\)</span>。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\frac{e^x-e^{-x}}{2}\cdot\frac{e^x+e^{-x}}{2}\cdot e^{2x}=\frac{e^{2x}-e^{-2x}}{4}\cdot e^{2x}=\frac{e^{4x}-1}{4}\]</div>
+<p><span class="arithmatex">\({\frac{x^{20}}{20!}}\)</span> 的係數：<span class="arithmatex">\(e^{4x}\)</span> 給 <span class="arithmatex">\({4^{20}}\)</span>，常數 1 對 <span class="arithmatex">\(x^{20}\)</span> 沒有貢獻，所以符合的有 <span class="arithmatex">\({\frac{4^{20}}4=4^{19}}\)</span> 個。</p>
+<div class="arithmatex">\[\frac{4^{19}}{4^{20}}=\frac14\]</div>
+<p><strong>答案</strong>：1/4（<span class="arithmatex">\({4^{19}/4^{20}}\)</span>）。</p>
+</details>
+</div>
 <div id="ex-111-q5"></div>
 
 <div class="admonition example">
@@ -4579,6 +4774,29 @@ for i = 1 to 12
 <p>（<span class="arithmatex">\(\sinh^2x=\frac{(e^x-e^{-x})^2}{4}=\frac{e^{2x}-2+e^{-2x}}{4}\)</span>，再乘 <span class="arithmatex">\(\cosh x\)</span> 展開：<span class="arithmatex">\(e^{3x}+e^{x}-2e^{x}-2e^{-x}+e^{-x}+e^{-3x}\)</span>。）</p>
 <p><span class="arithmatex">\(n=26\)</span>：係數 <span class="arithmatex">\(\frac{3^{26}-1-{(-1)^{26}}+{(-3)^{26}}}{8}=\frac{3^{26}-1-1+3^{26}}{8}=\frac{3^{26}-1}{4}\)</span>，機率 <span class="arithmatex">\(\frac{3^{26}-1}{4\cdot3^{26}}\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-111-q5">
+<div class="exq">
+<p><strong>變化題 111 Q5.</strong> 同樣是三進位序列的奇偶機率，換成長度 15、條件改成「奇數次」。</p>
+<div class="en-q">
+<p>If a 15-digit ternary (0, 1, 2) sequence is randomly generated, what is the probability that:</p>
+<p>(a) It has an odd number of 0's?</p>
+<p>(b) It has an odd number of 0's and an odd number of 1's?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　指數生成函數：奇數次用 <span class="arithmatex">\({\frac{e^x-e^{-x}}2}\)</span>，沒有限制用 <span class="arithmatex">\(e^x\)</span>。乘開以後 <span class="arithmatex">\({\frac{x^{15}}{15!}}\)</span> 的係數就是個數，再除以 <span class="arithmatex">\({3^{15}=14348907}\)</span>。15 是奇數，<span class="arithmatex">\({(-1)^{15}=-1}\)</span> 要小心。</p>
+<p><strong>詳解</strong>　(a)</p>
+<div class="arithmatex">\[\frac{e^x-e^{-x}}{2}\cdot e^{2x}=\frac{e^{3x}-e^{x}}{2}\]</div>
+<p>個數 <span class="arithmatex">\({\frac{3^{15}-1}2=7174453}\)</span>，機率 <span class="arithmatex">\({\frac{7174453}{14348907}}\)</span>。</p>
+<p>(b)</p>
+<div class="arithmatex">\[\left(\frac{e^x-e^{-x}}{2}\right)^2e^{x}=\frac{e^{2x}-2+e^{-2x}}{4}\cdot e^x=\frac{e^{3x}-2e^{x}+e^{-x}}{4}\]</div>
+<p><span class="arithmatex">\({\frac{x^{15}}{15!}}\)</span> 的係數：</p>
+<div class="arithmatex">\[\frac{3^{15}-2+(-1)^{15}}{4}=\frac{3^{15}-3}{4}=3587226\]</div>
+<p>機率 <span class="arithmatex">\({\frac{3587226}{14348907}}\)</span>，約分後是 <span class="arithmatex">\({\frac{3^{14}-1}{4\cdot3^{14}}}\)</span>。</p>
+<p><strong>答案</strong>：(a) 7174453/14348907；(b) 3587226/14348907。</p>
+</details>
+</div>
 <div id="ex-112-q6a"></div>
 
 <div class="admonition example">
@@ -4601,6 +4819,23 @@ for i = 1 to 12
 <p><strong>詳解</strong>　黑用 <span class="arithmatex">\(\sinh x\)</span>、紅用 <span class="arithmatex">\(\cosh x\)</span>，另外兩色用 <span class="arithmatex">\(e^x\)</span>：</p>
 <p><span class="arithmatex">\(\sinh x\cosh x=\frac{ {(e^x-e^{-x})}{(e^x+e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}\)</span>，再乘 <span class="arithmatex">\(e^{2x}\)</span>：<span class="arithmatex">\(\frac{e^{4x}-1}{4}\)</span></p>
 <p><span class="arithmatex">\(e^{4x}\)</span> 貢獻 <span class="arithmatex">\(\frac{4^n}{4}\)</span>；常數 <span class="arithmatex">\(-\frac14\)</span> 只影響 <span class="arithmatex">\(n=0\)</span>。<span class="arithmatex">\(n=15\)</span>：<span class="arithmatex">\(\frac{4^{15}}{4}=\)</span> <strong><span class="arithmatex">\(4^{14}\)</span></strong>。</p>
+</div>
+<div class="vq" data-qid="v-112-q6a">
+<div class="exq">
+<p><strong>變化題 112 Q6(a).</strong> 同樣是旗子信號，用指數生成函數處理「偶數面」和「至少一面」。</p>
+<div class="en-q">
+<p>A ship carries 60 flags, 15 each of the colors red, white, blue, and black. Twelve of these flags are placed on a vertical pole in order to communicate a signal to other ships. How many of these signals use an even number of white flags and at least one blue flag?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　旗子由上到下有順序、同色的旗子一樣：用指數生成函數。每色 15 面，只掛 12 面，不會不夠。白旗偶數面：<span class="arithmatex">\({\frac{e^x+e^{-x}}2}\)</span>；藍旗至少一面：<span class="arithmatex">\({e^x-1}\)</span>；紅、黑沒有限制：<span class="arithmatex">\({e^{2x}}\)</span>。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\frac{e^x+e^{-x}}{2}\,(e^x-1)\,e^{2x}=\frac{(e^x+e^{-x})(e^{3x}-e^{2x})}{2}=\frac{e^{4x}-e^{3x}+e^{2x}-e^{x}}{2}\]</div>
+<p><span class="arithmatex">\({\frac{x^{12}}{12!}}\)</span> 的係數：</p>
+<div class="arithmatex">\[\frac{4^{12}-3^{12}+2^{12}-1}{2}=\frac{16777216-531441+4096-1}{2}=8124935\]</div>
+<p><strong>答案</strong>：8124935。</p>
+</details>
 </div>
 <h4 id="egf">從 EGF 讀出數列</h4>
 <p>EGF <span class="arithmatex">\(f(x)=\sum a_n\frac{x^n}{n!}\)</span> 是把數列的第 <span class="arithmatex">\(n\)</span> 項<strong>先除以 <span class="arithmatex">\(n!\)</span></strong>，再放到 <span class="arithmatex">\(x^n\)</span> 前面。所以反過來讀數列時：</p>
@@ -4632,6 +4867,27 @@ for i = 1 to 12
 <p><strong>常見的錯</strong>：(c) 忘了乘回 <span class="arithmatex">\(n!\)</span>，寫成 <span class="arithmatex">\(1,1,0,1,1,\dots\)</span>。</p>
 <p><strong>答案</strong>：(a) <span class="arithmatex">\(a_n=2^{n+1}\)</span>；(b) <span class="arithmatex">\(a_n={5\cdot3^n-3\cdot2^n}\)</span>；(c) <span class="arithmatex">\(a_2=0\)</span>，其他 <span class="arithmatex">\(a_n=n!\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-102-q6">
+<div class="exq">
+<p><strong>變化題 102 Q6.</strong> 同樣是由指數生成函數讀出數列，三個函數換掉了。</p>
+<div class="en-q">
+<p>Determine the sequence generated by each of the following exponential generating functions.</p>
+<p>(a) <span class="arithmatex">\({f(x)=3e^{-x}}\)</span></p>
+<p>(b) <span class="arithmatex">\({f(x)=e^{2x}+4e^{x}}\)</span></p>
+<p>(c) <span class="arithmatex">\({f(x)=xe^{x}}\)</span></p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　指數生成函數的 <span class="arithmatex">\(a_n\)</span> 是 <span class="arithmatex">\({\frac{x^n}{n!}}\)</span> 前面的係數。記住 <span class="arithmatex">\({e^{cx}=\sum_{n\ge0}c^n\frac{x^n}{n!}}\)</span>；(c) 乘了 <span class="arithmatex">\(x\)</span>，次方變了，要把分母的階乘調成跟次方一樣。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({3e^{-x}=\sum 3(-1)^n\frac{x^n}{n!}}\)</span>，<span class="arithmatex">\({a_n=3(-1)^n}\)</span>。</p>
+<p>(b) <span class="arithmatex">\({\sum(2^n+4)\frac{x^n}{n!}}\)</span>，<span class="arithmatex">\({a_n=2^n+4}\)</span>。</p>
+<p>(c)</p>
+<div class="arithmatex">\[xe^x=\sum_{k\ge0}\frac{x^{k+1}}{k!}=\sum_{n\ge1}\frac{x^n}{(n-1)!}=\sum_{n\ge1}n\cdot\frac{x^n}{n!}\]</div>
+<p>最後一步用 <span class="arithmatex">\({\frac{n!}{(n-1)!}=n}\)</span>。<span class="arithmatex">\({a_0=0}\)</span> 也符合 <span class="arithmatex">\({a_n=n}\)</span>。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({a_n=3(-1)^n}\)</span>；(b) <span class="arithmatex">\({a_n=2^n+4}\)</span>；(c) <span class="arithmatex">\({a_n=n}\)</span>。</p>
+</details>
+</div>
 <div id="ex-104-q4"></div>
 
 <div class="admonition example">
@@ -4662,6 +4918,27 @@ for i = 1 to 12
 </ul>
 <p>答案的數字：<span class="arithmatex">\(c_2\)</span> 可以是 1 到 50，每個 <span class="arithmatex">\(c_2\)</span> 決定唯一的 <span class="arithmatex">\(c_1={100-2c_2}\)</span>（一定 <span class="arithmatex">\(\ge0\)</span>），共 50 組。</p>
 <p><strong>答案</strong>：(a) <span class="arithmatex">\(0,1,1,1,\dots\)</span>；(b) <span class="arithmatex">\(n\)</span> 偶數 <span class="arithmatex">\(a_n=n!\)</span>、奇數 <span class="arithmatex">\(a_n=0\)</span>；(c) <span class="arithmatex">\({(1+f(x))}{(g(x)-1)}\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-104-q4">
+<div class="exq">
+<p><strong>變化題 104 Q4.</strong> 同樣是把一般、指數生成函數讀成數列，再用它們寫出整數解的生成函數。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({f(x)=x^2/(1-x)}\)</span> and <span class="arithmatex">\({g(x)=x/(1-x^3)}\)</span>.</p>
+<p>(a) If <span class="arithmatex">\(f(x)\)</span> is the generating function of a sequence, what is the sequence?</p>
+<p>(b) If <span class="arithmatex">\(g(x)\)</span> is the exponential generating function of a sequence, what is the sequence?</p>
+<p>(c) Use <span class="arithmatex">\(f(x)\)</span> and <span class="arithmatex">\(g(x)\)</span> to express the generating function for the number of integer solutions for the equation <span class="arithmatex">\({c_1+3c_2=60}\)</span> with <span class="arithmatex">\({c_1\ge2}\)</span> and <span class="arithmatex">\({c_2\ge0}\)</span>, such that the answer is the coefficient of <span class="arithmatex">\(x^{60}\)</span>.</p>
+<p>(d) How many integer solutions are there?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 展開 <span class="arithmatex">\({x^2(1+x+x^2+\cdots)}\)</span>。(b) 展開 <span class="arithmatex">\({x(1+x^3+x^6+\cdots)}\)</span>，再把 <span class="arithmatex">\(x^n\)</span> 的係數乘上 <span class="arithmatex">\(n!\)</span>。(c) <span class="arithmatex">\({c_1\ge2}\)</span> 對應 <span class="arithmatex">\({x^2+x^3+\cdots}\)</span>，<span class="arithmatex">\(3c_2\)</span> 對應 <span class="arithmatex">\({1+x^3+x^6+\cdots}\)</span>，各自用 <span class="arithmatex">\(f\)</span>、<span class="arithmatex">\(g\)</span> 寫出來。(d) 直接看 <span class="arithmatex">\(c_2\)</span> 可以是哪些數。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({f(x)=x^2+x^3+x^4+\cdots}\)</span>，數列是 <span class="arithmatex">\({0,0,1,1,1,\dots}\)</span>（<span class="arithmatex">\({a_0=a_1=0}\)</span>，<span class="arithmatex">\({n\ge2}\)</span> 時 <span class="arithmatex">\({a_n=1}\)</span>）。</p>
+<p>(b) <span class="arithmatex">\({g(x)=x+x^4+x^7+\cdots}\)</span>：<span class="arithmatex">\(n\)</span> 除以 3 餘 1 時 <span class="arithmatex">\(x^n\)</span> 的係數是 1，其他是 0。指數生成函數的 <span class="arithmatex">\(a_n\)</span> 要再乘 <span class="arithmatex">\(n!\)</span>：<span class="arithmatex">\(n\)</span> 除以 3 餘 1 時 <span class="arithmatex">\({a_n=n!}\)</span>，其他 <span class="arithmatex">\({a_n=0}\)</span>。</p>
+<p>(c) <span class="arithmatex">\({c_1\ge2}\)</span> 的部分剛好是 <span class="arithmatex">\(f(x)\)</span>；<span class="arithmatex">\(3c_2\)</span>（<span class="arithmatex">\({c_2\ge0}\)</span>）的部分是 <span class="arithmatex">\({1+x^3+x^6+\cdots=\frac{g(x)}x}\)</span>。所以生成函數是 <span class="arithmatex">\({\frac{f(x)\,g(x)}{x}}\)</span>，答案是 <span class="arithmatex">\(x^{60}\)</span> 的係數。</p>
+<p>(d) <span class="arithmatex">\({c_2=0,1,\dots,19}\)</span> 時 <span class="arithmatex">\({c_1=60-3c_2\ge3}\)</span>，都符合；<span class="arithmatex">\({c_2=20}\)</span> 時 <span class="arithmatex">\({c_1=0}\)</span>，不符合。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({0,0,1,1,1,\dots}\)</span>；(b) <span class="arithmatex">\(n\)</span> 除以 3 餘 1 時 <span class="arithmatex">\({a_n=n!}\)</span>，其他是 0；(c) <span class="arithmatex">\({f(x)g(x)/x}\)</span>；(d) 20 組。</p>
+</details>
 </div>
 <h4 id="onto-egf">onto 函數的 EGF</h4>
 <p><a href="#u1-2">1.2</a> 用排容算 onto 函數。換成 EGF 的看法：<span class="arithmatex">\(A\)</span> 有 <span class="arithmatex">\(n\)</span> 個不同的元素，要分給 <span class="arithmatex">\(B\)</span> 的 <span class="arithmatex">\(k\)</span> 個元素（<span class="arithmatex">\(B\)</span> 的每個元素是一個有名字的箱子），每個箱子<strong>至少收一個</strong>。</p>
@@ -4701,6 +4978,26 @@ for i = 1 to 12
 <p><strong>(b)</strong> <span class="arithmatex">\({(e^x-1)^3}={e^{3x}-3e^{2x}+3e^x-1}\)</span>，取 <span class="arithmatex">\(\frac{x^{10}}{10!}\)</span> 的係數：</p>
 <div class="arithmatex">\[\begin{aligned}&amp;3^{10}-3\cdot2^{10}+3\\&amp;=59049-3072+3=55980\end{aligned}\]</div>
 <p><strong>答案</strong>：(a) <span class="arithmatex">\({x^2(e^x-1)^{|B|}}\)</span>；(b) 55980。</p>
+</div>
+<div class="vq" data-qid="v-107-q2">
+<div class="exq">
+<p><strong>變化題 107 Q2.</strong> 同樣用指數生成函數數映成函數，換成 <span class="arithmatex">\({|A|=8}\)</span>、<span class="arithmatex">\({|B|=3}\)</span>。</p>
+<div class="en-q">
+<p>Consider the counting of the number of onto functions <span class="arithmatex">\({H:A\to B}\)</span> where <span class="arithmatex">\({|A|=8}\)</span> and <span class="arithmatex">\({|B|=3}\)</span>.</p>
+<p>(a) Find the exponential generating function such that the coefficient of <span class="arithmatex">\({\dfrac{x^8}{8!}}\)</span> is the answer of the above counting.</p>
+<p>(b) Apply the above exponential generating function to find the answer.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\(B\)</span> 的每個元素至少被打到一次：每個元素一個因式 <span class="arithmatex">\({e^x-1}\)</span>（至少用一次）。<span class="arithmatex">\(A\)</span> 的元素有編號，所以用指數生成函數。再用二項式定理把 <span class="arithmatex">\({(e^x-1)^3}\)</span> 展開。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({(e^x-1)^3}\)</span>。</p>
+<p>(b)</p>
+<div class="arithmatex">\[(e^x-1)^3=e^{3x}-3e^{2x}+3e^{x}-1\]</div>
+<p><span class="arithmatex">\({\frac{x^8}{8!}}\)</span> 的係數：</p>
+<div class="arithmatex">\[3^8-3\cdot2^8+3\cdot1^8=6561-768+3=5796\]</div>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({(e^x-1)^3}\)</span>；(b) 5796。</p>
+</details>
 </div>
 <div class="admonition trap">
 <p class="admonition-title">陷阱：OGF 還是 EGF？</p>
@@ -4757,6 +5054,31 @@ for i = 1 to 12
 <li><strong><span class="arithmatex">\(n=7\)</span></strong>：<span class="arithmatex">\(-2+\frac1{128}=\)</span> <strong><span class="arithmatex">\(-\frac{255}{128}\)</span></strong>。</li>
 </ol>
 </div>
+<div class="vq" data-qid="v-107-q1">
+<div class="exq">
+<p><strong>變化題 107 Q1.</strong> 同樣是求某一項的係數，一題用平移，一題用部分分式。</p>
+<div class="en-q">
+<p>Find the coefficient of <span class="arithmatex">\(x^6\)</span> in each of the following formulas.</p>
+<p>(a) <span class="arithmatex">\({(x^3+2x)/(1-x)^4-x^6+7}\)</span>.</p>
+<p>(b) <span class="arithmatex">\({5/((x-1)(6x-1))}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 用 <span class="arithmatex">\({\frac1{(1-x)^4}=\sum_{m\ge0}\binom{m+3}{3}x^m}\)</span>，乘 <span class="arithmatex">\(x^3\)</span>、<span class="arithmatex">\(2x\)</span> 就是把次方往後挪。後面的 <span class="arithmatex">\(-x^6\)</span> 也要算進去，常數 7 不影響 <span class="arithmatex">\(x^6\)</span>。(b) <span class="arithmatex">\({(x-1)(6x-1)=(1-x)(1-6x)}\)</span>，拆成部分分式。</p>
+<p><strong>詳解</strong>　(a)</p>
+<ul>
+<li><span class="arithmatex">\(x^3\)</span> 那一項：要 <span class="arithmatex">\({\frac1{(1-x)^4}}\)</span> 的 <span class="arithmatex">\(x^3\)</span> 係數，<span class="arithmatex">\({\binom63=20}\)</span>。</li>
+<li><span class="arithmatex">\(2x\)</span> 那一項：要 <span class="arithmatex">\(x^5\)</span> 的係數再乘 2，<span class="arithmatex">\({2\binom83=112}\)</span>。</li>
+<li><span class="arithmatex">\(-x^6\)</span>：<span class="arithmatex">\(-1\)</span>。</li>
+</ul>
+<p>合計 <span class="arithmatex">\({20+112-1=131}\)</span>。</p>
+<p>(b)</p>
+<div class="arithmatex">\[\frac{5}{(1-x)(1-6x)}=\frac{6}{1-6x}-\frac{1}{1-x}\]</div>
+<p><span class="arithmatex">\(x^6\)</span> 的係數：<span class="arithmatex">\({6\cdot6^6-1=6^7-1=279935}\)</span>。</p>
+<p><strong>答案</strong>：(a) 131；(b) 279935。</p>
+</details>
+</div>
 <div id="ex-103-q5"></div>
 
 <div class="admonition example">
@@ -4788,6 +5110,31 @@ for i = 1 to 12
 <li><strong>換成等比級數</strong>：<span class="arithmatex">\(\frac1{x-a}\)</span> 的 <span class="arithmatex">\(x^n\)</span> 係數是 <span class="arithmatex">\(-\frac1{a^{n+1}}\)</span>。</li>
 <li><strong>答案</strong>：<span class="arithmatex">\(-2\cdot\left(-\frac1{3^{n+1}}\right)+2\cdot\left(-\frac1{5^{n+1}}\right)=\frac{2}{3^{n+1}}-\frac{2}{5^{n+1}}\)</span>。</li>
 </ol>
+</div>
+<div class="vq" data-qid="v-103-q5">
+<div class="exq">
+<p><strong>變化題 103 Q5.</strong> 同樣是三種求 <span class="arithmatex">\(x^n\)</span> 係數的題型：二項式、平移、部分分式。</p>
+<div class="en-q">
+<p>Find the coefficient of <span class="arithmatex">\(x^n\)</span> in each of the following formulas:</p>
+<p>(a) <span class="arithmatex">\({(3-2x)^{500}}\)</span>;</p>
+<p>(b) <span class="arithmatex">\({(x^3+x^4+x^5+\ldots)^5}\)</span>;</p>
+<p>(c) <span class="arithmatex">\({\dfrac{2}{x^2-5x+6}}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 二項式定理。(b) 每個括號提出 <span class="arithmatex">\(x^3\)</span>，一共提出 <span class="arithmatex">\(x^{15}\)</span>，剩下 <span class="arithmatex">\({\frac1{(1-x)^5}}\)</span>。(c) 分母分解成 <span class="arithmatex">\({(x-2)(x-3)}\)</span>，拆部分分式，每一項寫成 <span class="arithmatex">\({\frac1{1-x/a}}\)</span> 的樣子再展開。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({\binom{500}{n}3^{500-n}(-2)^n}\)</span>（<span class="arithmatex">\({0\le n\le500}\)</span>，其他 <span class="arithmatex">\(n\)</span> 是 0）。</p>
+<p>(b)</p>
+<div class="arithmatex">\[(x^3+x^4+\cdots)^5=\frac{x^{15}}{(1-x)^5}\]</div>
+<p><span class="arithmatex">\({\frac1{(1-x)^5}}\)</span> 的 <span class="arithmatex">\(x^m\)</span> 係數是 <span class="arithmatex">\({\binom{m+4}4}\)</span>。要 <span class="arithmatex">\(x^n\)</span>，就是 <span class="arithmatex">\({m=n-15}\)</span>：<span class="arithmatex">\({n\ge15}\)</span> 時 <span class="arithmatex">\({\binom{n-11}{4}}\)</span>，<span class="arithmatex">\({n\lt15}\)</span> 時 0。</p>
+<p>(c)</p>
+<div class="arithmatex">\[\frac{2}{(x-2)(x-3)}=\frac{2}{x-3}-\frac{2}{x-2}\]</div>
+<p>用 <span class="arithmatex">\({\frac1{x-a}=-\frac1a\cdot\frac1{1-x/a}}\)</span> 展開：</p>
+<div class="arithmatex">\[\frac{2}{x-3}=-\frac23\sum_{n\ge0}\frac{x^n}{3^n},\qquad -\frac{2}{x-2}=\sum_{n\ge0}\frac{x^n}{2^n}\]</div>
+<p><span class="arithmatex">\(x^n\)</span> 的係數：<span class="arithmatex">\({\frac{1}{2^n}-\frac{2}{3^{n+1}}}\)</span>。<span class="arithmatex">\({n=0}\)</span> 時是 <span class="arithmatex">\({1-\frac23=\frac13}\)</span>，就是 <span class="arithmatex">\({\frac26}\)</span>，對得上。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({\binom{500}{n}3^{500-n}(-2)^n}\)</span>；(b) <span class="arithmatex">\({n\ge15}\)</span> 時 <span class="arithmatex">\({\binom{n-11}{4}}\)</span>，<span class="arithmatex">\({n\lt15}\)</span> 時 0；(c) <span class="arithmatex">\({\frac{1}{2^n}-\frac{2}{3^{n+1}}}\)</span>。</p>
+</details>
 </div>
 <h4 id="_32">用生成函數解遞迴</h4>
 <div id="ex-113-q10"></div>
@@ -4821,6 +5168,25 @@ for i = 1 to 12
 <p>部分分式的係數：令 <span class="arithmatex">\(1-2x=\alpha{(1-5x)}+\beta{(1-3x)}\)</span>，<span class="arithmatex">\(x=\frac13\)</span> 得 <span class="arithmatex">\(\alpha=-\frac12\)</span>，<span class="arithmatex">\(x=\frac15\)</span> 得 <span class="arithmatex">\(\beta=\frac32\)</span>。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\(a_n=\frac{3\cdot5^n-3^n}{2}\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-113-q10">
+<div class="exq">
+<p><strong>變化題 113 Q10.</strong> 同樣用生成函數解二階齊次遞迴，換了係數和初始值。</p>
+<div class="en-q">
+<p>Solve the recurrence relation, <span class="arithmatex">\({a_{n+2}-5a_{n+1}+6a_n=0}\)</span>, <span class="arithmatex">\({n\ge0}\)</span>, <span class="arithmatex">\({a_0=2}\)</span>, <span class="arithmatex">\({a_1=5}\)</span> by the method of generating functions.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　令 <span class="arithmatex">\({A(x)=\sum_{n\ge0}a_nx^n}\)</span>。遞迴式乘上 <span class="arithmatex">\(x^{n+2}\)</span>，對 <span class="arithmatex">\({n\ge0}\)</span> 加起來，每一個和都寫成 <span class="arithmatex">\(A(x)\)</span> 扣掉前幾項；解出 <span class="arithmatex">\(A(x)\)</span>，部分分式後取係數。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\sum_{n\ge0}a_{n+2}x^{n+2}-5x\sum_{n\ge0}a_{n+1}x^{n+1}+6x^2\sum_{n\ge0}a_nx^n=0\]</div>
+<div class="arithmatex">\[\bigl(A(x)-2-5x\bigr)-5x\bigl(A(x)-2\bigr)+6x^2A(x)=0\]</div>
+<p>整理得 <span class="arithmatex">\({A(x)(1-5x+6x^2)=2-5x}\)</span>：</p>
+<div class="arithmatex">\[A(x)=\frac{2-5x}{(1-2x)(1-3x)}=\frac{1}{1-2x}+\frac{1}{1-3x}\]</div>
+<p>所以 <span class="arithmatex">\({a_n=2^n+3^n}\)</span>。檢查：<span class="arithmatex">\({a_0=2}\)</span>、<span class="arithmatex">\({a_1=5}\)</span>、<span class="arithmatex">\({a_2=5\cdot5-6\cdot2=13=4+9}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({a_n=2^n+3^n}\)</span>。</p>
+</details>
+</div>
 <div id="ex-101-q1"></div>
 
 <div class="admonition example">
@@ -4850,6 +5216,25 @@ for i = 1 to 12
 <div class="arithmatex">\[x_n=\frac18\cdot3^n-\frac18\cdot(-5)^n=\frac{3^n-(-5)^n}{8}\]</div>
 <p><strong>答案</strong>：生成函數 <span class="arithmatex">\(\dfrac{t}{1+2t-15t^2}\)</span>（變數寫成 <span class="arithmatex">\(x\)</span> 也可以）；<span class="arithmatex">\(x_n=\dfrac{3^n-(-5)^n}{8}\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-101-q1">
+<div class="exq">
+<p><strong>變化題 101 Q1.</strong> 同樣是先求生成函數、再求一般式，換了遞迴式和初始值。</p>
+<div class="en-q">
+<p>Assume that a sequence of numbers is defined by <span class="arithmatex">\({y_0=1}\)</span>, <span class="arithmatex">\({y_1=0}\)</span>, and <span class="arithmatex">\({y_n-y_{n-1}=6y_{n-2}}\)</span> for <span class="arithmatex">\({n\gt1}\)</span>. Find the generating function for the sequence, and then find an explicit expression for <span class="arithmatex">\(y_n\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　令 <span class="arithmatex">\({Y(t)=\sum_{n\ge0}y_nt^n}\)</span>。<span class="arithmatex">\({n\ge2}\)</span> 的遞迴式乘 <span class="arithmatex">\(t^n\)</span> 加起來，每一個和都用 <span class="arithmatex">\(Y(t)\)</span> 表示，解出 <span class="arithmatex">\(Y(t)\)</span> 再部分分式。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\sum_{n\ge2}y_nt^n-t\sum_{n\ge2}y_{n-1}t^{n-1}-6t^2\sum_{n\ge2}y_{n-2}t^{n-2}=0\]</div>
+<p>三個和分別是 <span class="arithmatex">\({Y(t)-1}\)</span>、<span class="arithmatex">\({Y(t)-1}\)</span>、<span class="arithmatex">\(Y(t)\)</span>（<span class="arithmatex">\({y_0=1}\)</span>、<span class="arithmatex">\({y_1=0}\)</span>）：</p>
+<div class="arithmatex">\[\bigl(Y(t)-1\bigr)-t\bigl(Y(t)-1\bigr)-6t^2Y(t)=0\]</div>
+<div class="arithmatex">\[Y(t)=\frac{1-t}{1-t-6t^2}=\frac{1-t}{(1-3t)(1+2t)}=\frac{2/5}{1-3t}+\frac{3/5}{1+2t}\]</div>
+<p>所以 <span class="arithmatex">\({y_n=\frac25\cdot3^n+\frac35(-2)^n}\)</span>。檢查：<span class="arithmatex">\({y_2=y_1+6y_0=6}\)</span>，公式給 <span class="arithmatex">\({\frac{18+12}5=6}\)</span>。</p>
+<p><strong>答案</strong>：生成函數 <span class="arithmatex">\({\frac{1-t}{1-t-6t^2}}\)</span>；<span class="arithmatex">\({y_n=\frac{2\cdot3^n+3(-2)^n}{5}}\)</span>。</p>
+</details>
+</div>
 <div id="ex-105-q5"></div>
 
 <div class="admonition example">
@@ -4873,6 +5258,27 @@ for i = 1 to 12
 <p><strong>部分分式</strong>：<span class="arithmatex">\(\frac{x}{(1-\alpha x)(1-\beta x)}=\frac{A}{1-\alpha x}+\frac{B}{1-\beta x}\)</span>，也就是 <span class="arithmatex">\(x={A(1-\beta x)+B(1-\alpha x)}\)</span>。代 <span class="arithmatex">\(x=\frac1\alpha\)</span>：<span class="arithmatex">\(\frac1\alpha=A\cdot\frac{\alpha-\beta}{\alpha}\)</span>，<span class="arithmatex">\(A=\frac1{\alpha-\beta}=\frac1{\sqrt5}\)</span>；代 <span class="arithmatex">\(x=\frac1\beta\)</span>，同理 <span class="arithmatex">\(B=\frac1{\beta-\alpha}=-\frac1{\sqrt5}\)</span>。</p>
 <div class="arithmatex">\[g_n=\frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^n-\left(\frac{1-\sqrt5}{2}\right)^n\right]\]</div>
 <p><strong>答案</strong>：<span class="arithmatex">\(G(x)=\dfrac{x}{1-x-x^2}\)</span>；<span class="arithmatex">\(g_n=\dfrac1{\sqrt5}{\left(\alpha^n-\beta^n\right)}\)</span>，<span class="arithmatex">\(\alpha,\beta=\dfrac{1\pm\sqrt5}2\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-105-q5">
+<div class="exq">
+<p><strong>變化題 105 Q5.</strong> 同樣是 Fibonacci 型的遞迴，初始值換成 2、1（這個數列叫 Lucas 數）。</p>
+<div class="en-q">
+<p>Let the sequence of numbers <span class="arithmatex">\({h_0,h_1,\dots,h_n,\dots}\)</span> be defined by <span class="arithmatex">\({h_0=2}\)</span>, <span class="arithmatex">\({h_1=1}\)</span>, and, for every <span class="arithmatex">\({n\gt1}\)</span>, <span class="arithmatex">\({h_n=h_{n-1}+h_{n-2}}\)</span>. Solve <span class="arithmatex">\(h_n\)</span>, in terms of <span class="arithmatex">\(n\)</span>, by the method of generating functions.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　跟原題一樣：令 <span class="arithmatex">\(H(x)\)</span>，用遞迴式解出 <span class="arithmatex">\({H(x)=\frac{2-x}{1-x-x^2}}\)</span>，分母分解成 <span class="arithmatex">\({(1-\alpha x)(1-\beta x)}\)</span>，再部分分式。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\({n\ge2}\)</span> 的遞迴式乘 <span class="arithmatex">\(x^n\)</span> 加起來：</p>
+<div class="arithmatex">\[H(x)-2-x=x\bigl(H(x)-2\bigr)+x^2H(x)\]</div>
+<div class="arithmatex">\[H(x)=\frac{2-x}{1-x-x^2}\]</div>
+<p><span class="arithmatex">\({1-x-x^2=(1-\alpha x)(1-\beta x)}\)</span>，其中 <span class="arithmatex">\({\alpha+\beta=1}\)</span>、<span class="arithmatex">\({\alpha\beta=-1}\)</span>，<span class="arithmatex">\({\alpha,\beta=\frac{1\pm\sqrt5}2}\)</span>。設</p>
+<div class="arithmatex">\[\frac{2-x}{(1-\alpha x)(1-\beta x)}=\frac{P}{1-\alpha x}+\frac{Q}{1-\beta x}\]</div>
+<p><span class="arithmatex">\({2-x=P(1-\beta x)+Q(1-\alpha x)}\)</span>：常數項 <span class="arithmatex">\({P+Q=2}\)</span>，<span class="arithmatex">\(x\)</span> 項 <span class="arithmatex">\({P\beta+Q\alpha=1}\)</span>。<span class="arithmatex">\({P=Q=1}\)</span> 剛好符合（<span class="arithmatex">\({\alpha+\beta=1}\)</span>）。</p>
+<p>所以 <span class="arithmatex">\({H(x)=\frac1{1-\alpha x}+\frac1{1-\beta x}}\)</span>，<span class="arithmatex">\({h_n=\alpha^n+\beta^n}\)</span>。檢查 <span class="arithmatex">\({n=2}\)</span>：</p>
+<div class="arithmatex">\[h_2=\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=1+2=3=h_1+h_0\]</div>
+<p><strong>答案</strong>：<span class="arithmatex">\({H(x)=\frac{2-x}{1-x-x^2}}\)</span>，<span class="arithmatex">\({h_n=\alpha^n+\beta^n}\)</span>，<span class="arithmatex">\({\alpha,\beta=\frac{1\pm\sqrt5}2}\)</span>。</p>
+</details>
 </div>
 <h3 id="u3-part">3.4 整數分割的生成函數</h3>
 <p>103 年考過一題 8%：寫出「每個加數最多出現兩次」的整數分割生成函數。整數分割在 <a href="#u1-stirling">Stirling 數那節</a>最後出現過（球相同、箱子也相同），這裡換成生成函數的寫法，任何限制都能套。</p>
@@ -5011,6 +5417,30 @@ for i = 1 to 12
 <p>也就是 <span class="arithmatex">\(k=1,2,4,5,7,\dots\)</span> 這些因子乘起來。</p>
 <p>意思是：「每個加數最多用兩次」的分割數，等於「加數都不是 3 的倍數」的分割數（跟 Euler 定理同一個道理）。</p>
 <p><strong>怎麼得到 n 的分割數</strong>：n 的分割數就是 <span class="arithmatex">\(G(x)\)</span> 展開後 <span class="arithmatex">\(x^n\)</span> 的係數；只需要乘 <span class="arithmatex">\(k=1\)</span> 到 <span class="arithmatex">\(n\)</span> 的因子。</p>
+</div>
+<div class="vq" data-qid="v-103-q6">
+<div class="exq">
+<p><strong>變化題 103 Q6.</strong> 同樣是整數分割的生成函數，條件換成「每個加數都是奇數」。</p>
+<div class="en-q">
+<p>Find the generating function for the number of the partitions of a positive integer <span class="arithmatex">\(n\)</span> into positive summands where every summand is odd (a summand may appear any number of times). Then find the number of such partitions of 10.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每一個可以用的加數 <span class="arithmatex">\(k\)</span>（奇數）寫一個因式：<span class="arithmatex">\(k\)</span> 用 0 次、1 次、2 次……，就是 <span class="arithmatex">\({1+x^k+x^{2k}+\cdots=\frac{1}{1-x^k}}\)</span>。偶數不能用，就不寫它的因式。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[P(x)=\prod_{k\text{ odd}}\frac{1}{1-x^k}=\frac{1}{(1-x)(1-x^3)(1-x^5)(1-x^7)\cdots}\]</div>
+<p>10 的奇數分割，照最大的加數列出來：</p>
+<ul>
+<li>最大是 9：9＋1。</li>
+<li>最大是 7：7＋3、7＋1＋1＋1。</li>
+<li>最大是 5：5＋5、5＋3＋1＋1、5＋1＋1＋1＋1＋1。</li>
+<li>最大是 3：3＋3＋3＋1、3＋3＋1＋1＋1＋1、3＋七個 1。</li>
+<li>全部是 1：十個 1。</li>
+</ul>
+<p>一共 <span class="arithmatex">\({1+2+3+3+1=10}\)</span> 種。剛好跟「10 拆成不同加數」的分割一樣多，這是 Euler 的定理：拆成奇數的分割數，等於拆成不同加數的分割數。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({P(x)=\prod_{k\text{ odd}}\frac1{1-x^k}}\)</span>；10 的奇數分割有 10 種。</p>
+</details>
 </div>
 <h4 id="_35">觀念小考</h4>
 <div class="mcq" data-ans="2">

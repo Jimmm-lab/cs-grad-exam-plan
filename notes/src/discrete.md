@@ -2733,6 +2733,41 @@ $$|\overline{A_1}\cap\cdots\cap\overline{A_n}|=\sum_{j=0}^{n}(-1)^j\binom nj N_j
 
     **3. 排容（488）**：${(300+180+128)}-{(60+43+26)}+9=608-129+9=$ **488**。
 
+<div class="vq" data-qid="v-115-a3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A3.** 同樣是「或」的倍數問題，這次三個數不互質，交集要用最小公倍數。
+
+<div class="en-q" markdown="1">
+
+How many integers from 1 to 2000 (inclusive) are
+
+(a) divisible by 4 or 6 or 15?
+
+(b) divisible by none of 4, 6, and 15?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　排容：三個集合的聯集 ＝ 各自的個數 − 兩兩交集 ＋ 三個的交集。「同時被 4 和 6 整除」是被最小公倍數 12 整除，不是被 24 整除。
+
+    **詳解**　$A,B,C$ 是被 4、6、15 整除的數。
+
+    - 各自：${\lfloor2000/4\rfloor=500}$、${\lfloor2000/6\rfloor=333}$、${\lfloor2000/15\rfloor=133}$。
+    - 兩兩：${\operatorname{lcm}(4,6)=12}$ 有 166 個；${\operatorname{lcm}(4,15)=60}$ 有 33 個；${\operatorname{lcm}(6,15)=30}$ 有 66 個。
+    - 三個：${\operatorname{lcm}(4,6,15)=60}$ 有 33 個。
+
+    $$500+333+133-166-33-66+33=734$$
+
+    (b) 是 (a) 的反面：${2000-734=1266}$。
+
+    **答案**：(a) 734；(b) 1266。
+
+</div>
+
 ### 2.3 有上限的整數解 {#u2-3}
 
 $x_1+\cdots+x_k=n$、$0\le x_i\le u$ 的解數：
@@ -2771,6 +2806,40 @@ $$\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}$$
 
     **4. 星星與隔板（70）**：$\binom{4+4}{4}=$ **70**。
 
+<div class="vq" data-qid="v-113-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q8.** 同樣是「一包一包」地分，每人有上下限，換成硬幣分給 4 個人。
+
+<div class="en-q" markdown="1">
+
+In how many ways can 3000 identical coins be divided, in bags of 100, among 4 people so that each person gets at least 300, but not more than 1100 of the coins?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 改用「袋」當單位：一共 30 袋，每人 3 到 11 袋。
+    2. 先每人發 3 袋，剩下 18 袋，每人再拿 0 到 8 袋。
+    3. 上限用排容：扣掉有人多拿 9 袋以上的。
+
+    **詳解**　每人多拿 $y_i$ 袋：${y_1+y_2+y_3+y_4=18}$，${0\le y_i\le8}$。
+
+    - 不管上限：${\binom{21}3=1330}$。
+    - 某一人 ${y_i\ge9}$：先給他 9 袋，剩 9 袋隨便分，${\binom{12}3=220}$；4 個人選一個：${4\times220=880}$。
+    - 某兩人都 ${\ge9}$：先給 18 袋，剩 0 袋，1 種；${\binom42=6}$ 對：6。
+    - 三人都 ${\ge9}$ 要 27 袋，比 18 多，不可能。
+
+    $$1330-880+6=456$$
+
+    **答案**：456。
+
+</div>
+
 <div id="ex-115-a2"></div>
 
 !!! example "115 A2（7 分）"
@@ -2796,6 +2865,35 @@ $$\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}$$
     **4. 加回兩個同時 $\ge5$ 的（0）**：至少要 10，超過 7，不可能。
 
     **答案（18）**：$36-18+0=$ **18**。
+
+<div class="vq" data-qid="v-115-a2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A2.** 同樣是有上下限的整數解，換成 4 個變數、每個 1 到 6（就像擲 4 顆骰子點數和是 15）。
+
+<div class="en-q" markdown="1">
+
+How many 4-tuples ${(w,x,y,z)}$ satisfy ${w+x+y+z=15}$ with ${w,x,y,z\in\{1,2,3,4,5,6\}}$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先把下限變成 0：每個變數減 1，總和變成 11，每個在 0 到 5 之間。上限 5 用排容。
+
+    **詳解**　${w'+x'+y'+z'=11}$，每個 ${0\le\cdot\le5}$。
+
+    - 不管上限：${\binom{14}3=364}$。
+    - 某一個 ${\ge6}$：先給它 6，剩 5 隨便分，${\binom83=56}$；4 個變數選一個：224。
+    - 兩個都 ${\ge6}$ 要 12，比 11 多，不可能。
+
+    $$364-224=140$$
+
+    **答案**：140。
+
+</div>
 
 <div id="ex-112-q6b"></div>
 
@@ -2835,6 +2933,39 @@ $$\sum_{j\ge0}(-1)^j\binom{k}{j}\binom{n-j(u+1)+k-1}{k-1}$$
     **4. ${|A\cap B|}$**：沒有藍旗而且白旗 $\ge5$：同樣用反面，$3^{15}-\sum_{k=0}^{4}\binom{15}{k}2^{15-k}$。
 
     **答案**：寫成 $|A|+|B|-{|A\cap B|}$ 的式子就可以拿分；數值是 336633157 ＋ 14348907 − 8551019 ＝ **342431045**（程式算的）。
+
+<div class="vq" data-qid="v-112-q6b" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q6(b).** 同樣是旗子信號的「或」，換成掛 12 面旗、兩個新條件。
+
+<div class="en-q" markdown="1">
+
+A ship carries 60 flags, 15 each of the colors red, white, blue, and black. Twelve of these flags are placed on a vertical pole in order to communicate a signal to other ships. How many of the signals have at least three blue flags or no black flags at all?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每色 15 面，只掛 12 面，顏色不會不夠：信號就是長度 12、4 種字母的字串。$A$ ＝ 藍旗至少 3 面，$B$ ＝ 沒有黑旗，算 ${|A|+|B|-|A\cap B|}$；「至少 3 面」用反面，扣掉藍旗剛好 0、1、2 面的。
+
+    **詳解**　藍旗剛好 $k$ 面：挑位置 ${\binom{12}k}$，其他位置用另外 3 色。
+
+    $$|A|=4^{12}-\left(3^{12}+12\cdot3^{11}+66\cdot3^{10}\right)=16777216-6554439=10222777$$
+
+    $|B|$：只用紅、白、藍三色，${3^{12}=531441}$。
+
+    ${|A\cap B|}$：只用紅、白、藍，而且藍旗至少 3 面，同樣用反面（其他位置剩 2 色）：
+
+    $$|A\cap B|=3^{12}-\left(2^{12}+12\cdot2^{11}+66\cdot2^{10}\right)=531441-96256=435185$$
+
+    $$|A\cup B|=10222777+531441-435185=10319033$$
+
+    **答案**：10319033。
+
+</div>
 
 ### 2.4 錯排 {#u2-4}
 
@@ -2893,6 +3024,37 @@ $$\begin{aligned}D_n&=\sum_{j=0}^{n}(-1)^j\binom nj(n-j)!\\&=\sum_{j=0}^{n}(-1)^
     **答案（57）**：$1+8+48=$ **57**。
 
     **要小心**：bay 不會跟自己重疊，所以交集全是 0。換成 aba，ababa 在第 1、3 位都出現，交集就不是 0，要照排容扣掉。
+
+<div class="vq" data-qid="v-115-a9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A9.** 同樣是數含有某個子字串的字串，換成三個字母、長度到 6。
+
+<div class="en-q" markdown="1">
+
+Let ${\Sigma=\{a,b,c\}}$ and ${L=\bigcup_{k=1}^{6}\Sigma^k}$. How many strings in $L$ have substring *abc*?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　照長度分開算。abc 不會跟自己重疊（開頭的 a 不是結尾的 c），長度 5 以下最多只出現一次；長度 6 才可能出現兩次（abcabc），要用排容扣掉重複算的。
+
+    **詳解**
+
+    - 長度 1、2：放不下，0 個。
+    - 長度 3：只有 abc，1 個。
+    - 長度 4：abc 從第 1 或第 2 個字母開始，剩下一個字母 3 種：${2\times3=6}$。
+    - 長度 5：從第 1、2、3 個字母開始，剩下兩個字母：${3\times9=27}$。5 個字母放不下兩個 abc，沒有重複算。
+    - 長度 6：從第 1 到第 4 個字母開始，剩下三個字母各 3 種，先算 ${4\times27}$ 個；abcabc 在「從第 1 個開始」和「從第 4 個開始」各算了一次，要扣 1：${4\times27-1=107}$。
+
+    $$1+6+27+107=141$$
+
+    **答案**：141。
+
+</div>
 
 ### 2.6 觀念小考 {#u2-concept}
 
@@ -3505,6 +3667,39 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
     **兩種情況合起來**：$n$ 偶數時 $\left(\frac n2+1\right)^2=\frac{(n+2)^2}{4}$；$n$ 奇數時 $\frac{ {(n+1)}{(n+3)}}{4}=\frac{ {(n+2)^2}-1}{4}$。所以也可以合寫成 $\left\lfloor\frac{(n+2)^2}{4}\right\rfloor$。
 
+<div class="vq" data-qid="v-114-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q7.** 同樣用生成函數數「買 $n$ 個」的方法，條件換成「至少一個」和「最多兩個」。
+
+<div class="en-q" markdown="1">
+
+In how many ways can Bob buy $n$ bottles of drinks from a store that sells tea, coffee, and juice (bottles of the same kind are identical) if he must buy at least one bottle of coffee and at most two bottles of juice? Express the answer in terms of $n$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每種飲料寫一個因式：茶沒有限制 ${\frac1{1-x}}$；咖啡至少 1 瓶 ${x+x^2+\cdots=\frac{x}{1-x}}$；果汁最多 2 瓶 ${1+x+x^2}$。答案是乘積裡 $x^n$ 的係數。
+
+    **詳解**
+
+    $$\frac{1}{1-x}\cdot\frac{x}{1-x}\cdot(1+x+x^2)=\frac{x+x^2+x^3}{(1-x)^2}$$
+
+    ${\frac1{(1-x)^2}=\sum_{m\ge0}(m+1)x^m}$，$x^n$ 的係數是三項加起來：
+
+    - $x$ 那一項：要 $x^{n-1}$ 的係數，是 $n$。
+    - $x^2$ 那一項：要 $x^{n-2}$ 的係數，是 ${n-1}$（${n\ge2}$ 才有）。
+    - $x^3$ 那一項：要 $x^{n-3}$ 的係數，是 ${n-2}$（${n\ge3}$ 才有；${n=2}$ 時剛好也是 0）。
+
+    ${n\ge2}$ 時合計 ${n+(n-1)+(n-2)=3n-3}$。${n=1}$ 只有「買 1 瓶咖啡」1 種。
+
+    **答案**：${n\ge2}$ 時 ${3n-3}$ 種；${n=1}$ 時 1 種。
+
+</div>
+
 <div id="ex-112-q5"></div>
 
 !!! example "112 Q5（10%）"
@@ -3539,6 +3734,45 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
     - $n$ 偶數：$\frac n2$ 組再加最後一項 $n+1$，$d_n=-\frac n2+{(n+1)}=\frac n2+1$
 
     兩種情況可以合寫成 $d_n={(-1)^n}\left(\left\lfloor\frac n2\right\rfloor+1\right)$，前幾項是 $1,-1,2,-2,3,-3,\dots$。
+
+<div class="vq" data-qid="v-112-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q5.** 同樣是三個數列的卷積，換成 1、1、$2^n$。
+
+<div class="en-q" markdown="1">
+
+Find a formula for the convolution of the following sequences, ${a_n=1}$, ${b_n=1}$, ${c_n=2^n}$, for all ${n\in\mathbf N}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　卷積的生成函數 ＝ 三個生成函數相乘：${\frac1{1-x}\cdot\frac1{1-x}\cdot\frac1{1-2x}}$。再用部分分式拆開，取 $x^n$ 的係數。
+
+    **詳解**
+
+    $$\frac{1}{(1-x)^2(1-2x)}=\frac{A}{1-x}+\frac{B}{(1-x)^2}+\frac{C}{1-2x}$$
+
+    兩邊乘 ${(1-x)^2(1-2x)}$：
+
+    $$1=A(1-x)(1-2x)+B(1-2x)+C(1-x)^2$$
+
+    - 代 ${x=1}$：${1=-B}$，${B=-1}$。
+    - 代 ${x=\frac12}$：${1=\frac14C}$，${C=4}$。
+    - 代 ${x=0}$：${1=A+B+C}$，${A=-2}$。
+
+    $x^n$ 的係數：
+
+    $$-2+(-1)(n+1)+4\cdot2^n=2^{n+2}-n-3$$
+
+    ${n=1}$ 檢查：三個下標加起來是 1 的只有 3 種，${1+1+2=4}$；公式給 ${8-1-3=4}$。
+
+    **答案**：${2^{n+2}-n-3}$。
+
+</div>
 
 #### 下限是負數：先平移
 
@@ -3587,6 +3821,43 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
     **答案**（平移的寫法）：(a) $\dfrac{1+x+x^2}{(1-x)^3}$；(b) $n=28$；(c) 15151。
 
+<div class="vq" data-qid="v-102-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q5.** 同樣是有下限、有上限的整數解：先寫生成函數，再看要取哪一項的係數。
+
+<div class="en-q" markdown="1">
+
+Consider the equation ${c_1+c_2+c_3=20}$ where ${-2\le c_1}$, ${1\le c_2\le4}$, and ${3\le c_3}$.
+
+(a) Find the generating function for the number of integer solutions, written so that every factor starts from $x^0$.
+
+(b) The number of integer solutions equals the coefficient of $x^n$ of the above generating function. What is $n$?
+
+(c) Find this coefficient.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　平移：${c_1'=c_1+2}$、${c_2'=c_2-1}$、${c_3'=c_3-3}$，都從 0 開始；右邊變成 ${20+2-1-3=18}$。
+
+    **詳解**　(a) ${c_1'\ge0}$ 的因式是 ${\frac1{1-x}}$；${c_2'}$ 是 0 到 3，因式是 ${1+x+x^2+x^3}$；${c_3'\ge0}$ 的因式是 ${\frac1{1-x}}$：
+
+    $$\frac{1+x+x^2+x^3}{(1-x)^2}$$
+
+    (b) ${c_1'+c_2'+c_3'=18}$，所以 ${n=18}$。
+
+    (c) ${\frac1{(1-x)^2}}$ 的 $x^m$ 係數是 ${m+1}$，分子的四項各往後挪 0、1、2、3：
+
+    $$19+18+17+16=70$$
+
+    **答案**：(a) ${\dfrac{1+x+x^2+x^3}{(1-x)^2}}$；(b) ${n=18}$；(c) 70。
+
+</div>
+
 ### 3.2 指數生成函數 EGF：處理「有順序」和奇偶限制 {#u3-2}
 
 字串、排列這類**有順序**的問題，要用 EGF：$\sum a_n\frac{x^n}{n!}$。
@@ -3629,6 +3900,35 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
     長度 $n$ 的個數 $=\frac{8^n+2\cdot6^n+4^n}{4}$，除以全部的 $8^n$ 個字串，機率是：
     $$\frac{8^{28}+2\cdot6^{28}+4^{28}}{4\cdot8^{28}}$$
 
+<div class="vq" data-qid="v-114-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q8.** 同樣是用指數生成函數算機率，換成四進位、一個要奇數次、一個要偶數次。
+
+<div class="en-q" markdown="1">
+
+If a 20-digit quaternary (0, 1, 2, 3) sequence is randomly generated, what is the probability that it has an odd number of 0's and an even number of 1's?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　數字有順序，用指數生成函數。0 出現奇數次：${x+\frac{x^3}{3!}+\cdots=\frac{e^x-e^{-x}}2}$；1 出現偶數次：${\frac{e^x+e^{-x}}2}$；2、3 沒有限制，各是 $e^x$。符合的序列數是乘積裡 ${\frac{x^{20}}{20!}}$ 的係數，再除以 ${4^{20}}$。
+
+    **詳解**
+
+    $$\frac{e^x-e^{-x}}{2}\cdot\frac{e^x+e^{-x}}{2}\cdot e^{2x}=\frac{e^{2x}-e^{-2x}}{4}\cdot e^{2x}=\frac{e^{4x}-1}{4}$$
+
+    ${\frac{x^{20}}{20!}}$ 的係數：$e^{4x}$ 給 ${4^{20}}$，常數 1 對 $x^{20}$ 沒有貢獻，所以符合的有 ${\frac{4^{20}}4=4^{19}}$ 個。
+
+    $$\frac{4^{19}}{4^{20}}=\frac14$$
+
+    **答案**：1/4（${4^{19}/4^{20}}$）。
+
+</div>
+
 <div id="ex-111-q5"></div>
 
 !!! example "111 Q5（20%）"
@@ -3663,6 +3963,47 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
 
     $n=26$：係數 $\frac{3^{26}-1-{(-1)^{26}}+{(-3)^{26}}}{8}=\frac{3^{26}-1-1+3^{26}}{8}=\frac{3^{26}-1}{4}$，機率 $\frac{3^{26}-1}{4\cdot3^{26}}$。
 
+<div class="vq" data-qid="v-111-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q5.** 同樣是三進位序列的奇偶機率，換成長度 15、條件改成「奇數次」。
+
+<div class="en-q" markdown="1">
+
+If a 15-digit ternary (0, 1, 2) sequence is randomly generated, what is the probability that:
+
+(a) It has an odd number of 0's?
+
+(b) It has an odd number of 0's and an odd number of 1's?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　指數生成函數：奇數次用 ${\frac{e^x-e^{-x}}2}$，沒有限制用 $e^x$。乘開以後 ${\frac{x^{15}}{15!}}$ 的係數就是個數，再除以 ${3^{15}=14348907}$。15 是奇數，${(-1)^{15}=-1}$ 要小心。
+
+    **詳解**　(a)
+
+    $$\frac{e^x-e^{-x}}{2}\cdot e^{2x}=\frac{e^{3x}-e^{x}}{2}$$
+
+    個數 ${\frac{3^{15}-1}2=7174453}$，機率 ${\frac{7174453}{14348907}}$。
+
+    (b)
+
+    $$\left(\frac{e^x-e^{-x}}{2}\right)^2e^{x}=\frac{e^{2x}-2+e^{-2x}}{4}\cdot e^x=\frac{e^{3x}-2e^{x}+e^{-x}}{4}$$
+
+    ${\frac{x^{15}}{15!}}$ 的係數：
+
+    $$\frac{3^{15}-2+(-1)^{15}}{4}=\frac{3^{15}-3}{4}=3587226$$
+
+    機率 ${\frac{3587226}{14348907}}$，約分後是 ${\frac{3^{14}-1}{4\cdot3^{14}}}$。
+
+    **答案**：(a) 7174453/14348907；(b) 3587226/14348907。
+
+</div>
+
 <div id="ex-112-q6a"></div>
 
 !!! example "112 Q6(a)（10%）"
@@ -3695,6 +4036,35 @@ $$\begin{aligned}S&=1+2+\cdots+m\\S&=m+(m-1)+\cdots+1\\2S&=\underbrace{(m+1)+\cd
     $\sinh x\cosh x=\frac{ {(e^x-e^{-x})}{(e^x+e^{-x})}}{4}=\frac{e^{2x}-e^{-2x}}{4}$，再乘 $e^{2x}$：$\frac{e^{4x}-1}{4}$
 
     $e^{4x}$ 貢獻 $\frac{4^n}{4}$；常數 $-\frac14$ 只影響 $n=0$。$n=15$：$\frac{4^{15}}{4}=$ **$4^{14}$**。
+
+<div class="vq" data-qid="v-112-q6a" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q6(a).** 同樣是旗子信號，用指數生成函數處理「偶數面」和「至少一面」。
+
+<div class="en-q" markdown="1">
+
+A ship carries 60 flags, 15 each of the colors red, white, blue, and black. Twelve of these flags are placed on a vertical pole in order to communicate a signal to other ships. How many of these signals use an even number of white flags and at least one blue flag?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　旗子由上到下有順序、同色的旗子一樣：用指數生成函數。每色 15 面，只掛 12 面，不會不夠。白旗偶數面：${\frac{e^x+e^{-x}}2}$；藍旗至少一面：${e^x-1}$；紅、黑沒有限制：${e^{2x}}$。
+
+    **詳解**
+
+    $$\frac{e^x+e^{-x}}{2}\,(e^x-1)\,e^{2x}=\frac{(e^x+e^{-x})(e^{3x}-e^{2x})}{2}=\frac{e^{4x}-e^{3x}+e^{2x}-e^{x}}{2}$$
+
+    ${\frac{x^{12}}{12!}}$ 的係數：
+
+    $$\frac{4^{12}-3^{12}+2^{12}-1}{2}=\frac{16777216-531441+4096-1}{2}=8124935$$
+
+    **答案**：8124935。
+
+</div>
 
 #### 從 EGF 讀出數列
 
@@ -3733,6 +4103,43 @@ $e^{ax}=\sum a^n\frac{x^n}{n!}$ 本來就是 EGF 的樣子，對應的數列直�
 
     **答案**：(a) $a_n=2^{n+1}$；(b) $a_n={5\cdot3^n-3\cdot2^n}$；(c) $a_2=0$，其他 $a_n=n!$。
 
+<div class="vq" data-qid="v-102-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q6.** 同樣是由指數生成函數讀出數列，三個函數換掉了。
+
+<div class="en-q" markdown="1">
+
+Determine the sequence generated by each of the following exponential generating functions.
+
+(a) ${f(x)=3e^{-x}}$
+
+(b) ${f(x)=e^{2x}+4e^{x}}$
+
+(c) ${f(x)=xe^{x}}$
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　指數生成函數的 $a_n$ 是 ${\frac{x^n}{n!}}$ 前面的係數。記住 ${e^{cx}=\sum_{n\ge0}c^n\frac{x^n}{n!}}$；(c) 乘了 $x$，次方變了，要把分母的階乘調成跟次方一樣。
+
+    **詳解**　(a) ${3e^{-x}=\sum 3(-1)^n\frac{x^n}{n!}}$，${a_n=3(-1)^n}$。
+
+    (b) ${\sum(2^n+4)\frac{x^n}{n!}}$，${a_n=2^n+4}$。
+
+    (c)
+
+    $$xe^x=\sum_{k\ge0}\frac{x^{k+1}}{k!}=\sum_{n\ge1}\frac{x^n}{(n-1)!}=\sum_{n\ge1}n\cdot\frac{x^n}{n!}$$
+
+    最後一步用 ${\frac{n!}{(n-1)!}=n}$。${a_0=0}$ 也符合 ${a_n=n}$。
+
+    **答案**：(a) ${a_n=3(-1)^n}$；(b) ${a_n=2^n+4}$；(c) ${a_n=n}$。
+
+</div>
+
 <div id="ex-104-q4"></div>
 
 !!! example "104 Q4（15%）"
@@ -3769,6 +4176,43 @@ $e^{ax}=\sum a^n\frac{x^n}{n!}$ 本來就是 EGF 的樣子，對應的數列直�
     答案的數字：$c_2$ 可以是 1 到 50，每個 $c_2$ 決定唯一的 $c_1={100-2c_2}$（一定 $\ge0$），共 50 組。
 
     **答案**：(a) $0,1,1,1,\dots$；(b) $n$ 偶數 $a_n=n!$、奇數 $a_n=0$；(c) ${(1+f(x))}{(g(x)-1)}$。
+
+<div class="vq" data-qid="v-104-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q4.** 同樣是把一般、指數生成函數讀成數列，再用它們寫出整數解的生成函數。
+
+<div class="en-q" markdown="1">
+
+Let ${f(x)=x^2/(1-x)}$ and ${g(x)=x/(1-x^3)}$.
+
+(a) If $f(x)$ is the generating function of a sequence, what is the sequence?
+
+(b) If $g(x)$ is the exponential generating function of a sequence, what is the sequence?
+
+(c) Use $f(x)$ and $g(x)$ to express the generating function for the number of integer solutions for the equation ${c_1+3c_2=60}$ with ${c_1\ge2}$ and ${c_2\ge0}$, such that the answer is the coefficient of $x^{60}$.
+
+(d) How many integer solutions are there?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 展開 ${x^2(1+x+x^2+\cdots)}$。(b) 展開 ${x(1+x^3+x^6+\cdots)}$，再把 $x^n$ 的係數乘上 $n!$。(c) ${c_1\ge2}$ 對應 ${x^2+x^3+\cdots}$，$3c_2$ 對應 ${1+x^3+x^6+\cdots}$，各自用 $f$、$g$ 寫出來。(d) 直接看 $c_2$ 可以是哪些數。
+
+    **詳解**　(a) ${f(x)=x^2+x^3+x^4+\cdots}$，數列是 ${0,0,1,1,1,\dots}$（${a_0=a_1=0}$，${n\ge2}$ 時 ${a_n=1}$）。
+
+    (b) ${g(x)=x+x^4+x^7+\cdots}$：$n$ 除以 3 餘 1 時 $x^n$ 的係數是 1，其他是 0。指數生成函數的 $a_n$ 要再乘 $n!$：$n$ 除以 3 餘 1 時 ${a_n=n!}$，其他 ${a_n=0}$。
+
+    (c) ${c_1\ge2}$ 的部分剛好是 $f(x)$；$3c_2$（${c_2\ge0}$）的部分是 ${1+x^3+x^6+\cdots=\frac{g(x)}x}$。所以生成函數是 ${\frac{f(x)\,g(x)}{x}}$，答案是 $x^{60}$ 的係數。
+
+    (d) ${c_2=0,1,\dots,19}$ 時 ${c_1=60-3c_2\ge3}$，都符合；${c_2=20}$ 時 ${c_1=0}$，不符合。
+
+    **答案**：(a) ${0,0,1,1,1,\dots}$；(b) $n$ 除以 3 餘 1 時 ${a_n=n!}$，其他是 0；(c) ${f(x)g(x)/x}$；(d) 20 組。
+
+</div>
 
 #### onto 函數的 EGF
 
@@ -3824,6 +4268,41 @@ $e^{(k-i)x}$ 的 $\frac{x^n}{n!}$ 係數是 ${(k-i)^n}$，所以 onto 函數數�
     $$\begin{aligned}&3^{10}-3\cdot2^{10}+3\\&=59049-3072+3=55980\end{aligned}$$
 
     **答案**：(a) ${x^2(e^x-1)^{|B|}}$；(b) 55980。
+
+<div class="vq" data-qid="v-107-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q2.** 同樣用指數生成函數數映成函數，換成 ${|A|=8}$、${|B|=3}$。
+
+<div class="en-q" markdown="1">
+
+Consider the counting of the number of onto functions ${H:A\to B}$ where ${|A|=8}$ and ${|B|=3}$.
+
+(a) Find the exponential generating function such that the coefficient of ${\dfrac{x^8}{8!}}$ is the answer of the above counting.
+
+(b) Apply the above exponential generating function to find the answer.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　$B$ 的每個元素至少被打到一次：每個元素一個因式 ${e^x-1}$（至少用一次）。$A$ 的元素有編號，所以用指數生成函數。再用二項式定理把 ${(e^x-1)^3}$ 展開。
+
+    **詳解**　(a) ${(e^x-1)^3}$。
+
+    (b)
+
+    $$(e^x-1)^3=e^{3x}-3e^{2x}+3e^{x}-1$$
+
+    ${\frac{x^8}{8!}}$ 的係數：
+
+    $$3^8-3\cdot2^8+3\cdot1^8=6561-768+3=5796$$
+
+    **答案**：(a) ${(e^x-1)^3}$；(b) 5796。
+
+</div>
 
 !!! trap "陷阱：OGF 還是 EGF？"
     問自己：「兩個答案只差在順序，算不算不同？」算不同就用 EGF（字串、信號、排列），不算就用 OGF（買東西、分配相同的球、整數解）。113 Q1（相同的球）用 OGF，114 Q8（字串）用 EGF。
@@ -3892,6 +4371,45 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     3. **係數**：$2\cdot{(-1)}-2\cdot\left(-\frac1{2^{n+1}}\right)=-2+\frac1{2^n}$。
     4. **$n=7$**：$-2+\frac1{128}=$ **$-\frac{255}{128}$**。
 
+<div class="vq" data-qid="v-107-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q1.** 同樣是求某一項的係數，一題用平移，一題用部分分式。
+
+<div class="en-q" markdown="1">
+
+Find the coefficient of $x^6$ in each of the following formulas.
+
+(a) ${(x^3+2x)/(1-x)^4-x^6+7}$.
+
+(b) ${5/((x-1)(6x-1))}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 用 ${\frac1{(1-x)^4}=\sum_{m\ge0}\binom{m+3}{3}x^m}$，乘 $x^3$、$2x$ 就是把次方往後挪。後面的 $-x^6$ 也要算進去，常數 7 不影響 $x^6$。(b) ${(x-1)(6x-1)=(1-x)(1-6x)}$，拆成部分分式。
+
+    **詳解**　(a)
+
+    - $x^3$ 那一項：要 ${\frac1{(1-x)^4}}$ 的 $x^3$ 係數，${\binom63=20}$。
+    - $2x$ 那一項：要 $x^5$ 的係數再乘 2，${2\binom83=112}$。
+    - $-x^6$：$-1$。
+
+    合計 ${20+112-1=131}$。
+
+    (b)
+
+    $$\frac{5}{(1-x)(1-6x)}=\frac{6}{1-6x}-\frac{1}{1-x}$$
+
+    $x^6$ 的係數：${6\cdot6^6-1=6^7-1=279935}$。
+
+    **答案**：(a) 131；(b) 279935。
+
+</div>
+
 <div id="ex-103-q5"></div>
 
 !!! example "103 Q5（12%）"
@@ -3929,6 +4447,51 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     2. **拆開**：$\frac{4}{ {(x-3)}{(x-5)}}=\frac{A}{x-3}+\frac{B}{x-5}$，代 $x=3$：$4=A{(-2)}$，$A=-2$；代 $x=5$：$4=B(2)$，$B=2$。
     3. **換成等比級數**：$\frac1{x-a}$ 的 $x^n$ 係數是 $-\frac1{a^{n+1}}$。
     4. **答案**：$-2\cdot\left(-\frac1{3^{n+1}}\right)+2\cdot\left(-\frac1{5^{n+1}}\right)=\frac{2}{3^{n+1}}-\frac{2}{5^{n+1}}$。
+
+<div class="vq" data-qid="v-103-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q5.** 同樣是三種求 $x^n$ 係數的題型：二項式、平移、部分分式。
+
+<div class="en-q" markdown="1">
+
+Find the coefficient of $x^n$ in each of the following formulas:
+
+(a) ${(3-2x)^{500}}$;
+
+(b) ${(x^3+x^4+x^5+\ldots)^5}$;
+
+(c) ${\dfrac{2}{x^2-5x+6}}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 二項式定理。(b) 每個括號提出 $x^3$，一共提出 $x^{15}$，剩下 ${\frac1{(1-x)^5}}$。(c) 分母分解成 ${(x-2)(x-3)}$，拆部分分式，每一項寫成 ${\frac1{1-x/a}}$ 的樣子再展開。
+
+    **詳解**　(a) ${\binom{500}{n}3^{500-n}(-2)^n}$（${0\le n\le500}$，其他 $n$ 是 0）。
+
+    (b)
+
+    $$(x^3+x^4+\cdots)^5=\frac{x^{15}}{(1-x)^5}$$
+
+    ${\frac1{(1-x)^5}}$ 的 $x^m$ 係數是 ${\binom{m+4}4}$。要 $x^n$，就是 ${m=n-15}$：${n\ge15}$ 時 ${\binom{n-11}{4}}$，${n\lt15}$ 時 0。
+
+    (c)
+
+    $$\frac{2}{(x-2)(x-3)}=\frac{2}{x-3}-\frac{2}{x-2}$$
+
+    用 ${\frac1{x-a}=-\frac1a\cdot\frac1{1-x/a}}$ 展開：
+
+    $$\frac{2}{x-3}=-\frac23\sum_{n\ge0}\frac{x^n}{3^n},\qquad -\frac{2}{x-2}=\sum_{n\ge0}\frac{x^n}{2^n}$$
+
+    $x^n$ 的係數：${\frac{1}{2^n}-\frac{2}{3^{n+1}}}$。${n=0}$ 時是 ${1-\frac23=\frac13}$，就是 ${\frac26}$，對得上。
+
+    **答案**：(a) ${\binom{500}{n}3^{500-n}(-2)^n}$；(b) ${n\ge15}$ 時 ${\binom{n-11}{4}}$，${n\lt15}$ 時 0；(c) ${\frac{1}{2^n}-\frac{2}{3^{n+1}}}$。
+
+</div>
 
 #### 用生成函數解遞迴
 
@@ -3971,6 +4534,39 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
 
     **答案**：$a_n=\frac{3\cdot5^n-3^n}{2}$。
 
+<div class="vq" data-qid="v-113-q10" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q10.** 同樣用生成函數解二階齊次遞迴，換了係數和初始值。
+
+<div class="en-q" markdown="1">
+
+Solve the recurrence relation, ${a_{n+2}-5a_{n+1}+6a_n=0}$, ${n\ge0}$, ${a_0=2}$, ${a_1=5}$ by the method of generating functions.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　令 ${A(x)=\sum_{n\ge0}a_nx^n}$。遞迴式乘上 $x^{n+2}$，對 ${n\ge0}$ 加起來，每一個和都寫成 $A(x)$ 扣掉前幾項；解出 $A(x)$，部分分式後取係數。
+
+    **詳解**
+
+    $$\sum_{n\ge0}a_{n+2}x^{n+2}-5x\sum_{n\ge0}a_{n+1}x^{n+1}+6x^2\sum_{n\ge0}a_nx^n=0$$
+
+    $$\bigl(A(x)-2-5x\bigr)-5x\bigl(A(x)-2\bigr)+6x^2A(x)=0$$
+
+    整理得 ${A(x)(1-5x+6x^2)=2-5x}$：
+
+    $$A(x)=\frac{2-5x}{(1-2x)(1-3x)}=\frac{1}{1-2x}+\frac{1}{1-3x}$$
+
+    所以 ${a_n=2^n+3^n}$。檢查：${a_0=2}$、${a_1=5}$、${a_2=5\cdot5-6\cdot2=13=4+9}$。
+
+    **答案**：${a_n=2^n+3^n}$。
+
+</div>
+
 <div id="ex-101-q1"></div>
 
 !!! example "101 Q1（10%）、106 Q2（10）"
@@ -4010,6 +4606,39 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
 
     **答案**：生成函數 $\dfrac{t}{1+2t-15t^2}$（變數寫成 $x$ 也可以）；$x_n=\dfrac{3^n-(-5)^n}{8}$。
 
+<div class="vq" data-qid="v-101-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q1.** 同樣是先求生成函數、再求一般式，換了遞迴式和初始值。
+
+<div class="en-q" markdown="1">
+
+Assume that a sequence of numbers is defined by ${y_0=1}$, ${y_1=0}$, and ${y_n-y_{n-1}=6y_{n-2}}$ for ${n\gt1}$. Find the generating function for the sequence, and then find an explicit expression for $y_n$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　令 ${Y(t)=\sum_{n\ge0}y_nt^n}$。${n\ge2}$ 的遞迴式乘 $t^n$ 加起來，每一個和都用 $Y(t)$ 表示，解出 $Y(t)$ 再部分分式。
+
+    **詳解**
+
+    $$\sum_{n\ge2}y_nt^n-t\sum_{n\ge2}y_{n-1}t^{n-1}-6t^2\sum_{n\ge2}y_{n-2}t^{n-2}=0$$
+
+    三個和分別是 ${Y(t)-1}$、${Y(t)-1}$、$Y(t)$（${y_0=1}$、${y_1=0}$）：
+
+    $$\bigl(Y(t)-1\bigr)-t\bigl(Y(t)-1\bigr)-6t^2Y(t)=0$$
+
+    $$Y(t)=\frac{1-t}{1-t-6t^2}=\frac{1-t}{(1-3t)(1+2t)}=\frac{2/5}{1-3t}+\frac{3/5}{1+2t}$$
+
+    所以 ${y_n=\frac25\cdot3^n+\frac35(-2)^n}$。檢查：${y_2=y_1+6y_0=6}$，公式給 ${\frac{18+12}5=6}$。
+
+    **答案**：生成函數 ${\frac{1-t}{1-t-6t^2}}$；${y_n=\frac{2\cdot3^n+3(-2)^n}{5}}$。
+
+</div>
+
 <div id="ex-105-q5"></div>
 
 !!! example "105 Q5（10）"
@@ -4044,6 +4673,43 @@ $$\begin{aligned}\frac1{x-a}&=\frac{1}{-a\left(1-\frac xa\right)}\\&=-\frac1a\cd
     $$g_n=\frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^n-\left(\frac{1-\sqrt5}{2}\right)^n\right]$$
 
     **答案**：$G(x)=\dfrac{x}{1-x-x^2}$；$g_n=\dfrac1{\sqrt5}{\left(\alpha^n-\beta^n\right)}$，$\alpha,\beta=\dfrac{1\pm\sqrt5}2$。
+
+<div class="vq" data-qid="v-105-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q5.** 同樣是 Fibonacci 型的遞迴，初始值換成 2、1（這個數列叫 Lucas 數）。
+
+<div class="en-q" markdown="1">
+
+Let the sequence of numbers ${h_0,h_1,\dots,h_n,\dots}$ be defined by ${h_0=2}$, ${h_1=1}$, and, for every ${n\gt1}$, ${h_n=h_{n-1}+h_{n-2}}$. Solve $h_n$, in terms of $n$, by the method of generating functions.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣：令 $H(x)$，用遞迴式解出 ${H(x)=\frac{2-x}{1-x-x^2}}$，分母分解成 ${(1-\alpha x)(1-\beta x)}$，再部分分式。
+
+    **詳解**　${n\ge2}$ 的遞迴式乘 $x^n$ 加起來：
+
+    $$H(x)-2-x=x\bigl(H(x)-2\bigr)+x^2H(x)$$
+
+    $$H(x)=\frac{2-x}{1-x-x^2}$$
+
+    ${1-x-x^2=(1-\alpha x)(1-\beta x)}$，其中 ${\alpha+\beta=1}$、${\alpha\beta=-1}$，${\alpha,\beta=\frac{1\pm\sqrt5}2}$。設
+
+    $$\frac{2-x}{(1-\alpha x)(1-\beta x)}=\frac{P}{1-\alpha x}+\frac{Q}{1-\beta x}$$
+
+    ${2-x=P(1-\beta x)+Q(1-\alpha x)}$：常數項 ${P+Q=2}$，$x$ 項 ${P\beta+Q\alpha=1}$。${P=Q=1}$ 剛好符合（${\alpha+\beta=1}$）。
+
+    所以 ${H(x)=\frac1{1-\alpha x}+\frac1{1-\beta x}}$，${h_n=\alpha^n+\beta^n}$。檢查 ${n=2}$：
+
+    $$h_2=\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=1+2=3=h_1+h_0$$
+
+    **答案**：${H(x)=\frac{2-x}{1-x-x^2}}$，${h_n=\alpha^n+\beta^n}$，${\alpha,\beta=\frac{1\pm\sqrt5}2}$。
+
+</div>
 
 ### 3.4 整數分割的生成函數 {#u3-part}
 
@@ -4131,6 +4797,41 @@ $$\begin{aligned}&\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}\\&=\f
     意思是：「每個加數最多用兩次」的分割數，等於「加數都不是 3 的倍數」的分割數（跟 Euler 定理同一個道理）。
 
     **怎麼得到 n 的分割數**：n 的分割數就是 $G(x)$ 展開後 $x^n$ 的係數；只需要乘 $k=1$ 到 $n$ 的因子。
+
+<div class="vq" data-qid="v-103-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q6.** 同樣是整數分割的生成函數，條件換成「每個加數都是奇數」。
+
+<div class="en-q" markdown="1">
+
+Find the generating function for the number of the partitions of a positive integer $n$ into positive summands where every summand is odd (a summand may appear any number of times). Then find the number of such partitions of 10.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每一個可以用的加數 $k$（奇數）寫一個因式：$k$ 用 0 次、1 次、2 次……，就是 ${1+x^k+x^{2k}+\cdots=\frac{1}{1-x^k}}$。偶數不能用，就不寫它的因式。
+
+    **詳解**
+
+    $$P(x)=\prod_{k\text{ odd}}\frac{1}{1-x^k}=\frac{1}{(1-x)(1-x^3)(1-x^5)(1-x^7)\cdots}$$
+
+    10 的奇數分割，照最大的加數列出來：
+
+    - 最大是 9：9＋1。
+    - 最大是 7：7＋3、7＋1＋1＋1。
+    - 最大是 5：5＋5、5＋3＋1＋1、5＋1＋1＋1＋1＋1。
+    - 最大是 3：3＋3＋3＋1、3＋3＋1＋1＋1＋1、3＋七個 1。
+    - 全部是 1：十個 1。
+
+    一共 ${1+2+3+3+1=10}$ 種。剛好跟「10 拆成不同加數」的分割一樣多，這是 Euler 的定理：拆成奇數的分割數，等於拆成不同加數的分割數。
+
+    **答案**：${P(x)=\prod_{k\text{ odd}}\frac1{1-x^k}}$；10 的奇數分割有 10 種。
+
+</div>
 
 #### 觀念小考
 
