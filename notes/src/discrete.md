@@ -2830,7 +2830,7 @@ In how many ways can 3000 identical coins be divided, in bags of 100, among 4 pe
     **詳解**　每人多拿 $y_i$ 袋：${y_1+y_2+y_3+y_4=18}$，${0\le y_i\le8}$。
 
     - 不管上限：${\binom{21}3=1330}$。
-    - 某一人 ${y_i\ge9}$：先給他 9 袋，剩 9 袋隨便分，${\binom{12}3=220}$；4 個人選一個：${4\times220=880}$。
+    - 某一人 ${y_i\ge9}$：先給這個人 9 袋，剩 9 袋隨便分，${\binom{12}3=220}$；4 個人選一個：${4\times220=880}$。
     - 某兩人都 ${\ge9}$：先給 18 袋，剩 0 袋，1 種；${\binom42=6}$ 對：6。
     - 三人都 ${\ge9}$ 要 27 袋，比 18 多，不可能。
 
@@ -8566,7 +8566,7 @@ Seventeen scientists correspond with each other, and each pair of them discusses
 
     - 挑一位科學家 A。其他 16 位跟 A 討論的主題只有 3 種，${\lceil16/3\rceil=6}$，所以至少 6 位跟 A 討論同一個主題，叫它主題 1。
     - 這 6 位之間如果有兩位也討論主題 1，加上 A 就是 3 人兩兩都討論主題 1。
-    - 如果這 6 位之間都不討論主題 1，他們兩兩之間只用主題 2、3。照 ${R(3,3)=6}$，一定有 3 人兩兩都討論主題 2，或兩兩都討論主題 3。
+    - 如果這 6 位之間都不討論主題 1，這 6 位兩兩之間只用主題 2、3。照 ${R(3,3)=6}$，一定有 3 人兩兩都討論主題 2，或兩兩都討論主題 3。
 
     所以一定有 3 位科學家兩兩討論同一個主題。
 
@@ -12455,6 +12455,38 @@ $$\begin{aligned}&E_k=1+\frac12E_{k-1}+\frac12E_{k+1}\\&E_0=E_N=0\end{aligned}$$
 
     **答案**：$\dfrac{651}{6^5}=\dfrac{651}{7776}$，約分是 $\dfrac{217}{2592}\approx0.0837$。
 
+<div class="vq" data-qid="v-115-b1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 B1.** 同樣是擲骰子點數和的機率，換成擲 6 次、點數和是 20。
+
+<div class="en-q" markdown="1">
+
+A fair die has 6 faces ${1,\dots,6}$. Find the probability that the sum of 6 throws of this die is 20.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　數 ${x_1+\cdots+x_6=20}$、每個 ${1\le x_i\le6}$ 的解：先每個減 1，變成 0 到 5、總和 14，再用排容扣掉超過 5 的。用生成函數 ${(x+x^2+\cdots+x^6)^6}$ 取 $x^{20}$ 的係數，算式也一樣。
+
+    **詳解**　令 ${y_i=x_i-1}$，${0\le y_i\le5}$，${y_1+\cdots+y_6=14}$。
+
+    - 不管上限：${\binom{19}5=11628}$。
+    - 某一個 ${y_i\ge6}$：先給它 6，剩 8 隨便分，${\binom{13}5=1287}$；6 個選一個：${6\times1287=7722}$。
+    - 某兩個都 ${\ge6}$：剩 2，${\binom75=21}$；${\binom62=15}$ 對：315。
+    - 三個都 ${\ge6}$ 要 18，比 14 多，不可能。
+
+    $$11628-7722+315=4221$$
+
+    機率 ${\frac{4221}{6^6}=\frac{4221}{46656}}$，分子分母都除以 9 是 ${\frac{469}{5184}\approx0.0905}$。
+
+    **答案**：${\frac{4221}{6^6}=\frac{4221}{46656}=\frac{469}{5184}}$。
+
+</div>
+
 <div id="ex-110-q5"></div>
 
 !!! example "110 Q5（10%）"
@@ -12488,6 +12520,39 @@ $$\begin{aligned}&E_k=1+\frac12E_{k-1}+\frac12E_{k+1}\\&E_0=E_N=0\end{aligned}$$
 
     **答案**：$\dfrac{21018470}{6^{11}}=\dfrac{10509235}{181398528}\approx0.0579$。
 
+<div class="vq" data-qid="v-110-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q5.** 同樣是擲很多次骰子的點數和，排容要做好幾項：擲 8 次、點數和是 30。
+
+<div class="en-q" markdown="1">
+
+If a fair die is rolled 8 times, what is the probability that the sum of the rolls is 30?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣：每次點數減 1，變成 8 個 0 到 5 的數加起來是 22。排容：有 $k$ 個超過 5 的，先各給 6，剩下的用星棒法，正負號交錯。
+
+    **詳解**
+
+    $$\sum_{k}(-1)^k\binom8k\binom{22-6k+7}{7}$$
+
+    - ${k=0}$：${\binom{29}7=1560780}$。
+    - ${k=1}$：${-8\binom{23}7=-8\times245157=-1961256}$。
+    - ${k=2}$：${28\binom{17}7=28\times19448=544544}$。
+    - ${k=3}$：${-56\binom{11}7=-56\times330=-18480}$。
+    - ${k=4}$：${22-24\lt0}$，沒有了。
+
+    合計 125588。機率 ${\frac{125588}{6^8}=\frac{125588}{1679616}}$，約分是 ${\frac{31397}{419904}\approx0.0748}$。
+
+    **答案**：${\frac{125588}{1679616}=\frac{31397}{419904}}$。
+
+</div>
+
 <div id="ex-115-a10"></div>
 
 !!! example "115 A10（7 分）"
@@ -12510,6 +12575,39 @@ $$\begin{aligned}&E_k=1+\frac12E_{k-1}+\frac12E_{k+1}\\&E_0=E_N=0\end{aligned}$$
     **答案**：${5\times5}=25$。
 
     推導：令 $E_k$ 為一方有 $k$ 元時的期望局數，$E_k={1+\frac12E_{k-1}+\frac12E_{k+1}}$，$E_0=E_{10}=0$，解得 $E_k=k{(10-k)}$，$E_5=25$。
+
+<div class="vq" data-qid="v-115-a10" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 A10.** 同樣是公平賭局玩到一方輸光，這次兩人的本錢不一樣，再多問一個贏光的機率。
+
+<div class="en-q" markdown="1">
+
+Adam and Eve gamble with fair games. The winner takes 1 dollar from the loser in each game. Initially, Adam has 3 dollars and Eve has 7 dollars.
+
+(a) What is the expected number of games until the first time that one of them has no money left?
+
+(b) What is the probability that Adam ends up with all 10 dollars?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣列遞迴：令 $E_i$ 是 Adam 有 $i$ 元時還要玩的期望局數，${E_i=1+\frac{E_{i-1}+E_{i+1}}2}$，${E_0=E_{10}=0}$。(b) 令 $P_i$ 是 Adam 有 $i$ 元時最後贏光的機率，${P_i=\frac{P_{i-1}+P_{i+1}}2}$，${P_0=0}$、${P_{10}=1}$。
+
+    **詳解**　(a) 遞迴整理成 ${E_{i+1}-E_i=(E_i-E_{i-1})-2}$：相鄰兩項的差每次少 2，所以 $E_i$ 是 $i$ 的二次式。代入 ${E_0=E_{10}=0}$，得 ${E_i=i(10-i)}$。代回去檢查：
+
+    $$1+\frac{(i-1)(11-i)+(i+1)(9-i)}{2}=1+\frac{-2i^2+20i-2}{2}=i(10-i)$$
+
+    所以 ${E_3=3\times7=21}$。
+
+    (b) ${P_{i+1}-P_i=P_i-P_{i-1}}$，$P_i$ 是等差數列。${P_0=0}$、${P_{10}=1}$，所以 ${P_i=\frac{i}{10}}$，${P_3=\frac3{10}}$。
+
+    **答案**：(a) 21 局；(b) 3/10。
+
+</div>
 
 ### 9.2 觀念小考 {#u9-concept}
 
@@ -13889,6 +13987,42 @@ $$|E(G)|+|E(\bar G)|=\binom n2$$
     <figcaption>路徑 Pₙ（圓圈裡是度數）：不管 n 多大，度數 1 的點只有頭尾 2 個，中間全部是 2</figcaption>
     </figure>
 
+<div class="vq" data-qid="v-100-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q6.** 同樣是樹的葉子：用原題 (a) 證明更強的結論，再用握手定理算葉子數。
+
+<div class="en-q" markdown="1">
+
+(a) Show that if a tree $G$ has a vertex of degree $k$ (${k\ge1}$), then $G$ has at least $k$ vertices of degree 1.
+
+(b) A tree has exactly four vertices of degree 3 and two vertices of degree 4, and every other vertex has degree 1. How many vertices of degree 1 does it have?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 拿掉那個度數 $k$ 的點 $v$，樹斷成 $k$ 塊，每塊還是樹，每一塊至少貢獻一個原圖的葉子。(b) 樹的邊數 ＝ 點數 − 1，再用握手定理：度數加起來 ＝ 2 × 邊數。
+
+    **詳解**　(a) 拿掉 $v$ 和它的 $k$ 條邊，剩下 $k$ 個連通塊 ${T_1,\dots,T_k}$，每塊都是樹，而且每塊只有一個點 $u_i$ 跟 $v$ 相鄰。
+
+    - $T_i$ 只有一個點：那個點就是 $u_i$，在原圖只跟 $v$ 相連，度數 1。
+    - $T_i$ 至少兩個點：照原題 (a)，$T_i$ 至少有 2 個葉子，最多一個是 $u_i$；另一個葉子不跟 $v$ 相連，在原圖的度數跟在 $T_i$ 裡一樣是 1。
+
+    每一塊至少一個原圖的葉子，所以至少 $k$ 個。
+
+    (b) 設葉子有 $L$ 個，點數 ${L+6}$，邊數 ${L+5}$。握手定理：
+
+    $$L+4\cdot3+2\cdot4=2(L+5)$$
+
+    ${L+20=2L+10}$，${L=10}$。
+
+    **答案**：(a) 證明見詳解；(b) 10 個。
+
+</div>
+
 <div id="ex-101-q4"></div>
 
 !!! example "101 Q4（10%）"
@@ -13942,6 +14076,33 @@ $$|E(G)|+|E(\bar G)|=\binom n2$$
     </svg>
     <figcaption>最長路徑 v0…vℓ：v0 的鄰居（紅線）全部在路徑上。v0 至少有 k 個鄰居，最遠的那個 vj 至少排在第 k 個，所以長度 ℓ ≥ j ≥ k</figcaption>
     </figure>
+
+<div class="vq" data-qid="v-101-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q4.** 同樣用「最長的路徑」：最小度數夠大的圖，一定有夠長的環。
+
+<div class="en-q" markdown="1">
+
+Let $G$ be a simple graph whose minimum degree is greater than or equal to $k$, where ${k\ge2}$. Show that $G$ has a cycle whose length is at least ${k+1}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣，拿一條最長的路徑 ${v_0,v_1,\dots,v_m}$。$v_0$ 的鄰居全部在這條路徑上（不然路徑可以再延長）；$v_0$ 至少有 $k$ 個鄰居，最遠的那個 $v_j$ 的 ${j\ge k}$。從 $v_0$ 沿路徑走到 $v_j$，再走回 $v_0$，就是長度 ${j+1}$ 的環。
+
+    **詳解**　設 ${v_0,v_1,\dots,v_m}$ 是 $G$ 裡最長的路徑。
+
+    - $v_0$ 的每個鄰居都在這條路徑上：如果有鄰居 $u$ 不在路徑上，${u,v_0,v_1,\dots,v_m}$ 是更長的路徑，矛盾。
+    - $v_0$ 至少有 $k$ 個鄰居，下標都不同、都在 1 到 $m$ 之間；取下標最大的鄰居 $v_j$，就有 ${j\ge k}$。
+    - ${v_0,v_1,\dots,v_j,v_0}$ 是一個環（$v_0$ 和 $v_j$ 相鄰），長度 ${j+1\ge k+1}$。
+
+    **答案**：最長路徑起點 $v_0$ 的鄰居都在路徑上，最遠的鄰居 $v_j$（${j\ge k}$）和路徑圍成長度至少 ${k+1}$ 的環。
+
+</div>
 
 <div id="ex-104-q6"></div>
 
@@ -14001,6 +14162,37 @@ $$|E(G)|+|E(\bar G)|=\binom n2$$
     $$\begin{aligned}&\deg(x)+\deg(y)\\&\le(a-1)+(b-1)\\&\le n-2\lt n-1\end{aligned}$$
 
     跟題目矛盾，所以 G 連通。∎
+
+<div class="vq" data-qid="v-104-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q6.** 同樣是「度數夠大就連通」，換成每點度數至少 ${(n-1)/2}$，再說明條件不能再放寬。
+
+<div class="en-q" markdown="1">
+
+(a) Let $G$ be a simple graph with ${n\ge2}$ vertices in which every vertex has degree at least ${(n-1)/2}$. Prove that $G$ is connected.
+
+(b) Show that for every even ${n\ge4}$, there is a disconnected simple graph with $n$ vertices in which every vertex has degree ${(n-2)/2}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 任兩點 $x$、$y$：相鄰就連通；不相鄰時，兩人的鄰居都在其他 ${n-2}$ 個點裡，鄰居數加起來至少 ${n-1}$，比 ${n-2}$ 多，鴿籠一定有共同的鄰居。(b) 兩個分開的完全圖。
+
+    **詳解**　(a) 任取兩點 ${x\ne y}$。相鄰就已經連通。如果不相鄰，$x$ 的鄰居和 $y$ 的鄰居都在「$x$、$y$ 以外的 ${n-2}$ 個點」裡，而
+
+    $$\deg x+\deg y\ge\frac{n-1}2+\frac{n-1}2=n-1\gt n-2$$
+
+    所以至少有一個點 $z$ 同時是兩人的鄰居，$x$–$z$–$y$ 是一條路。任兩點都有路，$G$ 連通。這其實就是原題的條件 ${\deg x+\deg y\ge n-1}$。
+
+    (b) 取兩個分開的 $K_{n/2}$：每個點跟自己那一塊的其他 ${n/2-1}$ 個點相連，度數 ${\frac n2-1=\frac{n-2}2}$，但兩塊之間沒有邊，不連通。例如 ${n=8}$：兩個 $K_4$，每點度數 3。
+
+    **答案**：(a) 證明見詳解；(b) 兩個分開的 ${K_{n/2}}$。
+
+</div>
 
 <div id="ex-101-q3"></div>
 
@@ -14067,6 +14259,34 @@ $$|E(G)|+|E(\bar G)|=\binom n2$$
     </svg>
     <figcaption>5 個人（左）的度數只可能是 0～4。但 A 跟每個人都是朋友（度數 4），就不會有人是 0，實際只剩 4 格：5 個人放進 4 格，一定有兩個人同一格（C、D 都是 2）</figcaption>
     </figure>
+
+<div class="vq" data-qid="v-101-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q3.** 同樣是「朋友數」用鴿籠和度數的經典題：派對上的握手問題。
+
+<div class="en-q" markdown="1">
+
+Mr. and Mrs. Smith invite four other married couples to a party. Some people shake hands, but no one shakes hands with their own spouse, and no one shakes hands with the same person twice. At the end of the party, Mr. Smith asks the other nine people how many hands they shook, and receives nine different answers. How many hands did Mrs. Smith shake?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每個人最多握 8 次手（10 人扣掉自己和配偶），9 個不同的答案只能是 0、1、……、8。握 8 次的人跟配偶以外的每個人都握過，所以握 0 次的人一定是這個人的配偶。把這對夫妻拿掉，剩下的人每人少握 1 次，再重複同樣的推理。
+
+    **詳解**
+
+    - 9 個答案是 0 到 8 各一個。握 8 次的人 A 跟配偶以外的 8 個人都握了；握 0 次的人 B 誰都沒握，所以 B 一定是 A 的配偶（不然 A 也跟 B 握過）。
+    - 拿掉 A、B：其他每個人都剛好跟 A 握過、跟 B 沒握過，所以每人的次數都少 1。剩下 7 個被問的人原本是 1 到 7，現在變成 0 到 6，還是全部不同，可以重複同樣的推理。
+    - 這樣一層一層剝下去：原本握 7 次和 1 次的是夫妻，6 次和 2 次的是夫妻，5 次和 3 次的是夫妻。
+    - 被問的 9 個人裡，另外 4 對夫妻已經全部配完（8、0）（7、1）（6、2）（5、3），剩下原本握 4 次的那一個人，只能是 Mrs. Smith（Mrs. Smith 的配偶就是 Mr. Smith，不在被問的人裡）。
+
+    **答案**：4 次。
+
+</div>
 
 ### 10.2 二分圖 {#u10-2}
 
@@ -14415,6 +14635,39 @@ $$|E(G)|+|E(\bar G)|=\binom n2$$
     </svg>
     <figcaption>左：d(u)、d(w) 奇偶相同時，r→u（藍）、邊 uw（紅）、w→r（綠）接起來是長度 d(u)+1+d(w) 的封閉走法，是奇數。右：封閉走法經過同一點 p 兩次，就在 p 切成兩圈，長度加起來是奇數，其中一圈一定是奇數</figcaption>
     </figure>
+
+<div class="vq" data-qid="v-106-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 106 Q4.** 同樣是二分圖和奇數長的環：用原題的結論判斷幾種常見的圖。
+
+<div class="en-q" markdown="1">
+
+Use the results of the problem above: a graph is bipartite if and only if it has no cycles of odd length.
+
+(a) For which ${n\ge3}$ is the cycle $C_n$ bipartite?
+
+(b) For which ${n\ge1}$ is the complete graph $K_n$ bipartite?
+
+(c) Show that every tree is bipartite.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　二分圖若且唯若沒有奇數長的環。(a) $C_n$ 本身就是一個長度 $n$ 的環。(b) ${n\ge3}$ 時 $K_n$ 有三角形。(c) 樹沒有環。
+
+    **詳解**　(a) $C_n$ 唯一的環就是它自己，長度 $n$。$n$ 是偶數時沒有奇數長的環，是二分圖（點交錯分到 $X$、$Y$）；$n$ 是奇數時不是。
+
+    (b) ${n\ge3}$：任挑三個點就是長度 3 的環，不是二分圖。${n=1,2}$：沒有環（$K_2$ 只有一條邊），是二分圖。
+
+    (c) 樹沒有環，當然沒有奇數長的環，照原題 (c) 是二分圖。也可以直接分：挑一個點當根，深度是偶數的放 $X$、奇數的放 $Y$，每條邊都連接相鄰的兩層。
+
+    **答案**：(a) $n$ 是偶數；(b) ${n\le2}$；(c) 樹沒有環，所以是二分圖。
+
+</div>
 
 ### 10.3 平面圖 {#u10-3}
 
@@ -14815,6 +15068,37 @@ $K_{3,3}$ 裡有一個 6 個點的環 a1→b1→a2→b2→a3→b3→a1，先把�
 
     **性質**：連通的平面圖滿足 Euler 公式 $v-e+f=2$（f 是面數，外面那一塊也算）；簡單平面圖在 $v\ge3$ 時 $e\le3v-6$。
 
+<div class="vq" data-qid="v-104-q1b" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q1(b).** 同樣是平面圖的名詞：解釋「面」和 Euler 公式，再用它算邊數、面數。
+
+<div class="en-q" markdown="1">
+
+(a) Explain the terminology *face* of a planar graph, and state Euler's formula for connected planar graphs.
+
+(b) A connected planar graph has 10 vertices, and every face (including the unbounded face) is bounded by exactly 3 edges. How many edges and faces does it have?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　面是平面圖畫好以後，被邊圍出來的區域（外面無限大的那一塊也算）。Euler 公式：${v-e+f=2}$。(b) 每個面 3 條邊、每條邊被 2 個面共用：${3f=2e}$，再代進 Euler 公式。
+
+    **詳解**　(a) 把連通的平面圖畫在平面上、邊不交叉，平面被邊切成好幾塊區域，每一塊叫一個面（face），包括外面無限大的那一塊。Euler 公式：${v-e+f=2}$，$v$、$e$、$f$ 是點數、邊數、面數。
+
+    (b) 每個面由 3 條邊圍成，每條邊剛好被 2 個面用到：${3f=2e}$，${f=\frac{2e}3}$。代進 Euler 公式：
+
+    $$10-e+\frac{2e}{3}=2$$
+
+    ${\frac e3=8}$，${e=24}$、${f=16}$。這就是 ${e=3v-6}$ 剛好等號成立的情況（每個面都是三角形）。
+
+    **答案**：(b) 24 條邊、16 個面。
+
+</div>
+
 <div id="ex-100-q4"></div>
 
 !!! example "100 Q4（10%）"
@@ -14885,6 +15169,35 @@ $K_{3,3}$ 裡有一個 6 個點的環 a1→b1→a2→b2→a3→b3→a1，先把�
     $n=11$ 時 ${121-143+24}=2\gt 0$；這個二次式的對稱軸在 $n=6.5$，$n\ge11$ 之後只會越來越大，一直大於 0。所以 $n\ge11$ 時不可能兩個都是平面圖，$\bar G$ 不是平面圖。∎
 
     **另一種寫法**：把式子拆成 $(n-11)(n-2)+2$。$n\ge11$ 時 ${(n-11)}{(n-2)}\ge0$，整個式子至少是 2，一定大於 0。
+
+<div class="vq" data-qid="v-100-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q4.** 同樣用 ${m\le3n-6}$：證明平面圖一定有度數不超過 5 的點，再判斷一個圖能不能是平面圖。
+
+<div class="en-q" markdown="1">
+
+Let ${G=(V,E)}$ be a simple planar graph with $n$ vertices and $m$ edges.
+
+(a) Use the fact that ${m\le3n-6}$ for ${n\gt2}$ to show that $G$ has a vertex of degree at most 5.
+
+(b) Is there a simple planar graph with 8 vertices and 19 edges? Justify your answer.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 反證：如果每個點度數都至少 6，度數加起來至少 $6n$；但度數加起來是 $2m$，最多 ${6n-12}$。(b) 直接代 ${3n-6}$。
+
+    **詳解**　(a) ${n\le2}$ 時每個點度數最多 1，成立。${n\ge3}$：假設每個點度數都至少 6，握手定理 ${2m=\sum\deg\ge6n}$；但平面圖 ${m\le3n-6}$，所以 ${2m\le6n-12\lt6n}$，矛盾。所以至少有一個點度數不超過 5。
+
+    (b) 不可能：${n=8}$ 時 ${3n-6=18}$，簡單平面圖最多 18 條邊，19 條超過了。
+
+    **答案**：(a) 證明見詳解；(b) 不可能，最多只能有 18 條邊。
+
+</div>
 
 <div id="ex-105-q6"></div>
 
@@ -14959,6 +15272,35 @@ $K_{3,3}$ 裡有一個 6 個點的環 a1→b1→a2→b2→a3→b3→a1，先把�
     - **$K_5$**：最短的環是三角形，$g=3$。如果是平面圖，$\epsilon\le\frac31{(5-2)}=9$，但 $K_5$ 有 10 條邊，矛盾。
     - **$K_{3,3}$**：二分圖沒有奇數環，最短的環是 4，$g=4$。如果是平面圖，$\epsilon\le\frac42{(6-2)}=8$，但 $K_{3,3}$ 有 9 條邊，矛盾。∎
 
+<div class="vq" data-qid="v-105-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q6.** 同樣用 girth 的不等式證明圖不是平面圖，換成 Petersen 圖。
+
+<div class="en-q" markdown="1">
+
+The girth of a graph $G$ is the length of the shortest cycle in $G$. It is known that if a simple graph $G$ with $\nu$ vertices, $\epsilon$ edges, and girth $g$ is planar, then ${\epsilon\le\frac{g}{g-2}(\nu-2)}$. The Petersen graph has 10 vertices, 15 edges, and girth 5. Show that the Petersen graph is not planar.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　代公式：${g=5}$ 時 ${\frac{g}{g-2}=\frac53}$，右邊比 15 小，不等式不成立，所以不是平面圖。
+
+    **詳解**
+
+    $$\frac{g}{g-2}(\nu-2)=\frac{5}{3}\times8=\frac{40}{3}\approx13.3$$
+
+    ${\epsilon=15\gt\frac{40}3}$，違反平面圖一定要滿足的不等式，所以 Petersen 圖不是平面圖。
+
+    只用 ${\epsilon\le3\nu-6}$ 證不出來：${3\times10-6=24\ge15}$，不等式成立，推不出任何東西。要用 girth 是 5（沒有三角形，也沒有四邊形）這個資訊，界線才夠緊。
+
+    **答案**：${15\gt\frac{40}{3}}$，所以不是平面圖。
+
+</div>
+
 <div id="ex-101-q8"></div>
 
 !!! example "101 Q8（10%）"
@@ -15002,6 +15344,33 @@ $K_{3,3}$ 裡有一個 6 個點的環 a1→b1→a2→b2→a3→b3→a1，先把�
 
     - **平面 → 球面**：把平面上的畫法投影到球面上，邊還是不交叉。
     - **球面 → 平面**：圖在球面上只佔有限的線條，一定找得到一點不在任何點或邊上。把球轉一下，讓這一點當 N，再投影到平面上。∎
+
+<div class="vq" data-qid="v-101-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q8.** 同樣用「平面和球面互相轉換」：證明任何一個面都可以畫成外面的面。
+
+<div class="en-q" markdown="1">
+
+Let $G$ be a graph drawn in the plane in such a way that no edges intersect, and let $F$ be any face of this drawing. Show that $G$ can be redrawn in the plane, again with no edges intersecting, so that $F$ becomes the unbounded face.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　用原題的工具：把平面上的圖投影到球面（立體投影），在球面上轉動球，讓 $F$ 裡面的一個點轉到北極，再從北極投影回平面。北極附近的區域，投影回平面以後就是外面無限大的那一塊。
+
+    **詳解**
+
+    1. 立體投影：球放在平面上，從北極 $N$ 畫直線穿過球面上的點 $P$、打到平面上，球面上 $N$ 以外的點和平面上的點一一對應。把平面上的圖照這個對應搬到球面上，邊還是不交叉。
+    2. 在面 $F$ 裡面挑一個不在圖上的點 $Q$，轉動球，讓 $Q$ 轉到北極的位置。轉動不會讓邊交叉。
+    3. 再從北極投影回平面。北極在 $F$ 裡面，$F$ 包含北極附近的整塊區域；投影回平面時，越靠近北極的點跑得越遠，所以 $F$ 變成外面那個無限大的面。
+
+    **答案**：投影到球面，把 $F$ 裡的一點轉到北極，再投影回平面。
+
+</div>
 
 ### 10.4 一筆畫：Euler 路徑與 Hamilton 環 {#u10-euler}
 
@@ -16042,6 +16411,43 @@ Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當�
 
     - **(c)（$\varphi(n)$ 個）**：設 $G=\langle g\rangle$。$g^k$ 的 order 是 $\frac{n}{\gcd{(k,n)}}$，等於 n ⇔ $\gcd{(k,n)}=1$。$0\le k\lt n$ 裡跟 n 互質的有 $\varphi(n)$ 個。
 
+<div class="vq" data-qid="v-102-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q8.** 同樣是找循環群的生成元，換成 $Z_{12}$、${Z_7-\{0\}}$ 和 20 階的循環群。
+
+<div class="en-q" markdown="1">
+
+Please answer the following questions.
+
+(a) Find all generators of the cyclic group ${(Z_{12},+)}$.
+
+(b) Find all generators of the cyclic group ${(Z_7-\{0\},*)}$.
+
+(c) If $G$ is a cyclic group of order 20, how many distinct generators does it have?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 加法群 $Z_n$ 裡，$k$ 是生成元若且唯若 ${\gcd(k,n)=1}$。(b) 乘法群逐個算次方，看能不能跑遍 1 到 6。(c) $n$ 階循環群的生成元有 ${\varphi(n)}$ 個。
+
+    **詳解**　(a) ${\gcd(k,12)=1}$ 的 $k$：1、5、7、11。
+
+    (b)
+
+    - 3 的次方：3、2、6、4、5、1，跑遍 6 個，是生成元。
+    - 5 的次方：5、4、6、2、3、1，是生成元。
+    - 2 的次方：2、4、1；4 的次方：4、2、1；6 的次方：6、1；1 只有自己。都跑不遍，不是。
+
+    (c) ${\varphi(20)=20\left(1-\frac12\right)\left(1-\frac15\right)=8}$。
+
+    **答案**：(a) 1、5、7、11；(b) 3、5；(c) 8 個。
+
+</div>
+
 <div id="ex-107-q4"></div>
 
 !!! example "107 Q4、Q5（各 10%）"
@@ -16093,6 +16499,49 @@ Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當�
 
         所以 ${25\cdot{(-47)}}\equiv1$，反元素是 ${-47+196}=149$。
 
+<div class="vq" data-qid="v-107-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q4、Q5.** 同樣是加法群的階、生成元，和乘法群 $Z^*_n$ 的階、反元素。
+
+<div class="en-q" markdown="1">
+
+4\. Consider the additive group ${(Z_{10},+)}$.
+
+(a) What is the order of 4? Why?
+
+(b) Find all generators of the group.
+
+5\. Consider the multiplicative group ${(Z^*_{150},\cdot)}$.
+
+(a) What is the order of the group? Why?
+
+(b) Find the inverse of 7.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　4(a) $k$ 在 $Z_n$ 裡的階是 ${\frac{n}{\gcd(k,n)}}$。4(b) ${\gcd(k,10)=1}$。5(a) ${|Z^*_n|=\varphi(n)}$。5(b) 用歐幾里得演算法解 ${7x\equiv1\pmod{150}}$。
+
+    **詳解**　4(a) 4 一直加：4、8、2、6、0，加 5 次回到 0，所以階是 5，也就是 ${\frac{10}{\gcd(4,10)}}$。
+
+    4(b) 1、3、7、9。
+
+    5(a) ${150=2\cdot3\cdot5^2}$，${\varphi(150)=150\cdot\frac12\cdot\frac23\cdot\frac45=40}$：群的元素是 1 到 149 裡跟 150 互質的數，共 40 個。
+
+    5(b) ${150=21\cdot7+3}$、${7=2\cdot3+1}$，倒回去：
+
+    $$1=7-2\cdot3=7-2(150-21\cdot7)=43\cdot7-2\cdot150$$
+
+    所以 ${7^{-1}=43}$。檢查：${7\cdot43=301=2\cdot150+1}$。
+
+    **答案**：4(a) 5；4(b) 1、3、7、9；5(a) 40；5(b) 43。
+
+</div>
+
 <div id="ex-103-q7"></div>
 
 !!! example "103 Q7（10%）"
@@ -16125,6 +16574,39 @@ Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當�
     **y（8）**：${43-256}=-213={-13\times17+8}$，$y=8$。
 
     **答案 (w, x, y) ＝ (43, 256, 8)**。
+
+<div class="vq" data-qid="v-103-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q7.** 同樣是大次方取餘數，用 Fermat 小定理和中國剩餘定理一步一步化簡。
+
+<div class="en-q" markdown="1">
+
+Please compute ${w=(1234^{1000}\bmod97)}$, ${x=(2000^{1500}\bmod221)}$, and ${y=((w-x)\bmod11)}$, and then output ${(w,x,y)}$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　$w$：97 是質數，底數先 mod 97、次方先 mod 96（Fermat）。$x$：${221=13\times17}$，分別 mod 13、mod 17 算，再用中國剩餘定理合起來。$y$：負數要調到 0 到 10 之間。
+
+    **詳解**　$w$：${1234\equiv70\pmod{97}}$，${1000=10\times96+40}$，所以 ${w\equiv70^{40}}$。連續平方：${70^2\equiv50}$、${70^4\equiv75}$、${70^8\equiv96\equiv-1}$，所以 ${70^{16}\equiv1}$：
+
+    $$70^{40}=70^{32}\cdot70^8\equiv1\cdot(-1)\equiv96\pmod{97}$$
+
+    $x$：
+
+    - mod 13：${2000\equiv11}$，1500 是 12 的倍數，Fermat 得 ${x\equiv1}$。
+    - mod 17：${2000\equiv11}$，${1500=93\times16+12}$。${11^2\equiv2}$、${11^4\equiv4}$、${11^8\equiv16\equiv-1}$，所以 ${11^{12}=11^8\cdot11^4\equiv-4\equiv13}$。
+    - 合起來：${x=13+17t}$，${13+17t\equiv4t\equiv1\pmod{13}}$，${t\equiv10}$（${4\times10=40=3\times13+1}$），${x=13+170=183}$。
+
+    $y$：${96-183=-87}$，${-87+88=1}$，所以 ${y=1}$。
+
+    **答案**：${(w,x,y)=(96,183,1)}$。
+
+</div>
 
 <div id="ex-103-q8"></div>
 
@@ -16164,6 +16646,56 @@ Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當�
     4. **映成**：兩邊一樣大，$|\mathbb Z_n^*|=\varphi(pq)={(p-1)}{(q-1)}=|\mathbb Z_p^*|\cdot|\mathbb Z_q^*|$，有限集合之間一對一就是映成。
 
     所以 f 是同構。∎ 這就是**中國剩餘定理**：知道一個數除以 p、除以 q 的餘數，就能唯一決定它除以 pq 的餘數。
+
+<div class="vq" data-qid="v-103-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q8.** 同樣是 ${Z^*_p\times Z^*_q}$ 和 $Z^*_n$ 的同構，用 ${p=3}$、${q=5}$ 實際算一次。
+
+<div class="en-q" markdown="1">
+
+Let ${p=3}$, ${q=5}$ and ${n=15}$.
+
+(a) List the elements of $Z^*_{15}$ and of ${Z^*_3\times Z^*_5}$.
+
+(b) Define ${\varphi:Z^*_{15}\to Z^*_3\times Z^*_5}$ by ${\varphi(x)=(x\bmod3,\ x\bmod5)}$. Verify that $\varphi$ is a bijection, and check that ${\varphi(7*11\bmod15)=\varphi(7)*\varphi(11)}$.
+
+(c) Is ${(Z^*_{15},*)}$ a cyclic group? Why?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) $Z^*_{15}$ 是 1 到 14 裡跟 15 互質的數。(b) 逐個算 $\varphi$，看 8 個值是不是剛好不重複地填滿 ${Z^*_3\times Z^*_5}$。(c) 循環群要有一個元素的階是 8；用同構看 ${Z^*_3\times Z^*_5}$ 裡元素的階最大是多少。
+
+    **詳解**　(a) ${Z^*_{15}=\{1,2,4,7,8,11,13,14\}}$，8 個；${Z^*_3\times Z^*_5=\{1,2\}\times\{1,2,3,4\}}$，也是 8 個。
+
+    (b) $\varphi$ 的值：
+
+    | $x$ | $\varphi(x)$ |
+    |---|---|
+    | 1 | (1, 1) |
+    | 2 | (2, 2) |
+    | 4 | (1, 4) |
+    | 7 | (1, 2) |
+    | 8 | (2, 3) |
+    | 11 | (2, 1) |
+    | 13 | (1, 3) |
+    | 14 | (2, 4) |
+
+    8 個值都不同，剛好是 ${Z^*_3\times Z^*_5}$ 的 8 個元素，所以是一一對應（這就是中國剩餘定理）。${7\cdot11=77\equiv2\pmod{15}}$，${\varphi(2)=(2,2)}$；另一邊：
+
+    $$\varphi(7)*\varphi(11)=(1\cdot2\bmod3,\ 2\cdot1\bmod5)=(2,2)$$
+
+    兩邊一樣。
+
+    (c) 不是。${Z^*_3\times Z^*_5}$ 裡，第一個分量的階是 1 或 2，第二個分量的階最多 4，所以每個元素的階最多 ${\operatorname{lcm}(2,4)=4\lt8}$，沒有元素能生成全部 8 個。同構保持階，$Z^*_{15}$ 也一樣，例如 2 的次方是 2、4、8、1，階是 4。
+
+    **答案**：(b) ${\varphi(2)=(2,2)}$，兩邊一樣；(c) 不是循環群（每個元素的階最多 4）。
+
+</div>
 
 <div id="ex-107-q6"></div>
 
@@ -16206,6 +16738,49 @@ Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當�
 
         所以 ${(18,22)}={4{(3,2)}\oplus5{(-2,6)}}$。同態保持運算：$h{(18,22)}={4u+5v}$（G 是加法群，$h(4{(3,2)})=4h{(3,2)}=4u$）。
 
+<div class="vq" data-qid="v-107-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q6.** 同樣是 ${Z\times Z}$ 上自己定義運算的群，換一個運算。
+
+<div class="en-q" markdown="1">
+
+Let ${(Z\times Z,\odot)}$ be the group with ${(a,b)\odot(c,d)=(a+c-1,\ b+d+3)}$ for any ${(a,b),(c,d)\in Z\times Z}$.
+
+(a) ${3(2,1)=(2,1)\odot(2,1)\odot(2,1)=}$ ?
+
+(b) What is the identity of the group?
+
+(c) What is the inverse of ${(a,b)}$?
+
+(d) Let ${(G,+)}$ be an additive group and let ${h:Z\times Z\to G}$ be a group homomorphism where ${h(3,-1)=u}$ and ${h(0,1)=v}$. Please express ${h(5,11)}$ in terms of $u$ and $v$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 照定義一步一步算。(b) 解 ${(a,b)\odot(x,y)=(a,b)}$。(c) 解 ${(a,b)\odot(x,y)=}$ 單位元素。(d) 把 ${(5,11)}$ 寫成 $m$ 個 ${(3,-1)}$ 和 $n$ 個 ${(0,1)}$ 用 $\odot$ 合起來；$h$ 保持運算，所以 ${h(5,11)=mu+nv}$。
+
+    **詳解**　(a) ${(2,1)\odot(2,1)=(3,5)}$，${(3,5)\odot(2,1)=(4,9)}$。
+
+    (b) ${a+x-1=a}$ 得 ${x=1}$；${b+y+3=b}$ 得 ${y=-3}$。單位元素是 ${(1,-3)}$。
+
+    (c) ${a+x-1=1}$ 得 ${x=2-a}$；${b+y+3=-3}$ 得 ${y=-6-b}$。反元素是 ${(2-a,-6-b)}$。
+
+    (d) $k$ 個 ${(a,b)}$ 合起來：每多一次 $\odot$，第一個分量多 ${a-1}$、第二個分量多 ${b+3}$，所以
+
+    $$k(a,b)=\bigl(ka-(k-1),\ kb+3(k-1)\bigr)$$
+
+    ${m(3,-1)=(2m+1,\ 2m-3)}$，${n(0,1)=(1-n,\ 4n-3)}$，合起來是 ${(2m-n+1,\ 2m+4n-3)}$。令它等於 ${(5,11)}$：${2m-n=4}$、${2m+4n=14}$，所以 ${n=2}$、${m=3}$。
+
+    檢查：${3(3,-1)=(7,3)}$、${2(0,1)=(-1,5)}$，${(7,3)\odot(-1,5)=(5,11)}$。所以 ${h(5,11)=3h(3,-1)+2h(0,1)=3u+2v}$。
+
+    **答案**：(a) ${(4,9)}$；(b) ${(1,-3)}$；(c) ${(2-a,-6-b)}$；(d) ${3u+2v}$。
+
+</div>
+
 <div id="ex-102-q9"></div>
 
 !!! example "102 Q9（10%）"
@@ -16228,6 +16803,41 @@ Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當�
     - **把 26 個字母當成 $\mathbb Z_{26}$**（$m_1+m_2$ 超過 26 時取餘數，比較符合加密的用法）：$E(m)={km\bmod26}$，k 必須跟 26 互質才解得回來。例如 $k=3$：${3\times9}=27\equiv1$，解密 $D(c)={9c\bmod26}$。
 
     答案寫出一組 E、D，並說明 k 為什麼要跟 26 互質（k 有模反元素才能解密）。
+
+<div class="vq" data-qid="v-102-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q9.** 同樣是「先相加再加密」等於「先加密再相加」的加密函數，這次在 $Z_{26}$ 裡，還要找解密函數。
+
+<div class="en-q" markdown="1">
+
+Let ${E:Z_{26}\to Z_{26}}$ be defined by ${E(m)=7m\bmod26}$.
+
+(a) Show that ${E(m_1+m_2)=E(m_1)+E(m_2)}$ in $Z_{26}$ for every $m_1,m_2$.
+
+(b) Find the decryption function $D$ such that ${D(E(m))=m}$ for every ${m\in Z_{26}}$.
+
+(c) Explain why ${E(m)=13m\bmod26}$ cannot be used.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 分配律。(b) 要乘上 7 在 mod 26 的反元素。(c) 13 和 26 不互質，不同的明文會加密成同一個密文。
+
+    **詳解**　(a) 全部都在 mod 26 下計算：
+
+    $$E(m_1+m_2)=7(m_1+m_2)=7m_1+7m_2=E(m_1)+E(m_2)$$
+
+    (b) ${7\cdot15=105=4\cdot26+1}$，所以 ${7^{-1}\equiv15\pmod{26}}$。取 ${D(c)=15c\bmod26}$：${D(E(m))=15\cdot7m=105m\equiv m}$。
+
+    (c) ${\gcd(13,26)=13\ne1}$：例如 ${E(0)=0}$、${E(2)=26\equiv0}$，兩個不同的明文得到同一個密文，沒辦法解密。
+
+    **答案**：(b) ${D(c)=15c\bmod26}$；(c) 13 和 26 不互質，$E$ 不是一對一。
+
+</div>
 
 <div id="ex-104-q1c"></div>
 
@@ -16262,6 +16872,40 @@ Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當�
 
     全部列出來：${0+H}=\{0,4\}$、${1+H}=\{1,5\}$、${2+H}=\{2,6\}$、${3+H}=\{3,7\}$（$4+H$ 又是 $\{0,4\}$，以此類推）。8 個元素剛好分成 4 塊、每塊 2 個，$8={4\times2}$。
 
+<div class="vq" data-qid="v-104-q1c" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q1(c).** 同樣是陪集：解釋右陪集和 Lagrange 定理，再實際列出陪集。
+
+<div class="en-q" markdown="1">
+
+(a) Explain the terminology *right coset*, and state Lagrange's theorem.
+
+(b) Let ${G=(Z_{12},+)}$ and ${H=\{0,4,8\}}$. List all the left cosets of $H$ in $G$. How many are there?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　右陪集 ${Hg=\{hg:h\in H\}}$。Lagrange 定理：有限群的子群的階整除群的階，陪集的個數是 ${|G|/|H|}$。(b) 加法群裡左陪集寫成 ${g+H}$。
+
+    **詳解**　(a) $H$ 是 $G$ 的子群、${g\in G}$，右陪集是 ${Hg=\{hg:h\in H\}}$（左陪集是 $gH$）。同一個子群的陪集兩兩不相交、大小都是 $|H|$，把 $G$ 分成好幾塊。Lagrange 定理：$G$ 是有限群時，$|H|$ 整除 $|G|$，陪集的個數是 ${|G|/|H|}$。
+
+    (b)
+
+    - ${0+H=\{0,4,8\}}$
+    - ${1+H=\{1,5,9\}}$
+    - ${2+H=\{2,6,10\}}$
+    - ${3+H=\{3,7,11\}}$
+
+    ${4+H=H}$，又回到第一個，所以一共 4 個，就是 ${12/3}$。加法群是交換群，左陪集和右陪集一樣。
+
+    **答案**：(b) 4 個：$\{0,4,8\}$、$\{1,5,9\}$、$\{2,6,10\}$、$\{3,7,11\}$。
+
+</div>
+
 <div id="ex-104-q7"></div>
 
 !!! example "104 Q7（10%）"
@@ -16287,6 +16931,36 @@ Euler 在 1736 年把問題換成圖：每塊陸地當一個點、每座橋當�
     - **D 是有限集合**，一對一的 $f:D\to D$ 一定是映成。所以存在 x 使得 $ax=1$，x 就是 a 的反元素。
 
     每個不是 0 的元素都有反元素，D 是體。∎ 推論：$\mathbb Z_p$（p 是質數）沒有零因子，又是有限的，所以是體。
+
+<div class="vq" data-qid="v-104-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q7.** 同樣是整環和體：判斷 $Z_n$ 什麼時候是整環，再找 $Z_{12}$ 的零因子。
+
+<div class="en-q" markdown="1">
+
+(a) Prove that ${(Z_n,+,\cdot)}$, ${n\ge2}$, is an integral domain if and only if $n$ is prime.
+
+(b) Find a zero divisor in $Z_{12}$, and explain why $Z_{12}$ is not a field.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) $n$ 是合數，就有 ${n=ab}$ 造出零因子；$n$ 是質數時，${ab\equiv0}$ 推出 $n$ 整除 $a$ 或 $b$（質數的性質）。(b) ${12=3\times4}$。
+
+    **詳解**　(a) $Z_n$ 是有 1 的交換環，只要看有沒有零因子。
+
+    - $n$ 是合數：${n=ab}$，${1\lt a,b\lt n}$。$a$、$b$ 在 $Z_n$ 裡都不是 0，但 ${ab\equiv0}$，有零因子，不是整環。
+    - $n$ 是質數：如果 ${ab\equiv0\pmod n}$，$n$ 整除 $ab$；質數整除乘積就整除其中一個，所以 ${a\equiv0}$ 或 ${b\equiv0}$，沒有零因子，是整環。$Z_n$ 是有限的，照原題的結論它還是體。
+
+    (b) ${3\cdot4=12\equiv0\pmod{12}}$，3 和 4 都不是 0，所以 3（和 4）是零因子。體裡每個非零元素都有反元素；如果 3 有反元素，${4=3^{-1}(3\cdot4)=3^{-1}\cdot0=0}$，矛盾。所以 $Z_{12}$ 不是體。
+
+    **答案**：(b) 例如 ${3\cdot4}$ ＝ 12 ≡ 0，3 是零因子，所以 $Z_{12}$ 不是體。
+
+</div>
 
 ### 11.2 觀念小考 {#u11-concept}
 

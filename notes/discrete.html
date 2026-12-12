@@ -3658,7 +3658,7 @@ for i = 1 to 12
 <p><strong>詳解</strong>　每人多拿 <span class="arithmatex">\(y_i\)</span> 袋：<span class="arithmatex">\({y_1+y_2+y_3+y_4=18}\)</span>，<span class="arithmatex">\({0\le y_i\le8}\)</span>。</p>
 <ul>
 <li>不管上限：<span class="arithmatex">\({\binom{21}3=1330}\)</span>。</li>
-<li>某一人 <span class="arithmatex">\({y_i\ge9}\)</span>：先給他 9 袋，剩 9 袋隨便分，<span class="arithmatex">\({\binom{12}3=220}\)</span>；4 個人選一個：<span class="arithmatex">\({4\times220=880}\)</span>。</li>
+<li>某一人 <span class="arithmatex">\({y_i\ge9}\)</span>：先給這個人 9 袋，剩 9 袋隨便分，<span class="arithmatex">\({\binom{12}3=220}\)</span>；4 個人選一個：<span class="arithmatex">\({4\times220=880}\)</span>。</li>
 <li>某兩人都 <span class="arithmatex">\({\ge9}\)</span>：先給 18 袋，剩 0 袋，1 種；<span class="arithmatex">\({\binom42=6}\)</span> 對：6。</li>
 <li>三人都 <span class="arithmatex">\({\ge9}\)</span> 要 27 袋，比 18 多，不可能。</li>
 </ul>
@@ -9272,7 +9272,7 @@ for i = 1 to 12
 <ul>
 <li>挑一位科學家 A。其他 16 位跟 A 討論的主題只有 3 種，<span class="arithmatex">\({\lceil16/3\rceil=6}\)</span>，所以至少 6 位跟 A 討論同一個主題，叫它主題 1。</li>
 <li>這 6 位之間如果有兩位也討論主題 1，加上 A 就是 3 人兩兩都討論主題 1。</li>
-<li>如果這 6 位之間都不討論主題 1，他們兩兩之間只用主題 2、3。照 <span class="arithmatex">\({R(3,3)=6}\)</span>，一定有 3 人兩兩都討論主題 2，或兩兩都討論主題 3。</li>
+<li>如果這 6 位之間都不討論主題 1，這 6 位兩兩之間只用主題 2、3。照 <span class="arithmatex">\({R(3,3)=6}\)</span>，一定有 3 人兩兩都討論主題 2，或兩兩都討論主題 3。</li>
 </ul>
 <p>所以一定有 3 位科學家兩兩討論同一個主題。</p>
 <p><strong>答案</strong>：鴿籠找到 6 人跟 A 討論同一個主題，再用 <span class="arithmatex">\({R(3,3)=6}\)</span>。</p>
@@ -13886,6 +13886,28 @@ for i = 1 to 12
 <p><span class="arithmatex">\({1001-350+0}=651\)</span>。分母是 5 次擲骰的全部結果 <span class="arithmatex">\(6^5=7776\)</span>（每次 6 種、有順序）。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\(\dfrac{651}{6^5}=\dfrac{651}{7776}\)</span>，約分是 <span class="arithmatex">\(\dfrac{217}{2592}\approx0.0837\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-115-b1">
+<div class="exq">
+<p><strong>變化題 115 B1.</strong> 同樣是擲骰子點數和的機率，換成擲 6 次、點數和是 20。</p>
+<div class="en-q">
+<p>A fair die has 6 faces <span class="arithmatex">\({1,\dots,6}\)</span>. Find the probability that the sum of 6 throws of this die is 20.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　數 <span class="arithmatex">\({x_1+\cdots+x_6=20}\)</span>、每個 <span class="arithmatex">\({1\le x_i\le6}\)</span> 的解：先每個減 1，變成 0 到 5、總和 14，再用排容扣掉超過 5 的。用生成函數 <span class="arithmatex">\({(x+x^2+\cdots+x^6)^6}\)</span> 取 <span class="arithmatex">\(x^{20}\)</span> 的係數，算式也一樣。</p>
+<p><strong>詳解</strong>　令 <span class="arithmatex">\({y_i=x_i-1}\)</span>，<span class="arithmatex">\({0\le y_i\le5}\)</span>，<span class="arithmatex">\({y_1+\cdots+y_6=14}\)</span>。</p>
+<ul>
+<li>不管上限：<span class="arithmatex">\({\binom{19}5=11628}\)</span>。</li>
+<li>某一個 <span class="arithmatex">\({y_i\ge6}\)</span>：先給它 6，剩 8 隨便分，<span class="arithmatex">\({\binom{13}5=1287}\)</span>；6 個選一個：<span class="arithmatex">\({6\times1287=7722}\)</span>。</li>
+<li>某兩個都 <span class="arithmatex">\({\ge6}\)</span>：剩 2，<span class="arithmatex">\({\binom75=21}\)</span>；<span class="arithmatex">\({\binom62=15}\)</span> 對：315。</li>
+<li>三個都 <span class="arithmatex">\({\ge6}\)</span> 要 18，比 14 多，不可能。</li>
+</ul>
+<div class="arithmatex">\[11628-7722+315=4221\]</div>
+<p>機率 <span class="arithmatex">\({\frac{4221}{6^6}=\frac{4221}{46656}}\)</span>，分子分母都除以 9 是 <span class="arithmatex">\({\frac{469}{5184}\approx0.0905}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({\frac{4221}{6^6}=\frac{4221}{46656}=\frac{469}{5184}}\)</span>。</p>
+</details>
+</div>
 <div id="ex-110-q5"></div>
 
 <div class="admonition example">
@@ -13947,6 +13969,29 @@ for i = 1 to 12
 <div class="arithmatex">\[\begin{aligned}&amp;131128140-144354210\\&amp;\quad+35565530-1321320+330\\&amp;=21018470\end{aligned}\]</div>
 <p><strong>答案</strong>：<span class="arithmatex">\(\dfrac{21018470}{6^{11}}=\dfrac{10509235}{181398528}\approx0.0579\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-110-q5">
+<div class="exq">
+<p><strong>變化題 110 Q5.</strong> 同樣是擲很多次骰子的點數和，排容要做好幾項：擲 8 次、點數和是 30。</p>
+<div class="en-q">
+<p>If a fair die is rolled 8 times, what is the probability that the sum of the rolls is 30?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　跟原題一樣：每次點數減 1，變成 8 個 0 到 5 的數加起來是 22。排容：有 <span class="arithmatex">\(k\)</span> 個超過 5 的，先各給 6，剩下的用星棒法，正負號交錯。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\sum_{k}(-1)^k\binom8k\binom{22-6k+7}{7}\]</div>
+<ul>
+<li><span class="arithmatex">\({k=0}\)</span>：<span class="arithmatex">\({\binom{29}7=1560780}\)</span>。</li>
+<li><span class="arithmatex">\({k=1}\)</span>：<span class="arithmatex">\({-8\binom{23}7=-8\times245157=-1961256}\)</span>。</li>
+<li><span class="arithmatex">\({k=2}\)</span>：<span class="arithmatex">\({28\binom{17}7=28\times19448=544544}\)</span>。</li>
+<li><span class="arithmatex">\({k=3}\)</span>：<span class="arithmatex">\({-56\binom{11}7=-56\times330=-18480}\)</span>。</li>
+<li><span class="arithmatex">\({k=4}\)</span>：<span class="arithmatex">\({22-24\lt0}\)</span>，沒有了。</li>
+</ul>
+<p>合計 125588。機率 <span class="arithmatex">\({\frac{125588}{6^8}=\frac{125588}{1679616}}\)</span>，約分是 <span class="arithmatex">\({\frac{31397}{419904}\approx0.0748}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({\frac{125588}{1679616}=\frac{31397}{419904}}\)</span>。</p>
+</details>
+</div>
 <div id="ex-115-a10"></div>
 
 <div class="admonition example">
@@ -13964,6 +14009,25 @@ for i = 1 to 12
 <p><strong>詳解</strong>　賭徒破產問題：兩人分別有 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 元，期望局數是 <span class="arithmatex">\(ab\)</span>。</p>
 <p><strong>答案</strong>：<span class="arithmatex">\({5\times5}=25\)</span>。</p>
 <p>推導：令 <span class="arithmatex">\(E_k\)</span> 為一方有 <span class="arithmatex">\(k\)</span> 元時的期望局數，<span class="arithmatex">\(E_k={1+\frac12E_{k-1}+\frac12E_{k+1}}\)</span>，<span class="arithmatex">\(E_0=E_{10}=0\)</span>，解得 <span class="arithmatex">\(E_k=k{(10-k)}\)</span>，<span class="arithmatex">\(E_5=25\)</span>。</p>
+</div>
+<div class="vq" data-qid="v-115-a10">
+<div class="exq">
+<p><strong>變化題 115 A10.</strong> 同樣是公平賭局玩到一方輸光，這次兩人的本錢不一樣，再多問一個贏光的機率。</p>
+<div class="en-q">
+<p>Adam and Eve gamble with fair games. The winner takes 1 dollar from the loser in each game. Initially, Adam has 3 dollars and Eve has 7 dollars.</p>
+<p>(a) What is the expected number of games until the first time that one of them has no money left?</p>
+<p>(b) What is the probability that Adam ends up with all 10 dollars?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　跟原題一樣列遞迴：令 <span class="arithmatex">\(E_i\)</span> 是 Adam 有 <span class="arithmatex">\(i\)</span> 元時還要玩的期望局數，<span class="arithmatex">\({E_i=1+\frac{E_{i-1}+E_{i+1}}2}\)</span>，<span class="arithmatex">\({E_0=E_{10}=0}\)</span>。(b) 令 <span class="arithmatex">\(P_i\)</span> 是 Adam 有 <span class="arithmatex">\(i\)</span> 元時最後贏光的機率，<span class="arithmatex">\({P_i=\frac{P_{i-1}+P_{i+1}}2}\)</span>，<span class="arithmatex">\({P_0=0}\)</span>、<span class="arithmatex">\({P_{10}=1}\)</span>。</p>
+<p><strong>詳解</strong>　(a) 遞迴整理成 <span class="arithmatex">\({E_{i+1}-E_i=(E_i-E_{i-1})-2}\)</span>：相鄰兩項的差每次少 2，所以 <span class="arithmatex">\(E_i\)</span> 是 <span class="arithmatex">\(i\)</span> 的二次式。代入 <span class="arithmatex">\({E_0=E_{10}=0}\)</span>，得 <span class="arithmatex">\({E_i=i(10-i)}\)</span>。代回去檢查：</p>
+<div class="arithmatex">\[1+\frac{(i-1)(11-i)+(i+1)(9-i)}{2}=1+\frac{-2i^2+20i-2}{2}=i(10-i)\]</div>
+<p>所以 <span class="arithmatex">\({E_3=3\times7=21}\)</span>。</p>
+<p>(b) <span class="arithmatex">\({P_{i+1}-P_i=P_i-P_{i-1}}\)</span>，<span class="arithmatex">\(P_i\)</span> 是等差數列。<span class="arithmatex">\({P_0=0}\)</span>、<span class="arithmatex">\({P_{10}=1}\)</span>，所以 <span class="arithmatex">\({P_i=\frac{i}{10}}\)</span>，<span class="arithmatex">\({P_3=\frac3{10}}\)</span>。</p>
+<p><strong>答案</strong>：(a) 21 局；(b) 3/10。</p>
+</details>
 </div>
 <h3 id="u9-concept">9.2 觀念小考</h3>
 <p>選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。</p>
@@ -15335,6 +15399,29 @@ for i = 1 to 12
 <figcaption>路徑 Pₙ（圓圈裡是度數）：不管 n 多大，度數 1 的點只有頭尾 2 個，中間全部是 2</figcaption>
 </figure>
 </div>
+<div class="vq" data-qid="v-100-q6">
+<div class="exq">
+<p><strong>變化題 100 Q6.</strong> 同樣是樹的葉子：用原題 (a) 證明更強的結論，再用握手定理算葉子數。</p>
+<div class="en-q">
+<p>(a) Show that if a tree <span class="arithmatex">\(G\)</span> has a vertex of degree <span class="arithmatex">\(k\)</span> (<span class="arithmatex">\({k\ge1}\)</span>), then <span class="arithmatex">\(G\)</span> has at least <span class="arithmatex">\(k\)</span> vertices of degree 1.</p>
+<p>(b) A tree has exactly four vertices of degree 3 and two vertices of degree 4, and every other vertex has degree 1. How many vertices of degree 1 does it have?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 拿掉那個度數 <span class="arithmatex">\(k\)</span> 的點 <span class="arithmatex">\(v\)</span>，樹斷成 <span class="arithmatex">\(k\)</span> 塊，每塊還是樹，每一塊至少貢獻一個原圖的葉子。(b) 樹的邊數 ＝ 點數 − 1，再用握手定理：度數加起來 ＝ 2 × 邊數。</p>
+<p><strong>詳解</strong>　(a) 拿掉 <span class="arithmatex">\(v\)</span> 和它的 <span class="arithmatex">\(k\)</span> 條邊，剩下 <span class="arithmatex">\(k\)</span> 個連通塊 <span class="arithmatex">\({T_1,\dots,T_k}\)</span>，每塊都是樹，而且每塊只有一個點 <span class="arithmatex">\(u_i\)</span> 跟 <span class="arithmatex">\(v\)</span> 相鄰。</p>
+<ul>
+<li><span class="arithmatex">\(T_i\)</span> 只有一個點：那個點就是 <span class="arithmatex">\(u_i\)</span>，在原圖只跟 <span class="arithmatex">\(v\)</span> 相連，度數 1。</li>
+<li><span class="arithmatex">\(T_i\)</span> 至少兩個點：照原題 (a)，<span class="arithmatex">\(T_i\)</span> 至少有 2 個葉子，最多一個是 <span class="arithmatex">\(u_i\)</span>；另一個葉子不跟 <span class="arithmatex">\(v\)</span> 相連，在原圖的度數跟在 <span class="arithmatex">\(T_i\)</span> 裡一樣是 1。</li>
+</ul>
+<p>每一塊至少一個原圖的葉子，所以至少 <span class="arithmatex">\(k\)</span> 個。</p>
+<p>(b) 設葉子有 <span class="arithmatex">\(L\)</span> 個，點數 <span class="arithmatex">\({L+6}\)</span>，邊數 <span class="arithmatex">\({L+5}\)</span>。握手定理：</p>
+<div class="arithmatex">\[L+4\cdot3+2\cdot4=2(L+5)\]</div>
+<p><span class="arithmatex">\({L+20=2L+10}\)</span>，<span class="arithmatex">\({L=10}\)</span>。</p>
+<p><strong>答案</strong>：(a) 證明見詳解；(b) 10 個。</p>
+</details>
+</div>
 <div id="ex-101-q4"></div>
 
 <div class="admonition example">
@@ -15384,6 +15471,25 @@ for i = 1 to 12
 </svg>
 <figcaption>最長路徑 v0…vℓ：v0 的鄰居（紅線）全部在路徑上。v0 至少有 k 個鄰居，最遠的那個 vj 至少排在第 k 個，所以長度 ℓ ≥ j ≥ k</figcaption>
 </figure>
+</div>
+<div class="vq" data-qid="v-101-q4">
+<div class="exq">
+<p><strong>變化題 101 Q4.</strong> 同樣用「最長的路徑」：最小度數夠大的圖，一定有夠長的環。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\(G\)</span> be a simple graph whose minimum degree is greater than or equal to <span class="arithmatex">\(k\)</span>, where <span class="arithmatex">\({k\ge2}\)</span>. Show that <span class="arithmatex">\(G\)</span> has a cycle whose length is at least <span class="arithmatex">\({k+1}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　跟原題一樣，拿一條最長的路徑 <span class="arithmatex">\({v_0,v_1,\dots,v_m}\)</span>。<span class="arithmatex">\(v_0\)</span> 的鄰居全部在這條路徑上（不然路徑可以再延長）；<span class="arithmatex">\(v_0\)</span> 至少有 <span class="arithmatex">\(k\)</span> 個鄰居，最遠的那個 <span class="arithmatex">\(v_j\)</span> 的 <span class="arithmatex">\({j\ge k}\)</span>。從 <span class="arithmatex">\(v_0\)</span> 沿路徑走到 <span class="arithmatex">\(v_j\)</span>，再走回 <span class="arithmatex">\(v_0\)</span>，就是長度 <span class="arithmatex">\({j+1}\)</span> 的環。</p>
+<p><strong>詳解</strong>　設 <span class="arithmatex">\({v_0,v_1,\dots,v_m}\)</span> 是 <span class="arithmatex">\(G\)</span> 裡最長的路徑。</p>
+<ul>
+<li><span class="arithmatex">\(v_0\)</span> 的每個鄰居都在這條路徑上：如果有鄰居 <span class="arithmatex">\(u\)</span> 不在路徑上，<span class="arithmatex">\({u,v_0,v_1,\dots,v_m}\)</span> 是更長的路徑，矛盾。</li>
+<li><span class="arithmatex">\(v_0\)</span> 至少有 <span class="arithmatex">\(k\)</span> 個鄰居，下標都不同、都在 1 到 <span class="arithmatex">\(m\)</span> 之間；取下標最大的鄰居 <span class="arithmatex">\(v_j\)</span>，就有 <span class="arithmatex">\({j\ge k}\)</span>。</li>
+<li><span class="arithmatex">\({v_0,v_1,\dots,v_j,v_0}\)</span> 是一個環（<span class="arithmatex">\(v_0\)</span> 和 <span class="arithmatex">\(v_j\)</span> 相鄰），長度 <span class="arithmatex">\({j+1\ge k+1}\)</span>。</li>
+</ul>
+<p><strong>答案</strong>：最長路徑起點 <span class="arithmatex">\(v_0\)</span> 的鄰居都在路徑上，最遠的鄰居 <span class="arithmatex">\(v_j\)</span>（<span class="arithmatex">\({j\ge k}\)</span>）和路徑圍成長度至少 <span class="arithmatex">\({k+1}\)</span> 的環。</p>
+</details>
 </div>
 <div id="ex-104-q6"></div>
 
@@ -15436,6 +15542,24 @@ for i = 1 to 12
 </figure>
 <div class="arithmatex">\[\begin{aligned}&amp;\deg(x)+\deg(y)\\&amp;\le(a-1)+(b-1)\\&amp;\le n-2\lt n-1\end{aligned}\]</div>
 <p>跟題目矛盾，所以 G 連通。∎</p>
+</div>
+<div class="vq" data-qid="v-104-q6">
+<div class="exq">
+<p><strong>變化題 104 Q6.</strong> 同樣是「度數夠大就連通」，換成每點度數至少 <span class="arithmatex">\({(n-1)/2}\)</span>，再說明條件不能再放寬。</p>
+<div class="en-q">
+<p>(a) Let <span class="arithmatex">\(G\)</span> be a simple graph with <span class="arithmatex">\({n\ge2}\)</span> vertices in which every vertex has degree at least <span class="arithmatex">\({(n-1)/2}\)</span>. Prove that <span class="arithmatex">\(G\)</span> is connected.</p>
+<p>(b) Show that for every even <span class="arithmatex">\({n\ge4}\)</span>, there is a disconnected simple graph with <span class="arithmatex">\(n\)</span> vertices in which every vertex has degree <span class="arithmatex">\({(n-2)/2}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 任兩點 <span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span>：相鄰就連通；不相鄰時，兩人的鄰居都在其他 <span class="arithmatex">\({n-2}\)</span> 個點裡，鄰居數加起來至少 <span class="arithmatex">\({n-1}\)</span>，比 <span class="arithmatex">\({n-2}\)</span> 多，鴿籠一定有共同的鄰居。(b) 兩個分開的完全圖。</p>
+<p><strong>詳解</strong>　(a) 任取兩點 <span class="arithmatex">\({x\ne y}\)</span>。相鄰就已經連通。如果不相鄰，<span class="arithmatex">\(x\)</span> 的鄰居和 <span class="arithmatex">\(y\)</span> 的鄰居都在「<span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span> 以外的 <span class="arithmatex">\({n-2}\)</span> 個點」裡，而</p>
+<div class="arithmatex">\[\deg x+\deg y\ge\frac{n-1}2+\frac{n-1}2=n-1\gt n-2\]</div>
+<p>所以至少有一個點 <span class="arithmatex">\(z\)</span> 同時是兩人的鄰居，<span class="arithmatex">\(x\)</span>–<span class="arithmatex">\(z\)</span>–<span class="arithmatex">\(y\)</span> 是一條路。任兩點都有路，<span class="arithmatex">\(G\)</span> 連通。這其實就是原題的條件 <span class="arithmatex">\({\deg x+\deg y\ge n-1}\)</span>。</p>
+<p>(b) 取兩個分開的 <span class="arithmatex">\(K_{n/2}\)</span>：每個點跟自己那一塊的其他 <span class="arithmatex">\({n/2-1}\)</span> 個點相連，度數 <span class="arithmatex">\({\frac n2-1=\frac{n-2}2}\)</span>，但兩塊之間沒有邊，不連通。例如 <span class="arithmatex">\({n=8}\)</span>：兩個 <span class="arithmatex">\(K_4\)</span>，每點度數 3。</p>
+<p><strong>答案</strong>：(a) 證明見詳解；(b) 兩個分開的 <span class="arithmatex">\({K_{n/2}}\)</span>。</p>
+</details>
 </div>
 <div id="ex-101-q3"></div>
 
@@ -15497,6 +15621,26 @@ for i = 1 to 12
 </svg>
 <figcaption>5 個人（左）的度數只可能是 0～4。但 A 跟每個人都是朋友（度數 4），就不會有人是 0，實際只剩 4 格：5 個人放進 4 格，一定有兩個人同一格（C、D 都是 2）</figcaption>
 </figure>
+</div>
+<div class="vq" data-qid="v-101-q3">
+<div class="exq">
+<p><strong>變化題 101 Q3.</strong> 同樣是「朋友數」用鴿籠和度數的經典題：派對上的握手問題。</p>
+<div class="en-q">
+<p>Mr. and Mrs. Smith invite four other married couples to a party. Some people shake hands, but no one shakes hands with their own spouse, and no one shakes hands with the same person twice. At the end of the party, Mr. Smith asks the other nine people how many hands they shook, and receives nine different answers. How many hands did Mrs. Smith shake?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每個人最多握 8 次手（10 人扣掉自己和配偶），9 個不同的答案只能是 0、1、……、8。握 8 次的人跟配偶以外的每個人都握過，所以握 0 次的人一定是這個人的配偶。把這對夫妻拿掉，剩下的人每人少握 1 次，再重複同樣的推理。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>9 個答案是 0 到 8 各一個。握 8 次的人 A 跟配偶以外的 8 個人都握了；握 0 次的人 B 誰都沒握，所以 B 一定是 A 的配偶（不然 A 也跟 B 握過）。</li>
+<li>拿掉 A、B：其他每個人都剛好跟 A 握過、跟 B 沒握過，所以每人的次數都少 1。剩下 7 個被問的人原本是 1 到 7，現在變成 0 到 6，還是全部不同，可以重複同樣的推理。</li>
+<li>這樣一層一層剝下去：原本握 7 次和 1 次的是夫妻，6 次和 2 次的是夫妻，5 次和 3 次的是夫妻。</li>
+<li>被問的 9 個人裡，另外 4 對夫妻已經全部配完（8、0）（7、1）（6、2）（5、3），剩下原本握 4 次的那一個人，只能是 Mrs. Smith（Mrs. Smith 的配偶就是 Mr. Smith，不在被問的人裡）。</li>
+</ul>
+<p><strong>答案</strong>：4 次。</p>
+</details>
 </div>
 <h3 id="u10-2">10.2 二分圖</h3>
 <p><strong>二分圖（bipartite graph）</strong>：點可以分成兩群 X、Y，<strong>每條邊都是一端在 X、一端在 Y</strong>，同一群裡的點之間沒有邊。</p>
@@ -15824,6 +15968,25 @@ for i = 1 to 12
 </svg>
 <figcaption>左：d(u)、d(w) 奇偶相同時，r→u（藍）、邊 uw（紅）、w→r（綠）接起來是長度 d(u)+1+d(w) 的封閉走法，是奇數。右：封閉走法經過同一點 p 兩次，就在 p 切成兩圈，長度加起來是奇數，其中一圈一定是奇數</figcaption>
 </figure>
+</div>
+<div class="vq" data-qid="v-106-q4">
+<div class="exq">
+<p><strong>變化題 106 Q4.</strong> 同樣是二分圖和奇數長的環：用原題的結論判斷幾種常見的圖。</p>
+<div class="en-q">
+<p>Use the results of the problem above: a graph is bipartite if and only if it has no cycles of odd length.</p>
+<p>(a) For which <span class="arithmatex">\({n\ge3}\)</span> is the cycle <span class="arithmatex">\(C_n\)</span> bipartite?</p>
+<p>(b) For which <span class="arithmatex">\({n\ge1}\)</span> is the complete graph <span class="arithmatex">\(K_n\)</span> bipartite?</p>
+<p>(c) Show that every tree is bipartite.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　二分圖若且唯若沒有奇數長的環。(a) <span class="arithmatex">\(C_n\)</span> 本身就是一個長度 <span class="arithmatex">\(n\)</span> 的環。(b) <span class="arithmatex">\({n\ge3}\)</span> 時 <span class="arithmatex">\(K_n\)</span> 有三角形。(c) 樹沒有環。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\(C_n\)</span> 唯一的環就是它自己，長度 <span class="arithmatex">\(n\)</span>。<span class="arithmatex">\(n\)</span> 是偶數時沒有奇數長的環，是二分圖（點交錯分到 <span class="arithmatex">\(X\)</span>、<span class="arithmatex">\(Y\)</span>）；<span class="arithmatex">\(n\)</span> 是奇數時不是。</p>
+<p>(b) <span class="arithmatex">\({n\ge3}\)</span>：任挑三個點就是長度 3 的環，不是二分圖。<span class="arithmatex">\({n=1,2}\)</span>：沒有環（<span class="arithmatex">\(K_2\)</span> 只有一條邊），是二分圖。</p>
+<p>(c) 樹沒有環，當然沒有奇數長的環，照原題 (c) 是二分圖。也可以直接分：挑一個點當根，深度是偶數的放 <span class="arithmatex">\(X\)</span>、奇數的放 <span class="arithmatex">\(Y\)</span>，每條邊都連接相鄰的兩層。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\(n\)</span> 是偶數；(b) <span class="arithmatex">\({n\le2}\)</span>；(c) 樹沒有環，所以是二分圖。</p>
+</details>
 </div>
 <h3 id="u10-3">10.3 平面圖</h3>
 <p><strong>平面圖（planar graph）</strong>：<strong>能夠</strong>畫在平面上，而且邊只在端點相碰、不在中間交叉。重點是「能夠」：只要找得到<strong>一種</strong>不交叉的畫法就算，平常的畫法有交叉沒關係。</p>
@@ -16184,6 +16347,24 @@ for i = 1 to 12
 <p><strong>容易搞混的地方</strong>：看的是「能不能」，不是「現在這張圖有沒有交叉」。例：<span class="arithmatex">\(K_4\)</span> 畫成正方形加兩條對角線會交叉，但把一個點移到三角形裡面就不交叉（<a href="#u10-3">10.3</a> 的第一張圖），所以 <span class="arithmatex">\(K_4\)</span> 是平面圖；<span class="arithmatex">\(K_5\)</span>、<span class="arithmatex">\(K_{3,3}\)</span> 不管怎麼畫都會交叉，不是平面圖。</p>
 <p><strong>性質</strong>：連通的平面圖滿足 Euler 公式 <span class="arithmatex">\(v-e+f=2\)</span>（f 是面數，外面那一塊也算）；簡單平面圖在 <span class="arithmatex">\(v\ge3\)</span> 時 <span class="arithmatex">\(e\le3v-6\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-104-q1b">
+<div class="exq">
+<p><strong>變化題 104 Q1(b).</strong> 同樣是平面圖的名詞：解釋「面」和 Euler 公式，再用它算邊數、面數。</p>
+<div class="en-q">
+<p>(a) Explain the terminology <em>face</em> of a planar graph, and state Euler's formula for connected planar graphs.</p>
+<p>(b) A connected planar graph has 10 vertices, and every face (including the unbounded face) is bounded by exactly 3 edges. How many edges and faces does it have?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　面是平面圖畫好以後，被邊圍出來的區域（外面無限大的那一塊也算）。Euler 公式：<span class="arithmatex">\({v-e+f=2}\)</span>。(b) 每個面 3 條邊、每條邊被 2 個面共用：<span class="arithmatex">\({3f=2e}\)</span>，再代進 Euler 公式。</p>
+<p><strong>詳解</strong>　(a) 把連通的平面圖畫在平面上、邊不交叉，平面被邊切成好幾塊區域，每一塊叫一個面（face），包括外面無限大的那一塊。Euler 公式：<span class="arithmatex">\({v-e+f=2}\)</span>，<span class="arithmatex">\(v\)</span>、<span class="arithmatex">\(e\)</span>、<span class="arithmatex">\(f\)</span> 是點數、邊數、面數。</p>
+<p>(b) 每個面由 3 條邊圍成，每條邊剛好被 2 個面用到：<span class="arithmatex">\({3f=2e}\)</span>，<span class="arithmatex">\({f=\frac{2e}3}\)</span>。代進 Euler 公式：</p>
+<div class="arithmatex">\[10-e+\frac{2e}{3}=2\]</div>
+<p><span class="arithmatex">\({\frac e3=8}\)</span>，<span class="arithmatex">\({e=24}\)</span>、<span class="arithmatex">\({f=16}\)</span>。這就是 <span class="arithmatex">\({e=3v-6}\)</span> 剛好等號成立的情況（每個面都是三角形）。</p>
+<p><strong>答案</strong>：(b) 24 條邊、16 個面。</p>
+</details>
+</div>
 <div id="ex-100-q4"></div>
 
 <div class="admonition example">
@@ -16243,6 +16424,23 @@ for i = 1 to 12
 <p>（兩邊乘 2：<span class="arithmatex">\({n^2-n}\le{12n-24}\)</span>，移項得 <span class="arithmatex">\({n^2-13n+24}\le0\)</span>。）</p>
 <p><span class="arithmatex">\(n=11\)</span> 時 <span class="arithmatex">\({121-143+24}=2\gt 0\)</span>；這個二次式的對稱軸在 <span class="arithmatex">\(n=6.5\)</span>，<span class="arithmatex">\(n\ge11\)</span> 之後只會越來越大，一直大於 0。所以 <span class="arithmatex">\(n\ge11\)</span> 時不可能兩個都是平面圖，<span class="arithmatex">\(\bar G\)</span> 不是平面圖。∎</p>
 <p><strong>另一種寫法</strong>：把式子拆成 <span class="arithmatex">\((n-11)(n-2)+2\)</span>。<span class="arithmatex">\(n\ge11\)</span> 時 <span class="arithmatex">\({(n-11)}{(n-2)}\ge0\)</span>，整個式子至少是 2，一定大於 0。</p>
+</div>
+<div class="vq" data-qid="v-100-q4">
+<div class="exq">
+<p><strong>變化題 100 Q4.</strong> 同樣用 <span class="arithmatex">\({m\le3n-6}\)</span>：證明平面圖一定有度數不超過 5 的點，再判斷一個圖能不能是平面圖。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({G=(V,E)}\)</span> be a simple planar graph with <span class="arithmatex">\(n\)</span> vertices and <span class="arithmatex">\(m\)</span> edges.</p>
+<p>(a) Use the fact that <span class="arithmatex">\({m\le3n-6}\)</span> for <span class="arithmatex">\({n\gt2}\)</span> to show that <span class="arithmatex">\(G\)</span> has a vertex of degree at most 5.</p>
+<p>(b) Is there a simple planar graph with 8 vertices and 19 edges? Justify your answer.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 反證：如果每個點度數都至少 6，度數加起來至少 <span class="arithmatex">\(6n\)</span>；但度數加起來是 <span class="arithmatex">\(2m\)</span>，最多 <span class="arithmatex">\({6n-12}\)</span>。(b) 直接代 <span class="arithmatex">\({3n-6}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({n\le2}\)</span> 時每個點度數最多 1，成立。<span class="arithmatex">\({n\ge3}\)</span>：假設每個點度數都至少 6，握手定理 <span class="arithmatex">\({2m=\sum\deg\ge6n}\)</span>；但平面圖 <span class="arithmatex">\({m\le3n-6}\)</span>，所以 <span class="arithmatex">\({2m\le6n-12\lt6n}\)</span>，矛盾。所以至少有一個點度數不超過 5。</p>
+<p>(b) 不可能：<span class="arithmatex">\({n=8}\)</span> 時 <span class="arithmatex">\({3n-6=18}\)</span>，簡單平面圖最多 18 條邊，19 條超過了。</p>
+<p><strong>答案</strong>：(a) 證明見詳解；(b) 不可能，最多只能有 18 條邊。</p>
+</details>
 </div>
 <div id="ex-105-q6"></div>
 
@@ -16313,6 +16511,23 @@ for i = 1 to 12
 <li><strong><span class="arithmatex">\(K_{3,3}\)</span></strong>：二分圖沒有奇數環，最短的環是 4，<span class="arithmatex">\(g=4\)</span>。如果是平面圖，<span class="arithmatex">\(\epsilon\le\frac42{(6-2)}=8\)</span>，但 <span class="arithmatex">\(K_{3,3}\)</span> 有 9 條邊，矛盾。∎</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-105-q6">
+<div class="exq">
+<p><strong>變化題 105 Q6.</strong> 同樣用 girth 的不等式證明圖不是平面圖，換成 Petersen 圖。</p>
+<div class="en-q">
+<p>The girth of a graph <span class="arithmatex">\(G\)</span> is the length of the shortest cycle in <span class="arithmatex">\(G\)</span>. It is known that if a simple graph <span class="arithmatex">\(G\)</span> with <span class="arithmatex">\(\nu\)</span> vertices, <span class="arithmatex">\(\epsilon\)</span> edges, and girth <span class="arithmatex">\(g\)</span> is planar, then <span class="arithmatex">\({\epsilon\le\frac{g}{g-2}(\nu-2)}\)</span>. The Petersen graph has 10 vertices, 15 edges, and girth 5. Show that the Petersen graph is not planar.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　代公式：<span class="arithmatex">\({g=5}\)</span> 時 <span class="arithmatex">\({\frac{g}{g-2}=\frac53}\)</span>，右邊比 15 小，不等式不成立，所以不是平面圖。</p>
+<p><strong>詳解</strong></p>
+<div class="arithmatex">\[\frac{g}{g-2}(\nu-2)=\frac{5}{3}\times8=\frac{40}{3}\approx13.3\]</div>
+<p><span class="arithmatex">\({\epsilon=15\gt\frac{40}3}\)</span>，違反平面圖一定要滿足的不等式，所以 Petersen 圖不是平面圖。</p>
+<p>只用 <span class="arithmatex">\({\epsilon\le3\nu-6}\)</span> 證不出來：<span class="arithmatex">\({3\times10-6=24\ge15}\)</span>，不等式成立，推不出任何東西。要用 girth 是 5（沒有三角形，也沒有四邊形）這個資訊，界線才夠緊。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({15\gt\frac{40}{3}}\)</span>，所以不是平面圖。</p>
+</details>
+</div>
 <div id="ex-101-q8"></div>
 
 <div class="admonition example">
@@ -16353,6 +16568,25 @@ for i = 1 to 12
 <li><strong>平面 → 球面</strong>：把平面上的畫法投影到球面上，邊還是不交叉。</li>
 <li><strong>球面 → 平面</strong>：圖在球面上只佔有限的線條，一定找得到一點不在任何點或邊上。把球轉一下，讓這一點當 N，再投影到平面上。∎</li>
 </ul>
+</div>
+<div class="vq" data-qid="v-101-q8">
+<div class="exq">
+<p><strong>變化題 101 Q8.</strong> 同樣用「平面和球面互相轉換」：證明任何一個面都可以畫成外面的面。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\(G\)</span> be a graph drawn in the plane in such a way that no edges intersect, and let <span class="arithmatex">\(F\)</span> be any face of this drawing. Show that <span class="arithmatex">\(G\)</span> can be redrawn in the plane, again with no edges intersecting, so that <span class="arithmatex">\(F\)</span> becomes the unbounded face.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　用原題的工具：把平面上的圖投影到球面（立體投影），在球面上轉動球，讓 <span class="arithmatex">\(F\)</span> 裡面的一個點轉到北極，再從北極投影回平面。北極附近的區域，投影回平面以後就是外面無限大的那一塊。</p>
+<p><strong>詳解</strong></p>
+<ol>
+<li>立體投影：球放在平面上，從北極 <span class="arithmatex">\(N\)</span> 畫直線穿過球面上的點 <span class="arithmatex">\(P\)</span>、打到平面上，球面上 <span class="arithmatex">\(N\)</span> 以外的點和平面上的點一一對應。把平面上的圖照這個對應搬到球面上，邊還是不交叉。</li>
+<li>在面 <span class="arithmatex">\(F\)</span> 裡面挑一個不在圖上的點 <span class="arithmatex">\(Q\)</span>，轉動球，讓 <span class="arithmatex">\(Q\)</span> 轉到北極的位置。轉動不會讓邊交叉。</li>
+<li>再從北極投影回平面。北極在 <span class="arithmatex">\(F\)</span> 裡面，<span class="arithmatex">\(F\)</span> 包含北極附近的整塊區域；投影回平面時，越靠近北極的點跑得越遠，所以 <span class="arithmatex">\(F\)</span> 變成外面那個無限大的面。</li>
+</ol>
+<p><strong>答案</strong>：投影到球面，把 <span class="arithmatex">\(F\)</span> 裡的一點轉到北極，再投影回平面。</p>
+</details>
 </div>
 <h3 id="u10-euler">10.4 一筆畫：Euler 路徑與 Hamilton 環</h3>
 <p><strong>一筆畫</strong>：筆不離開紙，把圖上每一條邊剛好畫一次。圖論就是從這個問題開始的。</p>
@@ -17494,6 +17728,30 @@ for i = 1 to 12
 <li><strong>(c)（<span class="arithmatex">\(\varphi(n)\)</span> 個）</strong>：設 <span class="arithmatex">\(G=\langle g\rangle\)</span>。<span class="arithmatex">\(g^k\)</span> 的 order 是 <span class="arithmatex">\(\frac{n}{\gcd{(k,n)}}\)</span>，等於 n ⇔ <span class="arithmatex">\(\gcd{(k,n)}=1\)</span>。<span class="arithmatex">\(0\le k\lt n\)</span> 裡跟 n 互質的有 <span class="arithmatex">\(\varphi(n)\)</span> 個。</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-102-q8">
+<div class="exq">
+<p><strong>變化題 102 Q8.</strong> 同樣是找循環群的生成元，換成 <span class="arithmatex">\(Z_{12}\)</span>、<span class="arithmatex">\({Z_7-\{0\}}\)</span> 和 20 階的循環群。</p>
+<div class="en-q">
+<p>Please answer the following questions.</p>
+<p>(a) Find all generators of the cyclic group <span class="arithmatex">\({(Z_{12},+)}\)</span>.</p>
+<p>(b) Find all generators of the cyclic group <span class="arithmatex">\({(Z_7-\{0\},*)}\)</span>.</p>
+<p>(c) If <span class="arithmatex">\(G\)</span> is a cyclic group of order 20, how many distinct generators does it have?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 加法群 <span class="arithmatex">\(Z_n\)</span> 裡，<span class="arithmatex">\(k\)</span> 是生成元若且唯若 <span class="arithmatex">\({\gcd(k,n)=1}\)</span>。(b) 乘法群逐個算次方，看能不能跑遍 1 到 6。(c) <span class="arithmatex">\(n\)</span> 階循環群的生成元有 <span class="arithmatex">\({\varphi(n)}\)</span> 個。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({\gcd(k,12)=1}\)</span> 的 <span class="arithmatex">\(k\)</span>：1、5、7、11。</p>
+<p>(b)</p>
+<ul>
+<li>3 的次方：3、2、6、4、5、1，跑遍 6 個，是生成元。</li>
+<li>5 的次方：5、4、6、2、3、1，是生成元。</li>
+<li>2 的次方：2、4、1；4 的次方：4、2、1；6 的次方：6、1；1 只有自己。都跑不遍，不是。</li>
+</ul>
+<p>(c) <span class="arithmatex">\({\varphi(20)=20\left(1-\frac12\right)\left(1-\frac15\right)=8}\)</span>。</p>
+<p><strong>答案</strong>：(a) 1、5、7、11；(b) 3、5；(c) 8 個。</p>
+</details>
+</div>
 <div id="ex-107-q4"></div>
 
 <div class="admonition example">
@@ -17533,6 +17791,30 @@ for i = 1 to 12
 <p>所以 <span class="arithmatex">\({25\cdot{(-47)}}\equiv1\)</span>，反元素是 <span class="arithmatex">\({-47+196}=149\)</span>。</p>
 </li>
 </ul>
+</div>
+<div class="vq" data-qid="v-107-q4">
+<div class="exq">
+<p><strong>變化題 107 Q4、Q5.</strong> 同樣是加法群的階、生成元，和乘法群 <span class="arithmatex">\(Z^*_n\)</span> 的階、反元素。</p>
+<div class="en-q">
+<p>4. Consider the additive group <span class="arithmatex">\({(Z_{10},+)}\)</span>.</p>
+<p>(a) What is the order of 4? Why?</p>
+<p>(b) Find all generators of the group.</p>
+<p>5. Consider the multiplicative group <span class="arithmatex">\({(Z^*_{150},\cdot)}\)</span>.</p>
+<p>(a) What is the order of the group? Why?</p>
+<p>(b) Find the inverse of 7.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　4(a) <span class="arithmatex">\(k\)</span> 在 <span class="arithmatex">\(Z_n\)</span> 裡的階是 <span class="arithmatex">\({\frac{n}{\gcd(k,n)}}\)</span>。4(b) <span class="arithmatex">\({\gcd(k,10)=1}\)</span>。5(a) <span class="arithmatex">\({|Z^*_n|=\varphi(n)}\)</span>。5(b) 用歐幾里得演算法解 <span class="arithmatex">\({7x\equiv1\pmod{150}}\)</span>。</p>
+<p><strong>詳解</strong>　4(a) 4 一直加：4、8、2、6、0，加 5 次回到 0，所以階是 5，也就是 <span class="arithmatex">\({\frac{10}{\gcd(4,10)}}\)</span>。</p>
+<p>4(b) 1、3、7、9。</p>
+<p>5(a) <span class="arithmatex">\({150=2\cdot3\cdot5^2}\)</span>，<span class="arithmatex">\({\varphi(150)=150\cdot\frac12\cdot\frac23\cdot\frac45=40}\)</span>：群的元素是 1 到 149 裡跟 150 互質的數，共 40 個。</p>
+<p>5(b) <span class="arithmatex">\({150=21\cdot7+3}\)</span>、<span class="arithmatex">\({7=2\cdot3+1}\)</span>，倒回去：</p>
+<div class="arithmatex">\[1=7-2\cdot3=7-2(150-21\cdot7)=43\cdot7-2\cdot150\]</div>
+<p>所以 <span class="arithmatex">\({7^{-1}=43}\)</span>。檢查：<span class="arithmatex">\({7\cdot43=301=2\cdot150+1}\)</span>。</p>
+<p><strong>答案</strong>：4(a) 5；4(b) 1、3、7、9；5(a) 40；5(b) 43。</p>
+</details>
 </div>
 <div id="ex-103-q7"></div>
 
@@ -17579,6 +17861,28 @@ for i = 1 to 12
 <p><strong>y（8）</strong>：<span class="arithmatex">\({43-256}=-213={-13\times17+8}\)</span>，<span class="arithmatex">\(y=8\)</span>。</p>
 <p><strong>答案 (w, x, y) ＝ (43, 256, 8)</strong>。</p>
 </div>
+<div class="vq" data-qid="v-103-q7">
+<div class="exq">
+<p><strong>變化題 103 Q7.</strong> 同樣是大次方取餘數，用 Fermat 小定理和中國剩餘定理一步一步化簡。</p>
+<div class="en-q">
+<p>Please compute <span class="arithmatex">\({w=(1234^{1000}\bmod97)}\)</span>, <span class="arithmatex">\({x=(2000^{1500}\bmod221)}\)</span>, and <span class="arithmatex">\({y=((w-x)\bmod11)}\)</span>, and then output <span class="arithmatex">\({(w,x,y)}\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\(w\)</span>：97 是質數，底數先 mod 97、次方先 mod 96（Fermat）。<span class="arithmatex">\(x\)</span>：<span class="arithmatex">\({221=13\times17}\)</span>，分別 mod 13、mod 17 算，再用中國剩餘定理合起來。<span class="arithmatex">\(y\)</span>：負數要調到 0 到 10 之間。</p>
+<p><strong>詳解</strong>　<span class="arithmatex">\(w\)</span>：<span class="arithmatex">\({1234\equiv70\pmod{97}}\)</span>，<span class="arithmatex">\({1000=10\times96+40}\)</span>，所以 <span class="arithmatex">\({w\equiv70^{40}}\)</span>。連續平方：<span class="arithmatex">\({70^2\equiv50}\)</span>、<span class="arithmatex">\({70^4\equiv75}\)</span>、<span class="arithmatex">\({70^8\equiv96\equiv-1}\)</span>，所以 <span class="arithmatex">\({70^{16}\equiv1}\)</span>：</p>
+<div class="arithmatex">\[70^{40}=70^{32}\cdot70^8\equiv1\cdot(-1)\equiv96\pmod{97}\]</div>
+<p><span class="arithmatex">\(x\)</span>：</p>
+<ul>
+<li>mod 13：<span class="arithmatex">\({2000\equiv11}\)</span>，1500 是 12 的倍數，Fermat 得 <span class="arithmatex">\({x\equiv1}\)</span>。</li>
+<li>mod 17：<span class="arithmatex">\({2000\equiv11}\)</span>，<span class="arithmatex">\({1500=93\times16+12}\)</span>。<span class="arithmatex">\({11^2\equiv2}\)</span>、<span class="arithmatex">\({11^4\equiv4}\)</span>、<span class="arithmatex">\({11^8\equiv16\equiv-1}\)</span>，所以 <span class="arithmatex">\({11^{12}=11^8\cdot11^4\equiv-4\equiv13}\)</span>。</li>
+<li>合起來：<span class="arithmatex">\({x=13+17t}\)</span>，<span class="arithmatex">\({13+17t\equiv4t\equiv1\pmod{13}}\)</span>，<span class="arithmatex">\({t\equiv10}\)</span>（<span class="arithmatex">\({4\times10=40=3\times13+1}\)</span>），<span class="arithmatex">\({x=13+170=183}\)</span>。</li>
+</ul>
+<p><span class="arithmatex">\(y\)</span>：<span class="arithmatex">\({96-183=-87}\)</span>，<span class="arithmatex">\({-87+88=1}\)</span>，所以 <span class="arithmatex">\({y=1}\)</span>。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\({(w,x,y)=(96,183,1)}\)</span>。</p>
+</details>
+</div>
 <div id="ex-103-q8"></div>
 
 <div class="admonition example">
@@ -17613,6 +17917,70 @@ for i = 1 to 12
 <li><strong>映成</strong>：兩邊一樣大，<span class="arithmatex">\(|\mathbb Z_n^*|=\varphi(pq)={(p-1)}{(q-1)}=|\mathbb Z_p^*|\cdot|\mathbb Z_q^*|\)</span>，有限集合之間一對一就是映成。</li>
 </ol>
 <p>所以 f 是同構。∎ 這就是<strong>中國剩餘定理</strong>：知道一個數除以 p、除以 q 的餘數，就能唯一決定它除以 pq 的餘數。</p>
+</div>
+<div class="vq" data-qid="v-103-q8">
+<div class="exq">
+<p><strong>變化題 103 Q8.</strong> 同樣是 <span class="arithmatex">\({Z^*_p\times Z^*_q}\)</span> 和 <span class="arithmatex">\(Z^*_n\)</span> 的同構，用 <span class="arithmatex">\({p=3}\)</span>、<span class="arithmatex">\({q=5}\)</span> 實際算一次。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({p=3}\)</span>, <span class="arithmatex">\({q=5}\)</span> and <span class="arithmatex">\({n=15}\)</span>.</p>
+<p>(a) List the elements of <span class="arithmatex">\(Z^*_{15}\)</span> and of <span class="arithmatex">\({Z^*_3\times Z^*_5}\)</span>.</p>
+<p>(b) Define <span class="arithmatex">\({\varphi:Z^*_{15}\to Z^*_3\times Z^*_5}\)</span> by <span class="arithmatex">\({\varphi(x)=(x\bmod3,\ x\bmod5)}\)</span>. Verify that <span class="arithmatex">\(\varphi\)</span> is a bijection, and check that <span class="arithmatex">\({\varphi(7*11\bmod15)=\varphi(7)*\varphi(11)}\)</span>.</p>
+<p>(c) Is <span class="arithmatex">\({(Z^*_{15},*)}\)</span> a cyclic group? Why?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) <span class="arithmatex">\(Z^*_{15}\)</span> 是 1 到 14 裡跟 15 互質的數。(b) 逐個算 <span class="arithmatex">\(\varphi\)</span>，看 8 個值是不是剛好不重複地填滿 <span class="arithmatex">\({Z^*_3\times Z^*_5}\)</span>。(c) 循環群要有一個元素的階是 8；用同構看 <span class="arithmatex">\({Z^*_3\times Z^*_5}\)</span> 裡元素的階最大是多少。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({Z^*_{15}=\{1,2,4,7,8,11,13,14\}}\)</span>，8 個；<span class="arithmatex">\({Z^*_3\times Z^*_5=\{1,2\}\times\{1,2,3,4\}}\)</span>，也是 8 個。</p>
+<p>(b) <span class="arithmatex">\(\varphi\)</span> 的值：</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(x\)</span></th>
+<th><span class="arithmatex">\(\varphi(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>(1, 1)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(2, 2)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>(1, 4)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>(1, 2)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>(2, 3)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>(2, 1)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>(1, 3)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>(2, 4)</td>
+</tr>
+</tbody>
+</table>
+<p>8 個值都不同，剛好是 <span class="arithmatex">\({Z^*_3\times Z^*_5}\)</span> 的 8 個元素，所以是一一對應（這就是中國剩餘定理）。<span class="arithmatex">\({7\cdot11=77\equiv2\pmod{15}}\)</span>，<span class="arithmatex">\({\varphi(2)=(2,2)}\)</span>；另一邊：</p>
+<div class="arithmatex">\[\varphi(7)*\varphi(11)=(1\cdot2\bmod3,\ 2\cdot1\bmod5)=(2,2)\]</div>
+<p>兩邊一樣。</p>
+<p>(c) 不是。<span class="arithmatex">\({Z^*_3\times Z^*_5}\)</span> 裡，第一個分量的階是 1 或 2，第二個分量的階最多 4，所以每個元素的階最多 <span class="arithmatex">\({\operatorname{lcm}(2,4)=4\lt8}\)</span>，沒有元素能生成全部 8 個。同構保持階，<span class="arithmatex">\(Z^*_{15}\)</span> 也一樣，例如 2 的次方是 2、4、8、1，階是 4。</p>
+<p><strong>答案</strong>：(b) <span class="arithmatex">\({\varphi(2)=(2,2)}\)</span>，兩邊一樣；(c) 不是循環群（每個元素的階最多 4）。</p>
+</details>
 </div>
 <div id="ex-107-q6"></div>
 
@@ -17650,6 +18018,30 @@ for i = 1 to 12
 </li>
 </ul>
 </div>
+<div class="vq" data-qid="v-107-q6">
+<div class="exq">
+<p><strong>變化題 107 Q6.</strong> 同樣是 <span class="arithmatex">\({Z\times Z}\)</span> 上自己定義運算的群，換一個運算。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({(Z\times Z,\odot)}\)</span> be the group with <span class="arithmatex">\({(a,b)\odot(c,d)=(a+c-1,\ b+d+3)}\)</span> for any <span class="arithmatex">\({(a,b),(c,d)\in Z\times Z}\)</span>.</p>
+<p>(a) <span class="arithmatex">\({3(2,1)=(2,1)\odot(2,1)\odot(2,1)=}\)</span> ?</p>
+<p>(b) What is the identity of the group?</p>
+<p>(c) What is the inverse of <span class="arithmatex">\({(a,b)}\)</span>?</p>
+<p>(d) Let <span class="arithmatex">\({(G,+)}\)</span> be an additive group and let <span class="arithmatex">\({h:Z\times Z\to G}\)</span> be a group homomorphism where <span class="arithmatex">\({h(3,-1)=u}\)</span> and <span class="arithmatex">\({h(0,1)=v}\)</span>. Please express <span class="arithmatex">\({h(5,11)}\)</span> in terms of <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 照定義一步一步算。(b) 解 <span class="arithmatex">\({(a,b)\odot(x,y)=(a,b)}\)</span>。(c) 解 <span class="arithmatex">\({(a,b)\odot(x,y)=}\)</span> 單位元素。(d) 把 <span class="arithmatex">\({(5,11)}\)</span> 寫成 <span class="arithmatex">\(m\)</span> 個 <span class="arithmatex">\({(3,-1)}\)</span> 和 <span class="arithmatex">\(n\)</span> 個 <span class="arithmatex">\({(0,1)}\)</span> 用 <span class="arithmatex">\(\odot\)</span> 合起來；<span class="arithmatex">\(h\)</span> 保持運算，所以 <span class="arithmatex">\({h(5,11)=mu+nv}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\({(2,1)\odot(2,1)=(3,5)}\)</span>，<span class="arithmatex">\({(3,5)\odot(2,1)=(4,9)}\)</span>。</p>
+<p>(b) <span class="arithmatex">\({a+x-1=a}\)</span> 得 <span class="arithmatex">\({x=1}\)</span>；<span class="arithmatex">\({b+y+3=b}\)</span> 得 <span class="arithmatex">\({y=-3}\)</span>。單位元素是 <span class="arithmatex">\({(1,-3)}\)</span>。</p>
+<p>(c) <span class="arithmatex">\({a+x-1=1}\)</span> 得 <span class="arithmatex">\({x=2-a}\)</span>；<span class="arithmatex">\({b+y+3=-3}\)</span> 得 <span class="arithmatex">\({y=-6-b}\)</span>。反元素是 <span class="arithmatex">\({(2-a,-6-b)}\)</span>。</p>
+<p>(d) <span class="arithmatex">\(k\)</span> 個 <span class="arithmatex">\({(a,b)}\)</span> 合起來：每多一次 <span class="arithmatex">\(\odot\)</span>，第一個分量多 <span class="arithmatex">\({a-1}\)</span>、第二個分量多 <span class="arithmatex">\({b+3}\)</span>，所以</p>
+<div class="arithmatex">\[k(a,b)=\bigl(ka-(k-1),\ kb+3(k-1)\bigr)\]</div>
+<p><span class="arithmatex">\({m(3,-1)=(2m+1,\ 2m-3)}\)</span>，<span class="arithmatex">\({n(0,1)=(1-n,\ 4n-3)}\)</span>，合起來是 <span class="arithmatex">\({(2m-n+1,\ 2m+4n-3)}\)</span>。令它等於 <span class="arithmatex">\({(5,11)}\)</span>：<span class="arithmatex">\({2m-n=4}\)</span>、<span class="arithmatex">\({2m+4n=14}\)</span>，所以 <span class="arithmatex">\({n=2}\)</span>、<span class="arithmatex">\({m=3}\)</span>。</p>
+<p>檢查：<span class="arithmatex">\({3(3,-1)=(7,3)}\)</span>、<span class="arithmatex">\({2(0,1)=(-1,5)}\)</span>，<span class="arithmatex">\({(7,3)\odot(-1,5)=(5,11)}\)</span>。所以 <span class="arithmatex">\({h(5,11)=3h(3,-1)+2h(0,1)=3u+2v}\)</span>。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\({(4,9)}\)</span>；(b) <span class="arithmatex">\({(1,-3)}\)</span>；(c) <span class="arithmatex">\({(2-a,-6-b)}\)</span>；(d) <span class="arithmatex">\({3u+2v}\)</span>。</p>
+</details>
+</div>
 <div id="ex-102-q9"></div>
 
 <div class="admonition example">
@@ -17669,6 +18061,26 @@ for i = 1 to 12
 <li><strong>把 26 個字母當成 <span class="arithmatex">\(\mathbb Z_{26}\)</span></strong>（<span class="arithmatex">\(m_1+m_2\)</span> 超過 26 時取餘數，比較符合加密的用法）：<span class="arithmatex">\(E(m)={km\bmod26}\)</span>，k 必須跟 26 互質才解得回來。例如 <span class="arithmatex">\(k=3\)</span>：<span class="arithmatex">\({3\times9}=27\equiv1\)</span>，解密 <span class="arithmatex">\(D(c)={9c\bmod26}\)</span>。</li>
 </ul>
 <p>答案寫出一組 E、D，並說明 k 為什麼要跟 26 互質（k 有模反元素才能解密）。</p>
+</div>
+<div class="vq" data-qid="v-102-q9">
+<div class="exq">
+<p><strong>變化題 102 Q9.</strong> 同樣是「先相加再加密」等於「先加密再相加」的加密函數，這次在 <span class="arithmatex">\(Z_{26}\)</span> 裡，還要找解密函數。</p>
+<div class="en-q">
+<p>Let <span class="arithmatex">\({E:Z_{26}\to Z_{26}}\)</span> be defined by <span class="arithmatex">\({E(m)=7m\bmod26}\)</span>.</p>
+<p>(a) Show that <span class="arithmatex">\({E(m_1+m_2)=E(m_1)+E(m_2)}\)</span> in <span class="arithmatex">\(Z_{26}\)</span> for every <span class="arithmatex">\(m_1,m_2\)</span>.</p>
+<p>(b) Find the decryption function <span class="arithmatex">\(D\)</span> such that <span class="arithmatex">\({D(E(m))=m}\)</span> for every <span class="arithmatex">\({m\in Z_{26}}\)</span>.</p>
+<p>(c) Explain why <span class="arithmatex">\({E(m)=13m\bmod26}\)</span> cannot be used.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 分配律。(b) 要乘上 7 在 mod 26 的反元素。(c) 13 和 26 不互質，不同的明文會加密成同一個密文。</p>
+<p><strong>詳解</strong>　(a) 全部都在 mod 26 下計算：</p>
+<div class="arithmatex">\[E(m_1+m_2)=7(m_1+m_2)=7m_1+7m_2=E(m_1)+E(m_2)\]</div>
+<p>(b) <span class="arithmatex">\({7\cdot15=105=4\cdot26+1}\)</span>，所以 <span class="arithmatex">\({7^{-1}\equiv15\pmod{26}}\)</span>。取 <span class="arithmatex">\({D(c)=15c\bmod26}\)</span>：<span class="arithmatex">\({D(E(m))=15\cdot7m=105m\equiv m}\)</span>。</p>
+<p>(c) <span class="arithmatex">\({\gcd(13,26)=13\ne1}\)</span>：例如 <span class="arithmatex">\({E(0)=0}\)</span>、<span class="arithmatex">\({E(2)=26\equiv0}\)</span>，兩個不同的明文得到同一個密文，沒辦法解密。</p>
+<p><strong>答案</strong>：(b) <span class="arithmatex">\({D(c)=15c\bmod26}\)</span>；(c) 13 和 26 不互質，<span class="arithmatex">\(E\)</span> 不是一對一。</p>
+</details>
 </div>
 <div id="ex-104-q1c"></div>
 
@@ -17693,6 +18105,29 @@ for i = 1 to 12
 <p><strong>詳解</strong>　H 是群 G 的子群、<span class="arithmatex">\(a\in G\)</span>，<strong>左陪集</strong> <span class="arithmatex">\(aH={\{a*h: h\in H\}}\)</span>。同一個 H 的左陪集兩兩<strong>不是完全一樣就是完全不相交</strong>，而且大小都是 <span class="arithmatex">\(|H|\)</span>，所以它們把 G 分成大小相同的幾塊（Lagrange 定理的證明就靠這個）。例：<span class="arithmatex">\(\mathbb Z_8\)</span>、<span class="arithmatex">\(H=\{0,4\}\)</span>：<span class="arithmatex">\({1+H}=\{1,5\}\)</span>。</p>
 <p>全部列出來：<span class="arithmatex">\({0+H}=\{0,4\}\)</span>、<span class="arithmatex">\({1+H}=\{1,5\}\)</span>、<span class="arithmatex">\({2+H}=\{2,6\}\)</span>、<span class="arithmatex">\({3+H}=\{3,7\}\)</span>（<span class="arithmatex">\(4+H\)</span> 又是 <span class="arithmatex">\(\{0,4\}\)</span>，以此類推）。8 個元素剛好分成 4 塊、每塊 2 個，<span class="arithmatex">\(8={4\times2}\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-104-q1c">
+<div class="exq">
+<p><strong>變化題 104 Q1(c).</strong> 同樣是陪集：解釋右陪集和 Lagrange 定理，再實際列出陪集。</p>
+<div class="en-q">
+<p>(a) Explain the terminology <em>right coset</em>, and state Lagrange's theorem.</p>
+<p>(b) Let <span class="arithmatex">\({G=(Z_{12},+)}\)</span> and <span class="arithmatex">\({H=\{0,4,8\}}\)</span>. List all the left cosets of <span class="arithmatex">\(H\)</span> in <span class="arithmatex">\(G\)</span>. How many are there?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　右陪集 <span class="arithmatex">\({Hg=\{hg:h\in H\}}\)</span>。Lagrange 定理：有限群的子群的階整除群的階，陪集的個數是 <span class="arithmatex">\({|G|/|H|}\)</span>。(b) 加法群裡左陪集寫成 <span class="arithmatex">\({g+H}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\(H\)</span> 是 <span class="arithmatex">\(G\)</span> 的子群、<span class="arithmatex">\({g\in G}\)</span>，右陪集是 <span class="arithmatex">\({Hg=\{hg:h\in H\}}\)</span>（左陪集是 <span class="arithmatex">\(gH\)</span>）。同一個子群的陪集兩兩不相交、大小都是 <span class="arithmatex">\(|H|\)</span>，把 <span class="arithmatex">\(G\)</span> 分成好幾塊。Lagrange 定理：<span class="arithmatex">\(G\)</span> 是有限群時，<span class="arithmatex">\(|H|\)</span> 整除 <span class="arithmatex">\(|G|\)</span>，陪集的個數是 <span class="arithmatex">\({|G|/|H|}\)</span>。</p>
+<p>(b)</p>
+<ul>
+<li><span class="arithmatex">\({0+H=\{0,4,8\}}\)</span></li>
+<li><span class="arithmatex">\({1+H=\{1,5,9\}}\)</span></li>
+<li><span class="arithmatex">\({2+H=\{2,6,10\}}\)</span></li>
+<li><span class="arithmatex">\({3+H=\{3,7,11\}}\)</span></li>
+</ul>
+<p><span class="arithmatex">\({4+H=H}\)</span>，又回到第一個，所以一共 4 個，就是 <span class="arithmatex">\({12/3}\)</span>。加法群是交換群，左陪集和右陪集一樣。</p>
+<p><strong>答案</strong>：(b) 4 個：<span class="arithmatex">\(\{0,4,8\}\)</span>、<span class="arithmatex">\(\{1,5,9\}\)</span>、<span class="arithmatex">\(\{2,6,10\}\)</span>、<span class="arithmatex">\(\{3,7,11\}\)</span>。</p>
+</details>
+</div>
 <div id="ex-104-q7"></div>
 
 <div class="admonition example">
@@ -17714,6 +18149,26 @@ for i = 1 to 12
 <li><strong>D 是有限集合</strong>，一對一的 <span class="arithmatex">\(f:D\to D\)</span> 一定是映成。所以存在 x 使得 <span class="arithmatex">\(ax=1\)</span>，x 就是 a 的反元素。</li>
 </ul>
 <p>每個不是 0 的元素都有反元素，D 是體。∎ 推論：<span class="arithmatex">\(\mathbb Z_p\)</span>（p 是質數）沒有零因子，又是有限的，所以是體。</p>
+</div>
+<div class="vq" data-qid="v-104-q7">
+<div class="exq">
+<p><strong>變化題 104 Q7.</strong> 同樣是整環和體：判斷 <span class="arithmatex">\(Z_n\)</span> 什麼時候是整環，再找 <span class="arithmatex">\(Z_{12}\)</span> 的零因子。</p>
+<div class="en-q">
+<p>(a) Prove that <span class="arithmatex">\({(Z_n,+,\cdot)}\)</span>, <span class="arithmatex">\({n\ge2}\)</span>, is an integral domain if and only if <span class="arithmatex">\(n\)</span> is prime.</p>
+<p>(b) Find a zero divisor in <span class="arithmatex">\(Z_{12}\)</span>, and explain why <span class="arithmatex">\(Z_{12}\)</span> is not a field.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) <span class="arithmatex">\(n\)</span> 是合數，就有 <span class="arithmatex">\({n=ab}\)</span> 造出零因子；<span class="arithmatex">\(n\)</span> 是質數時，<span class="arithmatex">\({ab\equiv0}\)</span> 推出 <span class="arithmatex">\(n\)</span> 整除 <span class="arithmatex">\(a\)</span> 或 <span class="arithmatex">\(b\)</span>（質數的性質）。(b) <span class="arithmatex">\({12=3\times4}\)</span>。</p>
+<p><strong>詳解</strong>　(a) <span class="arithmatex">\(Z_n\)</span> 是有 1 的交換環，只要看有沒有零因子。</p>
+<ul>
+<li><span class="arithmatex">\(n\)</span> 是合數：<span class="arithmatex">\({n=ab}\)</span>，<span class="arithmatex">\({1\lt a,b\lt n}\)</span>。<span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 在 <span class="arithmatex">\(Z_n\)</span> 裡都不是 0，但 <span class="arithmatex">\({ab\equiv0}\)</span>，有零因子，不是整環。</li>
+<li><span class="arithmatex">\(n\)</span> 是質數：如果 <span class="arithmatex">\({ab\equiv0\pmod n}\)</span>，<span class="arithmatex">\(n\)</span> 整除 <span class="arithmatex">\(ab\)</span>；質數整除乘積就整除其中一個，所以 <span class="arithmatex">\({a\equiv0}\)</span> 或 <span class="arithmatex">\({b\equiv0}\)</span>，沒有零因子，是整環。<span class="arithmatex">\(Z_n\)</span> 是有限的，照原題的結論它還是體。</li>
+</ul>
+<p>(b) <span class="arithmatex">\({3\cdot4=12\equiv0\pmod{12}}\)</span>，3 和 4 都不是 0，所以 3（和 4）是零因子。體裡每個非零元素都有反元素；如果 3 有反元素，<span class="arithmatex">\({4=3^{-1}(3\cdot4)=3^{-1}\cdot0=0}\)</span>，矛盾。所以 <span class="arithmatex">\(Z_{12}\)</span> 不是體。</p>
+<p><strong>答案</strong>：(b) 例如 <span class="arithmatex">\({3\cdot4}\)</span> ＝ 12 ≡ 0，3 是零因子，所以 <span class="arithmatex">\(Z_{12}\)</span> 不是體。</p>
+</details>
 </div>
 <h3 id="u11-concept">11.2 觀念小考</h3>
 <p>選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。</p>
