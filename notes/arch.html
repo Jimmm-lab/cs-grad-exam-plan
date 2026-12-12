@@ -187,7 +187,7 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
    題目一樣用英文，框的標籤改成「題目」；答案折疊在「看答案」，可以手寫作答、自己對答案 */
 .vq { margin: 14px 0 26px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 8px; background: var(--ok-soft); }
 .vq .exq > p:first-child { margin-top: 0; }
-.vq .exq > p:first-child > strong:first-child { color: var(--ok); }
+.vq .exq > p:first-child > strong:first-child, .vq.mcq > p:first-child > strong:first-child { color: var(--ok); }
 .vq .en-q::before { content: "題目"; }
 .vq details.quiz { margin-bottom: 0; }
 @media (max-width: 480px) { .vq { padding: 10px; } }

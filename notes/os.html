@@ -187,7 +187,7 @@ mjx-container.mj-keep[jax] mjx-break { white-space: nowrap !important; }
    題目一樣用英文，框的標籤改成「題目」；答案折疊在「看答案」，可以手寫作答、自己對答案 */
 .vq { margin: 14px 0 26px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 8px; background: var(--ok-soft); }
 .vq .exq > p:first-child { margin-top: 0; }
-.vq .exq > p:first-child > strong:first-child { color: var(--ok); }
+.vq .exq > p:first-child > strong:first-child, .vq.mcq > p:first-child > strong:first-child { color: var(--ok); }
 .vq .en-q::before { content: "題目"; }
 .vq details.quiz { margin-bottom: 0; }
 @media (max-width: 480px) { .vq { padding: 10px; } }
@@ -744,6 +744,7 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
+<p><strong>變化題</strong>：考古題下面的綠色框是「變化題」，用同一個觀念、換了數字或條件，題目一樣用英文。是非題和選擇題直接點選項就會對答案；其他題可以按「手寫作答」寫在題目下面，做完再打開「看答案」，按「答對了」或「答錯了，記錯題」記下來。答錯的題目會列在目錄裡「本頁小考」的錯題清單。各單元的「考古題變化題」那一節還有更多中文的變化題。</p>
 <p><strong>建議讀的順序</strong>：單元 1 行程與排程 → 2 同步 → 3 死結 → 4 記憶體 → 5 儲存與檔案 → 6 保護、安全與其他 → 7 名詞總表。</p>
 
 </section>
@@ -1137,6 +1138,20 @@ int main(void) {
 <p><strong>怎麼解</strong>　照上面的圖，由低位址往高位址是 text、data、heap、stack。題目已經給了另外三個，空格又剛好在 data 和 stack 中間，缺的就是 heap。</p>
 <p><strong>詳解</strong>　答案是 <strong>heap</strong>。四塊各放什麼（上面的表）：text 放程式碼、data 放全域變數、heap 放執行時用 <code>malloc</code>／<code>new</code> 要來的記憶體、stack 放函式的參數和區域變數。英文定義背這句：the heap is memory that is dynamically allocated during program run time。</p>
 </div>
+<div class="vq" data-qid="v-114-q8b">
+<div class="exq">
+<p><strong>變化題 114 Q8b.</strong> 同樣是 process 在記憶體裡的四個區段，改問函式呼叫時的資料放在哪一段。</p>
+<div class="en-q">
+<p>Fill in the blank: When a function is called, an activation record containing its parameters, local variables, and return address is pushed onto the ______ section of the process.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　四個區段各放什麼：text 放程式碼、data 放全域變數、heap 放執行時動態配置的記憶體、stack 放函式呼叫的暫存資料。參數、區域變數、返回位址是「呼叫時放進去、返回時拿掉」，後進先出。</p>
+<p><strong>詳解</strong>　每呼叫一次函式，就在 stack 上推入一個 activation record（參數、區域變數、返回位址）；函式返回時再彈出。heap 是 <code>malloc()</code>、<code>new</code> 這類動態配置用的。stack 和 heap 在位址空間裡從兩頭往中間長。</p>
+<p><strong>答案</strong>：stack。</p>
+</details>
+</div>
 <div data-qid="u1-1-mem">
 <div>
 <p><strong>觀念題 1.</strong> 下面標出的 (a)～(e) 各放在 text、data、heap、stack 哪一塊？(a) hits　(b) square 的機器碼　(c) y　(d) buf 這個指標　(e) malloc 拿到的 64 bytes</p>
@@ -1266,6 +1281,24 @@ int main(void) {
 </ol>
 <p><strong>詳解</strong>　七個欄位就是上面表格的七列：process state、program counter、CPU registers、CPU-scheduling information、memory-management information、accounting information、I/O status information。題目 7 分、要 7 個欄位，名稱寫對最重要，每個再補一句內容。</p>
 </div>
+<div class="vq mcq" data-ans="4" data-qid="v-112-q5a">
+<p><strong>變化題 112 Q5a.</strong> 同樣考 PCB 裡有什麼，改成選出「不在」PCB 裡的那一個。</p>
+<div class="en-q">
+<p>Which of the following is NOT kept in the process control block (PCB) of a process?</p>
+</div>
+<ol>
+<li>The program counter</li>
+<li>The contents of the CPU registers</li>
+<li>The list of open files</li>
+<li>The executable code (text section) of the program</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　PCB 存的是作業系統管理這個 process 需要的「資訊」：狀態、program counter、暫存器、排程資訊、記憶體管理資訊、accounting、I/O 狀態（開了哪些檔案）。程式本身放在 process 的記憶體裡。</p>
+<p><strong>詳解</strong>　A、B 是 context switch 時要存起來的 CPU 狀態；C 屬於 I/O status information。程式碼放在 process 位址空間的 text section，PCB 裡只有記憶體管理資訊（例如 base、limit 暫存器的值、page table 的位置），用來找到程式碼，但不存程式碼本身。</p>
+<p><strong>答案</strong>：D（程式碼不在 PCB 裡）。</p>
+</details>
+</div>
 <div class="mcq" data-ans="3" data-qid="u1-1-pcb">
 <p><strong>觀念題 2.</strong> 一個行程打開了 3 個檔案，又被分配了一台印表機。這些資訊記在 PCB 的哪個欄位？</p>
 <ol>
@@ -1297,6 +1330,22 @@ int main(void) {
 <li><strong>有些系統還開放讀取</strong>：Linux 的 <code>/proc</code> 把 kernel 裡每個 process 的資料（狀態、用了多少記憶體……）做成檔案，<code>ps</code>、<code>top</code> 這些一般的程式就是讀這些檔案。</li>
 </ul>
 <p>所以「任何情況下都不准用」太絕對，是錯的。</p>
+</div>
+<div class="vq mcq" data-ans="2" data-qid="v-107-q7-7">
+<p><strong>變化題 107 Q7(7).</strong> 同樣是 user process 和 kernel 的關係，改問怎麼從 user mode 進到 kernel mode。</p>
+<div class="en-q">
+<p>True or false: A user process can switch the CPU from user mode to kernel mode simply by executing a privileged instruction itself.</p>
+</div>
+<ol>
+<li>True (O)</li>
+<li>False (X)</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　privileged instruction 只能在 kernel mode 執行；在 user mode 執行會被硬體擋下來，trap 給作業系統。user process 要進 kernel mode，只能透過 system call（trap 指令）、中斷或例外，由硬體切換模式，再跳到作業系統事先設好的處理程式。</p>
+<p><strong>詳解</strong>　如果 user process 自己就能切到 kernel mode，dual mode 就沒有保護作用了。正確的路是：process 執行 system call 的 trap 指令，硬體把 mode bit 改成 kernel mode，跳到 kernel 的 system call handler；處理完、回到 user program 之前，再把 mode bit 改回 user mode。原題說 user process「無論如何都不能用 kernel 的資料結構」也是錯的，因為透過 system call 就能請 kernel 代為存取。</p>
+<p><strong>答案</strong>：X（False）。</p>
+</details>
 </div>
 <h4 id="context-switch-pcb">context switch：換人時 PCB 怎麼用</h4>
 <p>CPU 從行程 P0 換到 P1 的過程：</p>
@@ -1366,6 +1415,20 @@ int main(void) {
 <p><strong>怎麼解</strong>　關鍵是 currently in memory：數的是記憶體裡同時放了幾個行程。記憶體裡同時放好幾個行程、輪流用 CPU，就是 multiprogramming。</p>
 <p><strong>詳解</strong>　答案是 <strong>multiprogramming</strong>，這是恐龍書對 degree of multiprogramming 的定義。控制這個數字的是 long-term scheduler，medium-term scheduler 把行程 swap out 時會降低它（上面的表）。</p>
 </div>
+<div class="vq" data-qid="v-115-q1a">
+<div class="exq">
+<p><strong>變化題 115 Q1a.</strong> 同樣是 degree of multiprogramming，改問是哪一種排程器在控制它。</p>
+<div class="en-q">
+<p>Fill in the blank: The ______ scheduler, also called the job scheduler, selects which processes are brought into memory, and therefore controls the degree of multiprogramming.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　三種排程器：long-term（決定誰可以進記憶體）、short-term（CPU scheduler，從 ready queue 挑誰用 CPU）、medium-term（把 process swap 出去、再換進來）。控制記憶體裡有幾個 process 的，是決定「誰能進記憶體」的那一個。</p>
+<p><strong>詳解</strong>　long-term scheduler 執行得不頻繁，決定新的 job 什麼時候進入記憶體，所以直接決定 degree of multiprogramming；它也要挑 I/O-bound 和 CPU-bound 混得好的 process。medium-term scheduler 把 process swap 出去，也會降低 degree of multiprogramming，但那是事後調整。很多分時系統幾乎沒有 long-term scheduler，新 process 直接放進記憶體。</p>
+<p><strong>答案</strong>：long-term（job scheduler）。</p>
+</details>
+</div>
 <div class="mcq" data-ans="4" data-qid="u1-1-dom">
 <p><strong>觀念題 4.</strong> 記憶體裡現在有 6 個行程：1 個 running、3 個 ready、2 個 waiting（在等磁碟）。磁碟上還有 4 個工作等著被載入。degree of multiprogramming 是多少？</p>
 <ol>
@@ -1399,6 +1462,20 @@ int main(void) {
 <p><strong>怎麼解</strong>　句子裡有兩個角色：CPU scheduler 負責「選」（selected by the CPU scheduler），空格負責「交」（provides the control）。負責交棒的模組就是 dispatcher。</p>
 <p><strong>詳解</strong>　答案是 <strong>dispatcher</strong>。它做三件事：switching context、switching to user mode、jumping to the proper location in the user program（上面的列表）。dispatcher 停下一個行程、讓另一個開始跑所花的時間叫 dispatch latency。</p>
 </div>
+<div class="vq" data-qid="v-115-q1c">
+<div class="exq">
+<p><strong>變化題 115 Q1c.</strong> 同樣是 dispatcher，改問它切換 process 花的時間叫什麼。</p>
+<div class="en-q">
+<p>Fill in the blank: The time it takes for the dispatcher to stop one process and start another running is known as the dispatch ______.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　dispatcher 做三件事：context switch、切到 user mode、跳到新 process 該執行的位置。這段時間 CPU 沒有在做有用的工作，越短越好。</p>
+<p><strong>詳解</strong>　每次 context switch 都要存舊 process 的狀態、載入新 process 的狀態，這段時間叫 dispatch latency，所以 dispatcher 要盡量快。即時系統裡的 dispatch latency 又分成 conflict（讓出資源）和 dispatch 兩段（<a href="#ex-112-q8b">112 Q8b</a>）。</p>
+<p><strong>答案</strong>：latency（dispatch latency）。</p>
+</details>
+</div>
 <div class="mcq" data-ans="2" data-qid="u1-1-disp">
 <p><strong>觀念題 5.</strong> 下面哪一件事<strong>不是</strong> dispatcher 做的？</p>
 <ol>
@@ -1425,6 +1502,24 @@ int main(void) {
 <p><strong>這題在問什麼</strong>　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 <a href="#u7">單元 7</a> 的總表）。(a) 說：每個 thread 都有一個 ＿＿，用來指出下一條要執行的指令的位址（the address of the next instruction to be executed）。</p>
 <p><strong>怎麼解</strong>　「下一條要執行的指令的位址」就是 program counter 的定義。開頭的 Each thread has 提醒你：這是每個 thread 各自一份的東西。</p>
 <p><strong>詳解</strong>　答案是 <strong>program counter</strong>（PC）。同一個 process 的 threads 執行到不同的地方，所以每個 thread 各有自己的 PC、暫存器和 stack；程式碼、全域變數、heap 則大家共用（上面的說明）。</p>
+</div>
+<div class="vq mcq" data-ans="4" data-qid="v-113-q8a">
+<p><strong>變化題 113 Q8a.</strong> 同樣是 thread 各自有、共用哪些東西，改成選出「共用」的那一個。</p>
+<div class="en-q">
+<p>Which of the following is shared by all the threads of the same process?</p>
+</div>
+<ol>
+<li>The program counter</li>
+<li>The register set</li>
+<li>The stack</li>
+<li>The heap</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每個 thread 執行到不同的地方、呼叫不同的函式，所以「記錄執行位置」的東西各自一份；程式碼和資料是同一個 process 的，大家共用。</p>
+<p><strong>詳解</strong>　每個 thread 各自有 thread ID、program counter、register set、stack；同一個 process 的 code、data（全域變數）、heap、開啟的檔案大家共用。heap 共用，所以一個 thread <code>malloc()</code> 出來的記憶體，把指標交給別的 thread 也能用。</p>
+<p><strong>答案</strong>：D（heap）。</p>
+</details>
 </div>
 <div data-qid="u1-1-pc">
 <p><strong>觀念題 6.</strong> 一個 process 有 4 個 thread（含 main）。這個 process 一共有幾個 program counter？幾個 stack？幾份全域變數？幾個 heap？</p>
@@ -1465,6 +1560,24 @@ int main(void) {
 </ol>
 <p><strong>詳解</strong>　答案是 <strong>M. thread</strong>。照上面恐龍書的定義，a thread is a basic unit of CPU utilization：作業系統排程、放到 CPU 上執行的是 thread，每個 thread 有自己的 PC、暫存器和 stack，可以各自獨立地被排到 CPU 上。process 是分配資源的單位（位址空間、開啟的檔案），一個 process 可以有好幾個 thread，所以「CPU 使用的最小單位」是 thread，不是 process。</p>
 </div>
+<div class="vq mcq" data-ans="2" data-qid="v-102-q6-1">
+<p><strong>變化題 102 Q6(1).</strong> 同樣是名詞選擇題，這次問「分配資源的單位」。</p>
+<div class="en-q">
+<p>Select the BEST answer: the unit of resource allocation and protection, which owns an address space, open files, and other resources.</p>
+</div>
+<ol>
+<li>Thread</li>
+<li>Process</li>
+<li>Page</li>
+<li>Segment</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　原題問的是「CPU 使用的基本單位」（thread）；這題問的是「資源」屬於誰。</p>
+<p><strong>詳解</strong>　thread 是 CPU 排程的對象；process 是資源分配和保護的單位：位址空間、開啟的檔案、signal handler 都屬於 process，同一個 process 裡的 threads 共用它們。page、segment 是記憶體管理切出來的單位。</p>
+<p><strong>答案</strong>：B（process）。</p>
+</details>
+</div>
 <div id="ex-107-q7-6"></div>
 
 <div class="admonition example">
@@ -1476,6 +1589,22 @@ int main(void) {
 <p><strong>這題在問什麼</strong>　107 Q7 是 10 小題是非，每題 1 分，標 O（對）或 X（錯）就好，各小題互不相關。(1)～(5) 是資料結構（在<a href="ds.html#ex-107-q7">資結 7.1</a>），(10) 問 cache 的寫入策略，在 <a href="#ex-107-q7-10">5.5</a>；OS 的 (7)、(8)、(9) 分別在 <a href="#ex-107-q7-7">1.1 的 PCB</a>、<a href="#ex-107-q7-8">1.2</a>、<a href="#ex-104-q8-2">3.2</a>。(6) 說：同一個 process 裡的 threads 可以直接（directly）共用記憶體和共同的變數（common variables），問對不對。</p>
 <p><strong>怎麼解</strong>　回想同一個 process 的 threads 共用什麼（上面定義的後半句）：程式碼、全域變數、heap、開啟的檔案大家共用；每個 thread 自己有的是 PC、暫存器、stack。</p>
 <p><strong>詳解</strong>　答案是 <strong>O</strong>。同一個 process 的 threads 在同一個位址空間裡，一個 thread 改了全域變數或 heap 上的資料，其他 thread 直接讀得到，不用經過 kernel。兩個 process 就不行：要交換資料得先建立 shared memory，或用 message passing（<a href="#ex-114-q6b">114 Q6b</a>）。<a href="#u1-fork">1.3 的規則 3</a> 的程式就是靠這一點：thread 改了變數，main 看得到。</p>
+</div>
+<div class="vq mcq" data-ans="2" data-qid="v-107-q7-6">
+<p><strong>變化題 107 Q7(6).</strong> 同樣是同一個 process 的 threads 共用什麼，換一個說法判斷對錯。</p>
+<div class="en-q">
+<p>True or false: Two threads that belong to the same process each have their own separate copy of every global variable.</p>
+</div>
+<ol>
+<li>True (O)</li>
+<li>False (X)</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　全域變數放在 data section，data section 是整個 process 共用的。</p>
+<p><strong>詳解</strong>　同一個 process 的 threads 共用 data section，全域變數只有一份；一個 thread 改了，另一個 thread 馬上看得到，所以才需要同步（race condition）。每個 thread 各自有的是 stack（區域變數）和暫存器。真的需要「每個 thread 一份」的全域變數時，要用 thread-local storage（TLS）。</p>
+<p><strong>答案</strong>：X（False）。</p>
+</details>
 </div>
 <h4 id="pthreads-posix114-q8i">Pthreads 和 POSIX（114 Q8i）</h4>
 <ul>
@@ -1494,6 +1623,20 @@ int main(void) {
 <p><strong>這題在問什麼</strong>　第 8 題是 10 格名詞填空，每格 2 分，各格互不相關（其他格在 <a href="#u7">單元 7</a> 的總表）。(i) 問：Pthreads 是哪一個標準（standard）裡規定的 thread API。</p>
 <p><strong>怎麼解</strong>　Pthreads 的 P 就是 POSIX。</p>
 <p><strong>詳解</strong>　答案是 <strong>POSIX</strong>。Pthreads 是 POSIX 標準（IEEE 1003.1c）定義的建立、同步 thread 的 API，是規格（specification）而不是實作，Linux、macOS 等 UNIX 類系統各自實作（上面的說明）。</p>
+</div>
+<div class="vq" data-qid="v-114-q8i">
+<div class="exq">
+<p><strong>變化題 114 Q8i.</strong> 同樣是 Pthreads，改問建立 thread 的函式。</p>
+<div class="en-q">
+<p>Fill in the blank: In Pthreads, a new thread is created by calling ______, and the creating thread can wait for it to terminate by calling <code>pthread_join()</code>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　Pthreads 的函式都以 <code>pthread_</code> 開頭：建立、等待、結束各有一個。</p>
+<p><strong>詳解</strong>　<code>pthread_create(&amp;tid, &amp;attr, runner, param)</code> 建立一個從 <code>runner</code> 函式開始執行的 thread；<code>pthread_join(tid, NULL)</code> 等它結束；thread 自己用 <code>pthread_exit()</code> 結束。Pthreads 是 POSIX 定義的規格（原題的答案），各作業系統各自實作。</p>
+<p><strong>答案</strong>：<code>pthread_create()</code>。</p>
+</details>
 </div>
 <div class="mcq" data-ans="3" data-qid="u1-1-pthread">
 <p><strong>觀念題 7.</strong> 關於 Pthreads，下面哪一句正確？</p>
@@ -1532,6 +1675,24 @@ int main(void) {
 <li>本來只想結束一個 thread，結果整個程式都停了，這就是風險。</li>
 </ul>
 <p>只想結束一個 thread，要呼叫 <code>pthread_exit()</code>，或讓 thread 的函式 return，其他 thread 照常執行。</p>
+</div>
+<div class="vq" data-qid="v-104-q5-2">
+<div class="exq">
+<p><strong>變化題 104 Q5(2).</strong> 同樣是多執行緒程式呼叫「整個 process 層級」的函式，這次換成 <code>fork()</code>。</p>
+<div class="en-q">
+<p>In a multithreaded program, one thread calls <code>fork()</code>.</p>
+<p>(a) What are the two possible semantics of <code>fork()</code> in this situation?</p>
+<p>(b) If the child process calls <code>exec()</code> immediately after <code>fork()</code>, which semantics is sufficient? Why?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　有些 UNIX 提供兩種 fork：複製所有 thread，或只複製呼叫 <code>fork()</code> 的那個 thread。<code>exec()</code> 會把整個 process 換成新程式，原本的 thread 都不見了。</p>
+<p><strong>詳解</strong>　(a) 一種是新 process 複製父 process 的所有 thread；另一種是只複製呼叫 <code>fork()</code> 的那一個 thread（POSIX 的 <code>fork()</code> 是這種）。</p>
+<p>(b) 子 process 一 fork 完就呼叫 <code>exec()</code>，<code>exec()</code> 會用新程式取代整個 process，複製其他 thread 只是白做，所以只複製呼叫的那個 thread 就夠了。子 process 不呼叫 <code>exec()</code> 時，才應該複製所有 thread。</p>
+<p>跟原題的關係：原題是某個 thread 呼叫 <code>exit()</code>，結束的是整個 process；<code>fork()</code>、<code>exec()</code>、<code>exit()</code> 都是 process 層級的動作，多執行緒時要特別小心。</p>
+<p><strong>答案</strong>：(a) 複製所有 thread，或只複製呼叫的那個 thread；(b) 只複製呼叫的 thread 就夠，因為 exec 會取代整個 process。</p>
+</details>
 </div>
 <h4 id="user-thread-kernel-thread">user thread 和 kernel thread 怎麼對應？</h4>
 <p><strong>user thread</strong> 由程式裡的 thread 函式庫管理，kernel 不一定知道它們存在；<strong>kernel thread</strong> 由作業系統直接管理、排程。user thread 最後都要對到 kernel thread，才能真的在 CPU 上跑，對應方式有三種：</p>
@@ -1606,6 +1767,23 @@ int main(void) {
 <li><strong>terminated</strong>：執行完畢。</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-104-q5-1">
+<div class="exq">
+<p><strong>變化題 104 Q5(1).</strong> 同樣是五種狀態，改問兩個「不存在」的轉換為什麼不存在。</p>
+<div class="en-q">
+<p>In the five-state process model (new, ready, running, waiting, terminated), explain why</p>
+<p>(a) there is no transition directly from waiting to running, and</p>
+<p>(b) there is no transition from ready to waiting.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　想清楚每個狀態的意思：ready 是「可以跑、在等 CPU」，waiting 是「在等某個事件（例如 I/O 完成）」。只有 CPU scheduler 能讓 process 變成 running，而且只有正在跑的 process 才會發出 I/O 請求。</p>
+<p><strong>詳解</strong>　(a) waiting 的 process 等到事件完成時（例如 I/O 完成的中斷），只是「又可以跑了」，但 CPU 可能正被別人用。它要先回 ready queue，等 CPU scheduler 選到它、dispatcher 把它放上 CPU，才會變成 running。</p>
+<p>(b) 要進 waiting，process 必須自己做某件事，例如呼叫 <code>read()</code> 發出 I/O 請求、或呼叫 <code>wait()</code> 等子行程。ready 的 process 沒有在 CPU 上執行，不可能發出這些請求。</p>
+<p><strong>答案</strong>：waiting 結束要先回 ready，等排程器選；只有 running 的 process 才會發出 I/O 請求，ready 的不會。</p>
+</details>
+</div>
 <div id="ex-115-q2a"></div>
 
 <div class="admonition example">
@@ -1631,6 +1809,24 @@ int main(void) {
 <li><strong>被中斷強制移走，或 time slice 用完</strong> → 回到 ready，放回 <strong>ready queue</strong>。</li>
 </ol>
 <p><strong>只算「被迫」的話</strong>：1、2 是 process 自己要等某件事，算自願；被迫離開的是 time slice 用完（timer 中斷）、被 priority 更高的 process 搶走（preemption）、被其他中斷打斷。這三種情況下 process 其實還能繼續跑，只是 CPU 被拿走，所以都放回 <strong>ready queue</strong>。</p>
+</div>
+<div class="vq mcq" data-ans="3" data-qid="v-115-q2a">
+<p><strong>變化題 115 Q2a.</strong> 原題問「被迫」交出 CPU 的情況，這題反過來，選出「自願」交出 CPU 的那一個。另外 <a href="#q-u1-exam-1">1.6 考古變化 1</a> 也改自這題。</p>
+<div class="en-q">
+<p>Which of the following causes a running process to give up the CPU core voluntarily rather than involuntarily?</p>
+</div>
+<ol>
+<li>Its time slice expires.</li>
+<li>A higher-priority process becomes ready under preemptive scheduling.</li>
+<li>It issues a <code>read()</code> request on a disk file and waits for the data.</li>
+<li>An interrupt from another device arrives, and the scheduler picks another process.</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　自願（voluntary）是 process 自己要等某件事；被迫（involuntary）是 CPU 被拿走，process 其實還可以繼續跑。</p>
+<p><strong>詳解</strong>　自己發出 I/O 請求、自己去等，是 voluntary context switch，process 變成 waiting，放進那個裝置的 I/O wait queue。A、B、D 都是被迫離開，process 還是 ready 的，放回 ready queue。</p>
+<p><strong>答案</strong>：C（自願交出 CPU，進 I/O wait queue）。</p>
+</details>
 </div>
 <div class="mcq" data-ans="2" data-qid="u1-1-queue">
 <p><strong>觀念題 9.</strong> 下面哪一種情況，行程離開 CPU 之後會直接回到 <strong>ready queue</strong>，而不是進某個 wait queue？</p>
@@ -1745,6 +1941,22 @@ int main(void) {
 <li><strong>processor affinity</strong>：所以排程器盡量讓 process 留在同一個 core 上跑。</li>
 <li><strong>soft／hard affinity</strong>：soft 是作業系統盡量不搬、但不保證；hard 是 process 自己指定只能在哪些 core 上跑（Linux 用 <code>sched_setaffinity()</code> 設定）。</li>
 </ul>
+</div>
+<div class="vq" data-qid="v-115-q2b">
+<div class="exq">
+<p><strong>變化題 115 Q2b.</strong> 同樣是 processor affinity，改問兩種 affinity 的差別，和 NUMA 架構下為什麼更重要。另外 <a href="#q-u1-exam-2">1.6 考古變化 2</a> 也改自這題。</p>
+<div class="en-q">
+<p>(a) Explain the difference between soft affinity and hard affinity.</p>
+<p>(b) Why does a NUMA (non-uniform memory access) architecture make processor affinity even more important?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　affinity 分兩種強度：作業系統「盡量」不搬，或 process 自己「指定」只能在哪些 CPU 上跑。NUMA 是每顆 CPU 存取自己那一區的記憶體比較快。</p>
+<p><strong>詳解</strong>　(a) soft affinity：作業系統盡量讓 process 留在同一顆處理器，但不保證，負載不平均時還是可能搬。hard affinity：process 自己指定可以在哪些處理器上跑（Linux 用 <code>sched_setaffinity()</code>），作業系統一定照做。</p>
+<p>(b) NUMA 系統裡，每顆 CPU 存取自己 node 上的記憶體比較快、存取別的 node 比較慢。作業系統會把 process 的記憶體配在它所在 CPU 的 node 上；如果 process 被搬到另一個 node 的 CPU，不只原題說的 warm cache 沒了，連記憶體存取都變成遠端的，所以更不應該搬。</p>
+<p><strong>答案</strong>：(a) soft 是盡量不搬、hard 是指定只能在哪些 CPU；(b) 在 NUMA 下搬走，會失去 warm cache，記憶體也變成遠端存取。</p>
+</details>
 </div>
 <div class="mcq" data-ans="1" data-qid="u1-1-affinity">
 <p><strong>觀念題 10.</strong> 一個行程從 core 0 被搬到 core 1，剛搬過去的那段時間跑得比較慢。主要原因是？</p>
@@ -1884,6 +2096,29 @@ int main(void) {
 <li><strong>message passing</strong>：透過 kernel 的 send／receive 傳訊息。較慢（每次都要 system call），但不用處理衝突，也適合分散式系統（<a href="#u6-dist">6.3</a>）。</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-114-q6b">
+<div class="exq">
+<p><strong>變化題 114 Q6b.</strong> 同樣是 IPC 的 message passing，改問 send、receive 的 blocking 和 nonblocking。另外 <a href="#q-u1-exam-3">1.6 考古變化 3</a> 也改自這題。</p>
+<div class="en-q">
+<p>In a message-passing system, <code>send()</code> and <code>receive()</code> may be either blocking (synchronous) or nonblocking (asynchronous).</p>
+<p>(a) Explain blocking send, nonblocking send, blocking receive, and nonblocking receive.</p>
+<p>(b) What is a rendezvous?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　blocking 就是「做完這件事之前不往下走」；send 要等對方收到，receive 要等到有訊息。</p>
+<p><strong>詳解</strong>　(a)</p>
+<ul>
+<li>blocking send：送出後等到對方（或 mailbox）收到才繼續。</li>
+<li>nonblocking send：送出後馬上繼續做別的事。</li>
+<li>blocking receive：等到有訊息才繼續。</li>
+<li>nonblocking receive：馬上回來，拿到一個訊息，或拿到「沒有訊息」。</li>
+</ul>
+<p>(b) send 和 receive 都是 blocking 時，送的一方和收的一方會在訊息交接的那一刻同步，叫 rendezvous；這時候連 buffer 都可以不用（zero capacity）。</p>
+<p><strong>答案</strong>：(b) 兩邊都 blocking 時，送、收雙方在交接時同步，叫 rendezvous。</p>
+</details>
+</div>
 <div class="mcq" data-ans="2" data-qid="u1-1-ipc">
 <p><strong>觀念題 11.</strong> 兩個行程要交換資料。哪一種方式在<strong>建好之後</strong>，每次讀寫都不需要 system call？</p>
 <ol>
@@ -1935,6 +2170,20 @@ int main(void) {
 </ol>
 <p><strong>詳解</strong>　答案是 <strong>turnaround</strong>。turnaround time ＝ 完成時間 − 提交（到達）時間。這段時間裡 process 不是在 ready queue 等、在 CPU 上跑，就是在做 I/O；排程題不考慮 I/O 時，就是 waiting time ＋ burst time（<a href="#u1-0">1.0</a>）。排程題常一起考的另外兩個：waiting time 只算在 ready queue 等的時間；response time 是從提交到<strong>第一次</strong>被執行。</p>
 </div>
+<div class="vq" data-qid="v-114-q8h">
+<div class="exq">
+<p><strong>變化題 114 Q8h.</strong> 同樣是排程用的時間名詞，改問互動式系統最在意的那一個。</p>
+<div class="en-q">
+<p>Fill in the blank: In an interactive system, the time from the submission of a request until the first response is produced is called the ______ time.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　四個時間的分別：turnaround 從提交到完成；waiting 是在 ready queue 等的總時間；response 只算到「第一次有回應」。</p>
+<p><strong>詳解</strong>　互動式系統裡，使用者在意的是按下去多久有反應，不是整個工作多久做完，所以看 response time。例如 RR 的 response time 通常比 FCFS 好，turnaround time 卻不一定（<a href="#q-v-101-q1">101 Q1 的變化題</a>）。</p>
+<p><strong>答案</strong>：response（response time）。</p>
+</details>
+</div>
 <div id="ex-104-q5-3"></div>
 
 <div class="admonition example">
@@ -1956,6 +2205,22 @@ int main(void) {
 <li><strong>response time</strong>：從提交到<strong>第一次</strong>有回應（第一次被執行）的時間，互動式的系統最在意這個。</li>
 </ul>
 <p>CPU utilization、throughput 越大越好；這三個時間越小越好。</p>
+</div>
+<div class="vq" data-qid="v-104-q5-3">
+<div class="exq">
+<p><strong>變化題 104 Q5(3).</strong> 同樣是排程的評估標準，改問每個標準要越大還是越小，再說明 SJF 為什麼平均等待時間最小。</p>
+<div class="en-q">
+<p>(a) For each of the following criteria, state whether a scheduling algorithm should maximize or minimize it: CPU utilization, throughput, turnaround time, waiting time, and response time.</p>
+<p>(b) Explain why SJF scheduling gives the minimum average waiting time for a set of processes that are all available at time 0.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 「有用的工作量」越大越好，「花的時間」越小越好。(b) 用交換論證：長的工作排在短的工作前面時，把兩個對調看看總等待時間怎麼變。</p>
+<p><strong>詳解</strong>　(a) CPU utilization、throughput 要最大；turnaround time、waiting time、response time 要最小。</p>
+<p>(b) 如果有一個長的工作 <span class="arithmatex">\(L\)</span> 排在一個短的工作 <span class="arithmatex">\(S\)</span> 正前面，把兩個對調：<span class="arithmatex">\(S\)</span> 的等待時間減少 <span class="arithmatex">\(L\)</span> 的 burst，<span class="arithmatex">\(L\)</span> 的等待時間增加 <span class="arithmatex">\(S\)</span> 的 burst，其他工作不變。總等待時間減少「長 − 短」，所以只會變小。一直對調到由短到長排好，就是 SJF，它的平均等待時間最小。</p>
+<p><strong>答案</strong>：(a) CPU utilization、throughput 最大，turnaround、waiting、response time 最小；(b) 把短的工作移到長的前面，總等待時間只會減少。</p>
+</details>
 </div>
 <h4 id="_5">什麼時候要排程？會搶和不會搶</h4>
 <p>CPU 排程發生在這四個時機：</p>
@@ -2229,6 +2494,25 @@ int main(void) {
 </table>
 <p>執行順序 P1 P1 P1 P2 P2 P3 P3：照到達順序，一個做完才換下一個。</p>
 </div>
+<div class="vq" data-qid="v-100-q1">
+<div class="exq">
+<p><strong>變化題 100 Q1.</strong> 同樣是動態 priority 的排程模型，改問 starvation 和 aging。</p>
+<div class="en-q">
+<p>Consider the same preemptive priority scheduling algorithm based on dynamically changing priorities: larger priority numbers imply higher priority, the priority changes at a rate A while a process is waiting in the ready queue and at a rate B while it is running, and all processes are given a priority of 0 when they enter the ready queue.</p>
+<p>(a) What is aging?</p>
+<p>(b) When <span class="arithmatex">\({A\lt B\lt0}\)</span> (the algorithm becomes LIFO), can a process starve? Why?</p>
+<p>(c) What condition on A makes the algorithm use aging, so that no process starves?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　starvation 是有 process 一直被插隊、永遠輪不到。看等待中的 process，priority 隨時間是變大還是變小。</p>
+<p><strong>詳解</strong>　(a) aging：process 在 ready queue 等得越久，priority 越高，避免永遠輪不到（starvation）。</p>
+<p>(b) 會。<span class="arithmatex">\({A\lt B\lt0}\)</span> 時，新進來的 process priority 是 0，比所有等了一陣子的（priority 一直往下掉）都高，最新來的一直先跑。只要一直有新 process 進來，早來的可能永遠跑不到。</p>
+<p>(c) <span class="arithmatex">\({A\gt0}\)</span>：等待中的 process priority 隨時間一直變大、沒有上限，新進來的從 0 開始追不上，所以等最久的遲早會變成最高、輪到它跑。這就是 aging。</p>
+<p><strong>答案</strong>：(b) 會 starvation；(c) A &gt; 0（等待時 priority 一直增加，就是 aging）。</p>
+</details>
+</div>
 <h4 id="real-time-priority-107-q78">real-time 系統：搶先式 priority 排程夠不夠？（107 Q7(8)）</h4>
 <p><strong>real-time 系統</strong>的工作有期限（deadline）。<strong>soft real-time</strong> 只保證重要的工作比較先做，偶爾超過期限還可以接受（例如影音串流掉幾格）；<strong>hard real-time</strong> 一定要在期限內做完，晚了就算失敗（例如煞車、飛航控制，<a href="#u6-1">6.1</a> 的 safety-critical system）。不管哪一種，排程器都要是 <strong>preemptive、priority-based</strong>：重要的工作一變成 ready，就馬上把 CPU 搶過來。問題是：只有這樣，夠不夠 hard real-time 用？</p>
 <div id="ex-107-q7-8"></div>
@@ -2247,6 +2531,22 @@ int main(void) {
 <li><strong>事先算得出來會趕上的排程方法</strong>，例如 rate-monotonic（週期越短 priority 越高）、EDF（earliest deadline first，期限越早越先做），搭配 CPU 使用率的上限檢查。</li>
 </ul>
 <p>只有 preemptive、priority-based 的排程，做出來的是 soft real-time，不是 hard real-time。</p>
+</div>
+<div class="vq mcq" data-ans="1" data-qid="v-107-q7-8">
+<p><strong>變化題 107 Q7(8).</strong> 同樣是即時系統排程的是非題，改問 rate-monotonic scheduling。</p>
+<div class="en-q">
+<p>True or false: Rate-monotonic scheduling assigns a higher priority to a periodic task with a shorter period.</p>
+</div>
+<ol>
+<li>True (O)</li>
+<li>False (X)</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　rate-monotonic 的 rate 就是「多久要做一次」：period 越短，做得越頻繁，rate 越高。</p>
+<p><strong>詳解</strong>　rate-monotonic 用靜態 priority：period 越短 priority 越高，CPU 用搶先的方式分給 priority 最高的工作。它在靜態 priority 的方法裡是最好的，但不保證 CPU 用到 100% 也排得下；EDF（earliest deadline first）是動態 priority，截止時間越近越優先。</p>
+<p><strong>答案</strong>：O（True）。</p>
+</details>
 </div>
 <h4 id="multilevel-feedback-queue">multilevel feedback queue：用例子跑一次</h4>
 <p>好幾個 queue，越上面 priority 越高、quantum 越小。恐龍書的例子是三層：</p>
@@ -2466,6 +2766,60 @@ int main(void) {
 </table>
 <p>粗體是該行程最後一次跑，下一格的時間就是它的完成時間：P2＝2、P4＝4、P3＝7、P5＝14、P1＝19。等待 ＝ 完成 − burst：9、1、5、3、9，平均 <span class="arithmatex">\(\frac{27}{5}=5.4\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-113-q6a">
+<div class="exq">
+<p><strong>變化題 113 Q6a.</strong> 同樣算平均等待時間，這次 process 不是同時到達，要比較搶先和不搶先的 SJF。另外 <a href="#q-u1-exam-4">1.6 考古變化 4</a> 也改自這題。</p>
+<div class="en-q">
+<p>Four processes arrive as follows.</p>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Arrival time</th>
+<th>Burst time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Calculate the average waiting time using (a) preemptive SJF (shortest-remaining-time-first) and (b) non-preemptive SJF.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　有到達時間時，每有新 process 到達就要重新比較：搶先的比「剩下的時間」，不搶先的要等目前這個跑完才挑。等待時間 ＝ 完成時間 − 到達時間 − burst。</p>
+<p><strong>詳解</strong>　(a) 搶先 SJF：</p>
+<ul>
+<li>0–1：只有 P1。</li>
+<li>時間 1：P2 到達，4 比 P1 剩下的 7 短，P2 搶走 CPU，1–5 跑 P2。</li>
+<li>時間 5：剩 P1（7）、P3（9）、P4（5），P4 最短，5–10 跑 P4。</li>
+<li>10–17 跑 P1，17–26 跑 P3。</li>
+</ul>
+<p>等待時間：P1 <span class="arithmatex">\({17-0-8=9}\)</span>、P2 <span class="arithmatex">\({5-1-4=0}\)</span>、P3 <span class="arithmatex">\({26-2-9=15}\)</span>、P4 <span class="arithmatex">\({10-3-5=2}\)</span>，平均 <span class="arithmatex">\({26/4=6.5}\)</span>。</p>
+<p>(b) 不搶先 SJF：時間 0 只有 P1，跑完 0–8；之後 P2（4）8–12、P4（5）12–17、P3（9）17–26。等待時間 P1 0、P2 7、P3 15、P4 9，平均 <span class="arithmatex">\({31/4=7.75}\)</span>。</p>
+<p><strong>答案</strong>：(a) 6.5；(b) 7.75。</p>
+</details>
+</div>
 <div class="viz" data-viz="sched" data-procs="P1 0 10 3, P2 0 1 1, P3 0 2 3, P4 0 1 4, P5 0 5 2" data-algo="rr" data-q="1" data-title="113 Q6a、101 Q1：切換成 FCFS、SJF、Priority 對照答案"></div>
 
 <div id="ex-101-q1"></div>
@@ -2649,6 +3003,55 @@ int main(void) {
 <li>Priority：<span class="arithmatex">\(\frac{6+0+16+18+1}{5}=\frac{41}{5}=8.2\)</span></li>
 </ul>
 <p><strong>SJF 最小（3.2）</strong>。</p>
+</div>
+<div class="vq" data-qid="v-101-q1">
+<div class="exq">
+<p><strong>變化題 101 Q1.</strong> 同樣是畫 Gantt chart、算 turnaround time，換成 quantum 2 的 RR 和 FCFS 比較。</p>
+<div class="en-q">
+<p>Four processes arrive at time 0 in the order P1, P2, P3, P4, with burst times 6, 3, 1, and 7.</p>
+<p>(a) Draw the Gantt chart for round robin (RR) with quantum = 2.</p>
+<p>(b) Calculate the turnaround time of each process under RR (quantum = 2) and under FCFS.</p>
+<p>(c) Which algorithm results in the smaller average turnaround time?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　RR：照順序每個跑 2 個單位，沒跑完的排到隊伍最後面。全部在時間 0 到達，turnaround time 就是完成時間。</p>
+<p><strong>詳解</strong>　(a) RR（quantum 2）：</p>
+<table>
+<thead>
+<tr>
+<th>時間</th>
+<th>0–2</th>
+<th>2–4</th>
+<th>4–5</th>
+<th>5–7</th>
+<th>7–9</th>
+<th>9–10</th>
+<th>10–12</th>
+<th>12–14</th>
+<th>14–17</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跑誰</td>
+<td>P1</td>
+<td>P2</td>
+<td>P3</td>
+<td>P4</td>
+<td>P1</td>
+<td>P2</td>
+<td>P4</td>
+<td>P1</td>
+<td>P4</td>
+</tr>
+</tbody>
+</table>
+<p>(b) RR：P1 14、P2 10、P3 5、P4 17，平均 <span class="arithmatex">\({46/4=11.5}\)</span>。FCFS：P1 6、P2 9、P3 10、P4 17，平均 <span class="arithmatex">\({42/4=10.5}\)</span>。</p>
+<p>(c) FCFS 比較小。RR 讓工作輪流，每個工作被切成好幾段，大家都拖到比較晚才做完；RR 的好處在 response time，不在 turnaround time。</p>
+<p><strong>答案</strong>：(b) RR 平均 11.5、FCFS 平均 10.5；(c) FCFS。</p>
+</details>
 </div>
 <h3 id="u1-fork">1.3 fork、wait、thread、pipe：程式會印出什麼</h3>
 <p>106、110 年各有一題 10% 的「這支 C 程式印出什麼」（<a href="#ex-106-q1">106 Q1</a>、<a href="#ex-110-q1">110 Q1</a>），考的是行程（process）和執行緒（thread）的系統呼叫。只要記住四條規則，就能一行一行追出答案。</p>
@@ -3019,6 +3422,25 @@ A = 100</code></pre>
 <li><code>value--</code> 印的是減之前的值（B 印 101），<code>++value</code> 印的是加之後的值（C 印 101）。</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-106-q1">
+<div class="exq">
+<p><strong>變化題 106 Q1.</strong> 同樣是 fork 加上 Pthreads，看 thread 改的變數，哪個 process 看得到。另外 <a href="#q-u1-exam-5">1.6 考古變化 5</a> 也改自這題。</p>
+<div class="en-q">
+<p>What would be the output of the following C program that uses the Pthreads API?</p>
+<pre class="code-ln"><code class="language-c"><span class="l" style="--i:0"><i>1</i>#include &lt;stdio.h&gt;</span><span class="l" style="--i:0"><i>2</i>#include &lt;stdlib.h&gt;</span><span class="l" style="--i:0"><i>3</i>#include &lt;unistd.h&gt;</span><span class="l" style="--i:0"><i>4</i>#include &lt;pthread.h&gt;</span><span class="l" style="--i:0"><i>5</i>#include &lt;sys/types.h&gt;</span><span class="l" style="--i:0"><i>6</i>#include &lt;sys/wait.h&gt;</span><span class="l" style="--i:0"><i>7</i></span><span class="l" style="--i:0"><i>8</i>int value = 5;</span><span class="l" style="--i:0"><i>9</i></span><span class="l" style="--i:0"><i>10</i>static void *runner(void *param)</span><span class="l" style="--i:0"><i>11</i>{</span><span class="l" style="--i:4"><i>12</i>value += 10;</span><span class="l" style="--i:4"><i>13</i>pthread_exit(0);</span><span class="l" style="--i:0"><i>14</i>}</span><span class="l" style="--i:0"><i>15</i></span><span class="l" style="--i:0"><i>16</i>int main(void)</span><span class="l" style="--i:0"><i>17</i>{</span><span class="l" style="--i:4"><i>18</i>pid_t pid = fork();</span><span class="l" style="--i:4"><i>19</i>if (pid == 0) {</span><span class="l" style="--i:8"><i>20</i>pthread_t tid;</span><span class="l" style="--i:8"><i>21</i>pthread_create(&amp;tid, NULL, runner, NULL);</span><span class="l" style="--i:8"><i>22</i>pthread_join(tid, NULL);</span><span class="l" style="--i:8"><i>23</i>printf("CHILD: value = %d\n", value);</span><span class="l" style="--i:4"><i>24</i>}</span><span class="l" style="--i:4"><i>25</i>else if (pid &gt; 0) {</span><span class="l" style="--i:8"><i>26</i>wait(NULL);</span><span class="l" style="--i:8"><i>27</i>printf("PARENT: value = %d\n", value);</span><span class="l" style="--i:4"><i>28</i>}</span><span class="l" style="--i:4"><i>29</i>return 0;</span><span class="l" style="--i:0"><i>30</i>}</span></code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<code>fork()</code> 之後父子是兩個 process，各有一份 <code>value</code>；thread 和建立它的 process 共用 <code>value</code>。所以子 process 的 thread 改的是子 process 那一份。<code>wait()</code> 讓父 process 等子 process 印完才印。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li><code>fork()</code> 後，子 process 的 <code>value</code> 是複製來的 5。子 process 建立 thread，thread 把同一個 process 的 <code>value</code> 加 10，變成 15；<code>pthread_join()</code> 等 thread 結束，再印出 15。</li>
+<li>父 process 的 <code>value</code> 是自己的那一份，沒有被改，還是 5；<code>wait(NULL)</code> 等子 process 結束後才印。</li>
+</ul>
+<p><strong>答案</strong>：先印 <code>CHILD: value = 15</code>，再印 <code>PARENT: value = 5</code>。</p>
+</details>
+</div>
 <div id="ex-110-q1"></div>
 
 <div class="admonition example">
@@ -3044,6 +3466,23 @@ A = 100</code></pre>
 </ul>
 <pre class="highlight"><code class="language-text">1:hello</code></pre>
 <p><strong>為什麼只有一行</strong>：echo 的輸出流進 pipe，被父行程讀走了，螢幕上只看得到父行程的 printf。這支程式也實際執行過，輸出就是 <code>1:hello</code>。</p>
+</div>
+<div class="vq" data-qid="v-110-q1">
+<div class="exq">
+<p><strong>變化題 110 Q1.</strong> 同樣是 pipe 接起父子兩個 process，這次父 process 一直讀到 EOF，再問少關一個寫端會怎樣。另外 <a href="#q-u1-exam-6">1.6 考古變化 6</a> 也改自這題。</p>
+<div class="en-q">
+<p>(a) What would be the output of the following C program?</p>
+<p>(b) What would happen if the parent process did not call <code>close(fd[1])</code>?</p>
+<pre class="code-ln"><code class="language-c"><span class="l" style="--i:0"><i>1</i>#include &lt;stdio.h&gt;</span><span class="l" style="--i:0"><i>2</i>#include &lt;unistd.h&gt;</span><span class="l" style="--i:0"><i>3</i>#include &lt;sys/types.h&gt;</span><span class="l" style="--i:0"><i>4</i>#include &lt;sys/wait.h&gt;</span><span class="l" style="--i:0"><i>5</i></span><span class="l" style="--i:0"><i>6</i>int main(void)</span><span class="l" style="--i:0"><i>7</i>{</span><span class="l" style="--i:4"><i>8</i>int fd[2];</span><span class="l" style="--i:4"><i>9</i>pipe(fd);</span><span class="l" style="--i:4"><i>10</i>pid_t pid = fork();</span><span class="l" style="--i:4"><i>11</i>if (pid == 0) {</span><span class="l" style="--i:8"><i>12</i>close(fd[0]);</span><span class="l" style="--i:8"><i>13</i>dup2(fd[1], 1);</span><span class="l" style="--i:8"><i>14</i>close(fd[1]);</span><span class="l" style="--i:8"><i>15</i>execl("/bin/echo", "echo", "one", "two", "three", (char *) 0);</span><span class="l" style="--i:8"><i>16</i>return 1;</span><span class="l" style="--i:4"><i>17</i>}</span><span class="l" style="--i:4"><i>18</i>close(fd[1]);</span><span class="l" style="--i:4"><i>19</i>dup2(fd[0], 0);</span><span class="l" style="--i:4"><i>20</i>close(fd[0]);</span><span class="l" style="--i:4"><i>21</i>char buf[128];</span><span class="l" style="--i:4"><i>22</i>int count = 0;</span><span class="l" style="--i:4"><i>23</i>while (scanf("%s", buf) == 1)</span><span class="l" style="--i:8"><i>24</i>count++;</span><span class="l" style="--i:4"><i>25</i>printf("%d words, last = %s\n", count, buf);</span><span class="l" style="--i:4"><i>26</i>wait(NULL);</span><span class="l" style="--i:4"><i>27</i>return 0;</span><span class="l" style="--i:0"><i>28</i>}</span></code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　子 process 把 stdout 接到 pipe 的寫端，再 exec echo，echo 印出的字就進了 pipe。父 process 把 stdin 接到 pipe 的讀端，用 <code>scanf</code> 一個字一個字讀，直到 EOF。EOF 要等 pipe 的「所有寫端」都關掉才會出現。</p>
+<p><strong>詳解</strong>　(a) echo 寫進 pipe 的是 one two three 加換行。父 process 的 <code>scanf("%s")</code> 每次讀一個字：one、two、three；第 4 次遇到 EOF（子 process 結束、寫端都關了），回傳的不是 1，迴圈結束。count 是 3，buf 裡是最後讀到的 three，所以印 <code>3 words, last = three</code>。</p>
+<p>(b) 父 process 自己還開著 pipe 的寫端，pipe 一直有一個寫端沒關，<code>scanf</code> 讀完 three 之後會一直等新的資料，等不到 EOF，程式卡住，什麼都不會印。</p>
+<p><strong>答案</strong>：(a) <code>3 words, last = three</code>；(b) 等不到 EOF，程式卡住。</p>
+</details>
 </div>
 <h3 id="u1-concept">1.4 練習：簡單觀念題</h3>
 <p>一兩句話就能回答的題目，確認名詞和觀念有沒有記對。題目照主題分組；選擇題按下選項就會對答案，問答題先寫在手寫板或紙上，再打開參考答案。</p>
