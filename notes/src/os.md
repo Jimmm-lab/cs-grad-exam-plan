@@ -3604,6 +3604,57 @@ for (int i = 0; i < 3; i++) {
 
     **詳解**　填空的答案是 **race**。恐龍書的定義是 several processes access and manipulate the same data concurrently and the outcome of the execution depends on the particular order in which the access takes place，跟 114 Q8(c) 的句子幾乎一樣。上面的表就是例子：counter 是 5，兩個 thread 都先讀到 5，各自加 1 寫回，結果是 6 不是 7，有一次更新不見了（lost update）。如果大家都只讀、沒有人改，順序就不影響結果，不會有 race condition。避免的方法是把存取共享資料的那段程式當成 critical section，一次只讓一個 process 進去（下面的 lock、semaphore）。
 
+<div class="vq" data-qid="v-114-q8c" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q8c.** 同樣是 race condition，實際把兩個 process 的指令交錯，看 counter 可能變成多少。
+
+<div class="en-q" markdown="1">
+
+The statements `counter++` and `counter--` are implemented in machine language as follows, where register1 and register2 are local CPU registers:
+
+```
+counter++:  register1 = counter
+            register1 = register1 + 1
+            counter = register1
+
+counter--:  register2 = counter
+            register2 = register2 - 1
+            counter = register2
+```
+
+A producer executes `counter++` and a consumer executes `counter--` concurrently, and the value of counter is initially 5.
+
+(a) What are all the possible final values of counter?
+
+(b) Give an interleaving that results in the value 4.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每個高階語句是三個步驟，兩個 process 的步驟可以任意交錯。最後的值取決於兩邊 load 到的是不是同一個舊值，以及誰最後 store。
+
+    **詳解**　(a) 可能是 4、5、6。
+
+    - 一個做完再做另一個：5 → 6 → 5，或 5 → 4 → 5，結果 5。
+    - 兩邊都先 load 到 5：producer 算出 6、consumer 算出 4，最後 store 的那一邊贏。consumer 最後寫就是 4，producer 最後寫就是 6。
+
+    (b) 例如：
+
+    1. producer：register1 = counter（5）
+    2. producer：register1 = register1 + 1（6）
+    3. consumer：register2 = counter（5）
+    4. consumer：register2 = register2 − 1（4）
+    5. producer：counter = register1（6）
+    6. consumer：counter = register2（4）
+
+    **答案**：(a) 4、5、6；(b) 兩邊都先讀到 5，consumer 最後寫回 4。
+
+</div>
+
 <div data-qid="u2-0-race" markdown="1">
 
 **觀念題 1.** x 一開始是 0。Thread 1 執行 `x = x + 1`，Thread 2 執行 `x = x * 2`，兩個都是「讀 x、算、寫回」三步，沒有 lock。最後 x 可能是哪些值？哪一個是 race condition 造成的？
@@ -3656,6 +3707,40 @@ for (int i = 0; i < 3; i++) {
 
     **詳解**　答案是 **critical-section**。critical-section problem 是：設計一套規則（protocol），讓共享資料的 process 合作，一次只有一個 process 在自己的 critical section 裡執行。任何解法都要滿足上面表格的三個條件。
 
+<div class="vq" data-qid="v-115-q1d" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 Q1d.** 同樣是 critical-section problem，改問程式裡各個區段叫什麼。
+
+<div class="en-q" markdown="1">
+
+Fill in the blanks: A segment of code in which a process may be accessing and updating data shared with at least one other process is called its \_\_\_\_\_\_ section. The code that a process executes to request permission to enter this section is called the \_\_\_\_\_\_ section.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　一個 process 的程式分成四段：entry section、critical section、exit section、remainder section。
+
+    **詳解**
+
+    ```
+    while (true) {
+        entry section
+            critical section
+        exit section
+            remainder section
+    }
+    ```
+
+    critical section 是存取共享資料的那一段；進去前先執行 entry section 申請許可，出來後執行 exit section 讓別人可以進去，其他的部分是 remainder section。原題的 critical-section problem，就是設計 entry、exit 這兩段的規則。
+
+    **答案**：critical、entry。
+
+</div>
+
 <div id="ex-113-q8b"></div>
 
 !!! example "113 Q8b（2%）"
@@ -3672,6 +3757,42 @@ for (int i = 0; i < 3; i++) {
     **怎麼解**　三個條件背成一串：mutual exclusion、progress、bounded waiting。題目給了前兩個，缺的是第三個。
 
     **詳解**　答案是 **bounded waiting**：一個 process 提出要進 critical section 的要求之後、真的進去之前，其他 process 能先進去的次數有上限，所以它不會一直被插隊、不會餓死。
+
+<div class="vq mcq" data-ans="2" data-qid="v-113-q8b" markdown="1">
+
+**變化題 113 Q8b.** 同樣是 critical-section 解法的三個條件，判斷一個寫法違反哪一個。
+
+<div class="en-q" markdown="1">
+
+Two processes P0 and P1 share a variable `turn`, initially 0. Process Pi (where j = 1 − i) executes:
+
+```
+while (true) {
+    while (turn != i)
+        ;   /* do nothing */
+    /* critical section */
+    turn = j;
+    /* remainder section */
+}
+```
+
+This solution guarantees mutual exclusion. Which other requirement does it violate?
+
+</div>
+
+1. Mutual exclusion
+2. Progress
+3. Bounded waiting
+4. None of them
+
+??? quiz "看答案"
+    **怎麼解**　這是「嚴格輪流」：一定要 P0、P1、P0、P1 交替進去。想想如果 P1 在 remainder section 裡待很久、根本不想進去，P0 想連續進兩次會怎樣。
+
+    **詳解**　P0 進出一次後把 turn 設成 1。如果 P1 正在 remainder section 做別的事，一直不進 critical section，turn 就一直是 1，P0 再想進去也進不去。critical section 明明空著，想進去的 P0 卻被一個不想進去的 process 擋住，違反 progress。bounded waiting 倒是成立：最多等對方進去一次。
+
+    **答案**：B（progress）。
+
+</div>
 
 <div data-qid="u2-0-cond" markdown="1">
 
@@ -4015,6 +4136,32 @@ signal(mutex);
 
     三種各在防什麼，見上面的說明；用 `test_and_set()` 做 lock 的寫法在 [2.0](#u2-0)。
 
+<div class="vq" data-qid="v-114-q6a" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q6a.** 同樣是解決 critical-section problem 的硬體做法，改問「關中斷」為什麼只適合單一處理器。另外 [2.5 考古變化 1](#q-u2-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Explain why disabling interrupts can solve the critical-section problem on a single-processor system, but is not a good solution on a multiprocessor system.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　單一處理器上，process 在 critical section 裡會被打斷，是因為中斷（例如 timer 讓排程器換人）。多處理器上，別的 CPU 本來就在同時執行。
+
+    **詳解**
+
+    - 單一處理器：修改共享變數前把中斷關掉，目前的指令序列就不會被搶先，別的 process 根本沒機會執行，自然不會同時進 critical section。
+    - 多處理器：關掉自己這顆 CPU 的中斷，其他 CPU 上的 process 照樣在跑，還是可能同時存取共享資料。要關掉所有 CPU 的中斷，得送訊息給每一顆處理器，很花時間，會拖慢每次進 critical section；系統時鐘如果靠中斷更新也會受影響。所以多處理器要用原題講的 `test_and_set()`、`compare_and_swap()` 這類原子指令。
+
+    **答案**：單一處理器關中斷就不會被搶先；多處理器上其他 CPU 照樣執行，關掉所有 CPU 的中斷又太慢。
+
+</div>
+
 <div class="mcq" data-ans="1" data-qid="u2-1-hw" markdown="1">
 
 **觀念題 8.** memory barrier（memory fence）的作用是什麼？
@@ -4066,6 +4213,37 @@ signal(mutex);
     - **mutex lock**：保護 critical section，`acquire()` 進去、`release()` 出來，一次只有一個人持有。
     - **semaphore**：一個整數計數器，`wait()` 減 1（不夠就等）、`signal()` 加 1。binary semaphore 可當 lock 用；counting semaphore 可以管理 $n$ 份資源或用來做先後順序。
     - **condition variable**：在 monitor（或搭配 mutex）中，讓 thread 等待某個**條件**成立（`wait()`），條件改變時由別人 `signal()` 叫醒。
+
+<div class="vq" data-qid="v-112-q5b" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q5b.** 同樣是 semaphore 的用途，實際用 counting semaphore 算算看。另外 [2.5 考古變化 2](#q-u2-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A counting semaphore S is initialized to 3 and is used to control access to a resource with three identical instances. Each of five processes executes `wait(S)`, uses the resource, and then executes `signal(S)`.
+
+(a) At most how many processes can be using the resource at the same time?
+
+(b) In an implementation where a negative value of S means that processes are waiting, suppose that S = −2 at some moment. How many processes are waiting on S?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　counting semaphore 的初值就是資源的個數。wait 減 1，結果小於 0 就要等；在允許負值的實作裡，負值的絕對值就是等待中的 process 數。
+
+    **詳解**　(a) 3 個。前三個 `wait(S)` 把 S 從 3 減到 0，都可以進去；第 4 個 `wait(S)` 之後 S 是 −1，要等。
+
+    (b) 2 個。S 是 −2 表示 S 的等待佇列裡有 2 個 process，例如五個都呼叫了 wait，三個在用、兩個在等。每有一個 `signal(S)`，S 加 1，喚醒一個等待中的 process。
+
+    初值是 1 的 semaphore（binary semaphore）就跟 mutex lock 一樣，一次只讓一個 process 進去。
+
+    **答案**：(a) 3 個；(b) 2 個。
+
+</div>
 
 <div class="mcq" data-ans="3" data-qid="u2-1-cv" markdown="1">
 
@@ -4150,6 +4328,30 @@ signal(mutex);
 
     **詳解**　高優先權的 process 在等一個被低優先權 process 持有的資源，而低優先權的又被中優先權的搶走 CPU，結果高優先權的被中優先權的擋住。發生的條件：有共享資源（lock）、搶先式的優先權排程、三個以上不同優先權的 process。解法是 priority inheritance：持有資源的低優先權 process 暫時繼承等待者的高優先權，用完資源再恢復。
 
+<div class="vq mcq" data-ans="2" data-qid="v-105-q1-1" markdown="1">
+
+**變化題 105 Q1(1).** 同樣是 priority inversion，選出解決它的那個方法。另外 [2.5 考古變化 3](#q-u2-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A low-priority process L holds a lock needed by a high-priority process H, while a medium-priority process M preempts L. Which technique solves this problem by temporarily raising L's priority to that of H until L releases the lock?
+
+</div>
+
+1. Aging
+2. Priority-inheritance protocol
+3. Round-robin scheduling
+4. Rate-monotonic scheduling
+
+??? quiz "看答案"
+    **怎麼解**　題目描述的就是 priority inversion：H 被比較低的 M 間接卡住。解法是讓拿著 lock 的 L 暫時借用 H 的 priority，M 就搶不走 CPU。
+
+    **詳解**　priority-inheritance protocol：正在使用 H 所需資源的 process（這裡是 L），暫時繼承等待者中最高的 priority，直到用完資源；放掉 lock 後恢復原本的 priority，H 拿到 lock 先跑。aging 是解決 starvation 的；round-robin、rate-monotonic 是排程演算法，不處理 lock 造成的反轉。1997 年的火星探測車 Mars Pathfinder 就遇到 priority inversion，打開 priority inheritance 才解決。
+
+    **答案**：B（priority-inheritance protocol）。
+
+</div>
+
 <div class="mcq" data-ans="3" data-qid="u2-more-pi" markdown="1">
 
 **觀念題 10.** 只有兩個 process：高優先權 H 和低優先權 L。L 拿著 lock，H 在等這把 lock。這是不是課本說的 priority inversion？
@@ -4222,6 +4424,48 @@ signal(mutex);
     - **progress**：沒有 process 在 critical section 裡、又有 process 想進去時，只有不在 remainder section 的 process 能參與決定下一個誰進去，而且這個決定不能無限期拖延。
     - **bounded waiting**：一個 process 提出要求之後、獲准進去之前，其他 process 能先進去的次數有上限。
 
+<div class="vq" data-qid="v-105-q1-3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q1(3).** 同樣是 critical-section 解法的三個條件，把 Peterson's solution 改錯一個地方，看哪個條件被破壞。另外 [2.5 考古變化 4](#q-u2-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Peterson's solution for two processes Pi and Pj (where j = 1 − i) is:
+
+```
+flag[i] = true;
+turn = j;
+while (flag[j] && turn == j)
+    ;
+/* critical section */
+flag[i] = false;
+/* remainder section */
+```
+
+Suppose that the second line is changed to `turn = i;`. Which requirement of the critical-section problem is violated? Give an execution sequence that shows it.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　原本的 `turn = j` 是「讓對方先」：兩個人同時想進去時，最後寫 turn 的那一方會讓步。改成設給自己以後，看看兩個人是不是都能通過 while。
+
+    **詳解**　違反 mutual exclusion：
+
+    1. P0：flag[0] = true，turn = 0。
+    2. P0 檢查「flag[1] && turn == 1」：flag[1] 還是 false，通過，進入 critical section。
+    3. P1：flag[1] = true，turn = 1。
+    4. P1 檢查「flag[0] && turn == 0」：turn 是 1，條件不成立，也通過，進入 critical section。
+
+    兩個 process 同時在 critical section 裡。原本的寫法在第 3 步會把 turn 設成 0，P1 的條件「flag[0] && turn == 0」成立，就會在 while 等。
+
+    **答案**：mutual exclusion（兩個 process 可以同時進 critical section）。
+
+</div>
+
 <div id="ex-104-q8-1"></div>
 
 !!! example "104 Q8(1)（6%）"
@@ -4256,6 +4500,42 @@ signal(mutex);
     3. **read–write lock**：`pthread_rwlock_rdlock()`、`pthread_rwlock_wrlock()`，可以很多人同時讀，但寫的時候只能一個人。資料讀多寫少時，比 mutex 更能讓大家同時進行。
 
     另外，**semaphore**（`sem_wait()`、`sem_post()`，計數器，可以管理 n 份資源或控制先後順序）屬於 POSIX 的 real-time 延伸（1003.1b，標頭檔是 `<semaphore.h>`），不在 Pthreads 標準裡，但大部分 UNIX 都有。有些參考答案把三種寫成 mutex、semaphore、condition variable，所以 semaphore 也要會。
+
+<div class="vq" data-qid="v-104-q8-1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q8(1).** 同樣是 Pthreads 的同步工具，改問 condition variable 正確的用法。
+
+<div class="en-q" markdown="1">
+
+A thread waits for a condition using Pthreads as follows:
+
+```
+pthread_mutex_lock(&mutex);
+while (a != b)
+    pthread_cond_wait(&cond_var, &mutex);
+pthread_mutex_unlock(&mutex);
+```
+
+(a) Why must the mutex be locked before calling `pthread_cond_wait()`?
+
+(b) Why is the condition checked in a `while` loop instead of an `if` statement?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　`pthread_cond_wait()` 做的事：放掉 mutex、讓這個 thread 去睡，被叫醒時再把 mutex 拿回來。被叫醒的時候，條件不一定還成立。
+
+    **詳解**　(a) 條件（a != b）是共享資料，檢查它的時候要有 mutex 保護。不然可能剛檢查完、還沒去睡，別的 thread 就改了資料並發出 signal，這個 signal 就漏掉了。`pthread_cond_wait()` 把「放開 mutex」和「開始等待」當成一個不可分割的動作，被叫醒後先重新拿到 mutex 才回來。
+
+    (b) 被 `pthread_cond_signal()` 叫醒，只代表條件可能變了；從被叫醒到重新拿到 mutex 之間，別的 thread 可能又把條件改回去，而且有些實作會有 spurious wakeup（沒有人 signal 也醒來）。所以醒來後要再檢查一次，用 while 迴圈，條件真的成立才往下做。
+
+    **答案**：(a) 保護條件的檢查，`pthread_cond_wait()` 會原子地放開 mutex 並開始等待；(b) 醒來時條件不一定成立，要用 while 再檢查。
+
+</div>
 
 <div data-qid="u2-more-cond" markdown="1">
 
@@ -4309,6 +4589,36 @@ signal(mutex);
     4. 補一句限制：2PL 保證 conflict serializable，但不保證不會死結。
 
     **詳解**　每個交易分兩個階段：先只拿 lock（growing），開始放 lock 之後就不能再拿（shrinking）。所有交易都這樣做，衝突的操作順序就會依照每個交易「拿到最後一把 lock」的時間（lock point）排好，所以結果等於依 lock point 順序一個一個執行，是 conflict serializable。
+
+<div class="vq" data-qid="v-104-q8-3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q8(3).** 同樣是 two-phase locking，改問它能不能避免死結。另外 [2.5 考古變化 5](#q-u2-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Does the two-phase locking protocol guarantee freedom from deadlock? If not, give an example using two transactions T0 and T1 and two data items A and B.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　two-phase locking 只規定「開始放 lock 之後就不能再拿」，沒有規定拿 lock 的順序。兩個交易各拿一把、再去要對方手上的那一把時，兩個都還在 growing phase，規則都沒有違反。
+
+    **詳解**　不保證。例如：
+
+    1. T0：lock-X(A)。
+    2. T1：lock-X(B)。
+    3. T0：lock-X(B)，B 在 T1 手上，T0 等。
+    4. T1：lock-X(A)，A 在 T0 手上，T1 等。
+
+    兩個交易都還在 growing phase，都遵守 two-phase locking，卻互相等待，死結。two-phase locking 保證的是 conflict serializability（交錯執行的結果等於某個依序執行的結果），不是沒有死結；要避免死結還要搭配別的方法，例如照固定順序拿 lock，或用 timestamp 的 wait-die、wound-wait。
+
+    **答案**：不保證；T0 拿 A 再要 B、T1 拿 B 再要 A，就死結了。
+
+</div>
 
 <div data-qid="u2-more-2pl" markdown="1">
 
@@ -5210,6 +5520,29 @@ Banker's algorithm 的想法：銀行只在「借出去之後，**仍然存在�
 
     **詳解**　答案是 **hold and wait**：一個 process 手上至少拿著一個資源，同時又在等別的 process 手上的資源（上面的英文定義）。
 
+<div class="vq" data-qid="v-114-q8d" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q8d.** 同樣是死結的條件，改問資源配置圖。
+
+<div class="en-q" markdown="1">
+
+Fill in the blank: If each resource type has exactly one instance, a \_\_\_\_\_\_ in the resource-allocation graph is both a necessary and a sufficient condition for a deadlock.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　資源配置圖裡，process 指向資源是「在要」，資源指向 process 是「被它拿著」。想想 circular wait 在圖上長什麼樣子。
+
+    **詳解**　每種資源只有一個 instance 時，圖上有 cycle 就一定死結（cycle 上的每個 process 都在等下一個人手上唯一的那個資源），沒有 cycle 就一定沒有死結。資源有多個 instance 時，cycle 只是必要條件，不一定死結，[101 Q2a 的變化題](#q-v-101-q2a)就是這種例子。
+
+    **答案**：cycle。
+
+</div>
+
 <div id="ex-101-q2a"></div>
 
 !!! example "101 Q2a（8%）"
@@ -5241,6 +5574,42 @@ Banker's algorithm 的想法：銀行只在「借出去之後，**仍然存在�
     - **circular wait**：有一群在等待的 process $P_0, P_1, \dots, P_n$，$P_0$ 等 $P_1$ 手上的資源、$P_1$ 等 $P_2$ 的、……、$P_n$ 等 $P_0$ 的，繞成一圈。
 
     四個要**同時**成立才可能死結，[3.0](#u3-0) 的表把每個條件對到「兩個人各拿一支筷子」的例子。
+
+<div class="vq" data-qid="v-101-q2a" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q2a.** 同樣是死結的條件，實際看一張資源配置圖：有 cycle，但是不是死結？
+
+<div class="en-q" markdown="1">
+
+A system has two resource types R1 and R2, each with two instances. The current state is:
+
+- P1 holds one instance of R2 and requests one instance of R1.
+- P2 holds one instance of R1.
+- P3 holds one instance of R1 and requests one instance of R2.
+- P4 holds one instance of R2.
+
+(a) Does the resource-allocation graph contain a cycle?
+
+(b) Is the system deadlocked? Explain.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先畫圖找 cycle。資源有多個 instance 時，有 cycle 不代表死結，要看有沒有 process 能做完、把資源放出來。
+
+    **詳解**　(a) 有：P1 → R1 → P3 → R2 → P1。P1 要 R1，R1 的一個 instance 在 P3 手上；P3 要 R2，R2 的一個 instance 在 P1 手上。
+
+    (b) 沒有死結。P2 和 P4 沒有在等任何資源，可以做完：P4 做完放出 R2 的一個 instance，給 P3；P3 做完放出 R1 和 R2；P2 做完也放出 R1。這樣 P1 也拿得到 R1，所有 process 都能做完。
+
+    mutual exclusion、hold and wait、no preemption 都成立，也有 cycle，但 R1、R2 還各有一個 instance 在 cycle 外面的 P2、P4 手上，P2、P4 做完就會放出來，所以大家不是永遠在等。
+
+    **答案**：(a) 有 cycle；(b) 沒有死結，P2、P4 做完放出資源後，所有 process 都能做完。
+
+</div>
 
 <div class="mcq" data-ans="3" data-qid="u3-1-fill" markdown="1">
 
@@ -5281,6 +5650,30 @@ circular wait 是一圈 process：$P_0$ 等 $P_1$ 手上的資源、$P_1$ 等 $P
     **怎麼解**　四個條件裡，只有一個本身就包含「拿著資源又在等」：circular wait 那一圈裡，每個 process 都拿著前一個人在等的資源、又在等下一個人手上的資源，這正是 hold and wait（上面的說明）。
 
     **詳解**　答案是 **circular wait**。圈上的每個 $P_i$ 都在等 $P_{i+1}$ 手上的資源（wait），而且拿著 $P_{i-1}$ 在等的資源（hold），所以 circular wait 成立時 hold and wait 一定成立。反過來不成立，所以課本說四個條件並不完全獨立。
+
+<div class="vq mcq" data-ans="2" data-qid="v-115-q1g" markdown="1">
+
+**變化題 115 Q1g.** 同樣是死結的必要條件，改問「一開始就把資源全部要齊」破壞的是哪一個。
+
+<div class="en-q" markdown="1">
+
+Requiring each process to request and be allocated all of its resources before it begins execution prevents deadlocks by ensuring that which necessary condition never holds?
+
+</div>
+
+1. Mutual exclusion
+2. Hold and wait
+3. No preemption
+4. Circular wait
+
+??? quiz "看答案"
+    **怎麼解**　一開始就把資源全部拿齊，process 執行的過程中還會不會「拿著一些、又在等別的」？
+
+    **詳解**　一開始就把資源全部拿齊，執行中就不會再等資源，hold and wait 不會成立。缺點：資源利用率低（很早就拿了、很晚才用），而且需要很多熱門資源的 process 可能一直湊不齊，發生 starvation。另一種做法是要新資源前，先把手上的全部放掉。
+
+    **答案**：B（hold and wait）。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u3-1-imply" markdown="1">
 
@@ -5330,6 +5723,35 @@ circular wait 是一圈 process：$P_0$ 等 $P_1$ 手上的資源、$P_1$ 等 $P
     1. **預防或避免（prevention／avoidance）**：保證系統永遠不會進入死結狀態。
     2. **偵測與復原（detection and recovery）**：允許死結發生，偵測到之後終止 process 或搶回資源。
     3. **忽略（ignore）**：假裝死結不會發生，Linux、Windows 等大多數 OS 採用這個做法，由開發者自行處理。
+
+<div class="vq" data-qid="v-115-q3a" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 Q3a.** 同樣是處理死結的方法，改問偵測到死結以後，怎麼用「終止 process」來恢復。另外 [3.5 考古變化 1](#q-u3-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+After a deadlock is detected, the system may recover by terminating processes.
+
+(a) Compare "abort all deadlocked processes" with "abort one process at a time until the deadlock cycle is eliminated".
+
+(b) List factors that may determine which process to abort.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　兩種做法的取捨：一次全部終止損失大但簡單；一次一個損失小，但每次都要重新檢查死結解開了沒。挑誰終止，就挑「代價最小」的。
+
+    **詳解**　(a) 全部終止：一定能解開死結，但代價大，所有 process 做到一半的工作都要重來。一次終止一個：損失比較小，但每終止一個就要再跑一次 deadlock-detection algorithm，看死結解開了沒，額外的開銷大。
+
+    (b) 可以考慮：process 的 priority；已經算了多久、還要多久才做完；用了哪些、多少資源（好不好搶回來）；還需要多少資源才能做完；總共要終止幾個 process；是互動式還是批次的。另外要避免每次都挑同一個 process（starvation），例如把它被 rollback 的次數也算進代價。
+
+    **答案**：(a) 全部終止代價大，一次終止一個要反覆執行偵測；(b) priority、已經執行和還要執行的時間、用了多少資源等。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u3-1-ignore" markdown="1">
 
@@ -5390,6 +5812,33 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
     - no preemption：申請不到時，強制釋放已持有的資源。
     - circular wait：所有資源類型編號，只能**依遞增順序**申請。
 
+<div class="vq" data-qid="v-112-q8a" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q8a.** 同樣是 deadlock prevention，證明「照資源編號申請」為什麼不會有 circular wait。另外 [3.5 考古變化 1](#q-u3-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Suppose that each resource type $R_i$ is assigned a unique integer ${F(R_i)}$, and every process must request resources in strictly increasing order of $F$. Prove that a circular wait cannot occur.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　反證法：假設有一個 circular wait，沿著圈把「拿著的」和「在要的」資源編號串起來，看會得到什麼。
+
+    **詳解**　假設有 circular wait：${P_0,P_1,\dots,P_n}$，$P_i$ 在等 $R_i$，而 $R_i$ 被 $P_{i+1}$ 拿著（$P_n$ 等的 $R_n$ 被 $P_0$ 拿著）。$P_{i+1}$ 拿著 $R_i$、又在要 $R_{i+1}$，照規則 ${F(R_i)\lt F(R_{i+1})}$。沿著圈走一圈：
+
+    $$F(R_0)\lt F(R_1)\lt\cdots\lt F(R_n)\lt F(R_0)$$
+
+    得到 ${F(R_0)\lt F(R_0)}$，矛盾。所以不會有 circular wait，也就不會死結。
+
+    **答案**：假設有 circular wait，編號會沿著圈一路變大再回到起點，得到 ${F(R_0)\lt F(R_0)}$ 的矛盾。
+
+</div>
+
 <div class="mcq" data-ans="3" data-qid="u3-1-prev" markdown="1">
 
 **觀念題 9.** 「申請不到新資源時，就把手上的資源全部放掉」這種破壞 no preemption 的做法，適合用在哪種資源？
@@ -5447,6 +5896,28 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
     4. 102 的後半句也要看：預防死結只要讓一個條件不成立就夠了。
 
     **詳解**　不一定。四個是**必要條件**（necessary conditions）：死結發生時一定四個同時成立；反過來，只有其中一個成立不會死結。例如只有 mutual exclusion：印表機一次只能一個人用，但大家用完就放，等的人遲早輪得到。就算四個都成立，如果資源有好幾份，也不一定死結（[觀念題 10](#q-u3-more-nec)）。所以 101 Q2(b) 答「不一定」，102 Q5(2) 答 **X**。102 的後半句也有問題：預防死結只要讓**一個**條件不成立就夠了（[3.1](#ex-112-q8a) 的 prevention），不必每個都克服。
+
+<div class="vq mcq" data-ans="2" data-qid="v-101-q2b" markdown="1">
+
+**變化題 101 Q2b.** 同樣是「必要條件、充分條件」的是非題，改問 unsafe state。
+
+<div class="en-q" markdown="1">
+
+True or false: An unsafe state is always a deadlocked state.
+
+</div>
+
+1. True (O)
+2. False (X)
+
+??? quiz "看答案"
+    **怎麼解**　safe 和 unsafe 是 avoidance 用的概念：safe 表示「保證能讓大家都做完」，unsafe 只表示「不能保證」。
+
+    **詳解**　safe state 一定沒有死結；unsafe state 只是可能走到死結，不一定已經死結。也就是說，死結的狀態是 unsafe state 的一部分。例如 unsafe 狀態下，如果 process 沒有真的申請到宣告的最大需求（提早放掉資源），系統還是能全部做完。banker's algorithm 的做法是不進入 unsafe state，因為進去以後作業系統就沒辦法保證不死結。
+
+    **答案**：X（False）。
+
+</div>
 
 <div class="mcq" data-ans="2" data-qid="u3-more-nec" markdown="1">
 
@@ -5528,6 +5999,47 @@ circular wait 的規則為什麼有效，是[單元 3 小考](#u3-quiz)的第 1 
     3. 點出實際的方法：資源有好幾份時用 Banker's algorithm（[3.0](#u3-0)）；每種資源只有一份時，可以在資源分配圖上加 claim edge，有 cycle 就不給（[猜題 2](#q-u3-bank-g2)）。
 
     **詳解**　prevention 事先用規則破壞四個必要條件之一，例如資源依編號申請（破壞 circular wait），系統根本不可能死結。avoidance 不限制申請方式，但要事先知道每個 process 最多需要多少資源；每次有人申請，就假裝先給它，看看是否仍然存在一個順序能讓所有 process 都做完（safe state），是才真的給，否則讓它等。
+
+<div class="vq" data-qid="v-107-q1-4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q1(4).** 同樣是 deadlock avoidance，用 banker's algorithm 判斷安全狀態，再看答應一個申請會不會變成不安全。另外 [3.5 考古變化 2](#q-u3-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A system has 12 identical tape drives and three processes.
+
+| Process | Maximum needs | Currently allocated |
+|---|---|---|
+| P0 | 10 | 5 |
+| P1 | 4 | 2 |
+| P2 | 9 | 2 |
+
+(a) Is the system in a safe state? If so, give a safe sequence.
+
+(b) If P2 requests one more tape drive and the request is granted, is the resulting state safe?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　Available ＝ 總數 − 已配置；Need ＝ Maximum − Allocated。找一個 Need ≤ Available 的 process，假設它做完、放回手上的磁帶機，一直重複，看能不能全部做完。
+
+    **詳解**　(a) Available ${=12-(5+2+2)=3}$。Need：P0 5、P1 2、P2 7。
+
+    - P1 需要 2，${2\le3}$，做完放回 2：Available 5。
+    - P0 需要 5，${5\le5}$，做完放回 5：Available 10。
+    - P2 需要 7，${7\le10}$，做完。
+
+    所以是安全狀態，safe sequence 是 P1、P0、P2。
+
+    (b) 給 P2 一台：Available 2，Need 變成 P0 5、P1 2、P2 6。P1 做完放回 2，Available 4；P0 要 5、P2 要 6，都大於 4，沒辦法保證做完，是 unsafe。所以 banker's algorithm 不會答應這個申請，P2 要先等。
+
+    **答案**：(a) 安全，safe sequence 是 P1、P0、P2；(b) 答應以後變成 unsafe，所以要讓 P2 等。
+
+</div>
 
 <div class="mcq" data-qid="u3-more-3" data-ans="4" markdown="1">
 
@@ -5637,6 +6149,39 @@ $${n(k-1)+1\le m}\quad\Rightarrow\quad\text{一定不會死結}$$
     - **n ≥ 6**：6 個 process 各拿 1 台時就死結。
 
     **一般公式**：m 份資源、n 個 process、每個最多需要 k 份，不會死結的條件是 $n(k-1)+1\le m$（每個人都只差一份時，還剩一份給某個人）。這題 $n\times1+1\le6$，$n\le5$。
+
+<div class="vq" data-qid="v-103-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q1.** 同樣是磁帶機和死結，這次每個 process 的最大需求不一樣。另外 [3.5 考古變化 3](#q-u3-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A system has three processes whose maximum needs for tape drives are 2, 3, and 4, respectively. Each process requests drives one at a time, and releases all of them when it finishes.
+
+(a) If there are 7 tape drives, can the system deadlock?
+
+(b) What if there are only 6 tape drives?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　最壞的情況是每個 process 都拿到「最大需求少一台」，大家都在等最後一台。如果這時候還剩至少一台，就一定有人能做完。
+
+    **詳解**　每個 process 都拿到最大需求 − 1 台時，總共是 ${(2-1)+(3-1)+(4-1)=6}$ 台。
+
+    (a) 7 台：最壞情況用掉 6 台，還剩 1 台，給誰都能讓那個 process 湊滿、做完、放回所有磁帶機，所以不會死結。
+
+    (b) 6 台：三個 process 分別拿 1、2、3 台，6 台全部用完，每個都還差一台，互相等待，會死結。
+
+    一般規則：最大需求分別是 $m_i$ 的 process 搶 $R$ 個資源，${\sum(m_i-1)\lt R}$ 就不會死結。原題是每個都要 2 台的特例：${n\lt6}$，也就是 ${n\le5}$。
+
+    **答案**：(a) 7 台不會死結；(b) 6 台可能死結。
+
+</div>
 
 <div class="mcq" data-qid="u3-more-1" data-ans="3" markdown="1">
 
@@ -5750,6 +6295,35 @@ $${n(k-1)+1\le m}\quad\Rightarrow\quad\text{一定不會死結}$$
     - 申請**第一支**，桌上還有兩支以上：給了之後桌上至少還有一支，還能讓某個拿著一支的人湊成兩支。
     - 申請**第一支**，桌上只剩一支：如果有人已經拿著兩支，他吃完會放回來，可以給；如果沒有人拿著兩支，把最後一支給出去，大家都只有一支、桌上沒了，就死結，所以不給。
 
+<div class="vq" data-qid="v-100-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q3.** 同樣是哲學家用餐，回到筷子放在兩人中間的版本，說明兩種避免死結的做法。另外 [3.5 考古變化 4](#q-u3-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+In the standard dining-philosophers problem (five philosophers, one chopstick between each pair of neighbors), explain why each of the following rules prevents deadlock.
+
+(a) At most four philosophers are allowed to sit at the table at the same time.
+
+(b) An odd-numbered philosopher picks up the left chopstick first and then the right one, while an even-numbered philosopher picks up the right chopstick first and then the left one.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　死結的樣子是「每個人都拿著一支、等下一支」。(a) 看筷子夠不夠讓這件事發生；(b) 看還會不會形成那個圈。
+
+    **詳解**　(a) 桌上最多 4 個人、筷子有 5 支：就算每個人都先拿起一支，也只用掉 4 支，還剩 1 支，鴿籠原理保證至少有一個人拿得到兩支。這個人吃完放下兩支，別人就能繼續，不會所有人都卡住。
+
+    (b) 不對稱的拿法破壞 circular wait：一定有相鄰的兩個人，第一支要拿的是同一支筷子（夾在兩人中間），搶輸的人兩手空空地等，不會形成「每人拿一支、等下一支」的圈。
+
+    **答案**：(a) 最多 4 人、5 支筷子，一定有人拿得到兩支；(b) 不對稱的拿法破壞 circular wait。
+
+</div>
+
 <div class="mcq" data-ans="2" data-qid="u3-more-phil" markdown="1">
 
 **觀念題 13.** 同一題的設定：5 位哲學家、5 支筷子放在中間。現在 P1、P2 各拿著 1 支，P3 拿著 2 支正在吃，桌上只剩 1 支。手上沒有筷子的 P4 申請第一支，照上面的規則能給嗎？
@@ -5823,6 +6397,35 @@ $${n(k-1)+1\le m}\quad\Rightarrow\quad\text{一定不會死結}$$
     - **wound-wait**：P1 老 → **P2 被 rollback**（wound），資源給 P1；P3 年輕 → **P3 等**。
 
     107 Q7(9) 的是非題「wait-die 是 preemptive 的死結預防方法」是**錯**的：wait-die 不搶別人的資源，搶的是 wound-wait。
+
+<div class="vq" data-qid="v-104-q8-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q8(2).** 同樣是 wait-die 和 wound-wait，改問被 rollback 的 process 為什麼要保留原本的 timestamp，以及哪個方法 rollback 比較多。另外 [3.5 考古變化 5](#q-u3-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+In both the wait-die and the wound-wait schemes, a rolled-back process restarts with its original timestamp.
+
+(a) Why does keeping the original timestamp prevent starvation?
+
+(b) Which scheme tends to cause more rollbacks? Why?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　timestamp 越小越老，兩種方法都是「老的優先」：老的不會被 rollback。想想重來時如果換成新的 timestamp，會不會一直當最年輕的。
+
+    **詳解**　(a) 被 rollback 的 process 保留原本的 timestamp，隨著時間過去、更老的 process 做完離開，它會變成系統裡最老的。最老的不會再被 rollback（wait-die 裡最老的只會等；wound-wait 裡最老的只會 wound 別人），所以最後一定做得完。如果每次重來都拿新的 timestamp，它永遠是最年輕的，可能一直被犧牲。
+
+    (b) wait-die 通常比較多。wait-die 裡，年輕的要老的手上的資源就 die；重來以後如果老的還沒放掉資源，再要一次又 die，可能 die 好幾次。wound-wait 裡，年輕的要老的資源只會等；被老的 wound 而重來以後，再要資源通常只是等老的用完，不會一直被 rollback。
+
+    **答案**：(a) 保留原本的 timestamp，遲早會變成最老的，就不會再被 rollback；(b) wait-die 的 rollback 通常比較多。
+
+</div>
 
 <div class="mcq" data-qid="u3-more-2" data-ans="1" markdown="1">
 
