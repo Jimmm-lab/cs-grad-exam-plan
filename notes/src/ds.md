@@ -2610,6 +2610,39 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
     - (d) Merge sort：**$O(n\log n)$**
     - (e) Heap sort：**$O(n\log n)$**
 
+<div class="vq" data-qid="v-115-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 Q9.** 同樣是五種排序的時間複雜度，改問最好的情況，以及什麼樣的輸入會達到。
+
+<div class="en-q" markdown="1">
+
+For each of the following sorting algorithms, state its best-case time complexity using Big-O notation, and describe an input that achieves it. Assume that the keys are distinct, and that bubble sort stops as soon as a pass makes no swaps.
+
+(a) Bubble sort (b) Insertion sort (c) Quick sort (d) Merge sort (e) Heap sort
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每一種都問自己：資料長什麼樣子時，這個演算法做最少的事？能不能少到只看每個元素一次？
+
+    **詳解**
+
+    - **(a) Bubble sort：$O(n)$**。輸入已經排好時，第一輪比較 $n-1$ 次、一次都沒交換，就停了。
+    - **(b) Insertion sort：$O(n)$**。輸入已經排好時，每個新元素只跟前一個比一次就停，共 $n-1$ 次比較。
+    - **(c) Quick sort：$O(n\log n)$**。每次 pivot 都剛好把陣列切成一半，遞迴樹有 $\log n$ 層，每層的 partition 加起來做 $O(n)$ 的事。
+    - **(d) Merge sort：$O(n\log n)$**。不管輸入長什麼樣子，都要切成一半、一層一層合併；就算已經排好，每一層合併還是要比較大約 $n/2$ 次，共 $\log n$ 層。
+    - **(e) Heap sort：$O(n\log n)$**。建 heap 是 $O(n)$，但之後每拿出一個最大值，換到根的元素都要往下 sift-down 大約 $\log n$ 層；鍵值都不同時省不掉。
+
+    只有 bubble sort 和 insertion sort 能利用「已經排好」做到線性時間。
+
+    **答案**：(a) $O(n)$；(b) $O(n)$；(c) $O(n\log n)$；(d) $O(n\log n)$；(e) $O(n\log n)$。
+
+</div>
+
 <div id="ex-113-q3"></div>
 
 !!! example "113 Q3（10%）"
@@ -2632,6 +2665,43 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
     | quick sort | **not stable** | partition 時跟遠處的元素交換。$2_a, 2_b, 1$ 用最後一個當 pivot，第一次 partition 就把 $2_a$ 換到最後，結果也是 $1, 2_b, 2_a$ |
     | merge sort | **stable** | 合併時兩邊相等，就先拿左半邊的 |
     | radix sort | **stable** | 每一輪都用穩定的方法分桶，否則上一輪排好的順序會被打亂（[2.4](#u2-4)） |
+
+<div class="vq" data-qid="v-113-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q3.** 同樣是判斷排序方法穩不穩定，換另外四種方法，不穩定的要舉例子。
+
+<div class="en-q" markdown="1">
+
+Indicate whether each of the following sorting algorithms is a stable sort or not: insertion sort, selection sort, shell sort (with gaps 2 and then 1), counting sort. For each one that is not stable, give a small input that shows it.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　穩定（stable）是說相同的鍵值，排完之後還保持原本的先後。看每種方法會不會讓一個元素「跳過」和它相等的元素。下面用 $2_a$、$2_b$ 標出兩個相同的 2，原本 $2_a$ 在前面。
+
+    **詳解**
+
+    | 演算法 | 穩定？ |
+    |---|---|
+    | insertion sort | **stable** |
+    | selection sort | **not stable** |
+    | shell sort | **not stable** |
+    | counting sort | **stable** |
+
+    - **insertion sort**：新的數只往前越過比它**大**的數，遇到相等的就停，不會跑到相同的數前面。
+    - **selection sort**：把最小的換到前面時，被換走的數一次跳很遠。例：$2_a,2_b,1$，第一步把 1 和 $2_a$ 交換，得到 $1,2_b,2_a$，兩個 2 的順序反了。
+    - **shell sort**：間隔大的時候，交換會跨過中間的數。例：$3,2_a,2_b,1$，gap 2 時 3 和 $2_b$ 交換、$2_a$ 和 1 交換，變成 $2_b,1,3,2_a$；gap 1 再排一次，得到 $1,2_b,2_a,3$。
+    - **counting sort**：數完每個鍵值有幾個之後，從輸入的**最後一個往前**一個一個放到輸出的位置，相同的鍵值放進去的順序跟原本一樣。
+
+    我用程式照上面的例子實際排過，結果一樣。
+
+    **答案**：insertion sort、counting sort 是 stable；selection sort、shell sort 不是。
+
+</div>
 
 !!! trap "陷阱"
     quick sort 的**最差**是 $O(n^2)$（已排序的資料、每次選到最大或最小當 pivot）。考最差複雜度時很多人寫成 $O(n\log n)$。
@@ -2686,6 +2756,69 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
 
     **(c) 詳解**　完全反過來的 **$n,n-1,\dots,1$**，任兩個數都是逆序對，共 $\binom n2$ 個，Swap **$\frac{n(n-1)}{2}$ 次**。也可以這樣看：第 i 個數要一路換到最前面，換 $i-1$ 次，$1+2+\cdots+(n-1)=\frac{n(n-1)}2$。
 
+<div class="vq" data-qid="v-112-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q2.** 同樣的 insertion sort，換一組輸入，除了 swap 次數，也算比較次數和隨機輸入的平均。另外 [2.8 考古變化 1](#q-u2-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+The pseudo code for the insertion sort is given as follows.
+
+```text
+for i = 2 to n do
+{
+   j = i;
+   while (j >= 2) and (a[j] < a[j-1]) do
+   {
+       Swap(a[j], a[j-1]);
+       j = j-1;
+   }
+}
+```
+
+(a) For the input 5, 1, 4, 2, 6, 3 (stored in a[1..6]), how many times is `Swap( )` executed?
+
+(b) How many times is the comparison `a[j] < a[j-1]` evaluated? (When `j >= 2` is false, the comparison is not evaluated.)
+
+(c) If the input is a random permutation of $\{1,2,\dots,n\}$, with all permutations equally likely, what is the expected number of `Swap( )` calls? Give its value for $n=6$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**
+
+    1. 每次 Swap 剛好消掉一對逆序（前面的比後面的大），所以 Swap 的次數 ＝ 逆序數。
+    2. 比較次數：每一輪 i，每次 Swap 前都比較一次；最後一次比較不成立才停，除非新的數一路換到 a[1]（那時是 `j >= 2` 不成立，不用比較）。
+    3. 隨機排列裡，任何一對數是逆序的機率都是 1/2。
+
+    **詳解**
+
+    | i | 新的數 | Swap | 比較 | 之後 |
+    |---|---|---|---|---|
+    | 2 | 1 | 1 | 1 | 1 5 4 2 6 3 |
+    | 3 | 4 | 1 | 2 | 1 4 5 2 6 3 |
+    | 4 | 2 | 2 | 3 | 1 2 4 5 6 3 |
+    | 5 | 6 | 0 | 1 | 1 2 4 5 6 3 |
+    | 6 | 3 | 3 | 4 | 1 2 3 4 5 6 |
+
+    **(a)** ${1+1+2+0+3=7}$ 次。逆序對是 (5,1)、(5,4)、(5,2)、(5,3)、(4,2)、(4,3)、(6,3)，也是 7 對。
+
+    **(b)** ${1+2+3+1+4=11}$ 次。i ＝ 2 時 1 一路換到 a[1]，迴圈因為 `j >= 2` 不成立而停，沒有多比一次；其他四輪都多比了一次不成立的比較。
+
+    **(c)** 一共有 $\binom n2$ 對數，每一對是逆序的機率是 1/2，期望值是
+
+    $$\frac12\binom n2=\frac{n(n-1)}4$$
+
+    $n=6$ 時是 ${30\div4=7.5}$ 次。我用程式把 6 個數的 720 種排列全部跑過，平均也是 7.5。
+
+    **答案**：(a) 7 次；(b) 11 次；(c) $\frac{n(n-1)}4$，$n=6$ 時 7.5 次。
+
+</div>
+
 <div class="viz" data-viz="insertion" data-nums="3,9,6,5,8,2" data-title="112 Q2 的數列：swap 次數 ＝ 逆序對數"></div>
 
 #### two-way insertion sort：往兩邊挪（102 Q3）
@@ -2737,6 +2870,51 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
     最後從 a[4] 開始繞一圈讀：27, 29, 31, 33, 35, 43，排好了。
 
     一共只挪了 $0+0+0+1+1+2=4$ 次；普通 insertion sort 要挪 $0+0+0+2+3+2=7$ 次（31 要讓 35、43 往右，29 要讓 31、35、43 往右，33 要讓 35、43 往右）。
+
+<div class="vq" data-qid="v-102-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q3.** 同樣是 two-way insertion sort，換一組輸入，算總共挪了幾次。
+
+<div class="en-q" markdown="1">
+
+Use the two-way insertion sort to sort the input 50, 20, 70, 60, 10, 30 into increasing order. As in the original question, the output array `a[0]`, …, `a[5]` is circular (the right position of `a[5]` is `a[0]`), the first element is put into `a[0]`, and room for each new element is made by shifting all smaller elements one step to the left or all larger elements one step to the right, whichever needs fewer shifts.
+
+Show the output array after each element is inserted. How many shifts are made in total, and how many would the simple insertion sort make?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每一步先數「比新的數小的有幾個」和「比它大的有幾個」，往少的那一邊挪。往左挪時，最左邊的數會繞到 a[5]、a[4]……這些格子。這組數字沒有兩邊一樣多的情況。
+
+    **詳解**
+
+    - 50：放在 a[0]。
+    - 20：小 0 個、大 1 個，往左挪 0 個：直接放在 50 左邊，也就是繞到 a[5]。
+    - 70：小 2 個、大 0 個，直接放在 50 右邊的 a[1]。
+    - 60：小 2 個（20、50）、大 1 個（70），往右挪：70 從 a[1] 挪到 a[2]，60 放進 a[1]。
+    - 10：小 0 個、大 4 個，直接放在 20 左邊的 a[4]。
+    - 30：小 2 個（10、20）、大 3 個（50、60、70），往左挪：10 從 a[4] 挪到 a[3]、20 從 a[5] 挪到 a[4]，30 放進 a[5]。
+
+    | 放入 | a[0] | a[1] | a[2] | a[3] | a[4] | a[5] |
+    |---|---|---|---|---|---|---|
+    | 50 | 50 | | | | | |
+    | 20 | 50 | | | | | 20 |
+    | 70 | 50 | 70 | | | | 20 |
+    | 60 | 50 | 60 | 70 | | | 20 |
+    | 10 | 50 | 60 | 70 | | 10 | 20 |
+    | 30 | 50 | 60 | 70 | 10 | 20 | 30 |
+
+    最後從 a[3] 開始繞一圈讀：10, 20, 30, 50, 60, 70。
+
+    總共挪了 ${0+0+1+0+2=3}$ 次。普通 insertion sort 每挪一次消掉一對逆序，這組輸入有 9 對逆序，要挪 9 次。我用程式照同樣的規則模擬過（也用它重算了原題，結果跟原題一樣）。
+
+    **答案**：最後的陣列是 50, 60, 70, 10, 20, 30（從 a[3] 開始讀）；two-way 挪 3 次，普通 insertion sort 挪 9 次。
+
+</div>
 
 ### 2.3 heap sort {#u2-3}
 
@@ -2803,6 +2981,61 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
 
     建 heap 要用 **bottom-up**（從 index 4 往前 sift-down），不是一個一個插入。兩種方法的結果可能不同；題目說的是 heap sort 的第一階段，就用 bottom-up。
 
+<div class="vq" data-qid="v-111-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q4.** 同樣是建 max heap，改成比較「一個一個插入」和「bottom-up」兩種建法。另外 [2.8 考古變化 2](#q-u2-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Build a max heap from the elements 4, 9, 2, 11, 7, 15, 13 in two ways:
+
+(a) Insert the elements one at a time, in the given order (each insertion sifts the new element up).
+
+(b) Bottom-up: put the elements into an array in the given order, then sift down from the last non-leaf node back to the root.
+
+Give the resulting array and the number of swaps for each method. Are the two heaps the same?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　陣列從 index 0 開始，index i 的孩子是 2i＋1、2i＋2，父親是 ⌊(i−1)/2⌋。(a) 新元素放在最後，比父親大就交換，一路往上。(b) 最後一個非葉節點是 index ⌊7/2⌋−1 ＝ 2，從 2、1、0 依序 sift-down（跟比較大的孩子交換，直到兩個孩子都比它小）。
+
+    **詳解**
+
+    **(a) 一個一個插入**：
+
+    | 插入 | 交換 | 之後的陣列 |
+    |---|---|---|
+    | 4 | 0 | 4 |
+    | 9 | 1 | 9, 4 |
+    | 2 | 0 | 9, 4, 2 |
+    | 11 | 2 | 11, 9, 2, 4 |
+    | 7 | 0 | 11, 9, 2, 4, 7 |
+    | 15 | 2 | 15, 9, 11, 4, 7, 2 |
+    | 13 | 1 | 15, 9, 13, 4, 7, 2, 11 |
+
+    結果是 **15, 9, 13, 4, 7, 2, 11**，交換 6 次。
+
+    **(b) bottom-up**：
+
+    | 處理 | 動作 | 之後的陣列 |
+    |---|---|---|
+    | index 2（2） | 孩子 15、13，和 15 交換 | 4, 9, 15, 11, 7, 2, 13 |
+    | index 1（9） | 孩子 11、7，和 11 交換 | 4, 11, 15, 9, 7, 2, 13 |
+    | index 0（4） | 孩子 11、15，和 15 交換；到 index 2，孩子 2、13，再和 13 交換 | 15, 11, 13, 9, 7, 2, 4 |
+
+    結果是 **15, 11, 13, 9, 7, 2, 4**，交換 4 次。
+
+    兩個都是合法的 max heap，但**不一樣**：建法不同，結果可能不同。bottom-up 的總時間是 $O(n)$，一個一個插入最壞是 $O(n\log n)$。我用程式照兩種方法建過，結果跟上面一樣。
+
+    **答案**：(a) 15, 9, 13, 4, 7, 2, 11，交換 6 次；(b) 15, 11, 13, 9, 7, 2, 4，交換 4 次；兩個不一樣。
+
+</div>
+
 <div class="viz" data-viz="heap" data-nums="14,4,19,2,18,7,17,9,16,13" data-sort="sort" data-title="111 Q4：建 heap 再做 heap sort"></div>
 
 <div id="ex-100-q5"></div>
@@ -2868,6 +3101,51 @@ max heap 的規則：**每個節點都比它的子節點大**，所以最大的�
 
     最後的陣列是 `[14, 8, 11, 7, 4, 10]`。
 
+<div class="vq" data-qid="v-100-q5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q5.** 同樣是判斷 max heap 和刪除最大值，改用陣列表示，再加一次插入。
+
+<div class="en-q" markdown="1">
+
+(a) Is the array [40, 25, 32, 18, 26, 30, 12] (a complete binary tree stored level by level) a max heap? Explain why.
+
+(b) Starting from the max heap [40, 26, 32, 18, 25, 30, 12], insert 35, and then delete the maximum element twice. Show the array after each operation.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　陣列從 index 0 開始，index i 的孩子是 2i＋1、2i＋2。max heap 要檢查每個節點都不小於它的孩子。插入：放在最後，往上換。刪除：拿走根，把最後一個搬到根，往下換（跟比較大的孩子交換）。
+
+    **詳解**
+
+    **(a) 不是**。index 1 的 25，孩子是 index 3 的 18 和 index 4 的 **26**，26 ＞ 25，違反 max heap 的條件。形狀（complete binary tree）沒有問題，問題在大小。
+
+    **(b)**
+
+    - **插入 35**：放在 index 7，父親是 index 3 的 18，交換；到 index 3，父親是 index 1 的 26，交換；到 index 1，父親 40 比較大，停。陣列是 **[40, 35, 32, 26, 25, 30, 12, 18]**。
+    - **第一次刪除**：拿走 40，最後的 18 搬到根。18 的孩子 35、32，和 35 交換；到 index 1，孩子 26、25，和 26 交換；到 index 3，沒有孩子了。陣列是 **[35, 26, 32, 18, 25, 30, 12]**。
+    - **第二次刪除**：拿走 35，最後的 12 搬到根。12 的孩子 26、32，和 32 交換；到 index 2，孩子只有 30，再交換。陣列是 **[32, 26, 30, 18, 25, 12]**。
+
+    最後的 heap 畫出來是：
+
+    ```text
+          32
+        /    \
+      26      30
+     /  \    /
+    18  25  12
+    ```
+
+    我用程式照同樣的步驟做過，每一步的陣列都一樣。
+
+    **答案**：(a) 不是，25 的孩子 26 比它大；(b) [40, 35, 32, 26, 25, 30, 12, 18] → [35, 26, 32, 18, 25, 30, 12] → [32, 26, 30, 18, 25, 12]。
+
+</div>
+
 <div class="viz" data-viz="heap" data-nums="33,20,14,8,4,10,11,7" data-sort="sort" data-title="100 Q5：heap sort 的前兩輪就是刪兩次最大值"></div>
 
 ### 2.4 radix sort {#u2-4}
@@ -2911,6 +3189,49 @@ LSD radix sort：從個位數開始，每一輪依該位數**穩定地**分到 0
     第二輪後是 **29, 642, 252, 73, 374, 284**。
 
     同一個桶子裡保持上一輪的順序，這就是 radix sort 每一輪都要用**穩定**方法的原因：十位數一樣的數，要靠上一輪排好的個位數決定先後。
+
+<div class="vq" data-qid="v-114-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q2.** 同樣是 radix sort，換一組三位數，再看如果從最高位開始排會怎樣。另外 [2.8 考古變化 3](#q-u2-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+The input elements for radix sort are 318, 52, 497, 126, 83, 245, 61. Assume the radix base is 10.
+
+(a) Using LSD radix sort (ones digit first), show the sequence after each pass.
+
+(b) Suppose the passes are done in the opposite order: hundreds digit first, then tens, then ones, each pass still distributing the elements into buckets stably. What is the final sequence? Is it sorted?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每一輪照某一位數放進 0～9 號桶子，再從 0 號桶依序收回來；同一個桶子裡保持上一輪的順序。52、83、61 當成 052、083、061，百位數是 0。
+
+    **詳解**
+
+    **(a)**
+
+    - 第一輪（個位）：1 號 61；2 號 52；3 號 83；5 號 245；6 號 126；7 號 497；8 號 318。→ **61, 52, 83, 245, 126, 497, 318**
+    - 第二輪（十位）：1 號 318；2 號 126；4 號 245；5 號 52；6 號 61；8 號 83；9 號 497。→ **318, 126, 245, 52, 61, 83, 497**
+    - 第三輪（百位）：0 號 52, 61, 83；1 號 126；2 號 245；3 號 318；4 號 497。→ **52, 61, 83, 126, 245, 318, 497**
+
+    **(b)**
+
+    - 百位：52, 83, 61, 126, 245, 318, 497
+    - 十位：318, 126, 245, 52, 61, 83, 497
+    - 個位：61, 52, 83, 245, 126, 497, 318
+
+    結果**沒有排好**：最後一輪決定了主要的順序，所以結果只照個位數排好。LSD radix sort 要從最低位開始，最後一輪才看最高位；而每一輪都要穩定，前幾輪排好的低位數才不會被打亂。
+
+    我用程式照兩種順序做過，每一輪的結果跟上面一樣。
+
+    **答案**：(a) 61, 52, 83, 245, 126, 497, 318 → 318, 126, 245, 52, 61, 83, 497 → 52, 61, 83, 126, 245, 318, 497；(b) 61, 52, 83, 245, 126, 497, 318，沒有排好。
+
+</div>
 
 <div class="viz" data-viz="radix" data-nums="642,374,73,29,284,252" data-title="114 Q2：每個數飛進桶子、再依序收回"></div>
 
@@ -2984,6 +3305,35 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
 
     最壞情況的比較次數就是樹高 $h$，每次比較至少花常數時間，所以任何比較排序在最壞情況下都需要 **$\Omega(n\lg n)$** 的時間。∎
 
+<div class="vq" data-qid="v-104-q1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q1.** 同樣用決策樹證明下界，改成在排好的陣列裡搜尋。另外 [2.8 考古變化 4](#q-u2-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Use a decision-tree argument to prove that any algorithm that searches a sorted array of $n$ elements, using only comparisons between the search key and array elements, needs at least $\lceil\log_2(n+1)\rceil$ comparisons in the worst case. Assume that each comparison has two outcomes and that the algorithm must report either the position of the key or that the key is absent. How many comparisons are needed in the worst case when $n=1000$?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　照原題的三步：(1) 把演算法畫成決策樹，數至少要幾片葉子；(2) 高度 $h$ 的二元樹最多 $2^h$ 片葉子；(3) 解出 $h$。
+
+    **詳解**
+
+    1. 決策樹的每個內部節點是一次比較，兩種結果各走一邊；每片葉子是一個答案。可能的答案有 $n+1$ 種：在第 1、2、…、$n$ 個位置，或不在陣列裡。每一種都必須回答得出來，所以至少有 $n+1$ 片葉子。
+    2. 最壞情況的比較次數就是樹的高度 $h$，而高度 $h$ 的二元樹最多有 $2^h$ 片葉子，所以 ${2^h\ge n+1}$。
+    3. 取對數：${h\ge\log_2(n+1)}$，$h$ 是整數，所以 ${h\ge\lceil\log_2(n+1)\rceil}$。∎
+
+    $n=1000$：${2^9=512<1001\le1024=2^{10}}$，至少要 **10** 次。binary search 最壞剛好比較 10 次，已經是最好的了。
+
+    **答案**：至少 $\lceil\log_2(n+1)\rceil$ 次；$n=1000$ 時 10 次。
+
+</div>
+
 <div id="ex-101-q7"></div>
 
 !!! example "101 Q7（10%）"
@@ -3009,6 +3359,28 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
     | quick sort | $O(n^2)$ | $O(n\lg n)$ |
 
     **(b) 詳解**　**不可能**。任何比較排序在最壞情況下都至少要做 $\lg(n!)=\Omega(n\lg n)$ 次比較（[104 Q1](#ex-104-q1) 的決策樹證明），$O(n)$ 比這個下界還低。除非它不是只靠比較（例如 radix sort 直接看每一位數字），那就不是題目說的比較排序。
+
+<div class="vq mcq" data-ans="2" data-qid="v-101-q7" markdown="1">
+
+**變化題 101 Q7.** 同樣是判斷一種「超快」的比較排序可不可能，改成給確切的數字。另外 [2.8 考古變化 5](#q-u2-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+True or false: Someone claims to have a comparison-based algorithm that sorts every input of 6 distinct numbers using at most 9 comparisons. This is possible.
+
+</div>
+
+1. True (O)
+2. False (X)
+
+??? quiz "看答案"
+    **怎麼解**　用決策樹算：6 個數有幾種排列？最多比較 9 次的決策樹，最多有幾片葉子？
+
+    **詳解**　6 個不同的數有 ${6!=720}$ 種排列，每一種都要排對，決策樹至少要有 720 片葉子。最多比較 9 次表示樹高最多 9，最多只有 ${2^9=512}$ 片葉子，比 720 少，一定有兩種排列走到同一片葉子、被排成同一個順序，其中一個就錯了。所以不可能。最壞情況至少要 ${\lceil\log_2720\rceil=10}$ 次比較。
+
+    **答案**：X（False）。
+
+</div>
 
 <div id="ex-105-q6-3"></div>
 
@@ -3062,6 +3434,45 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
     - **最好（105 Q6(3)）**：每次 pivot 剛好切成一半，$T(n)=2T(n/2)+cn$。遞迴樹每一層的工作加起來都是 $cn$，共 $\lg n$ 層，$T(n)=cn\lg n=$ **$O(n\lg n)$**。
     - **最壞（107 Q5(5)）**：每次 pivot 都是最大或最小（例如資料已經排好、每次選最後一個當 pivot），切成 $n-1$ 和 0 個，$T(n)=T(n-1)+cn=c(n+(n-1)+\cdots+1)=c\frac{n(n+1)}2=$ **$O(n^2)$**。
 
+<div class="vq" data-qid="v-105-q6-3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q6(3).** 同樣是 quicksort 的最好和最壞情況，改成實際數比較次數。另外 [2.8 考古變化 6](#q-u2-exam-6) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Quicksort uses the last element of each subarray as the pivot and partitions with the Lomuto scheme, which compares the pivot with every other element of the subarray exactly once.
+
+(a) How many comparisons are made when sorting the already-sorted input 1, 2, …, 10?
+
+(b) For $n=7$, what is the smallest possible number of comparisons? Check that the input 1, 3, 2, 6, 5, 7, 4 achieves it.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　大小為 $m$ 的子陣列做一次 partition，要比較 $m-1$ 次。最壞是每次都切成 $m-1$ 和 0；最好是每次 pivot 都是中位數，切成兩半。
+
+    **詳解**
+
+    **(a)** 已經排好時，最後一個永遠是最大的，每次只切掉 pivot 自己：
+
+    $$9+8+7+\cdots+1=\frac{9\times10}2=45$$
+
+    **(b)** 每次都切成一樣大時最少：$C(1)=0$，$C(3)=2+2C(1)=2$，${C(7)=6+2C(3)=10}$。用 1, 3, 2, 6, 5, 7, 4 跑一次：
+
+    - pivot 4：比較 6 次，比 4 小的 1, 3, 2 留在左邊，陣列變成 1, 3, 2, **4**, 5, 7, 6。
+    - 左邊 1, 3, 2，pivot 2：比較 2 次，變成 1, **2**, 3。
+    - 右邊 5, 7, 6，pivot 6：比較 2 次，變成 5, **6**, 7。
+
+    共 ${6+2+2=10}$ 次。我用程式把 7 個數的 5040 種排列全部跑過，最少 10 次、最多 21 次（就是已經排好的情況）。
+
+    **答案**：(a) 45 次；(b) 10 次。
+
+</div>
+
 <div id="ex-106-q9"></div>
 
 !!! example "106 Q9（10%）"
@@ -3086,6 +3497,43 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
     跟最好情況的 $T(n)=2T(n/2)+\Theta(n)$ 幾乎一樣，所以結果還是 **$\Theta(n\lg n)$**。
 
     **直覺**：切得差的那一層只多花 $\Theta(n)$，下一層切得好時就把它吸收掉了。層數大約多一倍、常數變大，但不會變成 $n^2$。
+
+<div class="vq" data-qid="v-106-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 106 Q9.** 同樣是 quicksort 遇到故意挑 pivot 的對手，改成「兩次最差、一次最好」，再看最差的次數太多會怎樣。另外 [2.8 考古變化 7](#q-u2-exam-7) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+(a) Analyze the behavior of QUICKSORT when an adversary picks the worst possible splitter twice, then the best possible splitter once, and keeps repeating this pattern. What running time is induced?
+
+(b) What if, instead, the adversary picks the worst splitter for the first $n/2$ levels of recursion, and the best splitter after that?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　照原題的方法：把連續的幾層合在一起看，算這幾層總共做多少事、問題變成多大。
+
+    **詳解**
+
+    **(a)** 一次「最差、最差、最好」：partition 的工作是 $n$、$n-1$、$n-2$，合起來大約 $3n$；做完之後剩下兩個大約 $n/2$ 的問題。所以
+
+    $$T(n)=2T(n/2)+\Theta(n)$$
+
+    跟 merge sort 一樣，是 **$\Theta(n\log n)$**，只是常數大約變成 3 倍。最差的切法只要隔幾次就被一次好的切法打斷，就不會變成 $n^2$。我用程式照這個規則算到 $n=2^{20}$，$T(n)/(n\log_2n)$ 一直小於 3。
+
+    **(b)** 前 $n/2$ 層每層只切掉一個元素，這些層的工作是
+
+    $$n+(n-1)+\cdots+\left(\frac n2+1\right)\approx\frac38n^2$$
+
+    光是這一段就是 **$\Theta(n^2)$**，之後剩下的 $n/2$ 個元素再好好切，也只是 $O(n\log n)$，不影響結果。
+
+    **答案**：(a) $\Theta(n\log n)$；(b) $\Theta(n^2)$。
+
+</div>
 
 #### 解遞迴式：一層一層展開（106 Q8）
 
@@ -3117,6 +3565,39 @@ $$h\ge\lg(n!)\ge\frac n2\lg\frac n2=\Omega(n\log n)$$
     答案 $T(n)=\frac{3n}{2}-2$，用 $m$ 寫是 $3\cdot2^{m-1}-2$。$n=2,4,8,16$ 時分別是 1、4、10、22。
 
     這條遞迴式是「**同時找最大值和最小值**」要比較幾次：把資料切兩半，各自找出最大、最小，再比 2 次合併（兩個最大比一次、兩個最小比一次）；只剩 2 個數時比 1 次就知道誰大誰小。總共 $\frac{3n}2-2$ 次，比分開找最大、最小的 $2n-2$ 次少。
+
+<div class="vq" data-qid="v-106-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 106 Q8.** 同樣是 $n=2^m$ 的遞迴式求封閉式，改成每次分成 4 個子問題。
+
+<div class="en-q" markdown="1">
+
+Assuming $n=2^m$, write out the closed-form solution for the recurrence relation
+
+$$T(n)=\begin{cases}1 & \text{for } n=1,\\ 4T(n/2)+n & \text{for } n>1.\end{cases}$$
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　一層一層展開，找出第 $k$ 層的樣子，代到 $n/2^k=1$ 為止。
+
+    **詳解**
+
+    $$\begin{aligned}T(n)&=4T(n/2)+n\\&=16T(n/4)+2n+n\\&=64T(n/8)+4n+2n+n\\&\;\;\vdots\\&=4^kT(n/2^k)+n(2^k-1)\end{aligned}$$
+
+    代 $2^k=n$：$4^k=n^2$、$T(1)=1$，所以
+
+    $$T(n)=n^2+n(n-1)=2n^2-n$$
+
+    用 $m$ 寫是 ${2\cdot4^m-2^m}$。代回去看：$T(2)=4\cdot1+2=6=2\cdot4-2$；$T(4)=4\cdot6+4=28=2\cdot16-4$。我用程式算到 $n=2^{11}$，都符合這個公式。
+
+    **答案**：$T(n)=2n^2-n$（也就是 $2\cdot4^m-2^m$）。
+
+</div>
 
 #### 觀念小考
 
