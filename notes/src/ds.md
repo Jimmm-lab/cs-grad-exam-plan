@@ -9783,6 +9783,47 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
 
     合起來 $2+1+2=5$，就是 (a) 列出來的 5 個。這個數列是 Catalan 數。
 
+<div class="vq" data-qid="v-114-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q4.** 同樣是 Catalan 數的遞迴，改成數 $n$ 個節點的二元樹有幾種形狀。另外 [6.6 考古變化 1](#q-u6-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Let $b(n)$ denote the number of structurally different binary trees with $n$ nodes, where $b(0)=1$ counts the empty tree.
+
+(a) Give a recurrence relation for $b(n)$, $n\ge1$.
+
+(b) Compute $b(4)$.
+
+(c) Explain why $b(n)$ is equal to $p(n)$, the number of valid strings of $n$ pairs of parentheses in the original question.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題「`(A)B` 拆開」一樣：二元樹拿掉根之後，剩下左子樹和右子樹，兩邊的節點數加起來是 $n-1$。
+
+    **詳解**
+
+    **(a)** 左子樹有 $k$ 個節點（$b(k)$ 種）、右子樹有 $n-1-k$ 個（$b(n-1-k)$ 種），兩邊獨立選：
+
+    $$b(n)=\sum_{k=0}^{n-1}b(k)\,b(n-1-k)$$
+
+    **(b)** $b(0)=1$、$b(1)=1$、$b(2)=2$、$b(3)=5$，
+
+    $$\begin{aligned}b(4)&=b(0)b(3)+b(1)b(2)\\&\quad+b(2)b(1)+b(3)b(0)\\&=5+2+2+5=14\end{aligned}$$
+
+    **(c)** 兩邊是同一個遞迴式、同樣的初始值 $b(0)=p(0)=1$，所以每一項都相等。也可以直接對應：左子樹 L、右子樹 R 的樹，對應括號字串 `(L)R`，其中 L、R 是兩棵子樹各自對應的字串。這是一對一的對應。
+
+    我用程式把 4 個節點的二元樹全部列出來，剛好 14 種。
+
+    **答案**：(a) $b(n)=\sum_{k=0}^{n-1}b(k)\,b(n-1-k)$；(b) $b(4)=14$；(c) 同一個遞迴式和初始值，左子樹 L、右子樹 R 對應字串 (L)R。
+
+</div>
+
 <div id="ex-111-q2"></div>
 
 !!! example "111 Q2（10%）"
@@ -9812,6 +9853,40 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
 
     答案：AXXX **1** 個、BXXX **1** 個、CXXX **3** 個、DXXX **5** 個，共 10 個。
 
+<div class="vq" data-qid="v-111-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q2.** 同樣是 stack 能產生哪些輸出，改成給 5 個數的序列，判斷可不可能，可能的要寫出 push、pop 的順序。另外 [6.6 考古變化 2](#q-u6-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+The numbers 1, 2, 3, 4, 5 are pushed onto a stack in this order, and POP operations may be performed at any time. For each output sequence below, decide whether it is possible. If it is, give the sequence of operations, writing u for PUSH and o for POP.
+
+(a) 3 2 5 4 1 (b) 3 1 2 5 4 (c) 4 5 3 2 1 (d) 2 5 3 1 4
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　照輸出一個一個模擬：要輸出 $x$，就先把還沒 push 的數 push 到 $x$ 為止，這時 $x$ 必須在 stack 的最上面才能 pop；如果 $x$ 已經在 stack 裡、但不在最上面，就不可能。
+
+    **詳解**
+
+    - **(a) 可能**：push 1、2、3，pop 3、pop 2；push 4、5，pop 5、pop 4、pop 1。操作是 `uuuoouuooo`。
+    - **(b) 不可能**：輸出 3 之後，stack 裡是 1、2（2 在上面），下一個要輸出 1，但 1 被 2 壓著。
+    - **(c) 可能**：push 1、2、3、4，pop 4；push 5，pop 5；再 pop 3、2、1。操作是 `uuuuouoooo`。
+    - **(d) 不可能**：輸出 2（push 1、2，pop 2），輸出 5（push 3、4、5，pop 5），這時最上面是 4，要輸出的 3 被 4 壓著。
+
+    判斷的規則：不可能的序列裡，一定有某三個數 $i\lt j\lt k$ 依「$k$、$i$、$j$」的順序出現（先出大的，再出最小的，再出中間的）。(b) 的 3、1、2，(d) 的 5、3、4 都是這種樣子。
+
+    我用程式模擬過這四個序列，結果一樣。
+
+    **答案**：(a) 可能，uuuoouuooo；(b) 不可能；(c) 可能，uuuuouoooo；(d) 不可能。
+
+</div>
+
 <div class="viz" data-viz="stack" data-input="ABCD" data-output="CABD" data-title="111 Q2：CABD 為什麼不可能（改成 CBDA 看看做得到的）"></div>
 
 <div id="ex-102-q1-3"></div>
@@ -9839,6 +9914,42 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
     - (D) 321：uuuooo（三個都 push 再 pop 三次），做得到。
 
     答案 **C**。3 個數一共 $3!=6$ 種排列，做得到的是 $C_3=5$ 種，只有 312 做不到。
+
+<div class="vq" data-qid="v-102-q1-3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q1(3).** 同樣用 u 表示 push、o 表示 pop，改成給操作字串，判斷合不合法、輸出是什麼。
+
+<div class="en-q" markdown="1">
+
+In a stack structure, let u denote a push operation and o denote a pop operation. The input sequence is 1234. For each operation string below, give the output sequence, or say that the string is invalid because it pops from an empty stack.
+
+(A) uuouoouo (B) uoouuouo (C) uuuoouoo (D) uuooouuo
+
+How many valid operation strings consisting of 4 pushes and 4 pops are there?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　照字串一步一步做：u 就把下一個數 push 進去，o 就 pop 最上面的數輸出。任何時候 o 的個數超過 u 的個數，就是從空的 stack pop，不合法。
+
+    **詳解**
+
+    - **(A)** push 1、push 2、pop **2**、push 3、pop **3**、pop **1**、push 4、pop **4** → 輸出 **2314**。
+    - **(B)** push 1、pop **1**、再 pop 時 stack 是空的 → **不合法**。
+    - **(C)** push 1、2、3，pop **3**、pop **2**，push 4、pop **4**、pop **1** → 輸出 **3241**。
+    - **(D)** push 1、2，pop **2**、pop **1**，再 pop 時 stack 是空的 → **不合法**。
+
+    合法的字串要滿足：從頭讀到任何位置，u 的個數都不少於 o 的個數，最後各 4 個。這種字串的個數是 Catalan 數 ${C_4=\frac15\binom84=14}$，也就是原題說的「4 個數一共 14 種輸出」。
+
+    我用程式把 $2^8$ 種字串全部試過，合法的剛好 14 個。
+
+    **答案**：(A) 2314；(B) 不合法；(C) 3241；(D) 不合法；合法的字串共 14 個。
+
+</div>
 
 <div class="viz" data-viz="stack" data-input="123" data-output="312" data-title="102 Q1(3)：312 為什麼做不到（改成 231 看看做得到的）"></div>
 
@@ -9868,6 +9979,49 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
     $$\begin{aligned}g(5,5)&=g(4,5)+g(5,0)\\&=g(2,5)+1\\&=g(1,5)+g(2,3)+1\\&=1+2+1=4\end{aligned}$$
 
     其中 $g(4,5)=g(3,5)=g(2,5)$，因為 4 元、3 元都沒有。這就是經典的**硬幣找零（coin change）**組合數。
+
+<div class="vq" data-qid="v-112-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q4.** 同樣是用郵票湊出金額，改成「貼的順序不同算不同」，跟原題不計順序比較。另外 [6.6 考古變化 3](#q-u6-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Stamps of 1, 2 and 3 dollars are available. Let $f(j)$ be the number of ways to stick stamps in a row on an envelope so that the total is exactly $j$ dollars, where the order matters (so 1 + 2 and 2 + 1 are different).
+
+(a) Give a recurrence relation for $f(j)$, together with the initial values.
+
+(b) Compute $f(5)$.
+
+(c) How many ways are there to make 5 dollars if the order does not matter, as in the original question?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　有順序時看「最後一張」：最後一張是 1、2 或 3 元，前面要湊 $j-1$、$j-2$ 或 $j-3$ 元。沒有順序時要避免重複計算，所以原題用 $g(i,j)$ 限制「只用前 $i$ 種郵票」。
+
+    **詳解**
+
+    **(a)**
+
+    $$f(j)=f(j-1)+f(j-2)+f(j-3)$$
+
+    初始值 $f(0)=1$（什麼都不貼也是一種），$j<0$ 時 $f(j)=0$。
+
+    **(b)** $f(1)=1$、$f(2)=2$、$f(3)=1+1+2=4$、$f(4)=4+2+1=7$、
+
+    $$f(5)=7+4+2=13$$
+
+    **(c)** 不計順序只有 **5 種**：3＋2、3＋1＋1、2＋2＋1、2＋1＋1＋1、1＋1＋1＋1＋1。也就是原題的 $g(3,5)$。有順序時同一組郵票的不同排列都分開算，例如 3＋2 和 2＋3 是兩種，所以多很多。
+
+    我用程式把所有排法列出來，有順序的 13 種，不計順序的 5 種。
+
+    **答案**：(a) $f(j)=f(j-1)+f(j-2)+f(j-3)$，$f(0)=1$；(b) $f(5)=13$；(c) 5 種。
+
+</div>
 
 <div id="ex-113-q4"></div>
 
@@ -9921,6 +10075,51 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
 
     - **(a)** $d(3)=d(2)+4d(1)+2d(0)$，也就是 $5+4+2=$ **11**
     - **(b)** $a=1$、$b=4$、$c=2$
+
+<div class="vq" data-qid="v-113-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q4.** 同樣是 $2\times m$ 的方塊有幾種切法，改用 $1\times2$ 骨牌和 $2\times2$ 方塊，找遞迴式。另外 [6.6 考古變化 4](#q-u6-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A board of height 2 and width $m$ ($2\times m$) is to be covered, without overlapping, by $1\times2$ dominoes (placed vertically or horizontally) and $2\times2$ squares. Let $t(m)$ be the number of ways, with $t(0)=1$.
+
+(a) Find $t(1)$, $t(2)$ and $t(3)$.
+
+(b) Give a recurrence relation $t(m)=a\cdot t(m-1)+b\cdot t(m-2)$ for $m\ge2$, and compute $t(5)$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣看最右邊怎麼結束：最右邊那一行的兩格，被哪些塊蓋住？
+
+    **詳解**
+
+    最右邊只有三種結束方式：
+
+    - 一個直的骨牌蓋住最右一行 → 左邊剩 $2\times(m-1)$：$t(m-1)$ 種。
+    - 最右兩行由兩個橫的骨牌上下疊著蓋住 → 左邊剩 $2\times(m-2)$。
+    - 最右兩行由一個 $2\times2$ 方塊蓋住 → 左邊也剩 $2\times(m-2)$。
+
+    最右一行的上面那格如果被橫的骨牌蓋住，下面那格就只能也用橫的骨牌，所以沒有別的情況。
+
+    **(a)** $t(1)=1$（一個直的）；$t(2)=3$（兩個直的、兩個橫的、一個方塊）；$t(3)=t(2)+2t(1)=5$。
+
+    **(b)** $a=1$、$b=2$：
+
+    $$t(m)=t(m-1)+2t(m-2)$$
+
+    $t(4)=5+2\cdot3=11$，$t(5)=11+2\cdot5=$ **21**。一般式是 $t(m)=\frac{2^{m+1}+(-1)^m}3$。
+
+    我用程式把 $m=1$ 到 6 的所有蓋法暴力列舉出來，個數是 1、3、5、11、21、43，跟遞迴式一樣。
+
+    **答案**：(a) 1、3、5；(b) $t(m)=t(m-1)+2t(m-2)$，$t(5)=21$。
+
+</div>
 
 113 Q4 的三種結束方式畫出來（同一個顏色的三格是一個 L 形，單獨一格的綠色是正方形）：
 
@@ -10156,6 +10355,46 @@ $C_n=\frac{1}{n+1}\binom{2n}{n}$：1, 1, 2, 5, 14, 42, …，遞迴 $C_n=\sum_{k
     $$\begin{aligned}&N[i][j]=\\&m\text{ 偶數：}\begin{cases}m^2+i & j=m\\ m^2+2m-j & i=m\end{cases}\\[4pt]&m\text{ 奇數：}\begin{cases}m^2+j & i=m\\ m^2+2m-i & j=m\end{cases}\end{aligned}$$
 
     其中 $m=\max(i,j)$。對角線上的格子 $(m,m)$ 兩種寫法都是 $m^2+m$。代幾格看看：$N[0][2]$（$m=2$，$j=m$）$=4+0=4$；$N[2][0]$（$i=m$）$=4+4-0=8$；$N[3][3]=9+3=12$；$N[0][3]$（$j=m$）$=9+6-0=15$，都跟表一樣。
+
+<div class="vq" data-qid="v-113-q2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 113 Q2.** 同樣的蛇形陣列，反過來問：某個數字放在哪一格。另外 [6.6 考古變化 5](#q-u6-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+The two-dimensional array $N$ stores the nonnegative integers in the same pattern as in the original question: $N[0][0]=0$, $N[1][0]=1$, $N[1][1]=2$, $N[0][1]=3$, $N[0][2]=4$, $N[1][2]=5$, and so on.
+
+(a) In which cell $N[i][j]$ is the number 40 stored?
+
+(b) In which cell is the number 57 stored?
+
+(c) Describe a general method to find the cell of a number $v$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　原題的規律：$m=\max(i,j)$ 的那一圈 L 形，放的是 $m^2$ 到 $m^2+2m$。$m$ 是偶數時從 $N[0][m]$ 開始往下走到 $N[m][m]$，再往左走到 $N[m][0]$；$m$ 是奇數時從 $N[m][0]$ 往右走到 $N[m][m]$，再往上走到 $N[0][m]$。反過來找：先找 $v$ 在哪一圈，再看它是這一圈的第幾個。
+
+    **詳解**
+
+    **(a)** ${6^2=36\le40\le48}$，在 $m=6$ 那一圈，是第 ${t=40-36=4}$ 個（從 0 算）。$m$ 是偶數，從 $N[0][6]$ 往下走 4 格：**$N[4][6]$**。
+
+    **(b)** ${7^2=49\le57\le63}$，$m=7$，${t=57-49=8}$。$m$ 是奇數：$N[7][0]$ 到 $N[7][7]$ 是第 0～7 個，第 8 個是從 $N[7][7]$ 往上一格：**$N[6][7]$**。
+
+    **(c)** $m=\lfloor\sqrt v\rfloor$，$t=v-m^2$（$0\le t\le2m$）：
+
+    - $m$ 偶數：$t\le m$ 時是 $N[t][m]$，否則是 $N[m][2m-t]$。
+    - $m$ 奇數：$t\le m$ 時是 $N[m][t]$，否則是 $N[2m-t][m]$。
+
+    我用程式照原題的規律把 $12\times12$ 的陣列填出來，這個方法對 0 到 143 的每個數都找得對。
+
+    **答案**：(a) $N[4][6]$；(b) $N[6][7]$；(c) 見上面的方法。
+
+</div>
 
 ### 6.3 經典 DP：LCS 與 0/1 背包 {#u6-classic}
 
