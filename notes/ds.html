@@ -15203,6 +15203,28 @@ C   D   F
 <p><strong>第二步：<span class="arithmatex">\(bh(\text{root})\ge\frac h2\)</span></strong>。取一條最長的、從根走到葉子的路徑，長度是 <span class="arithmatex">\(h\)</span>。性質 4 說紅色節點的孩子一定是黑色，紅色不能連續，所以這條路徑上至少一半是黑色。</p>
 <p><strong>合起來</strong>：<span class="arithmatex">\(k\ge2^{bh(\text{root})}-1\ge2^{h/2}-1\)</span>，移項得 <span class="arithmatex">\(2^{h/2}\le k+1\)</span>，兩邊取 <span class="arithmatex">\(\lg\)</span>：<span class="arithmatex">\(h\le2\lg(k+1)\)</span>。∎</p>
 </div>
+<div class="vq" data-qid="v-105-q7-2">
+<div class="exq">
+<p><strong>變化題 105 Q7(2).</strong> 同樣是紅黑樹高度的上界，改成代數字，再跟最矮的可能高度比較。另外 <a href="#q-u7-exam-1">7.8 考古變化 1</a> 也改自這題。</p>
+<div class="en-q">
+<p>A red-black tree stores <span class="arithmatex">\(n=1{,}000{,}000\)</span> keys (internal nodes). The height is the number of edges on the longest path from the root down to a leaf (NIL).</p>
+<p>(a) Use the bound <span class="arithmatex">\(h\le2\lg(n+1)\)</span> to give an upper bound on its height.</p>
+<p>(b) What is the smallest possible height of any binary search tree with <span class="arithmatex">\(n\)</span> internal nodes?</p>
+<p>(c) Explain why searching a red-black tree takes <span class="arithmatex">\(O(\lg n)\)</span> time.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 直接代公式，高度是整數，取整數部分。(b) 每個內部節點有兩個孩子（缺的用 NIL 補），<span class="arithmatex">\(n\)</span> 個內部節點就有 <span class="arithmatex">\(n+1\)</span> 片葉子（NIL）；高度 <span class="arithmatex">\(h\)</span> 的二元樹最多 <span class="arithmatex">\(2^h\)</span> 片葉子。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong> <span class="arithmatex">\({2\lg(1000001)\approx2\times19.93=39.86}\)</span>，高度最多 <strong>39</strong>。</p>
+<p><strong>(b)</strong> <span class="arithmatex">\({n+1\le2^h}\)</span>，所以 <span class="arithmatex">\({h\ge\lg(n+1)}\)</span>。</p>
+<div class="arithmatex">\[2^{19}=524288&lt;1000001\le1048576=2^{20}\]</div>
+<p>最矮也要 <strong>20</strong>。紅黑樹最多只比最矮的高大約一倍。</p>
+<p><strong>(c)</strong> 搜尋只走一條從根往下的路，比較的次數不超過高度，而高度 ≤ <span class="arithmatex">\(2\lg(n+1)\)</span>，所以是 <span class="arithmatex">\(O(\lg n)\)</span>。不平衡的 BST（例如照順序插入）高度可能是 <span class="arithmatex">\(n-1\)</span>，搜尋就變成 <span class="arithmatex">\(O(n)\)</span>。</p>
+<p><strong>答案</strong>：(a) 最多 39；(b) 20；(c) 搜尋只走一條路，長度不超過 <span class="arithmatex">\(2\lg(n+1)\)</span>。</p>
+</details>
+</div>
 <div id="ex-103-q6"></div>
 
 <div class="admonition example">
@@ -15225,6 +15247,32 @@ C   D   F
 </ul>
 <p>這個上界不一定碰得到：例如 <span class="arithmatex">\(n=7\)</span> 時上界是 <span class="arithmatex">\(2\lg8=6\)</span>，但 7 個點的紅黑樹，最長的路徑最多只有 4 個點（高度 3），上圖就是一棵（20 → 30 → 40 → 35）。</p>
 <p><strong>(3) 算平衡</strong>：性質 5 讓每條往下的路徑黑色節點一樣多；性質 4 讓紅色不能連續，紅色最多跟黑色一樣多。所以<strong>最長的路徑不超過最短的兩倍</strong>，高度一直是 <span class="arithmatex">\(O(\lg n)\)</span>。它沒有 AVL 那麼嚴格（AVL 要求左右子樹高度差 ≤ 1），搜尋可能多走幾步，但插入、刪除需要的旋轉比較少（插入最多 2 次、刪除最多 3 次）。</p>
+</div>
+<div class="vq" data-qid="v-103-q6">
+<div class="exq">
+<p><strong>變化題 103 Q6.</strong> 同樣是紅黑樹的四個性質，改成實際插入幾個數，看每一步怎麼重新著色和旋轉。另外 <a href="#q-u7-exam-1">7.8 考古變化 1</a> 也改自這題。</p>
+<div class="en-q">
+<p>Insert 10, 20, 30, 15 in this order into an empty red-black tree, using the standard insertion algorithm: the new node is colored red, and violations are fixed by recoloring and rotations. Show the tree with its colors after each insertion. Which property is violated right after 30 is inserted, before the fix-up?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　新節點一律是紅色。如果它的父親也是紅色，就違反「紅色節點的孩子都是黑色」，看<strong>叔叔</strong>（父親的兄弟）的顏色：叔叔是紅色就重新著色、問題往上移；叔叔是黑色（NIL 也算黑色）就旋轉。最後根一定塗黑。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li><strong>插入 10</strong>：根，塗黑 → 10（黑）。</li>
+<li><strong>插入 20</strong>：10 的右孩子，紅色；父親 10 是黑色，沒有違反。</li>
+<li><strong>插入 30</strong>：20 的右孩子，紅色。父親 20 是紅色 → 違反<strong>紅色節點的孩子都是黑色</strong>。叔叔（10 的左邊）是 NIL，黑色；30 是右孩子的右孩子，對祖父 10 <strong>左旋</strong>，再把 20 塗黑、10 塗紅：根 20（黑），左 10（紅）、右 30（紅）。</li>
+<li><strong>插入 15</strong>：20 → 左邊 10 → 右邊，15 是 10 的右孩子，紅色。父親 10 是紅色，叔叔 30 也是紅色 → <strong>重新著色</strong>：10、30 塗黑，20 塗紅；20 是根，再塗回黑色。</li>
+</ul>
+<pre class="highlight"><code class="language-text">      20(黑)
+     /      \
+  10(黑)   30(黑)
+     \
+    15(紅)</code></pre>
+<p>從根到每個 NIL 都經過 2 個黑色節點（不算根），四個性質都成立。我用程式照 CLRS 的插入演算法跑過，每一步的顏色和形狀都一樣。</p>
+<p><strong>答案</strong>：插入 30 時違反「紅色節點的孩子都是黑色」，左旋後根 20（黑），左 10（紅）、右 30（紅）；插入 15 後是 20（黑），左 10（黑，右孩子 15 紅）、右 30（黑）。</p>
+</details>
 </div>
 <h4 id="u7-rot">旋轉：插入、刪除都靠它</h4>
 <p>紅黑樹（還有 AVL、treap）修正形狀的基本動作是<strong>旋轉</strong>（rotation）：</p>
@@ -15602,6 +15650,32 @@ C   D   F
 <li><strong>(4) X</strong>：正確的上界是 <span class="arithmatex">\(2\lg(k+1)\)</span>（<a href="#ex-105-q7-2">105 Q7(2)</a>）。<span class="arithmatex">\(2\lg(k-1)\)</span> 太小：<span class="arithmatex">\(k=1\)</span> 時 <span class="arithmatex">\(\lg0\)</span> 沒有定義；<span class="arithmatex">\(k=2\)</span> 時是 <span class="arithmatex">\(2\lg1=0\)</span>，但兩個節點的紅黑樹高度是 1。</li>
 <li><strong>(5) O</strong>：樹的定義就是<strong>連通、沒有環</strong>的圖（<a href="discrete.html#u10-0">離散 10.0</a>）。</li>
 </ul>
+</div>
+<div class="vq" data-qid="v-107-q7">
+<div class="exq">
+<p><strong>變化題 107 Q7.</strong> 同樣是五句是非，換成另外五句排序、stack／queue、雜湊、紅黑樹和樹的敘述。</p>
+<div class="en-q">
+<p>Please mark ‘O’ or ‘X’ to answer each question.</p>
+<p>(1) The average-case time complexity of heap sort is <span class="arithmatex">\(O(n\lg n)\)</span>.</p>
+<p>(2) A stack can be implemented by using two queues.</p>
+<p>(3) A good hash function never maps two different keys to the same bucket.</p>
+<p>(4) In a red-black tree, a red node may have a red child.</p>
+<p>(5) A connected undirected graph with <span class="arithmatex">\(n\)</span> vertices and <span class="arithmatex">\(n-1\)</span> edges contains no cycles.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每一句都找出關鍵的名詞，對照定義或舉一個例子。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li><strong>(1) O</strong>：heap sort 不管資料長怎樣，建 heap <span class="arithmatex">\(O(n)\)</span>，之後 <span class="arithmatex">\(n\)</span> 次取出最大值各 <span class="arithmatex">\(O(\lg n)\)</span>，最好、平均、最壞都是 <span class="arithmatex">\(O(n\lg n)\)</span>。</li>
+<li><strong>(2) O</strong>：push 時放進 queue 1；pop 時把 queue 1 前面的 <span class="arithmatex">\(n-1\)</span> 個搬到 queue 2，剩下的最後一個就是最後放進去的，拿出來，再把兩個 queue 的角色交換。pop 要 <span class="arithmatex">\(O(n)\)</span>，但做得到。</li>
+<li><strong>(3) X</strong>：可能的 key 比格子多得多（鴿籠原理），碰撞一定會發生。好的雜湊函數只是讓 key 平均分散、碰撞少。</li>
+<li><strong>(4) X</strong>：紅黑樹的性質規定紅色節點的兩個孩子都是黑色。</li>
+<li><strong>(5) O</strong>：如果有環，拿掉環上的一條邊，圖還是連通，但只剩 <span class="arithmatex">\(n-2\)</span> 條邊；<span class="arithmatex">\(n\)</span> 個點的連通圖至少要 <span class="arithmatex">\(n-1\)</span> 條邊，矛盾。所以沒有環，它是一棵樹。我用程式把 2 到 5 個點的所有這種圖都檢查過。</li>
+</ul>
+<p><strong>答案</strong>：(1) O；(2) O；(3) X；(4) X；(5) O。</p>
+</details>
 </div>
 <h3 id="u7-2">7.2 B-tree 與它的變形</h3>
 <h4 id="b-tree">為什麼需要 B-tree：讀磁碟很慢</h4>
@@ -16132,6 +16206,35 @@ C   D   F
 <figcaption>(e) 插入 F：先把滿的 A B C D E 切開，C 上去</figcaption>
 </figure>
 </div>
+<div class="vq" data-qid="v-101-q9">
+<div class="exq">
+<p><strong>變化題 101 Q9.</strong> 同樣是 minimum degree 3 的 B-tree 插入，換一棵樹和一串 key，會遇到根分裂。另外 <a href="#q-u7-exam-7">7.8 考古變化 7</a> 也改自這題。</p>
+<div class="en-q">
+<p>Consider a B-tree with minimum degree <span class="arithmatex">\(t=3\)</span>. Its root holds F K P, and its four children hold A B C D E, G H, L M N O and Q R S T U. Using the insertion algorithm that splits every full node on the way down (as in CLRS), insert X, Y, Z, W, V in this order. Draw the tree after X is inserted, after W is inserted, and after V is inserted.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\(t=3\)</span> 時每個節點最多 <span class="arithmatex">\(2t-1=5\)</span> 個 key。往下走之前，如果要進去的孩子已經滿了（5 個），先把它分裂：中間第 3 個 key 往上搬到父親，左右各剩 2 個。根滿了的話，插入一開始就先分裂根，樹長高一層。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li><strong>插入 X</strong>：根 [F K P] 沒滿。X ＞ P，要去 [Q R S T U]，它滿了 → 分裂，中間的 S 搬到根：根 [F K P S]，孩子 [Q R]、[T U]。X ＞ S，放進 [T U] → [T U X]。</li>
+<li><strong>插入 Y、Z</strong>：都放進 [T U X]，變成 [T U X Y Z]（滿了）。</li>
+<li><strong>插入 W</strong>：根 [F K P S] 沒滿。W ＞ S，要去的 [T U X Y Z] 滿了 → 分裂，中間的 X 搬到根：根 [F K P S X]（滿了），孩子 [T U]、[Y Z]。W ＜ X，放進 [T U] → [T U W]。</li>
+<li><strong>插入 V</strong>：根 [F K P S X] 滿了 → 先分裂根，中間的 P 變成新的根，左邊 [F K]、右邊 [S X]。V ＞ P 往右，S ＜ V ＜ X，放進 [T U W] → [T U V W]。</li>
+</ul>
+<p>插入 X 之後：根 [F K P S]，孩子 [A B C D E]、[G H]、[L M N O]、[Q R]、[T U X]。</p>
+<p>插入 W 之後：根 [F K P S X]，孩子 [A B C D E]、[G H]、[L M N O]、[Q R]、[T U W]、[Y Z]。</p>
+<p>插入 V 之後：</p>
+<pre class="highlight"><code class="language-text">              [P]
+          /         \
+     [F K]           [S X]
+    /  |  \         /  |  \
+[ABCDE][GH][LMNO][QR][TUVW][YZ]</code></pre>
+<p>我用程式照同樣的演算法插入，每一步的樹都一樣。</p>
+<p><strong>答案</strong>：插入 X 後根是 [F K P S]；插入 W 後根是 [F K P S X]；插入 V 後根 [P] 分成 [F K]（A B C D E、G H、L M N O）和 [S X]（Q R、T U V W、Y Z）。</p>
+</details>
+</div>
 <h4 id="_45">高度上界</h4>
 <div id="ex-107-q6-1"></div>
 
@@ -16152,6 +16255,28 @@ C   D   F
 <div class="arithmatex">\[\begin{aligned}n&amp;\ge1+(t-1)\sum_{i=1}^{h}2t^{i-1}\\&amp;=1+2(t-1)\cdot\frac{t^h-1}{t-1}\\&amp;=2t^h-1\end{aligned}\]</div>
 <p>所以 <span class="arithmatex">\(t^h\le\frac{n+1}2\)</span>，兩邊取 <span class="arithmatex">\(\log_t\)</span>：<span class="arithmatex">\(h\le\log_t\frac{n+1}2\)</span>。∎</p>
 </div>
+<div class="vq" data-qid="v-107-q6-1">
+<div class="exq">
+<p><strong>變化題 107 Q6(1).</strong> 同樣是 B-tree 的高度，除了上界，也求下界，再代 <span class="arithmatex">\(t=3\)</span>、<span class="arithmatex">\(n=1000\)</span>。另外 <a href="#q-u7-exam-2">7.8 考古變化 2</a> 也改自這題。</p>
+<div class="en-q">
+<p>Consider an <span class="arithmatex">\(n\)</span>-key B-tree with minimum degree <span class="arithmatex">\(t\)</span>, whose height <span class="arithmatex">\(h\)</span> is the number of edges from the root to a leaf.</p>
+<p>(a) Show that <span class="arithmatex">\(n\le(2t)^{h+1}-1\)</span>, and derive a lower bound on <span class="arithmatex">\(h\)</span>.</p>
+<p>(b) For <span class="arithmatex">\(t=3\)</span> and <span class="arithmatex">\(n=1000\)</span>, use this lower bound and the upper bound <span class="arithmatex">\(h\le\log_t\frac{n+1}2\)</span> from the original question to find the possible heights.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　上界是「每個節點都最空」的情況（原題），下界是「每個節點都最滿」的情況：每個節點最多 <span class="arithmatex">\(2t-1\)</span> 個 key、<span class="arithmatex">\(2t\)</span> 個孩子。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong> 深度 <span class="arithmatex">\(i\)</span> 最多 <span class="arithmatex">\((2t)^i\)</span> 個節點，每個最多 <span class="arithmatex">\(2t-1\)</span> 個 key：</p>
+<div class="arithmatex">\[\begin{aligned}n&amp;\le(2t-1)\sum_{i=0}^{h}(2t)^i\\&amp;=(2t-1)\cdot\frac{(2t)^{h+1}-1}{2t-1}\\&amp;=(2t)^{h+1}-1\end{aligned}\]</div>
+<p>所以 <span class="arithmatex">\({(2t)^{h+1}\ge n+1}\)</span>，</p>
+<div class="arithmatex">\[h\ge\log_{2t}(n+1)-1\]</div>
+<p><strong>(b)</strong> 下界：<span class="arithmatex">\({6^{h+1}\ge1001}\)</span>。<span class="arithmatex">\(6^3=216\)</span> 不夠、<span class="arithmatex">\(6^4=1296\)</span> 夠，所以 <span class="arithmatex">\({h+1\ge4}\)</span>，<span class="arithmatex">\({h\ge3}\)</span>。上界：<span class="arithmatex">\({h\le\log_3500.5\approx5.66}\)</span>，所以 <span class="arithmatex">\({h\le5}\)</span>。高度一定在 <strong>3 到 5</strong> 之間。</p>
+<p>我用程式算過：高度 2 最多只放得下 215 個 key，高度 6 至少要 1457 個 key，所以 1000 個 key 的高度只能是 3、4、5。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\(h\ge\log_{2t}(n+1)-1\)</span>；(b) 高度在 3 到 5 之間。</p>
+</details>
+</div>
 <div id="ex-104-q4-3"></div>
 
 <div class="admonition example">
@@ -16168,6 +16293,28 @@ C   D   F
 <p><strong>怎麼解</strong>　先說讀磁碟慢在哪裡（每次讀一整個區塊，而且要移動讀寫頭），再說 B-tree 怎麼配合：一個節點剛好放一個磁碟區塊。</p>
 <p><strong>詳解</strong>　讀磁碟的時間主要花在 seek 和 rotational latency（<a href="os.html#u5-0">OS 5.0</a>），而且一次讀一整個區塊（page），讀幾個 byte 和讀一整頁差不多慢。B-tree 的一個節點就是一頁，裡面放很多 key，所以<strong>分支數很大、樹很矮</strong>（高度約 <span class="arithmatex">\(\log_tn\)</span>），找一個 key 只要讀很少頁。讀進記憶體之後，在節點裡找 key 很快。</p>
 <p>例如每個節點放 1000 個 key，高度 2 的 B-tree 就放得下超過 10 億個 key，找任何一個最多讀 3 次磁碟；同樣的資料放在二元搜尋樹，每讀一個節點才往下一層，要讀大約 30 次。</p>
+</div>
+<div class="vq" data-qid="v-104-q4-3">
+<div class="exq">
+<p><strong>變化題 104 Q4(3).</strong> 同樣是 B-tree 為什麼能減少讀磁碟，改成實際算要讀幾次。另外 <a href="#q-u7-exam-3">7.8 考古變化 3</a> 也改自這題。</p>
+<div class="en-q">
+<p>A file holds <span class="arithmatex">\(10^9\)</span> keys, and every node that is read from the disk costs one disk access (about 10 ms).</p>
+<p>(a) If the keys are stored in a perfectly balanced binary search tree, one node per disk page, how many disk accesses does a search need in the worst case?</p>
+<p>(b) If the keys are stored in a B-tree with minimum degree <span class="arithmatex">\(t=500\)</span>, at most how many disk accesses does a search need? Use <span class="arithmatex">\(h\le\log_t\frac{n+1}2\)</span>.</p>
+<p>(c) Compare the search times.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　找一個 key 要從根讀到葉子，讀幾次就是路徑上有幾個節點。平衡的二元樹每一層只分兩邊；B-tree 每個節點有幾百個孩子，層數少很多。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong> 平衡的二元搜尋樹大約有 <span class="arithmatex">\({\lceil\lg(10^9+1)\rceil=30}\)</span> 層，最壞要讀 <strong>30 次</strong>。</p>
+<p><strong>(b)</strong> </p>
+<div class="arithmatex">\[h\le\log_{500}\frac{10^9+1}2\approx3.2\]</div>
+<p>高度最多 3，從根到葉子最多 <strong>4 個節點</strong>，讀 4 次。根通常一直放在記憶體裡，實際只要讀 3 次。</p>
+<p><strong>(c)</strong> 二元樹大約 <span class="arithmatex">\({30\times10=300}\)</span> ms；B-tree 大約 <span class="arithmatex">\({4\times10=40}\)</span> ms，快了 7 倍以上。磁碟一次讀一整頁，讀一個 key 和讀 999 個 key 差不多慢，所以讓每個節點裝滿一頁、分支數變大，樹就矮，讀磁碟的次數就少。</p>
+<p><strong>答案</strong>：(a) 30 次；(b) 最多 4 次（根在記憶體裡的話 3 次）；(c) 大約 300 ms 對 40 ms。</p>
+</details>
 </div>
 <h4 id="_46">刪除：往下走之前，先讓孩子夠胖</h4>
 <p>刪除比插入麻煩：key 可能在內部節點，刪掉以後節點也可能少於 <span class="arithmatex">\({t-1}\)</span> 個。CLRS 用跟插入一樣的想法，<strong>一路往下、不回頭</strong>：<strong>準備走進某個孩子之前，先確定它至少有 <span class="arithmatex">\(t\)</span> 個 key</strong>（比下限多 1 個），這樣在它裡面刪掉一個也不會違規。</p>
@@ -16347,6 +16494,24 @@ C   D   F
 <li><strong>2-3-4 tree</strong>：<span class="arithmatex">\(t=2\)</span> 的 B-tree，每個節點 1～3 個 key、2～4 個孩子。它跟紅黑樹可以互相轉換：一個 2-3-4 節點 ＝ 一個黑色節點加上最多兩個紅色孩子。</li>
 </ul>
 </div>
+<div class="vq mcq" data-ans="2" data-qid="v-105-q7-3">
+<p><strong>變化題 105 Q7(3).</strong> 同樣是 B-tree 的變形，改成選出正確的敘述。</p>
+<div class="en-q">
+<p>Which statement about variants of the B-tree is correct?</p>
+</div>
+<ol>
+<li>In a B⁺-tree, the internal nodes store the data records, and the leaves store only copies of the keys.</li>
+<li>A B*-tree keeps every non-root node at least two-thirds full by sharing keys with a sibling before splitting.</li>
+<li>A 2-3-4 tree is a B-tree with minimum degree <span class="arithmatex">\(t=3\)</span>.</li>
+<li>A B⁺-tree cannot answer range queries efficiently.</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　逐句對照三種變形的定義：B⁺-tree 資料放在哪裡、B*-tree 多滿、2-3-4 tree 對應哪個 <span class="arithmatex">\(t\)</span>。</p>
+<p><strong>詳解</strong>　答案是 B。B*-tree 的節點滿了，先把 key 分給旁邊的兄弟；兄弟也滿了，才把兩個節點分成三個，所以每個節點至少 2/3 滿。A 說反了：B⁺-tree 的資料都在<strong>葉子</strong>，內部節點只放 key 的副本當索引。C 錯：2-3-4 tree 每個節點有 2～4 個孩子，是 <span class="arithmatex">\(t=2\)</span> 的 B-tree（<span class="arithmatex">\(t=3\)</span> 的節點有 3～6 個孩子）。D 錯：B⁺-tree 的葉子用指標串成一條，找到範圍的開頭之後沿著葉子往後讀就好，範圍查詢正是它的強項。</p>
+<p><strong>答案</strong>：B（B*-tree 每個節點至少 2/3 滿）。</p>
+</details>
+</div>
 <h3 id="u7-3">7.3 binomial heap</h3>
 <h4 id="binomial-heap">為什麼需要 binomial heap</h4>
 <p>binary heap 存在陣列裡，要合併兩個 heap，只能把兩個陣列接起來重新 build-heap，要 <span class="arithmatex">\(O(n)\)</span>。binomial heap 換一個存法：<strong>把 <span class="arithmatex">\(n\)</span> 個元素拆成幾棵樹，每棵樹的大小都是 2 的次方</strong>。合併兩個 heap 就像兩個二進位數相加，只要 <span class="arithmatex">\(O(\lg n)\)</span>。</p>
@@ -16456,6 +16621,28 @@ C   D   F
 <li><strong>根的孩子從左到右依序是 <span class="arithmatex">\(B_{k-1},B_{k-2},\dots,B_0\)</span> 的根</strong>。</li>
 </ol>
 </div>
+<div class="vq" data-qid="v-104-q4-1">
+<div class="exq">
+<p><strong>變化題 104 Q4(1).</strong> 同樣是 binomial tree 的性質，改問每種度數的節點各有幾個、有幾片葉子。另外 <a href="#q-u7-exam-4">7.8 考古變化 4</a> 也改自這題。</p>
+<div class="en-q">
+<p>For the binomial tree <span class="arithmatex">\(B_k\)</span> with <span class="arithmatex">\(k\ge1\)</span>:</p>
+<p>(a) How many leaves does it have?</p>
+<p>(b) For <span class="arithmatex">\(0\le d\lt k\)</span>, how many nodes have degree (number of children) exactly <span class="arithmatex">\(d\)</span>?</p>
+<p>(c) Check your answers for <span class="arithmatex">\(B_4\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　用 <span class="arithmatex">\(B_k\)</span> 的定義：兩棵 <span class="arithmatex">\(B_{k-1}\)</span>，其中一棵的根接到另一棵的根底下。看接上去之後，哪些節點的度數變了。</p>
+<p><strong>詳解</strong></p>
+<p>接上去之後，只有兩個節點的度數變了：當根的那一個多了一個孩子，變成度數 <span class="arithmatex">\(k\)</span>；被接上去的那一個的根，度數還是 <span class="arithmatex">\(k-1\)</span>。其他節點都跟原本一樣，而且有兩份。所以度數 <span class="arithmatex">\(d\le k-2\)</span> 的節點數每升一級就變 2 倍，度數 <span class="arithmatex">\(k-1\)</span> 的只有 1 個（被接上去的那一個根）。</p>
+<p><strong>(b)</strong> 度數 <span class="arithmatex">\(d\)</span>（<span class="arithmatex">\(d\lt k\)</span>）的節點有 <span class="arithmatex">\(2^{k-1-d}\)</span> 個；另外根的度數是 <span class="arithmatex">\(k\)</span>。</p>
+<p><strong>(a)</strong> 葉子就是度數 0 的節點：<span class="arithmatex">\(2^{k-1}\)</span> 個，剛好一半。</p>
+<p><strong>(c)</strong> <span class="arithmatex">\(B_4\)</span> 有 16 個節點：度數 0 有 8 個、度數 1 有 4 個、度數 2 有 2 個、度數 3 有 1 個，再加上度數 4 的根，<span class="arithmatex">\({8+4+2+1+1=16}\)</span>。</p>
+<p>我用程式照定義建出 <span class="arithmatex">\(B_1\)</span> 到 <span class="arithmatex">\(B_8\)</span>，葉子都是 <span class="arithmatex">\(2^{k-1}\)</span> 個，<span class="arithmatex">\(B_4\)</span> 各度數的個數也跟上面一樣。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\(2^{k-1}\)</span> 片；(b) <span class="arithmatex">\(2^{k-1-d}\)</span> 個；(c) <span class="arithmatex">\(B_4\)</span> 是 8、4、2、1，加上度數 4 的根。</p>
+</details>
+</div>
 <div id="ex-107-q6-3"></div>
 
 <div class="admonition example">
@@ -16474,6 +16661,29 @@ C   D   F
 <p><span class="arithmatex">\(B_k\)</span> 由兩棵 <span class="arithmatex">\(B_{k-1}\)</span> 組成：當根的那一棵，深度 <span class="arithmatex">\(i\)</span> 的節點還在深度 <span class="arithmatex">\(i\)</span>；接在下面的那一棵，所有節點都往下移一層，它原本深度 <span class="arithmatex">\(i-1\)</span> 的節點現在在深度 <span class="arithmatex">\(i\)</span>。所以</p>
 <div class="arithmatex">\[\begin{aligned}&amp;D(k,i)\\&amp;=D(k-1,i)+D(k-1,i-1)\\&amp;=\binom{k-1}i+\binom{k-1}{i-1}=\binom ki\end{aligned}\]</div>
 <p>最後一步是 Pascal 恆等式（<a href="discrete.html#u1-6">離散 1.6</a>）。<span class="arithmatex">\(i=0\)</span> 或 <span class="arithmatex">\(i=k\)</span> 時，其中一項的節點數是 0（<span class="arithmatex">\(\binom{k-1}{-1}=\binom{k-1}k=0\)</span>），式子一樣成立。∎</p>
+</div>
+<div class="vq" data-qid="v-107-q6-3">
+<div class="exq">
+<p><strong>變化題 107 Q6(3).</strong> 同樣用「深度 <span class="arithmatex">\(i\)</span> 有 <span class="arithmatex">\(C(k,i)\)</span> 個節點」，改成算所有節點的深度總和和平均深度。另外 <a href="#q-u7-exam-4">7.8 考古變化 4</a> 也改自這題。</p>
+<div class="en-q">
+<p>Using the fact that the binomial tree <span class="arithmatex">\(B_k\)</span> has exactly <span class="arithmatex">\(C(k,i)\)</span> nodes at depth <span class="arithmatex">\(i\)</span>:</p>
+<p>(a) Find the sum of the depths of all nodes of <span class="arithmatex">\(B_k\)</span>.</p>
+<p>(b) Find the average depth of a node of <span class="arithmatex">\(B_k\)</span>.</p>
+<p>(c) Compute both values for <span class="arithmatex">\(B_4\)</span>.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　總和 ＝ 每一層的深度乘上那一層的節點數，再加起來。用恆等式 <span class="arithmatex">\(i\binom ki=k\binom{k-1}{i-1}\)</span>（從 <span class="arithmatex">\(k\)</span> 個裡選 <span class="arithmatex">\(i\)</span> 個、再從中選一個當代表，等於先選代表、再從剩下的選 <span class="arithmatex">\(i-1\)</span> 個）。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong></p>
+<div class="arithmatex">\[\sum_{i=0}^{k}i\binom ki=k\sum_{i=1}^{k}\binom{k-1}{i-1}=k\cdot2^{k-1}\]</div>
+<p><strong>(b)</strong> 共 <span class="arithmatex">\(2^k\)</span> 個節點，平均深度 <span class="arithmatex">\({k\cdot2^{k-1}\div2^k=k/2}\)</span>，剛好是高度的一半。</p>
+<p><strong>(c)</strong> <span class="arithmatex">\(B_4\)</span> 每一層有 1、4、6、4、1 個節點：</p>
+<div class="arithmatex">\[0\cdot1+1\cdot4+2\cdot6+3\cdot4+4\cdot1=32=4\cdot2^3\]</div>
+<p>平均深度 <span class="arithmatex">\({32\div16=2=4/2}\)</span>。我用程式建出 <span class="arithmatex">\(B_0\)</span> 到 <span class="arithmatex">\(B_8\)</span>，深度總和都是 <span class="arithmatex">\(k\cdot2^{k-1}\)</span>。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\(k\cdot2^{k-1}\)</span>；(b) <span class="arithmatex">\(k/2\)</span>；(c) 總和 32，平均 2。</p>
+</details>
 </div>
 <h4 id="binomial-heap_1">binomial heap</h4>
 <p>一群 binomial tree，滿足兩個性質（103 Q10(2)）：</p>
@@ -16971,6 +17181,31 @@ C   D   F
 </figure>
 <p>剩下 21 個節點，<span class="arithmatex">\(21=10101_2\)</span>，所以結果一定是 <span class="arithmatex">\(B_0\)</span>、<span class="arithmatex">\(B_2\)</span>、<span class="arithmatex">\(B_4\)</span> 各一棵：28、15、9 剛好是這三種。</p>
 </div>
+<div class="vq" data-qid="v-105-q5-2">
+<div class="exq">
+<p><strong>變化題 105 Q5(2).</strong> 同樣是 binomial heap 的操作，改成插入一個 key，看要合併（link）幾次。另外 <a href="#q-u7-exam-5">7.8 考古變化 5</a> 也改自這題。</p>
+<div class="en-q">
+<p>A binomial heap has 11 nodes and consists of <span class="arithmatex">\(B_0\)</span> (root 5), <span class="arithmatex">\(B_1\)</span> (root 3 with a child 8) and <span class="arithmatex">\(B_3\)</span> (root 1).</p>
+<p>(a) Insert a new key 4. Show which trees are linked, and the resulting heap.</p>
+<p>(b) In general, how many links does inserting into a binomial heap of <span class="arithmatex">\(n\)</span> nodes perform?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　插入就是和「只有一個節點的 heap」做 union。兩棵一樣度數的樹要 link：根比較小的當根，另一棵整棵接到它底下，度數加 1。跟二進位加 1 的進位一模一樣。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong> 11 ＝ 1011（二進位），有 <span class="arithmatex">\(B_0\)</span>、<span class="arithmatex">\(B_1\)</span>、<span class="arithmatex">\(B_3\)</span>。</p>
+<ol>
+<li>新的 [4] 和 <span class="arithmatex">\(B_0\)</span> [5] 度數一樣 → link，4 ＜ 5，4 當根：<span class="arithmatex">\(B_1\)</span>（4，孩子 5）。</li>
+<li>現在有兩棵 <span class="arithmatex">\(B_1\)</span>：（4→5）和（3→8）→ link，3 ＜ 4，3 當根：<span class="arithmatex">\(B_2\)</span>（3，孩子 8 和 4，4 底下是 5）。</li>
+<li><span class="arithmatex">\(B_2\)</span> 和 <span class="arithmatex">\(B_3\)</span> 度數不同，停。</li>
+</ol>
+<p>一共 <strong>2 次</strong> link，結果是 <span class="arithmatex">\(B_2\)</span>（根 3）和 <span class="arithmatex">\(B_3\)</span>（根 1）；12 ＝ 1100，剛好是這兩棵。</p>
+<p><strong>(b)</strong> link 的次數等於 <span class="arithmatex">\(n\)</span> 的二進位<strong>尾端連續的 1</strong> 的個數（加 1 時的進位次數）。最壞是 <span class="arithmatex">\(O(\lg n)\)</span>，例如 <span class="arithmatex">\(n=2^k-1\)</span>；但連續插入時平均每次只要 <span class="arithmatex">\(O(1)\)</span>。</p>
+<p>我用程式照同樣的規則 link 過，結果一樣。</p>
+<p><strong>答案</strong>：(a) link 2 次，結果是 <span class="arithmatex">\(B_2\)</span>（根 3）和 <span class="arithmatex">\(B_3\)</span>（根 1）；(b) 等於 <span class="arithmatex">\(n\)</span> 的二進位尾端連續的 1 的個數。</p>
+</details>
+</div>
 <div id="ex-103-q10"></div>
 
 <div class="admonition example">
@@ -16991,6 +17226,24 @@ C   D   F
 <li><strong><span class="arithmatex">\(O(\lg n)\)</span></strong>，<span class="arithmatex">\(n=n_1+n_2\)</span>：每個 heap 最多 <span class="arithmatex">\(\lfloor\lg n\rfloor+1\)</span> 棵樹，合併時照度數走一遍，度數一樣的連起來（像二進位加法的進位），每次連接 <span class="arithmatex">\(O(1)\)</span>。</li>
 <li><strong>Fibonacci heap</strong>：一群 min-heap 樹，根串成一條 root list，有指標指向最小的根。它很「懶」：插入、合併只是把串列接起來（<span class="arithmatex">\(O(1)\)</span>），整理留到 extract-min 才做；decrease-key 均攤 <span class="arithmatex">\(O(1)\)</span>，適合 Dijkstra、Prim 這種要做很多次 decrease-key 的演算法。</li>
 </ol>
+</div>
+<div class="vq mcq" data-ans="2" data-qid="v-103-q10">
+<p><strong>變化題 103 Q10.</strong> 同樣是 binomial heap 和 Fibonacci heap，改成比較兩種 heap 各操作的時間。另外 <a href="#q-u7-exam-5">7.8 考古變化 5</a> 也改自這題。</p>
+<div class="en-q">
+<p>Which operation takes <span class="arithmatex">\(O(1)\)</span> amortized time in a Fibonacci heap but <span class="arithmatex">\(O(\lg n)\)</span> worst-case time in a binomial heap?</p>
+</div>
+<ol>
+<li>Extract-min</li>
+<li>Decrease-key</li>
+<li>Delete</li>
+<li>None of them</li>
+</ol>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　Fibonacci heap 把整理的工作延後：大部分操作只把節點丟到 root list，等到 extract-min 時才一起整理。想想哪個操作只需要「剪下來丟到 root list」。</p>
+<p><strong>詳解</strong>　答案是 B。Fibonacci heap 的 decrease-key 只要把節點剪下來放到 root list（必要時 cascading cut），amortized <span class="arithmatex">\(O(1)\)</span>；binomial heap 要把變小的 key 一路往上換，<span class="arithmatex">\(O(\lg n)\)</span>。extract-min 和 delete 在兩種 heap 都是 <span class="arithmatex">\(O(\lg n)\)</span>（Fibonacci heap 是 amortized）。另外 insert 和 union 在 Fibonacci heap 也是 <span class="arithmatex">\(O(1)\)</span>，但不在選項裡。</p>
+<p><strong>答案</strong>：B（decrease-key）。</p>
+</details>
 </div>
 <h3 id="u7-4">7.4 Fibonacci heap</h3>
 <h4 id="_48">長什麼樣子</h4>
@@ -17548,6 +17801,31 @@ C   D   F
 </figure>
 <p>如果題目的 26 原本就被 mark 了，第一步還會再把 26 也剪到 root list（cascading cut）。</p>
 </div>
+<div class="vq" data-qid="v-104-q4-2">
+<div class="exq">
+<p><strong>變化題 104 Q4(2).</strong> 同樣是 Fibonacci heap 的 decrease-key，改成會引發 cascading cut 的情況。</p>
+<div class="en-q">
+<p>Consider a Fibonacci heap whose root list holds 3 and 10, with the min pointer at 3. Node 3 has the children 6 and 4; node 6 is <strong>marked</strong> and has the children 13 and 7; node 13 has a child 18. No other node is marked.</p>
+<p>Decrease key 18 to 2, and then decrease key 7 to 1. After each operation, show the root list, the marked nodes and the min pointer.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　decrease-key 之後，如果新的 key 比父親小，就把它剪下來放到 root list（清掉它的 mark）。接著看父親：父親不是根而且還沒 mark，就 mark 它；父親已經 mark 了，就把父親也剪下來（cascading cut），再看父親的父親，一直往上。</p>
+<p><strong>詳解</strong></p>
+<p><strong>18 → 2</strong>：2 比父親 13 小 → 把 2 剪到 root list。13 不是根、還沒 mark → <strong>mark 13</strong>。2 比原本的 min 3 小，min 改成 <strong>2</strong>。</p>
+<ul>
+<li>root list：3、10、2；marked：6、13；min → 2。</li>
+</ul>
+<p><strong>7 → 1</strong>：1 比父親 6 小 → 把 1 剪到 root list。父親 6 <strong>已經 mark</strong> → cascading cut：把 6 也剪到 root list，清掉它的 mark。6 的父親 3 是根，停。min 改成 <strong>1</strong>。</p>
+<ul>
+<li>root list：3、10、2、1、6；marked：13；min → 1。</li>
+<li>3 只剩孩子 4；6 帶著孩子 13 到 root list，13 現在沒有孩子（18 已經被剪走了）。</li>
+</ul>
+<p>mark 的意思是「這個節點已經被剪掉過一個孩子」；再被剪一個，就連它自己一起剪下來，這樣每棵子樹都不會被剪得太稀，Fibonacci heap 的度數才能保持在 <span class="arithmatex">\(O(\lg n)\)</span>。我用程式照 CLRS 的 CUT 和 CASCADING-CUT 做過，過程一樣。</p>
+<p><strong>答案</strong>：最後 root list 是 3, 10, 2, 1, 6，min 指向 1，只有 13 有 mark。</p>
+</details>
+</div>
 <h3 id="u7-treap">7.5 treap：BST 加上 heap</h3>
 <p>103 年考過一題 10%：在一棵 treap 上連續插入兩個節點，畫出結果。treap 的規則只有兩條，插入就是「先照 BST 放、再往上轉」，旋轉跟 <a href="#u3-3">AVL tree</a> 一樣。</p>
 <h4 id="treap">treap 是什麼？</h4>
@@ -17775,6 +18053,45 @@ C   D   F
 <figcaption>(2) 插入 F:2 之後：F 一路轉成根</figcaption>
 </figure>
 <p>最後的樹，中序走訪是 A、B、C、D、E、F、G、H、I、K，照字母排好（BST 的規則還在）；每個節點的 priority 都比孩子小（heap 的規則也在）。</p>
+</div>
+<div class="vq" data-qid="v-103-q8">
+<div class="exq">
+<p><strong>變化題 103 Q8.</strong> 同樣是 treap 的插入和旋轉，改成從空的 treap 一個一個插入。另外 <a href="#q-u7-exam-6">7.8 考古變化 6</a> 也改自這題。</p>
+<div class="en-q">
+<p>Insert the following (key : priority) pairs, in this order, into an empty treap, where a smaller number means a higher priority (the node with the smallest number is at the root): M:5, D:8, S:3, B:9, P:1, E:4. Show the treap after P:1 is inserted and the final treap, and list the rotations performed.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　跟原題一樣：先照 key 用 BST 的方法放到葉子，再看 priority：比父親小（優先順序比較高）就往上轉。新節點是左孩子就對父親右旋，是右孩子就左旋，一直轉到父親的數字比它小為止。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li><strong>M:5</strong>：根。</li>
+<li><strong>D:8</strong>：M 的左孩子，8 ＞ 5，不用轉。</li>
+<li><strong>S:3</strong>：M 的右孩子，3 ＜ 5 → 對 M <strong>左旋</strong>，S 變成根，M（帶著 D）變成 S 的左孩子。</li>
+<li><strong>B:9</strong>：S → M → D → 左邊，9 ＞ 8，不用轉。</li>
+<li><strong>P:1</strong>：S → 左邊 M → 右邊，放在 M 的右孩子。1 ＜ 5 → 對 M <strong>左旋</strong>，P 上來；1 ＜ 3 → 對 S <strong>右旋</strong>，P 變成根：</li>
+</ul>
+<pre class="highlight"><code class="language-text">        P:1
+       /   \
+     M:5   S:3
+     /
+   D:8
+   /
+ B:9</code></pre>
+<ul>
+<li><strong>E:4</strong>：P → 左邊 M → 左邊 D → 右邊，放在 D 的右孩子。4 ＜ 8 → 對 D <strong>左旋</strong>，E 上來，D（帶著 B）變成 E 的左孩子；4 ＜ 5 → 對 M <strong>右旋</strong>，E 再上來，M 變成 E 的右孩子；4 ＞ 1，停：</li>
+</ul>
+<pre class="highlight"><code class="language-text">         P:1
+        /   \
+     E:4     S:3
+     /  \
+   D:8  M:5
+   /
+ B:9</code></pre>
+<p>轉完之後，key 照中序是 B D E M P S，還是合法的 BST；每個節點的數字都比孩子小，是合法的 heap。我用程式照同樣的規則插入，旋轉的順序和最後的樹都一樣。</p>
+<p><strong>答案</strong>：插入 P:1 時對 M 左旋、對 S 右旋，P:1 變成根（左 M:5、右 S:3）；插入 E:4 時對 D 左旋、對 M 右旋，最後是 P:1，左 E:4（左 D:8、右 M:5，D 的左孩子 B:9），右 S:3。</p>
+</details>
 </div>
 <h4 id="_50">觀念小考</h4>
 <div class="mcq" data-ans="2">

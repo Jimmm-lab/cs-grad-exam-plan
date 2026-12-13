@@ -11196,6 +11196,45 @@ $n$ 個點的鏈，高度是 ${n-1}$，搜尋、插入、刪除都變成 $O(n)$�
 
     **合起來**：$k\ge2^{bh(\text{root})}-1\ge2^{h/2}-1$，移項得 $2^{h/2}\le k+1$，兩邊取 $\lg$：$h\le2\lg(k+1)$。∎
 
+<div class="vq" data-qid="v-105-q7-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q7(2).** 同樣是紅黑樹高度的上界，改成代數字，再跟最矮的可能高度比較。另外 [7.8 考古變化 1](#q-u7-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A red-black tree stores $n=1{,}000{,}000$ keys (internal nodes). The height is the number of edges on the longest path from the root down to a leaf (NIL).
+
+(a) Use the bound $h\le2\lg(n+1)$ to give an upper bound on its height.
+
+(b) What is the smallest possible height of any binary search tree with $n$ internal nodes?
+
+(c) Explain why searching a red-black tree takes $O(\lg n)$ time.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 直接代公式，高度是整數，取整數部分。(b) 每個內部節點有兩個孩子（缺的用 NIL 補），$n$ 個內部節點就有 $n+1$ 片葉子（NIL）；高度 $h$ 的二元樹最多 $2^h$ 片葉子。
+
+    **詳解**
+
+    **(a)** ${2\lg(1000001)\approx2\times19.93=39.86}$，高度最多 **39**。
+
+    **(b)** ${n+1\le2^h}$，所以 ${h\ge\lg(n+1)}$。
+
+    $$2^{19}=524288<1000001\le1048576=2^{20}$$
+
+    最矮也要 **20**。紅黑樹最多只比最矮的高大約一倍。
+
+    **(c)** 搜尋只走一條從根往下的路，比較的次數不超過高度，而高度 ≤ $2\lg(n+1)$，所以是 $O(\lg n)$。不平衡的 BST（例如照順序插入）高度可能是 $n-1$，搜尋就變成 $O(n)$。
+
+    **答案**：(a) 最多 39；(b) 20；(c) 搜尋只走一條路，長度不超過 $2\lg(n+1)$。
+
+</div>
+
 <div id="ex-103-q6"></div>
 
 !!! example "103 Q6（10%）"
@@ -11228,6 +11267,44 @@ $n$ 個點的鏈，高度是 ${n-1}$，搜尋、插入、刪除都變成 $O(n)$�
     這個上界不一定碰得到：例如 $n=7$ 時上界是 $2\lg8=6$，但 7 個點的紅黑樹，最長的路徑最多只有 4 個點（高度 3），上圖就是一棵（20 → 30 → 40 → 35）。
 
     **(3) 算平衡**：性質 5 讓每條往下的路徑黑色節點一樣多；性質 4 讓紅色不能連續，紅色最多跟黑色一樣多。所以**最長的路徑不超過最短的兩倍**，高度一直是 $O(\lg n)$。它沒有 AVL 那麼嚴格（AVL 要求左右子樹高度差 ≤ 1），搜尋可能多走幾步，但插入、刪除需要的旋轉比較少（插入最多 2 次、刪除最多 3 次）。
+
+<div class="vq" data-qid="v-103-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q6.** 同樣是紅黑樹的四個性質，改成實際插入幾個數，看每一步怎麼重新著色和旋轉。另外 [7.8 考古變化 1](#q-u7-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Insert 10, 20, 30, 15 in this order into an empty red-black tree, using the standard insertion algorithm: the new node is colored red, and violations are fixed by recoloring and rotations. Show the tree with its colors after each insertion. Which property is violated right after 30 is inserted, before the fix-up?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　新節點一律是紅色。如果它的父親也是紅色，就違反「紅色節點的孩子都是黑色」，看**叔叔**（父親的兄弟）的顏色：叔叔是紅色就重新著色、問題往上移；叔叔是黑色（NIL 也算黑色）就旋轉。最後根一定塗黑。
+
+    **詳解**
+
+    - **插入 10**：根，塗黑 → 10（黑）。
+    - **插入 20**：10 的右孩子，紅色；父親 10 是黑色，沒有違反。
+    - **插入 30**：20 的右孩子，紅色。父親 20 是紅色 → 違反**紅色節點的孩子都是黑色**。叔叔（10 的左邊）是 NIL，黑色；30 是右孩子的右孩子，對祖父 10 **左旋**，再把 20 塗黑、10 塗紅：根 20（黑），左 10（紅）、右 30（紅）。
+    - **插入 15**：20 → 左邊 10 → 右邊，15 是 10 的右孩子，紅色。父親 10 是紅色，叔叔 30 也是紅色 → **重新著色**：10、30 塗黑，20 塗紅；20 是根，再塗回黑色。
+
+    ```text
+          20(黑)
+         /      \
+      10(黑)   30(黑)
+         \
+        15(紅)
+    ```
+
+    從根到每個 NIL 都經過 2 個黑色節點（不算根），四個性質都成立。我用程式照 CLRS 的插入演算法跑過，每一步的顏色和形狀都一樣。
+
+    **答案**：插入 30 時違反「紅色節點的孩子都是黑色」，左旋後根 20（黑），左 10（紅）、右 30（紅）；插入 15 後是 20（黑），左 10（黑，右孩子 15 紅）、右 30（黑）。
+
+</div>
 
 #### 旋轉：插入、刪除都靠它 {#u7-rot}
 
@@ -11612,6 +11689,45 @@ $p$、$u$ 改黑，$g$ 改紅。對經過這裡的每條路來說，黑色只是
     - **(3) O**：雜湊函數把很多不同的 key 對到同一個值（多對一），所以沒有反函數；用在密碼學時還要求單向（one-way），從雜湊值推不回原本的資料（[4.2](#u4-theory)）。
     - **(4) X**：正確的上界是 $2\lg(k+1)$（[105 Q7(2)](#ex-105-q7-2)）。$2\lg(k-1)$ 太小：$k=1$ 時 $\lg0$ 沒有定義；$k=2$ 時是 $2\lg1=0$，但兩個節點的紅黑樹高度是 1。
     - **(5) O**：樹的定義就是**連通、沒有環**的圖（[離散 10.0](discrete.html#u10-0)）。
+
+<div class="vq" data-qid="v-107-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q7.** 同樣是五句是非，換成另外五句排序、stack／queue、雜湊、紅黑樹和樹的敘述。
+
+<div class="en-q" markdown="1">
+
+Please mark ‘O’ or ‘X’ to answer each question.
+
+(1) The average-case time complexity of heap sort is $O(n\lg n)$.
+
+(2) A stack can be implemented by using two queues.
+
+(3) A good hash function never maps two different keys to the same bucket.
+
+(4) In a red-black tree, a red node may have a red child.
+
+(5) A connected undirected graph with $n$ vertices and $n-1$ edges contains no cycles.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每一句都找出關鍵的名詞，對照定義或舉一個例子。
+
+    **詳解**
+
+    - **(1) O**：heap sort 不管資料長怎樣，建 heap $O(n)$，之後 $n$ 次取出最大值各 $O(\lg n)$，最好、平均、最壞都是 $O(n\lg n)$。
+    - **(2) O**：push 時放進 queue 1；pop 時把 queue 1 前面的 $n-1$ 個搬到 queue 2，剩下的最後一個就是最後放進去的，拿出來，再把兩個 queue 的角色交換。pop 要 $O(n)$，但做得到。
+    - **(3) X**：可能的 key 比格子多得多（鴿籠原理），碰撞一定會發生。好的雜湊函數只是讓 key 平均分散、碰撞少。
+    - **(4) X**：紅黑樹的性質規定紅色節點的兩個孩子都是黑色。
+    - **(5) O**：如果有環，拿掉環上的一條邊，圖還是連通，但只剩 $n-2$ 條邊；$n$ 個點的連通圖至少要 $n-1$ 條邊，矛盾。所以沒有環，它是一棵樹。我用程式把 2 到 5 個點的所有這種圖都檢查過。
+
+    **答案**：(1) O；(2) O；(3) X；(4) X；(5) O。
+
+</div>
 
 ### 7.2 B-tree 與它的變形 {#u7-2}
 
@@ -12146,6 +12262,50 @@ B-tree 不能像 BST 那樣在下面長出新的一層（所有葉子要在同�
     <figcaption>(e) 插入 F：先把滿的 A B C D E 切開，C 上去</figcaption>
     </figure>
 
+<div class="vq" data-qid="v-101-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q9.** 同樣是 minimum degree 3 的 B-tree 插入，換一棵樹和一串 key，會遇到根分裂。另外 [7.8 考古變化 7](#q-u7-exam-7) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Consider a B-tree with minimum degree $t=3$. Its root holds F K P, and its four children hold A B C D E, G H, L M N O and Q R S T U. Using the insertion algorithm that splits every full node on the way down (as in CLRS), insert X, Y, Z, W, V in this order. Draw the tree after X is inserted, after W is inserted, and after V is inserted.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　$t=3$ 時每個節點最多 $2t-1=5$ 個 key。往下走之前，如果要進去的孩子已經滿了（5 個），先把它分裂：中間第 3 個 key 往上搬到父親，左右各剩 2 個。根滿了的話，插入一開始就先分裂根，樹長高一層。
+
+    **詳解**
+
+    - **插入 X**：根 [F K P] 沒滿。X ＞ P，要去 [Q R S T U]，它滿了 → 分裂，中間的 S 搬到根：根 [F K P S]，孩子 [Q R]、[T U]。X ＞ S，放進 [T U] → [T U X]。
+    - **插入 Y、Z**：都放進 [T U X]，變成 [T U X Y Z]（滿了）。
+    - **插入 W**：根 [F K P S] 沒滿。W ＞ S，要去的 [T U X Y Z] 滿了 → 分裂，中間的 X 搬到根：根 [F K P S X]（滿了），孩子 [T U]、[Y Z]。W ＜ X，放進 [T U] → [T U W]。
+    - **插入 V**：根 [F K P S X] 滿了 → 先分裂根，中間的 P 變成新的根，左邊 [F K]、右邊 [S X]。V ＞ P 往右，S ＜ V ＜ X，放進 [T U W] → [T U V W]。
+
+    插入 X 之後：根 [F K P S]，孩子 [A B C D E]、[G H]、[L M N O]、[Q R]、[T U X]。
+
+    插入 W 之後：根 [F K P S X]，孩子 [A B C D E]、[G H]、[L M N O]、[Q R]、[T U W]、[Y Z]。
+
+    插入 V 之後：
+
+    ```text
+                  [P]
+              /         \
+         [F K]           [S X]
+        /  |  \         /  |  \
+    [ABCDE][GH][LMNO][QR][TUVW][YZ]
+    ```
+
+    我用程式照同樣的演算法插入，每一步的樹都一樣。
+
+    **答案**：插入 X 後根是 [F K P S]；插入 W 後根是 [F K P S X]；插入 V 後根 [P] 分成 [F K]（A B C D E、G H、L M N O）和 [S X]（Q R、T U V W、Y Z）。
+
+</div>
+
 #### 高度上界
 
 <div id="ex-107-q6-1"></div>
@@ -12179,6 +12339,45 @@ B-tree 不能像 BST 那樣在下面長出新的一層（所有葉子要在同�
 
     所以 $t^h\le\frac{n+1}2$，兩邊取 $\log_t$：$h\le\log_t\frac{n+1}2$。∎
 
+<div class="vq" data-qid="v-107-q6-1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q6(1).** 同樣是 B-tree 的高度，除了上界，也求下界，再代 $t=3$、$n=1000$。另外 [7.8 考古變化 2](#q-u7-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Consider an $n$-key B-tree with minimum degree $t$, whose height $h$ is the number of edges from the root to a leaf.
+
+(a) Show that $n\le(2t)^{h+1}-1$, and derive a lower bound on $h$.
+
+(b) For $t=3$ and $n=1000$, use this lower bound and the upper bound $h\le\log_t\frac{n+1}2$ from the original question to find the possible heights.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　上界是「每個節點都最空」的情況（原題），下界是「每個節點都最滿」的情況：每個節點最多 $2t-1$ 個 key、$2t$ 個孩子。
+
+    **詳解**
+
+    **(a)** 深度 $i$ 最多 $(2t)^i$ 個節點，每個最多 $2t-1$ 個 key：
+
+    $$\begin{aligned}n&\le(2t-1)\sum_{i=0}^{h}(2t)^i\\&=(2t-1)\cdot\frac{(2t)^{h+1}-1}{2t-1}\\&=(2t)^{h+1}-1\end{aligned}$$
+
+    所以 ${(2t)^{h+1}\ge n+1}$，
+
+    $$h\ge\log_{2t}(n+1)-1$$
+
+    **(b)** 下界：${6^{h+1}\ge1001}$。$6^3=216$ 不夠、$6^4=1296$ 夠，所以 ${h+1\ge4}$，${h\ge3}$。上界：${h\le\log_3500.5\approx5.66}$，所以 ${h\le5}$。高度一定在 **3 到 5** 之間。
+
+    我用程式算過：高度 2 最多只放得下 215 個 key，高度 6 至少要 1457 個 key，所以 1000 個 key 的高度只能是 3、4、5。
+
+    **答案**：(a) $h\ge\log_{2t}(n+1)-1$；(b) 高度在 3 到 5 之間。
+
+</div>
+
 <div id="ex-104-q4-3"></div>
 
 !!! example "104 Q4(3)（5%）"
@@ -12205,6 +12404,45 @@ B-tree 不能像 BST 那樣在下面長出新的一層（所有葉子要在同�
     **詳解**　讀磁碟的時間主要花在 seek 和 rotational latency（[OS 5.0](os.html#u5-0)），而且一次讀一整個區塊（page），讀幾個 byte 和讀一整頁差不多慢。B-tree 的一個節點就是一頁，裡面放很多 key，所以**分支數很大、樹很矮**（高度約 $\log_tn$），找一個 key 只要讀很少頁。讀進記憶體之後，在節點裡找 key 很快。
 
     例如每個節點放 1000 個 key，高度 2 的 B-tree 就放得下超過 10 億個 key，找任何一個最多讀 3 次磁碟；同樣的資料放在二元搜尋樹，每讀一個節點才往下一層，要讀大約 30 次。
+
+<div class="vq" data-qid="v-104-q4-3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q4(3).** 同樣是 B-tree 為什麼能減少讀磁碟，改成實際算要讀幾次。另外 [7.8 考古變化 3](#q-u7-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A file holds $10^9$ keys, and every node that is read from the disk costs one disk access (about 10 ms).
+
+(a) If the keys are stored in a perfectly balanced binary search tree, one node per disk page, how many disk accesses does a search need in the worst case?
+
+(b) If the keys are stored in a B-tree with minimum degree $t=500$, at most how many disk accesses does a search need? Use $h\le\log_t\frac{n+1}2$.
+
+(c) Compare the search times.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　找一個 key 要從根讀到葉子，讀幾次就是路徑上有幾個節點。平衡的二元樹每一層只分兩邊；B-tree 每個節點有幾百個孩子，層數少很多。
+
+    **詳解**
+
+    **(a)** 平衡的二元搜尋樹大約有 ${\lceil\lg(10^9+1)\rceil=30}$ 層，最壞要讀 **30 次**。
+
+    **(b)** 
+
+    $$h\le\log_{500}\frac{10^9+1}2\approx3.2$$
+
+    高度最多 3，從根到葉子最多 **4 個節點**，讀 4 次。根通常一直放在記憶體裡，實際只要讀 3 次。
+
+    **(c)** 二元樹大約 ${30\times10=300}$ ms；B-tree 大約 ${4\times10=40}$ ms，快了 7 倍以上。磁碟一次讀一整頁，讀一個 key 和讀 999 個 key 差不多慢，所以讓每個節點裝滿一頁、分支數變大，樹就矮，讀磁碟的次數就少。
+
+    **答案**：(a) 30 次；(b) 最多 4 次（根在記憶體裡的話 3 次）；(c) 大約 300 ms 對 40 ms。
+
+</div>
 
 #### 刪除：往下走之前，先讓孩子夠胖
 
@@ -12406,6 +12644,30 @@ B-tree 有幾種變形（105 Q7(3)、107 Q6(2) 考過，答案在下面）。最
     - **B\*-tree**：節點至少要 **2/3 滿**（一般 B-tree 是 1/2）。節點滿了先把 key 分給旁邊的兄弟，兄弟也滿了才把兩個節點切成三個。空間利用率比較高、樹比較矮。
     - **2-3-4 tree**：$t=2$ 的 B-tree，每個節點 1～3 個 key、2～4 個孩子。它跟紅黑樹可以互相轉換：一個 2-3-4 節點 ＝ 一個黑色節點加上最多兩個紅色孩子。
 
+<div class="vq mcq" data-ans="2" data-qid="v-105-q7-3" markdown="1">
+
+**變化題 105 Q7(3).** 同樣是 B-tree 的變形，改成選出正確的敘述。
+
+<div class="en-q" markdown="1">
+
+Which statement about variants of the B-tree is correct?
+
+</div>
+
+1. In a B⁺-tree, the internal nodes store the data records, and the leaves store only copies of the keys.
+2. A B\*-tree keeps every non-root node at least two-thirds full by sharing keys with a sibling before splitting.
+3. A 2-3-4 tree is a B-tree with minimum degree $t=3$.
+4. A B⁺-tree cannot answer range queries efficiently.
+
+??? quiz "看答案"
+    **怎麼解**　逐句對照三種變形的定義：B⁺-tree 資料放在哪裡、B\*-tree 多滿、2-3-4 tree 對應哪個 $t$。
+
+    **詳解**　答案是 B。B\*-tree 的節點滿了，先把 key 分給旁邊的兄弟；兄弟也滿了，才把兩個節點分成三個，所以每個節點至少 2/3 滿。A 說反了：B⁺-tree 的資料都在**葉子**，內部節點只放 key 的副本當索引。C 錯：2-3-4 tree 每個節點有 2～4 個孩子，是 $t=2$ 的 B-tree（$t=3$ 的節點有 3～6 個孩子）。D 錯：B⁺-tree 的葉子用指標串成一條，找到範圍的開頭之後沿著葉子往後讀就好，範圍查詢正是它的強項。
+
+    **答案**：B（B\*-tree 每個節點至少 2/3 滿）。
+
+</div>
+
 ### 7.3 binomial heap {#u7-3}
 
 #### 為什麼需要 binomial heap
@@ -12529,6 +12791,45 @@ $B_0$ 是一個點；$B_k$ 是兩棵 $B_{k-1}$ 連起來：其中一棵的根變
     4. **根的度數是 $k$，比其他所有節點都大**：每連一次，根就多一個孩子。
     5. **根的孩子從左到右依序是 $B_{k-1},B_{k-2},\dots,B_0$ 的根**。
 
+<div class="vq" data-qid="v-104-q4-1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q4(1).** 同樣是 binomial tree 的性質，改問每種度數的節點各有幾個、有幾片葉子。另外 [7.8 考古變化 4](#q-u7-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+For the binomial tree $B_k$ with $k\ge1$:
+
+(a) How many leaves does it have?
+
+(b) For $0\le d\lt k$, how many nodes have degree (number of children) exactly $d$?
+
+(c) Check your answers for $B_4$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　用 $B_k$ 的定義：兩棵 $B_{k-1}$，其中一棵的根接到另一棵的根底下。看接上去之後，哪些節點的度數變了。
+
+    **詳解**
+
+    接上去之後，只有兩個節點的度數變了：當根的那一個多了一個孩子，變成度數 $k$；被接上去的那一個的根，度數還是 $k-1$。其他節點都跟原本一樣，而且有兩份。所以度數 $d\le k-2$ 的節點數每升一級就變 2 倍，度數 $k-1$ 的只有 1 個（被接上去的那一個根）。
+
+    **(b)** 度數 $d$（$d\lt k$）的節點有 $2^{k-1-d}$ 個；另外根的度數是 $k$。
+
+    **(a)** 葉子就是度數 0 的節點：$2^{k-1}$ 個，剛好一半。
+
+    **(c)** $B_4$ 有 16 個節點：度數 0 有 8 個、度數 1 有 4 個、度數 2 有 2 個、度數 3 有 1 個，再加上度數 4 的根，${8+4+2+1+1=16}$。
+
+    我用程式照定義建出 $B_1$ 到 $B_8$，葉子都是 $2^{k-1}$ 個，$B_4$ 各度數的個數也跟上面一樣。
+
+    **答案**：(a) $2^{k-1}$ 片；(b) $2^{k-1-d}$ 個；(c) $B_4$ 是 8、4、2、1，加上度數 4 的根。
+
+</div>
+
 <div id="ex-107-q6-3"></div>
 
 !!! example "107 Q6(3)（5%）"
@@ -12559,6 +12860,47 @@ $B_0$ 是一個點；$B_k$ 是兩棵 $B_{k-1}$ 連起來：其中一棵的根變
     $$\begin{aligned}&D(k,i)\\&=D(k-1,i)+D(k-1,i-1)\\&=\binom{k-1}i+\binom{k-1}{i-1}=\binom ki\end{aligned}$$
 
     最後一步是 Pascal 恆等式（[離散 1.6](discrete.html#u1-6)）。$i=0$ 或 $i=k$ 時，其中一項的節點數是 0（$\binom{k-1}{-1}=\binom{k-1}k=0$），式子一樣成立。∎
+
+<div class="vq" data-qid="v-107-q6-3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q6(3).** 同樣用「深度 $i$ 有 $C(k,i)$ 個節點」，改成算所有節點的深度總和和平均深度。另外 [7.8 考古變化 4](#q-u7-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Using the fact that the binomial tree $B_k$ has exactly $C(k,i)$ nodes at depth $i$:
+
+(a) Find the sum of the depths of all nodes of $B_k$.
+
+(b) Find the average depth of a node of $B_k$.
+
+(c) Compute both values for $B_4$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　總和 ＝ 每一層的深度乘上那一層的節點數，再加起來。用恆等式 $i\binom ki=k\binom{k-1}{i-1}$（從 $k$ 個裡選 $i$ 個、再從中選一個當代表，等於先選代表、再從剩下的選 $i-1$ 個）。
+
+    **詳解**
+
+    **(a)**
+
+    $$\sum_{i=0}^{k}i\binom ki=k\sum_{i=1}^{k}\binom{k-1}{i-1}=k\cdot2^{k-1}$$
+
+    **(b)** 共 $2^k$ 個節點，平均深度 ${k\cdot2^{k-1}\div2^k=k/2}$，剛好是高度的一半。
+
+    **(c)** $B_4$ 每一層有 1、4、6、4、1 個節點：
+
+    $$0\cdot1+1\cdot4+2\cdot6+3\cdot4+4\cdot1=32=4\cdot2^3$$
+
+    平均深度 ${32\div16=2=4/2}$。我用程式建出 $B_0$ 到 $B_8$，深度總和都是 $k\cdot2^{k-1}$。
+
+    **答案**：(a) $k\cdot2^{k-1}$；(b) $k/2$；(c) 總和 32，平均 2。
+
+</div>
 
 #### binomial heap
 
@@ -13046,6 +13388,45 @@ $B_0$ 是一個點；$B_k$ 是兩棵 $B_{k-1}$ 連起來：其中一棵的根變
 
     剩下 21 個節點，$21=10101_2$，所以結果一定是 $B_0$、$B_2$、$B_4$ 各一棵：28、15、9 剛好是這三種。
 
+<div class="vq" data-qid="v-105-q5-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q5(2).** 同樣是 binomial heap 的操作，改成插入一個 key，看要合併（link）幾次。另外 [7.8 考古變化 5](#q-u7-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A binomial heap has 11 nodes and consists of $B_0$ (root 5), $B_1$ (root 3 with a child 8) and $B_3$ (root 1).
+
+(a) Insert a new key 4. Show which trees are linked, and the resulting heap.
+
+(b) In general, how many links does inserting into a binomial heap of $n$ nodes perform?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　插入就是和「只有一個節點的 heap」做 union。兩棵一樣度數的樹要 link：根比較小的當根，另一棵整棵接到它底下，度數加 1。跟二進位加 1 的進位一模一樣。
+
+    **詳解**
+
+    **(a)** 11 ＝ 1011（二進位），有 $B_0$、$B_1$、$B_3$。
+
+    1. 新的 [4] 和 $B_0$ [5] 度數一樣 → link，4 ＜ 5，4 當根：$B_1$（4，孩子 5）。
+    2. 現在有兩棵 $B_1$：（4→5）和（3→8）→ link，3 ＜ 4，3 當根：$B_2$（3，孩子 8 和 4，4 底下是 5）。
+    3. $B_2$ 和 $B_3$ 度數不同，停。
+
+    一共 **2 次** link，結果是 $B_2$（根 3）和 $B_3$（根 1）；12 ＝ 1100，剛好是這兩棵。
+
+    **(b)** link 的次數等於 $n$ 的二進位**尾端連續的 1** 的個數（加 1 時的進位次數）。最壞是 $O(\lg n)$，例如 $n=2^k-1$；但連續插入時平均每次只要 $O(1)$。
+
+    我用程式照同樣的規則 link 過，結果一樣。
+
+    **答案**：(a) link 2 次，結果是 $B_2$（根 3）和 $B_3$（根 1）；(b) 等於 $n$ 的二進位尾端連續的 1 的個數。
+
+</div>
+
 <div id="ex-103-q10"></div>
 
 !!! example "103 Q10（10%）"
@@ -13073,6 +13454,30 @@ $B_0$ 是一個點；$B_k$ 是兩棵 $B_{k-1}$ 連起來：其中一棵的根變
     2. **兩個性質**：(a) 每一棵都是 min-heap（父親的 key ≤ 孩子）；(b) 每種度數最多一棵（$B_k$ 最多一棵）。所以 $n$ 個節點時有哪幾棵樹，看 $n$ 的二進位就知道。
     3. **$O(\lg n)$**，$n=n_1+n_2$：每個 heap 最多 $\lfloor\lg n\rfloor+1$ 棵樹，合併時照度數走一遍，度數一樣的連起來（像二進位加法的進位），每次連接 $O(1)$。
     4. **Fibonacci heap**：一群 min-heap 樹，根串成一條 root list，有指標指向最小的根。它很「懶」：插入、合併只是把串列接起來（$O(1)$），整理留到 extract-min 才做；decrease-key 均攤 $O(1)$，適合 Dijkstra、Prim 這種要做很多次 decrease-key 的演算法。
+
+<div class="vq mcq" data-ans="2" data-qid="v-103-q10" markdown="1">
+
+**變化題 103 Q10.** 同樣是 binomial heap 和 Fibonacci heap，改成比較兩種 heap 各操作的時間。另外 [7.8 考古變化 5](#q-u7-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Which operation takes $O(1)$ amortized time in a Fibonacci heap but $O(\lg n)$ worst-case time in a binomial heap?
+
+</div>
+
+1. Extract-min
+2. Decrease-key
+3. Delete
+4. None of them
+
+??? quiz "看答案"
+    **怎麼解**　Fibonacci heap 把整理的工作延後：大部分操作只把節點丟到 root list，等到 extract-min 時才一起整理。想想哪個操作只需要「剪下來丟到 root list」。
+
+    **詳解**　答案是 B。Fibonacci heap 的 decrease-key 只要把節點剪下來放到 root list（必要時 cascading cut），amortized $O(1)$；binomial heap 要把變小的 key 一路往上換，$O(\lg n)$。extract-min 和 delete 在兩種 heap 都是 $O(\lg n)$（Fibonacci heap 是 amortized）。另外 insert 和 union 在 Fibonacci heap 也是 $O(1)$，但不在選項裡。
+
+    **答案**：B（decrease-key）。
+
+</div>
 
 ### 7.4 Fibonacci heap {#u7-4}
 
@@ -13623,6 +14028,42 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
 
     如果題目的 26 原本就被 mark 了，第一步還會再把 26 也剪到 root list（cascading cut）。
 
+<div class="vq" data-qid="v-104-q4-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q4(2).** 同樣是 Fibonacci heap 的 decrease-key，改成會引發 cascading cut 的情況。
+
+<div class="en-q" markdown="1">
+
+Consider a Fibonacci heap whose root list holds 3 and 10, with the min pointer at 3. Node 3 has the children 6 and 4; node 6 is **marked** and has the children 13 and 7; node 13 has a child 18. No other node is marked.
+
+Decrease key 18 to 2, and then decrease key 7 to 1. After each operation, show the root list, the marked nodes and the min pointer.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　decrease-key 之後，如果新的 key 比父親小，就把它剪下來放到 root list（清掉它的 mark）。接著看父親：父親不是根而且還沒 mark，就 mark 它；父親已經 mark 了，就把父親也剪下來（cascading cut），再看父親的父親，一直往上。
+
+    **詳解**
+
+    **18 → 2**：2 比父親 13 小 → 把 2 剪到 root list。13 不是根、還沒 mark → **mark 13**。2 比原本的 min 3 小，min 改成 **2**。
+
+    - root list：3、10、2；marked：6、13；min → 2。
+
+    **7 → 1**：1 比父親 6 小 → 把 1 剪到 root list。父親 6 **已經 mark** → cascading cut：把 6 也剪到 root list，清掉它的 mark。6 的父親 3 是根，停。min 改成 **1**。
+
+    - root list：3、10、2、1、6；marked：13；min → 1。
+    - 3 只剩孩子 4；6 帶著孩子 13 到 root list，13 現在沒有孩子（18 已經被剪走了）。
+
+    mark 的意思是「這個節點已經被剪掉過一個孩子」；再被剪一個，就連它自己一起剪下來，這樣每棵子樹都不會被剪得太稀，Fibonacci heap 的度數才能保持在 $O(\lg n)$。我用程式照 CLRS 的 CUT 和 CASCADING-CUT 做過，過程一樣。
+
+    **答案**：最後 root list 是 3, 10, 2, 1, 6，min 指向 1，只有 13 有 mark。
+
+</div>
+
 ### 7.5 treap：BST 加上 heap {#u7-treap}
 
 103 年考過一題 10%：在一棵 treap 上連續插入兩個節點，畫出結果。treap 的規則只有兩條，插入就是「先照 BST 放、再往上轉」，旋轉跟 [AVL tree](#u3-3) 一樣。
@@ -13866,6 +14307,59 @@ Dijkstra、Prim 要做很多次 decrease-key，用 Fibonacci heap 可以做到 $
     </figure>
 
     最後的樹，中序走訪是 A、B、C、D、E、F、G、H、I、K，照字母排好（BST 的規則還在）；每個節點的 priority 都比孩子小（heap 的規則也在）。
+
+<div class="vq" data-qid="v-103-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q8.** 同樣是 treap 的插入和旋轉，改成從空的 treap 一個一個插入。另外 [7.8 考古變化 6](#q-u7-exam-6) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Insert the following (key : priority) pairs, in this order, into an empty treap, where a smaller number means a higher priority (the node with the smallest number is at the root): M:5, D:8, S:3, B:9, P:1, E:4. Show the treap after P:1 is inserted and the final treap, and list the rotations performed.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣：先照 key 用 BST 的方法放到葉子，再看 priority：比父親小（優先順序比較高）就往上轉。新節點是左孩子就對父親右旋，是右孩子就左旋，一直轉到父親的數字比它小為止。
+
+    **詳解**
+
+    - **M:5**：根。
+    - **D:8**：M 的左孩子，8 ＞ 5，不用轉。
+    - **S:3**：M 的右孩子，3 ＜ 5 → 對 M **左旋**，S 變成根，M（帶著 D）變成 S 的左孩子。
+    - **B:9**：S → M → D → 左邊，9 ＞ 8，不用轉。
+    - **P:1**：S → 左邊 M → 右邊，放在 M 的右孩子。1 ＜ 5 → 對 M **左旋**，P 上來；1 ＜ 3 → 對 S **右旋**，P 變成根：
+
+    ```text
+            P:1
+           /   \
+         M:5   S:3
+         /
+       D:8
+       /
+     B:9
+    ```
+
+    - **E:4**：P → 左邊 M → 左邊 D → 右邊，放在 D 的右孩子。4 ＜ 8 → 對 D **左旋**，E 上來，D（帶著 B）變成 E 的左孩子；4 ＜ 5 → 對 M **右旋**，E 再上來，M 變成 E 的右孩子；4 ＞ 1，停：
+
+    ```text
+             P:1
+            /   \
+         E:4     S:3
+         /  \
+       D:8  M:5
+       /
+     B:9
+    ```
+
+    轉完之後，key 照中序是 B D E M P S，還是合法的 BST；每個節點的數字都比孩子小，是合法的 heap。我用程式照同樣的規則插入，旋轉的順序和最後的樹都一樣。
+
+    **答案**：插入 P:1 時對 M 左旋、對 S 右旋，P:1 變成根（左 M:5、右 S:3）；插入 E:4 時對 D 左旋、對 M 右旋，最後是 P:1，左 E:4（左 D:8、右 M:5，D 的左孩子 B:9），右 S:3。
+
+</div>
 
 #### 觀念小考
 
