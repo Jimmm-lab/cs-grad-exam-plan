@@ -8909,6 +8909,84 @@ C   D   F
 <p><span class="arithmatex">\(h_2\)</span> 的算法：例如 33，<span class="arithmatex">\(33\bmod7=5\)</span>，<span class="arithmatex">\(h_2=7-5=2\)</span>；第 1 次探測 <span class="arithmatex">\((0+1\times2)\bmod11=2\)</span>。77 的 <span class="arithmatex">\(h_2=7-0=7\)</span>：<span class="arithmatex">\((0+7)\bmod11=7\)</span> 被 7 佔了，<span class="arithmatex">\((0+2\times7)\bmod11=14\bmod11=3\)</span> 是空的。</p>
 <p>最後的表：<code>[0]=11, [2]=33, [3]=77, [4]=66, [7]=7</code>，其他格空。</p>
 </div>
+<div class="vq" data-qid="v-115-q7">
+<div class="exq">
+<p><strong>變化題 115 Q7.</strong> 同樣是大小 11 的 double hashing，換一組 key，再問失敗的搜尋要看幾格、為什麼 <span class="arithmatex">\(h_2\)</span> 不能是 0。另外 <a href="#q-u4-exam-1">4.5 考古變化 1</a> 也改自這題。</p>
+<div class="en-q">
+<p>Consider a hash table of size <span class="arithmatex">\(M=11\)</span>, where each bucket can hold only one key. The table uses double hashing with <span class="arithmatex">\(h_1(k)=k\bmod11\)</span> and <span class="arithmatex">\(h_2(k)=7-(k\bmod7)\)</span>; the <span class="arithmatex">\(i\)</span>-th probe (<span class="arithmatex">\(i=0,1,2,\dots\)</span>) examines bucket <span class="arithmatex">\((h_1(k)+i\cdot h_2(k))\bmod11\)</span>.</p>
+<p>(a) Insert the keys 74, 44, 41, 99, 75, 55 (in this order) into the empty hash table. Show the final state of the table.</p>
+<p>(b) How many buckets are examined in an unsuccessful search for 33?</p>
+<p>(c) Why must <span class="arithmatex">\(h_2(k)\)</span> never be 0?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每個 key 先算 <span class="arithmatex">\(h_1\)</span>；那一格被佔，就每次往後跳 <span class="arithmatex">\(h_2\)</span> 格（超過 10 就 mod 11），直到空格。搜尋也是走同一串位置，遇到空格才能確定不在表裡。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong></p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th><span class="arithmatex">\(h_1\)</span></th>
+<th><span class="arithmatex">\(h_2\)</span></th>
+<th>探測</th>
+<th>放在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>74</td>
+<td>8</td>
+<td>3</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>44</td>
+<td>0</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>41</td>
+<td>8</td>
+<td>1</td>
+<td>8 佔用 → 9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>99</td>
+<td>0</td>
+<td>6</td>
+<td>0 佔用 → 6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>75</td>
+<td>9</td>
+<td>2</td>
+<td>9、0 佔用 → 2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>55</td>
+<td>0</td>
+<td>1</td>
+<td>0 佔用 → 1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>75 最麻煩：<span class="arithmatex">\(h_1=9\)</span> 被 41 佔，<span class="arithmatex">\(9+2=11\equiv0\)</span> 被 44 佔，再加 2 是 2，空的。</p>
+<p>最後的表：<code>[0]=44, [1]=55, [2]=75, [6]=99, [8]=74, [9]=41</code>，其他格空。</p>
+<p><strong>(b)</strong> 33：<span class="arithmatex">\(h_1=0\)</span>、<span class="arithmatex">\(h_2=7-5=2\)</span>。看 0（44）、2（75）、4（空的），共 <strong>3 格</strong>才確定 33 不在表裡。</p>
+<p><strong>(c)</strong> <span class="arithmatex">\(h_2(k)=0\)</span> 時每次都跳 0 格，探測永遠停在 <span class="arithmatex">\(h_1(k)\)</span> 那一格，那一格被佔就永遠找不到空位。所以 <span class="arithmatex">\(h_2\)</span> 寫成 <span class="arithmatex">\(7-(k\bmod7)\)</span>，值是 1～7；表的大小 11 是質數，跳 1～7 格都能走遍每一格。</p>
+<p>我用程式照同樣的規則插入、搜尋，結果一樣。</p>
+<p><strong>答案</strong>：(a) [0]=44, [1]=55, [2]=75, [6]=99, [8]=74, [9]=41；(b) 3 格（0、2、4）；(c) <span class="arithmatex">\(h_2=0\)</span> 會一直停在同一格。</p>
+</details>
+</div>
 <div class="viz" data-viz="hash" data-keys="11,33,66,7,77" data-m="11" data-method="double" data-r="7" data-title="115 Q7：double hashing"></div>
 
 <div id="ex-100-q6"></div>
@@ -8978,6 +9056,136 @@ C   D   F
 </table>
 <p>最後的表：<code>[0]=32, [1]=9, [2]=10, [3]=58, [4]=18, [5]=21, [7]=15</code>，第 6 格空。</p>
 <p>58、18 都算到 2，只好排在 10 後面，2～5 連成一整塊（primary clustering）。之後只要算到 2～5 的 key，都要走到第 6 格才放得下。</p>
+</div>
+<div class="vq" data-qid="v-100-q6">
+<div class="exq">
+<p><strong>變化題 100 Q6.</strong> 同樣是開放定址，改成比較 linear probing 和 quadratic probing 各要探測幾次。</p>
+<div class="en-q">
+<p>Use <span class="arithmatex">\(h(x)=x\bmod11\)</span> for a hash table with 11 buckets, where every bucket has only one slot. Insert the keys 14, 25, 4, 36, 15, 5, 27 into an initially empty table</p>
+<p>(a) with linear probing, <span class="arithmatex">\((h(x)+i)\bmod11\)</span> for <span class="arithmatex">\(i=0,1,2,\dots\)</span>;</p>
+<p>(b) with quadratic probing, <span class="arithmatex">\((h(x)+i^2)\bmod11\)</span> for <span class="arithmatex">\(i=0,1,2,\dots\)</span>.</p>
+<p>Show the final table and the total number of probes for each method.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　先算每個 key 的 <span class="arithmatex">\(h(x)\)</span>：14、25、36 是 3；4、15 是 4；5、27 是 5。linear probing 每次往後一格；quadratic probing 依序試 <span class="arithmatex">\(h\)</span>、<span class="arithmatex">\(h+1\)</span>、<span class="arithmatex">\(h+4\)</span>、<span class="arithmatex">\(h+9\)</span>……</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a) linear probing</strong></p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th><span class="arithmatex">\(h\)</span></th>
+<th>試過的格子</th>
+<th>次數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>25</td>
+<td>3</td>
+<td>3、4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>4、5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>36</td>
+<td>3</td>
+<td>3、4、5、6</td>
+<td>4</td>
+</tr>
+<tr>
+<td>15</td>
+<td>4</td>
+<td>4、5、6、7</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>5、6、7、8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>27</td>
+<td>5</td>
+<td>5、6、7、8、9</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>表：<code>[3]=14, [4]=25, [5]=4, [6]=36, [7]=15, [8]=5, [9]=27</code>，共探測 <strong>22</strong> 次。</p>
+<p><strong>(b) quadratic probing</strong></p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th><span class="arithmatex">\(h\)</span></th>
+<th>試過的格子</th>
+<th>次數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>25</td>
+<td>3</td>
+<td>3、4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>4、5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>36</td>
+<td>3</td>
+<td>3、4、7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>4</td>
+<td>4、5、8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>5、6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>27</td>
+<td>5</td>
+<td>5、6、9</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>表：<code>[3]=14, [4]=25, [5]=4, [6]=5, [7]=36, [8]=15, [9]=27</code>，共探測 <strong>16</strong> 次。</p>
+<p>linear probing 會把相鄰的格子連成一大串（primary clustering），本來雜湊到 4、5 的 key 也要從頭走過整串；quadratic probing 跳得越來越遠，比較快離開這一串。我用程式照兩種方法插入，次數一樣。</p>
+<p><strong>答案</strong>：(a) linear 共 22 次；(b) quadratic 共 16 次（兩個表見上面）。</p>
+</details>
 </div>
 <div class="viz" data-viz="hash" data-keys="10,32,15,58,18,21,9" data-m="8" data-method="linear" data-title="100 Q6：linear probing"></div>
 
@@ -9054,6 +9262,32 @@ C   D   F
 </table>
 <p><span class="arithmatex">\(h_1\)</span> 的算法：例如 35：<span class="arithmatex">\(5+35=40\)</span>，<span class="arithmatex">\(40\bmod13=1\)</span>。最麻煩的是 19：<span class="arithmatex">\(h_1=24\bmod13=11\)</span>（被 9 佔）→ <span class="arithmatex">\(h_2=29\bmod13=3\)</span>（被 24 佔）→ <span class="arithmatex">\(h_3=34\bmod13=8\)</span>（被 16 佔）→ <span class="arithmatex">\(h_4=39\bmod13=0\)</span>，空的。</p>
 <p>最後的表：<code>[0]=19, [1]=35, [3]=24, [5]=3, [6]=22, [8]=16, [11]=9</code>，第 2、4、7、9、10、12 格空。</p>
+</div>
+<div class="vq" data-qid="v-110-q8">
+<div class="exq">
+<p><strong>變化題 110 Q8.</strong> 同樣是撞了就跳固定步長的 rehash，改成步長跟表的大小不互質，看會發生什麼事。</p>
+<div class="en-q">
+<p>Suppose that a hash table of size 12, indexed 0 through 11, uses the rehash function <span class="arithmatex">\(h_i(x)=(4i+x)\bmod12\)</span>: <span class="arithmatex">\(h_1\)</span> is applied first, <span class="arithmatex">\(h_2\)</span> is applied if a hash collision occurs, and so on.</p>
+<p>(a) Insert 5, 17, 29 sequentially into the empty table. Where does each element go?</p>
+<p>(b) Then try to insert 41. What happens, even though 9 buckets are still empty?</p>
+<p>(c) For a table of size 12, which step sizes <span class="arithmatex">\(s\)</span> (<span class="arithmatex">\(1\le s\le11\)</span>) in <span class="arithmatex">\(h_i(x)=(s\cdot i+x)\bmod12\)</span> can reach every bucket?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<span class="arithmatex">\(h_{i+1}(x)\)</span> 比 <span class="arithmatex">\(h_i(x)\)</span> 多 4，撞了就往後跳 4 格。跳的步長和表的大小有公因數時，只會在其中幾格之間打轉。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong></p>
+<ul>
+<li>5：<span class="arithmatex">\(h_1=9\)</span>，空的，放 9。</li>
+<li>17：<span class="arithmatex">\(h_1=21\bmod12=9\)</span>，被佔；<span class="arithmatex">\(h_2=25\bmod12=1\)</span>，放 1。</li>
+<li>29：<span class="arithmatex">\(h_1=33\bmod12=9\)</span>、<span class="arithmatex">\(h_2=37\bmod12=1\)</span> 都被佔；<span class="arithmatex">\(h_3=41\bmod12=5\)</span>，放 5。</li>
+</ul>
+<p><strong>(b)</strong> 41：<span class="arithmatex">\(h_1=45\bmod12=9\)</span>、<span class="arithmatex">\(h_2=1\)</span>、<span class="arithmatex">\(h_3=5\)</span>、<span class="arithmatex">\(h_4=57\bmod12=9\)</span>……一直在 9、1、5 三格之間打轉，三格都被佔，<strong>永遠放不進去</strong>，雖然還有 9 格是空的。因為 <span class="arithmatex">\(\gcd(4,12)=4\)</span>，從 9 出發每次加 4，只走得到 <span class="arithmatex">\(12\div4=3\)</span> 格。</p>
+<p><strong>(c)</strong> 步長要和 12 互質，跳 12 次才會走遍每一格：<strong>1、5、7、11</strong>。原題用 13 格、步長 5，13 是質數，任何步長 1～12 都可以。</p>
+<p>我用程式照同樣的規則插入，也列出 41 會試的格子，結果一樣。</p>
+<p><strong>答案</strong>：(a) 5 放 9、17 放 1、29 放 5；(b) 41 只會在 9、1、5 之間打轉，放不進去；(c) 1、5、7、11。</p>
+</details>
 </div>
 <h4 id="quadratic-probing">quadratic probing 算一次</h4>
 <p><span class="arithmatex">\(M=11\)</span>、<span class="arithmatex">\(h(k)=k\bmod11\)</span>，插入 22、33、44、55（全部算到 0）：</p>
@@ -9219,6 +9453,46 @@ C   D   F
 <li><span class="arithmatex">\(m\)</span> 跟 <span class="arithmatex">\(n\)</span> 成正比時（例如 <span class="arithmatex">\(m=n\)</span>），<span class="arithmatex">\(\alpha\)</span> 是常數，失敗的搜尋也只要 <span class="arithmatex">\(O(1)\)</span>。</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-104-q2-3">
+<div class="exq">
+<p><strong>變化題 104 Q2(3).</strong> 同樣是雜湊的期望搜尋時間，改成開放定址（open addressing）。另外 <a href="#q-u4-exam-2">4.5 考古變化 2</a> 也改自這題。</p>
+<div class="en-q">
+<p>Assume uniform hashing (every probe sequence is equally likely) in an open-addressing hash table with load factor <span class="arithmatex">\(\alpha=n/m&lt;1\)</span>. The expected number of probes is at most <span class="arithmatex">\(\dfrac1{1-\alpha}\)</span> for an unsuccessful search and at most <span class="arithmatex">\(\dfrac1\alpha\ln\dfrac1{1-\alpha}\)</span> for a successful search.</p>
+<p>(a) Compute both bounds for <span class="arithmatex">\(\alpha=0.5\)</span> and for <span class="arithmatex">\(\alpha=0.9\)</span>.</p>
+<p>(b) Why can <span class="arithmatex">\(\alpha\)</span> never exceed 1 for open addressing, while it can for chaining?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　把 <span class="arithmatex">\(\alpha\)</span> 代進公式。失敗的搜尋要一直探測到空格為止；每次探測碰到被佔的格子的機率大約是 <span class="arithmatex">\(\alpha\)</span>，所以期望次數是 <span class="arithmatex">\(1+\alpha+\alpha^2+\cdots=\frac1{1-\alpha}\)</span>。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong></p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\alpha\)</span></th>
+<th>失敗 <span class="arithmatex">\(\frac1{1-\alpha}\)</span></th>
+<th>成功 <span class="arithmatex">\(\frac1\alpha\ln\frac1{1-\alpha}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>2</td>
+<td><span class="arithmatex">\(2\ln2\approx1.39\)</span></td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>10</td>
+<td><span class="arithmatex">\(\frac{10}9\ln10\approx2.56\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>表越滿，失敗的搜尋越慢：<span class="arithmatex">\(\alpha\)</span> 從 0.5 變成 0.9，失敗的搜尋從 2 次變成 10 次。所以開放定址的表通常在 <span class="arithmatex">\(\alpha\)</span> 超過 0.5～0.75 時就重新配置一個更大的表（rehash）。</p>
+<p><strong>(b)</strong> 開放定址每一格只放一個 key，<span class="arithmatex">\(n\)</span> 個 key 至少要 <span class="arithmatex">\(n\)</span> 格，所以 <span class="arithmatex">\({\alpha=n/m\le1}\)</span>。chaining 每一格掛一條串列，可以放任意多個，<span class="arithmatex">\(\alpha\)</span> 大於 1 只是串列平均比較長（平均 <span class="arithmatex">\(\alpha\)</span> 個）。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\(\alpha=0.5\)</span>：失敗 2 次、成功約 1.39 次；<span class="arithmatex">\(\alpha=0.9\)</span>：失敗 10 次、成功約 2.56 次；(b) 開放定址一格只放一個 key。</p>
+</details>
+</div>
 <div id="ex-105-q5-1"></div>
 
 <div class="admonition example">
@@ -9239,6 +9513,24 @@ C   D   F
 <p>也就是至少發生一次碰撞的機率小於 0.5。∎</p>
 <p>這就是 perfect hashing 第二層用大小 <span class="arithmatex">\(n_j^2\)</span> 的表的原因：隨機挑一個雜湊函數，超過一半的機會完全不碰撞，平均試不到兩次就成功。</p>
 </div>
+<div class="vq" data-qid="v-105-q5-1">
+<div class="exq">
+<p><strong>變化題 105 Q5(1).</strong> 同樣是 universal hashing 的碰撞機率，反過來問表要多大。另外 <a href="#q-u4-exam-3">4.5 考古變化 3</a> 也改自這題。</p>
+<div class="en-q">
+<p><span class="arithmatex">\(n=100\)</span> keys are stored in a hash table of size <span class="arithmatex">\(m\)</span> with a hash function chosen at random from a universal family, so that any two distinct keys collide with probability at most <span class="arithmatex">\(1/m\)</span>. How large must <span class="arithmatex">\(m\)</span> be so that the expected number of colliding pairs is at most 0.1? With such an <span class="arithmatex">\(m\)</span>, give an upper bound on the probability that at least one collision occurs.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　跟原題一樣：碰撞的對數 <span class="arithmatex">\(X\)</span> 的期望值 ＝ 每一對碰撞機率的總和 ≤ <span class="arithmatex">\(\binom n2\cdot\frac1m\)</span>。再用「<span class="arithmatex">\(X\)</span> 是非負整數，<span class="arithmatex">\(\Pr[X\ge1]\le E[X]\)</span>」。</p>
+<p><strong>詳解</strong>　100 個 key 有 <span class="arithmatex">\({\binom{100}2=4950}\)</span> 對：</p>
+<div class="arithmatex">\[E[X]\le\frac{4950}m\le0.1\quad\Longrightarrow\quad m\ge49500\]</div>
+<p>表至少要 <strong>49,500</strong> 格。這時</p>
+<div class="arithmatex">\[\Pr[\text{至少一次碰撞}]=\Pr[X\ge1]\le E[X]\le0.1\]</div>
+<p>也就是至少有 90% 的機會完全沒有碰撞。原題用 <span class="arithmatex">\(m=n^2=10000\)</span> 格，保證的是碰撞機率小於 0.5；要把保證降到 0.1，表要再大 5 倍左右。</p>
+<p><strong>答案</strong>：<span class="arithmatex">\(m\ge49{,}500\)</span>；至少一次碰撞的機率不超過 0.1。</p>
+</details>
+</div>
 <div id="ex-103-q9"></div>
 
 <div class="admonition example">
@@ -9257,6 +9549,33 @@ C   D   F
 <li><strong>碰撞</strong>：兩個不同的 key 算出同一個雜湊值，要放進同一格。<strong>chaining</strong>：每一格掛一條 linked list，撞在同一格的 key 都串在那條串列上（像上圖 <span class="arithmatex">\(M=5\)</span> 時，7、12、2 都串在第 2 格）；搜尋時先算出格子，再走那一條串列。</li>
 <li><strong>perfect hashing</strong>：key 的集合固定不變時，用兩層雜湊：第一層把 key 分到 <span class="arithmatex">\(n\)</span> 格，第二層每一格用大小 <span class="arithmatex">\(n_j^2\)</span> 的小表，挑一個讓這 <span class="arithmatex">\(n_j\)</span> 個 key 完全不碰撞的雜湊函數。最壞情況搜尋也只要 <span class="arithmatex">\(O(1)\)</span>（算兩次雜湊），總空間期望值仍是 <span class="arithmatex">\(O(n)\)</span>。</li>
 </ol>
+</div>
+<div class="vq" data-qid="v-103-q9">
+<div class="exq">
+<p><strong>變化題 103 Q9.</strong> 同樣是用 chaining 解決碰撞，改成實際插入，算 load factor 和平均比較次數。另外 <a href="#q-u4-exam-4">4.5 考古變化 4</a> 也改自這題。</p>
+<div class="en-q">
+<p>A hash table with <span class="arithmatex">\(m=7\)</span> buckets uses <span class="arithmatex">\(h(k)=k\bmod7\)</span> and resolves collisions by chaining; a new key is inserted at the <strong>front</strong> of its list.</p>
+<p>(a) Insert 15, 22, 9, 30, 4, 18, 25, 6 and draw the lists.</p>
+<p>(b) What is the load factor?</p>
+<p>(c) If each key is searched for once, what is the average number of key comparisons in a successful search?</p>
+<p>(d) How many key comparisons does an unsuccessful search for 11 need?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　新的 key 插在串列最前面，所以後插入的排在前面。成功的搜尋要比到那個 key 為止；失敗的搜尋要把那一格的串列整條比完。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong> 15、22 → 1；9、30 → 2；4、18、25 → 4；6 → 6：</p>
+<pre class="highlight"><code class="language-text">[1] → 22 → 15
+[2] → 30 → 9
+[4] → 25 → 18 → 4
+[6] → 6</code></pre>
+<p><strong>(b)</strong> <span class="arithmatex">\({\alpha=8/7\approx1.14}\)</span>。chaining 的 load factor 可以大於 1。</p>
+<p><strong>(c)</strong> 每個 key 在串列裡的位置就是它的比較次數：22、30、25、6 各 1 次；15、9、18 各 2 次；4 是 3 次。共 <span class="arithmatex">\({4\cdot1+3\cdot2+3=13}\)</span> 次，平均 <span class="arithmatex">\({13\div8=1.625}\)</span> 次。</p>
+<p><strong>(d)</strong> 11 → 第 4 格，要把 25、18、4 都比完才知道不在，<strong>3 次</strong>。</p>
+<p>我用程式照同樣的規則插入、算比較次數，結果一樣。</p>
+<p><strong>答案</strong>：(a) [1] 22→15、[2] 30→9、[4] 25→18→4、[6] 6；(b) 8/7；(c) 13/8 ＝ 1.625 次；(d) 3 次。</p>
+</details>
 </div>
 <h4 id="open-addressing">open addressing 要探測幾次</h4>
 <p>假設每個 key 的探測順序都是隨機的（uniform hashing），load factor <span class="arithmatex">\(\alpha&lt;1\)</span>：</p>
@@ -10430,6 +10749,137 @@ C   D   F
 <li><strong>(b)</strong> <strong><span class="arithmatex">\(O(E\log V)\)</span></strong>。每個點從 heap 拿出來一次（<span class="arithmatex">\(V\)</span> 次 extract-min），每條邊最多讓 heap 更新一次（<span class="arithmatex">\(E\)</span> 次 decrease-key），每次 <span class="arithmatex">\(O(\log V)\)</span>，合起來 <span class="arithmatex">\(O((V+E)\log V)\)</span>；圖連通時 <span class="arithmatex">\(E\ge V-1\)</span>，可以寫成 <span class="arithmatex">\(O(E\log V)\)</span>。</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-115-q8">
+<div class="exq">
+<p><strong>變化題 115 Q8.</strong> 同樣是用 Prim 找最小生成樹，換一張圖、換起點，再問用鄰接矩陣實作的複雜度。另外 <a href="#q-u5-exam-1">5.6 考古變化 1</a> 也改自這題。</p>
+<div class="en-q">
+<p>Consider the adjacency matrix of an undirected graph as follows (0 means no edge):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>0</td>
+<td>6</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>6</td>
+<td>0</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>4</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>0</td>
+<td>7</td>
+<td>2</td>
+<td>9</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>(a) Starting from vertex D, show the order in which the edges are added into the minimum spanning tree using Prim's algorithm. Use the weight to represent edges in your answer. What is the total weight?</p>
+<p>(b) What is the time complexity of Prim's algorithm when it is implemented with the adjacency matrix and a simple array of distances (no heap)?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　先把矩陣右上半的邊列出來：AB 6、AD 4、BC 3、BD 5、BE 7、CE 2、CF 8、DE 9、EF 1。Prim 從 D 開始，每一步在「一端在樹裡、一端不在」的邊裡挑最小的。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong></p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>樹裡的點</th>
+<th>候選的邊</th>
+<th>加入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>D</td>
+<td>DA 4、DB 5、DE 9</td>
+<td><strong>DA 4</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>D A</td>
+<td>DB 5、AB 6、DE 9</td>
+<td><strong>DB 5</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>D A B</td>
+<td>BC 3、BE 7、DE 9</td>
+<td><strong>BC 3</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>D A B C</td>
+<td>CE 2、BE 7、CF 8、DE 9</td>
+<td><strong>CE 2</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>D A B C E</td>
+<td>EF 1、CF 8</td>
+<td><strong>EF 1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>加入的順序是 <strong>4, 5, 3, 2, 1</strong>，總權重 <span class="arithmatex">\({4+5+3+2+1=15}\)</span>。權重越來越小，是因為小的邊都在離 D 比較遠的地方；Kruskal 會依 1, 2, 3, 4, 5 的順序挑到同樣的 5 條邊。</p>
+<p><strong>(b)</strong> <strong><span class="arithmatex">\(O(V^2)\)</span></strong>。每一步要在陣列裡找距離最小的點（<span class="arithmatex">\(O(V)\)</span>），再用矩陣的一列更新其他點的距離（<span class="arithmatex">\(O(V)\)</span>），共 <span class="arithmatex">\(V\)</span> 步。邊很多的稠密圖（<span class="arithmatex">\(E\)</span> 接近 <span class="arithmatex">\(V^2\)</span>）用這種寫法，比 binary heap 的 <span class="arithmatex">\(O(E\log V)\)</span> 好。</p>
+<p>我用程式從 D 跑 Prim，加入的順序和總權重一樣。</p>
+<p><strong>答案</strong>：(a) 4, 5, 3, 2, 1，總權重 15；(b) <span class="arithmatex">\(O(V^2)\)</span>。</p>
+</details>
+</div>
 <div class="viz" data-viz="graph" data-edges="A-B 2, A-C 4, A-E 5, B-C 1, B-D 9, B-F 7, C-E 6, C-F 10, D-F 8, E-F 3" data-order="A,B,D,F,E,C" data-algo="prim" data-start="A" data-title="115 Q8：Prim（可以切換成 Kruskal 對照 5-1）"></div>
 
 <div id="ex-101-q10"></div>
@@ -10570,6 +11020,72 @@ C   D   F
 <li>樹內 {A, F, E, C, B}：只剩 D，候選 CD 15、ED 20 → 選 <strong>15</strong>（C–D）。</li>
 </ol>
 <p>兩種方法選到同一棵樹（每條邊的權重都不一樣時，最小生成樹只有一棵），總權重 <span class="arithmatex">\(3+6+9+15+25=58\)</span>，只是加入的順序不同。</p>
+</div>
+<div class="vq" data-qid="v-101-q10">
+<div class="exq">
+<p><strong>變化題 101 Q10.</strong> 同樣是 Kruskal，改成有權重一樣的邊，看最小生成樹是不是唯一。</p>
+<div class="en-q">
+<p>An undirected graph has the edges (A, B) 1, (D, E) 1, (A, C) 2, (B, C) 2, (B, D) 3, (C, D) 3, (C, E) 4.</p>
+<p>(a) Show the order in which Kruskal's algorithm adds or rejects the edges (break ties alphabetically by edge name). What is the total weight of the minimum spanning tree?</p>
+<p>(b) Is the minimum spanning tree unique? How many different minimum spanning trees are there?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　Kruskal 照權重由小到大看每條邊：兩端已經連通就跳過（會形成環），不然就加入。權重一樣的邊可以任選，不同的選法可能得到不同的樹。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong></p>
+<table>
+<thead>
+<tr>
+<th>邊</th>
+<th>權重</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AB</td>
+<td>1</td>
+<td>加入</td>
+</tr>
+<tr>
+<td>DE</td>
+<td>1</td>
+<td>加入</td>
+</tr>
+<tr>
+<td>AC</td>
+<td>2</td>
+<td>加入</td>
+</tr>
+<tr>
+<td>BC</td>
+<td>2</td>
+<td>跳過（A、B、C 已連通）</td>
+</tr>
+<tr>
+<td>BD</td>
+<td>3</td>
+<td>加入</td>
+</tr>
+<tr>
+<td>CD</td>
+<td>3</td>
+<td>跳過（已連通）</td>
+</tr>
+<tr>
+<td>CE</td>
+<td>4</td>
+<td>跳過</td>
+</tr>
+</tbody>
+</table>
+<p>總權重 <span class="arithmatex">\({1+1+2+3=7}\)</span>。</p>
+<p><strong>(b)</strong> <strong>不唯一</strong>，一共 <strong>4 棵</strong>。兩條權重 1 的邊一定要選；接著要把 C 接上 {A, B}：AC 或 BC 都是 2，任選一條；再把 {D, E} 接上來：BD 或 CD 都是 3，任選一條。<span class="arithmatex">\({2\times2=4}\)</span> 棵，總權重都是 7。只有每條邊的權重都不同時，才保證最小生成樹唯一。</p>
+<p>我用程式把所有生成樹列出來，最小總權重是 7，剛好 4 棵。</p>
+<p><strong>答案</strong>：(a) AB、DE、AC 加入，BC 跳過，BD 加入，CD、CE 跳過，總權重 7；(b) 不唯一，共 4 棵。</p>
+</details>
 </div>
 <div class="viz" data-viz="graph" data-edges="A-B 36, A-F 25, B-C 12, B-E 6, B-F 11, C-D 15, C-E 3, D-E 20, E-F 9" data-algo="kruskal" data-start="A" data-pos="A:0,0 B:1,0 C:2,0 F:0,1 E:1,1 D:2,1" data-title="101 Q10：Kruskal（可以切換成 Prim，起點 A）"></div>
 
@@ -10808,6 +11324,68 @@ C   D   F
 </ol>
 <p>總權重 <span class="arithmatex">\(2+1+3+7+4+8=25\)</span>。</p>
 </div>
+<div class="vq" data-qid="v-104-q3">
+<div class="exq">
+<p><strong>變化題 104 Q3.</strong> 同一張圖，改成從 S 跑 Dijkstra 找最短路徑。</p>
+<div class="en-q">
+<p>Use the same graph as in the original question, whose edges are A–B 4, A–C 7, B–C 9, B–D 8, C–D 11, C–E 6, C–F 1, D–F 10, E–F 3, E–S 5, F–S 2. Starting from node S, run Dijkstra's algorithm. Give the order in which the nodes are finalized together with their shortest distances (break ties alphabetically), and the shortest path from S to D.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每一步從還沒確定的點裡，挑目前距離最小的確定下來，再用它更新鄰居：新距離 ＝ 它的距離 ＋ 邊的權重，比原本的小才更新。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>確定</th>
+<th>距離</th>
+<th>更新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>0</td>
+<td>E 5、F 2</td>
+</tr>
+<tr>
+<td>F</td>
+<td>2</td>
+<td>C 3、D 12（E 2＋3 ＝ 5，沒有變小）</td>
+</tr>
+<tr>
+<td>C</td>
+<td>3</td>
+<td>A 10、B 12</td>
+</tr>
+<tr>
+<td>E</td>
+<td>5</td>
+<td>沒有變小的</td>
+</tr>
+<tr>
+<td>A</td>
+<td>10</td>
+<td>B 經過 A 是 14，沒有變小</td>
+</tr>
+<tr>
+<td>B</td>
+<td>12</td>
+<td>D 經過 B 是 20，沒有變小</td>
+</tr>
+<tr>
+<td>D</td>
+<td>12</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>B、D 都是 12，照字母先確定 B。到 D 的最短路徑是 <strong>S → F → D</strong>（2 ＋ 10 ＝ 12）。其他的路徑：S → F → C → A（10）、S → F → C → B（12）。</p>
+<p>我用程式跑 Dijkstra，順序和距離一樣。</p>
+<p><strong>答案</strong>：S 0、F 2、C 3、E 5、A 10、B 12、D 12；S 到 D 是 S → F → D，長度 12。</p>
+</details>
+</div>
 <div class="viz" data-viz="graph" data-edges="A-B 4, A-C 7, B-C 9, B-D 8, C-D 11, C-E 6, C-F 1, D-F 10, E-F 3, E-S 5, F-S 2" data-algo="bfs" data-start="S" data-pos="A:0,0 B:1.5,0 C:0.75,1 D:2.4,0.9 E:0.2,2 F:1.6,1.9 S:0.9,2.9" data-title="104 Q3：BFS（可以切換成 DFS、Prim）"></div>
 
 <div id="ex-105-q8"></div>
@@ -11038,6 +11616,25 @@ C   D   F
 <li><strong>2 個點不夠</strong>：一個點「管得到」的是自己加上鄰居，度數最大的 B、E、G 各管 5 個點。兩個點要連通就一定相鄰，互相都算在對方的 5 個裡，合起來最多 <span class="arithmatex">\(5+5-2=8&lt;9\)</span> 個。1 個點更不夠。</li>
 </ul>
 </div>
+<div class="vq" data-qid="v-105-q8">
+<div class="exq">
+<p><strong>變化題 105 Q8.</strong> 同樣是 minimum connected dominating set，換一棵小樹，跟一般的 dominating set 比較。另外 <a href="#q-u5-exam-2">5.6 考古變化 2</a> 也改自這題。</p>
+<div class="en-q">
+<p>A graph has the vertices A, B, C, D, E, F, G and the edges <span class="arithmatex">\((A, B)\)</span>, <span class="arithmatex">\((B, C)\)</span>, <span class="arithmatex">\((C, D)\)</span>, <span class="arithmatex">\((D, E)\)</span>, <span class="arithmatex">\((B, F)\)</span>, <span class="arithmatex">\((D, G)\)</span>.</p>
+<p>(a) Find a minimum dominating set, that is, a smallest set <span class="arithmatex">\(S\)</span> such that every vertex is in <span class="arithmatex">\(S\)</span> or adjacent to a vertex in <span class="arithmatex">\(S\)</span>.</p>
+<p>(b) Find a minimum connected dominating set, that is, a smallest dominating set whose vertices induce a connected subgraph.</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　先看葉子 A、F、E、G：每片葉子要嘛自己在集合裡，要嘛它唯一的鄰居在集合裡，選鄰居一定不吃虧。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong> A、F 只連到 B，E、G 只連到 D，所以選 B 和 D 最划算。B 管到 A、B、C、F，D 管到 C、D、E、G，全部都被管到。一個點最多管到自己加 3 個鄰居（共 4 個），7 個點至少要 2 個，所以 <strong><span class="arithmatex">\(\{B,D\}\)</span></strong> 就是最小的，大小 2。</p>
+<p><strong>(b)</strong> <span class="arithmatex">\(\{B,D\}\)</span> 不連通（B、D 不相鄰），要再加中間的 <strong>C</strong>：<span class="arithmatex">\(\{B,C,D\}\)</span> 連通，也管到所有點，大小 3。只用 2 個點的 dominating set 只有 <span class="arithmatex">\(\{B,D\}\)</span>，它不連通，所以 3 就是最小的。</p>
+<p>我用程式把所有子集合檢查過，大小 2 的 dominating set 只有 <span class="arithmatex">\(\{B,D\}\)</span>，最小的 connected dominating set 是 <span class="arithmatex">\(\{B,C,D\}\)</span>。</p>
+<p><strong>答案</strong>：(a) <span class="arithmatex">\(\{B,D\}\)</span>；(b) <span class="arithmatex">\(\{B,C,D\}\)</span>。</p>
+</details>
+</div>
 <div class="viz" data-viz="graph" data-edges="A-B 10, A-C 9, B-C 14, B-D 3, B-E 5, C-E 7, D-F 6, D-G 1, E-F 2, E-H 8, F-G 7, G-H 11, G-I 8, H-I 4" data-algo="bfs" data-start="E" data-pos="A:0,1 B:1,0 C:1,2 D:2,0 E:2,2 F:3,1 G:4,0 H:4,2 I:5,1" data-title="105 Q8：從 E 做 BFS（起點改成 D、切換成 DFS 對照 (2)）"></div>
 
 <h4 id="bfs-dfs_1">由 BFS 和 DFS 畫回樹</h4>
@@ -11135,6 +11732,84 @@ C   D   F
     /   / \   /
    f   h   i a</code></pre>
 <p>一層一層讀是 c｜b g｜e d k j｜f h i a，就是題目的 BFS。e 和 k 都只有一個孩子，只看 BFS、DFS 分不出是左邊還是右邊，畫在左邊並註明就好。</p>
+</div>
+<div class="vq" data-qid="v-107-q5-1">
+<div class="exq">
+<p><strong>變化題 107 Q5(1).</strong> 同樣是由 DFS 和 BFS 畫回二元樹，換一組資料，再說哪裡決定不了。另外 <a href="#q-u5-exam-3">5.6 考古變化 3</a> 也改自這題。</p>
+<div class="en-q">
+<p>Consider a binary tree. Suppose that its DFS (preorder) result is “w, e, x, p, h, a, b, s, q, z” while its BFS result is “w, e, b, x, a, s, q, p, h, z”. Please draw the tree. Which part of the tree cannot be determined from these two results?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　照原題的方法：照 DFS 的順序把點接上去；每接一個點，看 BFS 裡它是不是緊接在目前的點或某個祖先後面：是的話它是那個點的兄弟，否則是目前這個點的孩子。</p>
+<p><strong>詳解</strong>　BFS 裡每個字母的下一個：w→e、e→b、b→x、x→a、a→s、s→q、q→p、p→h、h→z。</p>
+<table>
+<thead>
+<tr>
+<th>DFS 的下一個</th>
+<th>看 BFS</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e</td>
+<td>根 w 沒有兄弟</td>
+<td>w 的孩子</td>
+</tr>
+<tr>
+<td>x</td>
+<td>e 後面是 b</td>
+<td>e 的孩子</td>
+</tr>
+<tr>
+<td>p</td>
+<td>x 後面是 a、e 後面是 b</td>
+<td>x 的孩子</td>
+</tr>
+<tr>
+<td>h</td>
+<td>p 後面是 <strong>h</strong></td>
+<td>p 的兄弟（x 的孩子）</td>
+</tr>
+<tr>
+<td>a</td>
+<td>h 後面是 z、x 後面是 <strong>a</strong></td>
+<td>x 的兄弟（e 的孩子）</td>
+</tr>
+<tr>
+<td>b</td>
+<td>a 後面是 s、e 後面是 <strong>b</strong></td>
+<td>e 的兄弟（w 的孩子）</td>
+</tr>
+<tr>
+<td>s</td>
+<td>b 後面是 x</td>
+<td>b 的孩子</td>
+</tr>
+<tr>
+<td>q</td>
+<td>s 後面是 <strong>q</strong></td>
+<td>s 的兄弟（b 的孩子）</td>
+</tr>
+<tr>
+<td>z</td>
+<td>q 後面是 p、b 後面是 x、w 後面是 e</td>
+<td>q 的孩子</td>
+</tr>
+</tbody>
+</table>
+<pre class="highlight"><code class="language-text">          w
+       /     \
+      e       b
+     / \     / \
+    x   a   s   q
+   / \         /
+  p   h       z</code></pre>
+<p>一層一層讀是 w｜e b｜x a s q｜p h z，就是題目的 BFS。<strong>z 是 q 唯一的孩子</strong>，兩種走訪都分不出它在左邊還是右邊。我用程式列出所有 10 個節點的二元樹，符合這兩種走訪的只有 2 棵，差別就在 z 的左右。</p>
+<p><strong>答案</strong>：w 的孩子 e、b；e 的孩子 x、a；x 的孩子 p、h；b 的孩子 s、q；z 是 q 唯一的孩子，左右決定不了。</p>
+</details>
 </div>
 <div class="viz" data-viz="traverse" data-tree="c,b,g,e,d,k,j,f,#,h,i,a" data-order="pre" data-title="107 Q5(1) 的答案：切換 preorder、level order 驗算"></div>
 
@@ -11236,6 +11911,88 @@ C   D   F
     / \       |      |
    b   g      n      a</code></pre>
 <p>一層一層讀是 i｜c e o｜d l m f h j｜b g n a，就是題目的 BFS；preorder 是 i c d b g l e m n o f h a j，就是題目的 DFS。每個點最多 3 個孩子的限制下，兩個序列只對得上這一棵樹。</p>
+</div>
+<div class="vq" data-qid="v-103-q7-1">
+<div class="exq">
+<p><strong>變化題 103 Q7(1).</strong> 同樣是由 BFS 和 DFS 畫回每個節點最多三個孩子的樹，再轉成二元樹。另外 <a href="#q-u5-exam-3">5.6 考古變化 3</a> 也改自這題。</p>
+<div class="en-q">
+<p>Suppose that each internal node of a tree has at most three children. Given the BFS sequence “ijhfsemncp” and the DFS sequence “ijsehmpnfc” of the tree,</p>
+<p>(a) please draw the tree;</p>
+<p>(b) convert it into a binary tree using the left-child, right-sibling representation, and give the inorder traversal of the binary tree. Which traversal of the original tree is it equal to?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 跟原題一樣，照 DFS 的順序接上去，用 BFS 判斷是孩子還是兄弟。(b) 左孩子右兄弟：每個點的左指標指到它的第一個孩子，右指標指到它的下一個兄弟。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong> BFS 裡每個字母的下一個：i→j、j→h、h→f、f→s、s→e、e→m、m→n、n→c、c→p。</p>
+<table>
+<thead>
+<tr>
+<th>DFS 的下一個</th>
+<th>看 BFS</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>j</td>
+<td>目前在根 i</td>
+<td>i 的孩子</td>
+</tr>
+<tr>
+<td>s</td>
+<td>j 後面是 h</td>
+<td>j 的孩子</td>
+</tr>
+<tr>
+<td>e</td>
+<td>s 後面是 <strong>e</strong></td>
+<td>s 的兄弟（j 的孩子）</td>
+</tr>
+<tr>
+<td>h</td>
+<td>e 後面是 m、j 後面是 <strong>h</strong></td>
+<td>j 的兄弟（i 的孩子）</td>
+</tr>
+<tr>
+<td>m</td>
+<td>h 後面是 f</td>
+<td>h 的孩子</td>
+</tr>
+<tr>
+<td>p</td>
+<td>m 後面是 n</td>
+<td>m 的孩子</td>
+</tr>
+<tr>
+<td>n</td>
+<td>p 是最後一個、m 後面是 <strong>n</strong></td>
+<td>m 的兄弟（h 的孩子）</td>
+</tr>
+<tr>
+<td>f</td>
+<td>n 後面是 c、h 後面是 <strong>f</strong></td>
+<td>h 的兄弟（i 的孩子）</td>
+</tr>
+<tr>
+<td>c</td>
+<td>f 後面是 s</td>
+<td>f 的孩子</td>
+</tr>
+</tbody>
+</table>
+<pre class="highlight"><code class="language-text">          i
+      /   |   \
+     j    h    f
+    / \  / \   |
+   s  e m   n  c
+        |
+        p</code></pre>
+<p>我用程式列出所有 10 個節點、每點最多 3 個孩子的有序樹，符合這兩個序列的只有這一棵。</p>
+<p><strong>(b)</strong> 左孩子右兄弟：i 的左是 j；j 的左是 s、右是 h；s 的右是 e；h 的左是 m、右是 f；m 的左是 p、右是 n；f 的左是 c。這棵二元樹的 inorder 是 <strong>s e j p m n h c f i</strong>，剛好等於原本那棵樹的 <strong>postorder</strong>（每個點都在它所有孩子之後）。另外，二元樹的 preorder 也等於原本那棵樹的 preorder。</p>
+<p><strong>答案</strong>：(a) i 的孩子 j、h、f；j 的孩子 s、e；h 的孩子 m、n；m 的孩子 p；f 的孩子 c。(b) inorder 是 s e j p m n h c f i，等於原本那棵樹的 postorder。</p>
+</details>
 </div>
 <h4 id="_36">觀念小考</h4>
 <div class="mcq" data-ans="2">

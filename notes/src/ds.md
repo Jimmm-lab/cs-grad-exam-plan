@@ -7084,6 +7084,56 @@ open addressing 搜尋時，是沿著探測路線一直走，**走到空格就�
 
     最後的表：`[0]=11, [2]=33, [3]=77, [4]=66, [7]=7`，其他格空。
 
+<div class="vq" data-qid="v-115-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 Q7.** 同樣是大小 11 的 double hashing，換一組 key，再問失敗的搜尋要看幾格、為什麼 $h_2$ 不能是 0。另外 [4.5 考古變化 1](#q-u4-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Consider a hash table of size $M=11$, where each bucket can hold only one key. The table uses double hashing with $h_1(k)=k\bmod11$ and $h_2(k)=7-(k\bmod7)$; the $i$-th probe ($i=0,1,2,\dots$) examines bucket $(h_1(k)+i\cdot h_2(k))\bmod11$.
+
+(a) Insert the keys 74, 44, 41, 99, 75, 55 (in this order) into the empty hash table. Show the final state of the table.
+
+(b) How many buckets are examined in an unsuccessful search for 33?
+
+(c) Why must $h_2(k)$ never be 0?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每個 key 先算 $h_1$；那一格被佔，就每次往後跳 $h_2$ 格（超過 10 就 mod 11），直到空格。搜尋也是走同一串位置，遇到空格才能確定不在表裡。
+
+    **詳解**
+
+    **(a)**
+
+    | key | $h_1$ | $h_2$ | 探測 | 放在 |
+    |---|---|---|---|---|
+    | 74 | 8 | 3 | 8 | 8 |
+    | 44 | 0 | 5 | 0 | 0 |
+    | 41 | 8 | 1 | 8 佔用 → 9 | 9 |
+    | 99 | 0 | 6 | 0 佔用 → 6 | 6 |
+    | 75 | 9 | 2 | 9、0 佔用 → 2 | 2 |
+    | 55 | 0 | 1 | 0 佔用 → 1 | 1 |
+
+    75 最麻煩：$h_1=9$ 被 41 佔，$9+2=11\equiv0$ 被 44 佔，再加 2 是 2，空的。
+
+    最後的表：`[0]=44, [1]=55, [2]=75, [6]=99, [8]=74, [9]=41`，其他格空。
+
+    **(b)** 33：$h_1=0$、$h_2=7-5=2$。看 0（44）、2（75）、4（空的），共 **3 格**才確定 33 不在表裡。
+
+    **(c)** $h_2(k)=0$ 時每次都跳 0 格，探測永遠停在 $h_1(k)$ 那一格，那一格被佔就永遠找不到空位。所以 $h_2$ 寫成 $7-(k\bmod7)$，值是 1～7；表的大小 11 是質數，跳 1～7 格都能走遍每一格。
+
+    我用程式照同樣的規則插入、搜尋，結果一樣。
+
+    **答案**：(a) [0]=44, [1]=55, [2]=75, [6]=99, [8]=74, [9]=41；(b) 3 格（0、2、4）；(c) $h_2=0$ 會一直停在同一格。
+
+</div>
+
 <div class="viz" data-viz="hash" data-keys="11,33,66,7,77" data-m="11" data-method="double" data-r="7" data-title="115 Q7：double hashing"></div>
 
 <div id="ex-100-q6"></div>
@@ -7116,6 +7166,65 @@ open addressing 搜尋時，是沿著探測路線一直走，**走到空格就�
     最後的表：`[0]=32, [1]=9, [2]=10, [3]=58, [4]=18, [5]=21, [7]=15`，第 6 格空。
 
     58、18 都算到 2，只好排在 10 後面，2～5 連成一整塊（primary clustering）。之後只要算到 2～5 的 key，都要走到第 6 格才放得下。
+
+<div class="vq" data-qid="v-100-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q6.** 同樣是開放定址，改成比較 linear probing 和 quadratic probing 各要探測幾次。
+
+<div class="en-q" markdown="1">
+
+Use $h(x)=x\bmod11$ for a hash table with 11 buckets, where every bucket has only one slot. Insert the keys 14, 25, 4, 36, 15, 5, 27 into an initially empty table
+
+(a) with linear probing, $(h(x)+i)\bmod11$ for $i=0,1,2,\dots$;
+
+(b) with quadratic probing, $(h(x)+i^2)\bmod11$ for $i=0,1,2,\dots$.
+
+Show the final table and the total number of probes for each method.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先算每個 key 的 $h(x)$：14、25、36 是 3；4、15 是 4；5、27 是 5。linear probing 每次往後一格；quadratic probing 依序試 $h$、$h+1$、$h+4$、$h+9$……
+
+    **詳解**
+
+    **(a) linear probing**
+
+    | key | $h$ | 試過的格子 | 次數 |
+    |---|---|---|---|
+    | 14 | 3 | 3 | 1 |
+    | 25 | 3 | 3、4 | 2 |
+    | 4 | 4 | 4、5 | 2 |
+    | 36 | 3 | 3、4、5、6 | 4 |
+    | 15 | 4 | 4、5、6、7 | 4 |
+    | 5 | 5 | 5、6、7、8 | 4 |
+    | 27 | 5 | 5、6、7、8、9 | 5 |
+
+    表：`[3]=14, [4]=25, [5]=4, [6]=36, [7]=15, [8]=5, [9]=27`，共探測 **22** 次。
+
+    **(b) quadratic probing**
+
+    | key | $h$ | 試過的格子 | 次數 |
+    |---|---|---|---|
+    | 14 | 3 | 3 | 1 |
+    | 25 | 3 | 3、4 | 2 |
+    | 4 | 4 | 4、5 | 2 |
+    | 36 | 3 | 3、4、7 | 3 |
+    | 15 | 4 | 4、5、8 | 3 |
+    | 5 | 5 | 5、6 | 2 |
+    | 27 | 5 | 5、6、9 | 3 |
+
+    表：`[3]=14, [4]=25, [5]=4, [6]=5, [7]=36, [8]=15, [9]=27`，共探測 **16** 次。
+
+    linear probing 會把相鄰的格子連成一大串（primary clustering），本來雜湊到 4、5 的 key 也要從頭走過整串；quadratic probing 跳得越來越遠，比較快離開這一串。我用程式照兩種方法插入，次數一樣。
+
+    **答案**：(a) linear 共 22 次；(b) quadratic 共 16 次（兩個表見上面）。
+
+</div>
 
 <div class="viz" data-viz="hash" data-keys="10,32,15,58,18,21,9" data-m="8" data-method="linear" data-title="100 Q6：linear probing"></div>
 
@@ -7155,6 +7264,47 @@ open addressing 搜尋時，是沿著探測路線一直走，**走到空格就�
     $h_1$ 的算法：例如 35：$5+35=40$，$40\bmod13=1$。最麻煩的是 19：$h_1=24\bmod13=11$（被 9 佔）→ $h_2=29\bmod13=3$（被 24 佔）→ $h_3=34\bmod13=8$（被 16 佔）→ $h_4=39\bmod13=0$，空的。
 
     最後的表：`[0]=19, [1]=35, [3]=24, [5]=3, [6]=22, [8]=16, [11]=9`，第 2、4、7、9、10、12 格空。
+
+<div class="vq" data-qid="v-110-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q8.** 同樣是撞了就跳固定步長的 rehash，改成步長跟表的大小不互質，看會發生什麼事。
+
+<div class="en-q" markdown="1">
+
+Suppose that a hash table of size 12, indexed 0 through 11, uses the rehash function $h_i(x)=(4i+x)\bmod12$: $h_1$ is applied first, $h_2$ is applied if a hash collision occurs, and so on.
+
+(a) Insert 5, 17, 29 sequentially into the empty table. Where does each element go?
+
+(b) Then try to insert 41. What happens, even though 9 buckets are still empty?
+
+(c) For a table of size 12, which step sizes $s$ ($1\le s\le11$) in $h_i(x)=(s\cdot i+x)\bmod12$ can reach every bucket?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　$h_{i+1}(x)$ 比 $h_i(x)$ 多 4，撞了就往後跳 4 格。跳的步長和表的大小有公因數時，只會在其中幾格之間打轉。
+
+    **詳解**
+
+    **(a)**
+
+    - 5：$h_1=9$，空的，放 9。
+    - 17：$h_1=21\bmod12=9$，被佔；$h_2=25\bmod12=1$，放 1。
+    - 29：$h_1=33\bmod12=9$、$h_2=37\bmod12=1$ 都被佔；$h_3=41\bmod12=5$，放 5。
+
+    **(b)** 41：$h_1=45\bmod12=9$、$h_2=1$、$h_3=5$、$h_4=57\bmod12=9$……一直在 9、1、5 三格之間打轉，三格都被佔，**永遠放不進去**，雖然還有 9 格是空的。因為 $\gcd(4,12)=4$，從 9 出發每次加 4，只走得到 $12\div4=3$ 格。
+
+    **(c)** 步長要和 12 互質，跳 12 次才會走遍每一格：**1、5、7、11**。原題用 13 格、步長 5，13 是質數，任何步長 1～12 都可以。
+
+    我用程式照同樣的規則插入，也列出 41 會試的格子，結果一樣。
+
+    **答案**：(a) 5 放 9、17 放 1、29 放 5；(b) 41 只會在 9、1、5 之間打轉，放不進去；(c) 1、5、7、11。
+
+</div>
 
 #### quadratic probing 算一次
 
@@ -7304,6 +7454,44 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
     - **失敗的搜尋：$\Theta(1+\alpha)$，$\alpha=\frac nm$**。算雜湊值要 $O(1)$；要確定 key 不在，得把那一格的串列整條走完。$n$ 個 key 平均分到 $m$ 格，每條串列平均長 $\alpha$，所以期望時間是 $\Theta(1+\alpha)$。
     - $m$ 跟 $n$ 成正比時（例如 $m=n$），$\alpha$ 是常數，失敗的搜尋也只要 $O(1)$。
 
+<div class="vq" data-qid="v-104-q2-3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q2(3).** 同樣是雜湊的期望搜尋時間，改成開放定址（open addressing）。另外 [4.5 考古變化 2](#q-u4-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Assume uniform hashing (every probe sequence is equally likely) in an open-addressing hash table with load factor $\alpha=n/m<1$. The expected number of probes is at most $\dfrac1{1-\alpha}$ for an unsuccessful search and at most $\dfrac1\alpha\ln\dfrac1{1-\alpha}$ for a successful search.
+
+(a) Compute both bounds for $\alpha=0.5$ and for $\alpha=0.9$.
+
+(b) Why can $\alpha$ never exceed 1 for open addressing, while it can for chaining?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　把 $\alpha$ 代進公式。失敗的搜尋要一直探測到空格為止；每次探測碰到被佔的格子的機率大約是 $\alpha$，所以期望次數是 $1+\alpha+\alpha^2+\cdots=\frac1{1-\alpha}$。
+
+    **詳解**
+
+    **(a)**
+
+    | $\alpha$ | 失敗 $\frac1{1-\alpha}$ | 成功 $\frac1\alpha\ln\frac1{1-\alpha}$ |
+    |---|---|---|
+    | 0.5 | 2 | $2\ln2\approx1.39$ |
+    | 0.9 | 10 | $\frac{10}9\ln10\approx2.56$ |
+
+    表越滿，失敗的搜尋越慢：$\alpha$ 從 0.5 變成 0.9，失敗的搜尋從 2 次變成 10 次。所以開放定址的表通常在 $\alpha$ 超過 0.5～0.75 時就重新配置一個更大的表（rehash）。
+
+    **(b)** 開放定址每一格只放一個 key，$n$ 個 key 至少要 $n$ 格，所以 ${\alpha=n/m\le1}$。chaining 每一格掛一條串列，可以放任意多個，$\alpha$ 大於 1 只是串列平均比較長（平均 $\alpha$ 個）。
+
+    **答案**：(a) $\alpha=0.5$：失敗 2 次、成功約 1.39 次；$\alpha=0.9$：失敗 10 次、成功約 2.56 次；(b) 開放定址一格只放一個 key。
+
+</div>
+
 <div id="ex-105-q5-1"></div>
 
 !!! example "105 Q5(1)（5%）"
@@ -7337,6 +7525,37 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
 
     這就是 perfect hashing 第二層用大小 $n_j^2$ 的表的原因：隨機挑一個雜湊函數，超過一半的機會完全不碰撞，平均試不到兩次就成功。
 
+<div class="vq" data-qid="v-105-q5-1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q5(1).** 同樣是 universal hashing 的碰撞機率，反過來問表要多大。另外 [4.5 考古變化 3](#q-u4-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+$n=100$ keys are stored in a hash table of size $m$ with a hash function chosen at random from a universal family, so that any two distinct keys collide with probability at most $1/m$. How large must $m$ be so that the expected number of colliding pairs is at most 0.1? With such an $m$, give an upper bound on the probability that at least one collision occurs.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣：碰撞的對數 $X$ 的期望值 ＝ 每一對碰撞機率的總和 ≤ $\binom n2\cdot\frac1m$。再用「$X$ 是非負整數，$\Pr[X\ge1]\le E[X]$」。
+
+    **詳解**　100 個 key 有 ${\binom{100}2=4950}$ 對：
+
+    $$E[X]\le\frac{4950}m\le0.1\quad\Longrightarrow\quad m\ge49500$$
+
+    表至少要 **49,500** 格。這時
+
+    $$\Pr[\text{至少一次碰撞}]=\Pr[X\ge1]\le E[X]\le0.1$$
+
+    也就是至少有 90% 的機會完全沒有碰撞。原題用 $m=n^2=10000$ 格，保證的是碰撞機率小於 0.5；要把保證降到 0.1，表要再大 5 倍左右。
+
+    **答案**：$m\ge49{,}500$；至少一次碰撞的機率不超過 0.1。
+
+</div>
+
 <div id="ex-103-q9"></div>
 
 !!! example "103 Q9（10%）"
@@ -7361,6 +7580,54 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
     1. **單向（one-way）**：從摘要 $h(m)$ 推不回原本的訊息 $m$。**抗碰撞（collision resistant）**：很難找到兩個不同的訊息 $m\ne m'$ 使 $h(m)=h(m')$，所以訊息被改過，摘要一定對不上。
     2. **碰撞**：兩個不同的 key 算出同一個雜湊值，要放進同一格。**chaining**：每一格掛一條 linked list，撞在同一格的 key 都串在那條串列上（像上圖 $M=5$ 時，7、12、2 都串在第 2 格）；搜尋時先算出格子，再走那一條串列。
     3. **perfect hashing**：key 的集合固定不變時，用兩層雜湊：第一層把 key 分到 $n$ 格，第二層每一格用大小 $n_j^2$ 的小表，挑一個讓這 $n_j$ 個 key 完全不碰撞的雜湊函數。最壞情況搜尋也只要 $O(1)$（算兩次雜湊），總空間期望值仍是 $O(n)$。
+
+<div class="vq" data-qid="v-103-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q9.** 同樣是用 chaining 解決碰撞，改成實際插入，算 load factor 和平均比較次數。另外 [4.5 考古變化 4](#q-u4-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A hash table with $m=7$ buckets uses $h(k)=k\bmod7$ and resolves collisions by chaining; a new key is inserted at the **front** of its list.
+
+(a) Insert 15, 22, 9, 30, 4, 18, 25, 6 and draw the lists.
+
+(b) What is the load factor?
+
+(c) If each key is searched for once, what is the average number of key comparisons in a successful search?
+
+(d) How many key comparisons does an unsuccessful search for 11 need?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　新的 key 插在串列最前面，所以後插入的排在前面。成功的搜尋要比到那個 key 為止；失敗的搜尋要把那一格的串列整條比完。
+
+    **詳解**
+
+    **(a)** 15、22 → 1；9、30 → 2；4、18、25 → 4；6 → 6：
+
+    ```text
+    [1] → 22 → 15
+    [2] → 30 → 9
+    [4] → 25 → 18 → 4
+    [6] → 6
+    ```
+
+    **(b)** ${\alpha=8/7\approx1.14}$。chaining 的 load factor 可以大於 1。
+
+    **(c)** 每個 key 在串列裡的位置就是它的比較次數：22、30、25、6 各 1 次；15、9、18 各 2 次；4 是 3 次。共 ${4\cdot1+3\cdot2+3=13}$ 次，平均 ${13\div8=1.625}$ 次。
+
+    **(d)** 11 → 第 4 格，要把 25、18、4 都比完才知道不在，**3 次**。
+
+    我用程式照同樣的規則插入、算比較次數，結果一樣。
+
+    **答案**：(a) [1] 22→15、[2] 30→9、[4] 25→18→4、[6] 6；(b) 8/7；(c) 13/8 ＝ 1.625 次；(d) 3 次。
+
+</div>
 
 #### open addressing 要探測幾次
 
@@ -7991,6 +8258,58 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
     - **(a)** 加入順序：**2, 1, 5, 3, 8**，總權重 19。
     - **(b)** **$O(E\log V)$**。每個點從 heap 拿出來一次（$V$ 次 extract-min），每條邊最多讓 heap 更新一次（$E$ 次 decrease-key），每次 $O(\log V)$，合起來 $O((V+E)\log V)$；圖連通時 $E\ge V-1$，可以寫成 $O(E\log V)$。
 
+<div class="vq" data-qid="v-115-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 Q8.** 同樣是用 Prim 找最小生成樹，換一張圖、換起點，再問用鄰接矩陣實作的複雜度。另外 [5.6 考古變化 1](#q-u5-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Consider the adjacency matrix of an undirected graph as follows (0 means no edge):
+
+| | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| **A** | 0 | 6 | 0 | 4 | 0 | 0 |
+| **B** | 6 | 0 | 3 | 5 | 7 | 0 |
+| **C** | 0 | 3 | 0 | 0 | 2 | 8 |
+| **D** | 4 | 5 | 0 | 0 | 9 | 0 |
+| **E** | 0 | 7 | 2 | 9 | 0 | 1 |
+| **F** | 0 | 0 | 8 | 0 | 1 | 0 |
+
+(a) Starting from vertex D, show the order in which the edges are added into the minimum spanning tree using Prim's algorithm. Use the weight to represent edges in your answer. What is the total weight?
+
+(b) What is the time complexity of Prim's algorithm when it is implemented with the adjacency matrix and a simple array of distances (no heap)?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先把矩陣右上半的邊列出來：AB 6、AD 4、BC 3、BD 5、BE 7、CE 2、CF 8、DE 9、EF 1。Prim 從 D 開始，每一步在「一端在樹裡、一端不在」的邊裡挑最小的。
+
+    **詳解**
+
+    **(a)**
+
+    | 步 | 樹裡的點 | 候選的邊 | 加入 |
+    |---|---|---|---|
+    | 1 | D | DA 4、DB 5、DE 9 | **DA 4** |
+    | 2 | D A | DB 5、AB 6、DE 9 | **DB 5** |
+    | 3 | D A B | BC 3、BE 7、DE 9 | **BC 3** |
+    | 4 | D A B C | CE 2、BE 7、CF 8、DE 9 | **CE 2** |
+    | 5 | D A B C E | EF 1、CF 8 | **EF 1** |
+
+    加入的順序是 **4, 5, 3, 2, 1**，總權重 ${4+5+3+2+1=15}$。權重越來越小，是因為小的邊都在離 D 比較遠的地方；Kruskal 會依 1, 2, 3, 4, 5 的順序挑到同樣的 5 條邊。
+
+    **(b)** **$O(V^2)$**。每一步要在陣列裡找距離最小的點（$O(V)$），再用矩陣的一列更新其他點的距離（$O(V)$），共 $V$ 步。邊很多的稠密圖（$E$ 接近 $V^2$）用這種寫法，比 binary heap 的 $O(E\log V)$ 好。
+
+    我用程式從 D 跑 Prim，加入的順序和總權重一樣。
+
+    **答案**：(a) 4, 5, 3, 2, 1，總權重 15；(b) $O(V^2)$。
+
+</div>
+
 <div class="viz" data-viz="graph" data-edges="A-B 2, A-C 4, A-E 5, B-C 1, B-D 9, B-F 7, C-E 6, C-F 10, D-F 8, E-F 3" data-order="A,B,D,F,E,C" data-algo="prim" data-start="A" data-title="115 Q8：Prim（可以切換成 Kruskal 對照 5-1）"></div>
 
 <div id="ex-101-q10"></div>
@@ -8081,6 +8400,51 @@ key 的集合**固定不變**（例如程式語言的保留字）時，可以做
     5. 樹內 {A, F, E, C, B}：只剩 D，候選 CD 15、ED 20 → 選 **15**（C–D）。
 
     兩種方法選到同一棵樹（每條邊的權重都不一樣時，最小生成樹只有一棵），總權重 $3+6+9+15+25=58$，只是加入的順序不同。
+
+<div class="vq" data-qid="v-101-q10" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q10.** 同樣是 Kruskal，改成有權重一樣的邊，看最小生成樹是不是唯一。
+
+<div class="en-q" markdown="1">
+
+An undirected graph has the edges (A, B) 1, (D, E) 1, (A, C) 2, (B, C) 2, (B, D) 3, (C, D) 3, (C, E) 4.
+
+(a) Show the order in which Kruskal's algorithm adds or rejects the edges (break ties alphabetically by edge name). What is the total weight of the minimum spanning tree?
+
+(b) Is the minimum spanning tree unique? How many different minimum spanning trees are there?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　Kruskal 照權重由小到大看每條邊：兩端已經連通就跳過（會形成環），不然就加入。權重一樣的邊可以任選，不同的選法可能得到不同的樹。
+
+    **詳解**
+
+    **(a)**
+
+    | 邊 | 權重 | 結果 |
+    |---|---|---|
+    | AB | 1 | 加入 |
+    | DE | 1 | 加入 |
+    | AC | 2 | 加入 |
+    | BC | 2 | 跳過（A、B、C 已連通） |
+    | BD | 3 | 加入 |
+    | CD | 3 | 跳過（已連通） |
+    | CE | 4 | 跳過 |
+
+    總權重 ${1+1+2+3=7}$。
+
+    **(b)** **不唯一**，一共 **4 棵**。兩條權重 1 的邊一定要選；接著要把 C 接上 {A, B}：AC 或 BC 都是 2，任選一條；再把 {D, E} 接上來：BD 或 CD 都是 3，任選一條。${2\times2=4}$ 棵，總權重都是 7。只有每條邊的權重都不同時，才保證最小生成樹唯一。
+
+    我用程式把所有生成樹列出來，最小總權重是 7，剛好 4 棵。
+
+    **答案**：(a) AB、DE、AC 加入，BC 跳過，BD 加入，CD、CE 跳過，總權重 7；(b) 不唯一，共 4 棵。
+
+</div>
 
 <div class="viz" data-viz="graph" data-edges="A-B 36, A-F 25, B-C 12, B-E 6, B-F 11, C-D 15, C-E 3, D-E 20, E-F 9" data-algo="kruskal" data-start="A" data-pos="A:0,0 B:1,0 C:2,0 F:0,1 E:1,1 D:2,1" data-title="101 Q10：Kruskal（可以切換成 Prim，起點 A）"></div>
 
@@ -8220,6 +8584,43 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
     6. 加入 B：只剩 D，候選 B–D 8、F–D 10、C–D 11 → 選 **8**（B–D）。
 
     總權重 $2+1+3+7+4+8=25$。
+
+<div class="vq" data-qid="v-104-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q3.** 同一張圖，改成從 S 跑 Dijkstra 找最短路徑。
+
+<div class="en-q" markdown="1">
+
+Use the same graph as in the original question, whose edges are A–B 4, A–C 7, B–C 9, B–D 8, C–D 11, C–E 6, C–F 1, D–F 10, E–F 3, E–S 5, F–S 2. Starting from node S, run Dijkstra's algorithm. Give the order in which the nodes are finalized together with their shortest distances (break ties alphabetically), and the shortest path from S to D.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每一步從還沒確定的點裡，挑目前距離最小的確定下來，再用它更新鄰居：新距離 ＝ 它的距離 ＋ 邊的權重，比原本的小才更新。
+
+    **詳解**
+
+    | 確定 | 距離 | 更新 |
+    |---|---|---|
+    | S | 0 | E 5、F 2 |
+    | F | 2 | C 3、D 12（E 2＋3 ＝ 5，沒有變小） |
+    | C | 3 | A 10、B 12 |
+    | E | 5 | 沒有變小的 |
+    | A | 10 | B 經過 A 是 14，沒有變小 |
+    | B | 12 | D 經過 B 是 20，沒有變小 |
+    | D | 12 | |
+
+    B、D 都是 12，照字母先確定 B。到 D 的最短路徑是 **S → F → D**（2 ＋ 10 ＝ 12）。其他的路徑：S → F → C → A（10）、S → F → C → B（12）。
+
+    我用程式跑 Dijkstra，順序和距離一樣。
+
+    **答案**：S 0、F 2、C 3、E 5、A 10、B 12、D 12；S 到 D 是 S → F → D，長度 12。
+
+</div>
 
 <div class="viz" data-viz="graph" data-edges="A-B 4, A-C 7, B-C 9, B-D 8, C-D 11, C-E 6, C-F 1, D-F 10, E-F 3, E-S 5, F-S 2" data-algo="bfs" data-start="S" data-pos="A:0,0 B:1.5,0 C:0.75,1 D:2.4,0.9 E:0.2,2 F:1.6,1.9 S:0.9,2.9" data-title="104 Q3：BFS（可以切換成 DFS、Prim）"></div>
 
@@ -8431,6 +8832,39 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
     - **{B, D, G} 可以**：B–D–G 連成一條；B 管 A、C、E，D 管 F，G 管 H、I，九個點都管到了。（{B, E, H} 也可以：B–E–H 相連，B 管 A、C、D，E 管 F，H 管 G、I。）
     - **2 個點不夠**：一個點「管得到」的是自己加上鄰居，度數最大的 B、E、G 各管 5 個點。兩個點要連通就一定相鄰，互相都算在對方的 5 個裡，合起來最多 $5+5-2=8<9$ 個。1 個點更不夠。
 
+<div class="vq" data-qid="v-105-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 105 Q8.** 同樣是 minimum connected dominating set，換一棵小樹，跟一般的 dominating set 比較。另外 [5.6 考古變化 2](#q-u5-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A graph has the vertices A, B, C, D, E, F, G and the edges $(A, B)$, $(B, C)$, $(C, D)$, $(D, E)$, $(B, F)$, $(D, G)$.
+
+(a) Find a minimum dominating set, that is, a smallest set $S$ such that every vertex is in $S$ or adjacent to a vertex in $S$.
+
+(b) Find a minimum connected dominating set, that is, a smallest dominating set whose vertices induce a connected subgraph.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先看葉子 A、F、E、G：每片葉子要嘛自己在集合裡，要嘛它唯一的鄰居在集合裡，選鄰居一定不吃虧。
+
+    **詳解**
+
+    **(a)** A、F 只連到 B，E、G 只連到 D，所以選 B 和 D 最划算。B 管到 A、B、C、F，D 管到 C、D、E、G，全部都被管到。一個點最多管到自己加 3 個鄰居（共 4 個），7 個點至少要 2 個，所以 **$\{B,D\}$** 就是最小的，大小 2。
+
+    **(b)** $\{B,D\}$ 不連通（B、D 不相鄰），要再加中間的 **C**：$\{B,C,D\}$ 連通，也管到所有點，大小 3。只用 2 個點的 dominating set 只有 $\{B,D\}$，它不連通，所以 3 就是最小的。
+
+    我用程式把所有子集合檢查過，大小 2 的 dominating set 只有 $\{B,D\}$，最小的 connected dominating set 是 $\{B,C,D\}$。
+
+    **答案**：(a) $\{B,D\}$；(b) $\{B,C,D\}$。
+
+</div>
+
 <div class="viz" data-viz="graph" data-edges="A-B 10, A-C 9, B-C 14, B-D 3, B-E 5, C-E 7, D-F 6, D-G 1, E-F 2, E-H 8, F-G 7, G-H 11, G-I 8, H-I 4" data-algo="bfs" data-start="E" data-pos="A:0,1 B:1,0 C:1,2 D:2,0 E:2,2 F:3,1 G:4,0 H:4,2 I:5,1" data-title="105 Q8：從 E 做 BFS（起點改成 D、切換成 DFS 對照 (2)）"></div>
 
 #### 由 BFS 和 DFS 畫回樹
@@ -8498,6 +8932,53 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
 
     一層一層讀是 c｜b g｜e d k j｜f h i a，就是題目的 BFS。e 和 k 都只有一個孩子，只看 BFS、DFS 分不出是左邊還是右邊，畫在左邊並註明就好。
 
+<div class="vq" data-qid="v-107-q5-1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q5(1).** 同樣是由 DFS 和 BFS 畫回二元樹，換一組資料，再說哪裡決定不了。另外 [5.6 考古變化 3](#q-u5-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Consider a binary tree. Suppose that its DFS (preorder) result is “w, e, x, p, h, a, b, s, q, z” while its BFS result is “w, e, b, x, a, s, q, p, h, z”. Please draw the tree. Which part of the tree cannot be determined from these two results?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　照原題的方法：照 DFS 的順序把點接上去；每接一個點，看 BFS 裡它是不是緊接在目前的點或某個祖先後面：是的話它是那個點的兄弟，否則是目前這個點的孩子。
+
+    **詳解**　BFS 裡每個字母的下一個：w→e、e→b、b→x、x→a、a→s、s→q、q→p、p→h、h→z。
+
+    | DFS 的下一個 | 看 BFS | 結果 |
+    |---|---|---|
+    | e | 根 w 沒有兄弟 | w 的孩子 |
+    | x | e 後面是 b | e 的孩子 |
+    | p | x 後面是 a、e 後面是 b | x 的孩子 |
+    | h | p 後面是 **h** | p 的兄弟（x 的孩子） |
+    | a | h 後面是 z、x 後面是 **a** | x 的兄弟（e 的孩子） |
+    | b | a 後面是 s、e 後面是 **b** | e 的兄弟（w 的孩子） |
+    | s | b 後面是 x | b 的孩子 |
+    | q | s 後面是 **q** | s 的兄弟（b 的孩子） |
+    | z | q 後面是 p、b 後面是 x、w 後面是 e | q 的孩子 |
+
+    ```text
+              w
+           /     \
+          e       b
+         / \     / \
+        x   a   s   q
+       / \         /
+      p   h       z
+    ```
+
+    一層一層讀是 w｜e b｜x a s q｜p h z，就是題目的 BFS。**z 是 q 唯一的孩子**，兩種走訪都分不出它在左邊還是右邊。我用程式列出所有 10 個節點的二元樹，符合這兩種走訪的只有 2 棵，差別就在 z 的左右。
+
+    **答案**：w 的孩子 e、b；e 的孩子 x、a；x 的孩子 p、h；b 的孩子 s、q；z 是 q 唯一的孩子，左右決定不了。
+
+</div>
+
 <div class="viz" data-viz="traverse" data-tree="c,b,g,e,d,k,j,f,#,h,i,a" data-order="pre" data-title="107 Q5(1) 的答案：切換 preorder、level order 驗算"></div>
 
 <div id="ex-103-q7-1"></div>
@@ -8550,6 +9031,61 @@ BFS 一層一層往外，所以第幾層就是「離起點幾條邊」，**無�
     ```
 
     一層一層讀是 i｜c e o｜d l m f h j｜b g n a，就是題目的 BFS；preorder 是 i c d b g l e m n o f h a j，就是題目的 DFS。每個點最多 3 個孩子的限制下，兩個序列只對得上這一棵樹。
+
+<div class="vq" data-qid="v-103-q7-1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q7(1).** 同樣是由 BFS 和 DFS 畫回每個節點最多三個孩子的樹，再轉成二元樹。另外 [5.6 考古變化 3](#q-u5-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Suppose that each internal node of a tree has at most three children. Given the BFS sequence “ijhfsemncp” and the DFS sequence “ijsehmpnfc” of the tree,
+
+(a) please draw the tree;
+
+(b) convert it into a binary tree using the left-child, right-sibling representation, and give the inorder traversal of the binary tree. Which traversal of the original tree is it equal to?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　(a) 跟原題一樣，照 DFS 的順序接上去，用 BFS 判斷是孩子還是兄弟。(b) 左孩子右兄弟：每個點的左指標指到它的第一個孩子，右指標指到它的下一個兄弟。
+
+    **詳解**
+
+    **(a)** BFS 裡每個字母的下一個：i→j、j→h、h→f、f→s、s→e、e→m、m→n、n→c、c→p。
+
+    | DFS 的下一個 | 看 BFS | 結果 |
+    |---|---|---|
+    | j | 目前在根 i | i 的孩子 |
+    | s | j 後面是 h | j 的孩子 |
+    | e | s 後面是 **e** | s 的兄弟（j 的孩子） |
+    | h | e 後面是 m、j 後面是 **h** | j 的兄弟（i 的孩子） |
+    | m | h 後面是 f | h 的孩子 |
+    | p | m 後面是 n | m 的孩子 |
+    | n | p 是最後一個、m 後面是 **n** | m 的兄弟（h 的孩子） |
+    | f | n 後面是 c、h 後面是 **f** | h 的兄弟（i 的孩子） |
+    | c | f 後面是 s | f 的孩子 |
+
+    ```text
+              i
+          /   |   \
+         j    h    f
+        / \  / \   |
+       s  e m   n  c
+            |
+            p
+    ```
+
+    我用程式列出所有 10 個節點、每點最多 3 個孩子的有序樹，符合這兩個序列的只有這一棵。
+
+    **(b)** 左孩子右兄弟：i 的左是 j；j 的左是 s、右是 h；s 的右是 e；h 的左是 m、右是 f；m 的左是 p、右是 n；f 的左是 c。這棵二元樹的 inorder 是 **s e j p m n h c f i**，剛好等於原本那棵樹的 **postorder**（每個點都在它所有孩子之後）。另外，二元樹的 preorder 也等於原本那棵樹的 preorder。
+
+    **答案**：(a) i 的孩子 j、h、f；j 的孩子 s、e；h 的孩子 m、n；m 的孩子 p；f 的孩子 c。(b) inorder 是 s e j p m n h c f i，等於原本那棵樹的 postorder。
+
+</div>
 
 #### 觀念小考
 
