@@ -4394,6 +4394,49 @@ $$T(n)=\begin{cases}1 & \text{for } n=1,\\ 4T(n/2)+n & \text{for } n>1.\end{case
 
     preorder（根、左、右）是 **E C B A D F J H G I**。
 
+<div class="vq" data-qid="v-115-q6" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 115 Q6.** 同樣是由兩種走訪重建二元樹，改成給 inorder 和 level order。另外 [3.9 考古變化 1](#q-u3-exam-1) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Given the inorder traversal D B H E A F C G and the level-order traversal A B C D E F G H of a binary tree, reconstruct the tree and give its preorder and postorder traversals.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　level order 是一層一層由左往右，所以任何一組節點裡，level order 最先出現的就是這一組的根。找到根之後，跟原題一樣用 inorder 切成左右兩邊，再對每一邊重複。
+
+    **詳解**
+
+    1. level order 第一個是 **A** → 根。inorder 切成左 D B H E、右 F C G。
+    2. 左邊 {D, B, H, E}：level order 裡最先出現的是 **B** → 根。inorder D B H E 切成左 D、右 H E。
+        - {H, E}：level order 裡 E 比 H 先出現，根是 **E**；inorder H E，所以 H 是 E 的左孩子。
+    3. 右邊 {F, C, G}：level order 裡最先出現的是 **C** → 根，左 F、右 G。
+
+    ```text
+            A
+          /   \
+         B     C
+        / \   / \
+       D   E F   G
+          /
+         H
+    ```
+
+    - **preorder**（根左右）：A B D E H C F G。
+    - **postorder**（左右根）：D H E B F G C A。
+
+    我用程式由 inorder 和 level order 重建這棵樹，再輸出兩種走訪，答案一樣。
+
+    **答案**：preorder A B D E H C F G；postorder D H E B F G C A。
+
+</div>
+
 <div class="viz" data-viz="rebuild" data-inorder="ABCDEFGHIJ" data-other="ABDCGIHJFE" data-kind="post" data-title="115 Q6：一步一步切開 inorder"></div>
 
 動畫裡青綠色是左子樹、橘色是右子樹（下面的圖例也有標）。節點畫在它的 inorder 字母正下方，所以樹的左右位置一定跟 inorder 一致。
@@ -4434,6 +4477,45 @@ $$T(n)=\begin{cases}1 & \text{for } n=1,\\ 4T(n/2)+n & \text{for } n>1.\end{case
     postorder（左、右、根）是 **C D B H G F E A**。
 
     如果假設 inorder 是 ABDCFGHE：A 沒有左子樹，A 的右邊是 B，B 的右邊是 C，C 的左邊是 D、右邊是 E，E 下面跟上圖一樣是 F → G → H。postorder 是 **D H G F E C B A**。
+
+<div class="vq" data-qid="v-110-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q7.** 同樣是由 preorder 求 postorder，改成二元搜尋樹：inorder 不用給，自己就知道。
+
+<div class="en-q" markdown="1">
+
+The preorder traversal of a binary search tree whose keys are letters, ordered alphabetically, is E B A D C G F H. What is its postorder traversal?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　二元搜尋樹的 inorder 一定是由小到大：A B C D E F G H。有了 preorder 和 inorder，就跟原題一樣重建。也可以直接用「比根小的在左、比根大的在右」來切 preorder。
+
+    **詳解**
+
+    1. preorder 第一個 **E** 是根。後面比 E 小的 B A D C 是左子樹，比 E 大的 G F H 是右子樹。
+    2. 左子樹 B A D C：根 **B**；比 B 小的 A 在左，比 B 大的 D C 在右，D C 的根是 **D**，C 是 D 的左孩子。
+    3. 右子樹 G F H：根 **G**，左 F、右 H。
+
+    ```text
+            E
+          /   \
+         B     G
+        / \   / \
+       A   D F   H
+          /
+         C
+    ```
+
+    postorder（左右根）：A C D B F H G E。
+
+    **答案**：A C D B F H G E。
+
+</div>
 
 <div class="viz" data-viz="rebuild" data-inorder="CBDAFGHE" data-other="ABCDEFGH" data-kind="pre" data-title="110 Q7（假設 inorder 是 CBDAFGHE）：一步一步重建"></div>
 
@@ -4478,6 +4560,65 @@ $$T(n)=\begin{cases}1 & \text{for } n=1,\\ 4T(n/2)+n & \text{for } n>1.\end{case
 
     刪除後的樹：根 **4**，左子樹 2（左子 1），右子樹 6（左子 5、右子 7）。
 
+<div class="vq" data-qid="v-111-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 111 Q3.** 同樣是二元搜尋樹的刪除，改成用 inorder predecessor 取代，而且 predecessor 本身有孩子。另外 [3.9 考古變化 2](#q-u3-exam-2) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+The numbers 50, 30, 70, 20, 40, 60, 80, 25, 35, 65 are inserted into an empty binary search tree in this order. Then 30 is deleted, and then 50 is deleted. When a node with two children is deleted, its **inorder predecessor** replaces its position. Draw the tree after each deletion.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　inorder predecessor 是左子樹裡最大的那個：從左孩子出發，一直往右走到底。它一定沒有右孩子，但可能有左孩子；把它搬走時，它的左孩子接到它原本的位置。
+
+    **詳解**　插入後的樹：
+
+    ```text
+              50
+           /      \
+         30        70
+        /  \      /  \
+      20    40  60    80
+        \   /     \
+        25 35      65
+    ```
+
+    **刪除 30**：左子樹是 20、25，最大的是 **25**（葉子）。25 搬到 30 的位置，直接拿掉原本的 25：
+
+    ```text
+              50
+           /      \
+         25        70
+        /  \      /  \
+      20    40  60    80
+            /     \
+           35      65
+    ```
+
+    **刪除 50**：左子樹最大的是 **40**，它有左孩子 35。40 搬到根，35 接到 40 原本的位置：
+
+    ```text
+              40
+           /      \
+         25        70
+        /  \      /  \
+      20    35  60    80
+                  \
+                   65
+    ```
+
+    inorder 走一次是 20, 25, 35, 40, 60, 65, 70, 80，由小到大，還是合法的二元搜尋樹。我用程式照同樣的規則插入、刪除，每一步的樹都一樣。
+
+    **答案**：刪 30 後是 50（左 25：20、40(35)；右 70：60(65)、80）；刪 50 後根是 40（左 25：20、35；右 70：60(65)、80）。
+
+</div>
+
 <div class="viz" data-viz="bst" data-keys="3,6,4,5,2,7,1" data-del="3" data-title="111 Q3：插入後刪除 3"></div>
 
 把「有兩個子節點時用」改成 predecessor，會變成用左子樹最大的 2 取代 3。
@@ -4521,6 +4662,56 @@ $$T(n)=\begin{cases}1 & \text{for } n=1,\\ 4T(n/2)+n & \text{for } n>1.\end{case
     - **(D) 對**：15 的子樹是 15、14、13，共 3 個。
 
     答案 **A、C、D**。
+
+<div class="vq" data-qid="v-102-q1-1" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q1(1).** 同樣是建二元搜尋樹再判斷敘述，換一組數字。
+
+<div class="en-q" markdown="1">
+
+Build a binary search tree for the input sequence 40, 20, 60, 10, 30, 50, 70, 25, 35, 33. It is assumed that the tree root is on level 1. Which statement(s) are correct? There may be **ZERO or MORE** correct answers.
+
+(A) There are five levels in the tree.
+
+(B) 33 is on level 4.
+
+(C) If we want to search 34, the number of required node comparisons is 5.
+
+(D) The subtree rooted at 30 has 3 nodes (including 30).
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先照順序插入畫出樹，再一句一句對照。搜尋一個不在樹裡的數，要一路比到走出葉子為止。
+
+    **詳解**
+
+    ```text
+              40
+           /      \
+         20        60
+        /  \      /  \
+      10    30  50    70
+           /  \
+         25    35
+              /
+            33
+    ```
+
+    - **(A) 對**：40；20、60；10、30、50、70；25、35；33，一共 5 層。
+    - **(B) 錯**：33 在第 **5** 層（40 → 20 → 30 → 35 → 33）。
+    - **(C) 對**：找 34 依序比較 40（往左）、20（往右）、30（往右）、35（往左）、33（往右，沒有了），共 5 次。
+    - **(D) 錯**：30 的子樹有 30、25、35、33，共 **4** 個節點。
+
+    我用程式建這棵樹，算出層數、33 的層、找 34 的比較次數、30 的子樹大小，都跟上面一樣。
+
+    **答案**：(A)、(C)。
+
+</div>
 
 <div class="viz" data-viz="bst" data-keys="12,5,7,18,19,15,14,6,13" data-del="" data-title="102 Q1(1)：依序插入建 BST"></div>
 
@@ -4570,6 +4761,42 @@ int binsearch(int a[], int n, int x) {  /* a[0..n-1] 由小到大 */
     - **(D) 錯**：hashing 是用雜湊函數直接算出位置（平均 $O(1)$），不是每次砍一半，跟二元搜尋是不同的方法（[單元 4](#u4)）。
 
     答案 **A、B**。
+
+<div class="vq" data-qid="v-102-q1-4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q1(4).** 同樣是 binary search 的敘述題，改問比較次數、能不能寫成迴圈和平均複雜度。
+
+<div class="en-q" markdown="1">
+
+Which statement(s) are correct for binary search on a sorted array? There may be **ZERO or MORE** correct answers.
+
+(A) Searching an array of 100 elements needs at most 7 comparisons of the key with array elements (each comparison tells <, = or >).
+
+(B) Binary search also works on an unsorted array if we first look at the middle element.
+
+(C) Binary search can be written as a loop, without recursion and without an explicit stack.
+
+(D) The average number of comparisons of binary search is $\Theta(n)$.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　binary search 每比較一次，剩下的範圍至少少一半。最壞的比較次數是 $\lfloor\log_2n\rfloor+1$。
+
+    **詳解**
+
+    - **(A) 對**：${2^6=64\le100<128=2^7}$，${\lfloor\log_2100\rfloor+1=7}$。範圍依序最多剩 50、25、12、6、3、1，第 7 次一定有結果。
+    - **(B) 錯**：沒排序就不能用「比中間大或小」決定丟掉哪一半，看中間那一個沒有幫助。
+    - **(C) 對**：每一層只遞迴呼叫一次，而且直接回傳它的結果（tail recursion），改成用 low、high 兩個變數的 while 迴圈就好，不需要 stack。
+    - **(D) 錯**：平均也是 $\Theta(\log n)$。
+
+    **答案**：(A)、(C)。
+
+</div>
 
 ### 3.3 AVL tree {#u3-3}
 
@@ -4627,6 +4854,54 @@ int binsearch(int a[], int n, int x) {  /* a[0..n-1] 由小到大 */
      2   4     9
     ```
 
+<div class="vq" data-qid="v-114-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 114 Q3.** 同樣是 AVL tree 的調整，改成刪除一個節點，而且需要雙旋轉。另外 [3.9 考古變化 3](#q-u3-exam-3) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+The following figure is an AVL tree. Draw the AVL tree after the element 10 is deleted.
+
+```text
+        30
+      /    \
+    20      40
+   /       /  \
+  10      35   50
+         /
+        33
+```
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　刪除之後，從被刪的位置往上，檢查每個祖先的左右高度差。找到第一個高度差 2 的節點，看高的那一邊的孩子往哪邊偏：同一邊用單旋轉，反方向用雙旋轉。
+
+    **詳解**　刪掉 10 之後：
+
+    - 20 的高度變成 1；30 的左子樹高 1、右子樹（40）高 3，差 2，**30 不平衡**。
+    - 高的是右邊，看右孩子 40：它的左子樹（35、33）高 2、右子樹（50）高 1，往**左**偏。右邊的孩子往左偏，是 **RL** 情況：先對 40 右旋，再對 30 左旋。
+    - 對 40 右旋：35 上來，40 變成 35 的右孩子（40 的右孩子還是 50）。
+    - 對 30 左旋：35 變成根，30 變成 35 的左孩子，35 原本的左孩子 33 接到 30 的右邊。
+
+    ```text
+            35
+          /    \
+        30      40
+       /  \       \
+     20    33      50
+    ```
+
+    每個節點的左右高度差都不超過 1，inorder 是 20, 30, 33, 35, 40, 50。我用程式做同樣的刪除和旋轉，結果一樣。
+
+    **答案**：RL 雙旋轉，結果是根 35，左 30（20、33），右 40（右孩子 50）。
+
+</div>
+
 <div class="viz" data-viz="avl" data-base="8,3,9,2,6" data-keys="1" data-title="114 Q3(a)：插入 1（LL）"></div>
 
 <div class="viz" data-viz="avl" data-base="8,3,9,2,6" data-keys="4" data-title="114 Q3(b)：插入 4（LR）"></div>
@@ -4671,6 +4946,63 @@ int binsearch(int a[], int n, int x) {  /* a[0..n-1] 由小到大 */
      / \     \
     2   5     9
     ```
+
+<div class="vq" data-qid="v-110-q9" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 110 Q9.** 同樣是從空的 AVL tree 依序插入，改成插入遞增的數，數數看要旋轉幾次。
+
+<div class="en-q" markdown="1">
+
+(a) Assume that the initial AVL tree is empty. Insert the numbers 1, 2, 3, 4, 5, 6, 7 sequentially. Draw the final tree, and give the number of rotations performed.
+
+(b) Then insert 15 and 14 into the tree obtained in (a). Which kind of rotation is needed, and what is the final tree?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每插入一個數，就從新節點往上找第一個不平衡的節點，判斷是 LL、RR、LR 還是 RL。遞增的數一直往右邊加，會一直出現 RR。
+
+    **詳解**
+
+    **(a)**
+
+    - 插入 3：1 不平衡（RR），對 1 左旋 → 2（1、3）。
+    - 插入 4：放在 3 的右邊，平衡。
+    - 插入 5：3 不平衡（RR），對 3 左旋 → 2（1、4（3、5））。
+    - 插入 6：根 2 不平衡（右子樹高 3、左子樹高 1，RR），對 2 左旋 → 4（2（1、3）、5（右孩子 6））。
+    - 插入 7：5 不平衡（RR），對 5 左旋 → 4（2（1、3）、6（5、7））。
+
+    一共 **4 次**單旋轉，最後是一棵完全平衡的樹：
+
+    ```text
+            4
+          /   \
+         2     6
+        / \   / \
+       1   3 5   7
+    ```
+
+    **(b)** 插入 15：放在 7 的右邊，平衡。插入 14：放在 15 的左邊，**7 不平衡**；右孩子 15 往左偏，是 **RL**：先對 15 右旋，再對 7 左旋，14 上來：
+
+    ```text
+            4
+          /   \
+         2     6
+        / \   / \
+       1   3 5   14
+                /  \
+               7    15
+    ```
+
+    我用程式依序插入，旋轉的種類、次數和最後的樹都跟上面一樣。
+
+    **答案**：(a) 旋轉 4 次（都是 RR 的單旋轉），結果是 4（2（1、3）、6（5、7））；(b) RL 雙旋轉，14 取代 7 的位置，左 7、右 15。
+
+</div>
 
 <div class="viz" data-viz="avl" data-base="" data-keys="8,9,6,3,2,5" data-title="110 Q9：依序插入 8, 9, 6, 3, 2，再插入 5"></div>
 
@@ -4751,6 +5083,42 @@ $$\begin{aligned}N(h)&=N(h-1)+N(h-2)+1\\N(1)&=1,\quad N(2)=2\end{aligned}$$
 
     答案 **D**。
 
+<div class="vq" data-qid="v-102-q1-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q1(2).** 同樣是 AVL tree 的敘述題，改問最少節點數、跟完全二元樹的關係和旋轉次數。
+
+<div class="en-q" markdown="1">
+
+Which statement(s) are correct for an AVL tree? There may be **ZERO or MORE** correct answers.
+
+(A) An AVL tree of height 6 (a single node has height 1) has at least 20 nodes.
+
+(B) Every AVL tree is a complete binary tree.
+
+(C) After an insertion, at most one single or double rotation is needed to restore the balance of an AVL tree.
+
+(D) Every complete binary search tree is height-balanced in the AVL sense.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　高度 $h$ 的 AVL tree 節點最少時，根的一邊高 $h-1$、另一邊高 $h-2$，兩邊也都是最少的，所以 ${N(h)=N(h-1)+N(h-2)+1}$。
+
+    **詳解**
+
+    - **(A) 對**：$N(1)=1$、$N(2)=2$，接著是 4、7、12、20，所以 $N(6)=20$。
+    - **(B) 錯**：例如根 2、左孩子 1、右孩子 3、3 的右孩子 4。每個節點的高度差都不超過 1，是 AVL tree；但第三層只有最右邊的位置有節點，不是完全二元樹。
+    - **(C) 對**：插入後找到最低的不平衡節點，做一次單旋轉或雙旋轉之後，這棵子樹的高度會恢復成插入前的高度，上面的祖先就都平衡了。刪除就不一定，可能要一路旋轉到根。
+    - **(D) 對**：完全二元樹每個節點的左右子樹高度最多差 1（只有最後一層可能沒滿，而且是從左邊開始放）。我用程式檢查了 1 到 40 個節點的完全二元搜尋樹，每一棵都符合。
+
+    **答案**：(A)、(C)、(D)。
+
+</div>
+
 ### 3.4 Optimal BST（動態規劃） {#u3-4}
 
 $$\begin{aligned}&c(i,j)\\&=\min_{i\le r\le j}\{c(i,r-1)+c(r+1,j)\}\\&\quad+w(i,j)\end{aligned}$$
@@ -4817,6 +5185,62 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
     深度 E 1、B 2、F 2、A 3、D 3、C 4，成本 $8\times1+9\times2+7\times2+4\times3+6\times3+1\times4=74$。
 
     考試時 DP 表很大，至少要寫出遞迴式、填表順序和最後的樹，就能拿到大部分分數。
+
+<div class="vq" data-qid="v-112-q3" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 112 Q3.** 同樣是 optimal BST，換成 4 個元素，再跟「最常用的放在根」的貪心法比較。另外 [3.9 考古變化 4](#q-u3-exam-4) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Suppose that there are 4 data elements $A, B, C, D$ with their searching frequencies 8, 1, 7, 5, respectively, where $A\lt B\lt C\lt D$.
+
+(a) Present the optimal binary search tree such that the searching cost (the sum of frequency × depth, where the root has depth 1) is minimized. What is the minimum cost?
+
+(b) A greedy method puts the most frequent element at the root and repeats this on each side. What cost does the greedy tree have?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　跟原題一樣用動態規劃：$c(i,j)$ 是元素 $i..j$ 的最小成本，$w(i,j)$ 是這些元素的頻率和。
+
+    $$c(i,j)=\min_{i\le r\le j}\big[c(i,r-1)+c(r+1,j)\big]+w(i,j)$$
+
+    整棵子樹放到根下面，每個元素的深度都加 1，所以要加上 $w(i,j)$。
+
+    **詳解**
+
+    **(a)** 每一格寫「最小成本（根）」：
+
+    | 長度 | 各區間 |
+    |---|---|
+    | 1 | A 8（A）、B 1（B）、C 7（C）、D 5（D） |
+    | 2 | AB 10（A）、BC 9（C）、CD 17（C） |
+    | 3 | ABC 25（A）、BCD 19（C） |
+    | 4 | ABCD 36（C） |
+
+    以 ABCD 為例（$w=21$）：根 A 是 ${0+19+21=40}$，根 B 是 ${8+17+21=46}$，根 C 是 ${10+5+21=36}$，根 D 是 ${25+0+21=46}$，選 C。左邊 AB 的根是 A，B 在 A 的右邊。
+
+    ```text
+          C
+         / \
+        A   D
+         \
+          B
+    ```
+
+    成本 ＝ ${7\cdot1+8\cdot2+5\cdot2+1\cdot3=36}$。
+
+    **(b)** 貪心法：最常用的 A（8）當根；剩下的 B、C、D 都在右邊，其中 C（7）最常用，當 A 的右孩子，B、D 分別是 C 的左右孩子。成本 ＝ ${8\cdot1+7\cdot2+1\cdot3+5\cdot3=40}$，比最佳的 36 差。把最常用的放在根，會讓其他元素全擠在一邊，整棵樹變深。
+
+    我用程式跑同樣的動態規劃，表格和最佳樹都一樣。
+
+    **答案**：(a) 根 C，左 A（A 的右孩子 B），右 D，最小成本 36；(b) 貪心法的成本是 40。
+
+</div>
 
 ### 3.5 運算式樹：前序、中序、後序式 {#u3-expr}
 
@@ -4895,6 +5319,53 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
 
     **中序式的括號怎麼決定**：根是 `/`，左子樹的 `-` 比 `/` 低，所以 `A / C - D * E` 整段要括起來；右子樹的 `+` 也比 `/` 低，也要括。
 
+<div class="vq" data-qid="v-100-q7" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 100 Q7.** 同樣是運算式樹的三種寫法，改成先從後序式把樹建出來。另外 [3.9 考古變化 5](#q-u3-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+The postfix expression of an expression tree is A B C * + D E - F / -.
+
+(a) Draw the expression tree.
+
+(b) Find the prefix expression.
+
+(c) Find the infix expression, using as few parentheses as possible.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　由左往右讀後序式：遇到運算元就做一個節點放進 stack；遇到運算子就拿出兩個節點，先拿出的當右孩子、後拿出的當左孩子，接成一棵小樹再放回去。
+
+    **詳解**
+
+    **(a)** B C * 接成 `*`(B, C)；A 和它接成 `+`；D E 接成 `-`；再和 F 接成 `/`；最後兩棵接成根 `-`：
+
+    ```text
+              -
+           /     \
+          +       /
+         / \     / \
+        A   *   -   F
+           / \ / \
+          B  C D  E
+    ```
+
+    **(b)** 前序（根左右）：`- + A * B C / - D E F`。
+
+    **(c)** 中序要看優先順序加括號：A + B * C 的乘法本來就先算，不用括號；右邊的 D − E 要先算，必須加括號：`A + B * C - (D - E) / F`。
+
+    我用程式從後序式建樹，再輸出前序和中序，答案一樣。
+
+    **答案**：(b) - + A * B C / - D E F；(c) A + B * C - (D - E) / F。
+
+</div>
+
 <div class="viz" data-viz="traverse" data-tree="/,−,+,/,*,B,F,A,C,D,E" data-order="post" data-title="100 Q7 的運算式樹：切換 preorder、inorder、postorder"></div>
 
 <div id="ex-106-q10"></div>
@@ -4920,6 +5391,44 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
     - **後序式**：`A B + C D + E - * F *`
 
     兩種寫法裡運算元的順序都跟原式一樣（A B C D E F），變的只有運算子的位置。
+
+<div class="vq" data-qid="v-106-q10" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 106 Q10.** 同樣是中序式轉前序和後序，改成有右結合的次方運算。另外 [3.9 考古變化 5](#q-u3-exam-5) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Transform the following expression to prefix and postfix, where ^ denotes exponentiation, which has the highest precedence and is **right-associative**:
+
+```text
+A - B - C ^ D ^ E * F
+```
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　先照優先順序和結合方向加上全部的括號：^ 最先算，而且由右往左結合，所以 C ^ D ^ E 是 C ^ (D ^ E)；兩個減號由左往右結合。
+
+    **詳解**　全部加上括號：
+
+    ```text
+    ((A - B) - ((C ^ (D ^ E)) * F))
+    ```
+
+    - **後序式**：`A B - C D E ^ ^ F * -`
+    - **前序式**：`- - A B * ^ C ^ D E F`
+
+    右結合的影響在 `C D E ^ ^`：先算 D ^ E，再算 C 的那個次方；如果誤當成左結合，會寫成 `C D ^ E ^`，是 (C ^ D) ^ E，值完全不同。兩個減號是左結合，所以 A − B 先算，後序式是 `A B -` 在前面。
+
+    我用程式（運算子 stack，^ 用右結合的規則）轉一次，結果一樣。
+
+    **答案**：後序式 A B - C D E ^ ^ F * -；前序式 - - A B * ^ C ^ D E F。
+
+</div>
 
 <div class="viz" data-viz="expr" data-expr="(A+B)*(C+D-E)*F" data-mode="in2post" data-title="106 Q10：用運算子 stack 把中序式轉成後序式"></div>
 
@@ -4963,6 +5472,43 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
     - **中序式**：`(8 - (3 + 2)) * (4 + 9 / 3) * 3 + 7`
     - **結果**：**70**
 
+<div class="vq" data-qid="v-103-q7-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 103 Q7(2).** 同樣是後序式轉中序再算值，多問 stack 最多同時放幾個數。另外 [3.9 考古變化 6](#q-u3-exam-6) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Given a postfix expression “4 8 2 / 3 \* + 6 5 2 - / -”, please translate it into an infix expression and give the calculation result. What is the largest number of operands on the stack at any time during the evaluation?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　由左往右，運算元 push；運算子 pop 兩個（先 pop 的是右邊的運算元），算完 push 回去。同時記下 stack 裡最多有幾個數。
+
+    **詳解**
+
+    | 讀到 | 動作 | stack（右邊是 top） |
+    |---|---|---|
+    | 4 8 2 | push | 4 8 2 |
+    | / | 8 / 2 ＝ 4 | 4 4 |
+    | 3 | push | 4 4 3 |
+    | * | 4 * 3 ＝ 12 | 4 12 |
+    | + | 4 + 12 ＝ 16 | 16 |
+    | 6 5 2 | push | 16 6 5 2 |
+    | - | 5 − 2 ＝ 3 | 16 6 3 |
+    | / | 6 / 3 ＝ 2 | 16 2 |
+    | - | 16 − 2 ＝ 14 | 14 |
+
+    中序式：`4 + 8 / 2 * 3 - 6 / (5 - 2)`，結果是 **14**。stack 最多同時有 **4** 個數（讀完 6 5 2 的時候）。
+
+    **答案**：4 + 8 / 2 * 3 - 6 / (5 - 2) ＝ 14；stack 最多 4 個。
+
+</div>
+
 <div class="viz" data-viz="expr" data-expr="8 3 2 + - 4 9 3 / + * 3 * 7 +" data-mode="post" data-title="103 Q7(2)：用 stack 算後序式"></div>
 
 <div id="ex-107-q5-2"></div>
@@ -5005,6 +5551,39 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
 
     結果是 **28**。對應的中序式是 $(2+4)\times6-(9-8)\times(3+5)=36-8=28$。
 
+<div class="vq" data-qid="v-107-q5-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 107 Q5(2).** 同樣是算後序式的值，再把它轉成前序式。另外 [3.9 考古變化 6](#q-u3-exam-6) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Given the postfix of an equation “7 2 3 × − 4 1 + 6 × +”, please compute its result and list your calculation. Then convert it into prefix. Which operator is applied last?
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　用 stack 由左往右算。轉前序式時，先建運算式樹（最後算的運算子是根），再照「根左右」寫出來。
+
+    **詳解**
+
+    - 2 3 × → 6；7 6 − → 1（7 − 6，不是 6 − 7）
+    - 4 1 ＋ → 5；5 6 × → 30
+    - 1 30 ＋ → 31
+
+    結果是 **31**，中序式是 ${7-2\times3+(4+1)\times6}$。
+
+    最後做的是最右邊的 ＋，它是運算式樹的根；左子樹是 7 − 2 × 3，右子樹是 (4 ＋ 1) × 6。前序式：`+ − 7 × 2 3 × + 4 1 6`。
+
+    我用程式算值、建樹、輸出前序，結果一樣。
+
+    **答案**：31；前序式 + − 7 × 2 3 × + 4 1 6；最後做的是最右邊的 ＋。
+
+</div>
+
 <div id="ex-104-q2-2"></div>
 
 !!! example "104 Q2(2)（2%）"
@@ -5042,6 +5621,42 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
 
     中序式是 $(2+3\times4)+(5\times6+7)\times8$，結果 **310**。
 
+<div class="vq" data-qid="v-104-q2-2" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 104 Q2(2).** 同樣是前序式轉中序再算值，換一個有減法、除法的式子，注意運算元的順序。另外 [3.9 考古變化 7](#q-u3-exam-7) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Given a prefix expression “− ÷ × (6) + (1) (3) (4) − (9) × (2) (3)”, please convert it to the infix expression and calculate the result.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　前序式由右往左掃：運算元 push；運算子 pop 兩個，**先 pop 的是左邊的運算元**，算完 push 回去。也可以由左往右切：每個運算子後面接著它的兩個運算元。
+
+    **詳解**　由右往左：
+
+    - 3、2 push；× → 2 × 3 ＝ 6；9 push；− → 9 − 6 ＝ 3。
+    - 4、3、1 push；＋ → 1 ＋ 3 ＝ 4；6 push；× → 6 × 4 ＝ 24。
+    - ÷ → 24 ÷ 4 ＝ 6（先 pop 的 24 在左邊）。
+    - − → 6 − 3 ＝ 3。
+
+    中序式：
+
+    $$6\times(1+3)\div4-(9-2\times3)$$
+
+    結果是 **3**。減法和除法要注意左右：最前面的 − 的兩個運算元是「÷ × 6 ＋ 1 3 4」和「− 9 × 2 3」，前一個在左邊。
+
+    我用程式算過，結果一樣。
+
+    **答案**：6 × (1 + 3) ÷ 4 − (9 − 2 × 3) ＝ 3。
+
+</div>
+
 <div class="viz" data-viz="expr" data-expr="+ + 2 × 3 4 × + × 5 6 7 8" data-mode="pre" data-title="104 Q2(2)：前序式由右往左讀"></div>
 
 <div id="ex-102-q1-5"></div>
@@ -5069,6 +5684,44 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
     - **(D) 對**。都是二元運算子時，運算子是內部節點、運算元是葉子，葉子剛好比內部節點多 1 個，所以運算元比運算子多 1 個。
 
     答案 **A、B、D**。
+
+<div class="vq" data-qid="v-102-q1-5" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q1(5).** 同樣是運算式的敘述題，換四句敘述。另外 [3.9 考古變化 8](#q-u3-exam-8) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Which statement(s) are correct for arithmetic expressions that use only binary operators? There may be **ZERO or MORE** correct answers.
+
+(A) In a postfix expression, the number of operands is always one more than the number of operators.
+
+(B) When a postfix expression is evaluated with a stack, the stack never holds more than two operands at the same time.
+
+(C) The last symbol of a prefix expression must be an operand.
+
+(D) An infix expression with $n$ operators always needs $n-1$ pairs of parentheses.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　想成運算式樹：運算元是葉子，二元運算子是有兩個孩子的內部節點。前序式最後一個符號，是前序走訪最後經過的節點。
+
+    **詳解**
+
+    - **(A) 對**：每個二元運算子把兩個數變成一個，數量少 1。算完只剩 1 個，所以運算元比運算子多 1。（等於「滿二元樹的葉子比內部節點多 1」。）
+    - **(B) 錯**：例如 `1 2 3 4 + + +`，讀完 4 時 stack 裡有 4 個數。
+    - **(C) 對**：前序是根、左、右，最後經過的是最右邊那一片葉子，一定是運算元。
+    - **(D) 錯**：例如 A + B * C 有 2 個運算子，一對括號都不用。
+
+    我用程式算了幾個後序式的運算元和運算子個數，也實際跑了 (B) 的例子。
+
+    **答案**：(A)、(C)。
+
+</div>
 
 #### 觀念小考
 
@@ -5236,6 +5889,62 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
 
     這組數字剛好是 CLRS 課本範例（a 45、b 13、c 12、d 16、e 9、f 5）的 120 倍。
 
+<div class="vq" data-qid="v-101-q8" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 101 Q8.** 同樣是 Huffman 編碼，改成寫出每個字元的碼、算平均長度，再解碼一串位元。另外 [3.9 考古變化 9](#q-u3-exam-9) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+A file contains only the characters P, Q, R, S and T, which appear 40, 25, 15, 12 and 8 times, respectively.
+
+(a) Build a Huffman tree. When two nodes are merged, put the one with the smaller weight on the left, and label left edges 0 and right edges 1. Give the codeword of each character.
+
+(b) What is the average number of bits per character? How many bits per character does a fixed-length code need?
+
+(c) Decode the bit string 0101101111.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每次拿權重最小的兩個合併，新節點的權重是兩個的和，直到剩一個。從根走到每片葉子，左 0 右 1，就是那個字元的碼。Huffman 碼是 prefix code，解碼時由左往右讀，一湊成某個碼就輸出。
+
+    **詳解**
+
+    **(a)** 合併的順序：
+
+    1. T 8 ＋ S 12 → 20（T 在左）
+    2. R 15 ＋ 20 → 35（R 在左）
+    3. Q 25 ＋ 35 → 60（Q 在左）
+    4. P 40 ＋ 60 → 100（P 在左）
+
+    ```text
+          100
+         /   \
+        P     60
+             /  \
+            Q    35
+                /  \
+               R    20
+                   /  \
+                  T    S
+    ```
+
+    碼：P ＝ 0、Q ＝ 10、R ＝ 110、T ＝ 1110、S ＝ 1111。
+
+    **(b)** 總位元數 ${40\cdot1+25\cdot2+15\cdot3+8\cdot4+12\cdot4=215}$，平均每個字元 ${215\div100=2.15}$ 位元。5 個字元的固定長度碼要 $\lceil\log_25\rceil=3$ 位元。
+
+    **(c)** 0 → P；10 → Q；110 → R；1111 → S，解出 **PQRS**。
+
+    我用程式建 Huffman 樹、編碼再解碼，結果一樣。
+
+    **答案**：(a) P 0、Q 10、R 110、T 1110、S 1111；(b) 平均 2.15 位元，固定長度要 3 位元；(c) PQRS。
+
+</div>
+
 <div class="viz" data-viz="huffman" data-freq="I 5400, J 1560, K 1440, L 1920, M 1080, N 600" data-left="freq" data-title="101 Q8：一步一步合併"></div>
 
 <div id="ex-102-q4"></div>
@@ -5287,6 +5996,58 @@ $w(i,j)$ 是 $i..j$ 的頻率總和。這樣算出的是 $\sum(\text{頻率}\tim
     - **編碼**：A＝000、G＝001、C＝0100、F＝0101、D＝011、B＝10、E＝11。
     - **總位元數（139）**：$4+10+15+25+30+55=139$。
     - **第 4 步的假設**：規則 (3) 只說「最小頻率相同」時怎麼挑；第 4 步最小的 CFD 只有一個，相同的是第二小的 15。把同一條規則延伸到第二個，挑 AG，答案寫出這個假設。
+
+<div class="vq" data-qid="v-102-q4" markdown="1">
+
+<div class="exq" markdown="1">
+
+**變化題 102 Q4.** 同樣是照標籤規則建 Huffman tree，換一組有平手的頻率，再寫出每個碼和總位元數。另外 [3.9 考古變化 10](#q-u3-exam-10) 也改自這題。
+
+<div class="en-q" markdown="1">
+
+Five symbols A, B, C, D, E have frequencies 5, 5, 3, 3, 4, respectively. Construct the Huffman tree with the following rules:
+
+(1) The label of each leaf node is a single symbol. The label of each internal node is the concatenation of the labels of its left child and right child.
+
+(2) When two nodes are merged, always set the node whose label comes first in lexical order as the left child, and the other as the right child.
+
+(3) Whenever several nodes have the same frequency, the ones with smaller labels in lexical order are chosen first.
+
+Draw the full Huffman tree, give the codeword of each symbol (left = 0, right = 1), and find the total number of bits.
+
+</div>
+
+</div>
+
+??? quiz "看答案"
+    **怎麼解**　每一步挑頻率最小的兩個；頻率一樣時，照規則 (3) 挑標籤字母順序小的。合併時照規則 (2) 決定左右：比的是**標籤**，不是頻率。
+
+    **詳解**
+
+    | 步 | 最小的兩個 | 合併（左＋右） | 說明 |
+    |---|---|---|---|
+    | 1 | C 3、D 3 | CD 6 | C ＜ D，C 放左邊 |
+    | 2 | E 4、A 5 | AE 9 | A、B 都是 5，挑 A；A ＜ E，A 放左邊 |
+    | 3 | B 5、CD 6 | BCD 11 | B ＜ CD，B 放左邊 |
+    | 4 | AE 9、BCD 11 | AEBCD 20 | AE ＜ BCD，AE 放左邊 |
+
+    ```text
+             AEBCD
+            /     \
+          AE       BCD
+         /  \     /   \
+        A    E   B     CD
+                      /  \
+                     C    D
+    ```
+
+    碼：A ＝ 00、E ＝ 01、B ＝ 10、C ＝ 110、D ＝ 111。總位元數 ${5\cdot2+4\cdot2+5\cdot2+3\cdot3+3\cdot3=46}$。
+
+    我用程式照同樣的規則合併，順序、樹和碼都一樣。
+
+    **答案**：A 00、E 01、B 10、C 110、D 111；總共 46 位元。
+
+</div>
 
 <div class="viz" data-viz="huffman" data-freq="A 8, B 15, C 1, D 6, E 15, F 3, G 7" data-left="lex" data-title="102 Q4：照題目的規則合併"></div>
 
