@@ -776,6 +776,7 @@ window.MathJax = {
 <li><strong>114</strong>：<a href="#ex-114-q1">Q1</a> C 程式、<a href="#ex-114-q2">Q2</a> radix sort、<a href="#ex-114-q3">Q3</a> AVL、<a href="#ex-114-q4">Q4</a> 括號 Catalan</li>
 <li><strong>115</strong>：Q5 C 程式（<a href="#ex-115-q5a">(a)</a>、<a href="#ex-115-q5b">(b)</a>）、<a href="#ex-115-q6">Q6</a> 走訪、<a href="#ex-115-q7">Q7</a> double hashing、<a href="#ex-115-q8">Q8</a> Prim、<a href="#ex-115-q9">Q9</a> 排序的複雜度</li>
 </ul>
+<p><strong>變化題</strong>：考古題下面的綠色框是「變化題」，用同一個觀念、換了數字或條件，題目一樣用英文；程式題的輸出都用 gcc 實際編譯執行過。是非題和選擇題直接點選項就會對答案；其他題可以按「手寫作答」寫在題目下面，做完再打開「看答案」，按「答對了」或「答錯了，記錯題」記下來。答錯的題目會列在目錄裡「本頁小考」的錯題清單。各單元的「考古題變化題」那一節還有更多中文的變化題。</p>
 <p><strong>建議讀的順序</strong>：單元 1 C 程式追蹤 → 2 排序 → 3 樹 → 4 雜湊 → 5 圖 → 6 遞迴計數與 DP → 7 進階資料結構。</p>
 
 </section>
@@ -1146,6 +1147,31 @@ printf("%d\n", x ^ y &amp; ~x | y &lt;&lt; 2);
 </ul>
 <p>印出 <strong>125</strong>。</p>
 </div>
+<div class="vq" data-qid="v-115-q5a">
+<div class="exq">
+<p><strong>變化題 115 Q5a.</strong> 同樣是位元運算子的優先順序，改成混進加法和左移。另外 <a href="#q-u1-exam-1">1.7 考古變化 1</a> 也改自這題。</p>
+<div class="en-q">
+<p>What is printed by the following C program?</p>
+<pre class="highlight"><code class="language-c">int x = 5;
+int y = 14;
+printf("%d\n", x &lt;&lt; 1 + 1 ^ y &amp; 7 | x);</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　先照優先順序加括號：<code>+</code> ＞ <code>&lt;&lt;</code> ＞ <code>&amp;</code> ＞ <code>^</code> ＞ <code>|</code>。<code>1 + 1</code> 先算，所以是 <code>x &lt;&lt; 2</code>，不是 <code>(x &lt;&lt; 1) + 1</code>。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>加括號：<code>((x &lt;&lt; (1 + 1)) ^ (y &amp; 7)) | x</code>。</li>
+<li><code>x &lt;&lt; 2</code> ＝ 5 × 4 ＝ 20（<code>10100</code>）。</li>
+<li><code>y &amp; 7</code> ＝ <code>1110 &amp; 0111</code> ＝ <code>0110</code> ＝ 6。</li>
+<li><code>20 ^ 6</code> ＝ <code>10100 ^ 00110</code> ＝ <code>10010</code> ＝ 18。</li>
+<li><code>18 | 5</code> ＝ <code>10010 | 00101</code> ＝ <code>10111</code> ＝ 23。</li>
+</ul>
+<p>gcc 編譯時還會警告「suggest parentheses around '+' inside '&lt;&lt;'」，提醒這種寫法很容易看錯。這段程式用 gcc 實際編譯執行過，輸出 23。</p>
+<p><strong>答案</strong>：23。</p>
+</details>
+</div>
 <div id="ex-112-q1a"></div>
 
 <div class="admonition example">
@@ -1162,6 +1188,33 @@ printf("%d \n",(a&amp;(~b))|((~a)&amp; b));
 <p><strong>詳解</strong>　40 ＝ <code>101000</code>，24 ＝ <code>011000</code>，<code>101000 ^ 011000</code> ＝ <code>110000</code> ＝ 32 ＋ 16 ＝ 48。</p>
 <p>沒認出是 XOR 也可以照式子算：<code>a &amp; ~b</code> ＝ <code>101000 &amp; 100111</code> ＝ <code>100000</code> ＝ 32，<code>~a &amp; b</code> ＝ <code>010111 &amp; 011000</code> ＝ <code>010000</code> ＝ 16，OR 起來一樣是 48。</p>
 <p>印出 <strong>48</strong>。</p>
+</div>
+<div class="vq" data-qid="v-112-q1a">
+<div class="exq">
+<p><strong>變化題 112 Q1a.</strong> 同樣是 XOR 的性質，改成用 XOR 交換兩個變數，再加一個位元恆等式。另外 <a href="#q-u1-exam-2">1.7 考古變化 2</a> 也改自這題。</p>
+<div class="en-q">
+<p>What is printed by the following C program?</p>
+<pre class="highlight"><code class="language-c">int a = 37, b = 22;
+a = a ^ b;
+b = a ^ b;
+a = a ^ b;
+printf("%d %d %d\n", a, b,
+       (a &amp; b) + (a | b));</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　XOR 的兩個性質：自己 XOR 自己是 0，XOR 0 不變。三行連起來看 a、b 各變成什麼。最後一項：同一位兩個都是 1 時，<code>&amp;</code> 和 <code>|</code> 各算到一次；只有一個是 1 時，只有 <code>|</code> 算到。所以 <code>(a &amp; b) + (a | b)</code> 等於 a ＋ b。</p>
+<p><strong>詳解</strong>　把原本的值記成 <span class="arithmatex">\(a_0=37\)</span>、<span class="arithmatex">\(b_0=22\)</span>：</p>
+<ul>
+<li>第一行：<span class="arithmatex">\({a=a_0\oplus b_0}\)</span>。</li>
+<li>第二行：<span class="arithmatex">\({b=(a_0\oplus b_0)\oplus b_0=a_0}\)</span>，b 變成 37。</li>
+<li>第三行：<span class="arithmatex">\({a=(a_0\oplus b_0)\oplus a_0=b_0}\)</span>，a 變成 22。</li>
+</ul>
+<p>兩個數交換了，不用暫存變數。最後一項是 <span class="arithmatex">\({22+37=59}\)</span>。用二進位再算一次：22 ＝ <code>010110</code>、37 ＝ <code>100101</code>，<code>&amp;</code> 是 <code>000100</code> ＝ 4，<code>|</code> 是 <code>110111</code> ＝ 55，加起來 59。</p>
+<p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：22 37 59。</p>
+</details>
 </div>
 <div id="ex-113-q1a"></div>
 
@@ -1184,6 +1237,29 @@ printf("%d \n", (d&amp;(-d+1)) + 3); // &amp;: bitwise AND;</code></pre>
 </ul>
 <p>16 ＋ 3，印出 <strong>19</strong>。</p>
 <p><code>d &amp; -d</code> 是「取出最低位的 1」的常用技巧（48 的最低位的 1 是 16）。這題多加了 1：<code>-48</code> 的最低位是 0，加 1 只把它變成 1、不會進位；48 的最低位也是 0，所以 AND 的結果還是 16。看到 <code>+1</code> 不要急著套公式，自己寫出位元算一次。</p>
+</div>
+<div class="vq" data-qid="v-113-q1a">
+<div class="exq">
+<p><strong>變化題 113 Q1a.</strong> 同樣是 -d 的補數技巧，改用另外兩個式子：只留最低位的 1、把最低位的 1 以下全部變成 1。另外 <a href="#q-u1-exam-3">1.7 考古變化 3</a> 也改自這題。</p>
+<div class="en-q">
+<p>What is printed by the following C program?</p>
+<pre class="highlight"><code class="language-c">int d = 52;
+printf("%d %d\n", d &amp; ~(d - 1),
+       d ^ (d - 1));</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　d − 1 會把 d 最低位的 1 變成 0、它右邊的 0 全變成 1，左邊不變。拿這個結果跟 d 做 <code>&amp;</code>、<code>^</code>，看看留下什麼。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>52 ＝ <code>110100</code>，d − 1 ＝ 51 ＝ <code>110011</code>。</li>
+<li><code>~(d - 1)</code> 的低 6 位是 <code>001100</code>，<code>d &amp; ~(d - 1)</code> ＝ <code>110100 &amp; 001100</code> ＝ <code>000100</code> ＝ 4：只留下最低位的 1。它跟 <code>d &amp; -d</code> 一樣，因為 <code>-d</code> ＝ <code>~d + 1</code> ＝ <code>~(d - 1)</code>。</li>
+<li><code>d ^ (d - 1)</code> ＝ <code>110100 ^ 110011</code> ＝ <code>000111</code> ＝ 7：最低位的 1 和它右邊的位元都變成 1。</li>
+</ul>
+<p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：4 7。</p>
+</details>
 </div>
 <div id="ex-110-q6"></div>
 
@@ -1214,6 +1290,31 @@ printf("%d %d \n",a^a^a^b^a, (a^b^c^b^a^c^a)+17 ); //^:XOR</code></pre>
 <li><code>a^b^c^b^a^c^a</code>：a 出現 3 次，消掉兩個還剩一個 a；b、c 各 2 次，全部消掉。結果是 a ＝ 68，再加 17 ＝ <strong>85</strong>。</li>
 </ul>
 <p>印出 <strong>34 85</strong>。注意括號：<code>+</code> 的優先順序比 <code>^</code> 高，沒有括號的話 <code>c^a+17</code> 會先算 <code>a+17</code>。這題有括號，所以是 XOR 全部算完才加 17。</p>
+</div>
+<div class="vq" data-qid="v-110-q6">
+<div class="exq">
+<p><strong>變化題 110 Q6.</strong> 同樣是最低位的 1 和 XOR 互相抵消，換數字，三個值一起印。</p>
+<div class="en-q">
+<p>What is printed by the following program segment?</p>
+<pre class="highlight"><code class="language-c">int a = 72, b = 45, c = 60;
+printf("%d %d %d\n",
+       (a &amp; (-a)) &gt;&gt; 1,
+       a ^ b ^ a ^ c ^ b,
+       (c ^ a ^ c ^ b ^ a) - 5);</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<code>a &amp; (-a)</code> 留下 a 最低位的 1。XOR 可以任意交換順序，出現偶數次的變數會互相抵消，剩下出現奇數次的那個。</p>
+<p><strong>詳解</strong></p>
+<ul>
+<li>72 ＝ <code>1001000</code>，最低位的 1 是 8，<code>8 &gt;&gt; 1</code> ＝ 4。</li>
+<li><code>a ^ b ^ a ^ c ^ b</code>：a 兩次、b 兩次都抵消，剩 c ＝ 60。</li>
+<li><code>c ^ a ^ c ^ b ^ a</code>：c 兩次、a 兩次都抵消，剩 b ＝ 45，減 5 是 40。</li>
+</ul>
+<p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：4 60 40。</p>
+</details>
 </div>
 <h3 id="u1-2">1.2 指標與陣列</h3>
 <p><code>p[i]</code> 等於 <code>*(p+i)</code>。把每個指標換成「它指向原陣列的第幾格」，就不會亂。</p>
@@ -1290,6 +1391,73 @@ int main( )
 </ul>
 <p>印出 <strong>16 22 15 17 14</strong>。數字之間的空白照格式字串，前四個數後面各有兩個空格。</p>
 </div>
+<div class="vq" data-qid="v-111-q1a">
+<div class="exq">
+<p><strong>變化題 111 Q1a.</strong> 同樣是把陣列元素的位址傳進函式，改成兩個參數指到同一格，看修改會不會互相影響。另外 <a href="#q-u1-exam-4">1.7 考古變化 4</a> 也改自這題。</p>
+<div class="en-q">
+<p>What is printed by the following C program?</p>
+<pre class="highlight"><code class="language-c">void f(int *p, int q[], int *r)
+{
+    p[1] += 10;
+    q[1] *= 2;
+    r[-2] = p[1] + q[0];
+    printf("%d %d %d\n",
+           p[1], q[1], r[-2]);
+}
+int main()
+{
+    int e[] = {10, 11, 12, 13, 14,
+               15, 16, 17, 18, 19};
+    f(e + 4, &amp;e[2] + 2, &amp;e[9]);
+    printf("%d %d\n", e[5], e[7]);
+}</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　先算每個參數指到哪一格，把 <code>p[k]</code> 換成 <code>e[…]</code>。參數寫成 <code>int q[]</code> 其實就是指標，跟 <code>int *q</code> 一樣。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>參數</th>
+<th>傳進去的</th>
+<th>指向</th>
+<th><code>p[k]</code> 是</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p</td>
+<td><code>e + 4</code></td>
+<td>e[4]</td>
+<td>e[4+k]</td>
+</tr>
+<tr>
+<td>q</td>
+<td><code>&amp;e[2] + 2</code></td>
+<td>e[4]</td>
+<td>e[4+k]</td>
+</tr>
+<tr>
+<td>r</td>
+<td><code>&amp;e[9]</code></td>
+<td>e[9]</td>
+<td>e[9+k]</td>
+</tr>
+</tbody>
+</table>
+<p>p 和 q 指到同一格：</p>
+<ul>
+<li><code>p[1] += 10</code>：e[5] 從 15 變成 25。</li>
+<li><code>q[1] *= 2</code>：q[1] 也是 e[5]，25 變成 50。</li>
+<li><code>r[-2] = p[1] + q[0]</code>：e[7] ＝ e[5] ＋ e[4] ＝ 50 ＋ 14 ＝ 64。</li>
+<li>函式裡印 p[1]、q[1]、r[-2]：50 50 64；回到 main 印 e[5]、e[7]：50 64。</li>
+</ul>
+<p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：第一行 50 50 64，第二行 50 64。</p>
+</details>
+</div>
 <div id="ex-102-q2"></div>
 
 <div class="admonition example">
@@ -1329,6 +1497,45 @@ printf("%d", ((b &gt;&gt; 3) &lt;&lt; 2) &amp; ((b &lt;&lt;2) &gt;&gt; 3));</cod
 </ul>
 <p>印出 <strong>12</strong>。</p>
 </div>
+<div class="vq" data-qid="v-102-q2">
+<div class="exq">
+<p><strong>變化題 102 Q2.</strong> 同樣是指標的遞增和位元移位，換一組陣列和數字。</p>
+<div class="en-q">
+<p>What is printed by each of the following program segments?</p>
+<p>(a)</p>
+<pre class="highlight"><code class="language-c">int a[] = {4, 8, 15, 16, 23, 42};
+int *p = a + 1;
+int i = 3;
+*(++p) = i--;
+printf("%d %d %d %d\n",
+       a[2], *p, *(p - 1), a[i]);</code></pre>
+<p>(b)</p>
+<pre class="highlight"><code class="language-c">int b = 45;
+printf("%d\n",
+       ((b &gt;&gt; 2) &lt;&lt; 3) | ((b &lt;&lt; 3) &gt;&gt; 4));</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 分清楚前置和後置：<code>++p</code> 先移動再用，<code>i--</code> 先用再減。(b) 右移會把最右邊的位元丟掉，再左移只補 0，所以 <code>(b &gt;&gt; 2) &lt;&lt; 3</code> 不等於 <code>b &lt;&lt; 1</code>。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong></p>
+<ul>
+<li><code>++p</code>：p 從 a+1 移到 a+2。</li>
+<li><code>i--</code>：這一步的值是 3，之後 i 變成 2。</li>
+<li><code>*(++p) = i--</code>：a[2] ＝ 3，陣列變成 {4, 8, 3, 16, 23, 42}。</li>
+<li>印出 a[2] ＝ 3、<code>*p</code> ＝ a[2] ＝ 3、<code>*(p - 1)</code> ＝ a[1] ＝ 8、a[i] ＝ a[2] ＝ 3。</li>
+</ul>
+<p><strong>(b)</strong> 45 ＝ <code>101101</code>。</p>
+<ul>
+<li><code>b &gt;&gt; 2</code> ＝ <code>1011</code> ＝ 11，再 <code>&lt;&lt; 3</code> ＝ <code>1011000</code> ＝ 88。</li>
+<li><code>b &lt;&lt; 3</code> ＝ 360 ＝ <code>101101000</code>，再 <code>&gt;&gt; 4</code> ＝ <code>10110</code> ＝ 22。</li>
+<li><code>88 | 22</code> ＝ <code>1011000 | 0010110</code> ＝ <code>1011110</code> ＝ 94。</li>
+</ul>
+<p>這兩段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：(a) 3 3 8 3；(b) 94。</p>
+</details>
+</div>
 <div id="ex-106-q6"></div>
 
 <div class="admonition example">
@@ -1346,6 +1553,29 @@ printf("%d", ((b &gt;&gt; 3) &lt;&lt; 2) &amp; ((b &lt;&lt;2) &gt;&gt; 3));</cod
 <li>C 標準只保證指標可以指在陣列裡，或最後一格的下一格。<code>a - 1</code> 指到陣列前面，照標準是未定義行為（undefined behavior），不過一般編譯器都照預期運作，這也是這題要的答案（有些數值計算的書就用這招讓陣列從 1 開始編號）。</li>
 <li>不要寫成 <code>int (*p)[256] = &amp;a;</code>。這是「指向整個陣列」的指標，<code>p[1]</code> 會跳過一整個 256 格的陣列，不是 <code>a[0]</code>。</li>
 </ul>
+</div>
+<div class="vq" data-qid="v-106-q6">
+<div class="exq">
+<p><strong>變化題 106 Q6.</strong> 同樣是用一個指標當陣列的別名，改成倒過來，用負的索引。</p>
+<div class="en-q">
+<p>Given <code>int b[100];</code>, <em>declare</em> in a single statement in C a pointer <code>q</code> so that <code>q[0]</code> is an alias of <code>b[99]</code>, <code>q[-1]</code> is an alias of <code>b[98]</code>, and so on, all the way down so that <code>q[-99]</code> is an alias of <code>b[0]</code>. Then answer:</p>
+<p>(a) Which element of <code>b</code> is <code>q[-40]</code>?</p>
+<p>(b) What is the value of <code>q - b</code>?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<code>q[k]</code> 就是 <code>*(q + k)</code>。要 <code>q[0]</code> 是 b[99]，q 就要指到 b[99]。</p>
+<p><strong>詳解</strong></p>
+<pre class="highlight"><code class="language-c">int *q = b + 99;  /* 或 &amp;b[99] */</code></pre>
+<p>代進去看：<code>q[-1]</code> ＝ <code>*(b + 98)</code> ＝ b[98]；<code>q[-99]</code> ＝ <code>*(b + 0)</code> ＝ b[0]。</p>
+<ul>
+<li><strong>(a)</strong> <code>q[-40]</code> ＝ <code>*(b + 59)</code> ＝ <strong>b[59]</strong>。</li>
+<li><strong>(b)</strong> 兩個指標相減，得到中間差幾個元素（不是幾個 bytes）：<code>q - b</code> ＝ <strong>99</strong>。</li>
+</ul>
+<p>原題的 <code>int *p = a - 1;</code> 指到陣列前面一格；這題的 q 指在陣列裡面，用負的索引往前找。這段程式用 gcc 實際編譯執行過，<code>q[-40]</code> 和 <code>q - b</code> 跟上面一樣。</p>
+<p><strong>答案</strong>：<code>int *q = b + 99;</code>；(a) b[59]；(b) 99。</p>
+</details>
 </div>
 <h3 id="u1-3">1.3 遞迴</h3>
 <div id="ex-111-q1b"></div>
@@ -1400,6 +1630,100 @@ b c a
 c b a
 c a b</code></pre>
 <p>最後兩行是 <code>c b a</code>、<code>c a b</code>，不是字典序的 <code>c a b</code>、<code>c b a</code>：位置 0 和位置 2 交換後陣列是 cba，第二層是從 cba 開始排的。</p>
+</div>
+<div class="vq" data-qid="v-111-q1b">
+<div class="exq">
+<p><strong>變化題 111 Q1b.</strong> 同樣是用交換產生排列的遞迴，改成少了「換回來」那一行，看結果哪裡不對。另外 <a href="#q-u1-exam-5">1.7 考古變化 5</a> 也改自這題。</p>
+<div class="en-q">
+<p>The following program is the permutation generator with the second swap (the one that restores the array) removed. What does it print?</p>
+<pre class="highlight"><code class="language-c">void swap(char *x, char *y)
+{
+    char t = *x; *x = *y; *y = t;
+}
+void g(char a[], int k, int m)
+{
+    if (k == m) {
+        for (int i = 0; i &lt;= m; i++)
+            printf("%c ", a[i]);
+        printf("\n");
+    }
+    else
+        for (int i = k; i &lt;= m; i++) {
+            swap(&amp;a[k], &amp;a[i]);
+            g(a, k + 1, m);
+        }
+}
+int main()
+{
+    char a[] = "abc";
+    g(a, 0, 2);
+}</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　原本的程式每次遞迴回來都把陣列換回原樣，下一輪的交換才會從原本的順序出發。少了換回來，陣列會一路被改下去，要追蹤陣列<strong>目前</strong>長什麼樣子。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>這一步的交換</th>
+<th>陣列</th>
+<th>印出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k ＝ 0，i ＝ 0：a[0]↔a[0]</td>
+<td>abc</td>
+<td></td>
+</tr>
+<tr>
+<td>　k ＝ 1，i ＝ 1</td>
+<td>abc</td>
+<td><code>a b c</code></td>
+</tr>
+<tr>
+<td>　k ＝ 1，i ＝ 2：b↔c</td>
+<td>acb</td>
+<td><code>a c b</code></td>
+</tr>
+<tr>
+<td>k ＝ 0，i ＝ 1：a[0]↔a[1]</td>
+<td>cab</td>
+<td></td>
+</tr>
+<tr>
+<td>　k ＝ 1，i ＝ 1</td>
+<td>cab</td>
+<td><code>c a b</code></td>
+</tr>
+<tr>
+<td>　k ＝ 1，i ＝ 2：a↔b</td>
+<td>cba</td>
+<td><code>c b a</code></td>
+</tr>
+<tr>
+<td>k ＝ 0，i ＝ 2：a[0]↔a[2]</td>
+<td>abc</td>
+<td></td>
+</tr>
+<tr>
+<td>　k ＝ 1，i ＝ 1</td>
+<td>abc</td>
+<td><code>a b c</code></td>
+</tr>
+<tr>
+<td>　k ＝ 1，i ＝ 2：b↔c</td>
+<td>acb</td>
+<td><code>a c b</code></td>
+</tr>
+</tbody>
+</table>
+<p>k ＝ 0、i ＝ 1 時陣列已經是 acb（沒有換回來），交換 a[0]、a[1] 得到 cab；k ＝ 0、i ＝ 2 時陣列是 cba，交換 a[0]、a[2] 又回到 abc。印出 6 行，但 <code>a b c</code>、<code>a c b</code> 各出現兩次，<code>b a c</code>、<code>b c a</code> 都沒出現：少了換回來，就不是所有的排列。</p>
+<p>這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：a b c、a c b、c a b、c b a、a b c、a c b（各一行）。</p>
+</details>
 </div>
 <div id="ex-112-q1b"></div>
 
@@ -1485,6 +1809,89 @@ int main( )
 </table>
 <p>印出 <strong>41 37 35 34 32</strong>。格式字串裡 <code>%d</code> 後面有好幾個空格，所以數字之間不只一格空白。</p>
 </div>
+<div class="vq" data-qid="v-112-q1b">
+<div class="exq">
+<p><strong>變化題 112 Q1b.</strong> 同樣的遞迴 h(i)，陣列不變，改成從 h(11) 開始，還要寫出回傳值。另外 <a href="#q-u1-exam-6">1.7 考古變化 6</a> 也改自這題。</p>
+<div class="en-q">
+<p>What is printed by the following C program?</p>
+<pre class="highlight"><code class="language-c">int b[ ] = {30, 31, 32, 33, 34, 35, 36,
+            37, 38, 39, 40, 41, 42};
+int h(int i) {
+  if (i == 1) {
+    printf("%d ", b[i]);
+    return (b[1]);
+  }
+  else if (i % 2 == 0) {
+    printf("%d ", b[i]);
+    b[i/2] += i/2;
+    return (h(i/2));
+  }
+  else {
+    b[i+1] ++;
+    return (h(i+1));
+  }
+}
+int main( )
+{
+    int r = h(11);
+    printf("\n%d\n", r);
+}</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　照三種情況一步一步追：奇數先把 b[i+1] 加 1，再呼叫 h(i+1)；偶數先印 b[i]，再把 b[i/2] 加 i/2，呼叫 h(i/2)；i 是 1 就印 b[1] 並回傳。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>呼叫</th>
+<th>動作</th>
+<th>印出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>h(11)</td>
+<td>奇數，b[12] 42→43</td>
+<td></td>
+</tr>
+<tr>
+<td>h(12)</td>
+<td>印 b[12]；b[6] 36→42</td>
+<td>43</td>
+</tr>
+<tr>
+<td>h(6)</td>
+<td>印 b[6]；b[3] 33→36</td>
+<td>42</td>
+</tr>
+<tr>
+<td>h(3)</td>
+<td>奇數，b[4] 34→35</td>
+<td></td>
+</tr>
+<tr>
+<td>h(4)</td>
+<td>印 b[4]；b[2] 32→34</td>
+<td>35</td>
+</tr>
+<tr>
+<td>h(2)</td>
+<td>印 b[2]；b[1] 31→32</td>
+<td>34</td>
+</tr>
+<tr>
+<td>h(1)</td>
+<td>印 b[1]，回傳 32</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<p>每一層都把下一層的回傳值直接 return，所以 r ＝ 32，換行後再印一次。這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：第一行 43 42 35 34 32，第二行 32。</p>
+</details>
+</div>
 <div id="ex-113-q1b"></div>
 
 <div class="admonition example">
@@ -1528,6 +1935,46 @@ int main( ) {
 </li>
 </ul>
 <p>一個數一行，依序印出 <strong>5 3 5 9 9 9 7 4 7 9</strong>。</p>
+</div>
+<div class="vq" data-qid="v-113-q1b">
+<div class="exq">
+<p><strong>變化題 113 Q1b.</strong> 同樣的分治求最大值，陣列不變，改成呼叫 max(0, 3)；注意 else 那一行會再呼叫一次。另外 <a href="#q-u1-exam-7">1.7 考古變化 7</a> 也改自這題。</p>
+<div class="en-q">
+<p>What is printed by the following C program?</p>
+<pre class="highlight"><code class="language-c">int x[ ] = {8, 5, 3, 9, 7, 4, 6, 2};
+int max(int left, int right) {
+   int mid = (left + right) / 2;
+   int b;
+   if (left == right)
+      b = x[mid];
+   else {
+      int c = max(left, mid);
+      if (c &gt; max(mid+1, right))
+         b = c;
+      else
+         b = max(mid+1, right);
+   }
+   printf("%d\n", b);
+   return b;
+}
+int main( ) {
+   max(0, 3);
+}</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　每一次呼叫結束都印一行。if 的條件裡會呼叫一次 <code>max(mid+1, right)</code>；條件不成立時，else 又呼叫一次，右半邊的所有呼叫會整組再印一遍。</p>
+<p><strong>詳解</strong>　x[0..3] ＝ 8, 5, 3, 9。</p>
+<ul>
+<li>max(0,3)：mid 是 1，先算 c ＝ max(0,1)：max(0,0) 印 <strong>8</strong>；條件裡的 max(1,1) 印 <strong>5</strong>；8 ＞ 5，b ＝ 8，印 <strong>8</strong>。</li>
+<li>條件 <code>8 &gt; max(2,3)</code>，先算 max(2,3)：max(2,2) 印 <strong>3</strong>；條件裡的 max(3,3) 印 <strong>9</strong>；3 ＞ 9 不成立，else 再呼叫 max(3,3)，又印 <strong>9</strong>；b ＝ 9，印 <strong>9</strong>。</li>
+<li>8 ＞ 9 不成立，else 再呼叫一次 max(2,3)，又印 <strong>3、9、9、9</strong>。</li>
+<li>b ＝ 9，max(0,3) 最後印 <strong>9</strong>。</li>
+</ul>
+<p>一共 12 行。這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：8 5 8 3 9 9 9 3 9 9 9 9（每個數字一行）。</p>
+</details>
 </div>
 <div id="ex-115-q5b"></div>
 
@@ -1592,6 +2039,71 @@ int main() {
 </table>
 <p>往回加：<span class="arithmatex">\(15+20+4=39\)</span>，印出 <strong>39</strong>。後面的 8、30 都沒有看到，因為 n 只有 3。</p>
 </div>
+<div class="vq" data-qid="v-115-q5b">
+<div class="exq">
+<p><strong>變化題 115 Q5b.</strong> 同樣是有 static 變數的遞迴，改成偶數才加、奇數跳兩格。另外 <a href="#q-u1-exam-8">1.7 考古變化 8</a> 也改自這題。</p>
+<div class="en-q">
+<p>What is printed by the following C program?</p>
+<pre class="highlight"><code class="language-c">int mystery(int *p, int n) {
+  static int count = 0;
+  count += 2;
+  if (n &lt;= 0) return count;
+  if (*p % 2 == 0)
+    return *p + mystery(p + 1, n - 1);
+  else
+    return mystery(p + 2, n - 1);
+}
+int main() {
+  int arr[] = {4, 7, 10, 3, 6, 8, 5};
+  printf("%d\n", mystery(arr, 3));
+  return 0;
+}</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　<code>static</code> 的 count 只初始化一次，每一層呼叫都在同一個變數上加 2。最底層回傳的是那個時候的 count。</p>
+<p><strong>詳解</strong></p>
+<table>
+<thead>
+<tr>
+<th>呼叫</th>
+<th>count</th>
+<th><code>*p</code></th>
+<th>回傳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mystery(arr, 3)</td>
+<td>2</td>
+<td>4，偶數</td>
+<td>4 ＋ 下一層</td>
+</tr>
+<tr>
+<td>mystery(arr+1, 2)</td>
+<td>4</td>
+<td>7，奇數</td>
+<td>下一層（跳到 arr+3）</td>
+</tr>
+<tr>
+<td>mystery(arr+3, 1)</td>
+<td>6</td>
+<td>3，奇數</td>
+<td>下一層（跳到 arr+5）</td>
+</tr>
+<tr>
+<td>mystery(arr+5, 0)</td>
+<td>8</td>
+<td>n ≤ 0</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>總共 <span class="arithmatex">\({4+8=12}\)</span>。這段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：12。</p>
+</details>
+</div>
 <div id="ex-106-q7"></div>
 
 <div class="admonition example">
@@ -1616,6 +2128,32 @@ int main() {
 <p>同樣的方法再往上一層：<span class="arithmatex">\(A(3,0)=A(2,1)=5\)</span>，<span class="arithmatex">\(n&gt;0\)</span> 時每次乘 2 加 3，得到 <span class="arithmatex">\(A(3,n)=2^{n+3}-3\)</span>。所以</p>
 <div class="arithmatex">\[\begin{aligned}A(4,1)&amp;=A\big(3,\,A(4,0)\big)\\&amp;=A\big(3,\,A(3,1)\big)\\&amp;=A(3,13)\\&amp;=2^{16}-3=65533\end{aligned}\]</div>
 <p>就是題目給的數字。</p>
+</div>
+<div class="vq" data-qid="v-106-q7">
+<div class="exq">
+<p><strong>變化題 106 Q7.</strong> 同樣是 Ackermann 函數，改問其他幾個值；先找出每一層的公式。</p>
+<div class="en-q">
+<p>The Ackermann function <span class="arithmatex">\(A(m,n)\)</span> is defined for non-negative integers <span class="arithmatex">\(m\)</span> and <span class="arithmatex">\(n\)</span> by</p>
+<div class="arithmatex">\[A(m,n)=\begin{cases}n+1\\ \quad\text{if } m=0,\\ A(m-1,1)\\ \quad\text{if } m&gt;0 \text{ and } n=0,\\ A(m-1,A(m,n-1))\\ \quad\text{if } m&gt;0 \text{ and } n&gt;0.\end{cases}\]</div>
+<p>What are (a) <span class="arithmatex">\(A(1,5)\)</span>, (b) <span class="arithmatex">\(A(2,10)\)</span> and (c) <span class="arithmatex">\(A(3,2)\)</span>?</p>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　一層一層找規律：<span class="arithmatex">\(m=0\)</span> 是加 1；<span class="arithmatex">\(m=1\)</span> 時每次加 1；<span class="arithmatex">\(m=2\)</span> 時每次加 2；<span class="arithmatex">\(m=3\)</span> 時每次乘 2 再加 3。</p>
+<p><strong>詳解</strong></p>
+<p><span class="arithmatex">\(m=1\)</span>：<span class="arithmatex">\(A(1,0)=A(0,1)=2\)</span>，而且</p>
+<div class="arithmatex">\[A(1,n)=A\big(0,A(1,n-1)\big)=A(1,n-1)+1\]</div>
+<p>所以 <span class="arithmatex">\({A(1,n)=n+2}\)</span>，<strong>(a)</strong> <span class="arithmatex">\({A(1,5)=7}\)</span>。</p>
+<p><span class="arithmatex">\(m=2\)</span>：<span class="arithmatex">\(A(2,0)=A(1,1)=3\)</span>，而且</p>
+<div class="arithmatex">\[A(2,n)=A\big(1,A(2,n-1)\big)=A(2,n-1)+2\]</div>
+<p>所以 <span class="arithmatex">\({A(2,n)=2n+3}\)</span>，<strong>(b)</strong> <span class="arithmatex">\({A(2,10)=23}\)</span>。</p>
+<p><span class="arithmatex">\(m=3\)</span>：<span class="arithmatex">\(A(3,0)=A(2,1)=5\)</span>，而且</p>
+<div class="arithmatex">\[A(3,n)=A\big(2,A(3,n-1)\big)=2A(3,n-1)+3\]</div>
+<p>所以 <span class="arithmatex">\({A(3,1)=13}\)</span>、<span class="arithmatex">\({A(3,2)=29}\)</span>，<strong>(c)</strong> 是 29，也等於 <span class="arithmatex">\({2^{2+3}-3}\)</span>。</p>
+<p>我用程式照定義遞迴算過這三個值，跟上面一樣。</p>
+<p><strong>答案</strong>：(a) 7；(b) 23；(c) 29。</p>
+</details>
 </div>
 <h3 id="u1-4">1.4 迴圈</h3>
 <div id="ex-114-q1"></div>
@@ -1694,6 +2232,83 @@ printf("%d %d %d \n", a[0], a[5], a[14]);</code></pre>
 <li>a[14] ＝ 14 ＋ 15 ＝ 29</li>
 </ul>
 <p>印出 <strong>28 68 29</strong>。</p>
+</div>
+<div class="vq" data-qid="v-114-q1">
+<div class="exq">
+<p><strong>變化題 114 Q1.</strong> 同樣是快速冪和倍增的迴圈，改成取餘數的快速冪，以及全部是 1 的陣列跑四輪。另外 <a href="#q-u1-exam-9">1.7 考古變化 9</a> 也改自這題。</p>
+<div class="en-q">
+<p>What is printed by each of the following C program segments?</p>
+<p>(a)</p>
+<pre class="highlight"><code class="language-c">int a = 7, b = 10, c, rounds = 0;
+for (c = 1; b &gt; 0; b = b &gt;&gt; 1) {
+   if (b % 2 == 1) c = c * a % 1000;
+   a = a * a % 1000;
+   rounds++;
+}
+printf("%d %d\n", c, rounds);</code></pre>
+<p>(b)</p>
+<pre class="highlight"><code class="language-c">int s[64] = {0};
+for (int j = 0; j &lt; 16; j++) s[j] = 1;
+int d = 1;
+for (int i = 1; i &lt;= 4; i++) {
+    for (int j = 0; j &lt;= 15; j++)
+        s[j] = s[j] + s[j + d];
+    d *= 2;
+}
+printf("%d %d %d\n", s[0], s[5], s[14]);</code></pre>
+</div>
+</div>
+<details class="quiz">
+<summary>看答案</summary>
+<p><strong>怎麼解</strong>　(a) 把 b 寫成二進位，迴圈每一輪看一個位元：是 1 就把目前的 a 乘進 c；每一輪 a 自己平方。全部對 1000 取餘數，所以算的是 <span class="arithmatex">\(7^{10}\)</span> 的末三位。(b) 每一輪 <code>s[j]</code> 加上後面第 d 格的 <code>s[j+d]</code>，而 <code>s[j+d]</code> 這一輪還沒被改，所以一輪後 <code>s[j]</code> 是 2 格的和，兩輪後 4 格，三輪後 8 格，四輪後 16 格。</p>
+<p><strong>詳解</strong></p>
+<p><strong>(a)</strong> 10 ＝ <code>1010</code>，迴圈跑 4 輪：</p>
+<table>
+<thead>
+<tr>
+<th>輪</th>
+<th>b 的最低位</th>
+<th>c</th>
+<th>a（平方後取餘數）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>49</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>49</td>
+<td>401</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>49</td>
+<td>801</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>49 × 801 ＝ 39249 → 249</td>
+<td>601</td>
+</tr>
+</tbody>
+</table>
+<p>c ＝ 249，就是 <span class="arithmatex">\(7^{10}=282475249\)</span> 的末三位，rounds ＝ 4。</p>
+<p><strong>(b)</strong> 四輪之後 <code>s[j]</code> 是原本 s[j] 到 s[j+15] 的和，也就是第 j 到 j+15 格裡有幾個 1（只有 s[0..15] 是 1）：</p>
+<ul>
+<li>s[0]：0～15 全部是 1，16。</li>
+<li>s[5]：5～20，其中 5～15 是 1，11。</li>
+<li>s[14]：14～29，其中 14、15 是 1，2。</li>
+</ul>
+<p>這兩段程式用 gcc 實際編譯執行過，輸出跟上面一樣。</p>
+<p><strong>答案</strong>：(a) 249 4；(b) 16 11 2。</p>
+</details>
 </div>
 <h3 id="u1-concept">1.5 觀念小考</h3>
 <p>選擇題按下選項就會對答案；問答題先寫在手寫板或紙上，再打開參考答案。</p>
